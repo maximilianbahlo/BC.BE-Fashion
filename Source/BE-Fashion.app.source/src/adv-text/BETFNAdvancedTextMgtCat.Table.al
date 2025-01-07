@@ -4,7 +4,6 @@
 /// </summary>
 table 5232603 "BET FN Advanced Text Mgt Cat"
 {
-    // BEDAV FD 26.05.16  - LookupPageID und DrillDownPageID nachgetragen
 
     Caption = 'Text Management Category';
     DrillDownPageId = "BET FN Advanced Text Mgt Cats";

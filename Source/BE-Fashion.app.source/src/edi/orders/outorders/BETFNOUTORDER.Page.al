@@ -4,8 +4,6 @@
 /// </summary>
 page 5079461 "BET FN OUT ORDER"
 {
-    // BEDAV BL 27.05.2016 : Aktion "Exportiere in Datei"
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'OUT ORDER';
     DeleteAllowed = false;
@@ -220,7 +218,7 @@ page 5079461 "BET FN OUT ORDER"
                     begin
                         if ConfirmManagement.GetResponse(StrSubstNo(ExportOutOrdersToFileQst, Rec."No."), false) then begin
                             OUTORDERSMgt_LC.AddORDERSToGlobalTempRec(Rec);
-                            OUTORDERSMgt_LC.ExportGlobalTempRecToFile(true); //BEDAV BL 27.05.2016 true
+                            OUTORDERSMgt_LC.ExportGlobalTempRecToFile(true);
                         end;
                     end;
                 }

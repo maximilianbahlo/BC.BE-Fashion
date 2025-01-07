@@ -4,8 +4,6 @@
 /// </summary>
 page 5138703 "BET FN Admeasurement Tmplt Ln"
 {
-    // beterna FD 26.06.17  - ShowCaption nicht mehr Abhängig von Size Runs Assigned
-    // beterna FD 25.07.17  - Einrichtbare Toleranz für Maßpunkte
 
     AutoSplitKey = true;
     Caption = 'Lines';
@@ -239,8 +237,6 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         if (BETFNAdmeasurementTmpltLnParam."Gradin Size Run" = '') then
             exit;
         Counter := 0;
-
-        // beterna FD 26.06.17...
         BETFNAdmeasurementTmpltLn.Reset();
         BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementTmpltLnParam."Template Name");
         BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Size);
@@ -255,7 +251,6 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
             else
                 Name[Counter] := ' ';
         end;
-        // ...beterna FD 26.06.17
     end;
 
     /// <summary>

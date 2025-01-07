@@ -201,10 +201,9 @@ page 5138689 "BET FN Model List"
                         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef: RecordRef;
                     begin
-                        // [fashion-documents] ...	
+                        // [fashion-documents] 
                         RecordRef.GetTable(Rec);
                         BETFNFashionDocumentMgt.EditDocuments(RecordRef);
-                        // ...[fashion-documents]	
                     end;
                 }
                 action(BETFNExtDocs)
@@ -219,10 +218,9 @@ page 5138689 "BET FN Model List"
                         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef: RecordRef;
                     begin
-                        // [fashion-documents] ...	
+                        // [fashion-documents]	
                         RecordRef.GetTable(Rec);
                         BETFNFashionDocumentMgt.EditDocuments(RecordRef);
-                        // ...[fashion-documents]	
                     end;
                 }
                 action(ProcessChainNew)

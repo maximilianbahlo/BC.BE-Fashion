@@ -4,8 +4,6 @@
 /// </summary>
 page 5407527 "BET FN Related Items FactBox"
 {
-    // BEDAV USC 23.07.14
-    // beterna KWE 22.07.2019 - OpenItemCard() Aufruf angepasst
 
     Caption = 'Related Items';
     PageType = ListPart;
@@ -82,7 +80,6 @@ page 5407527 "BET FN Related Items FactBox"
                     ItemFunctions_LC: Codeunit "BET FN Item Functions";
                 begin
                     if Item_LT.Get(Rec."Item No.") then
-                        // beterna KWE 22.07.2019 - Aufruf angepasst
                         ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
                 end;
             }

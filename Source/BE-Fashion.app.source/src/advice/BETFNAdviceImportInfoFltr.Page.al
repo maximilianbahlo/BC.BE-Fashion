@@ -4,7 +4,6 @@
 /// </summary>
 page 5407740 "BET FN Advice Import Info Fltr"
 {
-    // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
     Caption = 'Expected Whse. Receipts Filter';
     DeleteAllowed = false;

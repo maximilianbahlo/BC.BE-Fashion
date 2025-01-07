@@ -4,8 +4,6 @@
 /// </summary>
 table 5138709 "BET FN Collection Line"
 {
-    // BEDAV USC 29.08.13 Funktion CreateItemDummies repariert
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
 
     Caption = 'Collection Line';
     DrillDownPageId = "BET FN Collection Line";
@@ -558,7 +556,6 @@ table 5138709 "BET FN Collection Line"
         NosItemsReleased_L: Integer;
         ItemWithColoursMsg: Label 'Item with %1 colours', Comment = '%1';
     begin
-        // BEDAV USC 29.08.13...
         // statt:
         // CollLine_PT.CalcFields(CollLine_PT."Nos. of Items");
         // if (CollLine_PT."Nos. Styles" > 0 ) and (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") then
@@ -568,7 +565,6 @@ table 5138709 "BET FN Collection Line"
         CalcCreatedItems(CollLine_PT, NosItemsCreated_L, NosItemsReleased_L);
         if (CollLine_PT."Nos. Styles" > 0) and (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") then
             i := CollLine_PT."Nos. Items planned" - NosItemsCreated_L;
-        // ...BEDAV USC 29.08.13
 
         CollHead_LT.Get(CollLine_PT."Collection No.");
         CollHead_LT.TestField(Season);

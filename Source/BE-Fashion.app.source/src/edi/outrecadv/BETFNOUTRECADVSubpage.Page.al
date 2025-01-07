@@ -4,7 +4,6 @@
 /// </summary>
 page 5232662 "BET FN OUT RECADV Subpage"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
 
     PageType = ListPart;
     SourceTable = "BET FN OUT RECADV Line";

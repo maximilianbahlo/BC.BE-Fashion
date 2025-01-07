@@ -4,7 +4,6 @@
 /// </summary>
 table 5138707 "BET FN Collection Themes"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Theme';
     DrillDownPageId = "BET FN Collection Themes";

@@ -4,8 +4,6 @@
 /// </summary>
 table 5407591 "BET FN Quality Check Line"
 {
-    // BEDAV SF 26.07.16 #725
-    // BEDAV DAN 21.10.16 #766 Item Description von 30 auf 50 geändert
 
     Caption = 'Quality Check Line';
     DataClassification = CustomerContent;
@@ -122,13 +120,10 @@ table 5407591 "BET FN Quality Check Line"
 
                 if "Qty. Neg. Adjustment" > Quantity + xRec."Qty. Neg. Adjustment" then
                     Error(NegativeQuantityErr);
-
-                //BEDAV SF 26.07.16...
                 if "Qty. Neg. Adjustment" <> 0 then
                     Validate("Post Neg. Adjustment", true)
                 else
                     Validate("Post Neg. Adjustment", false);
-                //...BEDAV SF 26.07.16
                 //STATT:TestField("Post Neg. Adjustment");
 
                 if "Qty. Neg. Adjustment" <> xRec."Qty. Neg. Adjustment" then

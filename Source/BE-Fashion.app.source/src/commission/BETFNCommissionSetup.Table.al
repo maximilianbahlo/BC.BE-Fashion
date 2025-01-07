@@ -4,7 +4,6 @@
 /// </summary>
 table 5079339 "BET FN Commission Setup"
 {
-    // beterna USC 05.02.2018 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'Commission Setup';
     DataClassification = CustomerContent;

@@ -8,7 +8,6 @@ tableextension 5079203 "BET FN IC Inbox Transac Ext" extends "IC Inbox Transacti
     //                Whse. Receipt No.  => IC
     // [intercompany]
     // 
-    // BEDAV HW 27.10.15 ID(343) Anp. FN Felder Editable = No 5232600..5232602, 5232606
 
     fields
     {

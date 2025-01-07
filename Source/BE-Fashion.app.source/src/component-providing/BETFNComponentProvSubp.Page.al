@@ -4,7 +4,6 @@
 /// </summary>
 page 5407835 "BET FN Component Prov Subp"
 {
-    // beterna MTH 25.07.18 KBS
 
     Caption = 'Lines';
     InsertAllowed = false;

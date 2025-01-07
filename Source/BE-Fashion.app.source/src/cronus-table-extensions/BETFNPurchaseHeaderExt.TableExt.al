@@ -7,57 +7,26 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
     // 
     // Fashion DISTR,[edi],[intercompany],KBS,[nos],OV,PK,[commission],SM,WHS
     // 
-    // BEDAV USC 29.04.15 DIM vom Lagerort
-    // BEDAV USC "Total Discount %" Editable => NO
-    // BEDAV FG 30.06.15 Aktualisierung Verteiler Fkt. "CreateDistribHeader_FN"
-    // BEDAV MTH 13.07.15 Filialverteiler nur bei Freigegebener Bestellung
-    // BEDAV MTH 21.07.15 Fkt. CreateDistribHeader_FN verschoben in CU5079320 CreateDistribHeaderFromPurchOrder
-    // BEDAV USC 24.07.15 neue Fkt. SetIsCalledFromPurchasePrice_FN (Fehler ID 447)
-    // BEDAV MTH 07.08.15  - Anp. OrderSplit
     //                     - Neue Felder
     //                     - 5079455 "Shipping Country/Region Code"
     //                     - 5079456 "Exit Point"
-    // BEDAV TK 02.09.2015 Ticket 433
-    // BEDAV FL 07.09.15 Supplier Kondition --> Felder nur validieren, wenn auch gefüllt.
-    // BEDAV FD 17.12.15 Herkunftsnr., Herkunftsart und Herkunftsunterart + Schlüssel für Errichtung von externen Tabellen (z.B. Sanktionsverwaltung)
-    // BEDAV FL 23.02.16 Fkt. CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN, Verw. in C90
-    // BEDAV CZ 09.03.16 zurücksetzen des Doc Created status auf IN INVOIC Kopf
-    // BEDAV DAN 17.10.16 #679 Anpassung BEDAV FL 23.02.16 auf korrekte Felder sowie beachten von Service Artikeln
-    // BEDAV USC 29.12.16 Feld "Released User" Code20 => Code50 (#778)
-    // Fashion BEDAV TJ 13.02.17 new Field 5232605 / Anp. Fkt. CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN
-    // FN beterna FD 09.03.17  - #867 Agentur-/Werkverwaltung (Füllung über CU5407718 mit Event-Handling)
     //                         - Neue Felder 5407710..5407720
-    // FN beterna FD 23.05.17  - Felder aus Agentur-/Werkverwaltung ausgelagert und hier auf FlowField umgestellt
-    // beterna DAN 27.10.17 - Verwendung Standard Reklamationslager, wenn hinterlegt
-    // beterna MTH 08.03.18 PRV Zurücksetzen Abrechnungbeleg als Event
-    // beterna MTH 25.07.18 KBS "Component Providing Date" , "Comp. Prov. Document No."
-    // beterna CLI 17.10.2018 #1225 Fkt. CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN in Codeunit 5079402 Purchase Header Functions ausgelagert
-    // beterna CLI 08.11.2018 #1237 setzen der Zeilennummer in Fkt. CreateFreightChargeLine_FN
-    // beterna CLI 07.12.2018 Code im Zuge Upgrade BC 130 CU1 verschoben
     //                   - aus "Buy-from Vendor No. - OnValidate" in Fkt. "ValidateEmptySellToCustomerAndLocation"
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
-    // beterna KWE 06.08.2019 - Fkt. "CalculateReduce_FN", "ResetConsignmentInvoice_FN", "CalcLeadTime_FN",
     //                          "SetExpRecptDateStyle_FN" in COD5079402 ausgelagert
     //                        - unbenutzte Fkt. "CreateFreightChargeLine_FN" entfernt
-    // beterna CLI 07.08.2019 - Code-Isolierung: Funktionsaufruf SetIsCalledByICUpdate_FN wegen Nichtverwendung gelöscht
-    // beterna CLI 08.08.2019 - Code-Isolierung: - Felder hinzugefügt:
     //                                                     - 5407834Stop Create Variants
     //                                                     - 5407835No Price Actualization
     //                                                     - 5407836 Whse. Allow Overshipp
-    // beterna CLI 08.08.2019 - Code-Isolierung: - Felder hinzugefügt:
     //                                                     - 5407837Whse. Allow Change Qty.
     //                                                     - 5407838Called from Whse. Receipt
     //                                                     - 5407839Create No Commission Lines
     //                                                     - 5407840Do not open Item Charge Page
     //                                                     - 5407841Called from Delete
-    // beterna CLI 12.08.19 Merge BC140RTM auf BC140CU2
-    // beterna KWE 23.08.2019 - "OnBeforeValidateEmptySellToCustomerAndLocation_FN", "OnAfterUpdateInboundWhseHandlingTime_FN",
     //                          "OnValidatePaymentTermsCodeBeforeValidateDueDate_FN", "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" angelegt
     //                        - Expected Receipt Date - OnValidate(), Lead Time Calculation - OnValidate(),
     //                          Document Date - OnValidate(), "UpdatePurchLinesByFieldNo" FN-Code,
     //                          Due Date - OnValidate(), Vendor Order No. - OnValidate(), "Payment Terms Code - OnValidate() in COD5407811 ausgelagert
     //                        - "RecreateCommissionLines_FN" in COD5079402 ausgelagert
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
     // SKe 01.09.2021 - #14891 refactoring vendor type.
 
     fields
@@ -103,7 +72,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                     "BET FN Discount 5 Pctg" := 0;
                     "BET FN Total Discount Pctg" := 0;
                     PurchaseHeaderFunctions_LC.CalculateReduce_FN(Rec);
-                    // BEDAV TK 02.09.2015 Ticket 433
                     //  Validate("Buy-from Vendor No.");
                 end else
                     if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Vendor, "Buy-from Vendor No.", "BET FN Supplier Condition") then begin
@@ -125,10 +93,10 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                         "BET FN Total Discount Pctg" := SupplierCondition_LT."Whole Reduce %";
                         PurchaseHeaderFunctions_LC.CalculateReduce_FN(Rec);
 
-                        if SupplierCondition_LT."Currency Code" <> "Currency Code" then  // BEDAV FL 07.09.15
+                        if SupplierCondition_LT."Currency Code" <> "Currency Code" then
                             Validate("Currency Code", SupplierCondition_LT."Currency Code");
 
-                        if SupplierCondition_LT."Shipment Method Code" <> '' then    // BEDAV FL 07.09.15
+                        if SupplierCondition_LT."Shipment Method Code" <> '' then
                             Validate("Shipment Method Code", SupplierCondition_LT."Shipment Method Code");
                     end;
             end;
@@ -430,7 +398,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                 if xRec."BET FN Shipping Agent Code" = "BET FN Shipping Agent Code" then
                     exit;
 
-                Validate("BET FN Shipping Agt Serv Code", '');  // BEDAV MTH 07.08.15
+                Validate("BET FN Shipping Agt Serv Code", '');
             end;
         }
         field(5079450; "BET FN Shipping Agt Serv Code"; Code[10])
@@ -444,8 +412,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                 ShippingAgentServices_LT: Record "Shipping Agent Services";
             begin
                 TestStatusOpen();
-
-                // BEDAV MTH 07.08.15 ...
                 if "BET FN Shipping Agt Serv Code" = '' then begin
                     "BET FN Shipping Cntry Rgn Code" := '';
                     "Entry Point" := '';
@@ -459,7 +425,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                     "Lead Time Calculation" := ShippingAgentServices_LT."Shipping Time";
                 end;
                 Validate("Lead Time Calculation");
-                // ... BEDAV MTH 07.08.15
             end;
         }
         field(5079451; "BET FN Shipment Date Ex Work"; Date)
@@ -670,7 +635,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             ToolTip = 'Specifies the Freight Charge.';
             trigger OnValidate()
             begin
-                // Fashion BEDAV CZ 24.02.16
                 TestStatusOpen();
 
                 if "BET FN Freight Charge" <> 0 then
@@ -727,7 +691,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             ToolTip = 'Specifies the Component Providing Date.';
             trigger OnValidate()
             begin
-                UpdatePurchLines(CopyStr(FieldCaption("BET FN Component Providing D"), 1, 100), false);    // beterna MTH 25.07.18
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Component Providing D"), 1, 100), false);
             end;
         }
         field(5407832; "BET FN Component Prov Doc No"; Code[20])

@@ -4,10 +4,6 @@
 /// </summary>
 report 5407609 "BET FN Brief Info By Mth"
 {
-    // FN CLI 15.10.15 ReportID wird in Textkonstante Text003 angegeben!!!
-    // FN CLI 18.01.15 RDLC-Layout angepasst
-    // FN CLI 19.01.16 Umstellung auf SQL-Verbindung mit ODBC
-    // FN CLI 20.01.16 Ausführungsmodus geändert
 
     ApplicationArea = All;
     UsageCategory = Administration;

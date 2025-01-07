@@ -4,16 +4,7 @@
 /// </summary>
 tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Record Header"
 {
-    // BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
-    // BEDAV RB 26.01.15 Neue Felder eingefügt für BE.Mobile Standard Inventur
-    // BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    // beterna DAN 28.09.17 Anpassung für Identnummern
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 keine Änderungen
-    // beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (TAB5005352) ³bernommen
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 01.08.19 Code-Isolierung: - FN-Funktionen in COD5138722 "Phys. Invt. Record Header Func" ausgelagert, Funktionsaufrufe angepasst:
     //                                               - FindFirstAllowedRec_FN
     //                                               - FindNextAllowedRec_FN
     //                                               - ErrorIfUserIsNotWhseEmployee_FN

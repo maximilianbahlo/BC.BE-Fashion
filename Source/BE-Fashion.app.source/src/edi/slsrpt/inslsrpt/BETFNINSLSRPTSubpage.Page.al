@@ -4,8 +4,6 @@
 /// </summary>
 page 5079468 "BET FN IN SLSRPT Subpage"
 {
-    // BEDAV BL 01.02.2017 : Int. Felder eingeblendet
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

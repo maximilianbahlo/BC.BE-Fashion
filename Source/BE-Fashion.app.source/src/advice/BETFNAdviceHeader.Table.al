@@ -4,14 +4,7 @@
 /// </summary>
 table 5079418 "BET FN Advice Header"
 {
-    // BEDAV LT 14.08.15 Field 48
-    // BEDAV FD 17.12.15 DropDown Fieldgroup
-    // BEDAV FD 15.03.16 - Ergänzung Importdaten um Containertyp, Transportart und Transportreferenz (Schiffsname, Flugnummer, etc.)
     //                   - Neuer Schlüssel "Posted Whse. Receipt No." für Avisanlage
-    // BEDAV DP 17.03.16 - Captions angepasst
-    // BEDAV DP 01.04.16 - altes Whse. Request löschen bei neuem Ziellagerort
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series, Feld 71 Shipping No. Series
 
     Caption = 'Advice Header';
     DrillDownPageId = "BET FN Advice List";
@@ -126,21 +119,15 @@ table 5079418 "BET FN Advice Header"
                 TestField("Transf. posted to targ. loc.", false);
                 if ("Location Code" = "Target Location Code") and "Automatically created" then
                     FieldError("Target Location Code", StrSubstNo(CannotBeLbl, "Target Location Code"));
-
-                // BEDAV DP 01.04.16..
                 Clear(AdviceMgt_LC);
                 if "Target Location Code" <> xRec."Target Location Code" then
                     AdviceMgt_LC.DeleteWhseRequest(xRec);
-                // ..BEDAV DP 01.04.16
-
-                //BEDAV SF 09.03.16...
                 AdviceLine_LT.Reset();
                 AdviceLine_LT.SetRange("Document No.", "No.");
                 AdviceLine_LT.ModifyAll("Target Location Code", "Target Location Code");
 
                 Clear(AdviceMgt_LC);
                 AdviceMgt_LC.CreateWhseRequest(Rec, false);
-                //...BEDAV SF 09.03.16
             end;
         }
         field(15; "Automatically created"; Boolean)

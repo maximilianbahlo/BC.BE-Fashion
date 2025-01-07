@@ -4,8 +4,6 @@
 /// </summary>
 table 5079472 "BET FN IN ORDRSP Line Archive"
 {
-    // BEDAV BL 02.02.2017 : Feld 1038
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete Trigger (#891)
 
     Caption = 'IN ORDRSP Line Archive';
@@ -380,6 +378,6 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDRSP Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDRSP Line", "Document No.", "Line No.");
     end;
 }

@@ -4,7 +4,6 @@
 /// </summary>
 query 5232710 "BET FN Sales Line Ord Prpsl"
 {
-    // beterna MTH 10.09.18 Umstellung auf Basismengen
 
 
     elements

@@ -4,7 +4,6 @@
 /// </summary>
 page 5079257 "BET FN Retail Action"
 {
-    // beterna FD 05.09.18  - Erweiterungen aus ML/JF
 
     ApplicationArea = All;
     Caption = 'Retail Action';
@@ -182,7 +181,6 @@ page 5079257 "BET FN Retail Action"
                         CampLocationSchedule_LT: Record "BET FN Campaign Location Sched";
                         CampLocations_LF: Page "BET FN Campaign Location Sched";
                     begin
-                        // beterna FD 05.09.18
                         Clear(CampLocations_LF);
                         CampLocationSchedule_LT.Reset();
                         CampLocationSchedule_LT.SetRange("Campaign No.", Rec."No.");
@@ -286,7 +284,6 @@ page 5079257 "BET FN Retail Action"
                     var
                         GetRetailActionItems_LR: Report "BET FN Get Retail Action Items";
                     begin
-                        // beterna FD 05.09.18
                         Campaign_GT.Reset();
                         if Campaign_GT.Get(Rec."No.") then begin
                             Campaign_GT.SetRecFilter();
@@ -317,7 +314,6 @@ page 5079257 "BET FN Retail Action"
 
                     trigger OnAction()
                     begin
-                        // beterna FD 05.09.18
                         Clear(RetailActionMgt_GC);
                         RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 0);
                     end;
@@ -335,7 +331,6 @@ page 5079257 "BET FN Retail Action"
 
                     trigger OnAction()
                     begin
-                        // beterna FD 05.09.18
                         Clear(RetailActionMgt_GC);
                         RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 1);
                     end;
@@ -348,7 +343,6 @@ page 5079257 "BET FN Retail Action"
 
                     trigger OnAction()
                     begin
-                        // beterna FD 05.09.18
                         Clear(RetailActionMgt_GC);
                         RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 1);
                     end;

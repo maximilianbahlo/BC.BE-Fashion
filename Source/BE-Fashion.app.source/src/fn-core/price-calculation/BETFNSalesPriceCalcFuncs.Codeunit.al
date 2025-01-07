@@ -283,7 +283,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         Line: Variant;
         IsHandled: Boolean;
     begin
-        // beterna SKe 19.07.2021
         if (CurrLineWithPrice.GetTableNo() = Database::"Sales Line") then begin
             CurrLineWithPrice.GetLine(Header, Line);
             SalesLine := Line;
@@ -322,7 +321,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForShipmentDate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
-        // beterna SKe 10.09.2019
         if xSalesLine."Shipment Date" <> SalesLine."Shipment Date" then
             SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"));
     end;
@@ -334,7 +332,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForVariantCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
-        // beterna SKe 10.09.2019
         if xSalesLine."Variant Code" <> SalesLine."Variant Code" then
             SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"));
     end;
@@ -346,7 +343,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForItemNo(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
-        // beterna SKe 10.09.2019
         if (xSalesLine."No." <> SalesLine."No.") and (SalesLine.Type = SalesLine.Type::Item) then
             SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"))
     end;
@@ -358,7 +354,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForUnitOfMeasureCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
-        // beterna SKe 10.09.2019
         if xSalesLine."Unit of Measure Code" <> SalesLine."Unit of Measure Code" then
             SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"))
     end;
@@ -374,7 +369,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 06.08.2019
         if SalesLine."Shipment Date" = xSalesLine."Shipment Date" then
             exit;
 
@@ -397,7 +391,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 16.07.2021
         // Wenn der VK-Preis per WA-Datum gefunden werden soll, wird im Price Calculation Buffer das Document Date überschrieben
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if (BETFNFashionSetup."Sales Price per Shipment Date") and (SalesLine."Shipment Date" <> 0D) then
@@ -431,7 +424,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 19.07.2021
         if PriceType <> PriceType::Sale then
             exit;
 

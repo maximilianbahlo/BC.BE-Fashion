@@ -4,9 +4,6 @@
 /// </summary>
 table 5079416 "BET FN Package Line"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV FL 13.05.14 Fkt. PackageLinesExistingForWhseDoc
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Package Line';
     DrillDownPageId = "BET FN Package Line List";

@@ -6,17 +6,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 {
     // [commission] Provisionsabrechnung
     // 
-    // BEDAV USC 05.05.14 Division durch 0 abfangen
-    // BEDAV MTH 06.06.14 Fkt. CalcCommissionFromCommEntry
-    // BEDAV USC 03.07.14 neue Funktionen ResetSalesCommissionLines, ResetPurchCommissionLines, ArchiveSalesCommissionLines, ArchivePurchCommissionLines
-    // BEDAV SF 20.03.15 prov.geb. Rechnung
-    // BEDAV SF 22.04.15 new fkt. CreateCommissionsPerAgent, Fehler bei Paid etc.
-    // BEDAV SF 04.05.15 new fkt CreateManuallyDocumentCommissionLine
-    // beterna MTH 08.03.18 div. Optimierungen
-    // beterna MTH 02.05.18 - Runden der Beträge
     //                      - Währungsfaktor vom Beleg
-    // beterna MTH 24.10.18 Berechnung Basisbetrag, wenn keine Abweichende Belegwährung
-    // beterna KWE 20.08.2019 - "ResetCommissionHeaderClosed" angepasst
 
     Permissions = tabledata "Sales Invoice Header" = rm;
 
@@ -137,26 +127,20 @@ codeunit 5079326 "BET FN Commission Mgt"
                     CommCalcLine_PT."Commission %" := 0;
             end;
 
-        CommCalcLine_PT."No Commission % found" := CommCalcLine_PT."Commission %" = 0;    // beterna MTH 08.03.18
-
-        // beterna MTH 02.05.18...
+        CommCalcLine_PT."No Commission % found" := CommCalcLine_PT."Commission %" = 0;
         Currency_LT.InitRoundingPrecision();
         CommCalcLine_PT."Base Amount (LCY)" := Round(CommCalcLine_PT."Base Amount (LCY)", Currency_LT."Amount Rounding Precision");
         if CommCalcLine_PT."Currency Code (Document)" <> '' then begin
             Currency_LT.Get(CommCalcLine_PT."Currency Code (Document)");
             Currency_LT.TestField("Amount Rounding Precision");
-
-            // beterna MTH 24.10.18...
             CommCalcLine_PT."Base Amount" := Round(CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)", Currency_LT."Amount Rounding Precision");
         end else
             CommCalcLine_PT."Base Amount" := Round(CommCalcLine_PT."Base Amount (LCY)", Currency_LT."Amount Rounding Precision");
         //statt:
         // end;
         // CommCalcLine_PT."Base Amount" := Round(CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
-        // ...beterna MTH 24.10.18
 
         //CommCalcLine_PT."Base Amount" := CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)";
-        // ...beterna MTH 02.05.18
 
         CommCalcLine_PT."Original Base Amount" := CommCalcLine_PT."Base Amount";
         CommCalcLine_PT."Original Base Amount (LCY)" := CommCalcLine_PT."Base Amount (LCY)";
@@ -216,19 +200,19 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                     CommissionEntry_LT.Get(CommCalcLine_LT."Commission Entry No.");
 
-                    CommCalcLine_LT.SetNoUpdateSumLine(true);  // beterna MTH 08.03.18
+                    CommCalcLine_LT.SetNoUpdateSumLine(true);
                     CalcCommissionFromCommEntry(CommissionEntry_LT, CommCalcLine_LT, DocAmtinclVAT_LCY_L, DocAmtLCY_L);
 
                     CommCalcLine_LT."Commission Allowed" := true;   // Im Projekt zu klären, ob es hier best. Bedingungen gelten sollen
                     CommCalcLine_LT.Modify();
 
-                    if CommCalcLine_LT."Commission Allowed" then begin  // beterna MTH 08.03.18
+                    if CommCalcLine_LT."Commission Allowed" then begin
                         SumCommLine_LT."Commission (Document)" += CommCalcLine_LT."Commission (Document)";
                         SumCommLine_LT."Commission (LCY)" += CommCalcLine_LT."Commission (LCY)";
                         SumCommLine_LT."Commission (Agent)" += CommCalcLine_LT."Commission (Agent)";
                         SumCommLine_LT."Base Amount" += CommCalcLine_LT."Base Amount";
                         SumCommLine_LT."Base Amount (LCY)" += CommCalcLine_LT."Base Amount (LCY)";
-                    end;  // beterna MTH 08.03.18
+                    end;
                     SumCommLine_LT."Original Base Amount" := SumCommLine_LT."Base Amount";
                     SumCommLine_LT."Original Base Amount (LCY)" := SumCommLine_LT."Base Amount (LCY)";
                     if SumCommLine_LT."Base Amount (LCY)" <> 0 then
@@ -237,8 +221,6 @@ codeunit 5079326 "BET FN Commission Mgt"
                         SumCommLine_LT."Commission %" := 0;
 
                 until CommCalcLine_LT.Next() = 0;
-
-                // beterna MTH 08.03.18 ...
                 CommCalcLine_LT.Reset();
                 CommCalcLine_LT.SetRange("Document No.", SumCommLine_LT."Document No.");
                 CommCalcLine_LT.SetRange("Attached to Sum Line No.", SumCommLine_LT."Line No.");
@@ -249,7 +231,6 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommCalcLine_LT.SetRange("Commission Allowed");
                 CommCalcLine_LT.SetRange("No Commission % found", false);
                 SumCommLine_LT."No Commission % found" := CommCalcLine_LT.IsEmpty();
-                // ...beterna MTH 08.03.18
 
                 SumCommLine_LT.Modify();
 
@@ -291,16 +272,14 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
     begin
         CommissionHeader_LT.Reset();
-        CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");    // beterna MTH 08.03.18
+        CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");
         CommissionHeader_LT.SetRange("Applies to Document Type", AppltoDocType_P);
         CommissionHeader_LT.SetRange("Applies to Document No.", DocNo_P);
         CommissionHeader_LT.SetRange(Status, CommissionHeader_LT.Status::"in Invoice/Credit Memo");
-        // beterna KWE 20.08.2019 ...
         //if not CommissionHeader_LT.IsEmpty() then begin
         //  CommissionHeader_LT.FindFirst();
         CommissionHeader_LT.LockTable();
         if CommissionHeader_LT.Find('-') then begin
-            // ... beterna KWE 20.08.2019
             CommissionHeader_LT.Status := CommissionHeader_LT.Status::closed;
             CommissionHeader_LT.Validate("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::" ");
             CommissionHeader_LT.Validate("Applies to Document No.", '');
@@ -321,7 +300,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         InvoiceAlreadyCapturedErr: Label 'The invoice "%1" is already captured in calculation document "%2".', Comment = '%1 %2';
         ReleaseInvoiceForCommissionQst: Label 'Do You really want to release invoice "%1" for commission?', Comment = '%1';
     begin
-        // beterna MTH 08.03.18
         if NoCommission_P then begin
             if not ConfirmManagement.GetResponse(StrSubstNo(BlockInvoiceForCommissionQst, SalesInvoiceHeader_PT."No."), false) then
                 exit;
@@ -365,7 +343,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
     begin
-        // beterna MTH 08.03.18
         case CommissionCalculationLine_PT."Source Document Type" of
             CommissionCalculationLine_PT."Source Document Type"::"Sales Invoice":
                 begin
@@ -400,7 +377,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         OnlyPaidDocumentsTxt: Label 'Only payed Documents';
         SelectPeriodErr: Label 'Please select a period';
     begin
-        // beterna MTH 08.03.18
         Agent_PT.SetRange("No Commission", false);
 
         if not ConfirmManagement.GetResponse(StrSubstNo(GenerateCommissionDocumentForAgentsQst, Agent_PT.Count()), true) then
@@ -469,7 +445,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLineCreatedMsg: Label 'Commission Line was created.';
         CreateManualCommissionLineQst: Label 'Do you want for the Agent (%1,%2) to create a manual commission line?\Continue.', Comment = '%1 %2';
     begin
-        //BEDAV SF 04.05.15
         Agent_LT.Reset();
         Agent_LT.SetFilter(Code, '<>%1', DocumentCommissionLine_PT."Agent No.");
 
@@ -506,7 +481,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             exit;
 
         CommissionHeader_LT.Reset();
-        CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");    // beterna MTH 08.03.18
+        CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");
         CommissionHeader_LT.SetRange("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::"Sales Credit Memo");
         CommissionHeader_LT.SetRange("Applies to Document No.", SalesHeader_PT."No.");
         CommissionHeader_LT.FindFirst();
@@ -544,7 +519,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             exit;
 
         CommissionHeader_LT.Reset();
-        CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");    // beterna MTH 08.03.18
+        CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");
         CommissionHeader_LT.SetFilter("Applies to Document Type", '%1|%2', CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice", CommissionHeader_LT."Applies to Document Type"::"Purchase Credit Memo");
         //CommissionHeader_LT.SetRange("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice");
         CommissionHeader_LT.SetRange("Applies to Document No.", PurchHeader_PT."No.");
@@ -585,7 +560,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             exit;
 
         // Create sales commission lines for sales line
-        DeleteSalesDocCommissionLines(SalesLine_PT);   // beterna MTH 08.03.18
+        DeleteSalesDocCommissionLines(SalesLine_PT);
 
         if (SalesLine_PT."BET FN Agent No" <> '') and (SalesLine_PT.Type = SalesLine_PT.Type::Item) and (SalesLine_PT."Line No." <> 0) then begin
             Agent_LT.Get(SalesLine_PT."BET FN Agent No");
@@ -642,7 +617,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocAmtinclVAT_L: Decimal;
     begin
         DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
+        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocCommissionLine_LT.SetRange(Type, DocCommissionLine_LT.Type::Sale);
         DocCommissionLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
@@ -679,16 +654,14 @@ codeunit 5079326 "BET FN Commission Mgt"
                     end;
 
                     DocCommissionLine_LT."Discount %" := SalesLine_LT."Line Discount %";
-                    if (1 - DocCommissionLine_LT."Discount %" / 100) <> 0 then begin  // BEDAV USC 05.05.14 Division durch 0 abfangen
+                    if (1 - DocCommissionLine_LT."Discount %" / 100) <> 0 then begin
                         DocCommissionLine_LT."Discount Amount" := (DocCommissionLine_LT.Amount / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
                         DocCommissionLine_LT."Discount Amount Including VAT" := (DocCommissionLine_LT."Amount Including VAT" / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
-                        // BEDAV USC 05.05.14...
                     end else begin
                         DocCommissionLine_LT."Discount Amount" := DocCommissionLine_LT.Amount;
                         ;
                         DocCommissionLine_LT."Discount Amount Including VAT" := DocCommissionLine_LT."Amount Including VAT";
                     end;
-                    // ...BEDAV USC 05.05.14
                     DocCommissionLine_LT."Currency Code" := SalesLine_LT."Currency Code";
                     DocCommissionLine_LT."Posting Date" := SalesHeader_PT."Posting Date";
 
@@ -739,7 +712,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
@@ -760,7 +733,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocCommissionLineArchiv_LT: Record "BET FN Document Comm Ln Arch";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
@@ -821,7 +794,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesLine_LT: Record "Sales Line";
     begin
         DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
+        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocCommissionLine_LT.SetRange(Type, DocCommissionLine_LT.Type::Sale);
         DocCommissionLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
@@ -860,10 +833,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
     begin
-        DeleteSalesDocCommissionLines(ToSalesLine_PT);    // beterna MTH 08.03.18
+        DeleteSalesDocCommissionLines(ToSalesLine_PT);
 
         DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
+        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocCommissionLine_LT.SetRange(Type, DocCommissionLine_LT.Type::Sale);
         DocCommissionLine_LT.SetRange("Document Type", FromSalesLine_PT."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", FromSalesLine_PT."Document No.");
@@ -890,10 +863,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
-        DeleteSalesDocCommissionLines(ToSalesLine_PT);    // beterna MTH 08.03.18
+        DeleteSalesDocCommissionLines(ToSalesLine_PT);
 
         PostedDocCommissionLine_LT.Reset();
-        PostedDocCommissionLine_LT.SetCurrentKey("Posted Document No.", "Posted Document Line No.", "Agent No.", Type);    // beterna MTH 08.03.18
+        PostedDocCommissionLine_LT.SetCurrentKey("Posted Document No.", "Posted Document Line No.", "Agent No.", Type);
         PostedDocCommissionLine_LT.SetRange(Type, PostedDocCommissionLine_LT.Type::Sale);
         PostedDocCommissionLine_LT.SetRange("Posted Document No.", FromDocNo_P);
         PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", FromLineNo_P);
@@ -917,7 +890,6 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
-        // BEDAV SF 20.03.15...
         // Prüfen, ob es eine geb. Rechnung in der Reklamation gibt, wenn ja, dann die Provision von der geb. Rechnung nehmen
         if SalesLine_PT."Document Type" <> SalesLine_PT."Document Type"::"Return Order" then
             exit;
@@ -927,17 +899,16 @@ codeunit 5079326 "BET FN Commission Mgt"
             exit;
 
         PostedDocCommissionLine_LT.Reset();
-        PostedDocCommissionLine_LT.SetCurrentKey("Posted Document No.", "Posted Document Line No.", "Agent No.", Type);    // beterna MTH 08.03.18
+        PostedDocCommissionLine_LT.SetCurrentKey("Posted Document No.", "Posted Document Line No.", "Agent No.", Type);
         PostedDocCommissionLine_LT.SetRange(Type, PostedDocCommissionLine_LT.Type::Sale);
         PostedDocCommissionLine_LT.SetRange("Posted Document No.", SalesLine_PT."BET FN Price From Sales Inv No");
         PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", SalesLine_PT."BET FN Pr Frm Sales Inv Ln No");
         PostedDocCommissionLine_LT.SetRange("Agent No.", DocumentCommissionLine_PT."Agent No.");
         if PostedDocCommissionLine_LT.FindFirst() then begin
             DocumentCommissionLine_PT."Commission %" := PostedDocCommissionLine_LT."Commission %";
-            DocumentCommissionLine_PT."Commission Code" := PostedDocCommissionLine_LT."Commission Code";    // beterna MTH 08.03.18
+            DocumentCommissionLine_PT."Commission Code" := PostedDocCommissionLine_LT."Commission Code";
             DocumentCommissionLine_PT."Commission From Posted Invoice" := true;
         end;
-        // ...BEDAV SF 20.03.15
     end;
 
     /// <summary>
@@ -950,7 +921,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         AgentsAssigned_LT: Record "BET FN Agents Assigned";
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
     begin
-        DeletePurchaseDocCommissionLines(PurchaseLine_PT);   // beterna MTH 08.03.18
+        DeletePurchaseDocCommissionLines(PurchaseLine_PT);
 
         if (PurchaseLine_PT."BET FN Agent No" <> '') and (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then begin
             Agent_LT.Get(PurchaseLine_PT."BET FN Agent No");
@@ -1002,7 +973,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocAmtinclVAT_L: Decimal;
     begin
         DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
+        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocCommissionLine_LT.SetRange(Type, DocCommissionLine_LT.Type::Purchase);
         DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader."No.");
@@ -1039,16 +1010,14 @@ codeunit 5079326 "BET FN Commission Mgt"
                     end;
 
                     DocCommissionLine_LT."Discount %" := PurchaseLine_LT."Line Discount %";
-                    if (1 - DocCommissionLine_LT."Discount %" / 100) <> 0 then begin  // BEDAV USC 05.05.14 Division durch 0 abfangen
+                    if (1 - DocCommissionLine_LT."Discount %" / 100) <> 0 then begin
                         DocCommissionLine_LT."Discount Amount" := (DocCommissionLine_LT.Amount / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
                         DocCommissionLine_LT."Discount Amount Including VAT" := (DocCommissionLine_LT."Amount Including VAT" / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
-                        // BEDAV USC 05.05.14...
                     end else begin
                         DocCommissionLine_LT."Discount Amount" := DocCommissionLine_LT.Amount;
                         ;
                         DocCommissionLine_LT."Discount Amount Including VAT" := DocCommissionLine_LT."Amount Including VAT";
                     end;
-                    // ...BEDAV USC 05.05.14
 
                     DocCommissionLine_LT."Currency Code" := PurchaseLine_LT."Currency Code";
                     DocCommissionLine_LT."Posting Date" := PurchaseHeader."Posting Date";
@@ -1072,7 +1041,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
         DocumentCommissionLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
@@ -1096,7 +1065,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
         DocumentCommissionLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
@@ -1117,7 +1086,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocCommissionLineArchiv_LT: Record "BET FN Document Comm Ln Arch";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
         DocumentCommissionLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
@@ -1142,7 +1111,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         PurchaseLine_LT: Record "Purchase Line";
     begin
         DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
+        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocCommissionLine_LT.SetRange(Type, DocCommissionLine_LT.Type::Purchase);
         DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader."No.");
@@ -1181,10 +1150,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
     begin
-        DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);   // beterna MTH 08.03.18
+        DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);
 
         DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
+        DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocCommissionLine_LT.SetRange(Type, DocCommissionLine_LT.Type::Purchase);
         DocCommissionLine_LT.SetRange("Document Type", FromPurchaseLine_PT."Document Type");
         DocCommissionLine_LT.SetRange("Document No.", FromPurchaseLine_PT."Document No.");
@@ -1211,10 +1180,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
-        DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);   // beterna MTH 08.03.18
+        DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);
 
         PostedDocCommissionLine_LT.Reset();
-        PostedDocCommissionLine_LT.SetCurrentKey("Posted Document No.", "Posted Document Line No.", "Agent No.", Type);    // beterna MTH 08.03.18
+        PostedDocCommissionLine_LT.SetCurrentKey("Posted Document No.", "Posted Document Line No.", "Agent No.", Type);
         PostedDocCommissionLine_LT.SetRange(Type, PostedDocCommissionLine_LT.Type::Purchase);
         PostedDocCommissionLine_LT.SetRange("Posted Document No.", FromDocNo_P);
         PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", FromLineNo_P);
@@ -1242,7 +1211,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
@@ -1259,7 +1228,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT."Bill-to Customer No." := SalesInvLine_PT."Bill-to Customer No.";
                 CommissionEntry_LT."Agent No." := DocumentCommissionLine_LT."Agent No.";
                 CommissionEntry_LT."Currency Code (Document)" := SalesInvLine_PT."BET FN Currency Code";
-                CommissionEntry_LT."Currency Factor (Document)" := SalesInvHeader_PT."Currency Factor";   // beterna MTH 02.05.18
+                CommissionEntry_LT."Currency Factor (Document)" := SalesInvHeader_PT."Currency Factor";
                 CommissionEntry_LT."Source Document No." := SalesInvLine_PT."Order No.";
                 CommissionEntry_LT."Source Order Date" := SalesInvLine_PT."BET FN Order Date";
                 CommissionEntry_LT."Shipment Date" := SalesInvLine_PT."Shipment Date";
@@ -1294,11 +1263,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
                 CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
-                // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
                 CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
-                // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := SalesInvLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := SalesInvLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := SalesInvLine_PT."BET FN Size Run";
@@ -1325,7 +1292,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
         DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
@@ -1347,7 +1314,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT."Posting Date" := SalesCrMemoLine_PT."Posting Date";
 
                 CommissionEntry_LT."Currency Code (Document)" := SalesCrMemoLine_PT."BET FN Currency Code";
-                CommissionEntry_LT."Currency Factor (Document)" := SalesCrMemoHeader_PT."Currency Factor";   // beterna MTH 02.05.18
+                CommissionEntry_LT."Currency Factor (Document)" := SalesCrMemoHeader_PT."Currency Factor";
 
                 CommissionEntry_LT.Amount := -SalesCrMemoLine_PT.Amount;
                 CommissionEntry_LT."Amount (LCY)" := -SalesCrMemoLine_PT.Amount /
@@ -1379,11 +1346,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
                 CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
-                // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
                 CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
-                // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := SalesCrMemoLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := SalesCrMemoLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := SalesCrMemoLine_PT."BET FN Size Run";
@@ -1410,7 +1375,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
         DocumentCommissionLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
@@ -1427,7 +1392,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 //CommissionEntry_LT."Bill-to Customer No." := PurchInvLine_PT."Bill-to Customer No.";
                 CommissionEntry_LT."Agent No." := DocumentCommissionLine_LT."Agent No.";
                 CommissionEntry_LT."Currency Code (Document)" := PurchInvHeader_PT."Currency Code";
-                CommissionEntry_LT."Currency Factor (Document)" := PurchInvHeader_PT."Currency Factor";   // beterna MTH 02.05.18
+                CommissionEntry_LT."Currency Factor (Document)" := PurchInvHeader_PT."Currency Factor";
 
                 CommissionEntry_LT."Source Document No." := PurchInvLine_PT."Order No.";
                 CommissionEntry_LT."Source Order Date" := PurchInvHeader_PT."Order Date";
@@ -1462,11 +1427,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
                 CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
-                // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
                 CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
-                // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := PurchInvLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := PurchInvLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := PurchInvLine_PT."BET FN Size Run";
@@ -1493,7 +1456,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
+        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
         DocumentCommissionLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
@@ -1516,7 +1479,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT."Posting Date" := PurchCrMemoLine_PT."Posting Date";
 
                 CommissionEntry_LT."Currency Code (Document)" := PurchCrMemoHdr_PT."Currency Code";
-                CommissionEntry_LT."Currency Factor (Document)" := PurchCrMemoHdr_PT."Currency Factor";   // beterna MTH 02.05.18
+                CommissionEntry_LT."Currency Factor (Document)" := PurchCrMemoHdr_PT."Currency Factor";
 
                 CommissionEntry_LT.Amount := -PurchCrMemoLine_PT.Amount;
                 CommissionEntry_LT."Amount (LCY)" := -PurchCrMemoLine_PT.Amount /
@@ -1546,11 +1509,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
                 CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
-                // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
                 CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
-                // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := PurchCrMemoLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := PurchCrMemoLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := PurchCrMemoLine_PT."BET FN Size Run";
@@ -1833,14 +1794,12 @@ codeunit 5079326 "BET FN Commission Mgt"
         Agent_LT.Get(CommissionHeader_PT."Agent No.");
         Agent_LT.TestField("Assigned No.");
         Agent_LT.TestField("G/L Account Commission");
-        Agent_LT.TestField("No Commission", false);  // beterna MTH 08.03.18
+        Agent_LT.TestField("No Commission", false);
 
         CommissionHeader_PT.TestField("Agent No.");
         CommissionHeader_PT.TestField("Personal Accounting", false);
-        // beterna MTH 08.03.18...
         if CommissionHeader_PT."Only Paid Documents" then
             CommissionHeader_PT.TestField("Payment Status", CommissionHeader_PT."Payment Status"::"full paid");
-        // ...beterna MTH 08.03.18
 
         case CommissionHeader_PT.Status of
             CommissionHeader_PT.Status::open:
@@ -1886,7 +1845,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CustLedgerEntry_LT: Record "Cust. Ledger Entry";
     begin
         CommissionLine_LT.Reset();
-        CommissionLine_LT.SetCurrentKey("Document No.", Indentation);    // beterna MTH 08.03.18
+        CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
         CommissionLine_LT.SetRange(Paid, false);
@@ -1920,9 +1879,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         until CommissionLine_LT.Next() = 0;
 
         CommissionLine_LT.Reset();
-        CommissionLine_LT.SetCurrentKey("Document No.", Indentation);    // beterna MTH 08.03.18
+        CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_PT."No.");
-        CommissionLine_LT.SetRange(Indentation, 0);    // beterna MTH 08.03.18
+        CommissionLine_LT.SetRange(Indentation, 0);
         CommissionLine_LT.SetRange(Paid, false);
         if CommissionLine_LT.IsEmpty() then
             CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"full paid"
@@ -1968,7 +1927,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
     begin
-        // beterna SKe 05.09.2019
         // copy commission lines for sales line to single instance codeunit with global buffer
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
@@ -1991,7 +1949,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
     begin
-        // beterna SKe 05.09.2019
         // rewrite commission lines for sales line from single instance codeunit with global buffer
         DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldSalesLine_PT);
         TempDocumentCommissionLine_LTT.Reset();
@@ -2013,7 +1970,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
     begin
-        // beterna SKe 06.02.2020
         // copy commission lines for Purchase line to single instance codeunit with global buffer
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
@@ -2036,7 +1992,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
     begin
-        // beterna SKe 06.02.2020
         // rewrite commission lines for purchase line from single instance codeunit with global buffer
         DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldPurchaseLine_PT);
         TempDocumentCommissionLine_LTT.Reset();

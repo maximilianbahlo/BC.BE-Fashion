@@ -4,17 +4,11 @@
 /// </summary>
 tableextension 5407681 "BET FN Pstd PhysInvtRecHdr Ext" extends "Pstd. Phys. Invt. Record Hdr"
 {
-    // BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 keine Änderungen
-    // beterna CLI 24.05.19 Upgrade BC140RTM
-    // beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD5138719 "Pstd. Phys. Invt. Rec. Hdr Fc." ausgelagert:
     //                                                 - FindFirstAllowedRec_FN
     //                                                 - FindNextAllowedRec_FN
     //                                                 - ErrorIfUserIsNotWhseEmployee_FN
     //                                                 - OnBeforeErrorIfUserIsNotWhseEmployee_FN
-    // beterna KWE 09.12.2019 - Added OnDelete and OnModify Trigger
 
     fields
     {

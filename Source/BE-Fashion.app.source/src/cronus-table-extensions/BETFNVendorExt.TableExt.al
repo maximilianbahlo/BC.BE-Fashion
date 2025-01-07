@@ -32,10 +32,8 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             ToolTip = 'Specifies if a unified vendor colour list is used.';
             trigger OnValidate()
             begin
-                // BEDAV USC 16.10.15..
                 if "BET FN Unified Vend Colour Lt" then
                     "BET FN Use Vendor Colours" := true;
-                // ..BEDAV USC 16.10.15
             end;
         }
         field(5079202; "BET FN Def Condition"; Code[10])
@@ -140,7 +138,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             var
                 ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
             begin
-                ConsignmentMgt_LC.UpateItemsAssignedConsignment(Rec, true);    // Fashion [edi] BEDAV CZ 12.02.16
+                ConsignmentMgt_LC.UpateItemsAssignedConsignment(Rec, true);
                 if ("BET FN Retail Consignment Type" <> Enum::"BET FN Retail Consignment Type"::" ") then
                     TestField("BET FN EDI Partner Code");
             end;
@@ -173,7 +171,6 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             var
                 ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
             begin
-                // Fashion [edi] BEDAV CZ 12.02.16
                 ConsignmentMgt_LC.CheckVendorConsignmentVendor("No.", true);
             end;
         }

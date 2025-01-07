@@ -13,9 +13,7 @@ codeunit 5232554 "BET FN Customer Functions"
         Customer_LT: Record Customer;
         CannotDeleteBecauseOutstandingSalesErr: Label 'You cannot delete %1 %2 because there is at least one outstanding Sales %3 for this customer.', Comment = '%1 %2 %3';
     begin
-        // beterna KWE 16.08.2019
         // Übernommen aus TAB18 OnDelete().
-        // Orig: Fashion BEDAV SF 14.03.16
         // Check Customer hierarchy
         Customer_LT.Reset();
         Customer_LT.SetCurrentKey("BET FN Head Establishment No", "BET FN Organization Unit No");

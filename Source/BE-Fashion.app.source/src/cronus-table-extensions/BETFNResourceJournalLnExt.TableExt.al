@@ -4,8 +4,6 @@
 /// </summary>
 tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Line"
 {
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 08.10.2018 #1200 Feld 5079201 Total Price Gross: Korrektur Ermittlung Steuer
 
     fields
     {
@@ -30,11 +28,9 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
                 "BET FN Unit Price Gross" := Round("BET FN Total Price Gross" / Quantity, GLSetup_GT."Unit-Amount Rounding Precision");
 
                 Res_LT.Get("Resource No.");
-                // beterna CLI 08.10.18 ...
                 // statt:  VATPostingSetup_LT.Get(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
                 TestField("BET FN VAT Bus Posting Gr Pr");
                 VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", Res_LT."VAT Prod. Posting Group");
-                // ... beterna CLI 08.10.18
                 "Unit Price" := Round("BET FN Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup_GT."Unit-Amount Rounding Precision");
                 "Total Price" := Round("BET FN Total Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100), GLSetup_GT."Unit-Amount Rounding Precision");
             end;

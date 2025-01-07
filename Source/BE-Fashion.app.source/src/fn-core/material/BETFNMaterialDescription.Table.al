@@ -4,8 +4,6 @@
 /// </summary>
 table 5138703 "BET FN Material Description"
 {
-    // BEDAV USC 06.06.13 bei Feld Type den Optionwert Techn.Feature entfernt
-    // BEDAV THK 10.05.16 - Feld 1: Schreibfehler in Caption korrigiert
 
     Caption = 'Material Description';
     DataClassification = CustomerContent;

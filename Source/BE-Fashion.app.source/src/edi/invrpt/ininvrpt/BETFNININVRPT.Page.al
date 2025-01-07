@@ -4,9 +4,6 @@
 /// </summary>
 page 5079472 "BET FN IN INVRPT"
 {
-    // BEDAV BL 17.01.2017 : "Bill-to Address Code" gelöscht, nicht mehr verwendet (#815)
-    // BEDAV BL 01.02.2017 : Layout angleichen
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN INVRPT';
     DelayedInsert = true;

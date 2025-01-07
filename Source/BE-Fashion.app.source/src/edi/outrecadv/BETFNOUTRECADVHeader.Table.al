@@ -4,8 +4,6 @@
 /// </summary>
 table 5232662 "BET FN OUT RECADV Header"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'OUT RECADV Header';
     DrillDownPageId = "BET FN OUT RECADV List";

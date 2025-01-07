@@ -4,7 +4,6 @@
 /// </summary>
 page 5232540 "BET FN Sales Order Stats Fltr"
 {
-    // beterna CLI 06.09.19 #1338 Filter CancelReasonFilter_G angepasst
 
     ApplicationArea = All;
     Caption = 'Order Statistic Filter';
@@ -242,11 +241,8 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                                 CancelReasonFilter_G := CancelReason_LT.Code
                             else
                                 CancelReasonFilter_G := CopyStr(CancelReasonFilter_G + '|' + CancelReason_LT.Code, 1, MaxStrLen(CancelReasonFilter_G));
-
-                        // beterna CLI 06.09.19... #1338
                         // SetFilter("Order Type (var.) Filter",CancelReasonFilter_G);
                         Rec.SetFilter("Cancel Reason Filter", CancelReasonFilter_G);
-                        // ...beterna CLI 06.09.19
                     end;
 
                     trigger OnValidate()

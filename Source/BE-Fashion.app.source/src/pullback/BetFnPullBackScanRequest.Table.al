@@ -172,8 +172,6 @@ table 5594104 "BET FN Pull Back Scan Request"
                 BETFNPullBackMgt.CheckPartlyPostingAllowed(Rec);
             end;
         }
-
-        // beterna CLI 10.11.21 Tabelle nicht vorhanden...
         // field(62700; Description; Text[30])
         // {
         //     CalcFormula = lookup (Table61330.Field5 where(Field1 = field("Document No.")));
@@ -186,7 +184,6 @@ table 5594104 "BET FN Pull Back Scan Request"
         //                 NLD = 'Omschrijving';
         //     FieldClass = FlowField;
         // }
-        // ...beterna CLI 10.11.21
     }
 
     keys

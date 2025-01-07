@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5232600 "BET FN Advanced Text Mgt"
 {
-    // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
-    // BEDAV DAN 22.11.16 In Funktion IsAdvancedTextInFilter die Filter der Einkaufsdokumente passend gesetzt
 
     var
         OptionValueCaption_G: array[4] of Text;
@@ -378,7 +376,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
 
         exit(BETFNAdvancedTextMgtHdrParamT.FindSet(false));
-        //...Quelltexte abfiltern
     end;
 
     /// <summary>
@@ -672,7 +669,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         RecordRef: RecordRef;
     begin
-        // beterna SKe 16.09.2019
         // Sales Line Adv Text Mgt insert
         RecordRef.GetTable(SalesLineParam);
         BETFNAdvancedTextMgt.TraceRecordInsert(RecordRef, true, SalesLineParam.FieldNo("No."));
@@ -687,7 +683,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         RecordRef: RecordRef;
     begin
-        // beterna SKe 16.09.2019
         // Sales Line Adv Text Mgt delete
         RecordRef.GetTable(SalesLineParam);
         BETFNAdvancedTextMgt.TraceRecordDelete(RecordRef);
@@ -705,7 +700,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         RecordRef: RecordRef;
         xRecordRef: RecordRef;
     begin
-        // beterna SKe 17.09.2019
         // Sales Line Adv Text Mgt "Type"/"No." OnValidate()
         //SalesLineParam.FieldNo(Type)
         if SalesLineParam."Line No." <> 0 then begin
@@ -731,7 +725,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         RecordRef: RecordRef;
     begin
-        // beterna SKe 30.09.2019
         // Purchase Line Adv Text Mgt insert
         RecordRef.GetTable(PurchaseLineParam);
         BETFNAdvancedTextMgt.TraceRecordInsert(RecordRef, true, PurchaseLineParam.FieldNo("No."));
@@ -746,7 +739,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         RecordRef: RecordRef;
     begin
-        // beterna SKe 30.09.2019
         // Purchase Line Adv Text Mgt delete
         RecordRef.GetTable(PurchaseLineParam);
         BETFNAdvancedTextMgt.TraceRecordDelete(RecordRef);
@@ -764,7 +756,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         RecordRef: RecordRef;
         xRecordRef: RecordRef;
     begin
-        // beterna SKe 30.09.2019
         // Purchase Line Adv Text Mgt "Type"/"No." OnValidate()
         if PurchaseLineParam."Line No." <> 0 then begin
             RecordRef.GetTable(PurchaseLineParam);

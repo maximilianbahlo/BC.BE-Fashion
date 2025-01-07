@@ -4,8 +4,6 @@
 /// </summary>
 table 5138697 "BET FN Admeasurement Template"
 {
-    // BEDAV USC 30.08.13 Feld 50000 Picture angelegt, wird nur für Bildanzeige aus Attachements genutzt
-    // beterna FD 23.06.17  - Erneuerung Größenspeicherung, falls Änderung von Größengängen eintritt
     //                      - ermöglicht das gezielte Erstellen von Maßtabellen mit den verwendeten Größen des Artikels
 
     Caption = 'Admeasurement Template';
@@ -35,7 +33,7 @@ table 5138697 "BET FN Admeasurement Template"
             trigger OnValidate()
             begin
                 CheckGradinReferenceSize(Rec);
-                CreateSizeLine(Rec);  // beterna FD 23.06.17
+                CreateSizeLine(Rec);
                 ClearLines(Rec);
             end;
         }
@@ -46,7 +44,7 @@ table 5138697 "BET FN Admeasurement Template"
             ToolTip = 'Specifies the Gradin Reference Size.';
             trigger OnValidate()
             begin
-                CreateSizeLine(Rec);  // beterna FD 23.06.17
+                CreateSizeLine(Rec);
                 ClearLines(Rec);
             end;
         }
@@ -109,7 +107,7 @@ table 5138697 "BET FN Admeasurement Template"
             exit;
         BETFNAdmeasurementTmpltLn.Reset();
         BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementTemplate."Template Name");
-        BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Admeasurement);  // beterna FD 23.06.17
+        BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Admeasurement);
         if BETFNAdmeasurementTmpltLn.Find('-') then begin
             if not ConfirmManagement.GetResponse(RemoveAllValuesQst, false) then
                 Error(CancelledByUserRequestErr);
@@ -141,7 +139,6 @@ table 5138697 "BET FN Admeasurement Template"
         i: Integer;
         NextLineNo: Integer;
     begin
-        // beterna FD 23.06.17
         BETFNAdmeasurementTemplate.TestField("Gradin Size Run");
 
         BETFNAdmeasurementTmpltLn.Reset();

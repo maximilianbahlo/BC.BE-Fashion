@@ -5,7 +5,6 @@
 tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse. Activity Hdr."
 {
     // Fashion WHS
-    // Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
 
     fields
     {

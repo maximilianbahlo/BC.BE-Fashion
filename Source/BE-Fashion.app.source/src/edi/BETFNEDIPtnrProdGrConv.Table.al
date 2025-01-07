@@ -4,7 +4,6 @@
 /// </summary>
 table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
 {
-    // BEDAV BL 10.03.2016 : erstellt
 
     Caption = 'EDI Product Group Conversion';
     DrillDownPageId = "BET FN EDI Ptnr Prod Gr Convs";

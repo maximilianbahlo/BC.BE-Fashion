@@ -4,7 +4,6 @@
 /// </summary>
 table 5407840 "BET FN External Link"
 {
-    // beterna GVO 09.11.2018 - Anlage Objekt
 
     Caption = 'External Link';
     LookupPageId = "BET FN External Links";

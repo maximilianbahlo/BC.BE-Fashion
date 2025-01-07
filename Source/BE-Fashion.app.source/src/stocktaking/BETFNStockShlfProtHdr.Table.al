@@ -5,7 +5,6 @@
 /// </summary>
 table 5079285 "BET FN Stock Shlf Prot Hdr"
 {
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 7 No. Series
 
     Caption = 'Stockt. Shelf Protocol Header';
     LookupPageId = "BET FN Stock Shlf Prot Hdr Lt";

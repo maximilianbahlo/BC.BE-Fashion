@@ -4,7 +4,6 @@
 /// </summary>
 table 5407702 "BET FN GLN Participants"
 {
-    // BEDAV BL 27.05.2016 : keine EDI Adresse mehr in Source Type
 
     Caption = 'GLN Participants';
     DrillDownPageId = "BET FN GLN Participants";

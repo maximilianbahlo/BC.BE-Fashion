@@ -2,9 +2,6 @@ query 5594138 "BET FN EDS Sales Orders"
 {
     // version FN,EDS
 
-    // beterna MM FD 16.09.2020  - Übernahme aus AS
-    // beterna MM DP 15.06.2021  - #1392 Hauptwarengruppe ergänzt
-
     elements
     {
         dataitem(Sales_Line; "Sales Line")

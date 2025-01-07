@@ -4,9 +4,7 @@
 /// </summary>
 table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
 {
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
     //                      - Texteditor
-    // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Admeas. Prod. Development Text';
     DataClassification = CustomerContent;
@@ -74,7 +72,6 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
         BETFNBigTextDialog: Page "BET FN BigText Dialog";
         LineDistance: Integer;
     begin
-        // beterna FD 21.06.17
         LineDistance := 10000;
 
         TempCommentLine.Reset();

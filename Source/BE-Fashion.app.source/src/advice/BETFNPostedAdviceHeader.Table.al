@@ -4,11 +4,6 @@
 /// </summary>
 table 5079419 "BET FN Posted Advice Header"
 {
-    // BEDAV LT 14.08.15 Field 48 u. 61710
-    // BEDAV FD 15.03.16 Ergänzung Importdaten um Containertyp, Transportart und Transportreferenz (Schiffsname, Flugnummer, etc.)
-    // BEDAV DP 17.03.16 - Captions angepasst
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series, Feld 71 Shipping No. Series
 
     Caption = 'Posted Advice Header';
     DrillDownPageId = "BET FN Posted Advice List";

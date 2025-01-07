@@ -4,7 +4,6 @@
 /// </summary>
 page 5407530 "BET FN Get Purchase Ret Shpts"
 {
-    // Fashion BEDAV USC 28.01.2015 aus Olymp übernommen
 
     ApplicationArea = All;
     UsageCategory = Lists;

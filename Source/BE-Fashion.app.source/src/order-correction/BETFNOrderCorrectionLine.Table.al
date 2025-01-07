@@ -80,7 +80,7 @@ table 5079262 "BET FN Order Correction Line"
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo(Colour));
-                Validate("Substitute Colour", '');   //beterna MTH 06.08.18
+                Validate("Substitute Colour", '');
             end;
         }
         field(13; "Size Run"; Code[10])
@@ -91,7 +91,7 @@ table 5079262 "BET FN Order Correction Line"
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Size Run"));
-                Validate("Substitute Size Run", '');   //beterna MTH 06.08.18
+                Validate("Substitute Size Run", '');
             end;
         }
         field(14; Size; Code[10])
@@ -102,7 +102,7 @@ table 5079262 "BET FN Order Correction Line"
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo(Size));
-                Validate("Substitute Size", '');   //beterna MTH 06.08.18
+                Validate("Substitute Size", '');
             end;
         }
         field(15; "Variant Code"; Code[10])
@@ -454,12 +454,9 @@ table 5079262 "BET FN Order Correction Line"
     begin
         if "Substitute Item No." = '' then
             exit;
-
-        //beterna MTH 24.09.18...
         CalledBySubstitute_P := (CalledByFieldNo_P = FieldNo("Substitute Size Run")) or
                                 (CalledByFieldNo_P = FieldNo("Substitute Size")) or
                                 (CalledByFieldNo_P = FieldNo("Substitute Colour"));
-        //...beterna CB MTH 24.09.18
 
         case true of
             CalledByFieldNo_P in [FieldNo("Substitute Variant Code")]:
@@ -485,8 +482,6 @@ table 5079262 "BET FN Order Correction Line"
                     if ("Substitute Colour" = '') or ("Substitute Size Run" = '') or ("Substitute Size" = '') then begin
                         if "Substitute Variant Code" <> '' then
                             "Substitute Variant Code" := '';
-
-                        //beterna MTH 06.08.18...
                         if not CalledBySubstitute_P then
                             if Colour <> '' then
                                 if ColoursAssigned_LT.Get("Substitute Item No.", Colour) then
@@ -507,7 +502,6 @@ table 5079262 "BET FN Order Correction Line"
                             if ItemVariant_LT.FindFirst() then
                                 Validate("Substitute Size", ItemVariant_LT."BET FN Size");
                         end;
-                        //...beterna MTH 06.08.18
                     end;
                     if ("Substitute Size Run" <> '') and ("Substitute Size" <> '') and ("Substitute Colour" <> '') then begin
                         GetItemVariant(ItemVariant_LT, "Substitute Item No.", "Substitute Size Run", "Substitute Size", "Substitute Colour", true);

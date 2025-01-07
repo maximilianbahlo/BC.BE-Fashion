@@ -4,8 +4,6 @@
 /// </summary>
 page 5407510 "BET FN Scanpage Return Scng"
 {
-    // beterna MTH 07.03.17 Anp. Caption + AddIn
-    // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
 
     ApplicationArea = All;
     UsageCategory = Tasks;
@@ -940,10 +938,8 @@ page 5407510 "BET FN Scanpage Return Scng"
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
     begin
         case Step_P of
-            //BEDAV bf LT 10.08.15...
             0:  //Paket
                 PackageHeader_LT.Get(Input_P);
-            //...BEDAV bf LT 10.08.15
             1: // Warenausgang
                 begin
                     WarehouseShipmentHeader_LT.Get(Input_P);
@@ -1140,8 +1136,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         Hint_G := '';
         if Input_G = '' then
             exit;
-
-        //BEDAV bf LT 10.08.15...
         if StrLen(Input_G) <= MaxStrLen(PackageHeader_GT."No.") then
             if PackageHeader_GT.Get(Input_G) then begin
                 PackageHeader_GT.CalcFields(Quantity);
@@ -1157,7 +1151,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     ClearValues(0);
                 exit;
             end;
-        //...BEDAV bf LT 10.08.15
 
         if StrLen(Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
             if WarehouseShipmentHeader_LT.Get(Input_G) then begin                // whse. shipment

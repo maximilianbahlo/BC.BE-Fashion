@@ -8,11 +8,6 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
     // Fashion [consignment]
     // Fashion WHS
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 21.11.17 keine Änderungen
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna KWE 20.08.2019 - Globale Textkonstanten entfernt + CaptionClass angepasst
 
     fields
     {

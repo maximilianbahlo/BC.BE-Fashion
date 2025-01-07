@@ -5,10 +5,6 @@
 table 5079327 "BET FN Commission Calcu Hdr"
 {
     // [commission]
-    // BEDAV SF 22.04.15 new fields 20..23
-    // beterna MTH 07.03.18 div. Optimierungen
-    // beterna CLI 11.03.19 Code-Isolierung: Varibale in Trigger "Calculation Period - OnValidate" angepasst (COD41 -> COD5079428)
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
 
     Caption = 'Commission Calculation Header';
     DrillDownPageId = "BET FN Commission Calcu Lt";
@@ -71,10 +67,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
 
                 if "Agent No." <> '' then begin
                     Agent_LT.Get("Agent No.");
-                    // beterna MTH 07.03.18...
                     Agent_LT.TestField("No Commission", false);
                     "Only Paid Documents" := Agent_LT."Only Paid Documents";
-                    // ...beterna MTH 07.03.18
                     "Personal Accounting" := Agent_LT."Personal Accounting";
 
                     case Agent_LT."Accounting Type" of

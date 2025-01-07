@@ -4,8 +4,6 @@
 /// </summary>
 page 5232616 "BET FN EDI Retail Activities"
 {
-    // BEDAV USC 19.07.13 OnOpenPage-Trigger
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
 
     Caption = 'EDI Retail Activities';
     PageType = CardPart;

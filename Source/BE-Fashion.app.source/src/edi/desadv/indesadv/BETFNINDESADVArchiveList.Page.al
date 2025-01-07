@@ -4,8 +4,6 @@
 /// </summary>
 page 5079433 "BET FN IN DESADV Archive List"
 {
-    // BEDAV BL 27.05.2016 : Aktion "öffne geb. Belege" angepasst
-    // BEDAV BL 02.02.2017 : Layout
 
     ApplicationArea = All;
     Caption = 'IN DESADV Archives';
@@ -144,10 +142,9 @@ page 5079433 "BET FN IN DESADV Archive List"
                 var
                     PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
                 begin
-                    // BEDAV OL CZ 14.11.14
                     PostedWhseReceiptHeader_LT.Reset();
-                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SetRange("Created from IN DESADV",true); //BEDAV BL 27.05.2016
-                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No."); //statt: SetRange("IN DESADV No.","No."); //BEDAV BL 27.05.2016
+                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
+                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No.");
                     if not PostedWhseReceiptHeader_LT.IsEmpty() then
                         Page.Run(0, PostedWhseReceiptHeader_LT);
                 end;

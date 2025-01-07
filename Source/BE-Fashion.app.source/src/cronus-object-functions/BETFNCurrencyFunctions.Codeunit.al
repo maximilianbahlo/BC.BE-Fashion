@@ -15,9 +15,7 @@ codeunit 5138711 "BET FN Currency Functions"
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         IsCompanyCurrencyErr: Label '%1 is company currency.', Comment = '%1';
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB4
-        // Fashion BEDAV LT 20.04.15
         if GeneralLedgerSetup_LT.Get() then
             if GeneralLedgerSetup_LT."LCY Code" <> '' then
                 if GeneralLedgerSetup_LT."LCY Code" = Currency_PT.Code then
@@ -34,7 +32,6 @@ codeunit 5138711 "BET FN Currency Functions"
         Currency_LT: Record Currency;
         AlreadyInUseForErr: Label '%1 %2 is already in use for %3 %4.', Comment = '%1 %2 %3 %4';
     begin
-        // beterna KWE 07.08.2019
         // Übernommen aus TAB4 ISO Code - OnValidate()
         if Currency_PT."ISO Code" <> '' then begin
             Currency_LT.Reset();

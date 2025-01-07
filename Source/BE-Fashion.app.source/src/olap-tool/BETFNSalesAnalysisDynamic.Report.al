@@ -4,10 +4,6 @@
 /// </summary>
 report 5407611 "BET FN Sales Analysis Dynamic"
 {
-    // FN CLI 18.01.15 RDLC-Layout angepasst
-    // FN CLI 19.01.16 Umstellung auf SQL-Verbindung mit ODBC
-    // FN CLI 20.01.16 Ausführungsmodus geändert
-    // FN CLI 26.01.16 Detailfilter geändert
 
     ApplicationArea = All;
     UsageCategory = Administration;

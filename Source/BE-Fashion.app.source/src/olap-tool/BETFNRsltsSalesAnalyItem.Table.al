@@ -4,8 +4,6 @@
 /// </summary>
 table 5407613 "BET FN Rslts Sales Analy Item"
 {
-    // BEDAV CLI 18.08.15 Felder 114, 115, 214, 215 hinzugefügt
-    // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Results Sales Analysis Artikel';
     DataClassification = CustomerContent;

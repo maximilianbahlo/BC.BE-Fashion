@@ -7,9 +7,6 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
 
     // Fashion WHS
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV YB 25.11.16 Schlüssel (Location Code,Bin Code,Item No.,Variant Code,Open) angelegt.  (Ticket ID -756)
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     fields
     {

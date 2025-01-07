@@ -4,10 +4,6 @@
 /// </summary>
 page 5232592 "BET FN BigText Dialog"
 {
-    // beterna KWE 09.04.19 - Code-Isolierung: Globale Variable DotNetSpeechFunctions entfernt
-    // beterna KWE 10.04.19 - Code-Isolierung: NavIcon Referenzen entfernt
-    // beterna KWE 06.06.19 - Code-Isolierung: WsTextTranslation entfernt
-    // beterna KWE 11.07.19 - .NET Funktionalitäten entfernt (geringerer Funktionsumfang bis AL-Konvertierung)
 
     ApplicationArea = All;
     UsageCategory = None;

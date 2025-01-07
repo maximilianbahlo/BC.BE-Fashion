@@ -4,8 +4,6 @@
 /// </summary>
 pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 {
-    // beterna SKe 27.02.2020 AttachmentPreviewPart mit ItemPicturePart ersetzt. Client crashed sonst in BC15.
-    // beterna JZW 06.09.2021 Field Lead Time Calculation add after expected receipt date wegen WI#1884
 
     layout
     {
@@ -558,11 +556,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // beterna MTH 16.08.18...
                     Clear(PurchaseComponentMgt_LC);
                     PurchaseComponentMgt_LC.GetComponentProvidings(Rec);
-                    // ...beterna MTH 16.08.18
                 end;
             }
         }
@@ -637,8 +632,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // beterna THK 17.04.20
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromPurchaseOrder(Rec, false, false, false, true);
                 end;
             }
@@ -656,8 +649,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // BEDAV CZ 10.03.16
                     EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                 end;
             }
@@ -741,13 +732,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // Fashion BEDAV YB 29.11.16 ...
                     if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
                     KeepInStockMgt_LC.CreateKeepInStockQtyFromPurchOrder(Rec, true);
-                    // ... Fashion BEDAV YB 29.11.16
                 end;
             }
             action("BET FN Update Bom List")
@@ -801,7 +789,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     // [licensing]
                     CheckLicence();
 
-                    DocumentPrintFunctions_LC.EmailPurchOrderDirectly(Rec);  // beterna CLI 10.05.19
+                    DocumentPrintFunctions_LC.EmailPurchOrderDirectly(Rec);
                 end;
             }
         }
@@ -826,8 +814,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                     if Rec."BET FN Direct Order" then
                         Error(DirectOrderCannotDistributeErr, Rec."No.");
-
-                    // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
                     Clear(ItemDistributionMgt_LC);
                     ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
                     Commit();
@@ -904,7 +890,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.PurchLines.Page.BETFNSetVendorColourVisible(Rec."Buy-from Vendor No.");  // BEDAV USC 05.11.15
+        CurrPage.PurchLines.Page.BETFNSetVendorColourVisible(Rec."Buy-from Vendor No.");
         CurrPage."BET FN ICDS Factbox".Page.SetSourceRecord(Rec);
     end;
 
@@ -914,13 +900,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         ShowAllColours_G := true;
-
-        // beterna MTH 25.07.18...
         if not ProvidingSetup_LT.Get() then
             Clear(ProvidingSetup_LT);
 
         ProductionSubVisibile_G := ProvidingSetup_LT."Component Providing active";
-        // ...beterna MTH 25.07.18
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date";

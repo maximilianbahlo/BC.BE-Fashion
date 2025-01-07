@@ -4,9 +4,6 @@
 /// </summary>
 page 5407781 "BET FN IN INVRPT Archive Subp"
 {
-    // BEDAV OL CZ 05.01.14 "Whse. Rcpt. Qty." hinzugefügt
-    // BEDAV BL 01.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN INVRPT Archive Subform';
     DeleteAllowed = false;

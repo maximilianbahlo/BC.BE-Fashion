@@ -452,8 +452,6 @@ page 5138634 "BET FN OTB Statistic"
                 TempOTBStatLine_GTT."Limit Act. Purchase" := PlanStat_LT."FSE Purchase Value (Cost)" + PlanStat_LT."Outst. Amount Net Purch. Order";
                 TempOTBStatLine_GTT."Limit Act. Quantity" := PlanStat_LT."FSE Purchase Quantity" + PlanStat_LT."Outst. Qty. in Purch. Order";
                 TempOTBStatLine_GTT."Limit Act. Sale" := PlanStat_LT."FSE Purchase Value" + PlanStat_LT."Outst. Gross Sales Amt. (LCY)";
-
-                //### BEDAV ASH 160127 : deaktiviert
                 /*
                 //### die aktuelle Order muß aus dem Ist-Limit noch rausgerechnet werden:
                 if PlanStat_LT.GetFilter(DateFilter) <> '' then begin
@@ -472,9 +470,6 @@ page 5138634 "BET FN OTB Statistic"
                                                              TempOTBStatLine_GTT."Limit Act. Purchase" * 100
                 else
                     TempOTBStatLine_GTT."Limit Act. Calc." := 0;
-
-
-                //### BEDAV ASH 160127... :
                 if PurchHeader_PT.Status = PurchHeader_PT.Status::Open then begin
                     TempOTBStatLine_GTT."Limit Rest Purchase" := TempOTBStatLine_GTT."Limit Plan Purchase" - TempOTBStatLine_GTT."Limit Act. Purchase" - TempOTBStatLine_GTT."This Order Purchase";
                     TempOTBStatLine_GTT."Limit Rest Quantity" := TempOTBStatLine_GTT."Limit Plan Quantity" - TempOTBStatLine_GTT."Limit Act. Quantity" - TempOTBStatLine_GTT."This Order Quantity";
@@ -484,7 +479,6 @@ page 5138634 "BET FN OTB Statistic"
                     TempOTBStatLine_GTT."Limit Rest Quantity" := TempOTBStatLine_GTT."Limit Plan Quantity" - TempOTBStatLine_GTT."Limit Act. Quantity";
                     TempOTBStatLine_GTT."Limit Rest Sale" := TempOTBStatLine_GTT."Limit Plan Sale" - TempOTBStatLine_GTT."Limit Act. Sale";
                 end;
-                //### ...BEDAV ASH 160127
 
 
 

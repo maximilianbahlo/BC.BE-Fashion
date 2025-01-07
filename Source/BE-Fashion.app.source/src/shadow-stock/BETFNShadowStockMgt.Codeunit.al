@@ -1,5 +1,4 @@
 /// <summary>
-/// beterna FD 27.01.2022  - #16973 Schattenbestände
 /// Modules: [shadow-stock]
 /// </summary>
 codeunit 5079384 "BET FN Shadow Stock Mgt."

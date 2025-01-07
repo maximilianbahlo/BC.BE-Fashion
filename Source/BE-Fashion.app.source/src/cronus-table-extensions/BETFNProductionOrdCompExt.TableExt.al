@@ -4,12 +4,9 @@
 /// </summary>
 tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Component"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen in COD5138726 "Prod. Order Component Function" ausgelagert, Funktionsaufrufe angepasst:
     //                                                 - GetVariant_FN
     //                                                 - GetEANValues_FN
     //                                                 - GetItem_FN
-    // beterna KWE 19.08.2019 - Variant Code - OnValidate() in COD5232648 ausgelagert
 
     fields
     {

@@ -4,11 +4,6 @@
 /// </summary>
 codeunit 5079251 "BET FN Posting Price Mgt"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV USC 26.06.13 No. des gebuchten Belegs wird als Belegnr. in Posten geschrieben
-    // BEDAV THK 27.03.14 - keine Nachrichten/Dialoge in Batchverarbeitungen
-    // beterna KWE 09.12.2019 - Fashion Publisher added
 
     TableNo = "BET FN Price Mgt Header";
 

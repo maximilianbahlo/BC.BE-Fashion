@@ -4,7 +4,6 @@
 /// </summary>
 report 5407615 "BET FN Sales Order Analysis"
 {
-    // FN CLI 23.02.16 Objekt erstellt
 
     ApplicationArea = All;
     UsageCategory = Administration;

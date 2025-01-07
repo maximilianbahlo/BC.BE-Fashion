@@ -4,8 +4,6 @@
 /// </summary>
 table 5138670 "BET FN Calcu BOM"
 {
-    // BEDAV USC 22.07.15 Description: Text30 => Text50
-    // beterna CLI 09.12.2018 - Feld 31 Product Group Code im Zuge Upgrade auf BC130 gelöscht
 
     Caption = 'Calculation BOM';
     DataClassification = CustomerContent;

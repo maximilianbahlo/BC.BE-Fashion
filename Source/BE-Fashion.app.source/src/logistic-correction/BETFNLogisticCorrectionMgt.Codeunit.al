@@ -133,12 +133,10 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         if Confirm_P then
             if not ConfirmManagement.GetResponse(StrSubstNo(PasteToTransferOrderQst, LogisticCorrectionHeader_PT."Location Code"), true) then
                 Error(CancelledByUserErr);
-        // beterna CLI 20.05.20 #1238...
         // statt:
         // InventoryPerLocation_LQ.SetRange(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
         InventoryPerLocation_LQ.SetRange(LocationCode, LogisticCorrectionHeader_PT."Location Code");
         InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-        // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;
 
@@ -171,7 +169,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
     procedure CreateLogisticCorrectionHeader(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LocationCode_P: Code[10]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; PostingDate_P: Date; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20])
     begin
-        // beterna THK 05.05.20
         LogisticCorrectionHeader_PT.Reset();
         Clear(LogisticCorrectionHeader_PT);
         LogisticCorrectionHeader_PT.Init();
@@ -195,7 +192,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
     procedure CreateLogisticCorrectionLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var NextLineNo_P: Integer; LocationCode_P: Code[10]; BinCode_P: Code[20]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     begin
-        // beterna THK 05.05.20
         LogisticCorrectionLine_PT.Reset();
         Clear(LogisticCorrectionLine_PT);
         LogisticCorrectionLine_PT.Init();

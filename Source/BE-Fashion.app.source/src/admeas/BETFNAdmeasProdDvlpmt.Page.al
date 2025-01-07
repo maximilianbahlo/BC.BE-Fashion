@@ -4,9 +4,6 @@
 /// </summary>
 page 5138695 "BET FN Admeas Prod Dvlpmt"
 {
-    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
-    // beterna FD 21.06.17  - #859 Primärschlüssel
-    // beterna FD 22.06.17  - #859 Nicht verwendete Funktionen entfernt (Werte kopieren), da Maske nur noch zur Auswertung benötigt
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -32,10 +29,8 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     {
                         trigger OnAssistEdit()
                         begin
-                            // beterna FD 21.06.17...
                             if Rec.AssistEdit() then
                                 CurrPage.Update();
-                            // ...beterna FD 21.06.17
                         end;
                     }
                     field("Item No."; Rec."Item No.")
@@ -56,7 +51,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     {
                         trigger OnValidate()
                         begin
-                            CurrPage.Update();  // beterna FD 21.06.17
+                            CurrPage.Update();
                         end;
                     }
                     field("Gradin Size Run"; Rec."Gradin Size Run")
@@ -158,7 +153,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                                   "Size Run" = field("Size Run"),
                                   "Template Name" = field("Template Name");
                 }
-                action(Text)
+                action("Text")
                 {
                     Caption = 'Text';
                     ToolTip = 'Text';
@@ -189,7 +184,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
                     trigger OnAction()
                     begin
-                        Rec.UpdateOverwatch(Rec);  // beterna FD 22.06.17
+                        Rec.UpdateOverwatch(Rec);
                     end;
                 }
                 action("New &Recording")
@@ -200,7 +195,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
                     trigger OnAction()
                     begin
-                        Rec.CreateNewRecording(Rec, true);  // beterna FD 22.06.17
+                        Rec.CreateNewRecording(Rec, true);
                     end;
                 }
                 action("Create New Document")
@@ -214,12 +209,10 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateNewQst: Label 'Do you really want to create a new %1 for %2 %3?', Comment = '%1, %2, %3';
                     begin
-                        // beterna FD 21.06.17...
                         if ConfirmManagement.GetResponse(StrSubstNo(CreateNewQst, Rec.TableCaption(), Rec."Item No.", Rec."Size Run"), true) then begin
                             Rec.Get(Rec.CreateNewAdmeasurement(Rec."Item No.", Rec."Size Run"));
                             CurrPage.Update(false);
                         end;
-                        // ...beterna FD 21.06.17
                     end;
                 }
                 action(Release)
@@ -280,7 +273,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.Editable(Rec.Status = Rec.Status::Open);  // beterna FD 22.06.17
+        CurrPage.Editable(Rec.Status = Rec.Status::Open);
     end;
 
     trigger OnAfterGetRecord()

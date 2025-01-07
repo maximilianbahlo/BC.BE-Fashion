@@ -4,7 +4,6 @@
 /// </summary>
 page 5079429 "BET FN Prod BOM Variant Subp"
 {
-    // beterna MTH 25.07.18 KBS
 
     AutoSplitKey = true;
     Caption = 'Lines';

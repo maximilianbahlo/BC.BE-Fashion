@@ -6,9 +6,6 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
 {
     // Fashion [consignment]
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 24.05.19 Upgrade BC140RTM
 
     fields
     {

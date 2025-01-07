@@ -213,7 +213,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     trigger OnAfterGetRecord()
     begin
-        SelltoCustomerNoFilter := CopyStr(Rec.GetFilter("Sell-to Customer No. Filter"), 1, MaxStrLen(SelltoCustomerNoFilter));  // BEDAV USC
+        SelltoCustomerNoFilter := CopyStr(Rec.GetFilter("Sell-to Customer No. Filter"), 1, MaxStrLen(SelltoCustomerNoFilter));
     end;
 
     var

@@ -4,9 +4,6 @@
 /// </summary>
 table 5232608 "BET FN Control Line Co Setup"
 {
-    // #347 BEDAV FL 01.12.16 - Objekt NEU
-    // #807 BE.Terna FL 20.03.17 Feld 15
-
     Caption = 'Control Line Company Setup';
     DataPerCompany = false;
     DataClassification = CustomerContent;

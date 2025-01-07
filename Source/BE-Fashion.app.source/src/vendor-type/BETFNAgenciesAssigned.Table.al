@@ -4,7 +4,6 @@
 /// </summary>
 table 5407727 "BET FN Agencies Assigned"
 {
-    // beterna FD 09.03.17  - #867 New object
 
     Caption = 'Agencies assigned';
     DrillDownPageId = "BET FN Agencies Assigned";

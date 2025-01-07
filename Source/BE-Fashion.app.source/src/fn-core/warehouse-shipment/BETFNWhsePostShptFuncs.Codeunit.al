@@ -21,7 +21,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
     begin
-        // beterna SKe 10.05.2019
         // Fashion checks before warehouse shipment posting
         WhseShptHeader_LT.Get(WarehouseShipmentLine_PT."No.");
         FashionSetup_LT.Get();
@@ -142,7 +141,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         // [freight-costs] Frachkosten berechnen
         Clear(BETFNWarehouseFrtCstMgt);
-        BETFNWarehouseFrtCstMgt.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WarehouseShipmentHeader."No."); // BEDAV SF 01.03.16
+        BETFNWarehouseFrtCstMgt.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WarehouseShipmentHeader."No.");
     end;
 
     /// <summary>
@@ -165,9 +164,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Picking List Printed" := WhseShptHeader_PT."BET FN Picking List Printed";
         PostedWhseShipmentHeader_PT."BET FN First Print D Pickg Lt" := WhseShptHeader_PT."BET FN First Print D Pickg Lt";
         PostedWhseShipmentHeader_PT."BET FN No Printed" := WhseShptHeader_PT."BET FN No Printed";
-        PostedWhseShipmentHeader_PT."BET FN Ship To Code" := WhseShptHeader_PT."BET FN Ship To Code";  // BEDAV USC 19.09.14
-
-        // BEDAV LT 30.10.14...
+        PostedWhseShipmentHeader_PT."BET FN Ship To Code" := WhseShptHeader_PT."BET FN Ship To Code";
         PostedWhseShipmentHeader_PT."BET FN Ship To Name" := WhseShptHeader_PT."BET FN Ship To Name";
         PostedWhseShipmentHeader_PT."BET FN Ship To Name 2" := WhseShptHeader_PT."BET FN Ship To Name 2";
         PostedWhseShipmentHeader_PT."BET FN Ship To Address" := WhseShptHeader_PT."BET FN Ship To Address";
@@ -177,9 +174,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Ship To Posting Code" := WhseShptHeader_PT."BET FN Ship To Posting Code";
         PostedWhseShipmentHeader_PT."BET FN Ship To County" := WhseShptHeader_PT."BET FN Ship To County";
         PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code" := WhseShptHeader_PT."BET FN Ship To Cntry Rgn Code";
-        // ...BEDAV LT 30.10.14
-
-        // BEDAV SF 15.03.16...
         // [prepayment]
         PostedWhseShipmentHeader_PT."BET FN Prepayment Necessary" := WhseShptHeader_PT."BET FN Prepayment Necessary";
         PostedWhseShipmentHeader_PT."BET FN Prepayment Invoice Pstd" := WhseShptHeader_PT."BET FN Prepayment Invoice Pstd";
@@ -187,13 +181,12 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Advance Prepayments" := WhseShptHeader_PT."BET FN Advance Prepayments";
         PostedWhseShipmentHeader_PT."BET FN Advance Prepayments Frm" := WhseShptHeader_PT."BET FN Advance Prepayments Frm";
         PostedWhseShipmentHeader_PT."BET FN Advance Prepayments At" := WhseShptHeader_PT."BET FN Advance Prepayments At";
-        // ...BEDAV SF 15.03.16
 
         // [shipping-label]
         PostedWhseShipmentHeader_PT."BET FN Last Tracking ID No." := WhseShptHeader_PT."BET FN Last Tracking ID No.";
 
         // [pmde]
-        PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type"; //beterna SFI 09.04.20
+        PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type";
 
         #region [shadow-stock]
         PostedWhseShipmentHeader_PT."BET FN Shadow Loc Customer" := WhseShptHeader_PT."BET FN Shadow Loc Customer";
@@ -225,11 +218,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 10.05.2019
         // FN-Funktionalität nach WA-Buchung
 
         // [intercompany]
-        if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then // BEDAV CLI 05.10.15 Ticket #544
+        if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then
             if WarehouseShipmentHeader_PT."Shipping No." <> '' then
                 ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.", false)
             else
@@ -267,7 +259,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
                 if WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
                     PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Last Shipping No."
                 else
-                    PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Shipping No.";  // BEDAV LT 30.10.14
+                    PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Shipping No.";
                 PackageHeaderArchiv_LT.ArchivePackage(PackageHeader_LT);
             until PackageHeader_LT.Next() = 0;
     end;
@@ -336,7 +328,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <param name="WhseShptLine_PT">Record "Warehouse Shipment Line".</param>
     procedure FillFNFieldsInPostedWhseShptLine(var PostedWhseShptLine_PT: Record "Posted Whse. Shipment Line"; WhseShptLine_PT: Record "Warehouse Shipment Line")
     begin
-        // beterna SKe 12.05.2020
         PostedWhseShptLine_PT."BET FN Unit Price" := WhseShptLine_PT."BET FN Unit Price";
         PostedWhseShptLine_PT."BET FN Line Discount Pctg" := WhseShptLine_PT."BET FN Line Discount Pctg";
         PostedWhseShptLine_PT."BET FN Amount" := WhseShptLine_PT."BET FN Amount Quantity To Ship";
@@ -392,7 +383,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         SalesLine_LT: Record "Sales Line";
         WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
     begin
-        // beterna SKe 11.05.2020
         if (WarehouseShipmentLine_PT."Destination Type" = WarehouseShipmentLine_PT."Destination Type"::Customer) then begin
             SalesLine_LT.Get(WarehouseShipmentLine_PT."Source Subtype", WarehouseShipmentLine_PT."Source No.", WarehouseShipmentLine_PT."Source Line No.");
             WhseShptLineFunctions_LC.FillWhseShpmtLineFields_FN(WarehouseShipmentLine_PT, SalesLine_LT);
@@ -518,7 +508,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         GetPostedSourceDocument: Query "BET FN Get Posted Source Doc";
         HeaderInserted: Boolean;
     begin
-        // BEDAV SF 23.02.16
         // Change function for creating sales invoices so that this is consistent with codeunit 64 for collective invoices
         Clear(GetPostedSourceDocument);
         GetPostedSourceDocument.SetRange(NoFilter, PostedWhseShipmentHeaderNo);
@@ -767,7 +756,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         ErrorMessage: Text;
         WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released. Credit Limit of Customer %2 will be exceed.', Comment = '%1: Number %2: Customer name';
     begin
-        // beterna SKe 11.07.2019
         // Prüfen ob durch Kreditlimit gesperrt
         if WarehouseShipmentHeader."BET FN Blocked" then begin
             ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");

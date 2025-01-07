@@ -4,7 +4,6 @@
 /// </summary>
 page 5079306 "BET FN Product Planning List"
 {
-    // beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 auskommentiert
 
     ApplicationArea = All;
     Caption = 'Product Plannings';

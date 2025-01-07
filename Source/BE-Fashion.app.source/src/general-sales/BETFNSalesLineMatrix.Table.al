@@ -823,10 +823,8 @@ table 5079331 "BET FN Sales Line Matrix"
         if SumMatrixLine_LT.Find('-') then
             repeat
                 SumMatrixLineRef_LTR.GetTable(SumMatrixLine_LT);
-                //FN ROP 12.06.18...
                 for FieldNo_L := SumMatrixLine_LT.FieldNo("Field 1") to SumMatrixLine_LT.FieldNo("Field 40") do begin
                     //statt:for FieldNo_L := 401 to 420 do begin
-                    // ...FN ROP 12.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     SumMatrixLineFieldRef_L.Value('');
                 end;
@@ -865,10 +863,8 @@ table 5079331 "BET FN Sales Line Matrix"
                 Clear(LineAmount_L);
 
                 xSizeLine_L := MatrixLine_LT."Size Line Line No.";
-                //FN ROP 12.06.18...
                 for FieldNo_L := SumMatrixLine_LT.FieldNo("Field 1") to SumMatrixLine_LT.FieldNo("Field 40") do begin
                     //statt:for FieldNo_L := 401 to 420 do begin
-                    // ...FN ROP 12.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     MatrixLineFieldRef_G := MatrixLineRef_GTR.Field(FieldNo_L);
                     if not Evaluate(Quantity_L, Format(MatrixLineFieldRef_G.Value())) then
@@ -1046,10 +1042,8 @@ table 5079331 "BET FN Sales Line Matrix"
         SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
         SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_PT."Size Run");
         if SizesAssigned_LT.Find('-') then begin
-            //FN ROP 12.06.18...
             FieldNo_L := MatrixLine_PT.FieldNo("Field 1");
             //statt:FieldNo_L := 401;
-            // ...FN ROP 12.06.18
 
             MatrixLineRef_GTR.GetTable(MatrixLine_PT);
             repeat
@@ -1115,18 +1109,16 @@ table 5079331 "BET FN Sales Line Matrix"
                     MatrixLine_LT."Field 8" := LotLines_LT."Field 8";
                     MatrixLine_LT."Field 9" := LotLines_LT."Field 9";
                     MatrixLine_LT."Field 10" := LotLines_LT."Field 10";
-                    MatrixLine_LT."Field 11" := LotLines_LT."Field 11";//FN ROP 12.06.18...LotLines_LT."Field 14";
-                    MatrixLine_LT."Field 12" := LotLines_LT."Field 12";//FN ROP 12.06.18...LotLines_LT."Field 15";
-                    MatrixLine_LT."Field 13" := LotLines_LT."Field 13";//FN ROP 12.06.18...LotLines_LT."Field 16";
-                    MatrixLine_LT."Field 14" := LotLines_LT."Field 14";//FN ROP 12.06.18...LotLines_LT."Field 17";
-                    MatrixLine_LT."Field 15" := LotLines_LT."Field 15";//FN ROP 12.06.18...LotLines_LT."Field 18";
-                    MatrixLine_LT."Field 16" := LotLines_LT."Field 16";//FN ROP 12.06.18...LotLines_LT."Field 19";
-                    MatrixLine_LT."Field 17" := LotLines_LT."Field 17";//FN ROP 12.06.18...LotLines_LT."Field 20";
+                    MatrixLine_LT."Field 11" := LotLines_LT."Field 11";
+                    MatrixLine_LT."Field 12" := LotLines_LT."Field 12";
+                    MatrixLine_LT."Field 13" := LotLines_LT."Field 13";
+                    MatrixLine_LT."Field 14" := LotLines_LT."Field 14";
+                    MatrixLine_LT."Field 15" := LotLines_LT."Field 15";
+                    MatrixLine_LT."Field 16" := LotLines_LT."Field 16";
+                    MatrixLine_LT."Field 17" := LotLines_LT."Field 17";
                     MatrixLine_LT."Field 18" := LotLines_LT."Field 18";
                     MatrixLine_LT."Field 19" := LotLines_LT."Field 19";
                     MatrixLine_LT."Field 20" := LotLines_LT."Field 20";
-
-                    //FN ROP 12.06.18...
                     MatrixLine_LT."Field 21" := LotLines_LT."Field 21";
                     MatrixLine_LT."Field 22" := LotLines_LT."Field 22";
                     MatrixLine_LT."Field 23" := LotLines_LT."Field 23";
@@ -1147,7 +1139,6 @@ table 5079331 "BET FN Sales Line Matrix"
                     MatrixLine_LT."Field 38" := LotLines_LT."Field 38";
                     MatrixLine_LT."Field 39" := LotLines_LT."Field 39";
                     MatrixLine_LT."Field 40" := LotLines_LT."Field 40";
-                    // ...FN ROP 12.06.18
 
                     MatrixLine_LT.Insert();
                     PickQuantity(MatrixLine_LT, SalesLine_PT);
@@ -1280,11 +1271,8 @@ table 5079331 "BET FN Sales Line Matrix"
                 MatrixLineRefVKPrice_LTR.GetTable(MatrixLine_PT);
 
                 MatrixLineRef_GTR.GetTable(MatrixLine_LT);
-
-                //FN ROP 12.06.18...
                 for FieldNo_L := MatrixLine_LT.FieldNo("Field 1") to MatrixLine_LT.FieldNo("Field 40") do begin
                     //statt:for FieldNo_L := 401 to 420 do begin
-                    // ...FN ROP 12.06.18
                     MatrixLineFieldRefSize_G := MatrixLineRef_GTR.Field(FieldNo_L);
                     Clear(Quantity_L);
                     if ((Format(MatrixLineFieldRefSize_G.Value()) <> '') and
@@ -1388,10 +1376,8 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineRefVKPrice_LTR.GetTable(MatrixLine_LT);
 
         MatrixLineRef_GTR.GetTable(MatrixLine_PT);
-        //FN ROP 12.06.18...
         for FieldNo_L := MatrixLine_LT.FieldNo("Field 1") to MatrixLine_LT.FieldNo("Field 40") do begin
             //statt:for FieldNo_L := 401 to 420 do begin
-            // ...FN ROP 12.06.18
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             if Format(MatrixLineFieldRefSize_G.Value()) <> '' then begin
                 SalesLine_LT.SetRange("BET FN Size", Format(MatrixLineFieldRefSize_G.Value()));
@@ -1483,10 +1469,8 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineRefSize_GTR.GetTable(MatrixLineSize_LT);
 
         MatrixLineRef_GTR.GetTable(MatrixLine_PT);
-        //FN ROP 12.06.18...
         for FieldNo_L := MatrixLine_PT.FieldNo(MatrixLine_PT."Field 1") to MatrixLine_PT.FieldNo(MatrixLine_PT."Field 40") do begin
             //statt:for FieldNo_L := MatrixLine_PT.FieldNo(MatrixLine_PT."Field 1") to MatrixLine_PT.FieldNo(MatrixLine_PT."Field 20") do begin
-            // ...FN ROP 12.06.18
             SizeCode_L := '';
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             SizeCode_L := Format(MatrixLineFieldRefSize_G.Value());
@@ -1656,10 +1640,8 @@ table 5079331 "BET FN Sales Line Matrix"
             LotSizeLine_LT.SetRange("Line Type", LotSizeLine_LT."Line Type"::Size);
             LotSizeLine_LT.Find('-');
             LotSizeLineRef_LTR.GetTable(LotSizeLine_LT);
-            //FN ROP 12.06.18...
             for i_L := LotSizeLine_LT.FieldNo("Field 1") to LotSizeLine_LT.FieldNo("Field 40") do begin
                 //statt:for i_L := LotSizeLine_LT.FieldNo("Field 1") to  LotSizeLine_LT.FieldNo("Field 20") do begin
-                // ...FN ROP 12.06.18
                 SizeCode_L := '';
                 SizeQty_L := 0;
                 LotSizeFieldRef_L := LotSizeLineRef_LTR.Field(i_L);
@@ -1678,10 +1660,8 @@ table 5079331 "BET FN Sales Line Matrix"
                             SizeQty_L := 0;
                         if SizeQty_L <> 0 then begin
                             CheckThisSize := true;
-                            //FN ROP 12.06.18...
                             i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 40") + 1;
                             //statt:i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 20") + 1;
-                            // ...FN ROP 12.06.18
                         end;
                     end;
                 end;

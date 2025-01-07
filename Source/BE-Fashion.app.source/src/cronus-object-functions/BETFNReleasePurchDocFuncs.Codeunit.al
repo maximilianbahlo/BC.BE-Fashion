@@ -14,7 +14,6 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
     var
         PurchLine_LT: Record "Purchase Line";
     begin
-        // beterna SKe 03.07.2019
         // Status auf Purchase Lines setzen (Reopen)
         PurchLine_LT.Reset();
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
@@ -32,7 +31,6 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
     var
         PurchLine_LT: Record "Purchase Line";
     begin
-        // beterna SKe 03.07.2019
         // Status auf Purchase Lines setzen (Release)
         PurchLine_LT.Reset();
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");

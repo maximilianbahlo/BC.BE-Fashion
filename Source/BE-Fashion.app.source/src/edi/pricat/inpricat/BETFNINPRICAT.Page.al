@@ -4,7 +4,6 @@
 /// </summary>
 page 5079450 "BET FN IN PRICAT"
 {
-    // beterna BL 10.05.2017 : nicht editierbar
 
     Caption = 'IN PRICAT';
     DeleteAllowed = false;

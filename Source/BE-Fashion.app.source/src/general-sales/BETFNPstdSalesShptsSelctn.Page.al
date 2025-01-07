@@ -4,12 +4,6 @@
 /// </summary>
 page 5079303 "BET FN Pstd Sales Shpts Selctn"
 {
-    // BEDAV SF 20.04.15 Felder ein/ausgeblendet
-    // BEDAV SF 19.02.16 GetSelectedRecords
-    // BEDAV SF 22.02.16 Felder einblenden
-    // BEDAV CLI 08.04.16 Feld "Menge in Rechnung" hinzugefügt
-    // beterna USC 05.05.2017 SalesShipmentHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    // beterna KWE 10.12.2019 - als FN kopiert
 
     ApplicationArea = Basic, Suite;
     Caption = 'Posted Sales Shipments';
@@ -432,10 +426,8 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
     var
         IsOfficeAddin: Boolean;
 
-    // BE-terna Fashion ..
     procedure GetSelectedRecords_FN(var SalesShipmentHeader_PT: Record "Sales Shipment Header" temporary)
     begin
-        // Fashion BEDAV SF 19.02.16
         CurrPage.SetSelectionFilter(SalesShipmentHeader_PT);
     end;
     // .. BE-terna Fashion 

@@ -4,9 +4,6 @@
 /// </summary>
 page 5407778 "BET FN IN SLSRPT Archive Subp"
 {
-    // BEDAV BL 01.02.2017 : Layout
-    // BEDAV BL 02.02.2017 : Seite nicht editierbar
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

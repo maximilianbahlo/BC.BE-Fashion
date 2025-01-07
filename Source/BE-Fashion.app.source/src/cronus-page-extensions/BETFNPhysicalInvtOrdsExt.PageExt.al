@@ -70,8 +70,6 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
     var
         PhysInvtOrderHeaderFunc_LC: Codeunit "BET FN Phys Invt Ord Hdr Func";
     begin
-        // beterna CLI 01.08.19...
         PhysInvtOrderHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
-        // ...beterna CLI 01.08.19
     end;
 }

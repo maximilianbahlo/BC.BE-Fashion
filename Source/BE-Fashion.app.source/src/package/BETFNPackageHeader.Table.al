@@ -4,11 +4,6 @@
 /// </summary>
 table 5079415 "BET FN Package Header"
 {
-    // BEDAV SF 29.02.16 new field 40
-    // BEDAV FL 29.03.16 Fkt. UpdateGeneralValues, PrintPackageContentList, PrintDefaultLabel, PrintShippingAgentLabel, PackageWeightCheck, GetCalculatedWeight
-    // beterna USC 28.02.18 - #1079 Text30 => Text50 bei Shipping Agent Name und Shipping Agent Service Descr.
-    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit ersetzt
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 15 No. Series
 
     Caption = 'Package Header';
     DrillDownPageId = "BET FN Package List";
@@ -652,7 +647,6 @@ table 5079415 "BET FN Package Header"
             if not IsHandled then
                 Report.Run(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
         end;
-        // ...Fashion FL 29.03.16
     end;
 
     procedure PrintDefaultLabel(PackageHeader_PT: Record "BET FN Package Header"; CheckPackageHeader_P: Boolean)
@@ -680,7 +674,6 @@ table 5079415 "BET FN Package Header"
         PackageLabel_LR.SetTableView(PackageHeader_LT);
         PackageLabel_LR.UseRequestPage(false);
         PackageLabel_LR.RunModal();
-        // ...Fashion FL 29.03.16
     end;
 
     procedure PrintShippingAgentLabel(PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean)
@@ -737,7 +730,6 @@ table 5079415 "BET FN Package Header"
 
         if WeightDifference_L > BEWarehouseSetup_LT."Max.Permitted Weight Deviation" then
             Error(WeightDifferenceErr, WeightDifference_L, PackageWeight_L, CalcWeight_L, BEWarehouseSetup_LT."Max.Permitted Weight Deviation");
-        // ...Fashion FL 29.03.16
     end;
 
     procedure GetCalculatedWeight(PackageHeader_PT: Record "BET FN Package Header"): Decimal
@@ -769,7 +761,6 @@ table 5079415 "BET FN Package Header"
             until PackageLine_LT.Next() = 0;
 
         exit(Weight_L);
-        // ...Fashion FL 29.03.16
     end;
 
     procedure CalcWeightDifference(CalcWeight_P: Decimal; PackageWeight_P: Decimal): Decimal

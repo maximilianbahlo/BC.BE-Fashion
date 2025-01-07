@@ -5,8 +5,6 @@
 /// </summary>
 page 5079217 "BET FN Bundle Card"
 {
-    // BEDAV USC 18.09.15 - OptionCaptionML bei Feld "Replenishment System" auf Default zurückgesetzt (Sharepoint Fehler ID 543)
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
     UsageCategory = None;
     Caption = 'Bundle';
@@ -1718,7 +1716,6 @@ page 5079217 "BET FN Bundle Card"
             this.DimName[10] := DimensionValue.Name;
         end else
             this.DimName[10] := '';
-        // ...Dim Werte holen
     end;
 
     procedure FashionFindPlan(ItemNo: Code[20]; ColourCodeText: Text[250]; VendorNo: Code[20]; ProdGroupCode: Code[10]; DivisCode: Code[10]; ItemCatCode: Code[10]; SaisCode: Code[10]) Found: Boolean

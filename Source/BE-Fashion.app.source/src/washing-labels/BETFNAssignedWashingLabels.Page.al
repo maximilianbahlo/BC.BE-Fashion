@@ -5,7 +5,6 @@
 /// </summary>
 page 5079345 "BET FN Assigned Washing Labels"
 {
-    // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
 
     ApplicationArea = All;
     UsageCategory = Lists;

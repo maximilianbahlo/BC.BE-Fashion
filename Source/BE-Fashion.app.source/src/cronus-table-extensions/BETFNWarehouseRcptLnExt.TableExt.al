@@ -7,24 +7,14 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
     // [intercompany],[consignment], WHS
     // 
-    // BEDAV LT 26.03.15 Artikel Nr. 2
-    // BEDAV SF 27.03.15 new fields 5079307..5079308
-    // BEDAV LT 11.08.15 Field 5079309
-    // BEDAV LT 11.08.15 FillWhseRcptLineFields_FN Größensequenz
-    // BEDAV LT 28.08.15 "Order No." TableRelation korrigiert
-    // BEDAV USC 15.10.15 + 05.11.15 Anpassungen an neues Farbdatenmodell
     // 
-    // beterna MTH 15.02.17 - Feld 5079214 "Statistic Colour Code"
     //                      - Abfrage wenn Restmenge auf "0" gesetzt wird
-    // beterna CLI 30.07.19 Code-Isolierung: FN-Funktionen in COD5138702 "Whse. Rcpt. Line Functions" ausgelagert, Funktionsaufrufe angepasst:
     //                             - GetVariant_FN
     //                             - ChangeOutstandQty_FN
     //                             - FillWhseRcptLineFields_FN
     //                             - UpdateAmount_FN
     //                             - GetSingleFashionAttributes_FN
     //                             - CheckQuantities_FN
-    // beterna CLI 09.08.19 Fkt. AllowingOverShip_FN gelöscht
-    // beterna KWE 27.08.2019 - Variant Code - OnValidate(), Item No. - OnValidate(), Qty. to Receive - OnValidate() in COD5232640 ausgelagert
     fields
     {
         field(5079202; "BET FN Purchase Ord Outstd Qty"; Decimal)
@@ -96,10 +86,10 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                     ColAss_LT.Reset();
                     ColAss_LT.Get("Item No.", "BET FN Colour");
                     "BET FN Colour Description" := ColAss_LT."Colour Description";
-                    "BET FN Statistic Colour Code" := ColAss_LT."Statistic Colour Code";   //beterna MTH 15.02.17
+                    "BET FN Statistic Colour Code" := ColAss_LT."Statistic Colour Code";
                 end else begin
                     "BET FN Colour Description" := '';
-                    "BET FN Statistic Colour Code" := '';   //beterna MTH 15.02.17
+                    "BET FN Statistic Colour Code" := '';
                 end;
             end;
         }
@@ -317,12 +307,10 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                     TestField("Source Document", "Source Document"::"Purchase Order");
 
                     if "BET FN Change Outstanding Qty" then begin
-                        //beterna MTH 15.02.17...
                         if CurrFieldNo <> 0 then
                             if "Qty. to Receive" + "Qty. Received" = 0 then
                                 if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
                                     Error('');
-                        //...beterna MTH 15.02.17
 
                         Validate(Quantity, "Qty. to Receive" + "Qty. Received");
 
@@ -332,7 +320,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                         "BET FN Change Outstanding Qty" := true;
 
                         if ("Source Type" = 39) and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then begin
-                            // beterna CLI 09.08.19...
                             // PurchaseLine_LT.SetCallFromWhsReceipt_FN(true);
                             // PurchaseLine_LT.Get("Source Subtype","Source No.","Source Line No.");
                             // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
@@ -341,7 +328,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                             // PurchaseHeader_LT.Modify();
                             PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
                             PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-                            // ...beterna CLI 09.08.19
                             if Abs(Quantity) < Abs(PurchaseLine_LT.Quantity) then
 #pragma warning disable AL0432
                                 PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" + (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity))

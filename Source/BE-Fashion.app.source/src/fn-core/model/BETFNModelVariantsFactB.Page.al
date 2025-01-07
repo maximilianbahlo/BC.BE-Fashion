@@ -4,7 +4,6 @@
 /// </summary>
 page 5232577 "BET FN Model Variants FactB"
 {
-    // beterna KWE 26.07.2019 - Control1117300012() ItemFunctions_GC verwendet
 
     Caption = 'Model Variants';
     PageType = CardPart;

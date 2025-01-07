@@ -4,10 +4,6 @@
 /// </summary>
 tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly Header"
 {
-    // BEDAV SF 20.03.15 new fields 5079200..5079205
-    // BEDAV LT 27.05.15 ColourDescription CalcFormular
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna KWE 09.12.2019 - OnDelete um IsDocumentDeletionAllowed erweitert
 
     fields
     {

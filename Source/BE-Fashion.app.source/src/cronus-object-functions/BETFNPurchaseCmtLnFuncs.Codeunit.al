@@ -16,7 +16,6 @@ codeunit 5138706 "BET FN Purchase Cmt Ln Funcs"
     var
         PurchCommentLine_LT: Record "Purch. Comment Line";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB43
         PurchCommentLine_LT.Reset();
         PurchCommentLine_LT.SetRange("Document Type", DocType_P);

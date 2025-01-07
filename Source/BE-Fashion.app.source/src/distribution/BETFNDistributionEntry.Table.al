@@ -4,7 +4,6 @@
 /// </summary>
 table 5079293 "BET FN Distribution Entry"
 {
-    // BEDAV DAN #786 14.12.16 erstellt
 
     Caption = 'Distribution Entry';
     DataCaptionFields = "Allocation Type", "Distribution No.";

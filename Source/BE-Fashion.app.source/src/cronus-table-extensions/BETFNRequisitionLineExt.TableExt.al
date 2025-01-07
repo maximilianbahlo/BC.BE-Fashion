@@ -4,11 +4,6 @@
 /// </summary>
 tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 22.05.19 Upgrade BC140RTM: - Code aus Validate-Trigger von Feld "No." in Fkt. CopyFromItem ausgelagert
-    // beterna KWE 05.08.2019 - Fkt. "GetVariant_FN", "CheckChangeOK_FN", "GetEANValues_FN", "GetEANCode_FN" in COD5138707 ausgelagert
-    // beterna KWE 08.08.2019 - Vendor Item No. - OnValidate() in COD5407628 ausgelagert
-    // beterna KWE 22.08.2019 - Variant Code - OnValidate() in COD5407628 ausgelagert
 
     fields
     {

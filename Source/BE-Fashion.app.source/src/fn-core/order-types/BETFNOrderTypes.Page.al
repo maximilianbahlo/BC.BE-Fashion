@@ -4,8 +4,6 @@
 /// </summary>
 page 5079370 "BET FN Order Types"
 {
-    // BEDAV CLI 23.02.16 Fkt. GetSelectionFilter_FN eingefügt
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     Caption = 'Order Types';
@@ -60,10 +58,8 @@ page 5079370 "BET FN Order Types"
         OrderType_LT: Record "BET FN Order Type";
         SelectionFilterManagement: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        //BEDAV CLI 23.02.16 ..
         CurrPage.SetSelectionFilter(OrderType_LT);
         exit(SelectionFilterManagement.GetSelectionFilterForOrderType_FN(OrderType_LT));
-        //.. BEDAV CLI 23.02.16
     end;
 
     /// <summary>

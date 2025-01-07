@@ -4,7 +4,6 @@
 /// </summary>
 table 5407716 "BET FN Customer Block Reason"
 {
-    // BEDAV FD 26.01.17  New Object
 
     Caption = 'Customer Block Reason';
     DrillDownPageId = "BET FN Customer Block Reasons";

@@ -22,7 +22,6 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
     /// <param name="ResJournalLine_PT">Record "Res. Journal Line".</param>
     procedure FillFNFieldsInResLedgEntryFromResJnlLine(var ResLedgerEntry_PT: Record "Res. Ledger Entry"; ResJournalLine_PT: Record "Res. Journal Line")
     begin
-        // beterna USC 02.02.2018 
         // aus C212
         ResLedgerEntry_PT."BET FN Location Code" := ResJournalLine_PT."BET FN Location Code";
         ResLedgerEntry_PT."BET FN Total Price Gross" := ResJournalLine_PT."BET FN Total Price Gross";
@@ -37,7 +36,6 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
     /// <param name="ResLedgEntry_PT">VAR Record "Res. Ledger Entry".</param>
     procedure CopyFromResLedgerEntryToResLedgerEntry_FN(var ResLedgEntry_PT: Record "Res. Ledger Entry")
     begin
-        // beterna CLI 18.03.2019
         if ResLedgEntry_PT."Entry Type" = ResLedgEntry_PT."Entry Type"::Sale then
             ResLedgEntry_PT."BET FN Total Price Gross" := -ResLedgEntry_PT."BET FN Total Price Gross";
     end;

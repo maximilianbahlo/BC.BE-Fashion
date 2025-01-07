@@ -7,16 +7,8 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
 
     // Fashion [edi], [customer-structure], WHS
     // 
-    // BEDAV LT 27.04.15 Field 5079460
-    // BEDAV SF 14.03.16 Field 5079247..5079252, Feld "Head Establishment" --> Table Relation erweitert
     //                   Key : Head Establishment,Organization Unit No.,Customer Structure Sorting,Branch No.
-    // BEDAV FL 30.03.16 Feld 5079460 "Not print Package Content List" --> Verwendung im Waage Prozess --> Druck Paketinhaltsliste
-    // BEDAV CZ 24.05.16 Felder 5079445..5079458 gelöscht
-    // BEDAV LT 21.06.16 Art der RG-Zustellung -->Prüfung EDI Partner nur Art RG-Zustellung EDI angehakt ist
-    // BEDAV FD 26.01.17 Field 5407701 Customer Block Reason Code, Änderung in CU5138653 mit Subscriber Event abgefangen
     //                   Field 5407702 Customer Block Reason Description
-    // beterna KWE 16.08.2019 - OnDelete() in COD5407802 ausgelagert
-    // beterna CLI 06.09.19 #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst
 
     fields
     {
@@ -60,7 +52,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 ShipToAddress_LT: Record "Ship-to Address";
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 if "BET FN Is Head Establishment" then
                     if "BET FN Head Establishment No" = '' then
                         "BET FN Head Establishment No" := "No."
@@ -90,7 +81,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 ShipToAddress_LT: Record "Ship-to Address";
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 if "BET FN Is Organization Unit" then
                     if "BET FN Organization Unit No" = '' then
                         "BET FN Organization Unit No" := "No."
@@ -120,7 +110,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             var
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 TestField("BET FN Head Establishment No");
                 TestField("BET FN Organization Unit No");
 
@@ -137,7 +126,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             var
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 CustomerStructureMgt_LC.SetDCAddress(Rec);
 
                 // prüfen ob IsKunde gleich gesetzt werden kann
@@ -178,7 +166,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Cr Memo");
                     case TypeofSendDocument_LT.Type of
                         TypeofSendDocument_LT.Type::"Sales Cr.Memo":
-                            //BEDAV LT 21.06.16 Bedingung
                             if TypeofSendDocument_LT.EDI then begin
                                 TestField("BET FN EDI Partner Code");
                                 EDIPartner_LT.Get("BET FN EDI Partner Code");
@@ -203,7 +190,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Invoice");
                     case TypeofSendDocument_LT.Type of
                         TypeofSendDocument_LT.Type::"Sales Invoice":
-                            //BEDAV LT 21.06.16 Bedingung
                             if TypeofSendDocument_LT.EDI then begin
                                 TestField("BET FN EDI Partner Code");
                                 EDIPartner_LT.Get("BET FN EDI Partner Code");
@@ -265,14 +251,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                         Error(CustomerMustNotBeHeadEstablishmentErr, "No.", Customer_LT."No.");
                     end;
                 end;
-
-                // KS BEDAV SF 14.03.16 Struktur...
                 CustomerStructureMgt_LC.SetDCAddress(Rec);
 
                 if Customer_LT.Get("BET FN Head Establishment No") then // if No is empty
                     if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
                         Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
-                // ...KS BEDAV SF 14.03.16 Struktur
             end;
         }
         #endregion [customer-structure]

@@ -17,7 +17,6 @@ codeunit 5232557 "BET FN Item Ledger Entry Funcs"
         IsNotOnInventoryErr: Label 'Item %1 Variant %2 Size %3 %4 Colour %5 Lot No. %6 Serial No. %7 Location %8 Remaining Quantity %9 is not on inventory.',
         Comment = '%1 %2 %3 %4 %5 %6 %7 %8 %9';
     begin
-        // beterna KWE 20.08.2019
         // Übernommen aus TAB32 "Item Ledger Entry" VerifyOnInventory().
         IsHandled_P := true;
 

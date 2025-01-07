@@ -4,13 +4,9 @@
 /// </summary>
 table 5079305 "BET FN Product Planning"
 {
-    // BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 09.12.2018 - Feld 26 Product Group Code im Zuge Upgrade auf BC130 gelöscht
     //                        - Key "Season,Item No.,Colour,Vendor No.,Division,Item Category Code,Product Group Code" angepasst
     //                        - Code angepasst
     //                        - Parameter in Fkt. "FindPlan" gelöscht
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 61 No. Series
 
     Caption = 'Product Planning';
     DrillDownPageId = "BET FN Product Planning List";
@@ -194,8 +190,6 @@ table 5079305 "BET FN Product Planning"
         Vend_LT: Record Vendor;
         Found_L: Boolean;
     begin
-        // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
-        // beterna CLI 09.12.2018 Parameter ProdGroupCode_P gelöscht, Variable ProdGroup_LT gelöscht
         Found_L := false;
         if not Season_LT.Get(SeasCode_P) then begin
             FullAvailabDate := 0D;
@@ -247,8 +241,6 @@ table 5079305 "BET FN Product Planning"
                 end else
                     Plan_LT.SetRange(Plan_LT."Vendor No.");
             end;
-
-        // beterna CLI 09.12.2018...
         // // Produktgruppe
         // if not Found_L then begin
         //  if (ProdGroupCode_P <>'') and (ItemCatCode_P <> '') then begin
@@ -266,7 +258,6 @@ table 5079305 "BET FN Product Planning"
         //    end;
         //  end;
         // end;
-        // ...beterna CLI 09.12.2018
 
         // Warengruppe
         if not Found_L then
@@ -520,7 +511,6 @@ table 5079305 "BET FN Product Planning"
 
         // Product Group
         if not Found then begin
-            // beterna CLI 09.12.2018...
             //  if (Item_PT."Product Group Code" <> '') and (Item_PT."Item Category Code" <> '') then begin
             //    ProdPlanning_PT.SetRange("Plan Type",ProdPlanning_PT."Plan Type"::"Product Group");
             //    ProdPlanning_PT.SetRange("Product Group Code",Item_PT."Product Group Code");
@@ -534,7 +524,6 @@ table 5079305 "BET FN Product Planning"
             //    ProdPlanning_PT.SetRange("Product Group Code");
             //    ProdPlanning_PT.SetRange("Item Category Code");
             //  end;
-            // ...beterna CLI 09.12.2018
 
             // Item Category
             if Item_PT."Item Category Code" <> '' then begin
@@ -565,7 +554,6 @@ table 5079305 "BET FN Product Planning"
 
         if Found then begin
             ProdPlanning_PT.SetRange("Plan Type");
-            // ProdPlanning_PT.SetRange("Product Group Code");  //beterna CLI 09.12.2018
             ProdPlanning_PT.SetRange("Item Category Code");
             ProdPlanning_PT.SetRange(Division);
             ProdPlanning_PT.MarkedOnly(true);

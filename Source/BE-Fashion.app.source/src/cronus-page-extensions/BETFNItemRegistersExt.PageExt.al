@@ -27,7 +27,6 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                         ItemRegister_LT := Rec;
                         ItemRegister_LT.SetRecFilter();
                         Report.Run(Report::"Item Register - Quantity", true, true, ItemRegister_LT);
-                        // ... BSF 26.01.2015
                     end;
                 }
                 action("BET FN Item Register Value")
@@ -45,7 +44,6 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                         ItemRegister_LT := Rec;
                         ItemRegister_LT.SetRecFilter();
                         Report.Run(Report::"Item Register - Value", true, true, ItemRegister_LT);
-                        // ... BSF 26.01.2015
                     end;
                 }
             }

@@ -7,15 +7,6 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
 
     // [intercompany], KBS, [consignment], [commission]
     // 
-    // BEDAV THK 12.06.14 Ergänzung Felder realisierter Brutto-VK-Preis und Rabatt
-    // BEDAV SF 28.03.15 new fields 5079415..5079416
-    // BEDAV LT 11.08.15 Field 5079417
-    // BEDAV USC 14.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna MTH 25.07.18 KBS - Felder 5407832..5407833
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna KWE 05.08.2019 - Fkt. "DeletePstdDocCommissionLines_FN" in COD5138709 ausgelagert
-    // beterna KWE 15.08.2019 - OnDelete() in COD5407649 ausgelagert
 
     fields
     {

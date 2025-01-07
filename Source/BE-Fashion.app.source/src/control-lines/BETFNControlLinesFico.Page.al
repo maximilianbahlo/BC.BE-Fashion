@@ -4,8 +4,6 @@
 /// </summary>
 page 5079437 "BET FN Control Lines Fico"
 {
-    // #807 BE.Terna FL 20.03.17 - Objekt NEU
-
     ApplicationArea = All;
     Caption = 'Control Lines FICO';
     Editable = false;

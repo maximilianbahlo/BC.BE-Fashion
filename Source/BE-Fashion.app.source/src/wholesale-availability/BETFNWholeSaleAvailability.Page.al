@@ -16,12 +16,6 @@ page 5079307 "BET FN Whole Sale Availability"
     // To pick := 8
     // Picked := 9
     // 
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell (ItemColour_G Code10 => Code35)
-    // BEDAV CLI 16.12.15 Anpassung der Fkt. "ItemNoFilterOnAfterValidate" und "ItemNo2FilterOnAfterValidate"
-    // beterna CLI 18.11.2018 Größe 21..40
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    // beterna CLI 11.07.2019 #1325 Anpassung Wertezuweisung Matrix
-    // beterna CLI 12.07.2019 #1325 Anpassung Fkt. CalculateAvailability
 
     ApplicationArea = All;
     Caption = 'Whole Sale Availability';
@@ -617,7 +611,6 @@ page 5079307 "BET FN Whole Sale Availability"
                          Rec."Item No.",                      // Artikel
                          Rec."Colour Code",                   // Farbe
                          Item2_Gt."Vendor No.",           // Lieferant
-                                                          //Item2_Gt."Product Group Code",   // Produktgruppe  // beterna CLI 09.12.2018
                          Item2_Gt."BET FN Division",               // Abteilung
                          Item2_Gt."Item Category Code",   // Warengruppe
                          CurrentSeason_G,

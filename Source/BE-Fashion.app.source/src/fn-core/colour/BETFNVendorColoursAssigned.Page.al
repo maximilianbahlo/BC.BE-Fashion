@@ -4,7 +4,6 @@
 /// </summary>
 page 5407656 "BET FN Vendor Colours Assigned"
 {
-    // BEDAV USC 14.10.15
 
     ApplicationArea = All;
     UsageCategory = Lists;

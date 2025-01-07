@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5407707 "BET FN EDI Export Mgt"
 {
-    // BEDAV BL 24.05.2016 : OpenSourceDocuments OUT DESADV/OUT INVOIC
-    // BEDAV BL 13.07.2016 : fehlende Bedingung in CheckSendEDIDocuments für ORDRSP ergänzt
-    // BEDAV BL 23.12.2016 : CheckSendEDIDocument - Prüfung für PRICAT angepasst (#761)
     //                       CreateExportDocumentForOutPricat - Variablenverwendung korrigiert (#761)
-    // BEDAV BL 02.01.2017 : Filter für SalesHeaderArchive ergänzt (#804)
-    // BEDAV BL 11.01.2017 : Anpassung Fkt. CheckSendEDIDocument, DESADV Prüfung (#816)
-    // beterna TSC 22.08.2017 : Anp. Fkt. CheckSendEdiDocument, OUT INVRPT Prüfung auf Korrekturbuchungen
-    // beterna BL 30.07.2018 : Anp. Fkt. CheckSendEdiDocument (#1017)- kein ORDRSP Versand für SLSRPT / INVRPT
 
 
     trigger OnRun()
@@ -34,7 +27,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIPartnerOrderType_LT: Record "BET FN EDI Partner Order Type";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
-        // beterna SKe 05.07.2019
         // Als EDI-Dokument versenden
         if PurchHeader_PT.Status <> PurchHeader_PT.Status::Released then
             // Event wird mehrfach aufgerufen in COD415 Release Purchase Document
@@ -61,7 +53,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         OnBeforeSendSalesHeaderAsEDI(SalesHeader_LT, IsHandled);
         if IsHandled then
             exit;
-        // BEDAV BL 18.03.2016
         // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)
         // OUT PRICAT
         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
@@ -274,13 +265,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                 ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVRPT Inventory"), EDIPartnerCode_L);
                                 exit(false);
                             end;
-                        //beterna TSC 22.08.2017...
                         EDIExportHeader_LT."OUT INVRPT Type"::Adjustment:
                             if not EDIPartner_LT."Create OUT INVRPT Adjustment" then begin
                                 ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVRPT Adjustment"), EDIPartnerCode_L);
                                 exit(false);
                             end;
-                        //...beterna TSC 22.08.2017
                         else
                             exit(false);
                     end;
@@ -332,7 +321,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
                             SalesHeaderArchive_LT.SetRange("Document Type", SourceSubtype_P);
                             SalesHeaderArchive_LT.SetRange("No.", SourceNo_P);
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
                             if not SalesHeaderArchive_LT.FindLast() then
                                 exit(false);
 
@@ -355,16 +344,16 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                         end;
                     Database::"Posted Whse. Shipment Header":
                         begin
-                            if not PostedWhseShipmentHeader_LT.Get(SourceNo_P) then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                            if not PostedWhseShipmentHeader_LT.Get(SourceNo_P) then
                                 exit(false);
 
-                            if not (PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line") then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                            if not (PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line") then
                                 exit(false);
 
-                            if PostedWhseShipmentHeader_LT."BET FN Destination No" = '' then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                            if PostedWhseShipmentHeader_LT."BET FN Destination No" = '' then
                                 exit(false);
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."BET FN Destination No", 0); //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."BET FN Destination No", 0);
 
                             if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
                                 ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
@@ -376,7 +365,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                 exit(false);
                             end;
 
-                            RecRef_L.GetTable(PostedWhseShipmentHeader_LT); //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                            RecRef_L.GetTable(PostedWhseShipmentHeader_LT);
                             if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
                                 ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
                                 exit(false);
@@ -424,11 +413,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
                             if SalesHeader_LT."Sell-to Customer No." = '' then
                                 exit(false);
-
-                            // beterna BL 30.07.2018 ... #1017
                             if SalesHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                 exit(false);
-                            // ... beterna BL 30.07.2018
 
                             EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
 
@@ -595,11 +581,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                     ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVOIC for Cr. Memo"), EDIPartnerCode_L);
                                     exit(false);
                                 end;
-
-                                // beterna BL 30.07.2018 ... #1017
                                 if SalesCrMemoHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                     exit(false);
-                                // ... beterna BL 30.07.2018
                             end;
                         Database::"Sales Invoice Header":
                             begin
@@ -616,11 +599,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                     ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVOIC for Sls Inv"), EDIPartnerCode_L);
                                     exit(false);
                                 end;
-
-                                // beterna BL 30.07.2018 ... #1017
                                 if SalesCrMemoHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                     exit(false);
-                                // ... beterna BL 30.07.2018
                             end;
                         else
                             exit(false);
@@ -866,9 +846,9 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     //Verkaufsarchiv
                     SalesHeaderArchive_LT.Reset();
                     SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
-                    SalesHeaderArchive_LT.SetRange("No.", EDIExportHandler_PT."Source No."); //BEDAV BL 23.12.2016 statt: PostedWhseShipmentHeader_LT
-                    SalesHeaderArchive_LT.SetRange("Document Type", EDIExportHandler_PT."Source Subtype"); //BEDAV BL 23.12.2016 statt: PostedWhseShipmentHeader_LT
-                    SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                    SalesHeaderArchive_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
+                    SalesHeaderArchive_LT.SetRange("Document Type", EDIExportHandler_PT."Source Subtype");
+                    SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
                     if SalesHeaderArchive_LT.FindLast() then begin
                         if OUTPRICATMgt_LC.CheckEDIInformationOnSalesArchive(EDIExportHandler_PT, SalesHeaderArchive_LT) then begin
                             OUTPRICATMgt_LC.CreatePRICATFromArchSalesOrder(SalesHeaderArchive_LT, EDIExportHandler_PT);
@@ -970,21 +950,15 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LT: Codeunit "BET FN EDI Export Mgt";
     begin
-        // beterna SKe 07.05.2019
         // EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
-        // BEDAV CZ 20.04.16 ...
         if (SalesShptHdrNo_P <> '') and not SalesHeader_PT.Invoice then    // Nicht bei Buchung VK-Rechnung/VK-Gutschrift
             EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
-        // ... BEDAV CZ 20.04.16
-
-        // BEDAV BL 20.05.2016 ...
         if not SalesHeader_PT."BET FN Transfer Customer" then begin
             if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Order, SalesHeader_PT."Document Type"::Invoice]) then
                 EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, SalesInvHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
             if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::"Return Order", SalesHeader_PT."Document Type"::"Credit Memo"]) then
                 EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, SalesCrMemoHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
         end;
-        // ...BEDAV BL 20.05.2016
     end;
 
     procedure EDIExportReturnShipment(PurchaseHeader_PT: Record "Purchase Header"; RetShptHdrNo_P: Code[20])
@@ -1352,7 +1326,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
                             SalesHeaderArchive_LT.SetRange("No.", PostedWhseShipmentHeader_LT."BET FN Source No");
                             SalesHeaderArchive_LT.SetRange("Document Type", PostedWhseShipmentHeader_LT."BET FN Source Subtype");
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
                             if SalesHeaderArchive_LT.FindLast() then
                                 Page.Run(0, SalesHeaderArchive_LT);
                         end;
@@ -1442,7 +1416,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         // Exportiert für alle Datensätze, die Status = Status::Export haben die Export-Container....
         // Manueller Aufruf aus der Liste heraus
         IsHandled := false;
-        OnBeforeProcessEntryForExport(EDIExportHandler_PT,IsHandled);
+        OnBeforeProcessEntryForExport(EDIExportHandler_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -1606,16 +1580,13 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
-        // beterna SKe 08.05.2019
         // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
         if PurchCrMemoLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
             EDIExportEntry_LT.LockTable();
             if EDIExportEntry_LT.Get(PurchCrMemoLine_PT."BET FN Source Entry No") then begin
                 EDIExportEntry_LT.Invoiced := true;
-                // beterna CLI 12.05.2020 #1254...
                 // statt: EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
                 EDIExportEntry_LT."Cost Amount (Actual)" := PurchCrMemoLine_PT."Line Amount";
-                // ...beterna CLI 12.05.2020
                 ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
                 EDIExportEntry_LT.Modify();
             end;
@@ -1676,7 +1647,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
     end;
 
-    [Obsolete('Missing return paramater "Result". Use OnBeforeCheckSendEdiDocument2 instead','24.1')]
+    [Obsolete('Missing return paramater "Result". Use OnBeforeCheckSendEdiDocument2 instead', '24.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckSendEdiDocument(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var IsHandled: Boolean)
     begin

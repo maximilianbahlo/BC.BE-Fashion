@@ -7,7 +7,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     // Storno nicht möglich --WA --> Stellplatz --> über freie Entnahme / Einlagerung lösbar.
     // 
     // Offen: Fehlmengen
-    // beterna SFI 30.06.20 FN1426 Rechtschreibung
 
     Caption = 'MDE Pick Whse. Activity';
     DeleteAllowed = false;
@@ -127,7 +126,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
                     trigger OnAction()
                     begin
-                        if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then    // beterna DS CW  18.06.18
+                        if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then
                             BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
                     end;
                 }
@@ -490,7 +489,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         CancelQst: Label 'Picking Closed,Break,Cancel';
         ErrorMsg: Label 'Cancel by User.';
     begin
-        // beterna SFI 11.05.20
         //Wenn Kommissionierung beendet wird (und es noch Zeilen gibt dann Hinweise geben)
         //Bei Multi und Ein Aufträge muss auf dem Wagen "kommissionierung abgeschlossen" gesetzt werden
         //Was passiert mit den KOmmissionierzeilen? Die werden bei WA buchung, wenn WA gelöscht wird, auch gelöscht

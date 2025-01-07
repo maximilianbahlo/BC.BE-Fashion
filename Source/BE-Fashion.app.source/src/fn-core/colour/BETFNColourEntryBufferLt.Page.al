@@ -4,7 +4,6 @@
 /// </summary>
 page 5232599 "BET FN Colour Entry Buffer Lt"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
 
     ApplicationArea = All;
     UsageCategory = Lists;

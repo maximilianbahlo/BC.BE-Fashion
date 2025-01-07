@@ -6,8 +6,6 @@ table 5079397 "BET FN Replenishment Line"
 {
     // Fashion NOS
     // 
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Replenishment Line';
     DataClassification = CustomerContent;

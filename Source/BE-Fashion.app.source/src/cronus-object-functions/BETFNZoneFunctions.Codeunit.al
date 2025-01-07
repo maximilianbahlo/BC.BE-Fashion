@@ -18,10 +18,7 @@ codeunit 5232573 "BET FN Zone Functions"
         Bin_LT: Record Bin;
         Zone_LT: Record Zone;
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7300 "Zone" BinIsMultiPicking_FN().
-
-        // Fashion WHS BEDAV FL 14.04.16...
         if not Bin_LT.Get(LocationCode_P, Bin_P) then
             exit(false);
 
@@ -32,8 +29,6 @@ codeunit 5232573 "BET FN Zone Functions"
             Zone_LT.TestField("BET FN 2MP Target Zone", true);
 
         exit(Zone_LT."BET FN 2MP Target Zone");
-
-        // ...Fashion WHS BEDAV FL 14.04.16
     end;
 }
 

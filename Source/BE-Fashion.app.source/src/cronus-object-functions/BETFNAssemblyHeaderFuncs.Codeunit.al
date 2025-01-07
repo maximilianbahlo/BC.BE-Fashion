@@ -181,7 +181,7 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
     var
         AssemblyLineMgt_LC: Codeunit "Assembly Line Management";
     begin
-        AssemblyLineMgt_LC.UpdateAssemblyLines(AssemblyHeader_PT, xAssemblyHeader_PT, AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Variant Code"), true, CurrFieldNo_P, CurrFieldNum_P);//BEDAV SF 26.03.15 Montagezeilen aufbauen!!!
+        AssemblyLineMgt_LC.UpdateAssemblyLines(AssemblyHeader_PT, xAssemblyHeader_PT, AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Variant Code"), true, CurrFieldNo_P, CurrFieldNum_P);
 
         IsHandled_P := true;
     end;

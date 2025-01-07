@@ -492,14 +492,11 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                 MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."BET FN Realized Gs Sales Amt";
             end else begin
                 ValueEntry_LT.CalcSums("Sales Amount (Actual)", "Sales Amount (Expected)");
-
-                // BEDAV USC 13.07.16...
                 // statt:
                 // MATRIX_CellData_G[ColumnOrdinal_P] := - ValueEntry_LT."Sales Amount (Actual)" +
                 //                                       - ValueEntry_LT."Sales Amount (Expected)";
                 MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Sales Amount (Actual)" +
                                                        ValueEntry_LT."Sales Amount (Expected)";
-                // ...BEDAV USC 13.07.16
             end;
         end else
             MATRIX_CellData_G[ColumnOrdinal_P] := 0;

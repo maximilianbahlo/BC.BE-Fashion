@@ -14,7 +14,6 @@ codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
     /// <returns>Return value of type Boolean.</returns>
     procedure GetItem(var SalesLine_PT: Record "Sales Line"; var Item_PT: Record Item): Boolean
     begin
-        // beterna KWE 22.07.2019
         // Artikel holen
         // Übernommen aus TAB27 "Item" GetItem()
         if (SalesLine_PT.Type <> SalesLine_PT.Type::Item) or (SalesLine_PT."No." = '') then
@@ -36,7 +35,6 @@ codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
-        // beterna KWE 22.07.2019
         // Item Details öffnen
         SalesLine.TestField(Type, SalesLine.Type::Item);
         SalesLine.TestField("No.");

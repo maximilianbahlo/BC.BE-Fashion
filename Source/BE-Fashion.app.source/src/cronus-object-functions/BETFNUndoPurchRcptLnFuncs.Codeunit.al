@@ -16,13 +16,10 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     var
         Item_LT: Record Item;
     begin
-        // beterna SKe 12.07.2019
         //Fill fashion fields inCOD5813 Undo Purchase Receipt Line PostItemJournalLine()
         ItemJournalLine_PT."Item Category Code" := PurchRcptLine_PT."Item Category Code";
-        //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine_PT."BET FN Colour" := PurchRcptLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Statistic Colour Code" := PurchRcptLine_PT."BET FN Statistic Colour Code";
-        // BEDAV USC 16.10.15
         ItemJournalLine_PT."BET FN Size Run" := PurchRcptLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := PurchRcptLine_PT."BET FN Size";
         ItemJournalLine_PT."BET FN Identification Nos Type" := PurchRcptLine_PT."BET FN Identification Nos Type";
@@ -68,7 +65,6 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     /// <param name="OldPurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
     procedure FillFNFieldsInInsertNewReceiptLine(var NewPurchRcptLine_PT: Record "Purch. Rcpt. Line"; OldPurchRcptLine_PT: Record "Purch. Rcpt. Line")
     begin
-        // beterna SKe 12.07.2019
         //Fill fashion fields inCOD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
         NewPurchRcptLine_PT."BET FN Amount" := -OldPurchRcptLine_PT."BET FN Amount";
         NewPurchRcptLine_PT."BET FN Amount LCY" := -OldPurchRcptLine_PT."BET FN Amount LCY";
@@ -83,7 +79,6 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     var
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
     begin
-        // beterna SKe 15.07.2019
         // Setzt "Received Not Invoiced" bei Storno der Einkauslieferzeile
         GetCanceledWhseReceiveHeaders(PurchRcptLine_PT, TempPurchRcptHeader_LTT);
         ModifyWhseReceiveHeaders(PurchRcptLine_PT, TempPurchRcptHeader_LTT);
@@ -98,10 +93,9 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
     begin
-        // beterna SKe 15.07.2019
         // Einkaufslieferköpfe aus stornierten Einkaufslieferzeilen sammeln.
         PurchRcptLine_LT.CopyFilters(PurchRcptLine_LT);
-        PurchRcptLine_LT.SetRange(Correction, true); // beterna SKe 15.07.2019 todo
+        PurchRcptLine_LT.SetRange(Correction, true);
         if PurchRcptLine_LT.FindSet() then
             repeat
                 if not PurchRcptHeader_PTT.Get(PurchRcptLine_LT."Document No.") then begin
@@ -121,7 +115,6 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     var
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
     begin
-        // beterna SKe 15.07.2019
         // "Received not Invoiced" auf EK-Lieferkopf setzen.
         PurchRcptHeader_PTT.Reset();
         if PurchRcptHeader_PTT.FindSet() then

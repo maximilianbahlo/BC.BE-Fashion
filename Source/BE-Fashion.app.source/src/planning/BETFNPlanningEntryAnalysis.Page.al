@@ -384,12 +384,10 @@ page 5138666 "BET FN Planning Entry Analysis"
     var
         PlanningAnalysisMgt_LC: Codeunit "BET FN Planning Analysis Mgt";
     begin
-        //### BEDAV OL ASH 151221...
         PlanningAnalysisMgt_LC.CreateTempPlanningEntryTable(Rec, FilterArray_G, HideEmptyLines_G, CreateByQuery_G);
 
         Rec.FindSet();
         CurrPage.Update(false);
-        //### ...BEDAV OL ASH 151221
     end;
 
     /// <summary>

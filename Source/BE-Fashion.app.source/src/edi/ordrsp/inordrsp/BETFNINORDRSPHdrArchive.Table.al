@@ -4,10 +4,7 @@
 /// </summary>
 table 5079471 "BET FN IN ORDRSP Hdr Archive"
 {
-    // BEDAV FL 09.02.17 - Zeilen löschen im Delete Trigger
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete Trigger (#891)
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN ORDRSP Header Archive';
     LookupPageId = "BET FN IN ORDRSP Archive List";
@@ -260,14 +257,12 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         INORDRSPLineArchive_LT: Record "BET FN IN ORDRSP Line Archive";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV FL 09.02.17...
         INORDRSPLineArchive_LT.Reset();
         INORDRSPLineArchive_LT.SetRange("Document No.", "No.");
         INORDRSPLineArchive_LT.SetRange("Version No.", "Version No.");
         if not INORDRSPLineArchive_LT.IsEmpty() then
-            INORDRSPLineArchive_LT.DeleteAll(true); //beterna BL 16.03.2017 +TRUE
-        // ...BEDAV FL 09.02.17
+            INORDRSPLineArchive_LT.DeleteAll(true);
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDRSP Header", "No.", 0); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDRSP Header", "No.", 0);
     end;
 }

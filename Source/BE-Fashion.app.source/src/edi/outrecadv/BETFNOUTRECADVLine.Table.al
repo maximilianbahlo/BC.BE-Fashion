@@ -4,7 +4,6 @@
 /// </summary>
 table 5232663 "BET FN OUT RECADV Line"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
 
     Caption = 'OUT RECADV Line';
     DataClassification = CustomerContent;

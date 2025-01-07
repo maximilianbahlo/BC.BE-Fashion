@@ -4,10 +4,6 @@
 /// </summary>
 page 5079410 "BET FN Item Category Card FN"
 {
-    // BEDAV CZ 12.02.16 Konsignations Kennzeichen
-    // BEDAV DAN 01.03.17 #885 - Funktion zum Aufruf der Baumansicht
-    // beterna CLI 09.12.2018 Feld "Manage Product Groups" im Zuge Upgrade auf BC 130 CU1 entfernt
-    // beterna KWE 12.07.19 - Action Produktgruppe entfernt
 
     Caption = 'Item Category Card';
     DataCaptionFields = "Code", Description;

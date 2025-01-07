@@ -4,10 +4,6 @@
 /// </summary>
 table 5079457 "BET FN IN Orders Line"
 {
-    // BEDAV BL 05.04.2016 : "Error Text" auf FlowField und Text 80 -> 250 geändert
-    // BEDAV BL 08.04.2016 : OnDelete -> Archivieren und Löschen der Error COdes
-    // BEDAV BL 11.04.2016 : neue Felder 104 - 107 (aus Huber übernommen)
-    // BEDAV BL 06.05.2016 : neue Felder 108 + 109
 
     Caption = 'IN ORDERS Line';
     DataClassification = CustomerContent;
@@ -227,7 +223,6 @@ table 5079457 "BET FN IN Orders Line"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_LTR: RecordRef;
     begin
-        //BEDAV BL 08.04.2016
         RecRef_LTR.GetTable(Rec);
         EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
 

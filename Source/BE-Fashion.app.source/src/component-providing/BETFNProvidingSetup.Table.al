@@ -4,7 +4,6 @@
 /// </summary>
 table 5407830 "BET FN Providing Setup"
 {
-    // beterna MTH 25.07.18 Erstellt für Komponentenbeistellung (KBS)
 
     Caption = 'Providing Setup';
     DataClassification = CustomerContent;

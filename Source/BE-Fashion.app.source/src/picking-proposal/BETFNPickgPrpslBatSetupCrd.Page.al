@@ -4,7 +4,6 @@
 /// </summary>
 page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
 {
-    // beterna MTH 01.10.2018 Objekt angelegt
 
     ApplicationArea = All;
     UsageCategory = Lists;

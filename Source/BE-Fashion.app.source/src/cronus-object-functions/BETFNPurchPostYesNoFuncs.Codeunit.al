@@ -16,7 +16,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     var
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
-        // beterna CLI 13.05.19
         // FN Funktion zum Aufruf von COD 90 "Purch-Post" ohne commit. Ersetzt COD 91 Code().
         if IsHandled_P then
             exit;
@@ -49,7 +48,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         FunctionalityNotSupportedErr: Label 'Posting without a COMMIT is currently not supported.';
     begin
-        // beterna CLI 13.05.19
         // Buchung CU 90 ohne COMMIT.
         PurchSetup_LT.Get();
         if PurchSetup_LT."Post with Job Queue" then
@@ -69,7 +67,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
     begin
-        // beterna CLI 13.05.19
         // analog CU 91 ConfirmPost().
         DefaultOption := 3;
 
@@ -106,7 +103,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         ConfirmManagement: Codeunit "Confirm Management";
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
     begin
-        // beterna CLI 13.05.19
         // Confirm vor Buchung aus COD 91.
         if not HideDialog_P then
             case PurchaseHeader_PT."Document Type" of

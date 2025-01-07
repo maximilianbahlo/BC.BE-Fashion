@@ -25,11 +25,8 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         //     exit;
 
         // LocationBinMandantory_L := WHSGoodDataMgt_LC.GetLocationsBinMandantory();
-
-        // // BEDAV USC 03.11.14...
         // if LocationBinMandantory_L = '' then
         //     exit;
-        // // ... BEDAV USC 03.11.14
 
         // case SalesHeader_PT."Document Type" of
         //     SalesHeader_PT."Document Type"::Invoice:
@@ -100,11 +97,8 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
             exit;
 
         LocationBinMandantory_L := WHSGoodDataMgt_LC.GetLocationsBinMandantory();
-
-        // BEDAV USC 03.11.14...
         if LocationBinMandantory_L = '' then
             exit;
-        // ... BEDAV USC 03.11.14
 
         case PurchHeader_PT."Document Type" of
             PurchHeader_PT."Document Type"::Invoice:
@@ -165,14 +159,12 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
-        // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
                 if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
-                    // ...BEDAV USC 04.12.14
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
-                end;  // BEDAV USC 04.12.14
+                end;
 
         // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
         /*
@@ -199,14 +191,12 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
-        // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
                 if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
-                    // ...BEDAV USC 04.12.14
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
-                end;  // BEDAV USC 04.12.14
+                end;
 
         // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
         /*
@@ -239,15 +229,12 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
         if IsHandled then
             exit;
-
-        // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
                 if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
-                    // ...BEDAV USC 04.12.14
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
-                end;  // BEDAV USC 04.12.14
+                end;
 
         // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
         /*
@@ -276,14 +263,12 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
-        // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if AdviceHeader_PT."Posting Date" <> WorkDate() then
-                if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin //BEDAV CLI 05.10.15 Ticket #552
-                                                                                         // ...BEDAV USC 04.12.14
+                if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
                     AdviceHeader_PT.Validate("Posting Date", WorkDate());
                     AdviceHeader_PT.Modify();
-                end;  // BEDAV USC 04.12.14
+                end;
 
         // woher die Liefermengen eingetragen werden ist im Projekt zu definieren / zu programmieren
         /*
@@ -399,19 +384,15 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                 Item_LT.SetFilter("Location Filter", ItemJournalBatch_LT."BET FN Location Code");
                 Item_LT.SetFilter("Date Filter", '..%1', ItemJournalBatch_LT."BET FN Inventory To Date");
                 Item_LT.SetFilter("No.", TempItem_LTT."No.");
-                // beterna FD 16.07.2021...
-                // beterna SKe 11.02.2020 .. not supported in AL #todo
                 // CalcQtyOnHand.SetPostingDateDocumentNo_FN(ItemJournalBatch_LT."Posting Date", ItemJournalBatch_LT."Document No.");
                 // CalcQtyOnHand.SetZeroQty_FN(false);
                 // CalcQtyOnHand.SetDontCreateLinesWithNoInv_FN(false);
                 //Error('Not supported in BC/AL');
-                // .. beterna SKe 11.02.2020
                 CalcQtyOnHand.SetTableView(Item_LT);
-                CalcQtyOnHand.InitializeRequest(ItemJournalBatch_LT."BET FN Posting Date", ItemJournalBatch_LT."BET FN Document No", true, false); // beterna FD 16.07.2021
-                CalcQtyOnHand.UseRequestPage(false); // beterna FD 16.07.2021 true
+                CalcQtyOnHand.InitializeRequest(ItemJournalBatch_LT."BET FN Posting Date", ItemJournalBatch_LT."BET FN Document No", true, false);
+                CalcQtyOnHand.UseRequestPage(false);
                 CalcQtyOnHand.RunModal();
                 Clear(CalcQtyOnHand);
-            // ...beterna FD 16.07.2021
             until TempItem_LTT.Next() = 0;
         Window_L.Close();
     end;

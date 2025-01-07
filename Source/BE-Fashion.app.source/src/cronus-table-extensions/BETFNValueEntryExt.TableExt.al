@@ -8,14 +8,6 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
     // 
     // [sales-bonus], [intercompany], [consignment], PREV
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV USC 30.03.16 TableRelations ergänzt (#599)
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // BEDAV TJ 08.02.17 new field 5407703
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 28.02.2018 #1074 Code10 => Code20 bei Item Category Code
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna NL 24.08.2018 Erweiterung um Felder von BE-POS
 
     fields
     {

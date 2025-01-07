@@ -57,7 +57,6 @@ table 5079330 "BET FN Purchase Line Matrix"
                 Colours_LT: Record "BET FN Colour";
                 ColourAss_LT: Record "BET FN Colours Assigned";
             begin
-                // BEDAV USC 06.11.15..
                 if Colour = '' then begin
                     "Statistic Colour Code" := '';
                     "Colour Description" := '';

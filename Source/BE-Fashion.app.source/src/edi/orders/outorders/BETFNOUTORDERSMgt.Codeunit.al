@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079465 "BET FN OUT ORDERS Mgt"
 {
-    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
 
 
     trigger OnRun()

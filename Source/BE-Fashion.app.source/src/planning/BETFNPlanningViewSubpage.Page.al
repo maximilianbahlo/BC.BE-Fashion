@@ -5,7 +5,6 @@
 #pragma warning disable AL0432
 page 5138659 "BET FN Planning View Subpage"
 {
-    // BEDAV ASH 160107 : Umsatzanteile
 
     Caption = 'Total View';
     DeleteAllowed = false;
@@ -279,7 +278,7 @@ page 5138659 "BET FN Planning View Subpage"
                                                                               //QtyClosingInvVisible_G := PlanDoc_PT."Plan Qty. Closing Inv.";    //### Menge Endbestand
             QtyPurchVisible_G := PlanDoc_PT."Plan Qty. Purchase";             //### Menge Einkauf
 
-            PercentageVisible_G := PlanDoc_PT."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";    //### BEDAV ASH 160107
+            PercentageVisible_G := PlanDoc_PT."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";
 
         end else begin
             //### VK-Werte:
@@ -303,7 +302,7 @@ page 5138659 "BET FN Planning View Subpage"
                                                                                    //QtyClosingInvVisible_G := PlanDocLevel_PT."Plan Qty. Closing Inv.";    //### Menge Endbestand
             QtyPurchVisible_G := PlanDocLevel_PT."Plan Qty. Purchase";             //### Menge Einkauf
 
-            PercentageVisible_G := PlanDocLevel_PT."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";    //### BEDAV ASH 160107
+            PercentageVisible_G := PlanDocLevel_PT."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";
         end;
 
         CurrPage.Update(false);

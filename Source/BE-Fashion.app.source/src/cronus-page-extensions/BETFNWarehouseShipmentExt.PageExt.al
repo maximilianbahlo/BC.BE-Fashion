@@ -489,8 +489,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // beterna THK 20.04.20
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromWarehouseShipment(Rec, false, false, false, true);
                 end;
             }

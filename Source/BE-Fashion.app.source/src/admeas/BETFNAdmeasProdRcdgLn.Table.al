@@ -4,7 +4,6 @@
 /// </summary>
 table 5407730 "BET FN Admeas Prod Rcdg Ln"
 {
-    // beterna FD 25.07.17  - Toleranz
 
     Caption = 'Admeas. Prod. Recording Line';
     DataClassification = CustomerContent;
@@ -744,7 +743,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         xDiffL: Decimal;
         xRefValueL: Decimal;
     begin
-        // beterna FD 25.07.17
         GetPDMSetup();
         if not Evaluate(DiffL, Diff) then
             DiffL := 0;
@@ -793,7 +791,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
 
     local procedure GetPDMSetup()
     begin
-        // beterna FD 25.07.17
         if not PDMSetupRead then
             BETFNPDMSetup.Get();
         PDMSetupRead := true;

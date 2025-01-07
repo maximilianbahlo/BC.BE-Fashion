@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5407683 "BET FN Test Functions"
 {
-    // beterna CLI 18.11.2018 Variable Session_LT in Funktion SalesOrder_Random gelöscht
-    // beterna KWE 10.07.19 - Fkt. CreateDummyInventoryForWhseShptDocument, CreateDummyInventoryForZone entfernt
 
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced with demo data module.';

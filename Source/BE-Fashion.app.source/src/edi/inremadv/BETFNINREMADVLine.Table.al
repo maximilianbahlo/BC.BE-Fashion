@@ -4,9 +4,6 @@
 /// </summary>
 table 5232533 "BET FN IN REMADV Line"
 {
-    // BEDAV FLB 29.03.11 Objekt angelegt
-    // BEDAV TSC 04.04.12 neue Felder 1015..1021
-    // BEDAV USC 27.05.13 in NAV 2013 eingebaut
 
     Caption = 'IN REMADV Line';
     DrillDownPageId = "BET FN IN REMADV Lines";

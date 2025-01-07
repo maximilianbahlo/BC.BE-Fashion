@@ -53,7 +53,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                         EvaluateInput();
                     end;
                 }
-                // usercontrol(FocusHandler; "Beterna.NavAddins.FocusHandler")
                 // {
 
                 //     trigger AddinReady(sender: Variant; e: DotNet EventArgs)

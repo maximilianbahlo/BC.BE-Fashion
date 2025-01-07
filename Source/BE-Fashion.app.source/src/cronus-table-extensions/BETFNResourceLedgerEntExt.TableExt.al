@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5232694 "BET FN Resource Ledger Ent Ext" extends "Res. Ledger Entry"
 {
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     fields
     {

@@ -46,7 +46,7 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
                     (SalesLine_LT."Special Order" and
                     ((SalesLine_LT."Special Order Purch. Line No." <> 0) or
                     (SalesLine_LT."Special Order Purchase No." <> '')))
-                then begin      //beterna DAN 10.08.17
+                then begin
                     Item_LT.Reset();
                     Item_LT.Get(SalesLine_LT."No.");
                     if (Item_LT."Vendor No." <> '') and (Vendor_LT.Get(Item_LT."Vendor No.")) then begin
@@ -90,18 +90,16 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
     begin
         PurchHeader_LT.Init();
         PurchHeader_LT.Validate("Document Type", PurchHeader_LT."Document Type"::Order);
-        PurchHeader_LT.Insert(true);  //beterna DAN
+        PurchHeader_LT.Insert(true);
         PurchHeader_LT.Validate("Document Date", WorkDate());
         PurchHeader_LT.Validate("Expected Receipt Date", WorkDate());
         PurchHeader_LT.Validate("Posting Date", WorkDate());
         PurchHeader_LT.Validate("Buy-from Vendor No.", Item_PT."Vendor No.");
         PurchHeader_LT.Validate("Location Code", SalesLine_PT."Location Code");
-        //beterna DAN
         //PurchHeader_LT.Insert(true);
 
         OnCreateNewPurchHdrOnBeforeModifyPurchHdr(PurchHeader_LT, SalesLine_PT);
         PurchHeader_LT.Modify(true);
-        //beterna
 
         PurchHeader_PT := PurchHeader_LT;
     end;

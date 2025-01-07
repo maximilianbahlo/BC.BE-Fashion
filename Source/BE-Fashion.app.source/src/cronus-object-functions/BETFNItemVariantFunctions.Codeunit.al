@@ -19,7 +19,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
         OrderLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna CLI 05.08.19 aus TAB5401 Item Variant
         Empty := true;
         ItemEntry_LT.Reset();
         ItemEntry_LT.SetCurrentKey("Item No.", "Variant Code");
@@ -84,7 +83,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
         ItemVariant_LT: Record "Item Variant";
         VariantAlreadyExistsErr: Label 'Variant already exists for %1 %2 %3 %4 %5 %6 %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
-        // beterna CLI 05.08.19 aus TAB5401 Item Variant
         // Check if variant for size run, size and colour is already existing.
         Item_LT.Get(ItemVariant_PT."Item No.");
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
@@ -110,7 +108,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_LTR: RecordRef;
     begin
-        // beterna KWE 16.08.2019
         // Übernommen aus TAB5401
         RecRefToCheck_LTR.GetTable(ItemVariant_PT);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
@@ -125,7 +122,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
         ProdBOMLine_LT: Record "Production BOM Line";
         VariantCodeInUseErr: Label 'You cannot delete item variant %1 because there is at least one %2 that includes this Variant Code.', Comment = '%1 %2';
     begin
-        // beterna KWE 16.08.2019
         // Übernommen aus TAB5401
         // Check If Prod Bom Line exists
         ProdBOMLine_LT.Reset();
@@ -146,7 +142,6 @@ codeunit 5138731 "BET FN Item Variant Functions"
     var
         RenameNotAllowedErr: Label 'Rename is not allowed.';
     begin
-        // beterna KWE 16.08.2019
         // Rename not allowed
         Error(RenameNotAllowedErr);
     end;

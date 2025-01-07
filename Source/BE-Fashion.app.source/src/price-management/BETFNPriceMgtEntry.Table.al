@@ -4,8 +4,6 @@
 /// </summary>
 table 5079276 "BET FN Price Mgt Entry"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     Caption = 'Price Management Entry';
     DrillDownPageId = "BET FN Price Mgt Entries";

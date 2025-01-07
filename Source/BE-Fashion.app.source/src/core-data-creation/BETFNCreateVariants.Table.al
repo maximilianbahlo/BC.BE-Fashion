@@ -4,9 +4,6 @@
 /// </summary>
 table 5079203 "BET FN Create Variants"
 {
-    // BEDAV   USC 13.05.14 Colour Text => Colour Description
-    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna ROP 11.06.18 #1141, FieldNo.(44-->300),Field 4..23-->101..120, Field 24..43-->201..220, New Fields:121..140,221..241
 
     Caption = 'Create Variants';
     DataClassification = CustomerContent;

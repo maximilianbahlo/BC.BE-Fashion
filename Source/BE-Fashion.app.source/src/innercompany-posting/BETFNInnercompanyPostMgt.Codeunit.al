@@ -10,7 +10,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     var
         TransferHeader_LT: Record "Transfer Header";
     begin
-        // beterna CLI 24.07.19
         // Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
         if TransferHeader_LT.Get(TransferShipmentHeader_PT."Transfer Order No.") then
             if TransferHeader_LT."BET FN Post As Sales" then
@@ -21,7 +20,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     var
         TransferHeader_LT: Record "Transfer Header";
     begin
-        // beterna CLI 24.07.19
         // Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
         if TransferHeader_LT.Get(TransferReceiptHeader_PT."Transfer Order No.") then
             if TransferHeader_LT."BET FN Post As Sales" then
@@ -34,9 +32,7 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         Inbound_L: Boolean;
         PostAsSales_L: Boolean;
     begin
-        // beterna CLI 24.07.19
         // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten. Aus COD5704 Fkt. OnRun().
-        // Ursprünglich: BEDAV TJ 13.02.17
         PostAsSales_L := InnercompanyPostingMgt_LC.IsSalesNeeded(TransferHeader_PT, Inbound_L, 0);   //0 = Shipment
         if PostAsSales_L then begin
             TransferHeader_PT.Validate("BET FN Post As Sales", PostAsSales_L);
@@ -51,9 +47,7 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         Inbound_L: Boolean;
         PostAsSales_L: Boolean;
     begin
-        // beterna CLI 24.07.19
         // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten. Aus COD5705 Fkt. OnRun().
-        // Ursprünglich: BEDAV TJ 13.02.17
         PostAsSales_L := InnercompanyPostingMgt_LC.IsSalesNeeded(TransferHeader_PT, Inbound_L, 1);   //1 = Receipt
         if PostAsSales_L then begin
             TransferHeader_PT.Validate("BET FN Post As Sales", PostAsSales_L);
@@ -67,7 +61,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         SourceLocation_LT: Record Location;
         TargetLocation_LT: Record Location;
     begin
-        //Fashion BEDAV TJ 08.02.17
         case Type_P of
             Type_P::Shipment:
                 begin
@@ -94,7 +87,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
 
     procedure CheckTransferAsSales(SourceLocation_PT: Record Location; TargetLocation_PT: Record Location): Boolean
     begin
-        //Fashion BEDAV TJ 08.02.17
 
         //es dürfen nicht beide Lagerorte "Transfer with Invoice" haben
         //möglich über Umlagerung, kein Sales
@@ -126,7 +118,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         NextLineNo_L: Integer;
         NoAverageCostFoundErr: Label 'No average cost found for item %1.', Comment = '%1';
     begin
-        //Fashion BEDAV TJ 08.02.17
         case Type_P of
             Type_P::Shipment:
                 begin
@@ -186,11 +177,8 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                     PostAsInvoiceSalesHeader_LT.Validate("Location Code", SourceLocation_LT.Code);
 
                 PostAsInvoiceSalesHeader_LT."BET FN Transfer Order No" := TransferHeader_PT."No.";
-
-                // beterna MTH 25.07.18...
                 if TransferHeader_PT."BET FN Source Type" = Database::"BET FN Component Providing Hdr" then
                     PostAsInvoiceSalesHeader_LT."BET FN Component Prov Doc No" := TransferHeader_PT."No.";
-                // ...beterna MTH 25.07.18
 
                 PostAsInvoiceSalesHeader_LT."BET FN Source Type" := Database::"Transfer Header";
                 PostAsInvoiceSalesHeader_LT."BET FN Source No" := TransferHeader_PT."No.";
@@ -221,11 +209,8 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                     PostAsInvoicePurchHeader_LT.Validate("Location Code", TargetLocation_LT.Code);
 
                 PostAsInvoicePurchHeader_LT."BET FN Transfer Order No" := TransferHeader_PT."No.";
-
-                // beterna MTH 25.07.18...
                 if TransferHeader_PT."BET FN Source Type" = Database::"BET FN Component Providing Hdr" then
                     PostAsInvoicePurchHeader_LT."BET FN Component Prov Doc No" := TransferHeader_PT."BET FN Source No";
-                // ...beterna MTH 25.07.18
 
                 if PostAsInvoicePurchHeader_LT."Document Type" = PostAsInvoicePurchHeader_LT."Document Type"::"Credit Memo" then
                     PostAsInvoicePurchHeader_LT."Vendor Cr. Memo No." := PostAsInvoiceSalesHeader_LT."No.";
@@ -251,13 +236,10 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                     PostAsInvoiceSalesLine_LT."BET FN Is Innercompany Posting" := TransferLine_LT."BET FN Is Innercompany Posting";
                     PostAsInvoiceSalesLine_LT.Validate("Variant Code", TransferLine_LT."Variant Code");
                     PostAsInvoiceSalesLine_LT.Validate(Quantity, TransferLine_LT."Qty. to Ship");
-
-                    // beterna MTH 25.07.18...
                     if TransferLine_LT."BET FN Source Type" = Database::"BET FN Component Providing Ln" then begin
                         PostAsInvoiceSalesLine_LT."BET FN Component Prov Doc No" := TransferLine_LT."BET FN Source No";
                         PostAsInvoiceSalesLine_LT."BET FN Component Prov Line No" := TransferLine_LT."BET FN Source Line No";
                     end;
-                    // ...beterna MTH 25.07.18
 
                     //Einkaufszeilen
                     PostAsInvoicePurchLine_LT.Init();
@@ -278,13 +260,10 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                         PostAsInvoicePurchLine_LT.Validate("Return Reason Code", TransferHeader_PT."BET FN Return Reason Code");
                         PostAsInvoiceSalesLine_LT.Validate("Return Reason Code", TransferHeader_PT."BET FN Return Reason Code");
                     end;
-
-                    // beterna MTH 25.07.18...
                     if TransferLine_LT."BET FN Source Type" = Database::"BET FN Component Providing Ln" then begin
                         PostAsInvoicePurchLine_LT."BET FN Component Prov Doc No" := TransferLine_LT."BET FN Source No";
                         PostAsInvoicePurchLine_LT."BET FN Component Prov Line No" := TransferLine_LT."BET FN Source Line No";
                     end;
-                    // ...beterna MTH 25.07.18
 
                     if Item_LT."No." <> TransferLine_LT."Item No." then
                         Item_LT.Get(TransferLine_LT."Item No.");
@@ -564,7 +543,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     var
         Location_LT: Record Location;
     begin
-        // beterna SKe 17.01.2020
         // Set "Is Innercompany Posting"
         if Location_LT.Get(PurchaseLine_PT."Location Code") then
             PurchaseLine_PT."BET FN Is Innercompany Posting" := Location_LT."BET FN Trans With Inv Cr Memo";

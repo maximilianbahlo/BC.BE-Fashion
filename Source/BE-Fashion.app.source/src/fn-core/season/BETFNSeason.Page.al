@@ -4,8 +4,6 @@
 /// </summary>
 page 5079230 "BET FN Season"
 {
-    // BEDAV CLI 03.08.15 - Fktn. GetSelectionFilter_FN
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     Caption = 'Season';
@@ -82,10 +80,8 @@ page 5079230 "BET FN Season"
         Season_LT: Record "BET FN Season";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV CLI 03.08.15..
         CurrPage.SetSelectionFilter(Season_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForSeason_FN(Season_LT));
-        // ..BEDAV CLI 03.08.15
     end;
 
     /// <summary>

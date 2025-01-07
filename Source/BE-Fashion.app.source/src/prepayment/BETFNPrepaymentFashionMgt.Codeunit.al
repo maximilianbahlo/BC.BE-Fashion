@@ -162,12 +162,9 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             ReleaseSalesDocument_LC.PerformManualCheckAndRelease(SalesHeader_LT);
 
         Window_L.Close();
-
-        // BEDAV DP 07.06.16..
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
             //statt
             //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
-            // ..BEDAV DP 07.06.16
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
             SalesHeader_LT.Modify();
             Clear(SalesPostPrepaymentFunctions_LC);
@@ -228,12 +225,9 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         //ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);
 
         Window_L.Close();
-
-        // BEDAV DP 07.06.16..
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
             //statt
             //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
-            // ..BEDAV DP 07.06.16
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
             Clear(SalesPostPrepaymentFunctions_LC);
             SalesPostPrepaymentFunctions_LC.CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(SalesHeader_LT);
@@ -358,7 +352,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesInvHeader_LT: Record "Sales Invoice Header";
     begin
-        // beterna SKe 18.07.2019
         // Analog COD 443 Sales-Post Prepayment (Yes/No)
         case DocumentType_P of
             DocumentType_P::Invoice:

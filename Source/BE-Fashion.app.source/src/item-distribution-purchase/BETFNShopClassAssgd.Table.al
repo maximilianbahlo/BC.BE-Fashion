@@ -4,7 +4,6 @@
 /// </summary>
 table 5079314 "BET FN Shop Class Assgd"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Shop Classes Assigned';
     DrillDownPageId = "BET FN Shop Class Assgd";

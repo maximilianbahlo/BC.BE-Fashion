@@ -4,14 +4,7 @@
 /// </summary>
 report 5079414 "BET FN Package Content List"
 {
-    // FN TB 24.06.14 Bericht komplett überarbeitet
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
     // 
-    // BEDAV   HW  12.09.16 Pictureaufruf angepasst
-    // beterna ROP 14.06.18 #1141, Anp. Package Header - OnAfterGetRecord()
-    // beterna CLI 05.03.19 Code-Isolierung: Anpassung Variable in Trigger "Package Header - OnAfterGetRecord" (COD365 -> COD5079419)
-    // beterna OW 01.07.20 #993 Barcodes: Font durch Bild ersetzt, Package Header - OnAfterGetRecord() angepasst
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -204,8 +197,6 @@ report 5079414 "BET FN Package Content List"
                         TempPackageLine_GTT.FindSet()
                     else
                         TempPackageLine_GTT.Next();
-
-                    // FN TB 12.08.14 ...
                     Clear(Item_GT);
                     Clear(TempBlob_GC);
                     TempTenantMedia_GTT.Reset();
@@ -219,7 +210,6 @@ report 5079414 "BET FN Package Content List"
                                 CopyStream(OutStream_L, InStream_L);
                             end;
                         end;
-                    // ... FN TB 12.08.14
 
 
                     if TempPackageLine_GTT."EAN-Code" <> '' then begin
@@ -239,7 +229,7 @@ report 5079414 "BET FN Package Content List"
                         if BETFNSizesAssigned."Print Size" <> '' then
                             TempPackageLine_GTT.Size := BETFNSizesAssigned."Print Size";
 
-                    ReportNo_G := GetReportNo(TempPackageLine_GTT."Item No."); //BEDAV SF 28.03.15
+                    ReportNo_G := GetReportNo(TempPackageLine_GTT."Item No.");
 
                 end;
 
@@ -565,8 +555,6 @@ report 5079414 "BET FN Package Content List"
                         TempPrintMatrixContainer_GTT.FindSet()
                     else
                         TempPrintMatrixContainer_GTT.Next();
-
-                    // FN TB 12.08.14 ...
                     Clear(Item_GT);
                     Clear(TempBlob_GC);
                     TempTenantMedia_GTT.Reset();
@@ -580,17 +568,16 @@ report 5079414 "BET FN Package Content List"
                                 CopyStream(OutStream_L, InStream_L);
                             end;
                         end;
-                    // ... FN TB 12.08.14
 
                     TotalQty_G += TempPrintMatrixContainer_GTT.Sum;
 
                     TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, Customer_GT."Language Code");
 
                     PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
-                    ReportNo_G := GetReportNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 28.03.15
+                    ReportNo_G := GetReportNo(TempPrintMatrixContainer_GTT."No.");
 
                 end;
 
@@ -620,11 +607,9 @@ report 5079414 "BET FN Package Content List"
 
                 Clear(ShipToAddr);
                 Clear(FormatAddr_LC);
-                // beterna CLI 05.03.19...
                 // statt: FormatAddr_LC.PackageShipToAddr_FN(ShipToAddr,"Package Header");
                 Clear(FormatAddressFunctions_LC);
                 FormatAddressFunctions_LC.PackageShipToAddr_FN(ShipToAddr, "Package Header");
-                // ...beterna CLI 05.03.19
                 FormatAddr_LC.Company(CompanyAddr_G, CompanyInf_GT);
 
                 TotalQty_G := 0;
@@ -651,7 +636,7 @@ report 5079414 "BET FN Package Content List"
                                                                                 , TempPrintMatrixContainer_GTT
                                                                                 , TempPrintMatrixContainerEntry_GTT
                                                                                 , PrintAllSizes_G
-                                                                                , CompressSizes_G //FN ROP 14.06.18...
+                                                                                , CompressSizes_G
                                                                                 );
                 end;
             end;
@@ -704,10 +689,8 @@ report 5079414 "BET FN Package Content List"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 25.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 25.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -719,10 +702,8 @@ report 5079414 "BET FN Package Content List"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                 }
@@ -823,7 +804,6 @@ report 5079414 "BET FN Package Content List"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //BEDAV SF 28.03.15...
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 
@@ -834,7 +814,6 @@ report 5079414 "BET FN Package Content List"
             exit(Item_LT."No. 2");
 
         exit(ItemNo_P);
-        //...BEDAV SF 28.03.15
     end;
 }
 

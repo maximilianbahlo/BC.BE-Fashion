@@ -9,10 +9,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
     // //### 090618 : VJ-Zahlen-Berechnung für Kontrollbeleg: Vergleichsindex mit verwenden
     // //###          (Bsp.: Fil. 102 soll VJ-Werte von 101 bekommen)
     // 
-    // BEDAV LINK 110202 : Markierung Ist/Plan für alle Zeilen, nicht nur Planzeilen filtern (für Demo!)
-    // BEDAV LINK 120801 : für aktuellen Monat nichtmehr alle offenen Orders der letzten Monate einrechnen!
     // 
-    // BEDAV ASH 141103 : Erstellen Kontrollbeleg - RefCube-Zeilen: gleiche Zeilennummer wie PlanCube verwenden
 
     ObsoleteState = Pending;
     ObsoleteTag = '22.3';
@@ -234,8 +231,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 RefCubeNew_LT.Date := RefCube_LT.Date;
                 RefCubeNew_LT."First Month" := RefCube_LT."First Month";
                 RefCubeNew_LT."Last Month" := RefCube_LT."Last Month";
-
-                //### BEDAV ASH 141103... : gleiche Zeilennummer wie PlanCube verwenden!
                 //Clear(RefCubeNew_LT."Entry No.");
                 PlanCube_LT.Reset();
                 PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
@@ -254,7 +249,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 PlanCube_LT.SetRange(Date, DateRef_LT.Date);
                 PlanCube_LT.FindFirst();
                 RefCubeNew_LT."Entry No." := PlanCube_LT."Entry No.";
-                //### ...BEDAV ASH 141103
 
                 RefCubeNew_LT.Insert();
             until RefCube_LT.Next() = 0;
@@ -373,7 +367,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 1");    //### HWG
                     Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 1");    //### Filialgruppe
-                                                                                          //.... OTBEntry_LT."Fashion Grade"    //### Modegrad
 
                     //### FDim:
                     Database::"BET FN Fashion Dimension 1":

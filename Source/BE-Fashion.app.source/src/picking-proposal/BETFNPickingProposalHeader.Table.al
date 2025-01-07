@@ -4,8 +4,6 @@
 /// </summary>
 table 5232714 "BET FN Picking Proposal Header"
 {
-    // beterna MTH 26.09.18 Felder 15..16
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
 
     Caption = 'Picking Proposal Header';
     DrillDownPageId = "BET FN Picking Proposal List";
@@ -184,7 +182,6 @@ table 5232714 "BET FN Picking Proposal Header"
                     PickingProposalPreselection_LT.SetRange("Whs. Shipment created");
                     PickingProposalPreselection_LT.DeleteAll();
                     case "Allocation sequence" of
-                        // beterna CLI 07.05.2020 #1363...
                         // "Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount" :
                         //   PickingProposalMgt_LC.CreatePreselectionCustOrder(Rec);
                         // "Allocation sequence"::"Order     Sort:Priority/Order Date" :
@@ -193,7 +190,6 @@ table 5232714 "BET FN Picking Proposal Header"
                             PickingProposalMgt_LC.CreatePreselectionCustOrder(Rec);
                         "Allocation sequence"::"Order sorted by Priority and Order Date":
                             PickingProposalMgt_LC.CreatePreselectionOrder(Rec);
-                    // ...beterna CLI 07.05.2020
                     end;
                 end;
             end;

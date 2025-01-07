@@ -16,10 +16,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         Item_LT: Record Item;
     begin
-        // beterna CLI 12.10.2018
         //Fill fashion fields inCopyFromSalesLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := SalesLine_PT."VAT Prod. Posting Group";
-        // FN WHS
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
             ItemJournalLine_PT."BET FN Warehouse Source Type" := Database::"Sales Line";
@@ -38,18 +36,15 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     ItemJournalLine_PT."BET FN Warehouse Source Doc" := ItemJournalLine_PT."BET FN Warehouse Source Doc"::"S. Return Order";
             end;
         end;
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         ItemJournalLine_PT."BET FN Colour" := SalesLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Statistic Colour Code" := SalesLine_PT."BET FN Statistic Colour Code";
-        // BEDAV USC 16.10.15
         ItemJournalLine_PT."BET FN Size Run" := SalesLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := SalesLine_PT."BET FN Size";
         ItemJournalLine_PT."BET FN Identification Nos Type" := SalesLine_PT."BET FN Identification Nos Type";
         ItemJournalLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
         ItemJournalLine_PT."BET FN Order Season" := SalesLine_PT."BET FN Order Season";
         Item_LT.Get(SalesLine_PT."No.");
-        // BEDAV BL 23.12.2016 statt: "No."
         ItemJournalLine_PT."BET FN Season" := Item_LT."BET FN Season";
         ItemJournalLine_PT."BET FN Brand" := SalesLine_PT."BET FN Brand";
         ItemJournalLine_PT."BET FN Division" := Item_LT."BET FN Division";
@@ -64,7 +59,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Order Type Variable" := SalesLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := SalesLine_PT."VAT Bus. Posting Group";
         ItemJournalLine_PT."BET FN Retail Consignment Type" := SalesLine_PT."BET FN Retail Consignment Type";
-        // BEDAV CZ 12.02.16
         ItemJournalLine_PT."BET FN FDim1" := SalesLine_PT."BET FN FDim1";
         ItemJournalLine_PT."BET FN FDim2" := SalesLine_PT."BET FN FDim2";
         ItemJournalLine_PT."BET FN FDim3" := SalesLine_PT."BET FN FDim3";
@@ -79,7 +73,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := SalesLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Valuation Price" := SalesLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := SalesLine_PT."BET FN Label Price LCY";
-        ItemJournalLine_PT."BET FN Is Innercompany Posting" := SalesLine_PT."BET FN Is Innercompany Posting"; //Fashion BEDAV TJ 08.02.17
+        ItemJournalLine_PT."BET FN Is Innercompany Posting" := SalesLine_PT."BET FN Is Innercompany Posting";
 
         ItemJournalLine_PT."BET FN Ship-to Code" := SalesLine_PT."BET FN Ship To Code";
     end;
@@ -93,10 +87,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
     begin
-        // beterna CLI 12.10.2018
         //Fill fashion fields inCopyFromPurchLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := PurchLine_PT."VAT Prod. Posting Group";
-        // FN WHS
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
             ItemJournalLine_PT."BET FN Warehouse Source Type" := Database::"Purchase Line";
@@ -115,10 +107,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     ItemJournalLine_PT."BET FN Warehouse Source Doc" := ItemJournalLine_PT."BET FN Warehouse Source Doc"::"P. Return Order";
             end;
         end;
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         ItemJournalLine_PT."Item Category Code" := PurchLine_PT."Item Category Code";
-        //"Product Group Code" := PurchLine."Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine_PT."BET FN Season Type" := PurchLine_PT."BET FN Season Type";
         ItemJournalLine_PT."BET FN Colour" := PurchLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
@@ -156,8 +146,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN FDim9" := PurchLine_PT."BET FN FDim9";
         ItemJournalLine_PT."BET FN FDim10" := PurchLine_PT."BET FN FDim10";
         ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := PurchLine_PT."VAT Bus. Posting Group";
-        ItemJournalLine_PT."BET FN Retail Consignment Type" := PurchLine_PT."BET FN Retail Consignment Type";   // BEDAV CZ 12.02.16
-        ItemJournalLine_PT."BET FN Is Innercompany Posting" := PurchLine_PT."BET FN Is Innercompany Posting"; //Fashion BEDAV TJ 08.02.17
+        ItemJournalLine_PT."BET FN Retail Consignment Type" := PurchLine_PT."BET FN Retail Consignment Type";
+        ItemJournalLine_PT."BET FN Is Innercompany Posting" := PurchLine_PT."BET FN Is Innercompany Posting";
 
         if (PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order) and PurchLine_PT."BET FN Phys. Inventory" then begin
             ItemJournalLine_PT."Phys. Inventory" := PurchLine_PT."BET FN Phys. Inventory";
@@ -178,7 +168,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         Item_LT: Record Item;
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
-        // beterna CLI 03.04.2019
         // FN-Felder füllen
         ItemJnlLine_PT."BET FN Colour" := ValueEntry_PT."BET FN Colour";
         ItemJnlLine_PT."BET FN Size Run" := ValueEntry_PT."BET FN Size Run";
@@ -227,22 +216,15 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure FillFNFieldsInItemJnlLineFromSalesHeader(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")
     begin
-        // beterna SKe 24.04.2019
         //Fill fashion fields inCopyFromSalesLine().
         ItemJournalLine_PT."Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
         ItemJournalLine_PT."BET FN Contact No" := SalesHeader_PT."Sell-to Contact No.";
-        // BEDAV THK 23.04.14
         ItemJournalLine_PT."BET FN Is Intercompany Sale" := SalesHeader_PT."Sell-to IC Partner Code" <> '';
-
-
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83 CopyFromSalesHeader()
-        //Fashion BEDAV TJ 13.02.17...
         if SalesHeader_PT."BET FN Transfer Order No" <> '' then begin
             ItemJournalLine_PT."Order Type" := ItemJournalLine_PT."Order Type"::Transfer;
             ItemJournalLine_PT."Order No." := SalesHeader_PT."BET FN Transfer Order No";
         end;
-        //...Fashion BEDAV TJ 13.02.17
     end;
 
     /// <summary>
@@ -252,10 +234,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInItemJnlLineFromPurchHeader(var ItemJournalLine_PT: Record "Item Journal Line"; PurchHeader_PT: Record "Purchase Header")
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         ItemJournalLine_PT."BET FN Source Purchaser Code" := PurchHeader_PT."Purchaser Code";
-        // BEDAV TJ 13.02.17...
         if PurchHeader_PT."BET FN Transfer Order No" <> '' then begin
             ItemJournalLine_PT."Order Type" := ItemJournalLine_PT."Order Type"::Transfer;
             ItemJournalLine_PT."Order No." := PurchHeader_PT."BET FN Transfer Order No";
@@ -269,7 +249,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
     procedure InitFields_FN(ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         ItemJournalLine_PT."BET FN Colour" := '';
         ItemJournalLine_PT."BET FN Size Run" := '';
@@ -283,7 +262,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Label Type" := '';
         ItemJournalLine_PT."BET FN Vendor No" := '';
         ItemJournalLine_PT."BET FN Statistic Colour Code" := '';
-        // BEDAV USC 15.10.15
 #pragma warning disable AL0432
         ItemJournalLine_PT."BET FN Vendor Item No" := '';
 #pragma warning restore AL0432
@@ -311,7 +289,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         CreateNewVariants_LC: Codeunit "BET FN Create Vrnts And More";
         UnknownVariantErr: Label 'Unknown variant.';
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         Variant_LT.Reset();
         if (JournalLine_PT."BET FN Identification Nos Type" <> JournalLine_PT."BET FN Identification Nos Type"::Default) then
@@ -330,12 +307,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     Variant_LT.SetRange("BET FN Colour", JournalLine_PT."BET FN Colour");
                     Variant_LT.SetRange("BET FN Size Run", JournalLine_PT."BET FN Size Run");
                     Variant_LT.SetRange("BET FN Size", JournalLine_PT."BET FN Size");
-                    // BEDAV SF 03.02.17 ...
                     if (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::Purchase)
                     //STATT:
                     //if (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::Purchase) OR
                     //   (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::"Positive Adjmt.")
-                    // ... BEDAV SF 03.02.17
                     then
                         if Variant_LT.FindFirst() then begin
                             Variant_LT.TestField("BET FN Blocked For Purchase", false);
@@ -364,7 +339,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna KWE 05.08.201
         // Übernommen aus TAB83
         if JournalLine_PT."Entry Type" in [JournalLine_PT."Entry Type"::Sale, JournalLine_PT."Entry Type"::"Negative Adjmt."] then
             EAN_LT.Get(EANNo_P);
@@ -385,11 +359,9 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         if (ItemJournalLine_PT."BET FN Identification Nos Type" <> ItemJournalLine_PT."BET FN Identification Nos Type"::Default) and (ItemJournalLine_PT."Variant Code" = '') then
             exit;
-        // BEDAV SF 22.02.16...
         if EAN_LT.GetEAN_FN(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", EAN_LT) then
             ItemJournalLine_PT."BET FN EAN Code" := EAN_LT.Code
 
@@ -403,7 +375,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
 
         ItemJournalLine_PT."Dimension Set ID" :=
@@ -420,12 +391,9 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
-        // beterna BL 30.07.2018 ...
         if ItemJournalLine_PT."Item No." = '' then
             exit;
-        // ... beterna BL 30.07.2018
         ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", ItemJournalLine_PT."Unit of Measure Code", ItemJournalLine_PT."Posting Date"));
 
         if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
@@ -450,7 +418,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         DimensionManagement_LC: Codeunit DimensionManagement;
         DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         ItemJournalLine_PT."New Shortcut Dimension 1 Code" := '';
         ItemJournalLine_PT."New Shortcut Dimension 2 Code" := '';
@@ -477,7 +444,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure ValidateVariantCode(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna CLI 30.10.19
         ItemJnlLine_PT.Validate("Variant Code");
     end;
 
@@ -490,17 +456,14 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
     begin
-        // beterna SKe 28.01.2020
         // Fill FN fields
         ItemJournalLine."BET FN Item No 2" := Item."No. 2";
-        // BEDAV TK 06.07.2015...
         if Item."VAT Bus. Posting Gr. (Price)" <> '' then
             ItemJournalLine."BET FN VAT Bus Posting Gr Pr" := Item."VAT Bus. Posting Gr. (Price)"
         else begin
             SalesReceivablesSetup_LT.Get();
             ItemJournalLine."BET FN VAT Bus Posting Gr Pr" := SalesReceivablesSetup_LT."VAT Bus. Posting Gr. (Price)";
         end;
-        // ...BEDAV TK 06.07.2015
         ItemJournalLine."BET FN VAT Prod Posting Group" := Item."VAT Prod. Posting Group";
         ItemJournalLine."BET FN Season" := Item."BET FN Season";
         ItemJournalLine."BET FN Brand" := Item."BET FN Brand";
@@ -541,7 +504,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemVariant_LT: Record "Item Variant";
         Item: Record Item;
     begin
-        // beterna SKe 28.01.2020
         // Fill FN fields
         if ItemJournalLine_PT."Variant Code" <> '' then begin
             ItemVariant_LT.Get(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
@@ -552,7 +514,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             if (ItemJournalLine_PT."Item No." <> '') and (ItemJournalLine_PT."BET FN Colour" <> '') then begin
                 ColourAssi_LT.Get(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."BET FN Colour");
                 ItemJournalLine_PT."BET FN Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";
-                // BEDAV USC 15.10.15
                 ItemJournalLine_PT."BET FN Colour Description" := ColourAssi_LT."Colour Description";
             end;
 
@@ -575,7 +536,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateFNDimForItemNo(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna SKe 28.01.2020
         if ItemJnlLine_PT."Item No." = '' then begin
 #pragma warning disable AL0432
             CreateNewDim_FN(
@@ -608,7 +568,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 28.01.2020
         // Get() Gen. Bus. Posting Group from Fashion Setup
         if ItemJnlLine_PT."Entry Type" in [ItemJnlLine_PT."Entry Type"::Transfer] then begin
             FashionSetup_LT.Get();
@@ -623,7 +582,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForPostingDate(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna SKe 28.01.2020
         if xItemJnlLine_PT."Posting Date" <> ItemJnlLine_PT."Posting Date" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
@@ -635,7 +593,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna SKe 28.01.2020
         if xItemJnlLine_PT."Location Code" <> ItemJnlLine_PT."Location Code" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
@@ -647,7 +604,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForNewLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna SKe 28.01.2020
         if xItemJnlLine_PT."New Location Code" <> ItemJnlLine_PT."New Location Code" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
@@ -717,7 +673,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure ClearDiscountAmountGross(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna SKe 28.01.2020
         if (ItemJnlLine_PT."BET FN Real Gs Sales Pr LCY" <> 0) and (ItemJnlLine_PT."Entry Type" = ItemJnlLine_PT."Entry Type"::Sale) then
             ItemJnlLine_PT.Validate(ItemJnlLine_PT."BET FN Real Gs Sales Pr LCY")
         else
@@ -735,7 +690,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
 
         CreateDefaultDimSourceForLocation(ItemJournalLine_PT, DefaultDimSource, ItemJournalLine_PT."Location Code");
-        // beterna SKe 28.01.2020
         ItemJournalLine_PT.CreateDim(DefaultDimSource);
 
 #pragma warning disable AL0432
@@ -755,7 +709,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForSalespersPurchCode(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 28.01.2020
 #pragma warning disable AL0432
         CreateNewDim_FN(
               ItemJournalLine_PT,
@@ -775,10 +728,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
-        // beterna SKe 28.01.2020
         // DIM vom Lagerort
         CreateDefaultDimSourceForLocation(ItemJournalLine_PT, DefaultDimSource, ItemJournalLine_PT."Location Code");
-        // beterna SKe 28.01.2020
         ItemJournalLine_PT.CreateDim(DefaultDimSource);
 
 #pragma warning disable AL0432
@@ -799,14 +750,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna SKe 28.01.2020
         if ItemJournalLine_PT."Variant Code" <> '' then begin
             ItemVariant_LT.Get(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
             if not ItemJournalLine_PT."Phys. Inventory" then
-                // BEDAV SF 03.02.17 ...
                 if ItemJournalLine_PT."Entry Type" in [ItemJournalLine_PT."Entry Type"::Purchase] then
                     //STATT: if "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  then begin
-                    // ... BEDAV SF 03.02.17
                     ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
         end;
     end;
@@ -819,7 +767,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         Bin_LT: Record Bin;
     begin
-        // beterna SKe 28.01.2020
         if Bin_LT.Get(ItemJournalLine_PT."Location Code", ItemJournalLine_PT."Bin Code") then
             ItemJournalLine_PT."BET FN Zone Code" := Bin_LT."Zone Code"
         else
@@ -834,7 +781,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         Bin_LT: Record Bin;
     begin
-        // beterna SKe 28.01.2020
         if Bin_LT.Get(ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."New Bin Code") then
             ItemJournalLine_PT."BET FN New Zone Code" := Bin_LT."Zone Code"
         else
@@ -848,7 +794,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForNo(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 28.01.2020
         if ItemJournalLine_PT."No." = '' then begin
 #pragma warning disable AL0432
             CreateNewDim_FN(
@@ -921,10 +866,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             GLSetup.Get();
             // .. temp
 
-            // BE-terna Fashion ..
             BETFNKeyDataCalculateMgt.GetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost);
             UnitCostValue := UnitCost;
-            // .. BE-terna Fashion
 
             // Cronus
             ItemJournalLine."Unit Amount" :=

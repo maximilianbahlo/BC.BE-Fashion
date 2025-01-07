@@ -4,8 +4,6 @@
 /// </summary>
 table 5407605 "BET FN In Season Item Trkg"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna FD 04.09.2018  - Merge JF/ML-Erweiterungen aus NAV2017
     //                        - DataPerCompany wieder aktiviert
 
     Caption = 'In-Season Item Tracking';

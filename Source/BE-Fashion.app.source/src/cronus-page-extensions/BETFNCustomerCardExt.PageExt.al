@@ -274,7 +274,6 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
                     RecRef_LRR: RecordRef;
                 begin
-                    // beterna FD 02.11.2021
                     RecRef_LRR.GetTable(Rec);
                     ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, true);
                 end;

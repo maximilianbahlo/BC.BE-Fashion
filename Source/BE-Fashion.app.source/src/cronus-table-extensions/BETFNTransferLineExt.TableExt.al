@@ -9,23 +9,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
     // Fashion USC 04.09.14 Vorgabe DIM vom Lagerort holen
     //                      neue Funktionen CreateNewDim_FN, CreateTransitDim_FN, ShowNewDimensions_FN, ShowTransitDimensions_FN
     // 
-    // BEDAV FL 29.09.14 Neuer Brutto VK-Preis / Transit Brutto VK-Preis füllen
-    // BEDAV LT 30.10.14 Validate Item No. 2 --> GetSingleFashionAttributes_FN
-    // BEDAV LT 06.01.15 GetVariant_FN -->CalcGrossSalesPrices_FN
     // USC 08.04.15 neue Felder 5407541..5407545
-    // BEDAV CZ 22.04.15 Geschätsbuchungsgruppe aus dem Kopf
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV HW 30.10.15 +Fkt ShowReclasDimensions_FN
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // BEDAV CLI 01.04.16 Ticket 651: Funktion "GetVariant_FN" angepasst
-    // BEDAV CLI 24.08.16 Fkt. IsShippedDimChanged erweitert
-    // BEDAV TJ 08.02.17 new Field 5232659
-    // BEDAV TJ 13.02.17 Fkt. GetIsInnerCompanyPosting
-    // beterna USC 29.12.17 #1067 im Validate der "Item No." den Quellcode zur Belegung des "VAT Bus. Posting Gr. (Price)" analog zu T83
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 02.11.2018 #1117 Prüfung ob Artikelerstellung aus Beschreibung heraus erlaubt ist
-    // beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen in COD5079406 "Transfer Line Functions" ausgelagert, Funktionsaufrufe angepasst:
     //                                             - GetVariant_FN
     //                                             - GetEAN_FN
     //                                             - GetSingleFashionAttributes_FN
@@ -36,11 +20,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
     //                                             - ShowTransitDimensions_FN
     //                                             - CalcGrossSalesPrices_FN
     //                                             - ShowReclasDimensions_FN
-    // beterna CLI 13.08.19 Fkt. ShowReclasDimensions_FN wieder einegfügt --> löschen
-    // beterna KWE 22.08.2019 - "GetTransHeader" FN-Code in COD5407872 ausgelagert
-    // beterna CLI 23.09.19 Upgrade BC140 CU3 auf CU4:
     //                        - Neue ID für Funktion ShowReclasDimensions_FN (30 > 5079201)
-    // beterna KWE 02.01.2020 - Reservierungsfunktionalität auf Cronus zurückgesetzt
 
     fields
     {
@@ -263,7 +243,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
-                // ...Fashion WHS
             end;
 
             trigger OnValidate()
@@ -286,7 +265,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                     end else
                         Error(NoIsNotUniqueErr);
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232651; "BET FN Colour Description"; Text[50])

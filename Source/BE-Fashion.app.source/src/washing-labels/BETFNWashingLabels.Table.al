@@ -5,8 +5,6 @@
 /// </summary>
 table 5138713 "BET FN Washing Labels"
 {
-    // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
-    // beterna KWE 25.04.19 - Code-Isolierung: Picture Text - OnValidate() & .NET entfernt
 
     Caption = 'Washing Labels';
     DrillDownPageId = "BET FN Washing Labels";

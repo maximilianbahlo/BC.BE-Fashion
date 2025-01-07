@@ -208,7 +208,6 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
             PurchaseReceiptLine_LT.LockTable();
             if PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
                 PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - PurchaseLine_PT.Quantity);
-                // beterna CLI 19.02.19...
                 // statt:
                 // if PurchaseReceiptLine_LT."Quantity in Invoice" < 0 then begin
                 //   PurchaseReceiptLine_LT.Validate("Quantity in Invoice",0);
@@ -216,7 +215,6 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
                 if ((PurchaseReceiptLine_LT.Quantity > 0) and (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" < 0)) or
                     ((PurchaseReceiptLine_LT.Quantity < 0) and (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" > 0)) then
                     PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", 0);
-                // ..beterna CLI 19.02.19
                 PurchaseReceiptLine_LT.Modify();
             end;
         end;

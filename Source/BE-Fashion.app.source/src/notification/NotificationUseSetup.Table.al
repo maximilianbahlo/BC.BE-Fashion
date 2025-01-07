@@ -5,8 +5,6 @@
 table 5232612 "BET FN Notification Use Setup"
 {
     // !!! Achtung: Für weitere Verwendungen muss das Optionsfeld "Type of Use" erweitert werden und entsprechend die Programmierung in dem Prozess integriert werden!!!
-    // BEDAV SF 16.02.16 Type of Use erw. um Webshop
-    // beterna FN TB 03.05.18 #1123 Feld "Code" auf 10 Zeichen verkürzt
     //                              Feld "Page Name to Show Rec in NAV" auf Text 80 geändert
     //                              TableRelation/LookUp von Feldern "Page No. to Show Rec in NAV", "Page Name to Show Rec in NAV" auf AllObjWithCaption geändert
 

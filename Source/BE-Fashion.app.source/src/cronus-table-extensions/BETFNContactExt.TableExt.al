@@ -5,9 +5,6 @@
 tableextension 5407849 "BET FN Contact Ext" extends Contact
 {
 
-    // beterna USC 12.07.18 Upgrade NAV 2018 CU05 - Anpassung notwendig
-    // beterna CLI 05.08.19 Code-Isolierung: FN-Funktion SetNoMessage_FN gelöscht --> Funktionalität bereits durch Fkt. SetHideValidationDialog vorhanden
-
     fields
     {
         #region FN CRM

@@ -4,7 +4,6 @@
 /// </summary>
 page 5407793 "BET FN Factories Assigned"
 {
-    // beterna FD 09.03.17  - #867 New object
 
     ApplicationArea = All;
     UsageCategory = Lists;

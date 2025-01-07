@@ -6,8 +6,6 @@ table 5138688 "BET FN Process Chain Header"
 {
     // Fashion ProcessChain
     // 
-    // BEDAV USC 14.10.14 Fehler in "Procedure Template Shipment"-OnValidate korrigiert
-    // BEDAV bf SF 04.05.15 Anp. zum 14.10.14 "Procedure Template PDM"
 
     Caption = 'Process Chain Header';
     DrillDownPageId = "BET FN Process Chain List";
@@ -83,10 +81,8 @@ table 5138688 "BET FN Process Chain Header"
                                 ModelProcLine_LT."Document Type" := ModelProcLine_LT."Document Type"::Order;
                                 ModelProcLine_LT."Document No." := "Assigned Order No.";
                             end;
-                            //BEDAV bf SF 04.05.15...
                             ModelProcLine_LT."Calculation Condition" := ModelProcTemplLine_LT."Calculation Condition";
                             ModelProcLine_LT."Affects Ending Date" := ModelProcTemplLine_LT."Affects Ending Date";
-                            //...BEDAV bf SF 04.05.15
                             //STATT:
                             //ModelProcLine_LT."Calculation Condition" := ModelProcTask_LT."Calculation Condition";
                             //ModelProcLine_LT."Affects Ending Date" := ModelProcTask_LT."Affects Ending Date";
@@ -162,8 +158,8 @@ table 5138688 "BET FN Process Chain Header"
                                 ModelProcLine_LT."Document Type" := ModelProcLine_LT."Document Type"::Order;
                                 ModelProcLine_LT."Document No." := "Assigned Order No.";
                             end;
-                            ModelProcLine_LT."Calculation Condition" := ModelProcTemplLine_LT."Calculation Condition";  // BEDAV USC 14.10.14 statt: ModelProcTask_LT."Calculation Condition";
-                            ModelProcLine_LT."Affects Ending Date" := ModelProcTemplLine_LT."Affects Ending Date";  // BEDAV USC 14.10.14 statt: ModelProcTask_LT."Affects Ending Date";
+                            ModelProcLine_LT."Calculation Condition" := ModelProcTemplLine_LT."Calculation Condition";
+                            ModelProcLine_LT."Affects Ending Date" := ModelProcTemplLine_LT."Affects Ending Date";
                             ModelProcLine_LT."Active Version" := "Active Version";
                             ModelProcLine_LT."Linked To var. Order Status" := ModelProcTemplLine_LT."Linked To var. Order Status";
                             ModelProcLine_LT."Variable Shipping Time" := ModelProcTask_LT."Variable Shipping Time";

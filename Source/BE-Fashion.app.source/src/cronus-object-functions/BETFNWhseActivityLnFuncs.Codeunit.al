@@ -15,8 +15,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="PostedWhseReceiptLine_PT">Record "Posted Whse. Receipt Line".</param>
     procedure FillFNFieldsInWhseActivLine(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     begin
-        // beterna CLI 24.02.19
-        // beterna MTH 31.05.18...
         WhseActivLine_PT."BET FN Item No 2" := PostedWhseReceiptLine_PT."BET FN Item No 2";
         WhseActivLine_PT."BET FN Colour" := PostedWhseReceiptLine_PT."BET FN Colour";
         WhseActivLine_PT."BET FN Size Run" := PostedWhseReceiptLine_PT."BET FN Size Run";
@@ -26,7 +24,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WhseActivLine_PT."BET FN Create Date" := WorkDate();
         WhseActivLine_PT."BET FN Create Time" := Time();
         WhseActivLine_PT."BET FN Process Type" := WhseActivLine_PT."BET FN Process Type"::Stacking;
-        // ...beterna MTH 31.05.18
     end;
 
     /// <summary>
@@ -38,8 +35,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         Bin_LT: Record Bin;
         Zone_LT: Record Zone;
     begin
-        // beterna CLI 25.04.19
-        // beterna USC 07.09.2017 (#978)
         if TempWarehouseActivityLine_PT."Item No." <> '' then begin
             TempWarehouseActivityLine_PT.Validate("Item No.");
             if TempWarehouseActivityLine_PT."Variant Code" <> '' then
@@ -70,7 +65,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         EAN_LT: Record "BET FN EAN";
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
         if WarehouseActivityLine_PT."Item No." = '' then
             exit;
@@ -114,7 +108,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         if WarehouseActivityLine_PT."Variant Code" <> '' then
             if GetEAN_FN(EAN_LT, WarehouseActivityLine_PT."Item No.", WarehouseActivityLine_PT."Variant Code") then
                 WarehouseActivityLine_PT."BET FN EAN Code" := EAN_LT.Code;
-        // ...Fashion WHS
     end;
 
     /// <summary>
@@ -131,9 +124,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
-        // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
-        // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -152,7 +143,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
                 exit(true)
             else
                 exit(false);
-        // ...Fashion WHS
     end;
 
     /// <summary>
@@ -166,7 +156,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         SizesAss_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
         if WarehouseActivityLine_PT."Item No." = '' then
             exit;
@@ -192,7 +181,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
                     WarehouseActivityLine_PT.Validate("BET FN Size", SizesAss_LT.Size);
             end;
         end;
-        // ...Fashion WHS
     end;
 
     /// <summary>
@@ -204,14 +192,12 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         Item_LT: Record Item;
         ModelCard_LP: Page "BET FN Model Card";
     begin
-        // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
         Clear(Item_LT);
         Item_LT.SetRange("No.", WarehouseActivityLine_PT."Item No.");
         Clear(ModelCard_LP);
         ModelCard_LP.SetTableView(Item_LT);
         ModelCard_LP.RunModal();
-        // ...Fashion WHS
     end;
 
     /// <summary>
@@ -223,10 +209,8 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <returns>Return value of type Boolean.</returns>
     procedure GetEAN_FN(var EAN_PT: Record "BET FN EAN"; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
     begin
-        // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
-        exit(EAN_PT.GetEAN_FN(ItemNo_P, VariantCode_P, EAN_PT));  // BEDAV SF 22.02.16
-        // ...Fashion WHS
+        exit(EAN_PT.GetEAN_FN(ItemNo_P, VariantCode_P, EAN_PT));
     end;
 
     /// <summary>
@@ -235,10 +219,9 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="WarehouseActivityLine_PT">VAR Record "Warehouse Activity Line".</param>
     procedure VerifyFashionAttributesOnBeforeInsert(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     begin
-        // beterna KWE 22.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" - OnInsert().
         // Fashion WHS
-        VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FieldNo("Variant Code"));  // beterna THK 11.05.20
+        VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FieldNo("Variant Code"));
     end;
 
     /// <summary>
@@ -249,7 +232,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
     begin
-        // beterna KWE 22.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" - OnInsert().
         // Fashion WHS
         if WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.") then
@@ -264,7 +246,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnValidateItemNoOnAfterValidateUoMCode_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var Item_PT: Record Item; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Item No. - OnValidate().
         // Fashion WHS
         WarehouseActivityLine_PT."BET FN Item No 2" := Item_PT."No. 2";
@@ -281,7 +262,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="Bin_PT">VAR Record Bin.</param>
     procedure FillZoneCode(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var Bin_PT: Record Bin)
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Bin Code - OnValidate().
         // Fashion WHS
 
@@ -296,7 +276,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure VerifyFashionAttributesOnAfterGetItemVariant(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var ItemVariant_PT: Record "Item Variant"; var IsHandled_P: Boolean)
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Variant Code - OnValidate().
         // Fashion WHS
         VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FieldNo(WarehouseActivityLine_PT."Variant Code"));
@@ -316,7 +295,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
         NoPickingDocumentErr: Label 'No picking document found. Please check internal.';
     begin
-        //beterna SFI 14.04.20
         WarehouseActivityHeader_LT.Reset();
         WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
         WarehouseActivityHeader_LT.SetRange("No.", FirstWhseDocNo, LastWhseDocNo);
@@ -339,8 +317,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     begin
         if CreatePickParameters."Whse. Document Type" <> CreatePickParameters."Whse. Document Type"::Pick then
             exit;
-
-        //beterna SFI 14.04.20
         WarehouseActivityHeader_LT.Reset();
         WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
         WarehouseActivityHeader_LT.SetRange("No.", FirstWhseDocNo, LastWhseDocNo);
@@ -356,7 +332,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         LocationCode: Code[10];
         NotCheckPutawayPick: Boolean;
     begin
-        //beterna SFI 14.04.20
         WarehouseActivityHeader_PT.FindSet();
         repeat
             LocationCode := WarehouseActivityHeader_PT."Location Code";
@@ -376,7 +351,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         FirstLine_P: Boolean;
         HeaderIsChanged_L: Boolean;
     begin
-        //beterna SFI 14.04.20
         FirstLine_P := true;
         Clear(HeaderIsChanged_L);
         WarehouseActivityLine_LT.Reset();
@@ -396,7 +370,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
     local procedure SetShipmentDateOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var HeaderIsChanged_P: Boolean)
     begin
-        //beterna SFI 14.04.20
         if WarehouseActivityHeader_PT."Shipment Date" = 0D then begin
             WarehouseActivityHeader_PT."Shipment Date" := WarehouseActivityLine_PT."Starting Date";
             HeaderIsChanged_P := true;
@@ -412,7 +385,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
     begin
-        //beterna SFI 15.04.20
         //wenn nur ein Whse Docu dann auf Kopf schreiben, ansonsten leeren und Multiorder
         if not FirstLine_P and (WarehouseActivityHeader_PT."BET FN Whse Document No" = '') then
             exit;
@@ -455,7 +427,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="WhseWorksheetLine_PT">Record "Whse. Worksheet Line".</param>
     procedure FillPickWkshLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; WhseWorksheetLine_PT: Record "Whse. Worksheet Line")
     begin
-        //beterna SFI 15.04.20
         WarehouseActivityLine_PT."Starting Date" := WhseWorksheetLine_PT."Shipment Date";
     end;
 
@@ -466,7 +437,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnBeforeRunWhseCreatePick(var WhseWorksheetLine_PT: Record "Whse. Worksheet Line"; var IsHandled_P: Boolean)
     begin
-        // beterna SFI 17.04.20
         CreateWhsePick(WhseWorksheetLine_PT);
         IsHandled_P := true;
     end;

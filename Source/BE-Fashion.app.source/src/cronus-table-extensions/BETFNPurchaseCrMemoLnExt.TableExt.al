@@ -6,14 +6,6 @@ tableextension 5232579 "BET FN Purchase Cr Memo Ln Ext" extends "Purch. Cr. Memo
 {
     // [intercompany],KBS,[consignment],[commission]
     // 
-    // BEDAV SF 26.03.15 new fields 5079393..5079394
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna MTH 25.07.18 KBS - Felder 5407830..5407833
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna KWE 16.08.2019 - Vendor Item No. - OnValidate() in COD5407651 ausgelagert
-    // beterna KWE 03.01.2020 - Vendor Item No. auf Code[20] zurückgesetzt
 
     fields
     {

@@ -4,8 +4,6 @@
 /// </summary>
 table 5138633 "BET FN Purchase Statistic Ent"
 {
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Purchase Statistic Entries';
     DrillDownPageId = "BET FN Fashion Statistic Entrs";

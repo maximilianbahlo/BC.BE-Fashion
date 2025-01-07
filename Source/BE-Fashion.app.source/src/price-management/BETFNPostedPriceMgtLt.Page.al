@@ -4,8 +4,6 @@
 /// </summary>
 page 5232621 "BET FN Posted Price Mgt Lt"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     ApplicationArea = All;
     Caption = 'Posted Price Managements';

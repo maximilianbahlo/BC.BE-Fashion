@@ -402,7 +402,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                 RefCube_LT.Modify();
             until RefCube_LT.Next() = 0;
 
-            CalcInitialTopDown_L := (PlanDoc_RT."Timestamp Reference Values" = 0DT);      //### BEDAV ASH 160307
+            CalcInitialTopDown_L := (PlanDoc_RT."Timestamp Reference Values" = 0DT);
 
             //### noch Zeitstempel im Beleg ändern:
             PlanDoc_RT.Get(RefCube_LT."Planning Document No.");
@@ -415,11 +415,8 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         //### jetzt noch die Vgl.-Werte in die View-Tabelle übernehmen
         UpdateRefViewData(PlanDoc_RT);
-
-        //### BEDAV ASH 160307...
         if CalcInitialTopDown_L then
             CalcTopDown_LC.CalcInitialTopDown(PlanDoc_RT);
-        //### ...BEDAV ASH 160307
 
     end;
 
@@ -442,8 +439,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         //  if Date_LT.Get(Date_RT."Period Type", CALCDATE('<-1Y -CM>', Date_RT."Period Start")) then
         //    Date_RT := Date_LT;
         //end;
-
-        //### BEDAV ASH 150917... : neue Berechnung der VJ-Monate
         Date_LT.Reset();
         Date_LT.SetRange("Period Type", Date_RT."Period Type");
         Date_LT.SetRange("Period No.", Date_RT."Period No.");
@@ -468,7 +463,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         Date_LT.FindLast();
 
         Date_RT := Date_LT;
-        //### ...BEDAV ASH 150917
     end;
 
     /// <summary>
@@ -496,12 +490,9 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             repeat
                 i_L += 1;
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-
-                //### BEDAV ASH 160107...
                 //CalcRefViewData(PlanView_LT);
                 TotalSalesAmount_L := CalcTotalRefSalesAmount(PlanView_LT);
                 CalcRefViewData(PlanView_LT, TotalSalesAmount_L);
-            //### ...BEDAV ASH 160107
 
             until PlanView_LT.Next() = 0;
     end;
@@ -611,14 +602,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanView2_LT."Ref. Cost of Sales" := PlanStat_LT."Vgl. EK Umsatz";
         PlanView2_LT."Ref. Cost Init. Inv." := PlanStat_LT."Vgl. EK Anfangsbestand";
         PlanView2_LT."Ref. Cost Am. Purchase" := PlanStat_LT."Vgl. EK WE (Limit)";
-
-        //### BEDAV ASH 160107...
         if TotalSalesAmount_P <> 0 then
             PlanView2_LT."Ref. Sales Percentage" := PlanView2_LT."Ref. Sales Amount" / TotalSalesAmount_P * 100
         else
             PlanView2_LT."Ref. Sales Percentage" := 0;
-
-        //### ...BEDAV ASH 160107
 
         //### 090615
         if PlanView2_LT.Date <> 0D then
@@ -1194,17 +1181,13 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         PlanView_RTT."Plan Qty. Sale" := PlanStat_LT."Vgl. Menge Umsatz";
         PlanView_RTT."Plan Qty. Purchase" := PlanStat_LT."Vgl. Menge WE (Limit)";
-
-        //### BEDAV ASH 160107...
         if PlanStat_LT."Vgl. VK Umsatz" <> 0 then
             PlanView_RTT."Plan Sales Percentage" := 100
         else
             PlanView_RTT."Plan Sales Percentage" := 0;
-        //### ...BEDAV ASH 160107
 
         //### hier bei Bedarf noch die anderen Werte berechnen:
         //
-        // ...
 
         PlanView_RTT.Modify();
 
@@ -1261,7 +1244,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
             //### hier bei Bedarf noch die anderen Werte berechnen:
             //
-            // ...
 
             PlanView_RTT.Modify();
         end;
@@ -1305,7 +1287,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                             , "Plan Cost Am. Purchase"
                             , "Plan Qty. Sale"
                             , "Plan Qty. Purchase"
-                            , "Plan Sales Percentage"      //### BEDAV ASH 160107
+                            , "Plan Sales Percentage"
                             );
 
         PlanView_RTT."Plan Sales Amount" := PlanView_LT."Plan Sales Amount";
@@ -1320,11 +1302,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanView_RTT."Plan Qty. Sale" := PlanView_LT."Plan Qty. Sale";
         PlanView_RTT."Plan Qty. Purchase" := PlanView_LT."Plan Qty. Purchase";
 
-        PlanView_RTT."Plan Sales Percentage" := PlanView_LT."Plan Sales Percentage";    //### BEDAV ASH 160107
+        PlanView_RTT."Plan Sales Percentage" := PlanView_LT."Plan Sales Percentage";
 
         //### hier bei Bedarf noch die anderen Werte berechnen:
         //
-        // ...
 
         PlanView_RTT.Modify();
 
@@ -1371,18 +1352,13 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         PlanView_RTT."Plan Qty. Sale" := PlanStat_LT."Plan Menge Umsatz";
         PlanView_RTT."Plan Qty. Purchase" := PlanStat_LT."Plan Menge WE (Limit)";
-
-
-        //### BEDAV ASH 160107...
         if PlanStat_LT."Plan VK Umsatz" <> 0 then
             PlanView_RTT."Plan Sales Percentage" := 100
         else
             PlanView_RTT."Plan Sales Percentage" := 0;
-        //### ...BEDAV ASH 160107
 
         //### hier bei Bedarf noch die anderen Werte berechnen:
         //
-        // ...
 
         PlanView_RTT.Modify();
 
@@ -1586,7 +1562,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefCube_LT: Record "BET FN Reference Value Cube";
         i_L: Integer;
     begin
-        //### BEDAV ASH 160107... : Berechnung des zugehörigen VJ-Gesamtumsatzes für eine Viewzeile
         //### - Zeile mit Datum --> alle zugehörigen Cubezeilen )
         //### - Ziele ohne Datum --> alle zugehörigen Cubezeilen ohne Filter auf akt. Ebenenindex
 
@@ -1614,7 +1589,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefCube_LT.CalcSums("Ref. Sales Amount");
 
         exit(RefCube_LT."Ref. Sales Amount");
-        //### ...BEDAV ASH 160107
     end;
 
 

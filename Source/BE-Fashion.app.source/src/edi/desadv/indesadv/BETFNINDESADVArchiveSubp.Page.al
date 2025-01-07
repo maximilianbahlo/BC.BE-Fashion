@@ -4,8 +4,6 @@
 /// </summary>
 page 5079432 "BET FN IN DESADV Archive Subp"
 {
-    // BEDAV BL 02.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

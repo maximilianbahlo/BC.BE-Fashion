@@ -5,7 +5,6 @@
 codeunit 5407700 "BET FN EDI Process Mgt"
 {
     // Erstellung einer möglichst generischen CU zur Verarbeitung aller EDI Nachrichtentypen
-    // BEDAV BL 23.12.2016 : Exportfunktionsaufrufe korrigiert (#743)
     //                       Archivierung nach erfolgreichem SLSRPT/INVRPT (#779)
 
 
@@ -95,12 +94,10 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
     begin
         INSLSRPTHeader_LT.Get(SourceNo_P);
-        // BEDAV SCH BL 23.12.2016 ...
         INSLSRPTMgt_LC.SetHideDialog(true);
         if INSLSRPTMgt_LC.ProcessInSLSRPT(INSLSRPTHeader_LT, FromImport_P) then
             INSLSRPTHeader_LT.Delete(true);
         //statt: INSLSRPTMgt_LC.ProcessInSLSRPT(INSLSRPTHeader_LT,FromImport_P)
-        // ... BEDAV SCH BL 23.12.2016
     end;
 
     local procedure ProcessInInvrpt(SourceNo_P: Code[20]; FromImport_P: Boolean)
@@ -110,11 +107,9 @@ codeunit 5407700 "BET FN EDI Process Mgt"
     begin
         ININVRPTHeader_LT.Get(SourceNo_P);
         ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
-        // BEDAV BL 23.12.2016 ...
         if ININVRPTMgt_LC.ProcessInInvrpt(ININVRPTHeader_LT, FromImport_P) then
             ININVRPTHeader_LT.Delete(true);
         //statt: ININVRPTMgt_LC.ProcessInInvrpt(ININVRPTHeader_LT,FromImport_P);
-        // ... BEDAV BL 23.12.2016
     end;
 
     local procedure ProcessInInvoic(SourceNo_P: Code[20]; FromImport_P: Boolean)
@@ -132,7 +127,6 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
     begin
-        //BEDAV BL 07.06.2016
         INORDERSHeader_LT.Get(SourceNo_P);
         INORDERSMgt_LC.SetHideDialog(HideDialog_G);
         if INORDERSMgt_LC.ProcessInORDERS(INORDERSHeader_LT, FromImport_P) then
@@ -191,7 +185,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         EDIExportHandler_LT.Reset();
         EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
         EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP");
-        EDIExportMgt_LC.ExportOutOrdrsp(EDIExportHandler_LT); //BEDAV BL 23.12.2016 statt: ExportOutPricat
+        EDIExportMgt_LC.ExportOutOrdrsp(EDIExportHandler_LT);
     end;
 
     local procedure ProcessOutDesadv()
@@ -202,7 +196,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         EDIExportHandler_LT.Reset();
         EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
         EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV");
-        EDIExportMgt_LC.ExportOutDesadv(EDIExportHandler_LT); //BEDAV BL 23.12.2016 statt: ExportOutPricat
+        EDIExportMgt_LC.ExportOutDesadv(EDIExportHandler_LT);
     end;
 
     local procedure ProcessOutInvoic()
@@ -261,7 +255,6 @@ codeunit 5407700 "BET FN EDI Process Mgt"
                 BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."INVOIC Message name");
             BETFNEDISetup."ORDERS Message name":
                 BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."ORDERS Message name");
-            //BEDAV BL 07.04.2016
             // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
             else begin
                 IsHandled := false;

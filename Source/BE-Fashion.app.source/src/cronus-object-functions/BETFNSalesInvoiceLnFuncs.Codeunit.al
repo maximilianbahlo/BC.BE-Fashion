@@ -14,7 +14,6 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB113
         // [commission]
         PostedDocCommissionLine_LT.Reset();
@@ -32,7 +31,6 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
     /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillShipmentNo(SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB113 InitFromSalesLine()
         // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
         // [intercompany] (wg. Sachkontenrechnung)
@@ -40,10 +38,8 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
            (SalesInvoiceLine_PT."Shipment Line No." = 0) and
            (SalesLine_PT."Return Receipt No." = '') and
            (SalesLine_PT.Type = SalesLine_PT.Type::Item) and
-           (SalesLine_PT."Qty. to Invoice" <> 0) // BEDAV USC 22.07.15
+           (SalesLine_PT."Qty. to Invoice" <> 0)
         then begin
-            //  "Shipment No." := SalesShptLine."Document No.";  // BEDAV CLI 20.11.15 Testing
-            //  "Shipment Line No." := SalesShptLine."Line No.";  // BEDAV CLI 20.11.15 Testing
             SalesInvoiceLine_PT."Shipment No." := SalesLine_PT."Shipment No.";
             SalesInvoiceLine_PT."Shipment Line No." := SalesLine_PT."Shipment Line No.";
         end;

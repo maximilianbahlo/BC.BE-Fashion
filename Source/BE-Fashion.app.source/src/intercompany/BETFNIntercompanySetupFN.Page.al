@@ -4,7 +4,6 @@
 /// </summary>
 page 5232645 "BET FN Intercompany Setup FN"
 {
-    // BEDAV THK 28.02.17 - "Post Purchase Credit Memo" hinzugefügt
 
     ApplicationArea = All;
     Caption = 'BE-terna Fashion Intercompany Setup';

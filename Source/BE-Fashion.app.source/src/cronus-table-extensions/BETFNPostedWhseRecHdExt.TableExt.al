@@ -6,24 +6,13 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
 {
     // Fashion [edi],IC
     // 
-    // BEDAV USC 20.03.15 - Feld 5232661 angelegt
     //                      Key Whse. Receipt No.,Created from IN DESADV,Send as RECADV,Vendor Shipment No. angelegt
-    // BEDAV SF 09.03.16 new fields 5079298..5079309 Avise , new field 5079485
-    // BEDAV FD 15.03.16 - new fields 5079310..5079311 Advice
     //                   - Field 5079298 Boats Name renamed to Transport Reference (Name of Ship, Flight No., etc.)
     //                   - Field 5079309 Tariff Number renamed to Customs Registration No.
     // Fashion CLI 06.04.16 Prüfung Lagermitarbeiter
-    // BEDAV BL 27.05.2016 - neue Source Felder 5407700 - 5407701, alte EDI Felder 5079440 (Created From IN DESADV), 5079441 (IN DESADV No.), 5232661 (Send as RECADV) gelöscht
     //                     - Key 4 angepasst statt: Whse. Receipt No.,Created From IN DESADV,Send as RECADV,Vendor Shipment No. -> Whse. Receipt No.,Source Type,Vendor Shipment No.
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    // beterna CLI 12.08.19 Merge BC140RTM auf BC140CU2
-    // beterna KWE 27.08.2019 - "OnInsertOnBeforeTestfieldWhseReceiptNos_FN" angelegt
     //                        - OnInsert() in COD5407784 ausgelagert
-    // beterna KWE 06.12.19 OnDelete um IsWhseRcptDeletionAllowed erweitert
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
 
     fields
     {

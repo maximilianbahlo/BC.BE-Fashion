@@ -124,10 +124,8 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
                         Clear(ItemJournalLine_LT);
 
-                        Barcode_L := Barcode_G;  // beterna DAN 28.09.17
+                        Barcode_L := Barcode_G;
                         BarcodeScanMgt_LC.InsertEANFromBarcodeToItemJournalLine(Barcode_G, Cancel_G, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, Rec);
-
-                        // beterna DAN 28.09.17..
                         SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(Barcode_L, ItemNo_L, VariantCode_L);
                         if SourceTable_L = 0 then
                             exit;
@@ -139,7 +137,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                                     LastScanItemNo_G := EAN_LT."Item No.";
                                     LastScanItemDescription_G := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_G));
                                     LastScanSize_G := EAN_LT.Size;
-                                    LastScanColour_G := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                                    LastScanColour_G := EAN_LT."Colour Code";
                                     LastEAN_G := EAN_LT.Code;
                                 end;
                             Database::"BET FN Identification Card":
@@ -148,13 +146,12 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                                     LastScanItemNo_G := IdentCard_LT."Item No.";
                                     LastScanItemDescription_G := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_G));
                                     LastScanSize_G := IdentCard_LT.Size;
-                                    LastScanColour_G := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                                    LastScanColour_G := IdentCard_LT.Colour;
                                     LastEAN_G := IdentCard_LT."No.";
                                 end;
                         end;
 
                         ColoursAssigned_LT.Get(LastScanItemNo_G, LastScanColour_G);
-                        // ..beterna DAN 28.09.17
                         LastScanColourText_G := ColoursAssigned_LT."Colour Description";
 
                         ItemJournalLine_LT.Reset();
@@ -163,17 +160,12 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                         ItemJournalLine_LT.SetRange("Document No.", DocumentNo_G);
                         ItemJournalLine_LT.SetRange("Location Code", LocationCode_G);
                         ItemJournalLine_LT.SetRange("Posting Date", PostingDate_G);
-                        // beterna DAN 28.09.17..
                         ItemJournalLine_LT.SetRange("Item No.", ItemNo_L);
                         ItemJournalLine_LT.SetRange("Variant Code", VariantCode_L);
-                        // ..beterna DAN 28.09.17
                         ItemJournalLine_LT.CalcSums(Quantity);
                         QtyScannedLastSKU_G := ItemJournalLine_LT.Quantity;
-
-                        // beterna DAN 28.09.17..
                         ItemJournalLine_LT.SetRange("Item No.");
                         ItemJournalLine_LT.SetRange("Variant Code");
-                        // ..beterna DAN 28.09.17
                         ItemJournalLine_LT.CalcSums(Quantity);
                         QtyTotalScanned_G := ItemJournalLine_LT.Quantity;
 

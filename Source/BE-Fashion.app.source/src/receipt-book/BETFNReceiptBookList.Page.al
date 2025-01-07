@@ -4,7 +4,6 @@
 /// </summary>
 page 5079394 "BET FN Receipt Book List"
 {
-    // BEDAV FD 17.12.15 Herkunftsbelegnr. (SM)
 
     ApplicationArea = All;
     Caption = 'Receipt Books';

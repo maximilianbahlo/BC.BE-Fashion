@@ -6,8 +6,6 @@ report 5407507 "BET FN Package Label"
 {
     // Fashion: Beleg aktuell nur für Paket aus WA zu verwenden!!! Paket aus UML,... führt zu Fehler
     // 
-    // BEDAV LT 09.07.15 Beachtung wenn WA aus UA dann kein Debitor vorhanden
-    // beterna CLI 05.03.19 Code-Isolierung: Variable FormatAddress_LC in Trigger "Package Header - OnAfterGetRecord" angepasst (COD365 -> COD5079419)
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -162,8 +160,6 @@ report 5407507 "BET FN Package Label"
                 end;
 
                 CustomerNo_G := WhseShipmentHeader_GT."BET FN Destination No";
-
-                //BEDAV LT 09.07.15...
                 //Customer_GT.Get(WhseShipmentHeader_GT."Destination No.");
                 case WhseShipmentHeader_GT."BET FN Destination Type" of
                     WhseShipmentHeader_GT."BET FN Destination Type"::Customer:
@@ -177,7 +173,6 @@ report 5407507 "BET FN Package Label"
                             Name_G := CopyStr(Location_LT.Name, 1, 50);
                         end;
                 end;
-                //...BEDAV LT 09.07.15
                 BETFNICDSShipmentMgt.SetFinalCustomerNoInPackageLabel(WhseShipmentHeader_GT, CustomerNo_G, Name_G);
 
                 CompanyInfo_GT.Get();

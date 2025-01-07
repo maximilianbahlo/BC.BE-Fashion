@@ -15,7 +15,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
     begin
-        // beterna SKe 27.06.2019
         // CreateOutboxSalesInvTrans() deaktivieren
         if ICSetup_LT.Get() then
             IsHandled := ICSetup_LT."Use Fashion IC"
@@ -32,7 +31,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
     begin
-        // beterna SKe 27.06.2019
         // CreateOutboxSalesCrMemoTrans() deaktivieren
         if ICSetup_LT.Get() then
             IsHandled := ICSetup_LT."Use Fashion IC"
@@ -47,7 +45,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     /// <param name="ICInboxTrans_PT">VAR Record "IC Inbox Transaction".</param>
     procedure FillFNFieldsInOutboxTransToInbox(ICOutboxTrans_PT: Record "IC Outbox Transaction"; var ICInboxTrans_PT: Record "IC Inbox Transaction")
     begin
-        // beterna SKe 27.06.2019
         // FN-Felder in OutboxTransToInbox() füllen
         ICInboxTrans_PT."BET FN Delete Sales Order No" := ICOutboxTrans_PT."BET FN Delete Sales Order No";
         ICInboxTrans_PT."BET FN Undo Return Shipment No" := ICOutboxTrans_PT."BET FN Undo Return Shipment No";
@@ -68,7 +65,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
         ICPartner_LT: Record "IC Partner";
     begin
-        // BEDAV THK 17.02.17
         // IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
         if not ICPartner_LT.Get(ICOutboxTransaction_PT."IC Partner Code") then
             exit;

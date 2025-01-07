@@ -4,7 +4,6 @@
 /// </summary>
 table 5407836 "BET FN Shipping Agt Trkg Buf"
 {
-    // beterna bsf 07.11.2018 Objekt erstellt
 
     Caption = 'Shipping Agent Label Tracking Buffer';
     TableType = Temporary;

@@ -92,7 +92,7 @@ codeunit 5079233 "BET FN Customer Search Mgt."
         if SearchTable_PT.GetFilter(SearchTable_PT."Item No. Filter") <> '' then begin
             SalesLine_LT.Reset();
             SalesLine_LT.SetCurrentKey("No.",/*"Cust. Item No.",*/"Location Code", "Sell-to Customer No.");
-            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);  // BEDAV USC 02.12.15
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
             SalesLine_LT.SetFilter("No.", SearchTable_PT.GetFilter(SearchTable_PT."Item No. Filter"));
             SalesLine_LT.SetRange("Sell-to Customer No.", Customer_PT."No.");
             if SalesLine_LT.IsEmpty() then

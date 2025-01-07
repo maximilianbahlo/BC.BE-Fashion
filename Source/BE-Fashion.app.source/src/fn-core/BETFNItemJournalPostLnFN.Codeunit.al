@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079440 "BET FN Item Journal Post Ln FN"
 {
-    // beterna SKe 30.04.2019 - erstellt.
 
     TableNo = "Item Journal Line";
 
@@ -45,7 +44,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     var
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
     begin
-        // beterna SKe 30.04.2019
         TempWhseJournalLine_GTT.DeleteAll();
         ItemJnlPostLine_LC.RunWithCheck(ItemJournalLine_PT);
         GlobalItemLedgEntry_G := ItemJournalLine_PT."Item Shpt. Entry No.";
@@ -53,7 +51,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     local procedure IsNotInternalWhseMovementBETFN(ItemJnlLine: Record "Item Journal Line"): Boolean
     begin
-        // beterna SKe 30.04.2019
         // Prüfung auf Umlagerung innerhalb eines Lagerorts
         if (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Transfer) and
             (ItemJnlLine."Location Code" = ItemJnlLine."New Location Code") and
@@ -78,7 +75,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         WhseJournalLine_LT: Record "Warehouse Journal Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 30.04.2019
         // aus CU 22: Umlagerung innerhalb eines Lagerorts über Logistikbuchblatt
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."MDE Whse. J. Template" = '' then
@@ -194,7 +190,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     var
         ItemLedgerEntryNo_L: Integer;
     begin
-        // beterna SKe 30.04.2019
         if ItemJnlLine_PT."Entry Type" in [ItemJnlLine_PT."Entry Type"::Sale, ItemJnlLine_PT."Entry Type"::Purchase, ItemJnlLine_PT."Entry Type"::"Positive Adjmt.", ItemJnlLine_PT."Entry Type"::"Negative Adjmt."] then begin
             ItemLedgerEntryNo_L := GlobalItemLedgEntry_G;
             CreateWarehouseLine_FN(ItemLedgerEntryNo_L, ItemJnlLine_PT);
@@ -227,7 +222,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NotAllowedErr: Label '%1 %2 no allowed.', Comment = '%1 %2';
     begin
-        // beterna SKe 30.04.2019
         // Ehemals PostWarehouse_FN() aus CU 22: Buchen einer zugehörigen Warehouse Journal Line aus Item Journal Line
         BEWarehouseSetup_LT.Get();
         if not BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then
@@ -400,7 +394,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     local procedure FillWhseJnlLineBuffer(WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var WhseJournalLine_PTT: Record "Warehouse Journal Line" temporary)
     begin
-        // beterna SKe 30.04.2019
         WhseJournalLine_PTT := WarehouseJournalLine_PT;
         WhseJournalLine_PTT."Line No." := NextLineNo_G;
         NextLineNo_G := NextLineNo_G + 10000;
@@ -411,7 +404,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     var
         WhseJnlRegLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
-        // beterna SKe 30.04.2019
         WhseJournalLine_PTT.Reset();
         if WhseJournalLine_PTT.FindSet() then
             repeat

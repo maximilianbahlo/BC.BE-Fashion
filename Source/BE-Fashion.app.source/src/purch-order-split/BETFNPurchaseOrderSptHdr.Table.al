@@ -4,7 +4,6 @@
 /// </summary>
 table 5407650 "BET FN Purchase Order Spt Hdr"
 {
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'Purchase Order Split Header';
     DataClassification = CustomerContent;

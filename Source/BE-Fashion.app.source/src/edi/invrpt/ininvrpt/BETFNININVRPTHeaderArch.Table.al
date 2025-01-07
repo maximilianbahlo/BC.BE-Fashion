@@ -4,10 +4,7 @@
 /// </summary>
 table 5407719 "BET FN IN INVRPT Header Arch"
 {
-    // BEDAV BL 01.02.2017 : div. Felder eingefügt
     // 
-    // BEDAV FL 09.02.17 - Zeilen löschen im Delete Trigger
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN INVRPT Header';
     DrillDownPageId = "BET FN IN INVRPT Archive List";
@@ -427,7 +424,6 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         ININVRPTLineArchive_LT: Record "BET FN IN INVRPT Line Archive";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV FL 09.02.17...
         ININVRPTLineArchive_LT.Reset();
         ININVRPTLineArchive_LT.SetRange("Document No.", "No.");
         ININVRPTLineArchive_LT.SetRange("Version No.", "Version No.");
@@ -435,6 +431,5 @@ table 5407719 "BET FN IN INVRPT Header Arch"
             ININVRPTLineArchive_LT.DeleteAll(true);
 
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVRPT Header", "No.", 0);
-        // ...BEDAV FL 09.02.17
     end;
 }

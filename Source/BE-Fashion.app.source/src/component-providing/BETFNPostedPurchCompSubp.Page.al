@@ -4,7 +4,6 @@
 /// </summary>
 page 5407836 "BET FN Posted Purch Comp Subp"
 {
-    // beterna MTH 25.07.18 KBS
 
     Caption = 'Component Line';
     Editable = false;

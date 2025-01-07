@@ -266,7 +266,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                         // [licensing]
                         CheckLicence();
 
-                        BETFNChangeCommission(); //BEDAV SF 04.05.15...
+                        BETFNChangeCommission();
                     end;
                 }
                 action("BET FN Change Warehouse Shipment Dates")
@@ -281,7 +281,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                         // [licensing]
                         CheckLicence();
 
-                        BETFNChangeWhseShipmentDate(); //BEDAV SF 04.05.15
+                        BETFNChangeWhseShipmentDate();
                     end;
                 }
                 action("BET FN Distribution Shipment Dates")
@@ -345,13 +345,11 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
-        //beterna MTH 15.11.17...
         if Rec."BET FN Agent No" <> '' then begin
             CurrPage.SaveRecord();
             Clear(BETFNCommissionMgt);
             BETFNCommissionMgt.CreateSalesCommissionLines(Rec);
         end;
-        //...beterna MTH 15.11.17
     end;
 
     /// <summary>
@@ -367,7 +365,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         EnterNewCommissionValueTxt: Label 'Please, give an new Commission Value (No of. Lines %1):', Comment = '%1';
         FinishMsg: Label 'The new commission rate %1% has been applied to the marked sale lines.\\Modified: %2\Skipped: %3', Comment = '%1,%2,%3';
     begin
-        //BEDAV SF 04.05.15...
         CurrPage.SetSelectionFilter(SalesLine);
 
         //if ManualCommissionChange_LP.RunModal() <> Action::OK then
@@ -386,7 +383,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Skipped += 1;
             until SalesLine.Next() = 0;
         Message(FinishMsg, CommissionValue, changed, Skipped);
-        //... BEDAV SF 04.05.15
     end;
 
     /// <summary>
@@ -403,7 +399,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         OrderTypeRequiresInventoryCheckErr: Label 'The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.', Comment = '%1';
         WHSShipmentDateChangedMsg: Label 'Whse. Shipment Date was changed.';
     begin
-        //BEDAV SF 04.05.15...
         CurrPage.SetSelectionFilter(SalesLine_LT);
         if SalesLine_LT.FindSet() then begin
             SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
@@ -416,7 +411,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 SalesLineFunctions_LC.ChangeWhseShipmentDateOnSalesLines_FN(SalesLine_LT, WhsShipmentDate_L);
             Message(WHSShipmentDateChangedMsg);
         end;
-        //...BEDAV SF 04.05.15
     end;
 
     local procedure InputDialog(LabelCaption: Text) RetVal: Text
@@ -519,18 +513,15 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     exit;
 
             SalesLine_LT.FindSet(true);
-            //BEDAV LT 20.04.15...
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(SalesLine_LT.Count(), CancelledTxt);
-            //...BEDAV LT 20.04.15
             repeat
-                DialogMgt_LC.UpdateDialog(50); //BEDAV LT 20.04.15
+                DialogMgt_LC.UpdateDialog(50);
                 SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
                 BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader_LT, SalesLine2_LT, IsCancel_P);
-                // Fashion beterna SFI 06.07.18 alle nachfolgenden Variablen von SalesLine_LT auf SalesLine2_LT
                 if IsCancel_P then begin
                     SalesLine2_LT.Validate("BET FN Canceled", true);
-                    if SalesLine2_LT."BET FN Canceled Quantity" > 0 then //BEDAV LT 20.04.15
+                    if SalesLine2_LT."BET FN Canceled Quantity" > 0 then
                         SalesLine2_LT."BET FN Cancel Reason Code" := CancelReason_LT.Code;
                 end else begin
                     SalesLine2_LT.Validate("BET FN Canceled", false);
@@ -539,7 +530,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 SalesLine2_LT.Modify();
                 BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader_LT, SalesLine2_LT, IsCancel_P);
             until SalesLine_LT.Next() = 0;
-            DialogMgt_LC.CloseDialog();  //BEDAV 20.04.15
+            DialogMgt_LC.CloseDialog();
         end;
     end;
 

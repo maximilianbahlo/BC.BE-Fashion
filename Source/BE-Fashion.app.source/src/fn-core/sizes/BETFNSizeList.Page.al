@@ -4,8 +4,6 @@
 /// </summary>
 page 5079204 "BET FN Size List"
 {
-    // BEDAV USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -68,10 +66,8 @@ page 5079204 "BET FN Size List"
         SizesTotal_LT: Record "BET FN Sizes Total";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV USC 23.07.14..
         CurrPage.SetSelectionFilter(SizesTotal_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForSize_FN(SizesTotal_LT));
-        // ..BEDAV USC 23.07.14
     end;
 
     /// <summary>
@@ -80,7 +76,6 @@ page 5079204 "BET FN Size List"
     /// <param name="SizesTotal_PT">VAR Record "BET FN Sizes Total".</param>
     procedure SetSelection(var SizesTotal_PT: Record "BET FN Sizes Total")
     begin
-        // BEDAV USC 23.07.14
         CurrPage.SetSelectionFilter(SizesTotal_PT);
     end;
 

@@ -4,7 +4,6 @@
 /// </summary>
 table 5407512 "BET FN User Chart Period Setup"
 {
-    // BEDAV FD 16.03.16 New object to manage selected chart periods by user
 
     Caption = 'User Chart Period Setup';
     DataClassification = CustomerContent;

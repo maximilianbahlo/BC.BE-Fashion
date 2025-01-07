@@ -5,7 +5,6 @@
 page 5232691 "BET FN Advanced Inventory Info"
 {
     // Übernommen aus Schoeffel
-    // beterna ROP 13.06.18 - #1141 "Value 21".."Value 40"
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -44,7 +43,6 @@ page 5232691 "BET FN Advanced Inventory Info"
                             BETFNItemSearch: Page "BET FN Item Search";
                         begin
                             Clear(BETFNItemSearch);
-                            //ItemSearch_LP.CalledFromSingleField();    //### BEDAV SCH ASH 150930
                             BETFNItemSearch.RunModal();
                             ItemNoFilterGlobal := BETFNItemSearch.GetSelectedItemNo();
                         end;
@@ -80,12 +78,10 @@ page 5232691 "BET FN Advanced Inventory Info"
                         var
                             BETFNLocationGroup: Record "BET FN Location Group";
                         begin
-                            //### BEDAV SCH ASH 160112...
                             if LocGroupFilterGlobal <> '' then begin
                                 LocationFilterGlobal := '';
                                 LocationFilterGlobal := CopyStr(BETFNLocationGroup.GetLocationFilter(LocGroupFilterGlobal, CompanyName()), 1, 100);
                             end;
-                            //### ...BEDAV SCH ASH 160112
                         end;
                     }
                     field(LocationFilter; LocationFilterGlobal)
@@ -567,8 +563,6 @@ page 5232691 "BET FN Advanced Inventory Info"
     procedure SetStyle()
     begin
         StyleGlobal := 'Standard';
-
-        //### BEDAV SCH ASH 151124...
         case Rec."Line Type" of
             Rec."Line Type"::Inventory:
                 StyleGlobal := 'Strong';
@@ -633,8 +627,6 @@ page 5232691 "BET FN Advanced Inventory Info"
 
 
         end;
-
-        //### ...BEDAV SCH ASH 151124
     end;
 
     /// <summary>

@@ -4,7 +4,6 @@
 /// </summary>
 page 5407834 "BET FN Component Providing Crd"
 {
-    // beterna MTH 25.07.18 KBS
 
     Caption = 'Component Providing Card';
     PageType = Card;

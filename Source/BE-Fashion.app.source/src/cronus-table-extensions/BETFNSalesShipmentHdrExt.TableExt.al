@@ -7,18 +7,6 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
 
     // [edi],FK,[intercompany],KBS
     // 
-    // BEDAV LT 27.04.15 Field 5079493
-    // BEDAV SF 18.02.16 new field 5407541
-    // BEDAV SF 19.02.16 new field 5079235
-    // BEDAV SF 22.02.16 new fields 5079485..5079486
-    // BEDAV SF 01.03.16 new field 5407701
-    // BEDAV TK 07.03.2016 neuer Index: Bill-to Customer No.,Currency Code,Shipped Not Invoiced -> Lieferscheine holen
-    // BEDAV CLI 08.04.16 neues Feld 5079487
-    // BEDAV CZ 24.05.16 EDI Felder 5079440..5079445 entfernt
-    // beterna USC 28.02.2018 - #1096 CalcFormula von Feld "Not Complete in Invoice" korrigiert
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
-    // beterna KWE 09.12.2019 - OnDelete um IsDocumentDeletionAllowed erweitert
 
     fields
     {

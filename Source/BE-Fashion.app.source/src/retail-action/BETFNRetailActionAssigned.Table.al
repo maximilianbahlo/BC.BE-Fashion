@@ -4,9 +4,6 @@
 /// </summary>
 table 5079257 "BET FN Retail Action Assigned"
 {
-    // BEDAV USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna FD 05.09.18  - Erweiterungen aus JF
     //                      - Erweiterung Primärschlüssel um Colour Code (Feld war bereits vorhanden)
 
     Caption = 'Retail Action Assigned';
@@ -286,7 +283,6 @@ table 5079257 "BET FN Retail Action Assigned"
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
-        // beterna FD 05.09.18
         RetailActionMgt_LC.TestStatusOpen_RA(Rec);
     end;
 
@@ -294,7 +290,6 @@ table 5079257 "BET FN Retail Action Assigned"
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
-        // beterna FD 05.09.18
         RetailActionMgt_LC.CalcExpectedReceiptDate(RetailActionAssigned_PT);
     end;
 

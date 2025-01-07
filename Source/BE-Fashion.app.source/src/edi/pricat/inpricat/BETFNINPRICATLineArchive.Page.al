@@ -5,8 +5,6 @@
 /// </summary>
 page 5079466 "BET FN IN PRICAT Line Archive"
 {
-    // beterna BL 10.05.2017 : "No Process" eingefügt (#820)
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN PRICAT Line Archive';

@@ -4,7 +4,6 @@
 /// </summary>
 table 5232731 "BET FN Sales Area Mgt Cue"
 {
-    // BEDAV USC 13.07.16 Tabelle angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)
 
     Caption = 'Sales Area Managment Cue';
     DataClassification = CustomerContent;

@@ -4,10 +4,6 @@
 /// </summary>
 table 5407590 "BET FN Quality Check Header"
 {
-    // BEDAV DAN 21.10.16 #766 Item Description von 30 auf 50 geändert
-    // beterna FD 09.03.17 #867 Agenturverwaltung
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 8 No. Series
 
     Caption = 'Quality Check Header';
     DataCaptionFields = "No.", "Order No.", "Item No.";

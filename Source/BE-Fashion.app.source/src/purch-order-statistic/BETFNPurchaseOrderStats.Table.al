@@ -4,15 +4,10 @@
 /// </summary>
 table 5079410 "BET FN Purchase Order Stats"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV SF 10.12.14 Query aus OL new fkt.
     //                                     OpenFilterPageAsRunModal
     //                                     OpenPurchOrderStatistik
     //                                     CreateLinesWithQuery
     //                                     CalcQtyInWhseReceipt
-    // BEDAV USC 21.10.15 + 29.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV LT 21.06.16 nur Belegart Bestellung u. nicht Rechnungen/Reklamationen etc.
-    // beterna USC 28.04.2017 in Fkt. CreateLinesWithQuery im in Fkts.-aufruf CalcQtyInWhseReceipt PurchaseOrderStatisticFilter_PT durch PurchaseOrderStatisticTemp_PT ersetzt (#903)
 
     Caption = 'Purchase Order Statistic';
     DataClassification = CustomerContent;
@@ -366,11 +361,8 @@ table 5079410 "BET FN Purchase Order Stats"
 
 
         Clear(PurchaseOrderStatistic_LQ);
-
-        //BEDAV LT 21.06.16...
         //PurchaseOrderStatistic_LQ.SetFilter(Document_Type_Filter,PurchHeader_LT.GetFilter("Document Type"));
         PurchaseOrderStatistic_LQ.SetRange(Document_Type_Filter, PurchaseOrderStatisticFilter_PT."Document Type"::Order);
-        //...BEDAV LT 21.06.16
 
         PurchaseOrderStatistic_LQ.SetFilter(No_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Document No. Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Buy_from_Vendor_No_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Buy-from Vendor No. Filter"));
@@ -439,8 +431,6 @@ table 5079410 "BET FN Purchase Order Stats"
             PurchaseOrderStatisticTemp_PT."Quantity Shipped" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received;
             PurchaseOrderStatisticTemp_PT."Quantity received" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received;
             PurchaseOrderStatisticTemp_PT."Quantity Invoiced" := PurchaseOrderStatistic_LQ.Sum_Quantity_Invoiced;
-
-            // beterna USC 28.04.2017 PurchaseOrderStatisticFilter_PT durch PurchaseOrderStatisticTemp_PT ersetzt in Fkts.-aufruf CalcQtyInWhseReceipt (#903)
             PurchaseOrderStatisticTemp_PT."Quantity in Whs. Receipt" := CalcQtyInWhseReceipt(Database::"Purchase Line",
                                                                                              PurchaseOrderStatisticTemp_PT."Document Type".AsInteger(),
                                                                                              PurchaseOrderStatisticTemp_PT."Document No.",
@@ -469,7 +459,6 @@ table 5079410 "BET FN Purchase Order Stats"
     var
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         WarehouseReceiptLine_LT.Reset();
         WarehouseReceiptLine_LT.SetCurrentKey("Source No.", "Item No.", "BET FN Colour", "BET FN Size Run", "Location Code", "Source Type", "Source Subtype");
         WarehouseReceiptLine_LT.SetRange("Source Type", SourceType_P);

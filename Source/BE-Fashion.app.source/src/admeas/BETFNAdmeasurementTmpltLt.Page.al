@@ -4,7 +4,6 @@
 /// </summary>
 page 5138701 "BET FN Admeasurement Tmplt Lt"
 {
-    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
 
     ApplicationArea = All;
     Caption = 'Admeasurement Template View';

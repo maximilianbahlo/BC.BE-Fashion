@@ -4,7 +4,6 @@
 /// </summary>
 table 5407728 "BET FN Factories Assigned"
 {
-    // beterna FD 09.03.17  - #867 New object
 
     Caption = 'Factories assigned';
     DrillDownPageId = "BET FN Factories Assigned";

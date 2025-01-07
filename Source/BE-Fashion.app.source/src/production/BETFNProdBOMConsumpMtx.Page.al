@@ -5,8 +5,6 @@
 /// </summary>
 page 5079427 "BET FN Prod BOM Consump Mtx"
 {
-    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (ModelColour_G Code10 => Code35)
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
     //                             - "Field 1Editable" .. "Field 20Editable" -> Field1Editable_G .. Field20Editable_G
 
     Caption = 'Prod. BOM Consumption Matrix';
@@ -717,7 +715,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
 
     trigger OnInit()
     begin
-        // beterna CLI 19.05.20 #1405...
         Field40Editable_G := true;
         Field39Editable_G := true;
         Field38Editable_G := true;
@@ -738,7 +735,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
         Field23Editable_G := true;
         Field22Editable_G := true;
         Field21Editable_G := true;
-        // ...beterna CLI 19.05.20
         Field20Editable_G := true;
         Field19Editable_G := true;
         Field18Editable_G := true;
@@ -843,7 +839,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
 
     procedure SetHeaderInfos(ProdBomNo_P: Code[20]; ModellNo_P: Code[20]; ModellColour_P: Code[35])
     begin
-        // BEDAV USC 04.11.15 ModellColour_P Code10 => Code35
         ProdBOMNo_G := ProdBomNo_P;
         ModelNo_G := ModellNo_P;
         ModelColour_G := ModellColour_P;
@@ -877,7 +872,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
         Field18Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 18"));
         Field19Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 19"));
         Field20Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 20"));
-        // beterna CLI 19.05.20 #1405...
         Field21Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 21"));
         Field22Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 22"));
         Field23Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 23"));
@@ -898,7 +892,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
         Field38Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 38"));
         Field39Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 39"));
         Field40Editable_G := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec, TempProdBOMMatrixSize_GT, Rec.FieldNo("Field 40"));
-        // ...beterna CLI 19.05.20
     end;
 
     local procedure FieldsOnFormat()

@@ -4,7 +4,6 @@
 /// </summary>
 page 5079329 "BET FN Commission Calcu Subp"
 {
-    // BEDAV USC 14.11.14
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -286,7 +285,7 @@ page 5079329 "BET FN Commission Calcu Subp"
     var
         ComCalculationHeader_LT: Record "BET FN Commission Calcu Hdr";
     begin
-        if ComCalculationHeader_LT.Get(Rec."Document No.") then  // BEDAV USC 14.11.14 if .. then ergänzt
+        if ComCalculationHeader_LT.Get(Rec."Document No.") then
             LinesEditable_G := ComCalculationHeader_LT.Status = ComCalculationHeader_LT.Status::open;
 
         FontBold_G := Rec.Indentation = 0;

@@ -4,7 +4,6 @@
 /// </summary>
 page 5079305 "BET FN Product Planning"
 {
-    // beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 auskommentiert
 
     Caption = 'Product Planning';
     PageType = Card;

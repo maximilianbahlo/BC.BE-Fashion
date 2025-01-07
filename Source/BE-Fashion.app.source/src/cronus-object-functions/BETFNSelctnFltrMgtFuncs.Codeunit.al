@@ -16,7 +16,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecRef.GetTable(Brand_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Brand_PT.FieldNo(Code)));
     end;
@@ -31,7 +30,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecRef.GetTable(ItemCategory_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, ItemCategory_PT.FieldNo(Code)));
     end;
@@ -46,7 +44,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecRef.GetTable(MainWaregroup_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, MainWaregroup_PT.FieldNo(Code)));
     end;
@@ -61,7 +58,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecRef.GetTable(Division_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Division_PT.FieldNo(Code)));
     end;
@@ -104,7 +100,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
         RecordRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecordRef.GetTable(SizeRunsTotal);
         exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, SizeRunsTotal.FieldNo(Code)));
     end;
@@ -133,7 +128,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecRef.GetTable(SizesTotal_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, SizesTotal_PT.FieldNo(Code)));
     end;
@@ -148,7 +142,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
         RecRef.GetTable(PurchaseHeader_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, PurchaseHeader_PT.FieldNo("No.")));
     end;
@@ -191,7 +184,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;
     begin
-        // BEDAV CLI 03.08.15..
         RecRef.GetTable(Season_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Season_PT.FieldNo(Code)));
     end;
@@ -309,7 +301,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef_L: RecordRef;
     begin
-        // FN beterna FD 05.09.18
         RecRef_L.GetTable(Area_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, Area_PT.FieldNo(Code)));
     end;
@@ -324,7 +315,6 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef_L: RecordRef;
     begin
-        // FN beterna FD 05.09.18
         RecRef_L.GetTable(LocationGroup_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, LocationGroup_PT.FieldNo(Code)));
     end;

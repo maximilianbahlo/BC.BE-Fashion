@@ -4,7 +4,6 @@
 /// </summary>
 table 5407592 "BET FN Quality Check Setup"
 {
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
     //                      alle Posting Group-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'Quality Check Setup';

@@ -4,7 +4,6 @@
 /// </summary>
 table 5407644 "BET FN BI Test Tool Results"
 {
-    // BEDAV CLI 05.11.2015 neue Felder
     //                   10             Brand                     Marke                     Code10
     //                   11             Item Category Code        Artikelkategorie Code     Code10
     //                   12             Main Waregroup            Hauptwarengruppe          Code10

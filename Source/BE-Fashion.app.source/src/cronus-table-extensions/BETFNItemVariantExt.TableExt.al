@@ -7,18 +7,8 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 
     // WHS
     // 
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FL 09.02.16 Feld 5232651 -> nur TEMP nutzen
-    // BEDAV SF 16.02.16 Modelvariante in Stückliste prüfen
-    // BEDAV USC 01.06.16 LookUpPageID auf NAV-Standard-Page 5401 geändert
-    // BEDAV USC 01.06.16 Colour Description Text 30 => Text 50
-    // beterna TK 30.04.18 #1126 Filter korrigiert
-    // beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
-    // beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen in COD5138731 "Item Variant Functions" ausgelagert, Funktionsaufrufe angepasst:
     //                                                                 - CheckAttribChangeOK_FN
     //                                                                 - CheckAttributHasVariant_FN
-    // beterna KWE 16.08.2019 - OnInsert(), OnModify(), OnDelete(), OnRename() in COD5407824 ausgelagert
 
     fields
     {
@@ -112,7 +102,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             ToolTip = 'Specifies the Net Weight.';
             trigger OnValidate()
             begin
-                // beterna MTH 11.06.18...
                 if ("BET FN Gross Weight" <> 0) and ("BET FN Tara Weight" = 0) then
                     "BET FN Tara Weight" := "BET FN Gross Weight" - "BET FN Net Weight"
                 else
@@ -123,7 +112,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 
                 if "BET FN Gross Weight" < 0 then
                     "BET FN Gross Weight" := 0;
-                // ...beterna MTH 11.06.18
             end;
         }
         field(5079381; "BET FN Tara Weight"; Decimal)
@@ -136,7 +124,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             ToolTip = 'Specifies the Tara Weight.';
             trigger OnValidate()
             begin
-                // beterna MTH 27.07.18...
                 if ("BET FN Gross Weight" <> 0) and ("BET FN Net Weight" = 0) then
                     "BET FN Net Weight" := "BET FN Gross Weight" - "BET FN Tara Weight"
                 else
@@ -147,7 +134,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 
                 if "BET FN Net Weight" < 0 then
                     "BET FN Net Weight" := 0;
-                // ...beterna MTH 27.07.18
             end;
         }
         field(5079382; "BET FN Gross Weight"; Decimal)
@@ -160,7 +146,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             ToolTip = 'Specifies the Gross Weight.';
             trigger OnValidate()
             begin
-                // beterna MTH 27.07.18...
                 if ("BET FN Tara Weight" <> 0) and ("BET FN Net Weight" = 0) then
                     "BET FN Net Weight" := "BET FN Gross Weight" - "BET FN Tara Weight"
                 else
@@ -171,7 +156,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 
                 if "BET FN Net Weight" < 0 then
                     "BET FN Net Weight" := 0;
-                // ...beterna MTH 27.07.18
             end;
         }
         field(5232650; "BET FN Colour Description"; Text[50])

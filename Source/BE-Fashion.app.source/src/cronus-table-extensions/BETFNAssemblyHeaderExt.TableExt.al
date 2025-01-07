@@ -4,20 +4,9 @@
 /// </summary>
 tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
 {
-    // BEDAV SF 20.03.15 new fields 5079200..5079205, new fkt VerifyFashionAttributes_FN, GetItemVariant_FN
-    // BEDAV SF 26.03.15 Anp. Montagezeilen aufbauen
-    // BEDAV LT 27.05.15 Validate No.2
-    // BEDAV LT 30.06.15 LookUp No. 2
-    // BEDAV USC 15.10.15 Anpassung an neues Farbdatenmodell
-    // BEDAV USC 14.07.16 Beschreibung von Variante nur holen, wenn diese auch gefüllt ist (Ticket 715)
-    // beterna CLI 05.08.19 Code-Isolierung: - FN-Funktionen in COD5138728 "Assembly Header Functions" ausgelagert, Funktionsaufrufe angepasst:
     //                                               - VerifyFashionAttributes_FN
     //                                               - GetItemVariant_FN
     //                                               - GetEAN_FN
-    // beterna KWE 23.08.2019 - Quantity - OnValidate(), Variant Code - OnValidate() in COD5232643 ausgelagert
-    // beterna KWE 02.09.2019 - "ReplaceLinesFromBOM", Location Code - OnValidate(), Variant Code - OnValidate() in COD5232643 ausgelagert
-    // beterna KWE 03.09.2019 - Item No. - OnValidate() in COD5232643 ausgelagert
-    // beterna KWE 06.01.2020 - Events aus BC15CU2 eingebaut
 
     fields
     {
@@ -112,7 +101,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             begin
                 Item_LT.Reset();
                 if ("Item No." <> '') then
-                    Item_LT.Get("Item No.");   // BEDAV LT 30.06.15  "Item No." statt "No."
+                    Item_LT.Get("Item No.");
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
             end;
@@ -127,7 +116,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
                     if Item_LT.Find('-') and (Item_LT.Next() = 0) then
-                        Validate("Item No.", Item_LT."No.")   //BEDAV LT 27.05.15 "Item No." statt "No."
+                        Validate("Item No.", Item_LT."No.")
                     else
                         Error(NoIsNotUniqueErr);
                 end;

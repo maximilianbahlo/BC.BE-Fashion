@@ -4,9 +4,6 @@
 /// </summary>
 table 5138710 "BET FN Required Components"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 09.12.2018 - Feld 15 Product Group Code im Zuge Upgrade auf BC130 gelöscht, Code gelöscht
 
     Caption = 'Required Components for Manufactoring';
     DataClassification = CustomerContent;
@@ -671,22 +668,16 @@ table 5138710 "BET FN Required Components"
                      'Farbe   #3#########  @4@@@@@@@@@@@@@@@@@@@@@@@@@');
         LT_Item.Reset();
         if Kreditor_G <> '' then begin
-            // beterna CLI 09.12.2018...
             //LT_Item.SetCurrentKey(Ingredient,"Vendor No.","Item Category Code","Product Group Code");
             LT_Item.SetCurrentKey("BET FN Ingredient", "Vendor No.", "Item Category Code");
-            // ...beterna CLI 09.12.2018
             LT_Item.SetFilter("Vendor No.", Kreditor_G);
         end else
-            // beterna CLI 09.12.2018...
             //LT_Item.SetCurrentKey(Ingredient,"Item Category Code","Product Group Code");
             LT_Item.SetCurrentKey("BET FN Ingredient", "Item Category Code");
-        // ...beterna CLI 09.12.2018
         if ItemCat_G <> '' then
             LT_Item.SetFilter("Item Category Code", ItemCat_G);
-        // beterna CLI 09.12.2018...
         // if ProductGroup_G <> '' then
         //  LT_Item.SetFilter("Product Group Code",ProductGroup_G);
-        // ..beterna CLI 09.12.2018
 
         LT_Item.SetRange("BET FN Ingredient", true);
         Count1 := LT_Item.Count();
@@ -735,7 +726,6 @@ table 5138710 "BET FN Required Components"
                             LP_Bestandsübersicht."Vendor No." := LT_Item."Vendor No.";
                             LP_Bestandsübersicht."Vendor Item No. 50" := LT_Item."Vendor Item No.";
                             LP_Bestandsübersicht."Item Category Code" := LT_Item."Item Category Code";
-                            //LP_Bestandsübersicht."Product Group Code" := LT_Item."Product Group Code";  // beterna CLI 09.12.2018
                             LP_Bestandsübersicht.Insert();
 
                             LT_Item.SetRange("Variant Filter", LP_Bestandsübersicht."Variant Code");

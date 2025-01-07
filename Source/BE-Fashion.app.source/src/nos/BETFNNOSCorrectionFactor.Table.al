@@ -6,10 +6,6 @@ table 5079399 "BET FN NOS Correction Factor"
 {
     // Fashion NOS
     // 
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
-    // beterna ASH 170828 : Lookup Page korrigiert (Page67223 --> 5079225)
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'NOS Correction Factor';
     DrillDownPageId = "BET FN NOS Correction Factor";

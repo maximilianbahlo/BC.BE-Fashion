@@ -48,7 +48,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
     begin
         BETFNEDISetup.Get();
 
-        BETFNEDIFileBrowser.SetCurrentKey(Priority);        // BEDAV CZ 15.03.16
+        BETFNEDIFileBrowser.SetCurrentKey(Priority);
         if BETFNEDIFileBrowser.FindSet(true) then begin
             Clear(BETFNDialogMgt);
             BETFNDialogMgt.OpenDialog(BETFNEDIFileBrowser.Count(), ImportFilesTxt);
@@ -97,7 +97,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                         BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, ErrorText, "BET FN EDI Ev. Jnl. Doc. Type"::" ");
                     end else
                         Error(ErrorText);
-                    // ... Fashion CZ 23.05.16
 
                 end;
             until BETFNEDIFileBrowser.Next() = 0;
@@ -146,8 +145,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
             end else
                 BETFNEDIFileBrowser."Record Key" := '';
-
-            // BEDAV CZ 15.03.16 ...
             case BETFNEDIFileBrowser."Message Name" of
                 BETFNEDISetup."PRICAT Message Name":
                     BETFNEDIFileBrowser.Priority := 0;
@@ -166,7 +163,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 else
                     BETFNEDIFileBrowser.Priority := 10;
             end;
-            // ... BEDAV CZ 15.03.16
         end;
     end;
 
@@ -210,8 +206,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
             end else
                 BETFNEDIFileBrowser."Record Key" := '';
-
-            // BEDAV CZ 15.03.16 ...
             case BETFNEDIFileBrowser."Message Name" of
                 BETFNEDISetup."PRICAT Message Name":
                     BETFNEDIFileBrowser.Priority := 0;
@@ -230,7 +224,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 else
                     BETFNEDIFileBrowser.Priority := 10;
             end;
-            // ... BEDAV CZ 15.03.16
         end;
     end;
 
@@ -286,7 +279,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             if BETFNEDIEventJournal2.IsEmpty() then begin
                 Clear(BETFNEDIMgt);
                 BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, CopyStr(FullFileName,1,2048), true, ErrorText, BETFNEDIMgt.GetEdiMessageType2(MessageType));
+                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, CopyStr(FullFileName, 1, 2048), true, ErrorText, BETFNEDIMgt.GetEdiMessageType2(MessageType));
             end;
         end;
     end;

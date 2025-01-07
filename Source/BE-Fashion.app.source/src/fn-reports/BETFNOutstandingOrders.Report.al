@@ -4,7 +4,6 @@
 /// </summary>
 report 5079360 "BET FN Outstanding Orders"
 {
-    // BEDAV CLI 08.04.16 Ticket 516 -> Bericht kompilierbar gemacht, Feld PurchaseLine."Quantity (Single)" entfernt
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -230,13 +229,10 @@ report 5079360 "BET FN Outstanding Orders"
                 if not ShowDetails_G then
                     if not IsDetail(PurchLine) then
                         CurrReport.Skip();
-
-                //BEDAV CLI 08.04.16...
                 Clear(ShippingDateETD_G);
                 PurchaseHeader_LT.Reset();
                 if PurchaseHeader_LT.Get("Document Type", "Document No.") then
                     ShippingDateETD_G := PurchaseHeader_LT."BET FN Shipping Date ETD";
-                //...BEDAV CLI 08.04.16
             end;
 
             trigger OnPreDataItem()
@@ -354,16 +350,12 @@ report 5079360 "BET FN Outstanding Orders"
         PurchaseLine2_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
 
         if not PurchaseLine2_LT.IsEmpty() then begin
-
-            //BEDAV CLI 08.04.16...
             //statt:  PurchaseLine2_LT.CalcSums(Quantity,"Outstanding Quantity","Outstanding Amount","Quantity (Single)");
             PurchaseLine2_LT.CalcSums(Quantity, "Outstanding Quantity", "Outstanding Amount");
-            //BEDAV CLI 08.04.16...
 
             PurchaseLine_PT.Quantity := PurchaseLine2_LT.Quantity;
             PurchaseLine_PT."Outstanding Quantity" := PurchaseLine2_LT."Outstanding Quantity";
             PurchaseLine_PT."Outstanding Amount" := PurchaseLine2_LT."Outstanding Amount";
-            //PurchaseLine_PT."Quantity (Single)" := PurchaseLine2_LT."Quantity (Single)"; //BEDAV CLI 08.04.16
         end;
     end;
 }

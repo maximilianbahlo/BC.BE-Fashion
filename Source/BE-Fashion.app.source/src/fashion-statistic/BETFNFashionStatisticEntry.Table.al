@@ -5,8 +5,6 @@
 #pragma warning disable AL0432
 table 5138632 "BET FN Fashion Statistic Entry"
 {
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Fashion Statistic Entries';
     DrillDownPageId = "BET FN Fashion Statistic Entrs";

@@ -4,10 +4,6 @@
 /// </summary>
 table 5407837 "BET FN Collective Inv Lt Hdr"
 {
-    // beterna MTH 08.10.18 Objekt erstellt aus BB
-    // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 02.10.19 OPP-Modul entfernt, Table-Relation für Feld 3 Association No. entfernt
 
     Caption = 'Collective Invoice List Header';
     DrillDownPageId = "BET FN Collective Inv Lt Lt";

@@ -19,8 +19,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
         BinContentLookup: Page "Bin Contents List";
         ZoneFilter_L: Text;
     begin
-        // beterna CLI 31.07.19 aus TAB7302 Bin Content
-        // Original: WHS BEDAV FL 14.03.16...
         ZoneFilter_L := '';
         Zone_LT.Reset();
         Zone_LT.SetRange("Location Code", LocationCode);
@@ -60,8 +58,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     var
         BinContent_LT: Record "Bin Content";
     begin
-        // beterna CLI 31.07.19 aus TAB7302 Bin Content
-        // Original: BEDAV FL 05.04.16...
         BinContent_LT.Reset();
         BinContent_LT.SetRange("Location Code", LocationCode_P);
         BinContent_LT.SetRange("Bin Code", BinCode_P);
@@ -83,7 +79,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     /// <param name="RunTrigger_P">Boolean.</param>
     procedure SetRegisteringDate(var BinContent_PT: Record "Bin Content"; RunTrigger_P: Boolean)
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" OnInsert().    
         if RunTrigger_P then
             BinContent_PT."BET FN Registering Date" := WorkDate();
@@ -97,7 +92,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" OnRename().
         Error(RenameNotAllowedErr);
     end;
@@ -110,7 +104,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     var
         Zone_LT: Record Zone;
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Zone Code - OnValidate().
         if Zone_LT.Get(BinContent_PT."Location Code", BinContent_PT."Zone Code") then
             BinContent_PT.Fixed := Zone_LT."BET FN Fixed";
@@ -123,7 +116,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     /// <param name="IsHandled">VAR Boolean.</param>
     procedure OnBeforeCheckManualChange_FN(CaptionField: Text[80]; var IsHandled: Boolean)
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" CheckManualChange().
         IsHandled := true;
         exit;   //--> Rename nicht erlaubt
@@ -136,7 +128,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     /// <param name="Item_PT">Record Item.</param>
     procedure FillFNFieldsOnBinContentFromItem(var BinContent_PT: Record "Bin Content"; Item_PT: Record Item)
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Item No. - OnValidate().
         BinContent_PT."BET FN Item Description" := Item_PT.Description;
         BinContent_PT."BET FN Item No 2" := Item_PT."No. 2";
@@ -150,7 +141,6 @@ codeunit 5138717 "BET FN Bin Content Functions"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure ValidateVariantCode(var BinContent_PT: Record "Bin Content"; var IsHandled_P: Boolean)
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Item No. - OnValidate().
         BinContent_PT.Validate(BinContent_PT."Variant Code", '');
         IsHandled_P := true;

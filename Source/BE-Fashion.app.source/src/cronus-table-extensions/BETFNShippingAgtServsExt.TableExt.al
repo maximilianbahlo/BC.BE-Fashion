@@ -6,10 +6,6 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
 {
     // Fashion SAL
     // 
-    // BEDAV MTH 07.08.15 Felder 5079208..5079210
-    // BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-    // BEDAV BSF 31.03.16 - neue Felder für DHL, UPS, DPD
-    // beterna KWE 20.08.2019 - OnDelete() in COD5232645 ausgelagert
 
     fields
     {

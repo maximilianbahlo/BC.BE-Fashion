@@ -6,8 +6,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 {
     // FN      TB  16.07.14 Bericht 7308 kopiert und angepasst
     // FN      SF  17.04.15 Artikelnr. 2 anhand von Einrichtung (nicht auf zeilen)
-    // BEDAV   HW  12.09.16 Picture angepasst
-    // beterna ROP 14.06.18 #1141, Anp. Posted Whse. Receipt Header - OnAfterGetRecord()
 
     ApplicationArea = Warehouse;
     UsageCategory = ReportsAndAnalysis;
@@ -134,7 +132,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                         if SizesAssigned_LT."Print Size" <> '' then
                             "BET FN Size" := SizesAssigned_LT."Print Size";
 
-                    ReportItemNo_G := GetReportItemNo("Posted Whse. Receipt Line"."Item No."); //BEDAV SF 17.04.15
+                    ReportItemNo_G := GetReportItemNo("Posted Whse. Receipt Line"."Item No.");
                 end;
 
                 trigger OnPreDataItem()
@@ -441,7 +439,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
                     trigger OnPreDataItem()
                     begin
-                        CurrReport.Break(); // FN TB: Es werden erstmal keine Informationen aus den einzelnen WE-Zeilen benötigt
+                        CurrReport.Break();
 
                         PrintMatrixContainerEntry_GT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
@@ -464,8 +462,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                     TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, '');
 
                     PrintSecondMatrixLine_G := TempPrintMatrixContainer_GTT."Size 13" <> ''; // 12 Größen in einer Zeile
-                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> ''); // FN ROP 15.06.18
-                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> ''); // FN ROP 15.06.18
+                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                     if not Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                         Clear(Item_GT)
@@ -474,14 +472,14 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
                         RecRef_LTR.GetTable(Item_GT);
-                        FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR); //BEDAV HW 12.09.16
+                        FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR);
                         if TempBlob_GC.HasValue() then begin
                             TempBlob_GC.CreateInStream(InStream_L);
                             TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                             CopyStream(OutStream_L, InStream_L);
                         end;
                     end;
-                    ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
+                    ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No.");
                 end;
 
                 trigger OnPreDataItem()
@@ -518,7 +516,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                     TempPrintMatrixContainer_GTT.FillPrintContainerFromT7318("Posted Whse. Receipt Header", TempPrintMatrixContainer_GTT,
                                                   PrintMatrixContainerEntry_GT
                                                   , PrintAllSizes_G
-                                                  , CompressSizes_G //FN ROP 14.06.18... (CompressSizes)
+                                                  , CompressSizes_G
                                                   );
                 end;
             end;
@@ -545,12 +543,10 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 15.06.18...
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
                                 CompressSizes_G := false;
                             end;
-                            // ...FN ROP 15.06.18
                         end;
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
@@ -562,10 +558,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -577,10 +571,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
@@ -647,7 +639,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //BEDAV SF 28.03.15...
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 
@@ -658,7 +649,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             exit(Item_LT."No. 2");
 
         exit(ItemNo_P);
-        //...BEDAV SF 28.03.15
     end;
 }
 

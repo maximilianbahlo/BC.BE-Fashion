@@ -223,12 +223,10 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
             Database::"Posted Whse. Shipment Header":
                 begin
                     PostedWhseShipmentHeader_LT.Get(WhseDocument_P);
-                    // beterna CLI 22.10.2018...
                     //ShipmentMethod_LT.Get(PostedWhseShipmentHeader_LT."Shipment Method Code");
                     if not ShipmentMethod_LT.Get(PostedWhseShipmentHeader_LT."Shipment Method Code")
                       then
                         exit(false);
-                    // ...beterna CLI 22.10.2018
                     if not ShipmentMethod_LT."BET FN Calculate Freight" then
                         exit(false);
                     ShippingAgent_LT.Get(PostedWhseShipmentHeader_LT."Shipping Agent Code");
@@ -237,11 +235,9 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
             Database::"Warehouse Shipment Header":
                 begin
                     WarehouseShipmentHeader_LT.Get(WhseDocument_P);
-                    // beterna CLI 22.10.2018...
                     //ShipmentMethod_LT.Get(WarehouseShipmentHeader_LT."Shipment Method Code");
                     if not ShipmentMethod_LT.Get(WarehouseShipmentHeader_LT."Shipment Method Code") then
                         exit(false);
-                    // ...beterna CLI 22.10.2018
                     if not ShipmentMethod_LT."BET FN Calculate Freight" then
                         exit(false);
                     ShippingAgent_LT.Get(WarehouseShipmentHeader_LT."Shipping Agent Code");
@@ -636,7 +632,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                                 ShippingCost_LT.SetRange("Shipping Agent Code", ShippingAgentCode_P);
                                 ShippingCost_LT.SetRange("Shipping Agent Service Code", ShippingAgentServiceCode_P);
                                 ShippingCost_LT.SetRange("Country Code", GetShipmentperShippingUnits_LQ.Ship_to_Country_Region_Code);
-                                ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetShipmentperShippingUnits_LQ.Count_); // BEDAV FD 31.01.17 Weight --> Count_
+                                ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetShipmentperShippingUnits_LQ.Count_);
                                 ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
 
                                 FindShippingCosts_L := ShippingCost_LT.FindFirst();
@@ -715,20 +711,20 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
             1031:
                 case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight:
-                        Description_P := CopyStr(StrSubstNo(CostForPackageWeightLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        Description_P := CopyStr(StrSubstNo(CostForPackageWeightLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P));
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P));
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P));
                 end;
             else
                 case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight:
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageWeightEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageWeightEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P));
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P));
                     GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
-                        Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P));
                 end;
         end;
     end;
@@ -754,7 +750,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         TempPostWhsShipHeader_LTT: Record "Posted Whse. Shipment Header" temporary;
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
-        // beterna SKe 11.04.2019
         // Frachtkostenberechnung bei Übernahme der Verkaufslieferzeilen in eine Verkaufsrechnung
         GetPostedWhsShipHeaderInSalesInvoice(SalesHeader_PT, TempPostWhsShipHeader_LTT);
         WhseFreightCostMgt_LC.FreightCostsCalculation(SalesHeader_PT, TempPostWhsShipHeader_LTT);
@@ -764,7 +759,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna SKe 11.04.2019
         // Ermittelt die unterschiedlichen Geb. Warenausgangsköpfe, die in einer VK-Rechnung enthalten sind. Ersetzt die
         // ehemals direkt in CU64 implementierte Funktionalität auf Basis von temporären Tabellen.
         SalesLine_LT.Reset();

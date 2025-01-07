@@ -4,14 +4,8 @@
 /// </summary>
 table 5138689 "BET FN Admeasurement Scale"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
     //                      - Versionierung von Maßtabellen
     //                      - CreateNewVersion
-    // beterna FD 23.06.17  - Code Redesign, Übertragung von Größen
-    // beterna FD 26.06.17  - Prüfung, dass Template zu Artikel passt
-    // beterna FD 25.07.17  - Übertragung Toleranz aus Vorlage
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 10 No. Series
 
     Caption = 'Admeasurement Scale';
     DrillDownPageId = "BET FN Admeasurement Scale Lt";
@@ -98,12 +92,10 @@ table 5138689 "BET FN Admeasurement Scale"
             ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
-                // beterna FD 21.06.17...
                 if "No." <> xRec."No." then begin
                     NoSeries.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
-                // ...beterna FD 21.06.17
             end;
         }
         field(10; "No. Series"; Code[20])
@@ -193,19 +185,17 @@ table 5138689 "BET FN Admeasurement Scale"
     begin
         TestStatusOpen();
         BETFNAdmeasurementScaleLnGlobal.Reset();
-        BETFNAdmeasurementScaleLnGlobal.SetRange("Document No.", "No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLnGlobal.SetRange("Document No.", "No.");
         if BETFNAdmeasurementScaleLnGlobal.Find('-') then
             BETFNAdmeasurementScaleLnGlobal.DeleteAll();
 
         BETFNAdmeasurementScaleTxtGlobal.Reset();
-        BETFNAdmeasurementScaleTxtGlobal.SetRange("Document No.", "No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleTxtGlobal.SetRange("Document No.", "No.");
         if BETFNAdmeasurementScaleTxtGlobal.Find('-') then
             BETFNAdmeasurementScaleTxtGlobal.DeleteAll();
 
         RecordRef.GetTable(Rec);
         BETFNFashionDocumentMgt.RemoveDocumentsEx(RecordRef, false);
-
-        // beterna FD 23.06.17...
         if "Active Version" then begin
             BETFNAdmeasurementScale.Reset();
             BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run", "Version No.");
@@ -218,14 +208,12 @@ table 5138689 "BET FN Admeasurement Scale"
                 BETFNAdmeasurementScale.Modify();
             end;
         end;
-        // ...beterna FD 23.06.17
     end;
 
     trigger OnInsert()
     var
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
     begin
-        // beterna FD 21.06.17...
         if "No." = '' then begin
             if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
@@ -265,7 +253,6 @@ table 5138689 "BET FN Admeasurement Scale"
     /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(): Boolean
     begin
-        // beterna FD 21.06.17
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
             Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
@@ -294,7 +281,6 @@ table 5138689 "BET FN Admeasurement Scale"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna FD 21.06.17
         BETFNPDMSetupGlobal.Get();
         if BETFNPDMSetupGlobal."Admeasurement Scale Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", BETFNPDMSetupGlobal.FieldNo("Admeasurement Scale Nos."));
@@ -306,7 +292,6 @@ table 5138689 "BET FN Admeasurement Scale"
     /// <returns>Return value of type Code[20].</returns>
     procedure GetNoSeriesCode(): Code[20]
     begin
-        // beterna FD 21.06.17
         TestNoSeries();
         exit(BETFNPDMSetupGlobal."Admeasurement Scale Nos.");
     end;
@@ -325,7 +310,6 @@ table 5138689 "BET FN Admeasurement Scale"
         BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
         if BETFNSizeRunsAssigned.Find('-') then
             repeat
-                // beterna FD 21.06.17...
                 BETFNAdmeasurementScale.Reset();
                 BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run");
                 BETFNAdmeasurementScale.SetRange("Item No.", BETFNSizeRunsAssigned."Item No.");
@@ -339,7 +323,6 @@ table 5138689 "BET FN Admeasurement Scale"
                     BETFNAdmeasurementScale."Active Version" := true;
                     BETFNAdmeasurementScale.Insert(true);
                 end;
-            // ...beterna FD 21.06.17
             until BETFNSizeRunsAssigned.Next() = 0;
     end;
 
@@ -358,8 +341,7 @@ table 5138689 "BET FN Admeasurement Scale"
         DoYouWantToCreateNewActiveVersionQst: Label 'Do you really want to create a new active version of %1 %2 %3?', Comment = '%1, %2, %3';
         VersionIsCurrentlyActiveVersionMsg: Label 'Version %1 of %2 %3 %4 ist the currently the active version.', Comment = '%1, %2, %3, %4';
     begin
-        // beterna FD 21.06.17
-        BETFNAdmeasurementScaleOld.TestField("Active Version", true);  // beterna FD 23.06.17
+        BETFNAdmeasurementScaleOld.TestField("Active Version", true);
 
         if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToCreateNewActiveVersionQst, BETFNAdmeasurementScaleOld.TableCaption(), BETFNAdmeasurementScaleOld."Item No.", BETFNAdmeasurementScaleOld."Size Run"), false) then
             exit;
@@ -421,8 +403,6 @@ table 5138689 "BET FN Admeasurement Scale"
     begin
         if BETFNAdmeasurementScale."Template Name" = '' then
             exit;
-
-        // beterna FD 26.06.17...
         BETFNAdmeasurementTemplate.Get(BETFNAdmeasurementScale."Template Name");
         BETFNAdmeasurementTemplate.TestField("Gradin Size Run");
         BETFNAdmeasurementTemplate.TestField("Gradin Reference Size");
@@ -434,7 +414,6 @@ table 5138689 "BET FN Admeasurement Scale"
         ItemVariant.SetRange("BET FN Size", BETFNAdmeasurementTemplate."Gradin Reference Size");
         if ItemVariant.IsEmpty() then
             Error(TemplateNotSuitableErr, BETFNAdmeasurementTemplate.FieldCaption("Gradin Reference Size"), BETFNAdmeasurementTemplate."Gradin Reference Size", BETFNAdmeasurementScale."Item No.");
-        // ...beterna FD 26.06.17
 
         BETFNAdmeasurementTmpltLn.Reset();
         BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementScale."Template Name");
@@ -446,8 +425,6 @@ table 5138689 "BET FN Admeasurement Scale"
             end;
             exit;
         end;
-
-        // ...beterna FD 23.06.17
         BETFNAdmeasurementTmpltLnSize.Reset();
         BETFNAdmeasurementTmpltLnSize.SetRange("Template Name", BETFNAdmeasurementScale."Template Name");
         BETFNAdmeasurementTmpltLnSize.SetRange("Line Type", BETFNAdmeasurementTmpltLnSize."Line Type"::Size);
@@ -461,14 +438,13 @@ table 5138689 "BET FN Admeasurement Scale"
         end;
 
         RecordRefSize.GetTable(BETFNAdmeasurementTmpltLnSize);
-        // ...beterna FD 23.06.17
 
         BETFNAdmeasurementScaleLn.Reset();
-        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasurementScale."No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasurementScale."No.");
         BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Admeasurement);
         if not BETFNAdmeasurementScaleLn.IsEmpty() then
             if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
-                BETFNAdmeasurementScaleLn.SetRange("Line Type");  // beterna FD 23.06.17
+                BETFNAdmeasurementScaleLn.SetRange("Line Type");
                 BETFNAdmeasurementScaleLn.DeleteAll();
             end else
                 exit;
@@ -478,20 +454,18 @@ table 5138689 "BET FN Admeasurement Scale"
         repeat
             Clear(BETFNAdmeasurementScaleLn);
             BETFNAdmeasurementScaleLn.Reset();
-            BETFNAdmeasurementScaleLn."Document No." := BETFNAdmeasurementScale."No.";  // beterna FD 21.06.17
+            BETFNAdmeasurementScaleLn."Document No." := BETFNAdmeasurementScale."No.";
             BETFNAdmeasurementScaleLn.Validate("Item No.", BETFNAdmeasurementScale."Item No.");
             BETFNAdmeasurementScaleLn.Validate("Size Run", BETFNAdmeasurementScale."Size Run");
-            BETFNAdmeasurementScaleLn.Validate("Line Type", BETFNAdmeasurementTmpltLn."Line Type");  // beterna FD 23.06.17
+            BETFNAdmeasurementScaleLn.Validate("Line Type", BETFNAdmeasurementTmpltLn."Line Type");
             BETFNAdmeasurementScaleLn."Line No." := NextCounter;
             NextCounter := NextCounter + 10000;
             BETFNAdmeasurementScaleLn."Admeasurement Code" := BETFNAdmeasurementTmpltLn."Admeasurement Code";
             BETFNAdmeasurementScaleLn.Description := BETFNAdmeasurementTmpltLn."Admeasurement Description";
             BETFNAdmeasurementScaleLn."Template Name" := BETFNAdmeasurementTmpltLn."Template Name";
             BETFNAdmeasurementScaleLn."Template Line No." := BETFNAdmeasurementTmpltLn."Line No.";
-            BETFNAdmeasurementScaleLn.Tolerance := BETFNAdmeasurementTmpltLn.Tolerance;  // beterna FD 25.07.17
+            BETFNAdmeasurementScaleLn.Tolerance := BETFNAdmeasurementTmpltLn.Tolerance;
             BETFNAdmeasurementScaleLn.Insert();
-
-            // beterna FD 23.06.17...
             RecordRefTemplate.GetTable(BETFNAdmeasurementTmpltLn);
             RecordRef.GetTable(BETFNAdmeasurementScaleLn);
             i := BETFNAdmeasurementScaleLn.FieldNo("1");
@@ -512,7 +486,6 @@ table 5138689 "BET FN Admeasurement Scale"
                 end;
             end;
             RecordRef.SetTable(BETFNAdmeasurementScaleLn);
-            // ...beterna FD 23.06.17
 
             BETFNAdmeasurementScaleLn.Modify();
         until BETFNAdmeasurementTmpltLn.Next() = 0;

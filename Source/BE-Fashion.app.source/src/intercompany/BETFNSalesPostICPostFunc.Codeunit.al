@@ -100,12 +100,10 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        // BEDAV THK 17.02.17...
         SalesLine_LT.SetFilter(Type, '%1|%2', SalesLine_LT.Type::Resource, SalesLine_LT.Type::"Fixed Asset");
         //statt:
         //SalesLine_LT.SetFilter(Type,'%1|%2|%3',SalesLine_LT.Type::Resource,SalesLine_LT.Type::"Fixed Asset",
         //  SalesLine_LT.Type::"Charge (Item)");
-        // ...BEDAV THK 17.02.17
         if not SalesLine_LT.IsEmpty() then
             Error(CannotBeInvoicedIcErr);
 

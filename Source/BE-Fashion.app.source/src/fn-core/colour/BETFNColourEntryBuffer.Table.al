@@ -6,12 +6,6 @@ table 5079329 "BET FN Colour Entry Buffer"
 {
     // Fashion EKM
     // 
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV THK 30.12.15 - Felder 23..25 hinzugefügt
-    // BEDAV CLI 08.03.16 - Felder 505, 506 hinzugefügt
-    // beterna DAN 02.06.17 - Feld 54 verschoben auf 5138670 (auf gleiches Feld wie in Tabelle Colours Assigned)
-    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Colours Assigned';
     DataCaptionFields = "Item No.", "Colour Code";
@@ -47,7 +41,6 @@ table 5079329 "BET FN Colour Entry Buffer"
                 Item_LT: Record Item;
                 Vendor_LT: Record Vendor;
             begin
-                // BEDAV USC 15.10.15
                 Item_LT.Get("Item No.");
                 FashionSetup_LT.Get();
                 if ColoursAssigned_LT.Get("Item No.", "Colour Code") then begin
@@ -57,8 +50,6 @@ table 5079329 "BET FN Colour Entry Buffer"
                     "RGB Value (Green)" := ColoursAssigned_LT."RGB Value (Green)";
                     "RGB Value (Blue)" := ColoursAssigned_LT."RGB Value (Blue)";
                     "RGB Value" := ColoursAssigned_LT."RGB Value";
-
-                    // beterna DAN 20.11.17 Kreditorfarben
                     VendorColoursAssigned_LT.Reset();
                     VendorColoursAssigned_LT.SetRange("Item No.", ColoursAssigned_LT."Item No.");
                     VendorColoursAssigned_LT.SetRange("Colour Code", ColoursAssigned_LT."Colour Code");
@@ -67,9 +58,7 @@ table 5079329 "BET FN Colour Entry Buffer"
                         "Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
                         "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
                     end;
-                    // ..beterna DAN 20.11.17
                 end else
-                    // beterna DAN 20.11.17 Kreditorfarben
                     if Vendor_LT.Get(Item_LT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
                         VendorColours_LT.Get(Item_LT."Vendor No.", "Colour Code");
                         case FashionSetup_LT."Source for Colour Description" of
@@ -92,7 +81,6 @@ table 5079329 "BET FN Colour Entry Buffer"
                             //"RGB Value" := StatisticColour_LT."RGB Value";
                         end;
                     end else begin
-                        // ..beterna DAN 20.11.17
                         Colour_LT.Get("Colour Code");
                         "Colour Description" := Colour_LT.Description;
                         "Statistic Colour Code" := Colour_LT."Statistic Colour Code";
@@ -100,7 +88,7 @@ table 5079329 "BET FN Colour Entry Buffer"
                         "RGB Value (Green)" := Colour_LT."RGB Value (Green)";
                         "RGB Value (Blue)" := Colour_LT."RGB Value (Blue)";
                         "RGB Value" := Colour_LT."RGB Value";
-                    end;     // beterna DAN 20.11.17
+                    end;
             end;
         }
         field(4; "Colour Description"; Text[50])

@@ -8,8 +8,6 @@ page 5407553 "BET FN Job Queue Statistic"
     ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
     ObsoleteTag = '22.5';
 
-    // BEDAV CLI 29.08.16 Fkt. FieldLookUp auskommentiert -> TODO nach Merge 2017
-
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Job Queue Statistic';
@@ -727,7 +725,6 @@ page 5407553 "BET FN Job Queue Statistic"
     // JobQueueEntry_LT: Record "Job Queue Entry";
     // JobQueueEntriesChangecompan_LP: Page "Job Queue Entries Changecompan";
     begin
-        //BEDAV CLI 29.08.16 ...
         /*
         JobQueueStatisticFieldNo_GTT.Reset();
         JobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
@@ -749,7 +746,6 @@ page 5407553 "BET FN Job Queue Statistic"
         JobQueueEntriesChangecompan_LP.SetRec(JobQueueEntry_LT);
         JobQueueEntriesChangecompan_LP.Run();
         */
-        //... BEDAV CLI 29.08.16
 
     end;
 }

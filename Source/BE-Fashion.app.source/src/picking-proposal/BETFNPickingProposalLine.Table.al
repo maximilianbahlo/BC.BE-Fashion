@@ -4,11 +4,8 @@
 /// </summary>
 table 5232715 "BET FN Picking Proposal Line"
 {
-    // BEDAV USC 29.10.14 - Felder 90..94
     //                      OnValidate-Trigger Quantity
     //                      Ursprung der Erweiteung Huber
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 26.01.17 Field 100 "Customer Block Reason Code"
 
     Caption = 'Picking Proposal Line';
     DrillDownPageId = "BET FN Picking Proposal Lines";
@@ -63,7 +60,6 @@ table 5232715 "BET FN Picking Proposal Line"
                 QuantityInsufficientErr: Label 'Quantity to allocate is insufficent (Remaining qty. = %1).', Comment = '%1';
                 YouCannotAssignMoreErr: Label 'You cannot allocate more than %1 pieces.', Comment = '%1';
             begin
-                // BEDAV USC 29.10.14...
                 if not SalesLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then
                     Error(ChangeOnlyWithSalesLineErr, FieldCaption("Source Type"));
 
@@ -107,7 +103,6 @@ table 5232715 "BET FN Picking Proposal Line"
                         "Quantity man. updated OrigQty" := xRec.Quantity;
                     end;
                 end;
-                // ...BEDAV USC 29.10.14
             end;
         }
         field(7; "EAN-Code"; Code[20])

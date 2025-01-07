@@ -4,9 +4,6 @@
 /// </summary>
 page 5232715 "BET FN Picking Proposal List"
 {
-    // BEDAV FLB 02.01.09 Status
-    // BEDAV LT 15.03.09 Status OnFormat
-    // beterna MTH 26.09.18 Feld "Pick. Prop. Template Code"
 
     ApplicationArea = All;
     Caption = 'Picking Proposals';

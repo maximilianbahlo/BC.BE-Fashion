@@ -4,13 +4,6 @@
 /// </summary>
 codeunit 5079403 "BET FN Purchase Line Functions"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    // beterna USC 01.02.2018 - Quellcode aus T39 in BeforeUpdateDirectUnitCost_FN
-    // beterna USC 02.02.2018 - Quellcode aus C90 in BeforeInsertReturnShptLineFromReturnShptHeader_FN
-    // beterna MTH 15.05.18 #1134
-    // beterna KWE 25.07.2019 - Fkt. "ShowUnpostedInvoiceLines" aus PAG137 übernommen
-    // beterna CLI 06.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
-    // beterna CLI 07.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
 
     Permissions = tabledata "Purch. Rcpt. Line" = rm,
                   tabledata "Return Shipment Line" = rm;
@@ -22,7 +15,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure BeforeUpdateDirectUnitCost_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
-        if not CheckItemExists_FN(PurchaseLine_PT) then begin // beterna CLI 06.08.2019
+        if not CheckItemExists_FN(PurchaseLine_PT) then begin
             PurchaseLine_PT.UpdateUnitCost();
             PurchaseLine_PT.UpdateAmounts();
             exit;
@@ -38,7 +31,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure AfterUpdateDirectUnitCost_FN(var PurchLine_PT: Record "Purchase Line"; xPurchLine_PT: Record "Purchase Line"; CalledByFieldNo_P: Integer; CurrFieldNo_P: Integer)
     begin
-        //beterna MTH 15.05.18 #1134
         if (CalledByFieldNo_P = PurchLine_PT.FieldNo("Return Reason Code")) and (not PurchLine_PT.IsTemporary()) then begin
             // Do not replace unit cost wenn unit cost is defined by return reason code
             PurchLine_PT.Validate("Direct Unit Cost", xPurchLine_PT."Direct Unit Cost");
@@ -54,7 +46,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         PurchLine_LT: Record "Purchase Line";
     begin
-        // beterna KWE 25.07.2019
         // Übernommen aus PAG137
         PurchLine_LT.Reset();
         PurchLine_LT.SetCurrentKey("Document Type", "Receipt No.", "Receipt Line No.");
@@ -74,7 +65,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         BrandsAssi_LT: Record "BET FN Brands Assigned";
         Season_LT: Record "BET FN Season";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         GetPurchHeader(PurchaseLine_PT, PurchHeader_PT);
         PurchaseLine_PT."Buy-from Vendor No." := PurchHeader_PT."Buy-from Vendor No.";
         PurchaseLine_PT."Currency Code" := PurchHeader_PT."Currency Code";
@@ -123,7 +113,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         Item_LT: Record Item;
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         if (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) or ((PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) and (PurchaseLine_PT."No." <> '') and Item_LT.Get(PurchaseLine_PT."No.")) then
             exit(true)
         else
@@ -149,7 +138,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="CurrFieldNo">Integer.</param>
     procedure CalcGrossSalesPriceForDirectUnitCost(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
-        // beterna SKe 16.01.2020
         // Calc Gross Sales Price
         if (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) and (CurrFieldNo = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Direct Unit Cost")) then
             CalcGrossSalesPrice_FN(PurchaseLine_PT);
@@ -177,8 +165,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
-        // beterna MTH 26.07.18 Analaog T37
         Clear(SalesPriceCalcFunctions_LC);
         PurchaseLine_PT.Validate(
             "BET FN Gross Sales Price LCY",
@@ -196,7 +182,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalculateProfitForNo(var PurchaseLine_PT: Record "Purchase Line")
     begin
-        // beterna SKe 16.01.2020
         // Calc Gross Sales Profit for No.
         if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::" " then
             CalculateProfit_FN(PurchaseLine_PT);
@@ -208,7 +193,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalculateProfit_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         // Calc Gross Sales Profit
         if PurchaseLine_PT."BET FN Gross Sales Price LCY" = 0 then
             PurchaseLine_PT."BET FN Gross Sales Profit Pctg" := 0
@@ -226,7 +210,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         VendorOversize_LT: Record "BET FN Vendor Oversizes";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         if (PurchaseLine_PT."BET FN Size Run" <> '') and (PurchaseLine_PT."BET FN Size" <> '') then begin
             GetPurchHeader(PurchaseLine_PT, PurchaseHeader_PT);
             VendorOversize_LT.SetRange("Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
@@ -248,7 +231,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
         ConsignmentEntriesExistErr: Label 'Changing is not allowed, because consignment entries exists.';
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         if not ((PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."BET FN Purchase Type" = PurchaseLine_PT."BET FN Purchase Type"::"Consigned Goods") and
             (CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT.Quantity))) then
             exit;
@@ -276,8 +258,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         FirstLineUpdate_L: Boolean;
         LineNo_L: Integer;
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
-        // BEDAV THK 14.04.16
         if (PurchLine_PT."BET FN Lot Code" <> '') and (PurchLine_PT."BET FN Size" = '') then begin
             LotHead_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Lot Code");
             LotDetailLine_LT.Reset();
@@ -327,7 +307,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine2_LT: Record "Purchase Line";
         PurchLine_LT: Record "Purchase Line";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         PurchLine_LT.Reset();
         PurchLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
@@ -354,27 +333,22 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         PurchLine_LT: Record "Purchase Line";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         PurchLine_LT.Reset();
         PurchLine_LT.SetRange("Document Type", PurchLine_PT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchLine_PT."Document No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", PurchLine_PT."No.");
         PurchLine_LT.SetRange("BET FN Lot Code", PurchLine_PT."BET FN Lot Code");
-        //PurchLine_LT.SetFilter("Line No.",'<>%1',PurchLine_PT."Line No.");  // beterna FD 19.07.18 #1176
         PurchLine_LT.SetRange("Location Code", PurchLine_PT."Location Code");
-        //PurchLine_LT.SetRange(Colour,PurchLine_PT.Colour);  // beterna FD 19.07.18 #1176
         PurchLine_LT.LockTable();
         if PurchLine_LT.Find('-') then
             repeat
-                // beterna FD 19.07.18 #1176...
                 PurchLine_LT."BET FN Lot Quantity" := PurchLine_PT."BET FN Lot Quantity";
                 PurchLine_LT.Validate(Quantity, PurchLine_LT."BET FN Lot Quantity Base" * PurchLine_LT."BET FN Lot Quantity");
                 //PurchLine_LT.Validate("Lot Quantity",PurchLine_PT."Lot Quantity");
-                // ...beterna FD 19.07.18
                 PurchLine_LT.Modify();
             until PurchLine_LT.Next() = 0;
-        PurchLine_PT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.", PurchLine_PT."Line No.");  // beterna FD 19.07.18 #1176
+        PurchLine_PT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.", PurchLine_PT."Line No.");
 
     end;
 
@@ -387,7 +361,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         ReservLine_LT: Record "Reservation Entry";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
 
         ReservLine_LT.Reset();
         ReservLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line",
@@ -417,8 +390,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         ItemVariantNotExistErr: Label 'Item Variant %1 %2 %3 %4 not existing.', Comment = '%1 %2 %3 %4';
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        // Fashion BEDAV FD 29.04.16 Colour_P Code10 -> Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -450,10 +421,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         if ((PurchaseLine_PT."BET FN Identification Nos Type" <> PurchaseLine_PT."BET FN Identification Nos Type"::Default) and (PurchaseLine_PT."Variant Code" = '')) or (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) then
             exit;
-        // BEDAV SF 22.02.16...
         if EAN_LT.GetEAN_FN(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", EAN_LT) then
             PurchaseLine_PT."BET FN EAN Code" := EAN_LT.Code
 
@@ -484,7 +453,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then begin
                 PurchLine_PT.Validate("BET FN Colour", ColoursAssigned_LT."Colour Code");
                 PurchLine_PT."BET FN Colour Description" := ColoursAssigned_LT."Colour Description";
-                PurchLine_PT."BET FN Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                PurchLine_PT."BET FN Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";
             end;
 
             SizeRunsAssigned_LT.Reset();
@@ -516,8 +485,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseExistingItemVariantsErr: Label 'You are only allowed to purchase existing item variants. Please add new colours on item card.';
         VendorColourDoesNotExistErr: Label 'Vendor Colour %1 does not exist. Please create Vendor Colour first.', Comment = '%1';
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        // BEDAV USC 26.10.15 überarbeitet
         if not (PurchLine_PT.Type = PurchLine_PT.Type::Item) then
             exit;
 
@@ -531,7 +498,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Colour") then begin
                 PurchLine_PT."BET FN Statistic Colour Code" := ColourAss_LT."Statistic Colour Code";
                 PurchLine_PT."BET FN Colour Description" := ColourAss_LT."Colour Description";
-                // beterna DAN 15.11.17 Kreditorfarbe..
                 if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
                     VendorColoursAssigned_LT.Reset();
                     VendorColoursAssigned_LT.SetRange("Item No.", PurchLine_PT."No.");
@@ -542,9 +508,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         PurchLine_PT."BET FN Vendor Colour Desc" := VendorColoursAssigned_LT."Vendor Colour Description";
                     end;
                 end;
-                // ..beterna DAN 15.11.17
             end else
-                // beterna DAN 15.11.17 Kreditorfarbe..
                 if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
                     if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Colour") then begin
                         PurchLine_PT."BET FN Vendor Colour Code" := VendorColour_LT."Vendor Colour Code";
@@ -563,32 +527,25 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     end else
                         Error(VendorColourDoesNotExistErr, PurchLine_PT."BET FN Colour");
                 end else begin
-                    // ..beterna DAN 15.11.17
                     Colours_LT.Get(PurchLine_PT."BET FN Colour");
                     PurchLine_PT."BET FN Statistic Colour Code" := Colours_LT."Statistic Colour Code";
                     PurchLine_PT."BET FN Colour Description" := Colours_LT.Description;
                 end;
-            // beterna DAN 15.11.17 Kreditorfarbe
             // neue zugeordnete Farbe eintragen
             if PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order then begin
                 if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and (not ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Colour")) then begin
-                    // beterna DAN 15.11.17..
                     if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."BET FN Purch Only Allowd Vrnts" then
                         Error(PurchaseExistingItemVariantsErr);
-                    // ..beterna DAN 15.11.17
                     ColourAss_LT.Init();
                     ColourAss_LT."Item No." := PurchLine_PT."No.";
-                    // beterna DAN 15.11.17..
                     if Colours_LT.Get(PurchLine_PT."BET FN Colour") then
                         ColourAss_LT.Validate("Colour Code", PurchLine_PT."BET FN Colour")
                     else
-                        // ..beterna DAN 15.11.17
                         ColourAss_LT."Colour Code" := PurchLine_PT."BET FN Colour";
                     ColourAss_LT."Colour Description" := PurchLine_PT."BET FN Colour Description";
                     ColourAss_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
                     ColourAss_LT.Insert();
                 end;
-                // beterna DAN 15.11.17 Kreditorfarbe..
                 if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" and (PurchLine_PT."BET FN Vendor Colour Code" <> '') and PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) then begin
                     if (not VendorColoursAssigned_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Colour", PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Vendor Colour Code")) then begin
                         VendorColoursAssigned_LT.Init();
@@ -612,7 +569,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                             VendorColour_LT.Insert();
                         end;
                 end;
-                // ..beterna DAN 15.11.17
             end;
         end;
     end;
@@ -635,8 +591,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         xCurrFieldNo_L: Integer;
         VendorColourDoesNotExistErr: Label 'Vendor Colour %1 does not exist. Please create Vendor Colour first.', Comment = '%1';
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        // BEDAV USC 26.10.15
         if not (PurchLine_PT.Type = PurchLine_PT.Type::Item) then
             exit;
 
@@ -650,22 +604,18 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             // "Vendor Colour Code" <> ''
             if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and VendorColoursAssigned_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Colour", PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Vendor Colour Code") then begin
                 PurchLine_PT."BET FN Vendor Colour Desc" := VendorColoursAssigned_LT."Vendor Colour Description";
-                // beterna DAN 15.11.17 Kreditorfarbe..
                 FashionSetup_LT.Get();
                 if FashionSetup_LT."Use Vendor Colour as Internal" then
                     if PurchLine_PT."BET FN Colour" = '' then
                         PurchLine_PT.Validate(PurchLine_PT."BET FN Colour", VendorColoursAssigned_LT."Colour Code");
-                // ..beterna DAN 15.11.17
             end else begin
                 Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.");
                 if Vendor_LT."BET FN Unified Vend Colour Lt" then
                     if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Vendor Colour Code") then begin
                         PurchLine_PT."BET FN Vendor Colour Desc" := VendorColour_LT."Vendor Colour Description 2";
-                        // beterna DAN 15.11.17 Kreditorfarbe..
                         FashionSetup_LT.Get();
                         if FashionSetup_LT."Use Vendor Colour as Internal" then begin
                             VendorColour_LT.TestField("Colour Code");
-                            //beterna MTH 15.02.17
                             PurchLine_PT."BET FN Colour" := VendorColour_LT."Colour Code";
                             PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
                             case FashionSetup_LT."Source for Colour Description" of
@@ -679,29 +629,23 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                                         PurchLine_PT."BET FN Colour Description" := StatisticColour_LT.Description;
                             end;
                         end else
-                            // ..beterna DAN 15.11.17
                             if PurchLine_PT."BET FN Colour" = '' then begin
                                 PurchLine_PT."BET FN Colour" := VendorColour_LT."Colour Code";
                                 PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
                             end;
-                        // beterna DAN 15.11.17
                     end else begin
-                        // beterna DAN 15.11.17 Kreditorfarbe..
                         FashionSetup_LT.Get();
                         if FashionSetup_LT."Use Vendor Colour as Internal" then
                             if not VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Vendor Colour Code") then
                                 Error(VendorColourDoesNotExistErr, PurchLine_PT."BET FN Vendor Colour Code");
-                        // ..beterna DAN 15.11.17
                     end;
             end;
             // neue Vendor Colours Assigned und ggf. Vendor Colour eintragen
             if (PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order) and PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) then begin
-                // beterna DAN 15.11.17 Kreditorfarbe..
                 FashionSetup_LT.Get();
                 if FashionSetup_LT."Use Vendor Colour as Internal" then
                     if not VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Vendor Colour Code") then
                         Error(VendorColourDoesNotExistErr, PurchLine_PT."BET FN Vendor Colour Code");
-                // ..beterna DAN 15.11.17
                 //Prüfe Anlage zug. Farbe
                 if (PurchLine_PT."BET FN Colour" <> '') and not ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Colour") then begin
                     xCurrFieldNo_L := CurrFieldNo_P;
@@ -744,7 +688,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         ColourAssi_LT: Record "BET FN Colours Assigned";
         PurchHeader_LT: Record "Purchase Header";
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         // Fashion EKM..
         if (PurchLine_PT."Document Type" <> PurchLine_PT."Document Type"::Order) or
            (PurchLine_PT.Type <> PurchLine_PT.Type::Item) or
@@ -774,8 +717,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        // beterna MTH 27.07.18
         if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item then
             exit;
 
@@ -799,12 +740,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
         Vendor_LT: Record Vendor;
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        //beterna MTH 15.02.17...
         if (PurchaseLine_PT."BET FN Colour" = '') or (PurchaseLine_PT."No." = '') then
             exit;
-        //...beterna MTH 15.02.17
-        // beterna DAN 15.11.17 Kreditorfarbe..
         if Vendor_LT.Get(PurchaseLine_PT."Buy-from Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
             VendorColoursAssigned_LT.Reset();
             VendorColoursAssigned_LT.SetRange("Item No.", PurchaseLine_PT."No.");
@@ -885,9 +822,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     if PurchaseLine."Variant Code" <> '' then
                         PurchaseLine.Validate("Variant Code", '');
         end;
-        GetVendorColourFields_FN(PurchaseLine); // beterna DAN 15.11.17 Kreditorfarbe
+        GetVendorColourFields_FN(PurchaseLine);
 
-        GetWeights_FN(PurchaseLine);    // beterna MTH 27.07.18 #1158
+        GetWeights_FN(PurchaseLine);
 
         OnAfterVerifyFashionAttributes_FN(PurchaseLine, CalledByFieldNo);
     end;
@@ -899,7 +836,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckLotCode(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
-        // beterna SKe 01.10.2019
         // Check if purchase line is assigned to lot
         if CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT.Quantity) then
             PurchaseLine_PT.TestField(PurchaseLine_PT."BET FN Lot Code", '');
@@ -911,7 +847,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure ResetAmountLCY(PurchaseLine_PT: Record "Purchase Line")
     begin
-        // beterna SKe 01.10.2019
         // Set "Amount (LCY)" to zero if amount/quantity is zero
         if PurchaseLine_PT.Amount = 0 then
             PurchaseLine_PT."BET FN Amount LCY" := 0;
@@ -924,7 +859,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure SetQtyToOneForGLAccAndRessource(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
-        // beterna SKe 01.10.2019
         // Set quantity to 1 for gl accounts and ressources
         if ((PurchaseLine_PT.Type = PurchaseLine_PT.Type::"G/L Account")
               or (PurchaseLine_PT.Type = PurchaseLine_PT.Type::"Charge (Item)"))
@@ -940,7 +874,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure InitHeaderDefaults_FN(var PurchLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin
-        // beterna SKe 16.01.2020
         // Copy fields from header to line and perform fn checks
         PurchLine_PT."BET FN Purchaser Code" := PurchHeader_PT."Purchaser Code";
         PurchLine_PT."BET FN Due Date" := PurchHeader_PT."Due Date";
@@ -950,7 +883,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine_PT."BET FN Order Type Variable" := PurchHeader_PT."BET FN Order Type Variable";
         PurchLine_PT."BET FN Agent No" := PurchHeader_PT."BET FN Agent No";
         PurchLine_PT."BET FN Status" := PurchHeader_PT.Status;
-        PurchLine_PT."BET FN Component Providing D" := PurchHeader_PT."BET FN Component Providing D";   // beterna MTH 25.07.18
+        PurchLine_PT."BET FN Component Providing D" := PurchHeader_PT."BET FN Component Providing D";
 
         OnAfterInitHeaderDefaults_FN(PurchLine_PT, PurchHeader_PT);
     end;
@@ -968,7 +901,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchHeader_LT: Record "Purchase Header";
         ItemNoIsConnectedWithVendorMsg: Label 'Attention. Item No. %1 is connected with Vendor %2 Vendor Item %3.', Comment = '%1 %2 %3';
     begin
-        // beterna SKe 16.01.2020
         // Perform FN checks
         if (PurchLine_PT.Type = PurchLine_PT.Type::Item) and CheckItemExists_FN(PurchLine_PT) then begin
             PurchHeader_LT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
@@ -997,7 +929,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna SKe 17.01.2020
         // Get() Gross Sales Price for Expected Receipt Date
         if xPurchaseLine_PT."Expected Receipt Date" <> PurchaseLine_PT."Expected Receipt Date" then
             PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
@@ -1012,7 +943,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna SKe 17.01.2020
         // Get() Gross Sales Price
         PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
@@ -1026,7 +956,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna SKe 17.01.2020
         // Get() Gross Sales Price for Location
         //
         if xPurchaseLine_PT."Location Code" <> PurchaseLine_PT."Location Code" then
@@ -1090,12 +1019,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         PurchHeader_LT: Record "Purchase Header"; // empty record
     begin
-        // beterna SKe 20.01.2020
         // Set FN fields after variant validation
         VerifyFashionAttributes_FN(PurchaseLine_PT, PurchHeader_LT, PurchaseLine_PT.FieldNo("Variant Code"));
         if PurchaseLine_PT."Variant Code" = '' then begin
             PurchaseLine_PT."BET FN Statistic Colour Code" := '';
-            // BEDAV USC 15.10.15
             PurchaseLine_PT."BET FN Colour Description" := '';
         end;
 
@@ -1198,7 +1125,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure SetGLQty(var PurchaseLine_PT: Record "Purchase Line")
     begin
-        // beterna SKe 20.01.2020 
         // Set qty = 1     
         PurchaseLine_PT.Validate(Quantity, 1);
     end;
@@ -1213,7 +1139,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         CurrExchRate_LT: Record "Currency Exchange Rate";
         PurchHeader_LT: Record "Purchase Header";
     begin
-        // beterna SKe 21.01.2020
         // Calc "Amount (LCY)"
         PurchHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
         Currency_LT.InitRoundingPrecision();
@@ -1344,7 +1269,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         AmountExclVAT_L: Decimal;
     begin
-        // beterna SKe 27.01.2020
         // Calc fn amount fields
         if PurchLine_PT.Quantity = 0 then begin
             PurchLine_PT."BET FN Net Outstanding Amount" := 0;
@@ -1427,7 +1351,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         Currency_LT: Record Currency;
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line kopiert und Parameter/Variablen ergänzt
         PurchaseLine_PT.TestField(PurchaseLine_PT."Document No.");
         if (PurchaseLine_PT."Document Type" <> PurchHeader_PT."Document Type") or (PurchaseLine_PT."Document No." <> PurchHeader_PT."No.") then begin
             PurchHeader_PT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");

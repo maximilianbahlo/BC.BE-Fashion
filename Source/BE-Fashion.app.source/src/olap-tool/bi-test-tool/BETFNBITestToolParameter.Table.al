@@ -4,7 +4,6 @@
 /// </summary>
 table 5407643 "BET FN BI Test Tool Parameter"
 {
-    // BEDAV CLI 27.01.16 Feld hinzugefügt:     7    Processed     Boolean
 
     Caption = 'BI Test Tool Parameter';
     DataClassification = CustomerContent;

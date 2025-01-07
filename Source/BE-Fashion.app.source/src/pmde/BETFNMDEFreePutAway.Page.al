@@ -5,7 +5,6 @@
 /// </summary>
 page 5407678 "BET FN MDE Free Put Away"
 {
-    // beterna SFI 30.06.20 FN1426 Rechtschreibung
 
     Caption = 'MDE Free Put-away';
     PageType = Document;

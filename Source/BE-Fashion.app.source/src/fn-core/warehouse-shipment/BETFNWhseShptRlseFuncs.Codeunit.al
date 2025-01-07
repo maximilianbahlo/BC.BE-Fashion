@@ -17,13 +17,9 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         WhseShipmentLine_LT: Record "Warehouse Shipment Line";
         UsedCreditLimit_L: Decimal;
     begin
-        //beterna SKe 11.07.2019
         // Prüfung Kreditlimit - aus COD7310.
-
-        // BEDAV USC 30.01.2017...
         WhseShptHeader_PT."BET FN Blocked" := false;
         WhseShptHeader_PT.Modify();
-        // ...BEDAV USC 30.01.2017
 
         SalesReceivablesSetup_LT.Get();
         if SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"No Warning" then
@@ -73,8 +69,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
                 if Cust_LT."Credit Limit (LCY)" < UsedCreditLimit_L then
                     WhseShptHeader_PT."BET FN Credit Limit Excdg Pctg" := (UsedCreditLimit_L / Cust_LT."Credit Limit (LCY)" * 100) - 100;
             end;
-
-            // BEDAV USC 30.01.2017...
             if (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Both Warnings")
                 or (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Credit Limit") then
                 if WhseShptHeader_PT."BET FN Credit Limit Excdg Pctg" > 0 then
@@ -90,7 +84,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             //    WhseShptHeader_PT.Blocked := true
             //  else
             //    WhseShptHeader_PT.Blocked := false;
-            // ...BEDAV USC 30.01.2017
             WhseShptHeader_PT.Modify();
         end;
     end;
@@ -105,7 +98,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         ErrorMessage: Text;
         WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released. Credit Limit of Customer %2 will be exceed.', Comment = '%1: Number %2: Customer name';
     begin
-        // beterna SKe 11.07.2019
         // Prüfen ob durch Kreditlimit gesperrt
         if WhseShptHeader_PT."BET FN Blocked" then begin
             ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
@@ -122,7 +114,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
-        // beterna SKe 11.07.2019
         // OUT ORDRSP Erstellung
         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Warehouse Shipment Header",
                                                     0,
@@ -143,7 +134,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 11.07.2019
         // FN Felder bei Release füllen
         WarehouseShipmentLine_PT.FindSet(true);
         repeat
@@ -163,7 +153,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
-        // beterna SKe 11.07.2019
         // FN Felder bei Reopen füllen
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
@@ -210,7 +199,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         ReleaseWhseShipmentLbl: Label 'Release Whs. Shipment';
         ReleaseWhseShipmentsInBatchQst: Label 'Would you like to release %1 whs. shipments in batch?', Comment = '%1';
     begin
-        // Fashion BEDAV SF 18.02.16
         // WA feigeben (Auswahl)
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(StrSubstNo(ReleaseWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count()), false) then
@@ -241,7 +229,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         ReopenWhseShipmentLbl: Label 'Reopen Whs. Shipment';
         ReopenWhseShipmentsInBatchQst: Label 'Would you like to reopen %1 whs. shipments in batch?', Comment = '%1';
     begin
-        // Fashion BEDAV SF 18.02.16
         // WA Status zurücksetzen (Auswahl)
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(StrSubstNo(ReopenWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count()), false) then
@@ -270,7 +257,6 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         MDEMulitPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEOneItemPickWhseMgt_LC: Codeunit "BET FN MDE One ItemPickWhseMgt";
     begin
-        // beterna SFI 23.04.20
         //ein artikel
         MDEOneItemPickWhseMgt_LC.CheckAndCalculatePickingTypInWhseShipment(WarehouseShipmentHeader_PT);
 

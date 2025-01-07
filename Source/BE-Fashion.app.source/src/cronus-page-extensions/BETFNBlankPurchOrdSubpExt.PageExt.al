@@ -20,7 +20,6 @@ pageextension 5407691 "BET FN Blank PurchOrd Subp Ext" extends "Blanket Purchase
                 var
                     BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                 begin
-                    // beterna CLI 07.08.19
                     BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
                 end;
             }

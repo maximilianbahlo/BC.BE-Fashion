@@ -1470,7 +1470,7 @@ page 5138653 "BET FN Planning View"
                 -1:
                     PlanDocFilterMgt_GC.SetViewEntryNoToStack(Rec."View Entry No.");    // urspr. Zeile merken...     
                 1:
-                    Rec.Get(PlanDocFilterMgt_GC.GetViewEntryNoFromStack());             // ... und beim Wechsel nach oben wieder dahin zurück springen
+                    Rec.Get(PlanDocFilterMgt_GC.GetViewEntryNoFromStack());
             end;
 
             PlanViewFilter_GT.Reset();
@@ -1612,7 +1612,7 @@ page 5138653 "BET FN Planning View"
             else
                 PlanView_LT.SetRange(Date, 0D);
             CalcTopDown_LC.CalcTopDown(PlanView_LT);
-            UpdateDistributionType();   //### BEDAV ASH 141103
+            UpdateDistributionType();
         end;
     end;
 
@@ -1795,7 +1795,6 @@ page 5138653 "BET FN Planning View"
             exit;
 
         //### hier Importfunktion aufrufen:
-        // ..... IMPORT .......
 
         UpdateLines();
         CurrPage.Update();
@@ -1861,7 +1860,7 @@ page 5138653 "BET FN Planning View"
         UpdateLeveltext();
         UpdateLines();
 
-        SetLevelButtons();    //### BEDAV ASH 160229
+        SetLevelButtons();
 
         case DateFilterActivated_G of
             true:

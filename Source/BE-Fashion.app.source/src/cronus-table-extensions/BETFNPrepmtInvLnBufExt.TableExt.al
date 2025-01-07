@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5079434 "BET FN Prepmt Inv Ln Buf Ext" extends "Prepayment Inv. Line Buffer"
 {
-    // BEDAV SF 15.03.16 new fields 5079200..5079202
 
     fields
     {

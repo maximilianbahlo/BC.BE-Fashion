@@ -4,8 +4,6 @@
 /// </summary>
 page 5138702 "BET FN Admeasurement Template"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
 
     ApplicationArea = All;
     UsageCategory = None;

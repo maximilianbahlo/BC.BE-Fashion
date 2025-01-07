@@ -265,7 +265,7 @@ table 5594081 "BET FN Inventory Val. Line"
                         "Depreciation Amount" := 0;
                 end;
 
-                "New Unit Cost" := "Inventory Value per Unit" * (1 - ("Depreciation Pctg" / 100)); // beterna MM FD 07.04.2022
+                "New Unit Cost" := "Inventory Value per Unit" * (1 - ("Depreciation Pctg" / 100));
                 "To Reduce" := "Depreciation Amount" > 0;
             end;
         }

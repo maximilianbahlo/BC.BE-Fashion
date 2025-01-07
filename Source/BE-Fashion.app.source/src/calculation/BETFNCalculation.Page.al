@@ -4,8 +4,6 @@
 /// </summary>
 page 5138673 "BET FN Calculation"
 {
-    // BEDAV THK 09.05.16 - Global Var. VendorName_G: Length 30 -> leer
-    // BEDAV SF 18.07.16 #852 VK PReis angelegen
     // SKe 24.08.2021 - #15228 added PageAction SalesPriceLists.
     // SKe 24.08.2021 - removed fields "Create from User", "Create Date". Replaced with system fields.
 
@@ -510,10 +508,8 @@ page 5138673 "BET FN Calculation"
                     var
                         CalculationMgt_LC: Codeunit "BET FN Calculation Mgt";
                     begin
-                        //BEDAV SF 18.07.16 ...
                         Clear(CalculationMgt_LC);
                         CalculationMgt_LC.CreateSalesPrice(Rec, true);
-                        //...BEDAV SF 18.07.16
                     end;
                 }
                 action(SalesPriceLists)

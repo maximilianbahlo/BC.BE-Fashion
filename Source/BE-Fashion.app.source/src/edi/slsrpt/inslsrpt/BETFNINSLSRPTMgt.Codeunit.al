@@ -54,21 +54,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
                 Clear(DialogMgt_L);
                 DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
             end;
-            // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
-
-                // BEDAV CZ 14.03.16...
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
-                // ...BEDAV CZ 14.03.16
 
                 RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
@@ -164,19 +159,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN SLSRPT Header", EDIEventJournal_LT."Event No.");
                     end;
                 end;
-
-                // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
                     DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
-            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN SLSRPT");
-
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN SLSRPT");
 
@@ -520,7 +509,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             end;
         end;
 
-        Customer_LT.Get(INSLSRPTLine_PT."Bill-to Customer No."); //BEDAV BL 23.12.2016
+        Customer_LT.Get(INSLSRPTLine_PT."Bill-to Customer No.");
         if not CalculateUnitPrice(INSLSRPTHeader_PT, INSLSRPTLine_PT, Customer_LT) then
             INSLSRPTHeader_PT."Has Error" := true;
 
@@ -601,7 +590,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
             INSLSRPTHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(INSLSRPTLine_PT."Sell-to Customer No.", 0);
             if INSLSRPTHeader_PT."EDI Partner Code" = '' then begin
-                INSLSRPTLine_PT."Has Error" := true; // beterna BL 30.07.2018 statt: INSLSRPTHeader_PT."Has Error" #1056
+                INSLSRPTLine_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), Customer_LT."BET FN EDI Partner Code");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
@@ -613,20 +602,17 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             if EDIPartner_LT."IN SLSRPT Proccesing Type" = EDIPartner_LT."IN SLSRPT Proccesing Type"::" " then begin
                 INSLSRPTHeader_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(IsNotDefinedErr, EDIPartner_LT.FieldCaption("IN SLSRPT Proccesing Type"));
-                // beterna BL 30.07.2018 ...  #1056
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 /*
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line",INSLSRPTLine_PT."Document No.",INSLSRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,'');
                 */
-                // ... beterna BL 30.07.2018
             end;
 
             if (EDIPartner_LT."SLSRPT Invoice Posting Date" = EDIPartner_LT."SLSRPT Invoice Posting Date"::" ")
               and (EDIPartner_LT."IN SLSRPT Proccesing Type" = EDIPartner_LT."IN SLSRPT Proccesing Type"::"Shipment and Invoice")
             then begin
-                // beterna BL 30.07.2018 ...  #1056
                 INSLSRPTHeader_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(IsNotDefinedErr, EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
@@ -636,7 +622,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 INSLSRPTHeader_PT."Error Text" := StrSubstNo(Text006_L,EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
                 exit(false);
                 */
-                // ... beterna BL 30.07.2018
             end;
             INSLSRPTHeader_PT."SLSRPT Proccesing Type" := EDIPartner_LT."IN SLSRPT Proccesing Type";
             INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." := EDIPartner_LT."Create Inv. per Sell-to Cust."; //HB AxS 04.06.14
@@ -659,14 +644,12 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 if DateNotAllowed_L then begin
                     INSLSRPTHeader_PT."Has Error" := true;
                     ErrorText_L := PostingDateNotAllowedErr;
-                    // beterna BL 30.07.2018 ... #1056
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                     /*statt:
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line",INSLSRPTLine_PT."Document No.",INSLSRPTLine_PT."Line No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,'');
                     */
-                    // ... beterna BL 30.07.2018
                     exit(false);
                 end;
             end;
@@ -692,7 +675,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 ErrorText_L := StrSubstNo(DoesNotExistErr, Location_LT.TableCaption(), Customer_LT."BET FN Transfer Cust Loc Code");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                //BEDAV BL 27.02.2017 ... statt: end;
             end else begin
                 EDISetup_LT.Get();
                 if EDISetup_LT."Return Reason Consignation" = '' then
@@ -708,7 +690,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                         EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
             end;
-            //... BEDAV BL 27.02.2017
         end;
         // Rechnungsempfänger kann pro Zeile definiert werden
         if Customer_LT."Bill-to Customer No." <> '' then
@@ -1092,7 +1073,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             until ReturnReceiptHeader_LT.Next() = 0;
                     end;
 
-                    SalesHeader_LT.Find('='); //BEDAV BL 24.01.2017
+                    SalesHeader_LT.Find('=');
                     Clear(BETFNSalesPostingFunctions);
                     BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
 
@@ -1322,15 +1303,12 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesLine_LT.InitQtyToReceive()
         else
             SalesLine_LT.InitQtyToShip();
-
-        //BEDAV BL 27.02.2017 ...
         if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
           or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
         then begin
             EDISetup_LT.Get();
             SalesLine_LT.Validate("Return Reason Code", EDISetup_LT."Return Reason Consignation");
         end;
-        //...BEDAV BL 27.02.2017
         OnAfterCreateSalesLineBeforeModify(INSLSRPTLine_PT, SalesHeader_PT, SalesLine_LT);
         SalesLine_LT.Insert(true);
 
@@ -1423,11 +1401,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         ItemJournalLine_PT."Source Type" := ItemJournalLine_PT."Source Type"::Customer;
         ItemJournalLine_PT."Source No." := INSLSRPTLine_PT."Sell-to Customer No.";
-
-        // beterna BL 30.07.2018 ...
         Customer_LT.TestField("Gen. Bus. Posting Group");
         ItemJournalLine_PT.Validate("Gen. Bus. Posting Group", Customer_LT."Gen. Bus. Posting Group");
-        // ... beterna BL 30.07.2018
 
         ItemJournalLine_PT.Validate("Item No.", INSLSRPTLine_PT."Item No. (internal)");
         ItemJournalLine_PT.Validate("Variant Code", INSLSRPTLine_PT."Variant Code (internal)");
@@ -1436,7 +1411,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ItemJournalLine_PT.Validate("Location Code", Location.Code);
 
         ItemJournalLine_PT.Validate(Quantity, INSLSRPTLine_PT."Sales Quantity (internal)");
-        ItemJournalLine_PT.Validate("BET FN Real Gs Sales Pr LCY", INSLSRPTLine_PT."Real. Gross Sales Price (int.)"); // beterna BL 30.07.2018
+        ItemJournalLine_PT.Validate("BET FN Real Gs Sales Pr LCY", INSLSRPTLine_PT."Real. Gross Sales Price (int.)");
         ItemJournalLine_PT.Validate("Unit Amount", INSLSRPTLine_PT."Unit Price");
 
         #region [shadow-stock]
@@ -1483,7 +1458,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             if INSLSRPTHeader_PT."New Posting Date" <> 0D then
                 SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTHeader_PT."New Posting Date"
             else
-                //...HB AxS 16.03.15
                 case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
                     INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
                         SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTHeader_PT."Document Date (internal)";

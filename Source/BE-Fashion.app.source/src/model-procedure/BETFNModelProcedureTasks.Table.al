@@ -4,9 +4,7 @@
 /// </summary>
 table 5138677 "BET FN Model Procedure Tasks"
 {
-    // BEDAV FL 22.01.2009 Felder 61700..61704
     // ML FD 20.04.12 Fields 65201..65206
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Model Procedur Taks';
     DrillDownPageId = "BET FN Model Procedure Tasks";

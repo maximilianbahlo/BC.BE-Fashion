@@ -4,7 +4,6 @@
 /// </summary>
 page 5079295 "BET FN Distribution Shipment D"
 {
-    // BEDAV DAN #790 12.12.2016 Optimierung Modul
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -103,11 +102,9 @@ page 5079295 "BET FN Distribution Shipment D"
                     DistributionLine_LT: Record "BET FN Distribution Line Sale";
                     EnterFirstErr: Label 'Please enter a %1 in the line first.', Comment = '%1';
                 begin
-                    // BEDAV DAN #790 12.12.16..
                     if Rec."Shipment Date" = 0D then
                         Error(EnterFirstErr, Rec.FieldCaption("Shipment Date"));
                     //TestField("Shipment Date");
-                    // ..BEDAV DAN #790 12.12.16
                     case Rec."Item Allocation Type" of
                         Rec."Item Allocation Type"::Size, Rec."Item Allocation Type"::Lot:
                             begin

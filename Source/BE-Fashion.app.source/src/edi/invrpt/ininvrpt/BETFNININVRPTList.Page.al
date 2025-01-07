@@ -4,7 +4,6 @@
 /// </summary>
 page 5079474 "BET FN IN INVRPT List"
 {
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN INVRPTs';

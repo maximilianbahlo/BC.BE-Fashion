@@ -350,8 +350,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         BETFNBITestToolParameter."Customer Filter" := DelChr(BETFNBITestToolParameter."Customer Filter", '=', Format(Apostrophe));
         BETFNBITestToolParameter."Agent Filter" := DelChr(BETFNBITestToolParameter."Agent Filter", '=', Format(Apostrophe));
         BETFNBITestToolParameter.Modify();
-
-        //FN CLI 27.01.16 ..
         //Abfrage BI --> Füllen der BI-Felder in Ergebnistabelle
         //if Confirm(Text001) then begin
 
@@ -586,7 +584,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                 PurchaseLine.SetCurrentKey("No.", "Variant Code", "Location Code", "Expected Receipt Date", "Document Type", Type, "BET FN Colour", "BET FN Size", "BET FN Size Run");
                 PurchaseLine.SetRange("Expected Receipt Date", 0D, BETFNBITestToolParameter."End Date");
                 PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
-                PurchaseLine.SetRange("BET FN Status", PurchaseLine."BET FN Status"::Released); //BEDAV TK 29.01.2016
+                PurchaseLine.SetRange("BET FN Status", PurchaseLine."BET FN Status"::Released);
 
                 if BITestToolResults."Item No." <> '' then
                     PurchaseLine.SetRange("No.", BITestToolResults."Item No.");
@@ -611,7 +609,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
                 //AVQ
                 if (BITestToolResults."NAV Sale Quantity" <> 0) and (BITestToolResults."NAV Purch Quantity Incl CrMemo" <> 0) then
-                    //BITestToolResults."NAV Sale Rate Cost Amount" := BITestToolResults."NAV Sale Quantity" / BITestToolResults."NAV Purch Quantity Incl CrMemo" BEDAV TK 29.01.2016
                     BITestToolResults."NAV Sale Rate Cost Amount" := BITestToolResults."NAV Sale Cost Amount" / (BITestToolResults."NAV Sale Cost Amount" + BITestToolResults."NAV Inventory Cost Amount")
                 else
                     BITestToolResults."NAV Sale Rate Cost Amount" := 0;
@@ -716,7 +713,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 PurchaseLine.SetRange("Variant Code", ItemVariant.Code);
                                 PurchaseLine.SetRange("Location Code", Location.Code);
                                 PurchaseLine.SetRange("Expected Receipt Date", BITestToolParameter."Start Date", BITestToolParameter."End Date");
-                                PurchaseLine.SetRange("BET FN Status", PurchaseLine."BET FN Status"::Released); //BEDAV TK 29.01.2016
+                                PurchaseLine.SetRange("BET FN Status", PurchaseLine."BET FN Status"::Released);
                                 if not PurchaseLine.IsEmpty() then begin
                                     BITestToolResults.Reset();
                                     BITestToolResults.SetRange("Request ID", BITestToolParameter."Request ID");
@@ -744,7 +741,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 SalesLine.SetRange("Variant Code", ItemVariant.Code);
                                 SalesLine.SetRange("Location Code", Location.Code);
                                 SalesLine.SetRange("Posting Date", BITestToolParameter."Start Date", BITestToolParameter."End Date");
-                                SalesLine.SetRange("BET FN Status", SalesLine."BET FN Status"::Released); //BEDAV TK 29.01.2016
+                                SalesLine.SetRange("BET FN Status", SalesLine."BET FN Status"::Released);
                                 if not SalesLine.IsEmpty() then begin
                                     BITestToolResults.Reset();
                                     BITestToolResults.SetRange("Request ID", BITestToolParameter."Request ID");

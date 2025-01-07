@@ -4,8 +4,6 @@
 /// </summary>
 table 5407802 "BET FN Inventory Matrix Rstkg"
 {
-    // beterna CLI 02.11.17 Anpassung Fkt. "PrintInventoryMatrix"
-    // beterna ROP 12.06.18 - #1141 Field 50..69
 
     Caption = 'Inventory Matrix Restacking';
     DataCaptionFields = "Item No.";
@@ -1290,9 +1288,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             PrintItemInfomatrix_LR.SetTableView(InvRestackingLines_LT);
             PrintItemInfomatrix_LR.RunModal();
         end else
-            //beterna CLI 02.11.17 ..
             Message('Ausdruck für PDF-Versand als E-Mail überarbeiten');
-        //.. beterna CLI 02.11.17
         /*
           Count1_L := InvRestackingLines_LT.Count();
           Window.Open(Text50006);

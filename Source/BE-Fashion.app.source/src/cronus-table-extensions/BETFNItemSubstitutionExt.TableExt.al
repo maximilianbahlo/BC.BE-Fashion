@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     fields
     {

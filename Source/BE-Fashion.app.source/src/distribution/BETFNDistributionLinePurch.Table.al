@@ -4,11 +4,8 @@
 /// </summary>
 table 5079310 "BET FN Distribution Line Purch"
 {
-    // BEDAV MTH 01.07.15 - Einbindung Filialklassen
     //                    - div. Optimierungen
     //                    - Erweiterung "Line Type" um ...,Shop Class Proposal,Blank
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV DAN 23.12.16 #802 Anpassung für Modul
 
     Caption = 'Distribution Line';
     DataCaptionFields = "Allocation Type", "Distribution No.";
@@ -109,10 +106,8 @@ table 5079310 "BET FN Distribution Line Purch"
 
                     Clear(ItemDistributionMgt_GC);
                     ItemDistributionMgt_GC.CalculateBranchLineLotQty(Rec);
-                    // BEDAV MTH 01.07.15 ...
                     // CalculateRestLine(xDistribLine_LT,NewDistribLine_LT);
                     ItemDistributionMgt_GC.CalculateRestLine(xDistribLine_LT, Rec);
-                    // ... BEDAV MTH 01.07.15
                 end;
             end;
         }

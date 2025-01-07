@@ -4,12 +4,8 @@
 /// </summary>
 page 5232618 "BET FN PDM Role Center"
 {
-    // BEDAV USC 13.07.16 Aktualisierung des Rollencenters auf Basis ENTW_FN_Demo_216 (Ticket 721)
     //                    Diagramme, Modelle, Zutaten, QS Belege anzeigen
     // 
-    // BEDAV   YB  22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
-    // beterna ROP 03.07.2018 #1139, "Country Size Translation"
-    // beterna KWE 10.07.19 - Action TextManagementSetup entfernt
 
     Caption = 'Role Center';
     PageType = RoleCenter;

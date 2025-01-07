@@ -4,7 +4,6 @@
 /// </summary>
 table 5138672 "BET FN Colour Position Matrix"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Colour Position Matrix';
     DataClassification = CustomerContent;

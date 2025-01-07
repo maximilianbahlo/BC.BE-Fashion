@@ -4,7 +4,6 @@
 /// </summary>
 table 5079475 "BET FN IN INVOIC Header"
 {
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN INVOIC Header';
     DrillDownPageId = "BET FN IN INVOIC List";

@@ -15,8 +15,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         RegistWhseActivityRequest_LT: Record "BET FN Regd Whse Activ Rqst";
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
     begin
-        // beterna CLI 26.04.19
-        // Fashion BEDAV FL 14.04.16
         WarehouseActivityRequest_LT.Reset();
         WarehouseActivityRequest_LT.SetRange("Activity Type", WhseActivityHeader_PT.Type);
         WarehouseActivityRequest_LT.SetRange("No.", WhseActivityHeader_PT."No.");
@@ -41,7 +39,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     /// <param name="RegisteredInvtMovementHdr_PT">VAR Record "Registered Invt. Movement Hdr.".</param>
     procedure OnBeforeCreateRegActivHeader(var WhseActivityHeader_PT: Record "Warehouse Activity Header"; var IsHandled_P: Boolean; var RegisteredWhseActivityHdr_PT: Record "Registered Whse. Activity Hdr."; var RegisteredInvtMovementHdr_PT: Record "Registered Invt. Movement Hdr.")
     begin
-        // beterna SFI 16.04.20
         ExistsRegisteredDocument(WhseActivityHeader_PT, IsHandled_P, RegisteredWhseActivityHdr_PT, RegisteredInvtMovementHdr_PT);
     end;
 
@@ -52,7 +49,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     /// <param name="RegisteredWhseActivityLine_PT">VAR Record "Registered Whse. Activity Line".</param>
     procedure OnAfterInitRegActLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var RegisteredWhseActivityLine_PT: Record "Registered Whse. Activity Line")
     begin
-        // beterna SFI 16.04.20
         FindLastRegisteredActLine(RegisteredWhseActivityLine_PT);
     end;
 
@@ -63,7 +59,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     /// <param name="RegisteredInvtMovementLine_PT">VAR Record "Registered Invt. Movement Line".</param>
     procedure OnAfterInitRegInvtMovementLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var RegisteredInvtMovementLine_PT: Record "Registered Invt. Movement Line")
     begin
-        // beterna SFI 16.04.20
         FindLastRegisteredInvtMovementLine(RegisteredInvtMovementLine_PT);
     end;
 
@@ -74,7 +69,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     /// <param name="WarehouseActivityLine_PT">VAR Record "Warehouse Activity Line".</param>
     procedure OnBeforeCheckLines(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     begin
-        // beterna SFI 16.04.20
         SetRegisteringNoFromLast(WarehouseActivityHeader_PT);
     end;
 
@@ -149,7 +143,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         if BETFNBEWarehouseSetup.Get() then
             if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
                 exit;
-        // beterna SFI 16.04.20
         if WarehouseActivityHeader."Last Registering No." <> '' then
             WarehouseActivityHeader."Registering No." := WarehouseActivityHeader."Last Registering No.";
     end;

@@ -4,9 +4,6 @@
 /// </summary>
 page 5079336 "BET FN Prod BOM Colour Matrix"
 {
-    // BEDAV LT 24.03.15 Modelno.2
-    // BEDAV LT 24.03.15 Fkt. Initialisieren (wenn nur eine Farbe pro Material)
-    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (xColour_G, IngredientColour_G, MATRIX_CellData, ... Code10 => Code35)
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -620,7 +617,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
 
     procedure MATRIX_SetCell(var i_P: Integer; ColourCode_P: Code[35]; ColourText_P: Text)
     begin
-        // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
         i_P += 1;
         MATRIX_SetCellEditable(i_P, true);
         MATRIX_CellData[i_P] [2] := ColourCode_P;

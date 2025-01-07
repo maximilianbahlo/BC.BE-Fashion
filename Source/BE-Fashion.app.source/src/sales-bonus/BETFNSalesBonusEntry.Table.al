@@ -4,7 +4,6 @@
 /// </summary>
 table 5079349 "BET FN Sales Bonus Entry"
 {
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Sales Bonus Entry';
     DataClassification = CustomerContent;

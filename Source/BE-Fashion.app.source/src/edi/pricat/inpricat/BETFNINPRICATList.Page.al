@@ -4,7 +4,6 @@
 /// </summary>
 page 5079452 "BET FN IN PRICAT List"
 {
-    // beterna BL 10.05.2017 : Page nicht editierbar
 
     ApplicationArea = All;
     Caption = 'IN PRICATs';

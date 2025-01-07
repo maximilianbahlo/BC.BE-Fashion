@@ -709,7 +709,7 @@ page 5079457 "BET FN Availability Editing"
         OrderType_LT: Record "BET FN Order Type";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        TempAvailMatrixLineShow_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
+        TempAvailMatrixLineShow_GTT.Copy(Rec, true);
 
         UpdateAvailability();
         DisplaySizes();
@@ -924,11 +924,8 @@ page 5079457 "BET FN Availability Editing"
                 if OrderQuantity_L <> 0 then begin
                     if not Evaluate(AvailQuantity_L, Format(RecRefAvail_LTR.Field(FieldNo_P))) then
                         AvailQuantity_L := 0;
-
-                    // beterna CLI 20.05.20 #1395...
                     if AvailQuantity_L < 0 then
                         AvailQuantity_L := 0;
-                    // ...beterna CLI 20.05.20
 
                     if AvailQuantity_L >= OrderQuantity_L then begin
                         ToShipQuantity_L := OrderQuantity_L;

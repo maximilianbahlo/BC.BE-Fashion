@@ -4,8 +4,6 @@
 /// </summary>
 table 5407803 "BET FN Inventory Rstkg Lns"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 05.10.2018 - #1205 Feld 63411 User ID: Code20 => Code50
 
     Caption = 'Inventory Restacking Lines';
     DataCaptionFields = "Item No.";

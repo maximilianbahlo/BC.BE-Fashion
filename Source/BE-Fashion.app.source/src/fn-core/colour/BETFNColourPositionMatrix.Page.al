@@ -4,9 +4,6 @@
 /// </summary>
 page 5138680 "BET FN Colour Position Matrix"
 {
-    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV FD 17.03.16 Actions überarbeitet
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
     //                             - "ColourEditable" -> ColourEditable_G
     //                             - "Line TypeEditable" -> LineTypeEditable_G
     //                             - "TextEditable" -> TextEditable_G
@@ -363,7 +360,6 @@ page 5138680 "BET FN Colour Position Matrix"
         SeasCode_L: Code[10];
         IsHandled: Boolean;
     begin
-        // BEDAV USC 04.11.15 OldColour_P Code10=>Code35
         if FashItem_LT.Get(Rec."Item No.") then
             SeasCode_L := FashItem_LT."BET FN Season";
         MatCode_L := '';

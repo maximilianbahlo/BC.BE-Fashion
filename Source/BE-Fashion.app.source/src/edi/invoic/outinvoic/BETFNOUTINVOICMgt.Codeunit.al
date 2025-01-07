@@ -4,15 +4,9 @@
 /// </summary>
 codeunit 5079461 "BET FN OUT INVOIC Mgt"
 {
-    // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
     //                   GetFileName um Parameter erweitert
     //                   AddBom hinzugefügt
     //                   Use UTF-8 Files ergänzt
-    // BEDAV BL 02.01.2017 Farbbeschreibung mit CopyStr (#803)
-    // BEDAV BL 03.01.2017 Fkt. GetShipmentInformation (#805)
-    // BEDAV BL 15.02.2017 Fkt. GetResourcesFromSalesCrMemo -> EXIT eingefügt (#871)
-    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
-    // beterna BL 30.07.2018 : Zeilennummern in Einer statt 1000-er Schritten (#990)
 
 
     trigger OnRun()
@@ -1183,15 +1177,14 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
-        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesInvoiceLine_PT."Line No.");
+        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P);
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
         OUTINVOICLine_LT.EAN := CopyStr(SalesInvoiceLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
         OUTINVOICLine_LT."Vendor Item No." := SalesInvoiceLine_PT."No.";
         OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesInvoiceLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesInvoiceLine_PT."BET FN Size Run", SalesInvoiceLine_PT."BET FN Size");
         OUTINVOICLine_LT.Colour := SalesInvoiceLine_PT."BET FN Colour";
-        OUTINVOICLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTINVOICLine_LT."Colour Description")); //BEDAV BL 02.01.2017
-        //statt: OUTINVOICLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description" //BEDAV BL 02.01.2017
+        OUTINVOICLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTINVOICLine_LT."Colour Description"));
         OUTINVOICLine_LT."Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTINVOICLine_LT."Item Description"));
         OUTINVOICLine_LT."Tariff No." := '';
         OUTINVOICLine_LT."Product Group Code" := SalesInvoiceLine_PT."Item Category Code";
@@ -1659,7 +1652,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
-        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesCreditMemoLine_PT."Line No.");
+        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P);
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
         OUTINVOICLine_LT.EAN := CopyStr(SalesCreditMemoLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
         OUTINVOICLine_LT."Vendor Item No." := SalesCreditMemoLine_PT."No.";
@@ -1905,7 +1898,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                         end else
                             if (SalesCrMemoLine_LT.Quantity <> 0) or (SalesCrMemoLine_LT."Line Amount" <> 0) then begin
                                 ErrorText_P := StrSubstNo(NotDefinedForExportErr, SalesCrMemoLine_LT.FieldCaption(Type), SalesCrMemoLine_LT.Type, SalesCrMemoLine_LT.TableCaption(), SalesCrMemoLine_LT."Document No.", SalesCrMemoLine_LT."Line No.");
-                                exit; //BEDAV BL 15.02.2017
+                                exit;
                             end;
                 until SalesCrMemoLine_LT.Next() = 0;
 
@@ -2030,11 +2023,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                         EDISetup_LT."OUT DESADV Source Type"::"Sales Shipment":
                             begin
                                 ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
-                                if SalesShipmentLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.") then //BEDAV BL 03.01.2017
-                                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date"); //BEDAV BL 03.01.2017 statt: SalesInvoiceLine_LT."Posting Date"
+                                if SalesShipmentLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.") then
+                                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date");
                             end;
                         EDISetup_LT."OUT DESADV Source Type"::"Posted Warehouse Shipment":
-                            //BEDAV BL 03.01.2017...
                             if PostedWhseShipmentLine_LT.Get(SalesInvoiceLine_LT."BET FN Posted Whse Shpt No", SalesInvoiceLine_LT."BET FN Posted Whse Shpt Ln No") then begin
                                 ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
                                 ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
@@ -2048,7 +2040,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
                     */
-                    //...BEDAV BL 03.01.2017
                     /*BEDAV BL 03.01.2017 auskomm.
                     else begin
                       ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
@@ -2060,7 +2051,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             SalesCrMemoLine_LT.TableName():
                 begin
                     RecRef_P.SetTable(SalesCrMemoLine_LT);
-                    //BEDAV BL 03.01.2017...
                     ShipmentNo_P := SalesCrMemoLine_LT."Return Receipt No.";
                     if ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.", SalesCrMemoLine_LT."Return Receipt Line No.") then
                         ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
@@ -2076,7 +2066,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     ShipmentNo_P := ReturnReceiptLine_LT."Document No.";
                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
                     */
-                    //...BEDAV BL 03.01.2017
                 end;
             else
                 exit;
@@ -2088,8 +2077,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     procedure UpdateInvoiceDifference(var PurchaseHeader_PT: Record "Purchase Header")
     begin
-        // beterna SKe 17.06.2019
-        // BEDAV CZ 24.02.16 aus COD 415 Release Purchase Document
         PurchaseHeader_PT."BET FN Invoice Amount Diff" := 0;
         PurchaseHeader_PT."BET FN Released User" := '';
         PurchaseHeader_PT."BET FN Released Date" := 0D;
@@ -2110,7 +2097,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
     begin
-        // Fashion BEDAV CZ 24.02.16
         // Rechnungsbetrag Differenz berechnen und EDI IN INVOIC aktualisieren
         if PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"] then begin
             PurchaseHeader_PT.TestField(Status, PurchaseHeader_PT.Status::Released);

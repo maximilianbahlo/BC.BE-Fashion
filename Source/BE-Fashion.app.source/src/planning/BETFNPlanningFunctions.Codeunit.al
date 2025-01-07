@@ -523,7 +523,6 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
     begin
-        //### BEDAV LINK 110923...
         //### Funktion übernimmt für alle Belegebenen die Beschriftungsoptionen (Code/Beschr./Beides) in ein Array
         Clear(DescrOptions_R);
 
@@ -534,7 +533,6 @@ codeunit 5138647 "BET FN Planning Functions"
                 if PlanLevel_LT.Get(PlanDocLevel_LT."Index Code") then
                     DescrOptions_R[PlanDocLevel_LT."Planning Document Level Index"] := PlanLevel_LT."Description in Document";
             until PlanDocLevel_LT.Next() = 0;
-        //### ...BEDAV LINK 110923
     end;
 
     /// <summary>
@@ -549,7 +547,6 @@ codeunit 5138647 "BET FN Planning Functions"
     var
         Separator_L: Text;
     begin
-        //### BEDAV LINK 110923...
         //### Funktion füllt für die übergebene Zeile die Indexfelder pro Ebene (im Array)
         //### entsprechend der Beschreibungseinstellungen der Ebenen
 
@@ -614,10 +611,6 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Both:
                     DescrArray_R[6] := CopyStr(PlanView_PT."Index 6" + ' ' + PlanView_PT."Description 6", 1, MaxStrLen(DescrArray_R[6]));
             end;
-        //### ...BEDAV LINK 110923
-
-
-        //### BEDAV ASH 160122... : Zeileninformation für Anzeige wenn keine Spaltenfixierung möglich ist
         Clear(LineInformation_R);
         Separator_L := ' - ';
         if DescrArray_R[1] <> '' then
@@ -644,8 +637,6 @@ codeunit 5138647 "BET FN Planning Functions"
                     LineInformation_R := 'Monat'
                 else
                     LineInformation_R := Format(PlanView_PT.Date);
-
-        //### ...BEDAV ASH 160122
     end;
 
     /// <summary>
@@ -663,7 +654,6 @@ codeunit 5138647 "BET FN Planning Functions"
         TotalLineLbl: Label 'Total line';
         MsgText_L: Text[250];
     begin
-        //### BEDAV LINK 120502...
 
         //### Fixierung nur auf Gesamtebenen erlauben, nicht auf Monaten (Prüfungen zu aufwendig!)
         if PlanView_PT.Date <> 0D then
@@ -737,7 +727,6 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanCube_LT.SetFilter("Index 5", PlanView_PT."Index 5");
         PlanCube_LT.SetFilter("Index 6", PlanView_PT."Index 6");
         PlanCube_LT.ModifyAll(Fixed, PlanView_PT.Fixed);
-        //### ...BEDAV LINK 120502
 
 
         //### übergeordnete Viewzeilen auf Korrektheit prüfen und ggf. Fixieren/Fixierung aufheben:

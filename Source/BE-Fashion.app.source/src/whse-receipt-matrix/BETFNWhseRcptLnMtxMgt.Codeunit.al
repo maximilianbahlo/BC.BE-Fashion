@@ -44,12 +44,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         PurchaseLine_LT.SetRange("No.", WhseReceiptLine_PT."Item No.");
         PurchaseLine_LT.SetRange("BET FN Size Run", WhseReceiptLine_PT."BET FN Size Run");
         PurchaseLine_LT.SetRange("BET FN Colour", WhseReceiptLine_PT."BET FN Colour");
-        //BEDAV CLI 05.08.16
-        // BEDAV CLI 27.01.16 ..
         PurchaseLine_LT.SetRange("Location Code", WhseReceiptLine_PT."Location Code");
-        //.. BEDAV CLI 27.01.16
         PurchaseLine_LT.SetRange("Buy-from Vendor No.", WhseReceiptLine_PT."BET FN Vendor No");
-        // BEDAV TK  01.08.17 Ticket 980
         PurchaseLine_LT.SetRange("BET FN Status", PurchaseLine_LT."BET FN Status"::Released);
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
         if not PurchaseLine_LT.Find('-') then
@@ -64,7 +60,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLine_LT.SetRange("BET FN Size Run", WhseReceiptLine_PT."BET FN Size Run");
         WhseReceiptLine_LT.SetRange("BET FN Colour", WhseReceiptLine_PT."BET FN Colour");
         WhseReceiptLine_LT.SetRange("Location Code", WhseReceiptLine_PT."Location Code");
-        // BEDAV CLI 27.01.16
         // Size Runs Assigned filtern
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", WhseReceiptLine_PT."Item No.");
@@ -220,12 +215,9 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_PT."Item No." := WhseReceiptLine_PT."Item No.";
         WhseReceiptLineMatrix_PT."Size Run" := WhseReceiptLine_PT."BET FN Size Run";
         WhseReceiptLineMatrix_PT.Colour := WhseReceiptLine_PT."BET FN Colour";
-
-        // BEDAV CLI 28.01.16 ..
         WhseReceiptLineMatrix_PT."Colour Description" := WhseReceiptLine_PT."BET FN Colour Description";
         WhseReceiptLineMatrix_PT."Vendor Colour Code" := WhseReceiptLine_PT."BET FN Vendor Colour Code";
         WhseReceiptLineMatrix_PT."Vendor Colour Description" := WhseReceiptLine_PT."BET FN Vendor Colour Desc";
-        // .. BEDAV CLI 28.01.16
 
         WhseReceiptLineMatrix_PT."Line Type" := TypeOfLine;
         WhseReceiptLineMatrix_PT."Document Type" := WhseReceiptLineMatrix_PT."Document Type"::"1";
@@ -1009,15 +1001,12 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_LT.SetRange("Line Type", WhseReceiptLineMatrix_PT."Line Type"::"To Receive");
         if not WhseReceiptLineMatrix_LT.Find('-') then
             exit;
-
-        //BEDAV DAN 22.11.16 Source Type auf Kopf prüfen
         WarehouseReceiptHeader_LT.Get(WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
         if WarehouseReceiptHeader_LT."BET FN Source Type" = 0 then begin
             WarehouseReceiptHeader_LT."BET FN Source Type" := Database::"Purchase Line";
             WarehouseReceiptHeader_LT.Modify();
         end else
             WarehouseReceiptHeader_LT.TestField("BET FN Source Type", Database::"Purchase Line");
-        //..BEDAV DAN 22.11.16
 
         // Wareneingangsmenge auf 0 setzen in Receiptlines die bereits für diese Artikelvariante angelegt wurden
         WhseReceiptLine_LT.Reset();
@@ -1051,11 +1040,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         repeat
             PurchaseLine_LT.SetRange("Document No.", WhseReceiptLineMatrix_LT."Document No.");
             RR_L.GetTable(WhseReceiptLineMatrix_LT);
-
-            //FN ROP 12.06.18...
             for i := WhseReceiptLineMatrix_LT.FieldNo("Field 1") to WhseReceiptLineMatrix_LT.FieldNo("Field 40") do begin
                 //for i := WhseReceiptLineMatrix_LT.FieldNo("Field 1") to WhseReceiptLineMatrix_LT.FieldNo("Field 20") do begin
-                // ...FN ROP 12.06.18
                 FRSize_L := RRSize_L.Field(i);
                 FR_L := RR_L.Field(i);
 
@@ -1140,12 +1126,10 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
             OldQtyDec_L := WhseReceiptLine_LT."Qty. to Receive";
             WhseReceiptLine_LT.Validate(WhseReceiptLine_LT.Quantity, PurchaseLine_PT."Outstanding Quantity");
             if Surplus_L then begin
-                // beterna CLI 09.08.19...
                 // WhseReceiptLine_LT.AllowingOverShip_FN(true);
                 WhseReceiptHeader_LT.Get(WhseReceiptLine_LT."No.");
                 WhseReceiptHeader_LT."BET FN Allowance Overship" := true;
                 WhseReceiptHeader_LT.Modify();
-                // ...beterna CLI 09.08.19
                 WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Qty. to Receive", OldQtyDec_L + DecQty_L);
             end else
                 WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Qty. to Receive", DecQty_L);
@@ -1153,7 +1137,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
             WhseReceiptLine_LT."Starting Date" := WorkDate();
             WhseReceiptLine_LT.Status := WhseReceiptLine_LT.GetLineStatus();
             WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine_LT, PurchaseLine_PT);
-            // beterna CLI 30.07.19
             WhseReceiptLine_LT.Modify();
         end else begin
             // Füge neue Receiptline ein
@@ -1184,7 +1167,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                 UpdateReceiptLine(WhseReceiptLine_LT, WhseReceiptHeader_LT);
 
             WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine_LT, PurchaseLine_PT);
-            // beterna CLI 30.07.19
             WhseReceiptLine_LT.Insert(true);
         end;
 
@@ -1220,12 +1202,10 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         PurchaseLine_LT.SetRange(PurchaseLine_LT."No.", ItemVariant_LT."Item No.");
         PurchaseLine_LT.SetRange(PurchaseLine_LT."Variant Code", ItemVariant_LT.Code);
         if not PurchaseLine_LT.FindFirst() then begin
-            // beterna CLI 08.08.19...
             // WareHouseAllowOvership_FN(true);
             // PurchaseHeader_PT."Whse. Allow Overship" := true;
             // PurchaseHeader_PT.Modify();
             PurchaseLineFlags_LC.SetWhseAllowOvership(true);
-            // ...beterna CLI 08.08.19
             LastNo_L := LastNo_L + 10000;
             PurchaseLine_LT.Init();
             PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";

@@ -4,8 +4,6 @@
 /// </summary>
 table 5079230 "BET FN Season"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
 
     Caption = 'Season';
     DataCaptionFields = "Code";

@@ -4,9 +4,6 @@
 /// </summary>
 table 5232535 "BET FN IN REMADV Line Archive"
 {
-    // BEDAV FLB 29.03.11 Objekt angelegt
-    // BEDAV USC 27.05.13 in NAV 2013 eingebaut
-    // beterna BL 16.03.2017 : OnDelete (#891)
 
     Caption = 'IN REMADV Line Archive';
     DataClassification = CustomerContent;
@@ -137,11 +134,9 @@ table 5232535 "BET FN IN REMADV Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // beterna BL 16.03.2017 archiv wird nicht archiviert...
         // RecRef_LTR.GetTable(Rec);
         // EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN REMADV Line", "Document No.", "Line No."); //beterna BL 16.03.2017
-        // ... beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN REMADV Line", "Document No.", "Line No.");
     end;
 }

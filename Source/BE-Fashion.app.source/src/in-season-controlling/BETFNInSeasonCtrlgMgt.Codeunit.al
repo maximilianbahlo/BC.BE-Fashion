@@ -32,7 +32,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         Location_LT: Record Location;
         CreateFirstLastReceipt_L: Boolean;
     begin
-        // beterna FD 28.10.2021
         if ItemLedgerEntry_PT.IsTemporary then
             exit;
 
@@ -119,7 +118,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         CurrentCalendarWeek: Integer;
         CurrentYear: Integer;
     begin
-        // beterna FD 06.09.18 recreated as hook, called by event subscriber in codeunit C_22_ItemJnlPostLine_EH
         if ItemLedgerEntry.IsTemporary() then
             exit;
 
@@ -841,8 +839,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
         if IsHandled then
             exit;
-
-        // beterna FD 05.09.18
         GrossSalesPriceRedLine_LT.Reset();
         GrossSalesPriceRedLine_LT.SetCurrentKey("Item No.", "Colour Code");
         GrossSalesPriceRedLine_LT.SetRange("Item No.", Item_PT."No.");
@@ -926,7 +922,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         RestackingNotPossibleErr: Label 'Restacking is not possible for compression type %1.', Comment = '%1';
         RestackItemInColourQst: Label 'Do you really want to restack the item %1, colour %2?', Comment = '%1 %2';
     begin
-        // beterna FD 05.09.18
         case CompressionType_P of
             CompressionType_P::"Item Category":
                 Error(RestackingNotPossibleErr, CompressionType_P);
@@ -1213,7 +1208,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                             Confirmed_L := true;
                         if Confirmed_L then begin
                             //statt: if Confirm(StrSubstNo(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),true) then begin
-                            //...ML AxS 25.01.13
                             GrossSalesPriceRedLine_PT.Validate(Value, ControllingMatrix_PTT."New Gr. Sales Price");
                             GrossSalesPriceRedLine_PT.Modify();
                         end;
@@ -2779,11 +2773,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         CustomerPriceGroup_LT.SetFilter(Code, ControllingMatrix_PT."Price Group Filter");
         if CustomerPriceGroup_LT.Find('-') and (CustomerPriceGroup_LT.Next() <> 0) then
             Error(MustBeUniqueErr, ControllingMatrix_PT.FieldCaption("Price Group Filter"));
-
-        // beterna FD 07.09.18...
         if CustomerPriceGroup_LT.IsEmpty() then
             Error(DoesNotExistErr, ControllingMatrix_PT.FieldCaption("Price Group Filter"), ControllingMatrix_PT."Price Group Filter");
-        // ...beterna FD 07.09.18
 
         PriceGroup_G := ControllingMatrix_PT."Price Group Filter";
     end;
@@ -2946,7 +2937,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     if not InSeasonLocContMatrix_PT.FindFirst() then begin
                         NextLineNo_L += 10;
                         InSeasonLocContMatrix_PT.Init();
-                        // beterna FD 11.10.18
                         InSeasonLocContMatrix_PT."Entry No." := NextLineNo_L;
                         InSeasonLocContMatrix_PT."Item No." := InSeasonControllingMatrix_PT."Item No.";
                         InSeasonLocContMatrix_PT."Colour Code" := InSeasonControllingMatrix_PT."Colour Code";

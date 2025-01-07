@@ -4,11 +4,6 @@
 /// </summary>
 table 5079375 "BET FN NOS Proposal Line"
 {
-    // BEDAV LT 27.07.09 Vendor Name 30->50
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 06.09.19 #1346 Zuordnung in Fkt. GetLot angepasst
 
     Caption = 'NOS Proposal Line';
     DrillDownPageId = "BET FN NOS Proposal Line List";
@@ -963,7 +958,6 @@ table 5079375 "BET FN NOS Proposal Line"
         "Field 18" := Size_G[18];
         "Field 19" := Size_G[19];
         "Field 20" := Size_G[20];
-        // beterna CLI 19.05.20 #1405...
         "Field 21" := Size_G[21];
         "Field 22" := Size_G[22];
         "Field 23" := Size_G[23];
@@ -984,7 +978,6 @@ table 5079375 "BET FN NOS Proposal Line"
         "Field 38" := Size_G[38];
         "Field 39" := Size_G[39];
         "Field 40" := Size_G[40];
-        // ...beterna CLI 19.05.20
     end;
 
     /// <summary>
@@ -996,16 +989,13 @@ table 5079375 "BET FN NOS Proposal Line"
     /// <param name="LotNo_P">Code[10].</param>
     procedure GetLotLine(Type_P: Code[10]; SizeRun_P: Code[10]; Colour_P: Code[35]; LotNo_P: Code[10])
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         GetLot(Type_P, SizeRun_P, Colour_P, LotNo_P);
         GetSize(SizeRun_P, Colour_P);
-        // beterna CLI 19.05.20 #1405...
         // statt:
         // for Counter_G := 1 to 40 do
         //   for Counter1_G := 1 to 40 do
         for Counter_G := 1 to 40 do
             for Counter1_G := 1 to 40 do
-                // ...beterna CLI 19.05.20
                 if Size_G[Counter_G] = LotSize_G[Counter1_G] then
                     Quantity_G[Counter_G] := LotQty_G[Counter1_G];
         if "Line Type" <> "Line Type"::Lot then begin
@@ -1095,7 +1085,6 @@ table 5079375 "BET FN NOS Proposal Line"
             "Field 20" := Format(Quantity_G[20])
         else
             "Field 20" := '';
-        // beterna CLI 19.05.20 #1405...
         if Quantity_G[21] <> 0 then
             "Field 21" := Format(Quantity_G[21])
         else
@@ -1176,7 +1165,6 @@ table 5079375 "BET FN NOS Proposal Line"
             "Field 40" := Format(Quantity_G[40])
         else
             "Field 40" := '';
-        // ...beterna CLI 19.05.20
     end;
 
     /// <summary>
@@ -1188,7 +1176,6 @@ table 5079375 "BET FN NOS Proposal Line"
     /// <param name="LotNo_P">Code[10].</param>
     procedure GetLot(Type_P: Code[10]; SizeRun_P: Code[10]; Colour_P: Code[35]; LotNo_P: Code[10])
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         LotLine_GT.Reset();
         LotLine1_GT.Reset();
         LotLine_GT.SetRange("Line Type", LotLine_GT."Line Type"::Size);
@@ -1254,8 +1241,6 @@ table 5079375 "BET FN NOS Proposal Line"
             if LotLine1_GT."Field 10" <> '' then
                 Evaluate(Counter_G, LotLine1_GT."Field 10");
             LotQty_G[10] := Counter_G;
-
-            // beterna CLI 06.09.19... #1346
             //  LotSize_G[11] := LotLine_GT."Field 14";
             //  Counter_G := 0;
             //  if LotLine1_GT."Field 14" <> '' then
@@ -1327,7 +1312,6 @@ table 5079375 "BET FN NOS Proposal Line"
             if LotLine1_GT."Field 17" <> '' then
                 Evaluate(Counter_G, LotLine1_GT."Field 17");
             LotQty_G[17] := Counter_G;
-            // ...beterna CLI 06.09.19
 
             LotSize_G[18] := LotLine_GT."Field 18";
             Counter_G := 0;
@@ -1344,7 +1328,6 @@ table 5079375 "BET FN NOS Proposal Line"
             if LotLine1_GT."Field 20" <> '' then
                 Evaluate(Counter_G, LotLine1_GT."Field 20");
             LotQty_G[20] := Counter_G;
-            // beterna CLI 19.05.20 #1405...
             LotSize_G[21] := LotLine_GT."Field 21";
             Counter_G := 0;
             if LotLine1_GT."Field 21" <> '' then
@@ -1440,7 +1423,6 @@ table 5079375 "BET FN NOS Proposal Line"
             if LotLine1_GT."Field 40" <> '' then
                 Evaluate(Counter_G, LotLine1_GT."Field 40");
             LotQty_G[40] := Counter_G;
-            // ...beterna CLI 19.05.20
         end;
     end;
 
@@ -1451,7 +1433,6 @@ table 5079375 "BET FN NOS Proposal Line"
     /// <param name="Colour_P">Code[35].</param>
     procedure GetSize(SizeRun_P: Code[10]; Colour_P: Code[35])
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         NOSPropLine_GT.SetRange("Document No.", "Document No.");
         NOSPropLine_GT.SetRange("Item No.", "Item No.");
         NOSPropLine_GT.SetRange("Size Run", SizeRun_P);
@@ -1478,7 +1459,6 @@ table 5079375 "BET FN NOS Proposal Line"
             Size_G[18] := NOSPropLine_GT."Field 18";
             Size_G[19] := NOSPropLine_GT."Field 19";
             Size_G[20] := NOSPropLine_GT."Field 20";
-            // beterna CLI 19.05.20 #1405...
             Size_G[21] := NOSPropLine_GT."Field 21";
             Size_G[22] := NOSPropLine_GT."Field 22";
             Size_G[23] := NOSPropLine_GT."Field 23";
@@ -1499,7 +1479,6 @@ table 5079375 "BET FN NOS Proposal Line"
             Size_G[38] := NOSPropLine_GT."Field 38";
             Size_G[39] := NOSPropLine_GT."Field 39";
             Size_G[40] := NOSPropLine_GT."Field 40";
-            // ...beterna CLI 19.05.20
         end;
     end;
 
@@ -1572,7 +1551,6 @@ table 5079375 "BET FN NOS Proposal Line"
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
         if Evaluate(S_L, LotLine_PT."Field 20") then
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        // beterna CLI 19.05.20 #1405...
         if Evaluate(S_L, LotLine_PT."Field 21") then
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
         if Evaluate(S_L, LotLine_PT."Field 22") then
@@ -1613,7 +1591,6 @@ table 5079375 "BET FN NOS Proposal Line"
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
         if Evaluate(S_L, LotLine_PT."Field 40") then
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        // ...beterna CLI 19.05.20
         LotLine_PT.Validate("Total Quantity");
     end;
 

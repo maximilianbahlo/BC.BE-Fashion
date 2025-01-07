@@ -11,7 +11,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
         WMSManagement_LC: Codeunit "WMS Management";
     begin
-        // beterna CLI 01.08.19 aus TAB5877 Phys. Invt. Record Header
         // copy from Whse. Shipment Header
         if PhysInvtRecordHeader_PT.Find(Which_P) then begin
             PhysInvtRecordingHeader_LT := PhysInvtRecordHeader_PT;
@@ -42,7 +41,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         NextSteps_L: Integer;
         RealSteps_L: Integer;
     begin
-        // beterna CLI 01.08.19 aus TAB5877 Phys. Invt. Record Header
         /// copy from Whse. Shipment Header
         RealSteps_L := 0;
         if Steps_P <> 0 then begin
@@ -84,10 +82,7 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
         ItemNo_L: Code[20];
         SourceTable_L: Integer;
     begin
-        // beterna CLI 01.08.19 aus TAB5877 Phys. Invt. Record Header
         // Aufruf in Auftragserfassung
-        // BEDAV USC 27.10.15 LastScanColour_P Code10 => Code35
-        // beterna DAN 28.09.17..
         SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             exit;
@@ -99,7 +94,7 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
                     LastScanItemNo_P := EAN_LT."Item No.";
                     LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, 50);
                     LastScanSize_P := EAN_LT.Size;
-                    LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                    LastScanColour_P := EAN_LT."Colour Code";
                     LastEAN_P := EAN_LT.Code;
                 end;
             Database::"BET FN Identification Card":
@@ -108,14 +103,11 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
                     LastScanItemNo_P := IdentCard_LT."Item No.";
                     LastScanItemDescription_P := CopyStr(IdentCard_LT.Description, 1, 50);
                     LastScanSize_P := IdentCard_LT.Size;
-                    LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                    LastScanColour_P := IdentCard_LT.Colour;
                     LastEAN_P := IdentCard_LT."No.";
                 end;
         end;
-
-        //ColoursAssigned_LT.Get(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
-        // ..beterna DAN 28.09.17
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
 
         PhysInvtRecordingLine_LT.Reset();
@@ -134,7 +126,6 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
     begin
-        // beterna CLI 21.08.19 aus TAB5877 "Phys. Invt. Record Header" OnInsert
         PhysInvtRecordHeader_PT.TestField("Order No.");
         PhysInvtOrderHeader_LT.Get(PhysInvtRecordHeader_PT."Order No.");
         PhysInvtOrderHeader_LT.TestField(Status, PhysInvtOrderHeader_LT.Status::Open);

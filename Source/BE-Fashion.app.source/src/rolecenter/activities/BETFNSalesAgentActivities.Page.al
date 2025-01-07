@@ -5,9 +5,6 @@
 page 5232608 "BET FN Sales Agent Activities"
 {
     // Form 9073
-    // BEDAV LT 20.04.15 Field "Shipped Not Invoiced"
-    // beterna USC 05.07.17 Action "Stapel einrichten" eingebaut (#960)
-    // beterna CLI 09.07.2019 #1317 "Geb. Gutschriften zu drucken" --> DrilldownPageID und LookupPageID korrigiert ("Posted Sales Invoices" > "Posted Sales Credit Memos")
 
     Caption = 'Activities';
     PageType = CardPart;

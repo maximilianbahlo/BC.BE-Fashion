@@ -6,15 +6,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 {
     // Migration --> Verwendung innerhalb der Migration um gelieferte & fakturierte Mengen initial zu übertragen
     // 
-    // BEDAV USC 17.10.14 Prüfung, ob die MwSt % auf beiden Seiten gleich sind, darf nicht durchgeführt werden, wenn die Berechnungsart Erwerbsbesteuerung ist
-    // BEDAV USC 06.07.15 Korrektur in Fkt. PurchLineCheckChange (aus Huber)
-    // BEDAV FL 17.09.15 PRüfung ob offene Transaktionen --> stornierte herauslassen
-    // BEDAV THK 28.02.17 Ticket 866: Zu-/Abschläge per IC
-    // beterna IC TB 04.09.17 #1000 in Fkt. SalesLineCheckChange die Prüfungen angepasst
-    // beterna CLI 13.05.19 Code-Isolierung: Funktionsaufrufe angepasst
-    // beterna KWE 26.07.2019 - UpdateICDocsFromSourceDoc() SalesHeaderFunctions verwendet
-    // beterna CLI 07.08.19 Code-Isolierung: Funktionsaufruf SetIsCalledByICUpdate_FN wegen Nichtverwendung gelöscht
-    // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseRcptLine)
 
     TableNo = "IC Inbox Transaction";
 
@@ -319,13 +310,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SourcePurchLine."BET FN Intercompany Dest Ln No" := SalesLine."Line No.";
                     SourcePurchLine.Modify();
                 end;
-
-                // BEDAV USC 17.10.14...
                 // SalesLine.TestField("VAT %",SourcePurchLine."VAT %");
                 SalesLine.TestField("VAT Calculation Type", SourcePurchLine."VAT Calculation Type");
                 if SalesLine."VAT Calculation Type" <> SalesLine."VAT Calculation Type"::"Reverse Charge VAT" then
                     SalesLine.TestField("VAT %", SourcePurchLine."VAT %");
-            // ..BEDAV USC 17.10.14
             until SourcePurchLine.Next() = 0;
 
         ReleaseSalesDocument.Run(SalesHeader);
@@ -365,7 +353,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Modify();
 
         ICOutboxTransaction.SetRecFilter();
-        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -381,7 +369,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         YouCannotSendICDocumentErr: Label 'You cannot send IC document because %1 %2 has %3 %4.', Comment = '%1 %2 %3 %4';
         IsHandled: Boolean;
     begin
-        // beterna SKe 02.07.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendPurchDoc(), da FN-Funktionalität "IsDelete" dort nicht beachtet werden kann.
         PurchHeader.TestField("Send IC Document");
         ICPartner.Get(PurchHeader."Buy-from IC Partner Code");
@@ -416,7 +403,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GeneralLedgerSetup: Record "General Ledger Setup";
         TransactionNo: Integer;
     begin
-        // beterna SKe 02.07.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt CreateOutboxPurchDocTrans()
         GeneralLedgerSetup.Get();
         GeneralLedgerSetup.LockTable();
@@ -486,7 +472,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"Return Order");
         end;
 
-        ICInboxTransaction.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);   // BEDAV FL 17.09.15
+        ICInboxTransaction.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);
 
         ICInboxTransaction.SetRange("Document No.", PurchaseHeader."No.");
         if not ICInboxTransaction.IsEmpty() then
@@ -606,20 +592,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         NewPurchaseLine.FieldError(NewPurchaseLine.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine.FieldCaption("Quantity Shipped"),
                             SalesLine.FieldCaption("Whse. Outstanding Qty."), NewPurchaseLine."BET FN Intercompany Dest Co"));
                 0: // delete
-                    // BEDAV USC 06.07.15...
                     // statt: if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then
                     if (SalesLine."Quantity Shipped" <> SalesLine."Quantity Invoiced") or
                         (SalesLine."Whse. Outstanding Qty." <> 0)
                     then
-                        // ...BEDAV USC 06.07.15
                         Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchaseLine.TableCaption(), NewPurchaseLine."BET FN Intercompany Dest Co");
                 else
-                    // BEDAV USC 06.07.15...
                     // statt: if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then
                     if (SalesLine."Quantity Shipped" <> SalesLine."Quantity Invoiced") or
                         (SalesLine."Whse. Outstanding Qty." <> 0)
                     then begin
-                        // ...BEDAV USC 06.07.15
                         Field.Get(Database::"Purchase Line", ChangedFieldNo);
                         Error(CannotChangeWasAlreadyAllocatedOrPostedErr, Field."Field Caption", NewPurchaseLine.TableCaption(), NewPurchaseLine."BET FN Intercompany Dest Co");
                     end;
@@ -682,7 +664,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
         ICOutboxTransaction.Insert();
 
-        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -1032,8 +1014,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         ICOutboxTransaction.Insert();
 
-        SetICTransactionNoInItemCharge(1, 2, SalesInvoiceHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 28.02.17
-        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        SetICTransactionNoInItemCharge(1, 2, SalesInvoiceHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No.");
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -1190,13 +1172,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchaseLine."BET FN Posted Sales Doc No" := SalesInvoiceLine."Document No.";
                     PurchaseLine."BET FN Posted Sales Doc Ln No" := SalesInvoiceLine."Line No.";
                     PurchaseLine.Modify();
-
-                    // BEDAV USC 17.10.14...
                     // PurchaseLine.TestField("VAT %",SalesInvoiceLine."VAT %");
                     PurchaseLine.TestField("VAT Calculation Type", SalesInvoiceLine."VAT Calculation Type");
                     if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
                         PurchaseLine.TestField("VAT %", SalesInvoiceLine."VAT %");
-                    // ...BEDAV USC 17.10.14
                 end else begin
                     TempSalesInvoiceLineT.Init();
                     TempSalesInvoiceLineT.TransferFields(SalesInvoiceLine);
@@ -1207,11 +1186,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         SalesInvoiceLine.SetRange("Shipment No.", '');
         SalesInvoiceLine.SetRange("Shipment Line No.", 0);
-        // BEDAV THK 28.02.17...
         SalesInvoiceLine.SetFilter(Type, '%1|%2|%3', SalesInvoiceLine.Type::"G/L Account", SalesInvoiceLine.Type::Item, SalesInvoiceLine.Type::"Charge (Item)");
         //statt:
         //SalesInvoiceLine.SetFilter(Type,'%1|%2',SalesInvoiceLine.Type::"G/L Account",SalesInvoiceLine.Type::Item);
-        // ...BEDAV THK 28.02.17
         SalesInvoiceLine.SetFilter("No.", '<>%1', '');
         if SalesInvoiceLine.Find('-') then
             repeat
@@ -1246,7 +1223,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                 case PurchaseLine.Type of
                     PurchaseLine.Type::"G/L Account":
-                        // beterna CLI 08.07.2019...#1322
                         // statt: PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesInvoiceLineT."No."));
                         if (TempSalesInvoiceLineT."IC Partner Ref. Type" = TempSalesInvoiceLineT."IC Partner Ref. Type"::"G/L Account") and
                             (TempSalesInvoiceLineT."IC Partner Reference" <> '')
@@ -1254,9 +1230,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                             PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesInvoiceLineT."IC Partner Reference"))
                         else
                             PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesInvoiceLineT."No."));
-                    // ...beterna CLI 08.07.2019
                     PurchaseLine.Type::Item,
-                  PurchaseLine.Type::"Charge (Item)": // BEDAV THK 28.02.17
+                  PurchaseLine.Type::"Charge (Item)":
                         PurchaseLine.Validate("No.", TempSalesInvoiceLineT."No.");
                 end;
 
@@ -1274,13 +1249,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesInvoiceLineT."Shortcut Dimension 1 Code");
 
                 PurchaseLine.Modify();
-
-                // BEDAV USC 17.10.14...
                 // PurchaseLine.TestField("VAT %",TempSalesInvoiceLineT."VAT %");
                 PurchaseLine.TestField("VAT Calculation Type", TempSalesInvoiceLineT."VAT Calculation Type");
                 if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchaseLine.TestField("VAT %", TempSalesInvoiceLineT."VAT %");
-            // ...BEDAV USC 17.10.14
             until TempSalesInvoiceLineT.Next() = 0;
         end;
 
@@ -1311,8 +1283,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 PurchaseLine.Modify();
             until SalesInvoiceLine.Next() = 0;
         end;
-
-        // BEDAV THK 28.02.17...
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -1321,7 +1291,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             repeat
                 CreateItemChargeAssPurch(ICInboxTransaction, PurchaseLine);
             until PurchaseLine.Next() = 0;
-        // ...BEDAV THK 28.02.17
 
         if AtLeastOneLineCreated then begin
             GetFashionICSetup();
@@ -1393,7 +1362,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
         ICOutboxTransaction.Insert();
 
-        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -1539,7 +1508,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction."BET FN Undo Return Shipment No" := ReturnReceiptHeader."BET FN Intercompany Source No";
         ICOutboxTransaction.Insert();
 
-        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -1593,8 +1562,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
         ICOutboxTransaction.Insert();
 
-        SetICTransactionNoInItemCharge(1, 3, SalesCrMemoHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 28.02.17
-        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        SetICTransactionNoInItemCharge(1, 3, SalesCrMemoHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No.");
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -1717,13 +1686,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchaseLine."BET FN Posted Sales Doc No" := SalesCrMemoLine."Document No.";
                     PurchaseLine."BET FN Posted Sales Doc Ln No" := SalesCrMemoLine."Line No.";
                     PurchaseLine.Modify();
-
-                    // BEDAV USC 17.10.14...
                     // PurchaseLine.TestField("VAT %",SalesCrMemoLine."VAT %");
                     PurchaseLine.TestField("VAT Calculation Type", SalesCrMemoLine."VAT Calculation Type");
                     if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
                         PurchaseLine.TestField("VAT %", SalesCrMemoLine."VAT %");
-                    // ...BEDAV USC 17.10.14
                 end else begin
                     TempSalesCrMemoLineT.Init();
                     TempSalesCrMemoLineT.TransferFields(SalesCrMemoLine);
@@ -1734,11 +1700,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         SalesCrMemoLine.SetRange("Return Receipt No.", '');
         SalesCrMemoLine.SetRange("Return Receipt Line No.", 0);
-        // BEDAV THK 28.02.17...
         SalesCrMemoLine.SetFilter(Type, '%1|%2|%3', SalesCrMemoLine.Type::"G/L Account", SalesCrMemoLine.Type::Item, SalesCrMemoLine.Type::"Charge (Item)");
         //statt:
         //SalesCrMemoLine.SetFilter(Type,'%1|%2',SalesCrMemoLine.Type::"G/L Account",SalesCrMemoLine.Type::Item);
-        // ...BEDAV THK 28.02.17
         SalesCrMemoLine.SetFilter("No.", '<>%1', '');
 
         if SalesCrMemoLine.Find('-') then
@@ -1775,7 +1739,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 PurchaseLine.Validate(Type, TempSalesCrMemoLineT.Type);
                 case PurchaseLine.Type of
                     PurchaseLine.Type::"G/L Account":
-                        // beterna CLI 10.07.2019...#1322
                         // statt:  PurchaseLine.Validate("No.",ICInboxOutboxMgt.TranslateICGLAccount(SalesCrMemoLineT."No."));
                         if (TempSalesCrMemoLineT."IC Partner Ref. Type" = TempSalesCrMemoLineT."IC Partner Ref. Type"::"G/L Account") and
                             (TempSalesCrMemoLineT."IC Partner Reference" <> '')
@@ -1783,9 +1746,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                             PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesCrMemoLineT."IC Partner Reference"))
                         else
                             PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesCrMemoLineT."No."));
-                    // ...beterna CLI 10.07.2019
                     PurchaseLine.Type::Item,
-                  PurchaseLine.Type::"Charge (Item)": // BEDAV THK 28.02.17
+                  PurchaseLine.Type::"Charge (Item)":
                         PurchaseLine.Validate("No.", TempSalesCrMemoLineT."No.");
                 end;
 
@@ -1806,13 +1768,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 if TempSalesCrMemoLineT."Shortcut Dimension 1 Code" <> '' then
                     PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesCrMemoLineT."Shortcut Dimension 1 Code");
                 PurchaseLine.Modify();
-
-                // BEDAV USC 17.10.14...
                 // PurchaseLine.TestField("VAT %",SalesCrMemoLineT."VAT %");
                 PurchaseLine.TestField("VAT Calculation Type", TempSalesCrMemoLineT."VAT Calculation Type");
                 if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchaseLine.TestField("VAT %", TempSalesCrMemoLineT."VAT %");
-            // ...BEDAV USC 17.10.14
             until TempSalesCrMemoLineT.Next() = 0;
         end;
 
@@ -1843,8 +1802,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 PurchaseLine.Modify();
             until SalesCrMemoLine.Next() = 0;
         end;
-
-        // BEDAV THK 28.02.17...
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -1865,7 +1822,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         // statt:
         // if AtLeastOneLineCreated_L then begin
         //  PurchPost.Run(PurchaseHeader);
-        // ...BEDAV THK 28.02.17
     end;
 
     /// <summary>
@@ -2111,7 +2067,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         ICOutboxTransaction.Modify();
 
-        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);
     end;
 
     /// <summary>
@@ -2126,7 +2082,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICPartner: Record "IC Partner";
         YouCannotSendICDocumentErr: Label 'You cannot send IC document because %1 %2 has %3 %4.', Comment = '%1 %2 %3 %4';
     begin
-        // beterna SKe 27.06.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendSalesDoc(), da FN-Funktionalität "IsDelete" dort nicht beachtet werden kann.
         SalesHeader.TestField("Send IC Document");
         if SalesHeader."Sell-to IC Partner Code" <> '' then
@@ -2159,7 +2114,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GeneralLedgerSetup: Record "General Ledger Setup";
         TransactionNo: Integer;
     begin
-        // beterna SKe 28.06.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt CreateOutboxSalesDocTrans(),
         GeneralLedgerSetup.LockTable();
         GeneralLedgerSetup.Get();
@@ -2196,7 +2150,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader.Modify();
         end;
 
-        CreateICInboxOutboxItemChargeAss(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 17.02.17
+        CreateICInboxOutboxItemChargeAss(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", ICOutboxTransaction."Transaction No.");
     end;
 
     /// <summary>
@@ -2227,7 +2181,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"Return Order");
         end;
 
-        ICInboxTransaction.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);   // BEDAV OL FL 17.09.15
+        ICInboxTransaction.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);
 
         ICInboxTransaction.SetRange("Document No.", SalesHeader."No.");
         if not ICInboxTransaction.IsEmpty() then
@@ -2425,16 +2379,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     DestSalesLine."BET FN Intercompany Src Ln No" := PurchaseLine."Line No.";
                     DestSalesLine.Modify();
                 end;
-
-                // BEDAV USC 17.10.14...
                 // PurchaseLine.TestField("VAT %",DestSalesLine."VAT %");
                 PurchaseLine.TestField("VAT Calculation Type", DestSalesLine."VAT Calculation Type");
                 if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchaseLine.TestField("VAT %", DestSalesLine."VAT %");
-            // ...BEDAV USC 17.10.14
             until DestSalesLine.Next() = 0;
-
-        // BEDAV THK 28.02.17...
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -2443,7 +2392,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         //     repeat
 
         //     until PurchaseLine.Next() = 0;
-        // ...BEDAV THK 28.02.17
 
         ReleasePurchaseDocument.Run(PurchaseHeader);
     end;
@@ -2770,16 +2718,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine.FieldCaption("Quantity Shipped"),
                             SalesLine.FieldCaption("Whse. Outstanding Qty."), CompanyName()));
                 0:// delete
-                    // beterna IC TB 04.09.17 ...
                     //if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then
                     if (SalesLine."Qty. Shipped Not Invoiced" <> 0) or (SalesLine."Whse. Outstanding Qty." <> 0) then
-                        // ... beterna IC TB 04.09.17
                         Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                 else
-                    // beterna IC TB 04.09.17 ...
                     //if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then begin
                     if (SalesLine."Qty. Shipped Not Invoiced" <> 0) or (SalesLine."Whse. Outstanding Qty." <> 0) then begin
-                        // ... beterna IC TB 04.09.17
                         Field.Get(Database::"Purchase Line", ChangedFieldNo_P);
                         Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
@@ -2808,7 +2752,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ItemChargeAssgntPurch: Codeunit "Item Charge Assgnt. (Purch.)";
         TotalQty: Decimal;
     begin
-        // BEDAV THK 28.02.17
         BETFNICInboxItemChargeAs.Reset();
         BETFNICInboxItemChargeAs.SetCurrentKey("IC Transaction No.", Type, Handled);
         BETFNICInboxItemChargeAs.SetRange("IC Transaction No.", ICInboxTransaction."Transaction No.");
@@ -2926,7 +2869,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         ItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)";
     begin
-        // BEDAV THK 28.02.17
         ItemChargeAssignmentPurch.Reset();
         ItemChargeAssignmentPurch.SetRange("Document Type", PurchaseLine_PT."Document Type");
         ItemChargeAssignmentPurch.SetRange("Document No.", PurchaseLine_PT."Document No.");
@@ -2954,7 +2896,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        // BEDAV THK 17.02.17
         case Type of
             0:
                 ;
@@ -2999,7 +2940,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
     begin
-        // BEDAV THK 17.02.17
         if ItemChargeAssBelongsToICLine(Type,
                                         ICOutboxItemChargeAs_PT."Applies-to Doc. Type",
                                         ICOutboxItemChargeAs_PT."Applies-to Doc. No.",
@@ -3046,7 +2986,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesShipmentHeader: Record "Sales Shipment Header";
         Customer: Record Customer;
     begin
-        // BEDAV THK 17.02.17
         case Type of
             0:
                 ;
@@ -3077,7 +3016,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
     begin
-        // BEDAV THK 17.02.17
         BETFNICOutboxItemChargeAs.Reset();
         BETFNICOutboxItemChargeAs.SetRange(Type, Type);
         BETFNICOutboxItemChargeAs.SetRange("Document Type", DocType);
@@ -3098,7 +3036,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
     begin
-        // BEDAV THK 17.02.17
         BETFNICOutboxItemChargeAs.Reset();
         BETFNICOutboxItemChargeAs.SetRange(Type, Type);
         BETFNICOutboxItemChargeAs.SetRange("Document Type", DocType);
@@ -3115,7 +3052,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
     begin
-        // beterna SKe 12.08.2019
         // Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird
         if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or
             (SalesHeader."Sell-to IC Partner Code" = '')
@@ -3141,7 +3077,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
     begin
-        // beterna SKe 12.08.2019
         // Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird
         if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order) or
             (PurchaseHeader."Buy-from IC Partner Code" = '')
@@ -3165,7 +3100,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="ICInboxTransaction_">VAR Record "IC Inbox Transaction".</param>
     procedure SetICInboxDocumentTypeFN(var ICInboxTransaction_: Record "IC Inbox Transaction")
     begin
-        // beterna SKe 10.02.2020
         if ICInboxTransaction_."Document Type" = ICInboxTransaction_."Document Type"::" " then
             ICInboxTransaction_."Document Type" := ICInboxTransaction_."Document Type"
     end;
@@ -3176,7 +3110,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure SetICOutboxDocumentTypeFN(var ICOutboxTransaction: Record "IC Outbox Transaction")
     begin
-        // beterna SKe 10.02.2020
         if ICOutboxTransaction."Document Type" = ICOutboxTransaction."Document Type"::" " then
             ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"
     end;
@@ -3187,7 +3120,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure ResetICSourceCompanyInSalesDoc(var SalesHeader: Record "Sales Header")
     begin
-        // beterna SKe 25.06.2019
         // IC Source Company zurücksetzen
         if (SalesHeader."Document Type" in [SalesHeader."Document Type"::Invoice, SalesHeader."Document Type"::"Credit Memo"]) and
     (SalesHeader."Sell-to IC Partner Code" <> '') then
@@ -3202,10 +3134,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure SendICSalesOrderOnRelease(var SalesHeader: Record "Sales Header")
     begin
-        // beterna SKe 20.06.2019
         // Verkaufsauftrag per IC senden bei Freigabe
         SendICSalesOrder(SalesHeader, false);
-        CheckItemChargeForIC(SalesHeader, true); // BEDAV THK 17.02.17
+        CheckItemChargeForIC(SalesHeader, true);
     end;
 
     /// <summary>
@@ -3217,7 +3148,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // BEDAV THK 17.02.17
         // IC Artikel Zu-/Abschl.-Zuweisung
         if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Invoice, SalesHeader."Document Type"::"Credit Memo"]) then
             exit;

@@ -34,7 +34,6 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
         Header: Variant;
         Line: Variant;
     begin
-        // beterna SKe 02.02.2022
         if (CurrLineWithPrice.GetTableNo() = Database::"Purchase Line") then begin
             CurrLineWithPrice.GetLine(Header, Line);
             PurchaseLine := Line;
@@ -63,7 +62,6 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
         Header: Variant;
         Line: Variant;
     begin
-        // beterna SKe 02.02.2022
         if (CurrLineWithPrice.GetTableNo() = Database::"Purchase Line") then begin
             CurrLineWithPrice.GetLine(Header, Line);
             PurchaseLine := Line;

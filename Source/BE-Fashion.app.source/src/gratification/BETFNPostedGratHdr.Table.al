@@ -4,8 +4,6 @@
 /// </summary>
 table 5079242 "BET FN Posted Grat Hdr"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 18 No. Series
 
     Caption = 'Posted Gratification Header';
     DataCaptionFields = "No.", Description;

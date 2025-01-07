@@ -8,7 +8,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
         if (PhysInvOrderLine_PT."BET FN Identification Nos Type" <> PhysInvOrderLine_PT."BET FN Identification Nos Type"::Default) then
             if (PhysInvOrderLine_PT."Item No." <> '') then
                 if (PhysInvOrderLine_PT."BET FN Colour" = '') or (PhysInvOrderLine_PT."BET FN Size Run" = '') or (PhysInvOrderLine_PT."BET FN Size" = '') then begin
@@ -34,7 +33,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
     begin
-        // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
         if (PhysInvtOrderLine_PT."Qty. Recorded (Base)" <> 0) then
             if (PhysInvtOrderLine_PT."BET FN Colour" <> xPhysInvtOrderLine_PT."BET FN Colour") or (PhysInvtOrderLine_PT."BET FN Size Run" <> xPhysInvtOrderLine_PT."BET FN Size Run") or (PhysInvtOrderLine_PT."BET FN Size" <> xPhysInvtOrderLine_PT."BET FN Size") then
                 Error(AttributeChangeNotAllowedErr);
@@ -45,7 +43,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         EAN_LT: Record "BET FN EAN";
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
         if EAN_P <> '' then begin
             EAN_LT.Get(EAN_P);
             PhysInvOrderLine_PT."Item No." := EAN_LT."Item No.";
@@ -63,7 +60,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     procedure CalcCostAmount_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
-        // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
         if PhysInvtOrderLine_PT."Unit Cost" = 0 then
             PhysInvtOrderLine_PT."BET FN Cost Amount" := 0
         else
@@ -75,14 +71,10 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
         if (PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default) and (PhysInvtOrderLine_PT."Variant Code" = '') then
             exit;
-
-        // BEDAV SF 22.02.16...
         if EAN_LT.GetEAN_FN(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", EAN_LT) then
             PhysInvtOrderLine_PT."BET FN EAN Code" := EAN_LT.Code
-        // ...BEDAV SF 22.02.16
     end;
 
     procedure OnAfterValidateItemNo(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
@@ -94,7 +86,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Item No. - OnValidate
         Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
         PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
         PhysInvtOrderLine_PT."BET FN Season" := Item_LT."BET FN Season";
@@ -116,7 +107,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         PhysInvtOrderLine_PT."BET FN Main Waregroup" := Item_LT."BET FN Main Waregroup";
         PhysInvtOrderLine_PT."Item Category Code" := Item_LT."Item Category Code";
         PhysInvtOrderLine_PT."BET FN No 2" := Item_LT."No. 2";
-        // [consignment] BEDAV CZ 14.03.16...
         // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
         ConsignmentMgt_LC.SetConsignmentValuesOnPhyInventoryOrderLine(PhysInvtOrderLine_PT, PhysInvtOrderLine_PT.FieldNo(PhysInvtOrderLine_PT."Item No."));
 
@@ -151,7 +141,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
-        // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Location Code - OnValidate
         PhysInvtOrderHeader.Get(PhysInvtOrderLine_PT."Document No.");
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", '', PhysInvtOrderHeader."Order Date"));
         //--> für Standardartikel
@@ -170,26 +159,22 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     procedure OnAfterValidateUnitCost(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
-        // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" UnitCost - OnValidate
         CalcCostAmount_FN(PhysInvtOrderLine_PT);
     end;
 
     procedure OnAfterValidatePosQtyBase(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
-        // beterna CLI 21.08.19 aus TAB5876 "Phys Invt.Order Line" Pos. Qty. (Base) - OnValidate
         OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
     procedure OnAfterValidateNegQtyBase_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
-        // beterna CLI 21.08.19 aus TAB5876 "Phys Invt.Order Line" Neg. Qty. (Base) - OnValidate
         OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Phys. Invt. Order Line Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; CurrentFieldID_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
-        // beterna KWE 05.09.2019
         // Übernommen aus TAB5876 "Phys. Invt. Order Line" CreateDim().
         case TableID_P[1] of
             Database::Item:

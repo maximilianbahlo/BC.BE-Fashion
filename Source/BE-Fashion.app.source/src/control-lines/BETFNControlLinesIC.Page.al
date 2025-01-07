@@ -4,7 +4,6 @@
 /// </summary>
 page 5232709 "BET FN Control Lines IC"
 {
-    // #347 BEDAV FL 01.12.16 - Objekt NEU
 
     ApplicationArea = All;
     Caption = 'Control Lines IC';

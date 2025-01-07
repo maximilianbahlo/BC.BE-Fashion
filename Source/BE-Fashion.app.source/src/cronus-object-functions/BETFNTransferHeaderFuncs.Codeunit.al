@@ -19,7 +19,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         DirectTransferErr: Label 'Direct Transfer must be posted using COD "TransferOrder-Without Transfer".';
     begin
-        // beterna SKe 25.07.2019
         // Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
         // Instead, Codeunit "TransferOrder-Without Transfer" must be used
         if not TransferHeader_PT."Direct Transfer" then
@@ -39,7 +38,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 26.07.2019
         // FN Felder füllen bei InitRecord() auf Transfer Header
         // Erstellt durch
         TransferHeader_PT."BET FN Creation From User" := BETFNHelpersGeneral.ReturnUserId();
@@ -47,7 +45,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferHeader_PT."BET FN Creation Time" := Time();
         // Geschäftsbuchungsgruppe Umlagerung
         BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
-        TransferHeader_PT."BET FN General Bus Post Gr" := FashionSetup_LT."Gen. Bus. Posting Group Tr."; // BEDAV CZ 22.04.15
+        TransferHeader_PT."BET FN General Bus Post Gr" := FashionSetup_LT."Gen. Bus. Posting Group Tr.";
     end;
 
     /// <summary>
@@ -100,7 +98,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
     procedure DisableDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     begin
-        // beterna SKe 25.07.2019
         // "Direkte Umlagerung" deaktivieren, wenn ein Transitlagerort angegeben ist
         if TransferHeader_PT."In-Transit Code" <> '' then
             TransferHeader_PT.Validate("Direct Transfer", false);
@@ -114,9 +111,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     /// <param name="FieldID_P">Integer.</param>
     procedure UpdateGenBusPostingGroupInLines(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header"; FieldID_P: Integer)
     begin
-        // beterna SKe 26.07.2019
         // Geschäftsbuchungsgruppe auf Zeilen aktualisieren
-        // Ursprünglich: BEDAV CZ 22.04.15
         case FieldID_P of
             TransferHeader_PT.FieldNo(TransferHeader_PT."BET FN General Bus Post Gr"):
                 TransferLine_PT.Validate("BET FN General Bus Post Gr", TransferHeader_PT."BET FN General Bus Post Gr");
@@ -188,10 +183,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         ItemNo_L: Code[20];
         SourceTable_L: Integer;
     begin
-        // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
         // Aufruf in Transfer Belegen wo gescannt werden kann
-        // BEDAV USC 27.10.15 LastScanColour_P Code10 => Code35
-        // beterna DAN 28.09.17..
         SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             exit;
@@ -203,7 +195,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                     LastScanItemNo_P := EAN_LT."Item No.";
                     LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := EAN_LT.Size;
-                    LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                    LastScanColour_P := EAN_LT."Colour Code";
                     LastEAN_P := EAN_LT.Code;
                 end;
             Database::"BET FN Identification Card":
@@ -212,7 +204,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                     LastScanItemNo_P := IdentCard_LT."Item No.";
                     LastScanItemDescription_P := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := IdentCard_LT.Size;
-                    LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                    LastScanColour_P := IdentCard_LT.Colour;
                     LastEAN_P := IdentCard_LT."No.";
                 end;
             Database::"Item Reference",
@@ -226,10 +218,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                     LastEAN_P := EAN_P;
                 end;
         end;
-
-        //ColoursAssigned_LT.Get(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
-        // ..beterna DAN 28.09.17
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
 
         TransferLine_LT.Reset();
@@ -262,8 +251,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         LinesAreAlreadyExistingErr: Label 'Lines are already existing.';
         PasteCompleteInventoryToTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 to a transfer order? \Continue.', Comment = '%1';
     begin
-        // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
-        // BEDAV SF 27.04.15
         TransferHeader_PT.TestField("Transfer-from Code");
 
         TransferLine_LT.Reset();
@@ -275,13 +262,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             if not ConfirmManagement.GetResponse(StrSubstNo(PasteCompleteInventoryToTransferOrderQst, TransferHeader_PT."Transfer-from Code"), true) then
                 Error(CancelledByUserErr);
         Clear(InventoryPerLocation_LQ);
-        // beterna CLI 20.05.20 #1238...
         // statt:
         // InventoryPerLocation_LQ.SetRange(Location_Filter,TransferHeader_PT."Transfer-from Code");
-        // InventoryPerLocation_LQ.SetRange(Type_Filter,Item_LT.Type::Inventory);  // beterna CLI 12.11.2018 #1238
         InventoryPerLocation_LQ.SetFilter(LocationCode, TransferHeader_PT."Transfer-from Code");
         InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-        // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;
 
@@ -331,8 +315,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         LinesExistErr: Label 'There are already lines existing.';
         PasteInventoryIntoTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 into a transfer order? \Continue.', Comment = '%1';
     begin
-        // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
-        // BEDAV SF 27.04.15
         TransferHeader_PT.TestField("Transfer-from Code");
 
         TransferLine_LT.Reset();
@@ -396,8 +378,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferLineMatrix_LP: Page "BET FN Transfer Line Matrix";
         NextLineNo_L: Integer;
     begin
-        // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
-        // BEDAV SF 27.04.15
 
 
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
@@ -434,10 +414,8 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferLine_LT.Insert(true);
 
         TransferLine_LT.Validate("Item No.", Item_LT."No.");
-        // beterna CLI 02.08.19...
         // TransferLine_LT.GetSingleFashionAttributes_FN(TransferLine_LT);
         TransferLineFunctions_LC.GetSingleFashionAttributes_FN(TransferLine_LT);
-        // ...beterna CLI 02.08.19
         TransferLine_LT.Modify();
 
         if OpenMatrix_P then begin
@@ -462,14 +440,14 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
         if TransferLine.Find('-') then
             repeat
-                if FashionSetup_LT."Complete Transfer Order" then begin //BEterna TK #1143 28.05.18 BEGIN ergänzt
+                if FashionSetup_LT."Complete Transfer Order" then begin
                     if (TransferLine."Quantity Shipped" <> TransferLine."Quantity Received") or
                        (TransferLine."Qty. Shipped (Base)" <> TransferLine."Qty. Received (Base)")
                     then begin
                         ShouldDelete := false;
                         exit;
                     end;
-                end else //BEterna TK #1143 28.05.18 end ergänzt
+                end else
                     if (TransferLine.Quantity <> TransferLine."Quantity Shipped") or
                        (TransferLine.Quantity <> TransferLine."Quantity Received") or
                        (TransferLine."Quantity (Base)" <> TransferLine."Qty. Shipped (Base)") or

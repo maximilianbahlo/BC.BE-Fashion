@@ -4,7 +4,6 @@
 /// </summary>
 page 5079213 "BET FN Lot List"
 {
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
 
     ApplicationArea = All;
     UsageCategory = Lists;

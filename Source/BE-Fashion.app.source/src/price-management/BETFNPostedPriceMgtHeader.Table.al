@@ -4,10 +4,6 @@
 /// </summary>
 table 5079256 "BET FN Posted Price Mgt Header"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 4 No. Series
 
     Caption = 'Posted Price Management';
     DrillDownPageId = "BET FN Posted Price Mgt Lt";

@@ -5,9 +5,6 @@
 /// </summary>
 page 5079489 "BET FN IN INVOIC"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 2047, 3017, 3018
-    // BEDAV BL 02.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     UsageCategory = None;

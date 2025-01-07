@@ -181,15 +181,15 @@ page 5079209 "BET FN Sizes Assigned Subpage"
             if SizeRunsTotal_GT.Get(Rec."Size Run") then
                 Descrip_G := SizeRunsTotal_GT.Description + ' ' + SizeTxt + ' ' + Rec.Size;
 
-        MatrixMgt_LC.GetCountrySizeTranslations(Rec, CountryArray_G, SizeTranslationArray_G);//FN ROP 25.06.18
+        MatrixMgt_LC.GetCountrySizeTranslations(Rec, CountryArray_G, SizeTranslationArray_G);
 
-        SetVisibility();//FN ROP 25.06.18
+        SetVisibility();
     end;
 
     trigger OnOpenPage()
     begin
         //Ermittlung der Länder, welche Landesspez. Größen haben
-        MatrixMgt_GC.GetCountriesForSizeTranslation(Rec."Size Run", CountryArray_G);//FN ROP 25.06.18
+        MatrixMgt_GC.GetCountriesForSizeTranslation(Rec."Size Run", CountryArray_G);
     end;
 
     var

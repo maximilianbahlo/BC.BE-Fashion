@@ -6,10 +6,7 @@ table 5079395 "BET FN Keep In Stock Qties"
 {
     // Fashion NOS
     // 
-    // BEDAV USC 18.06.14 OnValidate-Trigger von Item No. und Variant Code
-    // BEDAV USC 05.03.14 globale Variablen auf lokal geändert
     //                    OnInsert-Trigger überarbeitet
-    // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Keep in Stock Quantities';
     DrillDownPageId = "BET FN Keep In Stock Qty Lt";

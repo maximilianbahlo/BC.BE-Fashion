@@ -4,8 +4,6 @@
 /// </summary>
 page 5079258 "BET FN Retail Action Subpage"
 {
-    // beterna FD 05.09.18  - Übernahme ML/JF-Erweiterungen
-    // beterna FD 24.09.18  - Feldeditierbarkeiten
 
     Caption = 'Lines';
     PageType = ListPart;

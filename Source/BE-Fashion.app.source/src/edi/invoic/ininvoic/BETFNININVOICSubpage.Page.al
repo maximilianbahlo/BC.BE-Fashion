@@ -4,9 +4,6 @@
 /// </summary>
 page 5079490 "BET FN IN INVOIC Subpage"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062
-    // beterna BL 10.05.2017 : Page nicht editierbar
-    // beterna BL 30.07.2018 : Aktionen "Zeile ignorieren"
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -302,7 +299,6 @@ page 5079490 "BET FN IN INVOIC Subpage"
                         ININVOICLine_LT: Record "BET FN IN INVOIC Line";
                         ININVOICMgt_LT: Codeunit "BET FN IN INVOIC Mgt";
                     begin
-                        // beterna BL 30.07.2018
                         CurrPage.SetSelectionFilter(ININVOICLine_LT);
                         ININVOICMgt_LT.SetIgnoreLine(ININVOICLine_LT, true);
                         CurrPage.Update(false);
@@ -319,7 +315,6 @@ page 5079490 "BET FN IN INVOIC Subpage"
                         ININVOICLine_LT: Record "BET FN IN INVOIC Line";
                         ININVOICMgt_LT: Codeunit "BET FN IN INVOIC Mgt";
                     begin
-                        // beterna BL 30.07.2018
                         CurrPage.SetSelectionFilter(ININVOICLine_LT);
                         ININVOICMgt_LT.SetIgnoreLine(ININVOICLine_LT, false);
                         CurrPage.Update(false);

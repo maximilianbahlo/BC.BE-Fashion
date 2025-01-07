@@ -4,7 +4,6 @@
 /// </summary>
 page 5138731 "BET FN Status Colours"
 {
-    // beterna KWE 25.04.19 - Code-Isolierung: RGB Value - OnAssistEdit entfernt
 
     ApplicationArea = All;
     Caption = 'Status Colours';

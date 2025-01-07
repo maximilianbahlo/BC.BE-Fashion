@@ -11,10 +11,9 @@ codeunit 5138692 "BET FN Whse Jnl Reg Print Func"
     /// </summary>
     procedure SetCommit()
     begin
-        // beterna KWE 22.07.2019
         // Commit nach RegisterBatch setzen
         // Ursprünglich aus COD7309 "Whse. Jnl.-Register+Print" Code()
-        Commit(); //BEDAV TK 16.10.2016 Ticket 559
+        Commit();
     end;
 }
 

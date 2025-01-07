@@ -15,7 +15,6 @@ codeunit 5232550 "BET FN Vendor Functions"
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_LTR: RecordRef;
     begin
-        // beterna KWE 15.08.2019
         // Übernommen aus TAB23 OnDelete().
         RecRefToCheck_LTR.GetTable(Vendor_PT);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);

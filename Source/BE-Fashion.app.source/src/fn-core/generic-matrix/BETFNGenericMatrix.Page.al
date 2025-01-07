@@ -1343,7 +1343,7 @@ page 5232667 "BET FN Generic Matrix"
         FieldRef: FieldRef;
         IsHandled: Boolean;
         I: Integer;
-        SelectLbl: Label 'Select %1',  Comment='%1 is the value to select';
+        SelectLbl: Label 'Select %1', Comment = '%1 is the value to select';
     begin
         IsHandled := false;
         this.OnBeforeSetSizeCaption(Rec, IsHandled);
@@ -1475,7 +1475,6 @@ page 5232667 "BET FN Generic Matrix"
             this.TempBETFNGenericMatrixSaveSelection."Location Code" := TempBETFNGenericMatrix."Location Code";
             this.TempBETFNGenericMatrixSaveSelection.Insert();
         end;
-        // ... and set the quantity
         this.TempBETFNGenericMatrixSaveSelection."Total Quantity" := this.TempBETFNGenericMatrixSaveSelection."Total Quantity" + Amount;
         this.TempBETFNGenericMatrixSaveSelection.Modify();
     end;
@@ -1542,7 +1541,6 @@ page 5232667 "BET FN Generic Matrix"
                     BETFNItemRequestLine.Modify();
                     NextLineNo := NextLineNo + 10000;
                 end;
-                // ... and (re)set the new quantity
                 BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + this.TempBETFNGenericMatrixSaveSelection."Total Quantity");
                 BETFNItemRequestLine.Modify();
             until this.TempBETFNGenericMatrixSaveSelection.Next() = 0;

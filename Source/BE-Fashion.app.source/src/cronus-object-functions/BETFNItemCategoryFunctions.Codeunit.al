@@ -30,7 +30,6 @@ codeunit 5079411 "BET FN Item Category Functions"
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
-        // beterna KWE 19.08.2019
         // Übernommen aus TAB5722 OnRename().
         Error(RenameNotAllowedErr);
     end;
@@ -44,7 +43,6 @@ codeunit 5079411 "BET FN Item Category Functions"
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_LTR: RecordRef;
     begin
-        // beterna KWE 19.08.2019
         // Übernommen aus TAB5722 OnDelete().
         RecRefToCheck_LTR.GetTable(ItemCategory_PT);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
@@ -61,7 +59,6 @@ codeunit 5079411 "BET FN Item Category Functions"
         ItemCatVendor_LT: Record "BET FN Item Category Vendor";
         ItemCatDim_LT: Record "Default Dimension";
     begin
-        // beterna KWE 19.08.2019
         // Übernommen aus TAB5722 OnDelete().
         ItemCatSizeRun_LT.Reset();
         ItemCatSizeRun_LT.SetRange("Item Category Code", ItemCategory_PT.Code);

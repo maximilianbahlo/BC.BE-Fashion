@@ -6,21 +6,11 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
 {
     // Fashion BEM,[consignment]
     // 
-    // BEDAV BSF 25.02.2015 - Vendor statt House Colour
-    // BEDAV SF 29.03.15 Merge
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD5138721 "Phys. Invt. Record Line Func." ausgelagert:
     //                                                 - GetVariant_FN
     //                                                 - CheckChangeOK_FN
     //                                                 - GetEANValues_FN
     //                                                 - GetEAN_FN
-    // beterna CLI 23.08.19 Code-Isolierung: - FN-Code in COD5138721 "Phys. Invt. Record Line Func." ausgelagert
     //                                       - FN-Event "OnAfterInitItemNo_FN" eingefügt
-    // beterna KWE 06.09.2019 - Item No. - OnValidate() auf Cronus zurückgesetzt
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
 
 
     fields

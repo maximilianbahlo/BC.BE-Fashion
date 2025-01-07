@@ -8,58 +8,15 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     // 
     // FK,KBS,TB
     // 
-    // BEDAV USC 05.12.14 TableData Ship-to Address=rm
-    // BEDAV LT 30.10.14 Preis von letzter Rechnung: Zeilenrabatt mit holen u. diesen nicht durch Kopfrabatt überschreiben
-    // BEDAV USC 07.11.14 Erzeugen von Provisionszeilen, wenn Erfassung der VK-Zeile über EAN erfolgt
-    // BEDAV USC 17.11.14 wenn zugehörige WA-Zeile vorhanden ist, dann darf keine Stornierung der VK-Zeile möglich sein
-    // BEDAV LT 28.11.14 FindLastInvoicePrice_FN Preis u. nicht Betrag/Menge, da sonst nochmals Zeilenrabatt abgezogen wird
-    // BEDAV USC 02.12.14 Fkt. VerifyFashionAttributes_FN: EXIT anstatt TESTFIELD
-    // BEDAV SF 19.03.15 Anp. FindLastInvoicePrice_FN --> Filter auf SalesTo
-    // BEDAV LT 24.03.15 Erhöhung Menge im Auftrag auch wenn WA vorhanden ist
-    // BEDAV LT 24.03.15 Permission "rm" für Tabelle 111 (analog T39 für Einkaufslieferzeile)
-    // BEDAV SF 28.03.15 new fields 5079415..5079416
-    // BEDAV LT 20.04.15 Storno Menge --> Storno Restmenge abzügl. WA-Menge muss wieder möglich sein
-    // BEDAV LT 20.04.15 CalcRealizedGrossSalesPrice_FN Beachtung Belege in Fremdwährung
-    // BEDAV bg SF 22.04.15 Prüfung Verfügbarkeiten auf in Validierung Menge wenn Erforderlich
-    // BEDAV SF 04.05.15 new fkt. ProvManualChange, ChangeWhseShipmentDateOnSalesLines, ChangeReturnReason
-    // BEDAV TK 09.07.2015 Ticket 470 Fehler im Lot Handling löschen eines Lots geht nicht.
-    // BEDAV TK 07.08.2015 Ticket 29 Berücksichtigung von Preis Incl. MwSt
-    // BEDAV LT 11.08.15 Field 5079417
-    // BEDAV USC 26.10.15 Anpassung an neues Farbdatenmodell
-    // BEDAV SF 18.02.16 key Document Type,Document No.,Type,No. Anpassung SQLINDEX von Document No.,No.,Document Type,Type auf Document No.,Document Type,Type,No.,Line No. --> Buchungsfkt. verwendet diesen!!!
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // BEDAV SF 26.02.16 new fields 5079418..5079419, Mengen Prüfung (Menge in Rechnung etc.)
-    // BEDAV TK 07.03.2016
     //       - Felder "Prepmt. Amount Inv. (LCY)" und "Prepmt. VAT Amount Inv. (LCY)" in VSift ergänzt
     //       - Index "Document Type,Sell-to Customer No.,Shipment No." - Sift eingeschaltet
     //       - Index "Attached to Line No.,Line No." ergänzt
-    // BEDAV CLI 08.04.16 Quantity in Cr. Memo füllen + zurücksetzen
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
     //                   #745 "Amount (LCY)" leeren bei Menge 0
     //                   #748 Felder 5079415 und 5079416 reaktiviert, benötigt u.a. für EDI
-    // BEDAV TJ 08.02.17 new field 5232604
-    // BEDAV TJ 13.02.17 Innercompany
-    // beterna USC 28.11.17 Due Date von Header auf Line übertragen (#1049)
-    // beterna OST 12.01.18 Be.Commerce-Umstellung auf Events
-    // beterna MTH 08.03.18 Löschen der Provisionzeilen als Event ausgelagert
-    // beterna SFI 08.06.18 Ticket 1118 EP bei Zugang (retoure)
-    // beterna SFI 06.07.18 Permissions ergänzt: Return Receipt Line=rm
-    // beterna SFI 09.07.18 Farbsaisons prüfen
-    // beterna MTH 25.07.18 KBS - Felder 5407832..5407833
-    // beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
-    // beterna BL 30.07.2018 #1125 keine Prüfung aus Restmengen im WA wenn Rekla/Gutschrift
-    // beterna CLI 02.11.2018 #1117 - Check Item Creation from Description -> Fashion Setup used instead of Sales Setup
-    // beterna CLI 06.12.18 Upgrade auf BC 130 CU1
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna SKe 03.06.2019 - Feld 5407701..5407704.
-    // beterna KWE 05.08.2019 - Unbenutzte Fkt. entfernt
     //                        - Fkt. "ExplodeLot_FN", "RemoveLotCode_FN", "UpdateLotQuantity_FN" in COD 5079401 ausgelagert
-    // beterna KWE 06.08.2019 - Fkt. "GetItemVariant_FN", "GetEAN_FN", "QtyChangeCheckWhse_FN", "FindLastInvoicePrice_FN",
     //                          "GetSingleFashionAttributes_FN", "ReservationIsDisabled_FN", "GetUnitCost_FN",
     //                          "MatrixOpenPrefacing_FN", "CheckAvailabilityInSalesOrderLine_FN", "ProvManualChange_FN",
     //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" in COD5079401 ausgelagert
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
     fields
     {
@@ -84,12 +41,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             begin
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
-                        // beterna CLI 06.12.18...
                         // GetItem();
                         // TestField("Ident Numbers Type",Item."Ident Numbers Type");
                         GetItem(Item_LT);
                         TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
-                        // ...beterna CLI 06.12.18
                     end else
                         if "Item Category Code" <> '' then begin
                             ItemCat_LT.Get("Item Category Code");
@@ -472,9 +427,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             // Text001_L: Label 'Sales Line cannot be canceled, because there is an depending Warehouse Shipment Line (%1, Line No. %2).';
             begin
                 if "BET FN Canceled" then begin
-                    // BEDAV LT 20.04.15 Storno von Restmenge abzüglich WA Menge muss wieder möglich sein!...
                     /*
-                    // BEDAV USC 17.11.14...
                     // statt:
                     // CalcFields("Outst. Qty. in Warehouse");
                     // Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity" - "Outst. Qty. in Warehouse");
@@ -490,12 +443,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     else
                       // wenn kein WA vorhanden, wird Restmenge storniert
                       Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity");
-                    // ...BEDAV USC 17.11.14
                     */
 
                     CalcFields("Whse. Outstanding Qty.");
                     Validate("BET FN Canceled Quantity", "BET FN Canceled Quantity" + "Outstanding Quantity" - "Whse. Outstanding Qty.");
-                    //...BEDAV LT 20.04.15
                 end else
                     Validate("BET FN Canceled Quantity", 0);
 
@@ -1058,7 +1009,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ObsoleteState = Pending;
             ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BETFNKey5" instead.';
             ObsoleteTag = '25.1';
-       }
+        }
         key(BETFNKey5; "Bill-to Customer No.", "Currency Code", "Document No.", "Document Type", "Line No.")
         {
             IncludedFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
@@ -1122,7 +1073,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNGetSalesHeader', '22.1')]
     procedure GetSalesHeader_BETFN()
     begin
-        // beterna SKe 04.02.2020
         GetSalesHeader(SalesHeader_GT, Currency_GT);
     end;
 
@@ -1131,7 +1081,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     /// </summary>
     procedure BETFNGetSalesHeader()
     begin
-        // beterna SKe 04.02.2020
         GetSalesHeader(SalesHeader_GT, Currency_GT);
     end;
 
@@ -1142,7 +1091,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     /// <param name="OutCurrency">VAR Record Currency.</param>
     procedure BETFNGetSalesHeader(var OutSalesHeader: Record "Sales Header"; var OutCurrency: Record Currency)
     begin
-        // beterna SKe 04.02.2020
         TestField("Document No.");
         if ("Document Type" <> SalesHeader_GT."Document Type") or ("Document No." <> SalesHeader_GT."No.") then begin
             SalesHeader_GT.Get("Document Type", "Document No.");
@@ -1160,7 +1108,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
     local procedure GetDate_BETFN(): Date
     begin
-        // beterna SKe 04.02.2020s
         GetSalesHeader();
         if SalesHeader_GT."Posting Date" <> 0D then
             exit(SalesHeader_GT."Posting Date");

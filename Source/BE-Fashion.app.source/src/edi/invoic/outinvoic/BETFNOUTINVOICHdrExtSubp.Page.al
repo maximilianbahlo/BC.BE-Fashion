@@ -4,7 +4,6 @@
 /// </summary>
 page 5407789 "BET FN OUT INVOIC Hdr Ext Subp"
 {
-    // BEDAV BL 23.05.2016 : erstellt
 
     Caption = 'OUT INVOIC Header Extension';
     DeleteAllowed = false;

@@ -4,7 +4,6 @@
 /// </summary>
 table 5407710 "BET FN EDI Export Handler"
 {
-    // BEDAV SCH BL 26.01.2017 : Ergänzung OnInsert (#830)
 
     Caption = 'EDI Export Handler';
     DrillDownPageId = "BET FN EDI Export Handler List";
@@ -129,8 +128,8 @@ table 5407710 "BET FN EDI Export Handler"
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         NextEntryNo_L: Integer;
     begin
-        EDIExportHandler_LT.Reset(); //BEDAV BL 26.01.2017
-        EDIExportHandler_LT.LockTable(); //BEDAV BL 26.01.2017
+        EDIExportHandler_LT.Reset();
+        EDIExportHandler_LT.LockTable();
         if EDIExportHandler_LT.FindLast() then
             NextEntryNo_L := EDIExportHandler_LT."Entry No." + 1
         else

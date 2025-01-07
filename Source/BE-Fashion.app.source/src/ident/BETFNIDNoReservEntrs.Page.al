@@ -4,7 +4,6 @@
 /// </summary>
 page 5079283 "BET FN ID No Reserv Entrs"
 {
-    // BEDAV USC 12.04.12 BOM Journal Line entfernt
 
     ApplicationArea = All;
     UsageCategory = Lists;

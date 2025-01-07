@@ -4,7 +4,6 @@
 /// </summary>
 page 5079247 "BET FN Gratification List"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
     Caption = 'Gratifications';

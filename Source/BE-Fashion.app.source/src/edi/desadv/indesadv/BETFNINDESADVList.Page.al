@@ -4,8 +4,6 @@
 /// </summary>
 page 5079495 "BET FN IN DESADV List"
 {
-    // BEDAV BL 02.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN DESADVs';

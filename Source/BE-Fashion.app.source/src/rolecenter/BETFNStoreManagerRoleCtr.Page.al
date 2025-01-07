@@ -4,10 +4,7 @@
 /// </summary>
 page 5232600 "BET FN Store Manager Role Ctr"
 {
-    // #347 BEDAV FL 01.12.16 - Kontrollzeilen
     // 
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
-    // beterna KWE 10.07.19 - Action Nachsortierbelege entfernt
 
     Caption = 'Store Manager Role Center';
     PageType = RoleCenter;

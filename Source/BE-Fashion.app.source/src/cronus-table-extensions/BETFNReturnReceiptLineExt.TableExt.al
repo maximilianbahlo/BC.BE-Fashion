@@ -7,17 +7,8 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
 
     // [intercompany],[consignment],[commission]
     // 
-    // BEDAV LT 30.10.14 Provisionen von geb. Rücksendung übernehmen
-    // BEDAV SF 28.03.15 new fields 5079415..5079416
-    // BEDAV LT 11.08.15 Field 5079417
-    // BEDAV CLI 01.04.16 Ticket 650 - Felder 5079441, 5079442 angelegt
     //                               - in Fkt. InsertInvLineFromRetShptLine Änderungen vorgenommen
     //                               - in Fkt. InsertInvLineFromRetShptLine Übertragung Status von Kopf auf Zeile
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna KWE 05.08.2019 - InsertInvLineFromRetRcptLine SalesCommentLineFunctions_LC verwendet
-    // beterna KWE 02.09.2019 - "InsertInvLineFromRetRcptLine" in COD5232638 ausgelagert
-    // beterna KWE 06.01.2020 - Events aus bc15cu2 übernommen
 
     fields
     {

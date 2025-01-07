@@ -5,7 +5,6 @@
 /// </summary>
 table 5079351 "BET FN Stock Depr Item Cat Prd"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Stockt. Depr.% Item C./Period';
     DataCaptionFields = "No.";

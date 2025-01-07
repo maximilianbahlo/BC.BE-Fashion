@@ -392,7 +392,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             begin
                 // Fashion WHS...
                 WhseShpmtHeaderFunctions_LC.UpdateWhsShptLines_FN(Rec, FieldNo("BET FN Zone For Picking"));
-                // ...Fashion WHS
             end;
         }
         #region [shipping-agent-label]

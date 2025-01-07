@@ -266,15 +266,12 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             begin
                 if "BET FN Advice Def Target Loc" = Code then
                     FieldError("BET FN Advice Def Target Loc", StrSubstNo(CannotBeErr, Code));
-
-                //beterna MTH 31.05.18...
                 if "BET FN Advice Def Target Loc" <> '' then begin
                     Location.Get("BET FN Advice Def Target Loc");
                     Location.TestField("BET FN Advice Location", false);
                 end;
 
                 "BET FN Advice Location" := "BET FN Advice Def Target Loc" <> '';
-                //...beterna MTH 31.05.18
             end;
         }
         field(5079399; "BET FN Advice Location QM"; Code[10])
@@ -318,7 +315,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 ItemLedgerEntry: Record "Item Ledger Entry";
                 LocationCannotBeAssignedToCompanyErr: Label 'Location %1 can not be assigned to the company %2 since this location is already has item ledger entries in company %3.', Comment = '%1, %2, %3';
             begin
-                // Fashion BEDAV BSF 09.07.2015 ...
                 if "BET FN Attached To Company" <> '' then begin
                     Company.FindSet();
                     repeat
@@ -332,7 +328,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                             end;
                     until Company.Next() = 0;
                 end;
-                // ... Fashion BEDAV BSF 09.07.2015
             end;
         }
         field(5079403; "BET FN Shipping Agent Code"; Code[10])

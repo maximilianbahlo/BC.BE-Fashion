@@ -4,8 +4,6 @@
 /// </summary>
 table 5079218 "BET FN Statistic Colour"
 {
-    // beterna DAN 17.11.17 RGB-Werte für Farbkästchen bei Kreditorfarben = interne Farbe
-    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Statistic Colour';
     DrillDownPageId = "BET FN Statistic Colours";
@@ -102,13 +100,11 @@ table 5079218 "BET FN Statistic Colour"
     //     Width_L: Integer;
     //     Height_L: Integer;
     begin
-        // beterna KWE 12.10.21 disabled ...
         // Clear(Picture);
         // Picture.CreateOutStream(OutStream_L);
         // Width_L := 40;
         // Height_L := 25;
         // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
-        // ... beterna KWE 12.10.21 disabled
     end;
 }
 

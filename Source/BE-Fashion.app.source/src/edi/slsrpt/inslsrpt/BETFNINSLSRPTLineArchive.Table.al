@@ -4,8 +4,6 @@
 /// </summary>
 table 5407718 "BET FN IN SLSRPT Line Archive"
 {
-    // BEDAV BL 01.02.2017 : div. Felder archivieren
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete Trigger
 
     Caption = 'IN SLSRPT Line Archive';
@@ -341,7 +339,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Line", "Document No.", "Line No.");
     end;
 
     var

@@ -54,21 +54,16 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
                 Clear(DialogMgt_L);
                 DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
             end;
-            // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
-
-                // BEDAV CZ 14.03.16 ...
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
-                // ... BEDAV CZ 14.03.16
 
                 RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
@@ -163,19 +158,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     else
                         EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), "BET FN EDI Ev. Jnl. Doc. Type"::"IN INVRPT");
                 end;
-
-                // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
                     DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
-            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN INVRPT");
-
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN INVRPT");
 
@@ -349,7 +338,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
 
         #region [shadow-stock]
-        // beterna FD 27.01.2022...Prüfung das Lagerort für Schatten keine Aufträge/Retouren erzeugt werden
         if Location_LT.Get(ININVRPTHeader_PT."Location Code (internal)")
             and Location_LT."BET FN Shadow Location"
         then begin
@@ -460,10 +448,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         IncorrectErr: Label '%1/%2 incorrect', Comment = '%1 %2';
         ErrorText_L: Text;
     begin
-        //BEDAV BL 17.01.2017 ... (#815)
         if ININVRPTLine_PT."Ignore Line" then
             exit(true);
-        //... BEDAV BL 17.01.2017
 
         EDISetup_LT.Get();
         EDIErrorCodesSetup_LT.Get();
@@ -770,11 +756,9 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             CustomerNo_P := Customer_LT."No.";
             exit(true);
         end else begin
-            //BEDAV SCH BL 17.01.2017... (#819)
             ErrorText_P := StrSubstNo(CouldNotFindErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.FieldCaption("BET FN Shadow Location Code"), Customer_LT.TableCaption(), Customer_LT."No.");
             exit(false);
-            //...BEDAV BL 17.01.2017
-        end; //BEDAV BL 17.01.2017
+        end;
 
         exit(false);
     end;
@@ -961,7 +945,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTHeader_PT."Document Creation Time" := Time();
         ININVRPTHeader_PT.Modify();
 
-        exit(true); //BEDAV BL 17.01.2017 (#815)
+        exit(true);
     end;
 
     procedure ProcessTransfer(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
@@ -991,7 +975,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     else
                         PostingDate_L := ININVRPTHeader_PT."Transfer Date (internal)";
 
-                    Clear(ItemJnlPostLine_LC);  // beterna CLI 04.05.2020 #1396
+                    Clear(ItemJnlPostLine_LC);
 
                     if CheckInventory(ININVRPTLine_LT."Item No. (internal)", ININVRPTLine_LT."Variant Code (internal)", ININVRPTHeader_PT."Transfer-From Loc. Code (int.)", ININVRPTLine_LT."Transfer Qty. (internal)") then begin
                         //Umlagerung mit Bestand

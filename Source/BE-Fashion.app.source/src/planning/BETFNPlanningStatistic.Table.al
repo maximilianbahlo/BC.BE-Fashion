@@ -4,9 +4,6 @@
 /// </summary>
 table 5138652 "BET FN Planning Statistic"
 {
-    // BEDAV LINK 120502 : Filter "Fixiert" auf PlanCube-Feldern aktiviert
-    // BEDAV ASH 130123 : neue Felder 2251 - 2255 für Limitverteilung
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Planning Statistic';
     DataClassification = CustomerContent;

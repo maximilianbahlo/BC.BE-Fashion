@@ -201,7 +201,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                                                     CreateEmptyLine(Item_LT."No.", SizeRunsAssigned_LT."Size Run", InventoryMatrix_PT, NextLineNo_P);
                                                 end;
-                                                //...Zahlen für Gesamtunternehmen
                                                 repeat
                                                     // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
                                                     // D.h. inaktive Transitlager werden übersprungen

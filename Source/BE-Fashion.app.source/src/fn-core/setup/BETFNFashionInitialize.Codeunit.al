@@ -4,9 +4,6 @@
 /// </summary>
 codeunit 5079200 "BET FN Fashion Initialize"
 {
-    // BEDAV USC 07.06.13 Erweiterungen aus Fashion Setup eingebaut
-    // BEDAV USC 26.08.15 in OnRun FashionSetup_GT."Receipt Propose Qty." := true; entfernt, da Feld nirgends verwendet wurde (Ticket 523)
-    // BEDAV CLI 30.09.15 in OnRun FashionSetup_GT."Default Colour" auskommentiert
 
 
     trigger OnRun()
@@ -15,7 +12,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
             FashionSetup_GT.Init();
             FashionSetup_GT."Default Distribution Option" := FashionSetup_GT."Default Distribution Option"::Ranking;
             FashionSetup_GT."Create EAN card automaticly" := true;
-            //FashionSetup_GT."Default Colour" := '000'; //BEDAV CLI 30.09.15
             CreateItemTracking();
             CreateNoSeries();
 

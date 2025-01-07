@@ -4,8 +4,6 @@
 /// </summary>
 table 5138637 "BET FN Planning Setup"
 {
-    // BEDAV ASH 160122 : bei Verwendung von vielen Spalten und nicht fixierbarer Spalten kann das Infofeld eingeblendet werden (zeigt Infos der akt. Zeile)
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'Planning Setup';
     DataClassification = CustomerContent;

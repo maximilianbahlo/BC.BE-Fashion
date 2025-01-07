@@ -4,11 +4,7 @@
 /// </summary>
 report 5407614 "BET FN Sales Analysis Item Pic"
 {
-    // FN CLI 18.01.15 RDLC-Layout angepasst
-    // FN CLI 19.01.16 Umstellung auf SQL-Verbindung mit ODBC
-    // FN CLI 27.01.16 Ausführungsmodus geändert
     // 
-    // BEDAV HW 12.09.16 Results Sales Analysis Item - Picture angepasst
 
     ApplicationArea = All;
     UsageCategory = Administration;

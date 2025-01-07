@@ -4,10 +4,6 @@
 /// </summary>
 table 5079264 "BET FN Price Mgt Date"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 29.04.16  TableRelation Colour bei "Document No." entfernt, Feldlänge auf 20 erhöht
 
     Caption = 'Price Management Date';
     DrillDownPageId = "BET FN Price Mgt Dates";

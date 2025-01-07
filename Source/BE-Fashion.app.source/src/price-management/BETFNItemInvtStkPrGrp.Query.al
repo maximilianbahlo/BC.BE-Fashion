@@ -4,7 +4,6 @@
 /// </summary>
 query 5407556 "BET FN Item Invt Stk Pr Grp"
 {
-    // beterna TK 13.09.2017 #1003 Preisgruppe beim Buchen beachten
 
 
     elements

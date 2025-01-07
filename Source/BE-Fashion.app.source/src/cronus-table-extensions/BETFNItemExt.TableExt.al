@@ -7,34 +7,8 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
     // EDI, [fashion-documents], KBS, [consignment], NOS, PDM, [adv-text]
     // 
-    // BEDAV USC 08.01.14 Feld 5079377: Name and ENU Caption changed
-    // BEDAV DAN 15.04.14 Anpassung für [fashion-documents]
-    // BEDAV USC 05.05.14 Korrektur in Fkt. CreateEANCard_FN vorgenommen
-    // BEDAV USC 19.09.14 Löschen der Saisonfarben
-    // BEDAV LT 20.04.15 No.2 Prüfung eindeutig
-    // BEDAV SF 23.04.15 Caption Class FDIM Fields
-    // BEDAV USC 14.10.15 + 26.10.15 diverse Anpassungen an neues Farbdatenmodell
-    // BEDAV USC 26.10.15 Fkt CopyItem_FN entfernt, wird nicht benötigt (ID 567)
-    // BEDAV USC 06.01.15 Feld 5138671 Workflow Caption geändert
-    // BEDAV CZ 12.02.16 Konsignation
-    // BEDAV FD 17.03.16 CaptionClass für FDim und "FDim Description" erneuert
-    // BEDAV DAN 08.11.16 Feld 5138678 Preview Picture für Anzeige Bild in Übersicht und Karte
-    // BEDAV DAN 06.12.16 Anpassung Löschen [fashion-documents] beim Löschen des Artikels
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 25.04.2017 (#900)
-    // beterna DAN 11.08.17 #989 Löschen zug. Pflegesymbole    
-    // beterna SFI 08.06.18 new field 5138679 No Check Unit Cost necessary Ticket 1118
-    // beterna ROP 14.06.18 #1141, Anp. ItemSizesInText_FN
-    // beterna MTH 25.07.18 KBS Erweiterung TableRelation "Production BOM No." WHERE(Model No.=FIELD(No.))
-    // beterna FD 05.09.18  - In-Season Steuerung (5138680..5138681)
-    // beterna MTH 11.09.18 KBS Feld 5407830 "Providing Unit of Measure"
-    // beterna ROP 25.10.18 Anp. ItemSizesInText_FN
-    // beterna CLI 09.12.2018 - Feld 5704 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken, Anpassung Code
     //                        - Keys "Item Category Code,Product Group Code" und "Ingredient,Item Category Code,Product Group Code" angepasst
-    // beterna KWE 22.07.2019 - Fkt. "OpenItemDetailsPage_FN" ausgelagert in COD5079410
-    // beterna KWE 26.07.2019 - Fkt. "CreateEANCards_FN", "CheckValidateFDim_FN", "ItemSizesInText_FN"
     //                          "CheckTransactionData_FN", "AssistEditIngredients_FN", "CheckItemNo2_FN" ausgelagert in COD5079410
-    // beterna KWE 09.08.2019 - No. 2 - OnValidate(), Description - OnValidate(), Vendor Item No. - OnValidate(),
     //                          Ident Numbers Type - OnValidate(), Season - OnValidate(), Brand - OnValidate(),
     //                          DeleteRelatedData(), Replenishment by - OnValidate(), Division - OnValidate(),
     //                          Main Waregroup - OnValidate(), NOS Starting Date - OnValidate(),
@@ -47,7 +21,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
     //                          Item Category Code - OnValidate(), Vendor No. - OnValidate(),
     //                          Base Unit of Measure - OnValidate() in COD5407812 ausgelagert
     //                        - Product Group Code: ObsoleteState=Removed gesetzt
-    // beterna CLI 06.09.19 #1344 LookupPageID angepasst (Item Lookup -> Item List)
 
     fields
     {

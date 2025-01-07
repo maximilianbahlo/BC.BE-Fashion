@@ -162,11 +162,8 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 var
                     PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
                 begin
-
-                    // beterna MTH 25.07.18... KBS
                     Clear(PurchaseComponentMgt_LC);
                     PurchaseComponentMgt_LC.UpdatePurchHeaderComponentCost(Rec, false);
-                    // ...beterna MTH 25.07.18
                 end;
             }
             action("BET FN Get St&d. Vendor Purchase Codes")
@@ -223,7 +220,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 var
                     ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
                 begin
-                    // BEDAV CZ 26.04.16
                     Clear(ConsignmentMgt_LC);
                     ConsignmentMgt_LC.StartCalcSlsrptEntries(Rec);
                 end;

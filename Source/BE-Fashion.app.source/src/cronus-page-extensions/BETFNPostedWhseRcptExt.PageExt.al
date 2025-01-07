@@ -206,10 +206,8 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                     var
                         ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
                     begin
-                        // beterna KWE 24.07.2019 ...
                         Clear(ItemDistributionMgt_LC);
                         ItemDistributionMgt_LC.ShowItemDistributionList(Rec);
-                        // ... beterna KWE 24.07.2019
                     end;
                 }
             }
@@ -243,10 +241,8 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                 var
                     WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
                 begin
-                    //BEDAV bf SF 06.06.16...
                     Clear(WhseReceiptQualityMgt_LC);
                     WhseReceiptQualityMgt_LC.CreateManuallyQualityCheckDocument(Rec)
-                    //...BEDAV bf SF 06.06.16
                 end;
             }
         }

@@ -4,7 +4,6 @@
 /// </summary>
 page 5232661 "BET FN OUT RECADV"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
 
     Caption = 'OUT RECADV';
     DeleteAllowed = false;

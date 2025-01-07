@@ -14,8 +14,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsInLineBuffer(var PrepmtInvLineBuf_PT: Record "Prepayment Inv. Line Buffer"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLI 16.05.19
-        // Fashion BEDAV SF 15.03.16
         if not SalesHeader_PT."Compress Prepayment" then begin
             PrepmtInvLineBuf_PT."BET FN Source Document No" := SalesLine_PT."Document No.";
             PrepmtInvLineBuf_PT."BET FN Source Document Line No" := SalesLine_PT."Line No.";
@@ -49,7 +47,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
     begin
-        // beterna CLI 17.05.19
         SalesPostPrepayments_LC.SetSuppressCommit(true);
         SalesPostPrepayments_LC.Invoice(SalesHeader);
         Handled := true;
@@ -65,7 +62,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
     begin
-        // beterna CLI 17.05.19
         SalesPostPrepayments_LC.SetSuppressCommit(true);
         SalesPostPrepayments_LC.CreditMemo(SalesHeader);
         Handled := true;
@@ -104,8 +100,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna USC 02.02.2018 aus C442
-        // BEDAV SF 15.03.16 Nur zuweisen, optisch für den Kunden besser
         if SalesLine_LT.Get(
           SalesLine_LT."Document Type"::Order,
           PrepmtInvLineBuffer_PT."BET FN Source Document No",
@@ -134,8 +128,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna USC 02.02.2018 aus C442
-        // BEDAV SF 15.03.16 Nur zuweisen, optisch für den Kunden besser
         if SalesLine_LT.Get(
           SalesLine_LT."Document Type"::Order,
           PrepmtInvLineBuffer_PT."BET FN Source Document No",

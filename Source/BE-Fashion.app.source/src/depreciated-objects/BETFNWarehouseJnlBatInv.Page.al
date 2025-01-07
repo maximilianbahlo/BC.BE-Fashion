@@ -132,7 +132,6 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
 #pragma warning restore AA0139
 
         Rec.SetFilter("Journal Template Name", StrSubstNo('=%1', TemplateFilter_L));
-        // ...Fashion WHS
     end;
 }
 

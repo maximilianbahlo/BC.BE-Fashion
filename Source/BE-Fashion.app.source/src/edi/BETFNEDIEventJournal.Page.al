@@ -4,8 +4,6 @@
 /// </summary>
 page 5079499 "BET FN EDI Event Journal"
 {
-    // BEDAV OL CZ 21.01.15 "Document Type" hinzugefügt
-    // BEDAV BL 27.05.2016 "Open Archived Documents" IN ORDERS zugefügt
 
     ApplicationArea = All;
     Caption = 'EDI Event Journal';
@@ -86,7 +84,6 @@ page 5079499 "BET FN EDI Event Journal"
 
                 trigger OnAction()
                 begin
-                    // BEDAV OL CZ 21.01.15
                     OpenDocuments();
                 end;
             }
@@ -98,7 +95,6 @@ page 5079499 "BET FN EDI Event Journal"
 
                 trigger OnAction()
                 begin
-                    // BEDAV OL CZ 21.01.15
                     OpenArchivedDocuments();
                 end;
             }
@@ -112,7 +108,6 @@ page 5079499 "BET FN EDI Event Journal"
                 var
                     EDIEventJournal_LT: Record "BET FN EDI Event Journal";
                 begin
-                    // BEDAV OL CZ 30.03.15
                     EDIEventJournal_LT.Reset();
                     CurrPage.SetSelectionFilter(EDIEventJournal_LT);
                     if not EDIEventJournal_LT.IsEmpty() then begin
@@ -157,7 +152,6 @@ page 5079499 "BET FN EDI Event Journal"
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
     begin
-        // BEDAV OL CZ 21.01.15
         case Rec."Document Type" of
             Rec."Document Type"::"IN PRICAT":
                 begin
@@ -276,14 +270,12 @@ page 5079499 "BET FN EDI Event Journal"
                     INDESADVHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INDESADVHeaderArchive_LT);
                 end;
-            // BEDAV BL 27.05.2016 ...
             Rec."Document Type"::"IN ORDERS":
                 begin
                     INORDERSHeaderArchive_LT.Reset();
                     INORDERSHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, INORDERSHeaderArchive_LT);
                 end;
-            // ... BEDAV BL 27.05.2016
             /*
               "Document Type"::"IN SLSRPT":
                 BEGIN

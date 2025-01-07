@@ -4,7 +4,6 @@
 /// </summary>
 table 5407827 "BET FN Document Footer Setup"
 {
-    // beterna LS 05.06.2018 : Erstellt
 
     Caption = 'Document Footer Setup';
     Description = 'beterna LS 05.06.2018';

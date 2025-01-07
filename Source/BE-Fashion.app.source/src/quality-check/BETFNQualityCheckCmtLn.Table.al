@@ -4,7 +4,6 @@
 /// </summary>
 table 5407598 "BET FN Quality Check Cmt Ln"
 {
-    // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Quality Check Comment Line';
     DrillDownPageId = "BET FN Quality Check Comments";

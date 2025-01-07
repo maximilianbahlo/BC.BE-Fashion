@@ -4,7 +4,6 @@
 /// </summary>
 table 5407607 "BET FN In Season Loc Cont Mtx"
 {
-    // beterna BB GVO 15.11.17 - Feld 67805 "Location Name" hinzugefügt
     //                         - Sec.-Key "Branch Sales Rate,Location Code" hinzugefügt
 
     Caption = 'In-Season Loc. Cont. Matrix';

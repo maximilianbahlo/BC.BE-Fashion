@@ -4,7 +4,6 @@
 /// </summary>
 page 5232653 "BET FN BE Warehouse Activities"
 {
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
     //                      CueGroup ControlActions RunpageMode korrigiert
 
     Caption = 'Activities';

@@ -5,9 +5,6 @@
 /// </summary>
 codeunit 5079207 "BET FN Email Document Mgt"
 {
-    // beterna SFI 06.07.18 Sortierung NAS, neue Variable MODIFY
-    // beterna CLI 05.03.19 Code-Isolierung: Variable DocumentMailing_LC in Fkt. "SendEmailDocumentEntry" angepasst (COD260 -> COD5079424)
-    // beterna KWE 11.07.19 - Fkt. CreateSourcePath SaaS-Switch hinzugefügt
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -631,7 +628,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         BETFNEmailDocumentEntry.FindSet(true);
         repeat
-            BETFNEmailDocumentEntryMOD.Get(BETFNEmailDocumentEntry."Entry No.");// Fashion beterna SFI 06.07.18 EmailDocumentEntryMOD_LT statt EmailDocumentEntry_LT darauffolgend
+            BETFNEmailDocumentEntryMOD.Get(BETFNEmailDocumentEntry."Entry No.");
             SendEmailDocumentEntry(BETFNEmailDocumentEntryMOD);
         until BETFNEmailDocumentEntry.Next() = 0;
     end;

@@ -15,7 +15,6 @@ codeunit 5138725 "BET FN Whse Activ Hdr Func"
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
-        // beterna CLI 01.08.19 aus TAB5766 Warehouse Activity Header
         // Fashion WHS...
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
@@ -28,7 +27,6 @@ codeunit 5138725 "BET FN Whse Activ Hdr Func"
                 end;
                 WarehouseActivityLine_LT.Modify();
             until WarehouseActivityLine_LT.Next() = 0;
-        // ...Fashion WHS
     end;
 }
 

@@ -4,8 +4,6 @@
 /// </summary>
 page 5079482 "BET FN IN ORDRSP Arch Subpage"
 {
-    // BEDAV BL 02.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

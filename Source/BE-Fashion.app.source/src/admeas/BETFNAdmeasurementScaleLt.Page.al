@@ -4,8 +4,6 @@
 /// </summary>
 page 5138700 "BET FN Admeasurement Scale Lt"
 {
-    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
 
     ApplicationArea = All;
     UsageCategory = Lists;

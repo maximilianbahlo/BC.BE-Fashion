@@ -4,7 +4,6 @@
 /// </summary>
 table 5079481 "BET FN IN DESADV Header"
 {
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN DESADV Header';
     DrillDownPageId = "BET FN IN DESADV List";

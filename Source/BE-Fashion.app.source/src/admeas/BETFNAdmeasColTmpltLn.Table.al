@@ -4,7 +4,6 @@
 /// </summary>
 table 5138696 "BET FN Admeas Col Tmplt Ln"
 {
-    // //BEDAV AD 26.03.09 TableRelation von Caption auf "Sample Type" (ohne Prüfung) gestellt
 
     Caption = 'Admeas. Column Template Line';
     DrillDownPageId = "BET FN Admeas Col Tmplt Ln";

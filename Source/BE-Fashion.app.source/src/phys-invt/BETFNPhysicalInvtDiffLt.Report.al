@@ -4,8 +4,6 @@
 /// </summary>
 report 5079375 "BET FN Physical Invt Diff Lt"
 {
-    // BEDAV DAN 07.10.16 Anpassung für Identnummern - PostingDate_G statt IdentCard."Posting Date"
-    // beterna CLI 09.12.2018 Feld "Product Group Code" aus ReqFilterFields im DataItem "Item Journal Line" im Zuge Upgrade BC 130 CU1 gelöscht
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -401,14 +399,13 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             var
                 ItemLedgerEntry_LT: Record "Item Ledger Entry";
             begin
-                PostingDate_G := 0D;  //BEDAV DAN 07.10.16
+                PostingDate_G := 0D;
                 case "BET FN Identification Nos Type" of
                     "BET FN Identification Nos Type"::Default:
                         IdentNo_G := '';
                     "BET FN Identification Nos Type"::"Single Ident":
                         begin
                             IdentNo_G := CopyStr("Serial No.", 1, 20);
-                            //BEDAV DAN 07.10.16...
                             ItemLedgerEntry_LT.Reset();
                             ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
                             ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
@@ -416,13 +413,11 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                             ItemLedgerEntry_LT.SetRange("Serial No.", "Serial No.");
                             if ItemLedgerEntry_LT.FindFirst() then
                                 PostingDate_G := ItemLedgerEntry_LT."Posting Date";
-                            //..BEDAV DAN 07.10.16
                         end;
 
                     "BET FN Identification Nos Type"::"Group Ident":
                         begin
                             IdentNo_G := CopyStr("Lot No.", 1, 20);
-                            //BEDAV DAN 07.10.16...
                             ItemLedgerEntry_LT.Reset();
                             ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
                             ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
@@ -430,7 +425,6 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                             ItemLedgerEntry_LT.SetRange("Lot No.", "Lot No.");
                             if ItemLedgerEntry_LT.FindFirst() then
                                 PostingDate_G := ItemLedgerEntry_LT."Posting Date";
-                            //..BEDAV DAN 07.10.16
                         end;
 
                     "BET FN Identification Nos Type"::EAN:

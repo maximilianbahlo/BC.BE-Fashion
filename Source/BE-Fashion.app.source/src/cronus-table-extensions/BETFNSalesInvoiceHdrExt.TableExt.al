@@ -7,15 +7,6 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
 
     // [edi],FK,[intercompany],KBS
     // 
-    // BEDAV LT 27.04.15 Field 5079493
-    // BEDAV SF 18.02.16 new field 5407541
-    // BEDAV SF 26.02.16 new fields 5407699..5407700 Frachtkosten
-    // BEDAV SF 01.03.16 new field 5407701
-    // BEDAV SF 15.03.16 new field 5407680 Vorauszahlung
-    // BEDAV CZ 24.05.16 EDI Felder 5079440..5079445 entfernt
-    // beterna MTH 07.03.18 PAV Feld 5079360
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
 
     fields
     {

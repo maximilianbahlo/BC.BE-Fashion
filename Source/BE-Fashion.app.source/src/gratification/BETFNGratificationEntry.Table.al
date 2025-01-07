@@ -4,8 +4,6 @@
 /// </summary>
 table 5079244 "BET FN Gratification Entry"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
-    // BEDAV HW 27.10.15 - ID(565) Lookup/DrilldownPageID 5232702 statt 5079249
 
     Caption = 'Gratification Entry';
     DataCaptionFields = "Document No.";

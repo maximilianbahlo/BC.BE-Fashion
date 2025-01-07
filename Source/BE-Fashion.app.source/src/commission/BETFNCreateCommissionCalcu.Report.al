@@ -4,11 +4,6 @@
 /// </summary>
 report 5079326 "BET FN Create Commission Calcu"
 {
-    // BEDAV TBL 05.11.2013 - aus NL übernommen, NL spezifische Felder weggelassen
-    // BEDAV SF 22.04.2015 - div. Anp. DeleteUnpaidCommissionLines
-    // BEDAV USC 03.02.2017 - Division durch Null verhindern (#848)
-    // beterna MTH 07.03.18 Berechnung der Zeilen am Ende
-    // beterna MTH 02.05.18 Währungsfaktor vom Beleg - nicht neu rechnen
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -139,14 +134,12 @@ report 5079326 "BET FN Create Commission Calcu"
                     CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                     NoDocumentFoundMsg: Label 'No document for commission calculation for agent "%1" found.', Comment = '%1';
                 begin
-                    // beterna MTH 07.03.18...
                     CommissionLine_LT.Reset();
                     CommissionLine_LT.SetRange("Document No.", "Commission Calculation Header"."No.");
                     if not CommissionLine_LT.IsEmpty() then begin
-                        // ...beterna MTH 07.03.18
 
                         Clear(CommissionMgt_LC);
-                        CommissionMgt_LC.RecalculationCommCalcLines("Commission Calculation Header");  // beterna MTH 07.03.18
+                        CommissionMgt_LC.RecalculationCommCalcLines("Commission Calculation Header");
                         CommissionMgt_LC.TestPayments("Commission Calculation Header");
                     end else
                         Message(NoDocumentFoundMsg, "Commission Calculation Header"."Agent No.");
@@ -161,12 +154,9 @@ report 5079326 "BET FN Create Commission Calcu"
 
                     SetRange("Agent No.", "Commission Calculation Header"."Agent No.");
                     SetRange("Commission captured", false);
-                    SetRange("Document Comm. Blocked", false);  // beterna MTH 07.03.18
-
-                    //BEDAV SF 22.04.15...
+                    SetRange("Document Comm. Blocked", false);
                     if "Commission Calculation Header"."Calculation Period" <> '' then
                         SetFilter("Posting Date", "Commission Calculation Header"."Calculation Period");
-                    //...BEDAV SF 22.04.15
 
                     Clear(DialogManagement_GC);
                     DialogManagement_GC.OpenDialog(Count(), CommissionCalculationLbl);
@@ -183,12 +173,10 @@ report 5079326 "BET FN Create Commission Calcu"
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
-                //BEDAV SF 22.04.15...
                 if "Only Paid Documents" then begin
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.DeleteUnpaidCommissionLines("Commission Calculation Header");
                 end;
-                //...BEDAV SF 22.04.15
             end;
         }
     }

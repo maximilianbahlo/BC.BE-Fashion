@@ -4,7 +4,6 @@
 /// </summary>
 table 5232717 "BET FN Picking Prpsl Ln Arch"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Picking Proposal Line Archive';
     DataClassification = CustomerContent;

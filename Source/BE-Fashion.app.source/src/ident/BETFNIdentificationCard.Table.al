@@ -4,11 +4,6 @@
 /// </summary>
 table 5079201 "BET FN Identification Card"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna DAN 28.09.17 #1011 Neu wiederhergestellt
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 09.12.2018 - Feld 53Product Group Code im zuge Upgrade auf BC130 gelöscht
     //                        - Key "Product Group Code,Item Category Code,Vendor Item No.,Vendor No.,Posting Date" gelöscht
 
     Caption = 'Ident Card';
@@ -537,7 +532,6 @@ table 5079201 "BET FN Identification Card"
             if not ItemJourn_LT.IsEmpty() then
                 Empty := false;
         end;
-        //beterna DAN 26.09.17
         /*
         if Empty then begin
           SalesLine_LT.Reset();

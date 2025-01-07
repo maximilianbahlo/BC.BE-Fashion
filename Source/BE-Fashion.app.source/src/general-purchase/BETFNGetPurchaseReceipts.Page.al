@@ -4,7 +4,6 @@
 /// </summary>
 page 5232564 "BET FN Get Purchase Receipts"
 {
-    // Fashion beterna SFI 06.07.18 Permissions TableData Purch. Rcpt. Header=rm
 
     ApplicationArea = All;
     UsageCategory = Lists;

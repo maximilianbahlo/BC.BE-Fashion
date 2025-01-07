@@ -258,7 +258,6 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         Item_LT: Record Item;
         i: Integer;
     begin
-        // beterna USC 06.04.2014 OrderTypeVariable_P auf Code80 geändert (#895)
         // Zeile für Beleg / Erw. WE Datum erstellen....
         AdviceInformationBufferMDE_PT.Reset();
         AdviceInformationBufferMDE_PT.Init();
@@ -280,14 +279,11 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         AdviceInformationBufferMDE_PT."Transport Method" := TransportMethod_P;
 
         AdviceInformationBufferMDE_PT.Validate("Item No.", ItemNo_P);
-
-        // beterna IvA CW  07.01.19 ...
         if (ItemNo_P <> '') and Item_LT.Get(ItemNo_P) then begin
             AdviceInformationBufferMDE_PT."Item Category Code" := Item_LT."Item Category Code";
             AdviceInformationBufferMDE_PT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
             AdviceInformationBufferMDE_PT.Division := Item_LT."BET FN Division";
         end;
-        // ... beterna IvA CW  07.01.19
 
         AdviceInformationBufferMDE_PT.Validate(Colour, Colour_P);
         AdviceInformationBufferMDE_PT.Quantity := OustandingQuantity_P;

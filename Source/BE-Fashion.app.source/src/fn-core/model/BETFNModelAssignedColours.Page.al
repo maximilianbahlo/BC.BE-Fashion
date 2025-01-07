@@ -127,10 +127,9 @@ page 5232578 "BET FN Model Assigned Colours"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // [fashion-documents] ...
+                    // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                    // ...[fashion-documents]
                 end;
             }
         }

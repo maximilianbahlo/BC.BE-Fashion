@@ -5,8 +5,6 @@
 table 5138676 "BET FN Model Proc Tmplt Ln"
 {
     // Fashion PK
-    // BEDAV USC 07.10.13 Felder 100..131 eingebaut für Statusanzeige in Page Model Status Matrix
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Model Procedur Template Line';
     DataClassification = CustomerContent;

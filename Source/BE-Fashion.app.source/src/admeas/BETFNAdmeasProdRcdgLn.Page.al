@@ -4,7 +4,6 @@
 /// </summary>
 page 5407796 "BET FN Admeas Prod Rcdg Ln"
 {
-    // beterna FD 25.07.17  - FieldEmphasis
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -41,7 +40,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 1"; Rec."Difference 1")
@@ -62,7 +61,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 2"; Rec."Difference 2")
@@ -83,7 +82,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 3"; Rec."Difference 3")
@@ -104,7 +103,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 4"; Rec."Difference 4")
@@ -125,7 +124,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 5"; Rec."Difference 5")
@@ -146,7 +145,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 6"; Rec."Difference 6")
@@ -167,7 +166,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 7"; Rec."Difference 7")
@@ -188,7 +187,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 8"; Rec."Difference 8")
@@ -209,7 +208,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 9"; Rec."Difference 9")
@@ -230,7 +229,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 10"; Rec."Difference 10")
@@ -251,7 +250,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 11"; Rec."Difference 11")
@@ -272,7 +271,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 12"; Rec."Difference 12")
@@ -293,7 +292,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 13"; Rec."Difference 13")
@@ -314,7 +313,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 14"; Rec."Difference 14")
@@ -335,7 +334,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 15"; Rec."Difference 15")
@@ -356,7 +355,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 16"; Rec."Difference 16")
@@ -377,7 +376,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 17"; Rec."Difference 17")
@@ -398,7 +397,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 18"; Rec."Difference 18")
@@ -419,7 +418,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 19"; Rec."Difference 19")
@@ -440,7 +439,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();  // beterna FD 25.07.17
+                        CurrPage.Update();
                     end;
                 }
                 field("Difference 20"; Rec."Difference 20")
@@ -460,7 +459,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
     trigger OnAfterGetRecord()
     begin
         ShowSize(Rec);
-        FieldEmphasis(Rec);  // beterna FD 25.07.17
+        FieldEmphasis(Rec);
     end;
 
     trigger OnOpenPage()
@@ -540,7 +539,6 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
     local procedure FieldEmphasis(BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln")
     begin
-        // beterna FD 25.07.17
         Clear(DiffSize01Style);
         Clear(DiffSize02Style);
         Clear(DiffSize03Style);

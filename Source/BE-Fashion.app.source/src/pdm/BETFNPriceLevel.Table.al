@@ -4,7 +4,6 @@
 /// </summary>
 table 5138721 "BET FN Price Level"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Price Level';
     DrillDownPageId = "BET FN Price Level";

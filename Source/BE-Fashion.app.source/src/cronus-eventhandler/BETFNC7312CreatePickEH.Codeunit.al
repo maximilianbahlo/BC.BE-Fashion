@@ -18,7 +18,6 @@ codeunit 5407755 "BET FN C7312CreatePickEH"
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin
-        // [pmde] beterna SFI 14.04.20
         //WhseActivLineFunctions_LC.OnBeforeWhseActivHeaderInsert(FirstWhseDocNo, LastWhseDocNo);
         WhseActivLineFunctions_LC.OnBeforeWhseActivHeaderInsert2(FirstWhseDocNo, LastWhseDocNo, CreatePickParameters);
     end;

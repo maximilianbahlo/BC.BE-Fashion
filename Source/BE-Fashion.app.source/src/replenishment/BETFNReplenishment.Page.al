@@ -5,7 +5,6 @@
 page 5079363 "BET FN Replenishment"
 {
     // Fashion NOS
-    // BEterna FL 10.04.18 - Verknüpfung zu dem Unlagerungsaufträgen, falscher Filter korrigiert
 
     Caption = 'Replenishment';
     PageType = Document;

@@ -4,10 +4,6 @@
 /// </summary>
 page 5079253 "BET FN Price Mgt Subpage"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 13.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV FD 18.12.15 Abschriften auf Farbebene
-    // BEDAV FD 31.01.17 Ticket #788 "Item No. 2"
 
     AutoSplitKey = true;
     Caption = 'Lines';
@@ -251,9 +247,7 @@ page 5079253 "BET FN Price Mgt Subpage"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        //BEDAV FD 18.12.15...
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        //...BEDAV FD 18.12.15
     end;
 
     var

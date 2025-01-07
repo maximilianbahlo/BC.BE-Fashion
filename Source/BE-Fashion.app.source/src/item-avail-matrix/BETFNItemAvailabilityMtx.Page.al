@@ -5,9 +5,6 @@
 /// </summary>
 page 5232545 "BET FN Item Availability Mtx"
 {
-    // BEDAV   FD  29.04.16 Colour_P Code10 -> Code35
-    // beterna ROP 12.06.18 - #1141, Field 21..Field 40
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
     //                             - "Total QuantityAttention" -> TotalQuantityAttention_G
 
     Caption = 'Item Availability Matrix';
@@ -86,12 +83,9 @@ page 5232545 "BET FN Item Availability Mtx"
                                 ColourFilter_G := ColoursAssigned_LT."Colour Code"
                             else
                                 ColourFilter_G := CopyStr(ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code", 1, MaxStrLen(ColourFilter_G));
-
-                            //FN ROP 13.06.18...
                             Text := ColourFilter_G;
                             ColourFilterGOnAfterValidate();
                             exit(true);
-                            // ...FN ROP 13.06.18
 
                         end;
                     end;
@@ -592,8 +586,6 @@ page 5232545 "BET FN Item Availability Mtx"
         Field18_OnFormat(Format(Rec."Field 18"));
         Field19_OnFormat(Format(Rec."Field 19"));
         Field20_OnFormat(Format(Rec."Field 20"));
-
-        //FN ROP 12.06.18...
         Field21_OnFormat(Format(Rec."Field 21"));
         Field22_OnFormat(Format(Rec."Field 22"));
         Field23_OnFormat(Format(Rec."Field 23"));
@@ -614,7 +606,6 @@ page 5232545 "BET FN Item Availability Mtx"
         Field38_OnFormat(Format(Rec."Field 38"));
         Field39_OnFormat(Format(Rec."Field 39"));
         Field40_OnFormat(Format(Rec."Field 40"));
-        // ...FN ROP 12.06.18
     end;
 
     trigger OnFindRecord(Which: Text): Boolean
@@ -744,8 +735,6 @@ page 5232545 "BET FN Item Availability Mtx"
         SizeCaption_G[18] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '18' + ',' + WholeSaleAvail_PT."Field 18";
         SizeCaption_G[19] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '19' + ',' + WholeSaleAvail_PT."Field 19";
         SizeCaption_G[20] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '20' + ',' + WholeSaleAvail_PT."Field 20";
-
-        //FN ROP 12.06.18...
         SizeCaption_G[21] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '21' + ',' + WholeSaleAvail_PT."Field 21";
         SizeCaption_G[22] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '22' + ',' + WholeSaleAvail_PT."Field 22";
         SizeCaption_G[23] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '23' + ',' + WholeSaleAvail_PT."Field 23";
@@ -766,7 +755,6 @@ page 5232545 "BET FN Item Availability Mtx"
         SizeCaption_G[38] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '38' + ',' + WholeSaleAvail_PT."Field 38";
         SizeCaption_G[39] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '39' + ',' + WholeSaleAvail_PT."Field 39";
         SizeCaption_G[40] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '40' + ',' + WholeSaleAvail_PT."Field 40";
-        // ...FN ROP 12.06.18
     end;
 
     procedure DeleteTempRecord()
@@ -819,7 +807,6 @@ page 5232545 "BET FN Item Availability Mtx"
 
     procedure SetColourFilter(Colour_P: Code[35])
     begin
-        //BEDAV FD 29.04.16 Colour_P Code10 -> Code35
         ColourFilter_G := Colour_P;
         SetFilter_G := true;
     end;

@@ -14,7 +14,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 21.05.2019
         // Allgemeine FN Prüfungen
         // Auftragsart (variabel)
         if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order) then begin
@@ -39,7 +38,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         IsHandled: Boolean;
         NoExplodingCombinationExistingErr: Label 'Not exploded combination tem %1 existing in sales order line %2.', Comment = '%1 %2';
     begin
-        // Fashion BEDAV USC 27.07.15
         // Prüfung auf nicht aufgelöste Kombiartikel
         CheckExistsNotExplodeCombiItems(SalesHeader_PT, IsHandled);
         if IsHandled then
@@ -73,8 +71,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         OnBeforeCheckPriceExists_FN(SalesHeader_PT, IsHandled, SkipCheckReleaseRestrictions);
         if IsHandled then
             exit;
-
-        // beterna SKe 21.05.2019 - aus COD414
         // Prüfen ob alle Verkaufszeilen einen Verkaufspreis enthalten
         if SalesHeader_PT."BET FN Created From Commission" then
             exit;
@@ -111,7 +107,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
     begin
-        // beterna SKe 21.05.2019 - aus COD414
         // WA-Zeilen aktualisieren
         if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order then
             exit;
@@ -124,10 +119,8 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         if WhseShpmtLine_LT.FindSet(true) then
             repeat
                 SalesLine_LT.Get(WhseShpmtLine_LT."Source Subtype", WhseShpmtLine_LT."Source No.", WhseShpmtLine_LT."Source Line No.");
-                // beterna CLI 30.07.19...
                 // WhseShpmtLine_LT.FillWhseShpmtLineFields_FN(WhseShpmtLine_LT,SalesLine_LT);
                 WhseShptLineFunctions_LC.FillWhseShpmtLineFields_FN(WhseShpmtLine_LT, SalesLine_LT);
-                // ...beterna CLI 30.07.19
                 WhseShpmtLine_LT.Modify();
             until WhseShpmtLine_LT.Next() = 0;
 
@@ -142,14 +135,13 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna SKe 21.05.2019
         // Status auf Sales Lines setzen (Release)
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.ModifyAll("BET FN Status", SalesHeader_PT.Status);
-        LinesWereModified_P := true;  // BEDAV DAN 18.10.16
+        LinesWereModified_P := true;
     end;
 
     /// <summary>
@@ -160,7 +152,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna SKe 21.05.2019
         // Status auf Sales Lines setzen (Reopen)
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
@@ -178,7 +169,6 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         ICPartner_LT: Record "IC Partner";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 25.06.2019
         // IC Source Company füllen
         if (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) and
                (SalesHeader_PT."Sell-to IC Partner Code" <> '') then begin
@@ -198,16 +188,13 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         PrepaymentMgt: Codeunit "Prepayment Mgt.";
         UnpostedPrepaymentAmountsErr: Label 'There are unposted prepayment amounts on the document of type %1 with the number %2.', Comment = '%1 - Document Type; %2 - Document No.';
     begin
-        // beterna SKe 08.07.2019
         // FN Prüfungen für Prepayment
-        // beterna MTH 28.08.18...
         if SalesHeader_PT."Location Code" <> '' then begin
             Location_LT.Get(SalesHeader_PT."Location Code");
             if not Location_LT."Require Shipment" then
                 if PrepaymentMgt.TestSalesPrepayment(SalesHeader_PT) then
                     Error(UnpostedPrepaymentAmountsErr, SalesHeader_PT."Document Type", SalesHeader_PT."No.");
         end;
-        // ...beterna MTH 28.08.18
     end;
 
     /// <summary>

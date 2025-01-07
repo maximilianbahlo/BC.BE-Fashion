@@ -4,7 +4,6 @@
 /// </summary>
 table 5407645 "BET FN Param Sales Ord Analy"
 {
-    // FN CLI 22.02.16 Objekt angelegt
 
     Caption = 'Param. Sales Order Analysis';
     DataClassification = CustomerContent;

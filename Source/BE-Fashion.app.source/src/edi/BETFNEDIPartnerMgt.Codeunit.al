@@ -8,7 +8,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     var
         EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
     begin
-        //BEDAV BL 10.03.2016
         if EDIPartnerSeasonConversion_LT.Get(EDIPartnerCode_P, SeasonCodeInternal_P) then
             exit(EDIPartnerSeasonConversion_LT."EDI Partner Season Code");
 
@@ -20,7 +19,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
         Item_LT: Record Item;
     begin
-        //BEDAV BL 10.03.2016
         if EDIPartnerProductGroupConv_LT.Get(EDIPartnerCode_P, EDIPartnerProductGroupConv_LT."Allocation Type"::Item, ItemNo_P) then
             exit(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
 
@@ -47,7 +45,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
         Item_LT: Record Item;
     begin
-        //BEDAV BL 10.03.2016
         if EDIPartnerItemHirarchyConv_LT.Get(EDIPartnerCode_P, EDIPartnerItemHirarchyConv_LT."Allocation Type"::Item, ItemNo_P) then
             exit(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
 
@@ -74,7 +71,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
     begin
-        //BEDAV BL 06.04.2016 (aus Huber angepasst)
 
         if not EDIPartner_LT.Get(EDIPartnerCode_P) then
             exit('');
@@ -218,7 +214,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                 CopyEDIPartnerINORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
                 CopyEDIPartnerINORDERTypes_LT.Insert();
             until EDIPartnerINORDERTypes_LT.Next() = 0;
-        // ... BEDAV BL 08.04.2016
 
         // Export Aktivitäten kopieren
 
@@ -232,7 +227,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         Location_LT: Record Location;
         Vendor_LT: Record Vendor;
     begin
-        // BEDAV CZ 10.02.16
         //Holen des EDI Partner Codes
         Clear(EdiParticipantCode_RP);
         case SourceType_P of
@@ -258,7 +252,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
     begin
-        // BEDAV CZ 10.02.16
         EDIPartner_LT.Get(EdiPartnerCode_P);
 
         case SourceType_P of
@@ -269,15 +262,15 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
             Database::"BET FN IN DESADV Header":
                 exit(EDIPartner_LT."Process Type IN DESADV" = EDIPartner_LT."Process Type IN DESADV"::Automatic);
             Database::"BET FN IN SLSRPT Header":
-                exit(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN SLSRPT"::Automatic); // beterna BL 30.07.2018  statt Process Type IN DESADV
+                exit(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN SLSRPT"::Automatic);
             Database::"BET FN IN INVRPT Header":
-                exit(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN INVRPT"::Automatic); // beterna BL 30.07.2018  statt Process Type IN DESADV
+                exit(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN INVRPT"::Automatic);
             Database::"BET FN IN REMADV Header":
                 Error('Verboten.');
             Database::"BET FN IN INVOIC Header":
                 exit(EDIPartner_LT."Process Type IN INVOIC" = EDIPartner_LT."Process Type IN INVOIC"::Automatic);
             Database::"BET FN IN ORDERS Header":
-                exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Automatic); //BEDAV BL 06.04.2016
+                exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Automatic);
         end;
     end;
 
@@ -285,7 +278,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
     begin
-        // BEDAV CZ 10.02.16
         EDIPartner_LT.Get(EdiPartnerCode_P);
 
         case SourceType_P of
@@ -296,15 +288,15 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
             Database::"BET FN IN DESADV Header":
                 exit(EDIPartner_LT."Process Type IN DESADV" = EDIPartner_LT."Process Type IN DESADV"::Blocked);
             Database::"BET FN IN SLSRPT Header":
-                exit(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN SLSRPT"::Blocked); // beterna BL 30.07.2018  statt Process Type IN DESADV
+                exit(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN SLSRPT"::Blocked);
             Database::"BET FN IN INVRPT Header":
-                exit(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN INVRPT"::Blocked); // beterna BL 30.07.2018  statt Process Type IN DESADV
+                exit(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN INVRPT"::Blocked);
             Database::"BET FN IN REMADV Header":
                 Error('Verboten.');
             Database::"BET FN IN INVOIC Header":
                 exit(EDIPartner_LT."Process Type IN INVOIC" = EDIPartner_LT."Process Type IN INVOIC"::Blocked);
             Database::"BET FN IN ORDERS Header":
-                exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Blocked); //BEDAV BL 06.04.2016
+                exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Blocked);
         end;
     end;
 
@@ -315,7 +307,6 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
         ValueNotFalseErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
-        // beterna FD 31.01.2022
         if BETFNEDIPartner."IN SLSRPT Proccesing Type" in [BETFNEDIPartner."IN SLSRPT Proccesing Type"::Shipment,
                                                         BETFNEDIPartner."IN SLSRPT Proccesing Type"::"Shipment and Invoice"]
         then begin

@@ -6,23 +6,12 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
 {
     // Fashion WHS
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // WHS BEDAV FL 14.03.16 ShowBinContentsForZone
-    // BEDAV FL 05.04.16 Fkt. SetInventoryDataOnBinContent
-    // BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    // beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeGetWhseLocation_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    // beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD 5138717 "Bin Content Functions" ausgelagert:
     //                                             - ShowBinContentsForZone_FN
     //                                             - SetInventoryDataOnBinContent_FN
-    // beterna CLI 12.08.19 Merge BC140RTM auf BC140CU2
-    // beterna KWE 26.08.2019 - OnInsert(), OnDelete(), OnRename(), Variant Code - OnValidate(),
     //                          Zone Code - OnValidate(), Item No. - OnValidate() in COD5407787 ausgelagert
     //                        - "OnBeforeCheckManualChange_FN", "OnValidateItemNoOnAfterValidateUoMCode_FN",
     //                          "OnValidateItemNoOnBeforeValidateVariantCode_FN" angelegt
-    // beterna KWE 06.01.2020 - Events aus BC15CU2 übernommen
 
     fields
     {
@@ -36,9 +25,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             var
                 WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
             begin
-                // Fashion WHS...
                 WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, FieldNo("BET FN Size Run"));
-                //...Fashion WHS
             end;
         }
         field(5232651; "BET FN Size"; Code[10])
@@ -51,9 +38,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             var
                 WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
             begin
-                // Fashion WHS...
                 WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, FieldNo("BET FN Size"));
-                //...Fashion WHS
             end;
         }
         field(5232652; "BET FN Colour"; Code[35])
@@ -66,9 +51,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             var
                 WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
             begin
-                // Fashion WHS...
                 WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, FieldNo("BET FN Colour"));
-                //...Fashion WHS
             end;
         }
         field(5232653; "BET FN Colour Description"; Text[50])

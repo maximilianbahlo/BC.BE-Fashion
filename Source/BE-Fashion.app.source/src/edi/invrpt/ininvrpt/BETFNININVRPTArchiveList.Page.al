@@ -4,8 +4,6 @@
 /// </summary>
 page 5407782 "BET FN IN INVRPT Archive List"
 {
-    // BEDAV BL 02.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN INVRPT Archives';

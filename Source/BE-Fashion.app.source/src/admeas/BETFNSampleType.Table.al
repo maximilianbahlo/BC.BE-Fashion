@@ -4,7 +4,6 @@
 /// </summary>
 table 5138718 "BET FN Sample Type"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Sample Type';
     DrillDownPageId = "BET FN Sample Type";

@@ -18,7 +18,6 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
-        // [pmde] beterna THK 07.05.20
         WHSGoodDataMgt_LC.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, TempWarehouseJournalLine, IsHandled);
     end;
 

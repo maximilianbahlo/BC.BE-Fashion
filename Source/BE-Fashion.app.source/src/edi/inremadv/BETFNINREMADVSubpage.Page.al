@@ -4,8 +4,6 @@
 /// </summary>
 page 5232587 "BET FN IN REMADV Subpage"
 {
-    // BEDAV FLB 29.03.11 Objekt angelegt
-    // BEDAV USC 27.05.13 in NAV 2013 eingebaut
 
     Caption = 'IN REMADV Subform';
     DeleteAllowed = false;

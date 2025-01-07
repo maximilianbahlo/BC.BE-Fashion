@@ -4,14 +4,9 @@
 /// </summary>
 table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
 {
-    // BEDAV   USC 13.02.13 Function SetStyle
-    // BEDAV   USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV   CLI 28.01.16 Felder hinzugefügt
     //                         14      Colour Description               Text 50
     //                         15      Vendor Colour Code               Code 35
     //                         16      Vendor Colour Description        Text 50
-    // beterna ROP 12.06.18 - #1141, Field 220..239
 
     Caption = 'Warehouse Receipt Line Matrix';
     DataCaptionFields = "Item No.";
@@ -601,7 +596,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
 
     procedure SetStyle(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"): Text
     begin
-        // BEDAV USC 13.02.13
         case WhseReceiptLineMatrix_PT."Line Type" of
             WhseReceiptLineMatrix_PT."Line Type"::Receipt:
                 exit('Favorable');           // green + bold

@@ -4,8 +4,6 @@
 /// </summary>
 page 5407521 "BET FN Item Search EAN FactBox"
 {
-    // BEDAV USC 17.07.14
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'EAN';
     PageType = ListPart;
@@ -123,7 +121,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
         if not SearchTable_PT.IsEmpty() then begin
             Rec.SetRange("Item No.", SearchTable_PT."Item No.");
             if SearchTable_PT.GetFilter("Colour Filter") <> '' then
-                Rec.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));  // BEDAV USC 16.10.15
+                Rec.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));
             if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
                 Rec.SetFilter("Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
             if SearchTable_PT.GetFilter("Size Filter") <> '' then

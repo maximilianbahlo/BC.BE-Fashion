@@ -4,9 +4,6 @@
 /// </summary>
 report 5407613 "BET FN Short Term Profit"
 {
-    // FN CLI 18.01.16 Anpassung RDLC-Layout
-    // FN CLI 19.01.16 Umstellung auf SQL-Verbindung mit ODBC
-    // FN CLI 20.01.16 Ausführungsmodus geändert
 
     ApplicationArea = All;
     UsageCategory = Administration;

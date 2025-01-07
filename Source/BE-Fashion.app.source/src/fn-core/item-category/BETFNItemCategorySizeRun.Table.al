@@ -4,7 +4,6 @@
 /// </summary>
 table 5079209 "BET FN Item Category Size Run"
 {
-    // beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Item Category Size Run';
     DataCaptionFields = "Item Category Code", "Size Run";

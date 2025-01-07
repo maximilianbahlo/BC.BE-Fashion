@@ -27,7 +27,6 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         ShipTxt: Label '&Ship';
         IsHandled: Boolean;
     begin
-        // beterna SKe 16.05.2019
         // Warenausgang buchen. Ersetzt COD5764 Whse.-Post Shipment (Yes/No)
         IsPosted_P := true;
         if WhseShptLine_PT.Find() then

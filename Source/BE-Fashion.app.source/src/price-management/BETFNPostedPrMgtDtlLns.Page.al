@@ -4,8 +4,6 @@
 /// </summary>
 page 5232626 "BET FN Posted Pr Mgt Dtl Lns"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     Caption = 'Posted Price Management Detail Lines';
     DelayedInsert = false;

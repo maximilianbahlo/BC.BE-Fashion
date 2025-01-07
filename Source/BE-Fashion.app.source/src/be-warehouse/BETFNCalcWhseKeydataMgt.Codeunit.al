@@ -17,7 +17,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
     /// <param name="PhysicalInventory_P">VAR Decimal.</param>
     procedure CalcValues(BinContent_PT: Record "Bin Content"; var NegativeWhseActLine_P: Decimal; var NegatveTransferiLine_P: Decimal; var PositiveWhseActLine_P: Decimal; var PositiveTransferiLine_P: Decimal; var PhysicalInventory_P: Decimal)
     begin
-        // beterna KWE 25.07.2019
         // aus PAG7374 übernommen
 
         // Fashion WHS...
@@ -63,7 +62,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                                      BinContent_PT."Zone Code",
                                                      BinContent_PT."Bin Code",
                                                      false);
-        // ...Fashion WHS
     end;
 
     /// <summary>

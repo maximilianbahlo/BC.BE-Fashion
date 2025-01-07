@@ -4,8 +4,6 @@
 /// </summary>
 table 5079405 "BET FN Season Colour"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna DAN 21.11.17 ValidateTableRelation in Colour Code auf ja gesetzt
 
     Caption = 'Season Colour';
     DrillDownPageId = "BET FN Season Colours";

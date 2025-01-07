@@ -4,7 +4,6 @@
 /// </summary>
 page 5079244 "BET FN Gratification Document"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     Caption = 'Gratification Document';
     DataCaptionFields = "No.", Description;

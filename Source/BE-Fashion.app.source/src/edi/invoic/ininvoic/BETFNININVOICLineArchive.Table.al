@@ -4,8 +4,6 @@
 /// </summary>
 table 5079478 "BET FN IN INVOIC Line Archive"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062
-    // beterna BL 16.03.2017 : OnDelete Trigger (#891)
 
     Caption = 'IN INVOIC Line Archive';
     DataClassification = CustomerContent;
@@ -492,6 +490,6 @@ table 5079478 "BET FN IN INVOIC Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVOIC Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVOIC Line", "Document No.", "Line No.");
     end;
 }

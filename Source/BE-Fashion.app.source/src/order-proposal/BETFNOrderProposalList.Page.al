@@ -4,7 +4,6 @@
 /// </summary>
 page 5232710 "BET FN Order Proposal List"
 {
-    // beterna MTH 17.08.18 KBS
 
     ApplicationArea = All;
     Caption = 'Order Proposals';

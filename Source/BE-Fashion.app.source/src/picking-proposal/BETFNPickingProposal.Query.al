@@ -4,7 +4,6 @@
 /// </summary>
 query 5232712 "BET FN Picking Proposal"
 {
-    // beterna MTH 26.09.18 Kundengruppe,Priorität,Verkäufer
 
 
     elements

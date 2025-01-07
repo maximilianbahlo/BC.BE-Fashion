@@ -6,8 +6,6 @@ table 5079396 "BET FN Replenishment Header"
 {
     // Fashion NOS
     // 
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 09.07.2019 #1323 Erweiterung Feld "No. Series" (Code10 > Code20)
 
     Caption = 'Replenishment Header';
     DrillDownPageId = "BET FN Replenishment List";

@@ -13,13 +13,10 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure FillFNFieldsInPostItemJnlLine(ReturnShptLine_PT: Record "Return Shipment Line"; var ItemJnlLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 21.06.2019
         //Fill fashion fields inPostItemJnlLine_PT().
         ItemJnlLine_PT."Item Category Code" := ReturnShptLine_PT."Item Category Code";
-        //ItemJnlLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         ItemJnlLine_PT."BET FN Colour" := ReturnShptLine_PT."BET FN Colour";
         ItemJnlLine_PT."BET FN Statistic Colour Code" := ReturnShptLine_PT."BET FN Statistic Colour Code";
-        // BEDAV USC 16.10.15
         ItemJnlLine_PT."BET FN Size Run" := ReturnShptLine_PT."BET FN Size Run";
         ItemJnlLine_PT."BET FN Size" := ReturnShptLine_PT."BET FN Size";
         ItemJnlLine_PT."BET FN Identification Nos Type" := ReturnShptLine_PT."BET FN Identification Nos Type";
@@ -51,7 +48,6 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
         ItemJnlLine_PT."BET FN FDim8" := ReturnShptLine_PT."BET FN FDim8";
         ItemJnlLine_PT."BET FN FDim9" := ReturnShptLine_PT."BET FN FDim9";
         ItemJnlLine_PT."BET FN FDim10" := ReturnShptLine_PT."BET FN FDim10";
-        // BEDAV TK 29.10.2015 ... Ticket 537
         ItemJnlLine_PT."BET FN VAT Bus Posting Gr Pr" := ReturnShptLine_PT."VAT Bus. Posting Group";
         ItemJnlLine_PT."BET FN VAT Prod Posting Group" := ReturnShptLine_PT."VAT Prod. Posting Group";
 

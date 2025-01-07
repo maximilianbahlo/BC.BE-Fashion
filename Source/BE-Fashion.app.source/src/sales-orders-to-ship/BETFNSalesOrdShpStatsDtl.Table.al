@@ -4,8 +4,6 @@
 /// </summary>
 table 5079414 "BET FN Sales Ord Shp Stats Dtl"
 {
-    // BEDAV USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'SalesOrdersToShipStatiDetail';
     DataClassification = CustomerContent;

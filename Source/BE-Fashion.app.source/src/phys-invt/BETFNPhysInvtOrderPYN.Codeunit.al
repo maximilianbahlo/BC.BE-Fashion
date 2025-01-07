@@ -12,10 +12,8 @@ codeunit 5079257 "BET FN Phys Invt Order-P YN"
 
         if ConfirmManagement.GetResponse(ConfirmPostQst, false) then begin
             // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
-            // BE-terna Fashion ...
             Clear(BETFNPhysInvtOrdPostFunc);
             BETFNPhysInvtOrdPostFunc.CallPhysInvtOrdPostWithSupressedCommit(PhysInvtOrderHeader);
-            // ... BE-terna Fashion
         end;
 
         Rec := PhysInvtOrderHeader;

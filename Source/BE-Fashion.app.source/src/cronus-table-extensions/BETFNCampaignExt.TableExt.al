@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5407847 "BET FN Campaign Ext" extends Campaign
 {
-    // FN beterna FD 05.09.18  - Erweiterungen aus JF/ML
     //                         - Funktionen auf Trigger und Retail Action Mgt. ausgelagert
 
     fields

@@ -4,8 +4,6 @@
 /// </summary>
 page 5407859 "BET FN Campaign Location Sched"
 {
-    // beterna FD 05.09.18  - Übernommen aus JF/ML
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "FilterString_G" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     UsageCategory = Lists;

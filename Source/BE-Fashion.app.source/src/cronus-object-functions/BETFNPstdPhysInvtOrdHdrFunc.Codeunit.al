@@ -17,7 +17,6 @@ codeunit 5138720 "BET FN PstdPhysInvtOrdHdr Func"
         PostPhysInvtOrderHeader_LT: Record "Pstd. Phys. Invt. Order Hdr";
         WMSManagement_LC: Codeunit "WMS Management";
     begin
-        // beterna CLI 31.07.19 aus TAB5879 Pstd. Phys. Invt. Order Hdr
         // copy from Whse. Shipment Header
         if PstdPhysInvtOrderHdr_PT.Find(Which_P) then begin
             PostPhysInvtOrderHeader_LT := PstdPhysInvtOrderHdr_PT;
@@ -54,7 +53,6 @@ codeunit 5138720 "BET FN PstdPhysInvtOrdHdr Func"
         NextSteps_L: Integer;
         RealSteps_L: Integer;
     begin
-        // beterna CLI 31.07.19 aus TAB5879 Pstd. Phys. Invt. Order Hdr
         // copy from Whse. Shipment Header
         RealSteps_L := 0;
         if Steps_P <> 0 then begin

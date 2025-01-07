@@ -154,7 +154,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     var
         Item: Record Item;
     begin
-        // beterna CLI 28.06.19
         // aus COD5704 Fkt. PostItem
         // FN Felder auf Item Jnl Line übertragen
         ItemJournalLine."BET FN Colour" := TransferLine."BET FN Colour";
@@ -173,8 +172,8 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN Brand" := Item."BET FN Brand";
         ItemJournalLine."BET FN VAT Bus Posting Gr Pr" := TransferLine."BET FN VAT Bus Posting Gr Pr";
         ItemJournalLine."BET FN VAT Prod Posting Group" := TransferLine."BET FN VAT Prod Posting Group";
-        ItemJournalLine."Gen. Bus. Posting Group" := TransferLine."BET FN General Bus Post Gr";  // BEDAV CZ 22.04.15
-        ItemJournalLine."BET FN Retail Consignment Type" := TransferLine."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
+        ItemJournalLine."Gen. Bus. Posting Group" := TransferLine."BET FN General Bus Post Gr";
+        ItemJournalLine."BET FN Retail Consignment Type" := TransferLine."BET FN Retail Consignment Type";
     end;
 
     /// <summary>
@@ -185,7 +184,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// <param name="TransferShipmentLine">Record "Transfer Shipment Line".</param>
     procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentLine: Record "Transfer Shipment Line")
     begin
-        // beterna CLI 28.06.19
         // aus COD5704 Fkt. CreateItemJnlLine
         // FN Felder auf Item Jnl Line übertragen
         ItemJournalLine."New Shortcut Dimension 1 Code" := TransferShipmentLine."BET FN Transit Shc Dim 1 Code";
@@ -206,18 +204,17 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
     begin
-        // beterna CLI 28.06.19
         // FN Felder auf Item Jnl Line übertragen
         // aus COD5705 Fkt. PostItemJnlLine
         ItemJournalLine."Shortcut Dimension 1 Code" := TransferReceiptLine."BET FN Transit Shc Dim 1 Code";
         ItemJournalLine."Shortcut Dimension 2 Code" := TransferReceiptLine."BET FN Transit Shc Dim 2 Code";
-        ItemJournalLine."Dimension Set ID" := TransferReceiptLine."BET FN Transit Dim Set ID"; //BEDAV FD 03.08.15
+        ItemJournalLine."Dimension Set ID" := TransferReceiptLine."BET FN Transit Dim Set ID";
         ItemJournalLine."New Shortcut Dimension 1 Code" := TransferReceiptLine."BET FN New Shortcut Dim 1 Code";
         ItemJournalLine."New Shortcut Dimension 2 Code" := TransferReceiptLine."BET FN New Shortcut Dim 2 Code";
         ItemJournalLine."New Dimension Set ID" := TransferReceiptLine."BET FN New Dim Set ID";
         ItemJournalLine."BET FN New Gross Sales Pr LCY" := TransferLine."BET FN New Gross Sales Pr LCY";
         ItemJournalLine."BET FN New Valuation Price" := ItemJournalLine."BET FN New Gross Sales Pr LCY";
-        ItemJournalLine."Gen. Bus. Posting Group" := TransferLine."BET FN General Bus Post Gr";  // BEDAV CZ 22.04.15
+        ItemJournalLine."Gen. Bus. Posting Group" := TransferLine."BET FN General Bus Post Gr";
         Item.Reset();
         if Item.Get(ItemJournalLine."Item No.") then begin
             ItemJournalLine."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
@@ -238,7 +235,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
             ItemJournalLine."BET FN Size" := ItemVariant."BET FN Size";
         end;
         ItemJournalLine."BET FN EAN Code" := TransferLine."BET FN EAN Code";
-        ItemJournalLine."BET FN Retail Consignment Type" := TransferLine."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
+        ItemJournalLine."BET FN Retail Consignment Type" := TransferLine."BET FN Retail Consignment Type";
     end;
 
     [IntegrationEvent(false, false)]

@@ -130,8 +130,6 @@ report 5079462 "BET FN Package Archive Label"
                 FormatAddress_LC.PackageArchiveShipToAddr_FN(ShipToAddr, "Package Header Archive");
 
                 CustomerNo_G := PostedWhseShipmentHeader_GT."BET FN Destination No";
-
-                //BEDAV LT 09.07.15...
                 //Customer_GT.Get(WhseShipmentHeader_GT."Destination No.");
                 case PostedWhseShipmentHeader_GT."BET FN Destination Type" of
                     PostedWhseShipmentHeader_GT."BET FN Destination Type"::Customer:
@@ -145,7 +143,6 @@ report 5079462 "BET FN Package Archive Label"
                             Name_G := CopyStr(Location_LT.Name, 1, 50);
                         end;
                 end;
-                //...BEDAV LT 09.07.15
 
                 CompanyInfo_GT.Get();
                 FormatAddr.Company(CompanyAddr_G, CompanyInfo_GT);

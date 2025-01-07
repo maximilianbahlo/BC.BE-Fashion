@@ -4,15 +4,7 @@
 /// </summary>
 table 5079328 "BET FN Commission Calcu Ln"
 {
-    // BEDAV MTH 06.06.14 - Feld "Attached to Sum Line No."
-    // BEDAV USC 19.03.15 - Ergänzung in Fkt. UpdateSumLine
-    // BEDAV USC 15.10.15 - Anpassungen an neues Farbdatenmodell
-    // beterna BL 29.08.2017 - Feld "Applies to Document No." Code10->Code20
-    // beterna MTH 07.03.18 - SetNoUpdateSumLine
     //                      - div. Optimierungen
-    // beterna USC 13.03.2018 - #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna MTH 02.05.18 Runden der Beträge
-    // beterna MTH 24.10.18 Berechnung Basisbetrag, wenn keine Abweichende Belegwährung
 
     Caption = 'Commission Cslculation Line';
     DrillDownPageId = "BET FN Commission Calcu Lns";
@@ -84,8 +76,6 @@ table 5079328 "BET FN Commission Calcu Ln"
             begin
                 TestCommissionHeader("Document No.");
                 TestField("Cash Discount Regarded", false);
-
-                // beterna MTH 02.05.18...
                 Currency_LT.InitRoundingPrecision();
                 "Commission (LCY)" := Round(("Base Amount (LCY)" / 100) * "Commission %", Currency_LT."Amount Rounding Precision");
 
@@ -97,7 +87,6 @@ table 5079328 "BET FN Commission Calcu Ln"
                 "Commission (Document)" := Round(("Base Amount" / 100) * "Commission %", Currency_LT."Amount Rounding Precision");
                 //"Commission (LCY)" := ("Base Amount (LCY)" / 100) * "Commission %";
                 //"Commission (Document)" := ("Base Amount" / 100) * "Commission %";
-                // ...beterna MTH 02.05.18
 
                 CommissionHeader_LT.Get("Document No.");
                 if (CommissionHeader_LT."Currency Code (Agent)" <> '') then begin
@@ -300,8 +289,6 @@ table 5079328 "BET FN Commission Calcu Ln"
             var
                 Currency_LT: Record Currency;
             begin
-
-                // beterna MTH 24.10.18...
                 if "Currency Code (Document)" <> '' then begin
                     Currency_LT.Get("Currency Code (Document)");
                     Currency_LT.TestField("Amount Rounding Precision");
@@ -315,7 +302,6 @@ table 5079328 "BET FN Commission Calcu Ln"
                 "Base Amount" := Round("Base Amount", Currency_LT."Amount Rounding Precision");
 
                 // statt:
-                // // beterna MTH 02.05.18...
                 // if "Currency Code (Document)" <> '' then begin
                 //  Currency_LT.Get("Currency Code (Document)");
                 //  Currency_LT.TestField("Amount Rounding Precision");
@@ -328,8 +314,6 @@ table 5079328 "BET FN Commission Calcu Ln"
                 // Currency_LT.InitRoundingPrecision();
                 // "Base Amount (LCY)" := Round("Base Amount" / "Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
                 // //"Base Amount (LCY)" := "Base Amount" / "Currency Factor (Document)";
-                // // ...beterna MTH 02.05.18
-                // ...beterna MTH 24.10.18
 
                 Validate("Commission %");
             end;
@@ -343,25 +327,19 @@ table 5079328 "BET FN Commission Calcu Ln"
             var
                 Currency_LT: Record Currency;
             begin
-
-                // beterna MTH 02.05.18...
                 Currency_LT.InitRoundingPrecision();
                 "Base Amount (LCY)" := Round("Base Amount (LCY)", Currency_LT."Amount Rounding Precision");
                 if "Currency Code (Document)" <> '' then begin
                     Currency_LT.Get("Currency Code (Document)");
                     Currency_LT.TestField("Amount Rounding Precision");
-
-                    // beterna MTH 24.10.18...
                     "Base Amount" := Round("Base Amount (LCY)" * "Currency Factor (Document)", Currency_LT."Amount Rounding Precision");
                 end else
                     "Base Amount" := Round("Base Amount (LCY)", Currency_LT."Amount Rounding Precision");
                 // statt:
                 // end;
                 // "Base Amount" := Round("Base Amount (LCY)" * "Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
-                // ...beterna MTH 24.10.18
 
                 //"Base Amount" := "Base Amount (LCY)" * "Currency Factor (Document)";
-                // ...beterna MTH 02.05.18
 
                 Validate("Commission %");
             end;
@@ -720,7 +698,6 @@ table 5079328 "BET FN Commission Calcu Ln"
     /// <param name="NoUpdateSumLine_P">Boolean.</param>
     procedure SetNoUpdateSumLine(NoUpdateSumLine_P: Boolean)
     begin
-        // beterna MTH 07.03.18
         NoUpdateSumLine_G := NoUpdateSumLine_P;
     end;
 }

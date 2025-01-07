@@ -1,6 +1,6 @@
 /// <summary>
 /// [phys-invt]
-/// Replaces cronus codeunit 5885 "Phys. Invt. Order-Post + Print"
+/// Replaces cronus code unit 5885 "Phys. Invt. Order-Post + Print"
 /// - SetSuppressCommit(true)
 /// - Commit after posting/before printing
 /// </summary>
@@ -19,16 +19,11 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
             exit;
 
         // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
-        // BE-terna Fashion ...
         Clear(BETFNPhysInvtOrdPostFunc);
         BETFNPhysInvtOrdPostFunc.CallPhysInvtOrdPostWithSupressedCommit(PhysInvtOrderHeader);
-        // ... BE-terna Fashion
 
         OnAfterPostPhysInvtOrder(PhysInvtOrderHeader);
-
-        // BE-terna Fashion ... TK 16.10.2016 FN-Ticket 559
         Commit();
-        // ... BE-terna Fashion
 
         PstdPhysInvtOrderHdr.Init();
         PstdPhysInvtOrderHdr."No." := PhysInvtOrderHeader."Last Posting No.";

@@ -199,7 +199,6 @@ page 5138687 "BET FN Model Procedure Card"
 
                 trigger OnAction()
                 begin
-                    // BEDAV USC 30.06.11
                     Rec.OpenDocument(Rec);
                 end;
             }

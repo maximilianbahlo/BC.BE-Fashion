@@ -4,13 +4,9 @@
 /// </summary>
 tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Line"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 02.08.19 Code-Isolierung: FN-Funktionen in COD5138727 "Prod. Order Line Functions" ausgelagert:
     //                                                 - GetVariant_FN
     //                                                 - CheckChangeOK_FN
     //                                                 - GetEANValues_FN
-    // beterna KWE 16.08.2019 - Quantity - OnValidate(), Variant Code - OnValidate() in COD5407652 ausgelagert
-    // beterna KWE 19.08.2019 - Item No. - OnValidate() in COD5407652 ausgelagert
 
     fields
     {

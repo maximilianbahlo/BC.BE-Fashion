@@ -12,11 +12,10 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsInSalesLine2ReceiptLine(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", SalesLine_PT."No.");
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Variant Code", SalesLine_PT."Variant Code");
         WhseReceiptLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
-        WhseReceiptLine_PT."BET FN Retail Consignment Type" := SalesLine_PT."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
+        WhseReceiptLine_PT."BET FN Retail Consignment Type" := SalesLine_PT."BET FN Retail Consignment Type";
     end;
 
     /// <summary>
@@ -26,11 +25,9 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure FillFNFieldsInPurchLine2Receipt(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
     begin
-        // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", PurchLine_PT."No.");
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Variant Code", PurchLine_PT."Variant Code");
         WhseReceiptLine_PT."BET FN EAN Code" := PurchLine_PT."BET FN EAN Code";
-        //beterna MTH 15.02.17...
         WhseReceiptLine_PT."BET FN Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
         WhseReceiptLine_PT."BET FN Vendor Colour Desc" := PurchLine_PT."BET FN Vendor Colour Desc";
 
@@ -43,7 +40,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure FillFNFieldsInPurchLine2ReceiptLine(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchaseLine_PT: Record "Purchase Line")
     begin
-        // beterna CLI 24.07.19 aus COD5750 Fkt. PurchLine2ReceiptLine
         FillWhseRcptLineFields_FN(WarehouseReceiptLine_PT, PurchaseLine_PT);
     end;
 
@@ -54,11 +50,10 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     /// <param name="TransLine_PT">Record "Transfer Line".</param>
     procedure FillFNFieldsInTransLine2Receipt(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; TransLine_PT: Record "Transfer Line")
     begin
-        // beterna CLI 25.07.19 aus COD5750 Fkt. TransLine2ReceiptLine
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", TransLine_PT."Item No.");
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Variant Code", TransLine_PT."Variant Code");
         WhseReceiptLine_PT."BET FN EAN Code" := TransLine_PT."BET FN EAN Code";
-        WhseReceiptLine_PT."BET FN Retail Consignment Type" := TransLine_PT."BET FN Retail Consignment Type";    // BEDAV CZ 12.02.16
+        WhseReceiptLine_PT."BET FN Retail Consignment Type" := TransLine_PT."BET FN Retail Consignment Type";
     end;
 
     /// <summary>
@@ -71,7 +66,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Variant Code - OnValidate().
         if (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Variant Code")) and (WarehouseReceiptLine_PT."Variant Code" <> xWarehouseReceiptLine_PT."Variant Code") then
             WarehouseReceiptLine_PT.TestField(WarehouseReceiptLine_PT."Source No.", '');
@@ -101,7 +95,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         Item_LT: Record Item;
         WhseRcptHeader_LT: Record "Warehouse Receipt Header";
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Item No. - OnValidate().
         if (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Item No.")) and (WarehouseReceiptLine_PT."Item No." <> xWarehouseReceiptLine_PT."Item No.") then
             WarehouseReceiptLine_PT.TestField(WarehouseReceiptLine_PT."Source No.", '');
@@ -145,7 +138,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         IsHandled: Boolean;
         IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
 
         CheckQuantities_FN(WarehouseReceiptLine_PT);
@@ -161,14 +153,12 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                             WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
                             if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
                                 if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then begin
-                                    // beterna CLI 09.08.19...
                                     // OverShipAllowed_G :=true;
                                     WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
                                     WarehouseReceiptHeader_LT.Modify();
                                 end else
                                     Error('');  // this is necessary here since no error here would result in an endless loop
                         end else begin
-                            // beterna CLI 09.08.19...
                             // if (not OverShipAllowed_G) and (CurrFieldNo = FieldNo("Qty. to Receive")) then
                             WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
                             if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then begin
@@ -176,18 +166,14 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                                 if IsHandled then
                                     exit;
                                 if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then
-                                    // beterna CLI 09.08.19...
                                     // OverShipAllowed_G :=true;
                                     WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
 
                                 WarehouseReceiptHeader_LT.Modify();
                             end;
-                            // ...beterna CLI 09.08.19
-                            // beterna CLI 09.08.19...
                             // if OverShipAllowed_G then begin
 
                             if WarehouseReceiptHeader_LT."BET FN Allowance Overship" then begin
-                                // ...beterna CLI 09.08.19
 
                                 IsHandled := false;
                                 OnBeforeOvershipPurchaseOrderLine(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, CurrFieldNo_P, IsHandled);
@@ -222,7 +208,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
 
         UpdateAmount_FN(WarehouseReceiptLine_PT);
@@ -238,7 +223,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         UOMMgt_LC: Codeunit "Unit of Measure Management";
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" CalcBaseQty().
 
         WarehouseReceiptLine_LT.TestField(WarehouseReceiptLine_LT."Qty. per Unit of Measure");
@@ -253,7 +237,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         Variant_LT: Record "Item Variant";
     begin
-        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         Variant_LT.Reset();
         if (WhsReceiptLine_PT."BET FN Colour" = '') or (WhsReceiptLine_PT."BET FN Size Run" = '') or (WhsReceiptLine_PT."BET FN Size" = '') then begin
             if WhsReceiptLine_PT."Variant Code" <> '' then
@@ -289,8 +272,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
         if IsHandled then
             exit;
-
-        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         if (WarehouseReceiptLine_PT."Source Type" = 39) and (WarehouseReceiptLine_PT."Source Subtype" = 1) then begin
             Clear(PurchLine_LT);
 
@@ -307,7 +288,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
             end;
 
             PurchLine_LT.Get(WarehouseReceiptLine_PT."Source Subtype", WarehouseReceiptLine_PT."Source No.", WarehouseReceiptLine_PT."Source Line No.");
-            // beterna CLI 08.08.19...
             // PurchLine_LT.NonPriceActualization_FN(true);
             // PurchLine_LT.WareHouseAllowOvership_FN(true);
             // PurchLine_LT.WareHouseAllowChangeQty_FN(true);
@@ -318,7 +298,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
             PurchaseLineFlags_LC.SetFashNoPriceActualizing(true);
             PurchaseLineFlags_LC.SetWhseAllowOvership(true);
             PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-            // ...beterna CLI 08.08.19
 
             PurchLine_LT.Validate(PurchLine_LT."Qty. to Receive", WarehouseReceiptLine_PT."Qty. to Receive");
 
@@ -348,12 +327,10 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         SizesAss_LT: Record "BET FN Sizes Assigned";
     begin
-        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         WhseRcptLine_PT."BET FN Direct Unit Cost" := PurchLine_PT."Direct Unit Cost";
         WhseRcptLine_PT."BET FN Line Discount Pctg" := PurchLine_PT."Line Discount %";
 
         if PurchLine_PT.Quantity <> 0 then begin
-            // beterna GVO 11.04.19...
             WhseRcptLine_PT."BET FN Amount" := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
             WhseRcptLine_PT."BET FN Amount LCY" := Round(PurchLine_PT."BET FN Amount LCY" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
             WhseRcptLine_PT."BET FN Amount Quantity To Rc" := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
@@ -367,21 +344,17 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
             //                                              WhseRcptLine_PT."Qty. to Receive";
             //  WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
             //                                                   WhseRcptLine_PT."Qty. to Receive";
-            // ...beterna GVO 11.04.19
         end;
 
         WhseRcptLine_PT."BET FN Currency Code" := PurchLine_PT."Currency Code";
 
         WhseRcptLine_PT."BET FN Order No" := PurchLine_PT."Document No.";
         WhseRcptLine_PT."BET FN Order Line No" := PurchLine_PT."Line No.";
-
-        // BEDAV LT 11.08.15...
         if WhseRcptLine_PT."BET FN Size" <> '' then begin
             SizesAss_LT.Reset();
             SizesAss_LT.Get(WhseRcptLine_PT."BET FN Size Run", WhseRcptLine_PT."BET FN Size");
             WhseRcptLine_PT."BET FN Size Sequence" := SizesAss_LT.Sequence;
         end;
-        // ...BEDAV LT 11.08.15
     end;
 
     /// <summary>
@@ -396,7 +369,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         DocNo_L: Code[20];
         TmpBuffer_L: Decimal;
     begin
-        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         if WhsRecLine_PT."BET FN Direct Unit Cost" <> 0 then begin
             TmpBuffer_L := WhsRecLine_PT."BET FN Direct Unit Cost"
                            - Round(WhsRecLine_PT."BET FN Line Discount Pctg" * WhsRecLine_PT."BET FN Direct Unit Cost" / 100);
@@ -447,7 +419,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         if WhsRecLine_PT."Item No." = '' then
             exit;
 
@@ -476,7 +447,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         CannotBeLargerThanErr: Label '%1 cannot be larger than %2.', Comment = '%1 %2';
     begin
-        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         if WhseReceiptLine_PT."BET FN Quantity To Rc Part QM" > WhseReceiptLine_PT."Qty. to Receive" then
             Error(CannotBeLargerThanErr, WhseReceiptLine_PT.FieldCaption("BET FN Quantity To Rc Part QM"),
                             WhseReceiptLine_PT.FieldCaption("Qty. to Receive"));
@@ -490,7 +460,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     /// <param name="WhseReceiptLine_PT">VAR Record "Warehouse Receipt Line".</param>
     procedure ClearQtyToRecPartQM(var WhseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
-        // beterna SKe 22.04.2020
         WhseReceiptLine_PT."BET FN Quantity To Rc Part QM" := 0;
     end;
 

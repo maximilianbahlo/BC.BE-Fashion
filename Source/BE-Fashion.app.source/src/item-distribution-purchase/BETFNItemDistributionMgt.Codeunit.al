@@ -21,9 +21,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         xNo_L: Code[20];
         xColour_L: Code[35];
     begin
-        // BEDAV USC 03.11.15 xColour_L Code 10=>Code35
-        PurchHead_PT.TestField("Document Type", PurchHead_PT."Document Type"::Order);    // BEDAV MTH 13.07.15
-        PurchHead_PT.TestField(Status, PurchHead_PT.Status::Released);    // BEDAV MTH 13.07.15
+        PurchHead_PT.TestField("Document Type", PurchHead_PT."Document Type"::Order);
+        PurchHead_PT.TestField(Status, PurchHead_PT.Status::Released);
 
         Clear(xNo_L);
         Clear(xLocation_L);
@@ -36,12 +35,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         PurchLine_LT.SetRange("Document No.", PurchHead_PT."No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetFilter("No.", '<>%1', '');
-
-        //BEDAV FG 30.06.15...Verteilkopf je Artikel-Farbe-Größengang-Lagerort, deshalb hier entsprechend vorfiltern
         PurchLine_LT.SetFilter("BET FN Size Run", '<>%1', '');
         PurchLine_LT.SetFilter("BET FN Colour", '<>%1', '');
         PurchLine_LT.SetFilter("Location Code", '<>%1', '');
-        //...BEDAV FG 30.06.15
 
         if PurchLine_LT.FindSet() then
             repeat
@@ -62,8 +58,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         DistribHead_LT."Allocation Type" := DistribHead_LT."Allocation Type"::Purchase;
                         DistribHead_LT."No." := NoSeries.GetNextNo(FashionSetup_LT.Distributions, WorkDate(), true);
                         DistribHead_LT."Source Document No." := PurchHead_PT."No.";
-
-                        //BEDAV FG 30.06.15...Validierung der Felder, um Existenz der Daten zu sichern
                         DistribHead_LT.Validate("Item No.", PurchLine_LT."No.");
                         DistribHead_LT.Validate("Size Run", PurchLine_LT."BET FN Size Run");
                         DistribHead_LT.Validate(Colour, PurchLine_LT."BET FN Colour");
@@ -72,7 +66,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         //DistribHead_LT."Size Run" := PurchLine_LT."Size Run";
                         //DistribHead_LT.Colour := PurchLine_LT.Colour;
                         //DistribHead_LT."Distribute from Location Code" := PurchLine_LT."Location Code";
-                        //...BEDAV FG 30.06.15
 
                         DistribHead_LT.Description := PurchHead_PT."Posting Description";
                         DistribHead_LT."Purchaser Code" := PurchHead_PT."Purchaser Code";
@@ -104,9 +97,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         xNo_L: Code[20];
         xColour_L: Code[35];
     begin
-        // BEDAV MTH 01.07.15
         // neu erstellt
-        // BEDAV USC 03.11.15 xColour_L Code10=>Code35
 
         Clear(xNo_L);
         Clear(xLocation_L);
@@ -176,7 +167,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         LocationsInRankingAreNotActiveErr: Label '%2 Location(s) in Ranking %1 are not active.', Comment = '%1 %2';
         IsHandled: Boolean;
     begin
-        // BEDAV MTH 01.07.15 Neu erstellt - Zusammenführung der einzelnen Alt-Funktionen
         // Altfunktionen: CreateOrderLines_OLD | CreateInventoryLine_OLD
         IsHandled := false;
         OnBeforeCreateDistrLines(DistributionHeader_PT, IsHandled);
@@ -338,7 +328,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         i_L: Integer;
         TmpQty_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Re-Desin
         // Altfunktion -> CalculateDistribLine%_OLD
 
         if DistributionHeader_PT."Distribute %" = 0 then
@@ -417,7 +406,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         QtyTxt_L: Text;
         Size_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CalculateQtyProposal_OLD
 
         if DistributionLine_PT."Numbers Of Qty. Proposal" < 0 then
@@ -550,7 +538,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         NotEnoughInventoryErr: Label 'Not enough inventory.';
         TempQtyTxt_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CalculateRest_OLD
 
         RestLine_LT.Reset();
@@ -683,7 +670,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         QuantityMustBeMoreThanZeroErr: Label 'Remaining Quantity must be >= 0.';
         TmpQty_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CalculateRestLine_OLD
 
         DistribHead_LT.Get(OldLine_PT."Allocation Type", OldLine_PT."Distribution No.");
@@ -762,7 +748,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         i: Integer;
         RestQtyTxt_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Neugestalltung -> Altfunktion: DistributeQty_OLD
 
         DistributionHeader_PT.TestField("Distribution Option", DistributionHeader_PT."Distribution Option"::Ranking);
 
@@ -866,7 +851,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         RestText_L: Text[30];
         Size_L: Text[30];
     begin
-        // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> AdjustOrderQuantity_OLD
 
         DistributionHeader_PT.TestField(Stored, false);
@@ -1005,7 +989,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         FieldRef_LFR: FieldRef;
         NEWFieldRef_LFR: FieldRef;
     begin
-        // BEDAV MTH 01.07.15 Neu erstellt
 
         DistributionLinePurchase_LT.Reset();
         DistributionLinePurchase_LT.SetRange("Allocation Type", ShopClassPropLine_PT."Allocation Type");
@@ -1104,7 +1087,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
     begin
-        // beterna KWE 24.07.2019
         CreateDistribHeaderFromPstdWhseReceipt(PostedWhseReceiptHeader_PT);
 
         Commit();
@@ -1268,7 +1250,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     until Field_LT.Next() = 0;
                 end;
 
-            DistributionHeader_PT."Allocation Type"::Receipt:  // beterna USC 19.04.2017
+            DistributionHeader_PT."Allocation Type"::Receipt:
                 begin
                     PstdWhseRcptLine_LT.Reset();
                     PstdWhseRcptLine_LT.SetRange("No.", DistributionHeader_PT."Source Document No.");
@@ -1459,7 +1441,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         Size_L: Text;
         SizeLot_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Neu erstellt
 
         if LotCode_P = '' then
             exit;
@@ -1586,7 +1567,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         BranchQtyTxt_L: Text;
         RestQtyTxt_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Re-Design
         // Altfunktion: Distribute1PieceByRanking_OLD
 
         if not (DistributionHeader_PT."Distribution Option" in [DistributionHeader_PT."Distribution Option"::Ranking,
@@ -1675,11 +1655,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             BranchLine_LT.Modify();
 
                             CalculateBranchLineLotQty(BranchLine_LT);
-                            // BEDAV MTH 01.07.15 ...
                             // ausk.
                             // BranchLine_LT := NewDistribLine_LT;
                             // BranchLine_LT.Modify();
-                            // BEDAV MTH 01.07.15
 
                             RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - 1;
                             RestLine_LT.Modify();
@@ -1812,12 +1790,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             BranchLine_LT.Modify();
 
                             CalculateBranchLineLotQty(BranchLine_LT);
-
-                            // BEDAV MTH 01.07.15 ...
                             // ausk.
                             // BranchLine_LT := NewDistribLine_LT;
                             // BranchLine_LT.Modify();
-                            // ... BEDAV MTH 01.07.15
 
                             RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - VM_L;
                             RestLine_LT.Modify();
@@ -1843,7 +1818,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         i: Integer;
         QtyTxt_L: Text;
     begin
-        // BEDAV MTH 01.07.15 Re-Desin
         // ToChange_P entfernt
         // BranchLine_PT auf Var = true umgestellt -> NewDistribLine_LT nicht verwenden
         // Altfunktion -> CalculateBranchLineLotQty_OLD
@@ -1923,12 +1897,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         NothingToPostErr: Label 'Nothing to post.';
         Qty_L: Text[30];
     begin
-        // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CreateSingleOrder_OLD
 
         // Speichern Verteilung
-
-        // BEDAV MTH 01.07.15 ...
         // aus Page in Fkt. verschoben
         if not (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) then
             Error(DistributionTypeHasToBePurchaseErr);
@@ -1974,7 +1945,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         if not ConfirmManagement.GetResponse(InputFinishedQst, false) then
             exit;
-        // ... BEDAV MTH 01.07.15
 
         // EinzelOrder Errichten
         DistribLinePurch_LT.Reset();
@@ -2057,7 +2027,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeader_PT.Stored := true;
         DistributionHeader_PT.Modify();
 
-        StoreDistributionEntry(DistributionHeader_PT);  //BEDAV DAN #786 14.12.16
+        StoreDistributionEntry(DistributionHeader_PT);
 
         Message(DistributionWasStoredMsg);
     end;
@@ -2075,12 +2045,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         QtyTxt_L: Text;
         Size_L: Text;
     begin
-
-        // BEDAV MTH 01.07.15 ...
         DistributionHeader_PT.TestField(Stored, false);
         if DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase then
             DistributionHeader_PT.FieldError("Allocation Type");
-        // ... BEDAV MTH 01.07.15
 
         Clear(SizeArray_L);
 
@@ -2128,8 +2095,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             OrderNo_L := CreateTransferOrder(DistributionLine_LT, SizeArray_L[i], Qty_L);
 
                 end;
-
-                // BEDAV MTH 01.07.15 ...
                 if OrderNo_L <> '' then begin
                     DistributionLine_LT."Transfer Order Created" := true;
                     DistributionLine_LT."Document No." := OrderNo_L;
@@ -2137,14 +2102,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 DistributionLine_LT.Stored := true;
                 DistributionLine_LT.Modify();
-            // ... BEDAV MTH 01.07.15
 
             until DistributionLine_LT.Next() = 0;
-
-        // BEDAV MTH 01.07.15 ...
         DistributionHeader_PT.Stored := true;
         DistributionHeader_PT.Modify();
-        // ... BEDAV MTH 01.07.15
     end;
 
     local procedure CreatePurchaseOrder(UsedSize_P: Code[10]; DistribQty_P: Code[10]; DistribLineSize_PT: Record "BET FN Distribution Line Purch"; SourcePurchHead_PT: Record "Purchase Header"; DistribLinePurch_PT: Record "BET FN Distribution Line Purch"; DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"): Code[20]
@@ -2159,7 +2120,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         LineNo_L: Integer;
         IsHandled: Boolean;
     begin
-        SourcePurchHead_PT.TestField(Status, SourcePurchHead_PT.Status::Released); //BEDAV TK 24.08.2015
+        SourcePurchHead_PT.TestField(Status, SourcePurchHead_PT.Status::Released);
 
         // Mengenzeilen einfügen
         Clear(QtyToDistribute_L);
@@ -2268,7 +2229,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 ReleasePurchaseDocument_LC.Run(SourcePurchHead_PT);
         end;
 
-        exit(NEWPurchaseHeader_LT."No.");    // BEDAV MTH 01.07.15
+        exit(NEWPurchaseHeader_LT."No.");
     end;
 
     local procedure LinesWithQuantitiesExist(var PurchaseHeader: Record "Purchase Header"): Boolean
@@ -2352,7 +2313,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         TransferLine_LT."Description 2" := DistributionLine_PT."Distribution No.";
         TransferLine_LT.Insert();
 
-        exit(TransferHeader_LT."No.");    // BEDAV MTH 01.07.15
+        exit(TransferHeader_LT."No.");
     end;
 
     local procedure StoreDistributionEntry(DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch")
@@ -2425,7 +2386,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         InititalDistribution_L: Boolean;
         Qty_L: Decimal;
     begin
-        //BEDAV DAN #786 14.12.16 Erstelle Verteilerposten
         if not Evaluate(Qty_L, QtyToDistribute_P) then
             Qty_L := 0;
 
@@ -2571,7 +2531,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         CreateICSalesOrdersQst: Label 'Create IC-sales orders for distribution header %1?', Comment = '%1';
         QtyTxt_L: Text[30];
     begin
-        // BEDAV MTH 01.07.15 neu erstellt
 
         DistributionHeader_PT.TestField(Stored, false);
 
@@ -2613,10 +2572,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 // im Projekt zu klären - evtl. Standard erweitern
                 // SalesHeader_LT.Validate("Sell-to Customer No.",);
                 // SalesHeader_LT.Validate("Order Type (variable)",);
-
-                // ...
                 // evtl. andere IC-Felder
-                // ...
 
                 SalesHeader_LT.Validate("Location Code", DistributionHeader_PT."Distribute from Location Code");
                 SalesHeader_LT.Validate("Shipment Date", WorkDate());
@@ -2685,7 +2641,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeaderPurchase_LT: Record "BET FN Distribution Hdr Purch";
         PurchaseOrderCannotBeReopenedErr: Label 'Item Distribution existing for purchase order ''%1'' %2. Purchase order cannot be reopened.', Comment = '%1 %2';
     begin
-        // Fashion BEDAV MTH 13.07.15
         // Prüfen, ob Einkaufsverteiler existiert bei Reopen
         if PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order then
             exit;

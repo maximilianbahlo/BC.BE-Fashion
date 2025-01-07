@@ -35,8 +35,6 @@ pageextension 5407735 "BET FN Pstd Phys Invt Rec Ext" extends "Posted Phys. Invt
     var
         PstdPhysInvtRecHdrFc_LC: Codeunit "BET FN PstdPhysInvtRecHdr Func";
     begin
-        // beterna CLI 31.07.19...
         PstdPhysInvtRecHdrFc_LC.ErrorIfUserIsNotWhseEmployee_FN();
-        // ..beterna CLI 31.07.19
     end;
 }

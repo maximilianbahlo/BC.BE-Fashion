@@ -4,7 +4,6 @@
 /// </summary>
 table 5079388 "BET FN Sales Zone"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Sales Zone';
     DrillDownPageId = "BET FN Sales Zone";

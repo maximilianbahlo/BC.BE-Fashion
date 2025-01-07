@@ -28,7 +28,6 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
         ShipShipAndCreateInvoiceLbl: Label '&Ship,,Ship and &Create Invoice';
         IsHandled: Boolean;
     begin
-        // beterna SKe 16.05.2019
         // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print
         IsPosted_P := true;
         if WhseShptLine_PT.Find() then

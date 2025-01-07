@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079437 "BET FN Sales Posting Functions"
 {
-    // beterna SKe 15.04.2019 - erstellt (#11605).
-    // beterna SKe 15.04.2019 - UpdateShippedNotInvoicedOnSalesShptHeader().
-    // beterna SKe 24.04.2019 - FillFNFieldsInPostItemJnlLine_FN(), FillFNFieldsInInsertPurchRcptLine_FN(), InsertPurchRcptHeader().
     //                        - FillFNFieldsInInsertReturnReceiptLine_FN(), SetSuppressCommit_FN(), FillFNFieldsInInsertShipmentLine_FN()
-    // beterna SKe 29.04.2019 - iveSalesDocumentOnDelete().
-    // beterna CLI 14.05.2019 - FN-Ticket #1312 in Fkt. "BeforeInsertInvLineFromSalesLine_FN" eingearbeitet
-    // beterna KWE 26.07.2019 - CheckBeforeSalesPost_FN() SalesHeaderFunctions verwendet
 
     Permissions =
                     tabledata "Sales Shipment Header" = rm,
@@ -26,7 +20,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         SalesPost: Codeunit "Sales-Post";
     begin
-        // beterna SKe 24.04.2019
         // Buchung CU 80 ohne COMMIT.
         // is now done automatically by an event subcriber of C80
         SalesPost.Run(SalesHeader);
@@ -51,7 +44,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         FashionSetup: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 15.04.2019 aus CU 80
         // Leere Zeilen abfiltern im Verkauf
         // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
         //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
@@ -76,7 +68,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         SalesLine: Record "Sales Line";
     begin
-        // beterna SKe 15.04.2019 aus CU 80
         // Prüft, ob Textzeile im Beleg enthalten ist
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
@@ -92,7 +83,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure BeforeInsertShptHeaderFromSalesHeader_FN(var SalesShptHeader: Record "Sales Shipment Header"; SalesHeader: Record "Sales Header")
     begin
-        // beterna USC 01.02.2018
         SalesShptHeader."BET FN Invoice Discount Calcu" := SalesHeader."Invoice Discount Calculation";
         SalesShptHeader."BET FN Invoice Discount Value" := SalesHeader."Invoice Discount Value";
 
@@ -107,17 +97,14 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="SalesLine">Record "Sales Line".</param>
     procedure FillFNFieldsInPostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     begin
-        // beterna SKe 24.04.2019
         //Fill fashion fields inPostItemJnlLine(). Ausgelagert aus CU80: statt "QtyToBeInvoiced" mit -"Invoiced Quantity".
         if ItemJournalLine."Invoiced Quantity" <> 0 then begin
             ItemJournalLine."BET FN Real Gs Sales Pr LCY" := SalesLine."BET FN Real Gs Sales Pr LCY";
 
             if ItemJournalLine."Invoiced Quantity" > 0 then
                 ItemJournalLine."BET FN Discount Amount Gs LCY" := SalesLine."BET FN Discount Amount Gs LCY" / SalesLine.Quantity * ItemJournalLine."Invoiced Quantity"
-            // BEDAV FD 03.08.15
             else
                 ItemJournalLine."BET FN Discount Amount Gs LCY" := -(SalesLine."BET FN Discount Amount Gs LCY" / SalesLine.Quantity * ItemJournalLine."Invoiced Quantity");
-            // BEDAV FD 03.08.15;
         end;
     end;
 
@@ -129,7 +116,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="PurchRcptLine">VAR Record "Purch. Rcpt. Line".</param>
     procedure FillFNFieldsInInsertPurchRcptLine_FN(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchOrderLine: Record "Purchase Line"; var PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
-        // beterna SKe 24.04.2019
         //Fill fashion fields inInsertPurchRcptLine().
         if PurchRcptLine.Quantity <> 0 then
             PurchRcptLine."Item Charge Base Amount" := Round(PurchOrderLine."Line Amount" / PurchOrderLine.Quantity * PurchRcptLine.Quantity);
@@ -145,7 +131,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="PurchRcptHeader">VAR Record "Purch. Rcpt. Header".</param>
     procedure FillFNFieldsInInsertPurchRcptHeader_FN(PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; var PurchRcptHeader: Record "Purch. Rcpt. Header")
     begin
-        // beterna SKe 24.04.2019
         //Fill fashion fields inInsertPurchRcptHeader().
         PurchRcptHeader."BET FN Received Not Invoiced" := true;
     end;
@@ -158,7 +143,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="SalesLine">Record "Sales Line".</param>
     procedure FillFNFieldsInInsertReturnReceiptLine_FN(var ReturnRcptLine: Record "Return Receipt Line"; ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line")
     begin
-        // beterna SKe 24.04.2019
         //Fill fashion fields inInsertReturnReceiptLine().
         ReturnRcptLine."BET FN Currency Code Normal" := ReturnRcptHeader."Currency Code";
     end;
@@ -174,14 +158,13 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         SalesLine2: Record "Sales Line";
     begin
-        // beterna SKe 24.04.2019
         //Fill fashion fields inInsertShipmentLine().
         SalesShipmentLine."BET FN Currency Code Normal" := SalesShipmentHeader."Currency Code";
         SalesShipmentLine."BET FN Amount LCY" := CalcAmountLCYSalesShptLine_FN(SalesLine, SalesShipmentLine);
 
         // Da in CU 80 der Amount angepasst wird, wird die ursprüngliche Sales Line verwendet. Ersetzt ehemalige SaveSalesLine_GTT-Programmierung.
         SalesLine2.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
-        SalesShipmentLine."BET FN Amount" := CalcAmountSalesShptLine_FN(SalesLine2, SalesShipmentLine);  // BEDAV SF 22.02.16
+        SalesShipmentLine."BET FN Amount" := CalcAmountSalesShptLine_FN(SalesLine2, SalesShipmentLine);
 
         SalesShipmentLine."BET FN Posted Whse Shpt No" := PostedWhseShipmentLine."No.";
         SalesShipmentLine."BET FN Posted Whse Shpt Ln No" := PostedWhseShipmentLine."Line No.";
@@ -197,7 +180,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         UnitPriceLCY: Decimal;
     begin
-        // beterna SKe 24.04.2019
         // aus CU 80
         UnitPriceLCY := 0;
         if SalesLine.Quantity <> 0 then
@@ -216,8 +198,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         UnitPriceLCY: Decimal;
     begin
-        // beterna SKe 24.04.2019
-        // aus CU 80 - Fashion BEDAV SF 22.02.16
         UnitPriceLCY := 0;
         if SalesLine.Quantity <> 0 then
             UnitPriceLCY := SalesLine.Amount / SalesLine.Quantity;
@@ -233,7 +213,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure FillFNFieldsInCreatePrepaymentLines_FN(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     begin
-        // beterna SKe 25.04.2019
         //Fill fashion fields inCreatePrepaymentLines().
         if not SalesHeader."Compress Prepayment" then begin
             TempPrepmtSalesLine.Description := TempSalesLine.Description;
@@ -266,9 +245,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         OrderNoTxt: Label 'Order No. %1:', Comment = '%1';
         PrepaymentInvoiceNoTxt: Label 'prepayment invoice no. %1', Comment = '%1';
     begin
-        // beterna SKe 25.04.2019
         // Fügt eine extra Zeile mit Vorauszahlungsrechnungsnr. vor der ersten Prepayment Sales Line ein.
-        // Ausgelagert aus COD80. Original BEDAV SF 16.03.16.
         if not InsertedFreeTextLine then begin
             WindowsLanguage := Language.GetLanguageIdOrDefault(SalesHeader."Language Code");
             TempPrepmtSalesLine.Init();
@@ -330,12 +307,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="PurchaseLine">Record "Purchase Line".</param>
     procedure FillFNFieldsInInitAssocItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
     begin
-        // beterna SKe 25.04.2019
         //Fill fashion fields inInitAssocItemJnlLine().
-        //"Product Group Code" := PurchaseLine."Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine."BET FN Colour" := PurchaseLine."BET FN Colour";
         ItemJournalLine."BET FN Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
-        // BEDAV USC 16.10.15
         ItemJournalLine."BET FN Size Run" := PurchaseLine."BET FN Size Run";
         ItemJournalLine."BET FN Size" := PurchaseLine."BET FN Size";
         ItemJournalLine."BET FN Identification Nos Type" := PurchaseLine."BET FN Identification Nos Type";
@@ -381,7 +355,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="ReturnReceiptHeader">VAR Record "Return Receipt Header".</param>
     procedure CheckSalesCrMemoCreation(var SalesHeader: Record "Sales Header"; var ReturnReceiptHeader: Record "Return Receipt Header")
     begin
-        // beterna SKe 25.04.2019
         // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
         if (SalesHeader."Document Type" = SalesHeader."Document Type"::"Return Order") and
                 SalesHeader.Receive and
@@ -406,27 +379,20 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         OnBeforeCreateSalesCrMemo_FN(ReturnRecHeader, IsHandled);
         if IsHandled then
             exit;
-        // beterna SKe 25.04.2019
         // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
         if ReturnRecHeader."BET FN Intercompany Source No" <> '' then
             exit;
-
-        // beterna CLI 07.05.2020 #1355...
         if ReturnRecHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
             exit;
-        // ...beterna CLI 07.05.2020
 
         SalesHeader.Reset();
         SalesHeader.Init();
         SalesHeader."Document Type" := SalesHeader."Document Type"::"Credit Memo";
         SalesHeader."No." := '';
         SalesHeader.Insert(true);
-
-        // beterna CLI 16.04.2019 #1285...
         // SalesHeader.Validate("Posting Date", ReturnRecHeader."Posting Date");
         SalesHeader.Validate("Sell-to Customer No.", ReturnRecHeader."Sell-to Customer No.");
         SalesHeader.Validate("Posting Date", ReturnRecHeader."Posting Date");
-        // ...beterna CLI 16.04.2019
         SalesHeader.Validate("Currency Code", ReturnRecHeader."Currency Code");
         SalesHeader.Validate("Currency Factor", ReturnRecHeader."Currency Factor");
 
@@ -469,7 +435,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesSetup: Record "Sales & Receivables Setup";
         ArchiveManagement: Codeunit ArchiveManagement;
     begin
-        // beterna SKe 29.04.2019
         // Archivieren von Verkaufsauftrag/Verkaufsreklamation beim Löschen der Belege
         if SkipDelete then
             exit;
@@ -477,7 +442,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesSetup.Get();
 
         if (SalesSetup."Archive Orders" or SalesSetup."Archive Return Orders") and
-                (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"])  // BEDAV THK 26.03.14
+                (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"])
             then
             ArchiveManagement.StoreSalesDocument(SalesHeader, false);
     end;
@@ -488,7 +453,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="EverythingInvoiced">VAR Boolean.</param>
     procedure SetEverythingInvoicedBeforeFinalizePosting(var EverythingInvoiced: Boolean)
     begin
-        // beterna SKe 29.04.2019
         // ausgelagert aus CU80
         EverythingInvoiced := false;
     end;
@@ -502,7 +466,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        // beterna SKe 06.05.2019
         //Fill fashion fields inInitAssocItemJnlLine().
         BEWarehouseSetup.Get();
         if BEWarehouseSetup."Fashion Whse. Entry Posting" then begin
@@ -535,15 +498,13 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     begin
         CheckAgent_FN(SalesHeader);
         CheckReturnReason_FN(SalesHeader);
-        // BEDAV SF 26.02.16...
         if (SalesHeader."Document Type" = SalesHeader."Document Type"::Invoice) and SalesHeader."BET FN Need Freight Cost Check" then
             SalesHeader.TestField(SalesHeader."BET FN Freight Cost Checked", true);
-        // ...BEDAV SF 26.02.16
         // TransferCustomer
         if SalesHeader."BET FN Transfer Customer" then
             if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) then
                 Error(OnlyForOrderAndReturnOrderErr);
-        SalesHeaderFunctions.CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader);  // BEDAV FL 23.02.16
+        SalesHeaderFunctions.CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader);
     end;
 
     /// <summary>
@@ -615,20 +576,16 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         SalesShptLine_LT: Record "Sales Shipment Line";
     begin
-        // beterna CLI 14.05.19
         // statt:
-        // // beterna USC 01.02.2018
         // // FN Felder füllen in Sales Inv Line
         // WITH SalesInvLine do begin
         //  "Currency Code" := SalesInvHeader."Currency Code";
         //
-        //  // BEDAV USC 29.12.16 (#801)...
         //  // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
         //  if ("Shipment No." = '') and
         //      ("Shipment Line No." = 0) and
         //      (SalesLine."Return Receipt No." = '') and
         //      (SalesLine.Type = SalesLine.Type::Item) and  // [intercompany] (wg. Sachkontenrechnung)
-        //      (SalesLine."Qty. to Invoice" <> 0)  // BEDAV USC 22.07.15
         //  then begin
         //    if SalesShptLine_LT.Get("Shipment No.","Shipment Line No.") then begin
         //      "Shipment No." := SalesShptLine_LT."Document No.";
@@ -637,9 +594,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         //  end;
         // end;
         SalesInvLine."BET FN Currency Code" := SalesInvHeader."Currency Code";
-        // BEDAV USC 29.12.16 (#801)...
         // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
-        // [intercompany] (wg. Sachkontenrechnung) // BEDAV USC 22.07.15
         if (SalesInvLine."Shipment No." = '') and
             (SalesInvLine."Shipment Line No." = 0) and
             (SalesLine."Return Receipt No." = '') and
@@ -663,7 +618,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         ReturnRcptLine: Record "Return Receipt Line";
     begin
-        // beterna USC 01.02.2018
         // FN Felder füllen in Sales Cr. Memo Line
         if (SalesCrMemoLine."Return Receipt No." = '') and
               (SalesCrMemoLine."Return Receipt Line No." = 0) and
@@ -686,7 +640,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesInvoiceLine: Record "Sales Invoice Line";
         TempSalesShipmentHeader: Record "Sales Shipment Header" temporary;
     begin
-        // beterna SKe 07.05.2019
         // "Shipped Not Invoiced" auf Verkaufslieferung setzen
         if SalesInvHdrNo = '' then
             exit;
@@ -714,7 +667,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         SalesShptLine: Record "Sales Shipment Line";
     begin
-        // beterna SKe 07.05.2019
         // "Shipped Not Invoiced" auf Verkaufslieferungen setzen
         TempSalesShipmentHeader.Reset();
         if TempSalesShipmentHeader.FindSet() then
@@ -857,7 +809,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <param name="ReturnedNotCredited">Boolean.</param>
     procedure SetReturnedNotCreditedNotInsertedYet(var ReturnReceiptHeader: Record "Return Receipt Header"; ReturnedNotCredited: Boolean);
     begin
-        // beterna JK OW 12.04.2022 - #4770
         ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;
     end;
 

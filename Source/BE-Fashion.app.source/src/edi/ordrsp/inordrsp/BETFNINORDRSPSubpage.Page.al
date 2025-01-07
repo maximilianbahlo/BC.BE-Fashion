@@ -4,8 +4,6 @@
 /// </summary>
 page 5079479 "BET FN IN ORDRSP Subpage"
 {
-    // BEDAV BL 02.02.2017 : Layout
-    // beterna BL 30.07.2018 : Layout / Aktionen SetIgnoreLine
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -245,7 +243,6 @@ page 5079479 "BET FN IN ORDRSP Subpage"
                         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
                         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     begin
-                        // beterna BL 30.07.2018
                         CurrPage.SetSelectionFilter(INORDRSPLine_LT);
                         INORDRSPMgt_LC.SetIgnoreLine(INORDRSPLine_LT, true);
                         CurrPage.Update(false);
@@ -262,7 +259,6 @@ page 5079479 "BET FN IN ORDRSP Subpage"
                         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
                         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     begin
-                        // beterna BL 30.07.2018
                         CurrPage.SetSelectionFilter(INORDRSPLine_LT);
                         INORDRSPMgt_LC.SetIgnoreLine(INORDRSPLine_LT, false);
                         CurrPage.Update(false);

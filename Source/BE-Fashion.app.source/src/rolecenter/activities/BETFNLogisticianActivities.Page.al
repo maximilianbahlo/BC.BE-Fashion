@@ -5,9 +5,6 @@
 page 5232610 "BET FN Logistician Activities"
 {
     // Fashion Scan Kommissionierung
-    // BEDAV CLI 18.12.15 Action Page Picking Proposal -> neue Page hinterlegt
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
-    // beterna KWE 10.07.19 - Action PhysicalWarehouseReceipt entfernt
 
     Caption = 'Activities';
     PageType = CardPart;

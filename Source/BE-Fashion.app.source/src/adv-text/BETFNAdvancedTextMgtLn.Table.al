@@ -4,7 +4,6 @@
 /// </summary>
 table 5232601 "BET FN Advanced Text Mgt Ln"
 {
-    // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
 
     Caption = 'Text Management Line';
     DataClassification = CustomerContent;

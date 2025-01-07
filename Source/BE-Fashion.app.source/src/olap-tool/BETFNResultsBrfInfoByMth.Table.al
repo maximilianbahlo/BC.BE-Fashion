@@ -4,7 +4,6 @@
 /// </summary>
 table 5407611 "BET FN Results Brf Info By Mth"
 {
-    // BEDAV CLI 18.08.15 Felder 124, 125, 224, 225 hinzugefügt
 
     Caption = 'Results Brief Info by Months';
     DataClassification = CustomerContent;

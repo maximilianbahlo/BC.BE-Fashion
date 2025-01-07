@@ -9,7 +9,6 @@ codeunit 5079228 "BET FN Sales Bonus Mgt"
     var
         SalesBonusItem_LT: Record "BET FN Sales Bonus Item";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB83
         if ItemJournalLine_PT."Entry Type" <> ItemJournalLine_PT."Entry Type"::Sale then
             exit;

@@ -615,10 +615,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
                 //noch einmal Preisfindung
                 PurchOrderComponent_LT."Unit Cost last Invoice (LCY)" := UnitCostDeployBom(PurchOrderComponent_LT);
-                // beterna CLI 09.07.2019 #1304...
                 // statt: PurchOrderComponent_LT."Unit Amount last Invoice (LCY)" := PurchOrderComponent_LT."Component Quantity" * PurchaseLine_PT.Quantity * PurchOrderComponent_LT."Unit Cost last Invoice (LCY)";
                 PurchOrderComponent_LT."Unit Amount last Invoice (LCY)" := PurchOrderComponent_LT."Component Quantity" * PurchOrderComponent_LT."Unit Cost last Invoice (LCY)";
-                // ...beterna CLI 09.07.2019
                 if PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice then
                     PurchOrderComponent_LT.Modify();
 

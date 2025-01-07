@@ -4,7 +4,6 @@
 /// </summary>
 query 5407705 "BET FN Calc INVRPT Expt Ent Lt"
 {
-    // beterna TSC 21.08.2017 Zusätzlich CreateOUTINVRPTAdjustment_Filt
 
 
     elements

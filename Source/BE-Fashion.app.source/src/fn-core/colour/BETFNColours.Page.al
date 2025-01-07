@@ -4,10 +4,6 @@
 /// </summary>
 page 5079215 "BET FN Colours"
 {
-    // BEDAV USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
-    // BEDAV USC 14.10.15 - BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
-    // beterna KWE 25.04.19 - Code-Isolierung: RGB Value - OnAssistEdit entfernt
 
     ApplicationArea = All;
     Caption = 'Colours';
@@ -142,10 +138,8 @@ page 5079215 "BET FN Colours"
         Colour_LT: Record "BET FN Colour";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV USC 23.07.14..
         CurrPage.SetSelectionFilter(Colour_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForColour_FN(Colour_LT));
-        // ..BEDAV USC 23.07.14
     end;
 
     /// <summary>
@@ -154,7 +148,6 @@ page 5079215 "BET FN Colours"
     /// <param name="Colour_PT">VAR Record "BET FN Colour".</param>
     procedure SetSelection(var Colour_PT: Record "BET FN Colour")
     begin
-        // BEDAV USC 23.07.14
         CurrPage.SetSelectionFilter(Colour_PT);
     end;
 

@@ -4,8 +4,6 @@
 /// </summary>
 table 5232600 "BET FN Advanced Text Mgt Hdr"
 {
-    // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
-    // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Text Management Header';
     DrillDownPageId = "BET FN Advanced Text Mgt Lt";

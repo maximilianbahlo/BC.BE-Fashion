@@ -17,7 +17,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 
         SetDefaultCustomerBlockReason(Rec);
 
-        Rec.Modify(); // beterna SFI 13.08.18
+        Rec.Modify();
     end;
 
     procedure OnAfterValidateCustomerBlockReasonOnCustomer(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
@@ -122,14 +122,13 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
             Customer_PT.Blocked := CustomerBlockReason_LT."Customer Block"
         else
             Customer_PT.Blocked := Customer_PT.Blocked::" ";
-        Customer_PT.Modify();  // beterna CLI 16.04.2019
+        Customer_PT.Modify();
     end;
 
     procedure SetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     var
         IsHandled: Boolean;
     begin
-        // beterna SKe 02.09.2019
         // Set "Customer Block Reason Code"
 
         IsHandled := false;

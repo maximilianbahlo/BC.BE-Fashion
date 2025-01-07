@@ -4,7 +4,6 @@
 /// </summary>
 table 5407661 "BET FN Results Pr Lvl Analy"
 {
-    // FN CLI 22.02.16 Objekt angelegt
 
     Caption = 'Results Price Level Analysis';
     DataClassification = CustomerContent;

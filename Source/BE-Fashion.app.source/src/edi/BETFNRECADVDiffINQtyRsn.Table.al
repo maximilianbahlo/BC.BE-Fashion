@@ -4,7 +4,6 @@
 /// </summary>
 table 5232664 "BET FN RECADV Diff IN Qty Rsn"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
 
     Caption = 'RECADV Diff. in Qty. Reason';
     DrillDownPageId = "BET FN RECADV Diff IN Qty Rsn";

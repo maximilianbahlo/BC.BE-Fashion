@@ -4,9 +4,6 @@
 /// </summary>
 table 5079452 "BET FN IN PRICAT Line Archive"
 {
-    // beterna BL 16.03.2017 : OnDelete (#891)
-    // beterna BL 10.05.2017 : Feld 5407726 eingefügt (#820)
-    // beterna BL 30.07.2018 : div. Felder archivieren
 
     Caption = 'IN PRICAT Line Archive';
     DrillDownPageId = "BET FN IN PRICAT Line Archive";
@@ -784,6 +781,6 @@ table 5079452 "BET FN IN PRICAT Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Line", "Document No.", "Line No.");
     end;
 }

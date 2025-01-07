@@ -4,7 +4,6 @@
 /// </summary>
 page 5407842 "BET FN Collective Inv Lt Lns"
 {
-    // beterna MTH 08.10.2018 Objekt erstellt
 
     ApplicationArea = All;
     UsageCategory = Lists;

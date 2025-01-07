@@ -6,16 +6,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
 {
     // [intercompany],[consignment]
     // 
-    // BEDAV LT 26.03.15 Artikel Nr. 2
-    // BEDAV SF 27.03.15 new fields 5079307..5079308
-    // BEDAV LT 11.08.15 Field 5079309
-    // BEDAV LT 28.08.15 "Order No." TableRelation korrigiert
-    // BEDAV USC 15.10.15 + 05.11.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 18.05.16 Posted Source Document erw. um Avis
-    // BEDAV SF 27.05.16 new fields 5079400..5079401 QS
     // 
-    // beterna MTH 15.02.17 Feld 5079214 "Statistic Colour Code"
-    // beterna KWE 10.12.2019 - OnDelete um IsWhseRcptDeletionAllowed erweitert
 
     fields
     {

@@ -4,7 +4,6 @@
 /// </summary>
 table 5407521 "BET FN Related Customers Buf"
 {
-    // BEDAV USC 24.07.14
 
     Caption = 'Related Customers';
     DataClassification = CustomerContent;

@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079247 "BET FN Posting Gratification"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     TableNo = "BET FN Gratification Header";
 

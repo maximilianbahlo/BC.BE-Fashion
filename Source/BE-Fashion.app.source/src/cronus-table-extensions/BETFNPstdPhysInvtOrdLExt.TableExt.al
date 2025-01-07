@@ -6,9 +6,6 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
 {
     // Fashion [consignment]
     // 
-    // BEDAV SF 29.03.15 Merge
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 24.05.19 Upgrade BC140RTM
 
     fields
     {

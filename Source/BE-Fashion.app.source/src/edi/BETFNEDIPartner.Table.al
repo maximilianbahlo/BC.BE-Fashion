@@ -4,15 +4,6 @@
 /// </summary>
 table 5407700 "BET FN EDI Partner"
 {
-    // BEDAV BL 08.03.2016 : neues Feld "Create OUT PRICAT"
-    // BEDAV BL 09.03.2016 : neues Feld "Additional EDI Partner Code"
-    // BEDAV BL 24.03.2016 : neues Feld "Sugg. Retail Price Mandatory"
-    // BEDAV BL 05.04.2016 : neue Felder für "IN ORDERS"
-    // BEDAV BL 06.04.2016 : Captions der Felder "Process Type IN ..." um "(bei Import)" ergänzt
-    // BEDAV BL 27.05.2016 : EDI Addresse aus Sender / Empfänger Typ entfernt
-    // BEDAV BL 11.01.2017 : Feld "Code" - "NotBlank" =Yes
-    // beterna TSC 21.08.2017 : Felder "Create OUT INVRPT Adjustment","OUT INVRPT Adj. Document Type"
-    // beterna BL 30.07.2018 : TableRelations der Felder 1402,1403 und 1301 angepasst
 
     Caption = 'EDI Partner';
     DrillDownPageId = "BET FN EDI Partner List";

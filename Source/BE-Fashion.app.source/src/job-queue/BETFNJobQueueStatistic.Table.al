@@ -8,8 +8,6 @@ table 5079231 "BET FN Job Queue Statistic"
     ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
     ObsoleteTag = '22.5';
 
-    // BEDAV CLI 29.08.16 Fkt. JobQueueStatSetFields --> TODO von Merge
-
     Caption = 'Job Queue Statistic';
     DataClassification = CustomerContent;
 
@@ -349,7 +347,6 @@ table 5079231 "BET FN Job Queue Statistic"
     // FieldRef_L: FieldRef;
     // RecRef_L: RecordRef;
     begin
-        //BEDAV CLI 29.08.16 TODO
         /*
         if JobQueueStatistic_PTT."Company Name" <> '' then
           JobQueue_LT.ChangeCompany(JobQueueStatistic_PTT."Company Name");

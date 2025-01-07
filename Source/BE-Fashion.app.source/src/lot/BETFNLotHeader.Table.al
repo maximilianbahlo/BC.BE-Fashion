@@ -6,12 +6,7 @@ table 5079211 "BET FN Lot Header"
 {
     // Fashion EKM
     // 
-    // BEDAV MTH 13.07.15 Neues Feld "Shop Class Code" -> Filialverteiler
-    // BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV THK 14.12.15 - Größenganggruppe kein Pflichtfeld
-    // BEDAV THK 14.04.16 - Ticket 665: Umstellung Lot-Datenmodell -> Loterstellung in CU "Lot Mgt."
     //                    - Feld 6: "Lot Description"
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
     Caption = 'Lot Header';
     DataCaptionFields = "Item No.", "Lot Code";
@@ -545,7 +540,6 @@ table 5079211 "BET FN Lot Header"
         BETFNLotDetailLine: Record "BET FN Lot Detail Line";
         SizeRangeDeletionErr: Label 'You can not delete the size range. Ther are still lot lines.';
     begin
-        // BEDAV THK 14.04.16
         if (LotHeader_PT."Size Run" = '') and (LotHeader_PT."Size Run Group" = '') then begin
             BETFNLotDetailLine.Reset();
             BETFNLotDetailLine.SetRange("Item No.", LotHeader_PT."Item No.");

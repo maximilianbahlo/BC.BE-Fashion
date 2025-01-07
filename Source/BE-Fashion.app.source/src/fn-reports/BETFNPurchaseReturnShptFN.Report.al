@@ -4,14 +4,8 @@
 /// </summary>
 report 5079407 "BET FN Purchase Return Shpt FN"
 {
-    // FN TB 16.07.14 Bericht 6636 kopiert und angepasst
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN SF 17.04.15 Artikelnr2. schaltbar
-    // BEDAV HW 12.09.16 Picture als MediaSet
-    // FN CLI 13.12.17 - Druck Lieferantenartikelnr. wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist
     //                 - wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist wird keine Farbbeschreibung gedruckt
     //                 - Druck Reklamationsgrundbeschreibung
-    // FN ROP 15.06.18 #1141, Anp. Return Shipment Header - OnAfterGetRecord()
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -361,8 +355,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
                         TypeInt := Type.AsInteger();
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -382,16 +374,10 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                                 if SizesAssigned_LT."Print Size" <> '' then
                                     "BET FN Size" := SizesAssigned_LT."Print Size";
                         end;
-                        // ... FN TB 12.08.14
-
-                        // FN TB 16.07.14 ...
                         if (Type = Type::"G/L Account") and not ShowInternalInfo then
                             "No." := '';
-                        // ... FN TB 16.07.14
 
-                        ReportItemNo_G := GetReportItemNo("Return Shipment Line"."No.");//BEDAV SF 17.04.15
-
-                        //FN CLI 12.12.17 ...
+                        ReportItemNo_G := GetReportItemNo("Return Shipment Line"."No.");
                         if "Return Shipment Line".Type = "Return Shipment Line".Type::Item then begin
                             Item_GT.Get("Return Shipment Line"."No.");
 
@@ -412,16 +398,13 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                                 ReturnReasonDescription_G := '';
 
                         end;
-                        // ... FN CLI 12.12.17
 
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 16.07.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 16.07.14
 
                         MoreLines := Find('+');
                         while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) do
@@ -816,24 +799,20 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
                             trigger OnAfterGetRecord()
                             begin
-                                // FN TB 16.07.14 ...
                                 if FirstComment_G then begin
                                     SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, ReturnShipmentLine_GT."BET FN Size");
                                     FirstComment_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
-                                // ... FN TB 16.07.14
                             end;
 
                             trigger OnPreDataItem()
                             begin
-                                // FN TB 16.07.14 ...
                                 SetRange("Document Type", "Document Type"::"Posted Return Shipment");
                                 SetRange("No.", ReturnShipmentLine_GT."Document No.");
                                 SetRange("Document Line No.", ReturnShipmentLine_GT."Line No.");
 
                                 FirstComment_G := true;
-                                // ... FN TB 16.07.14
                             end;
                         }
 
@@ -865,7 +844,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                         InStream_L: InStream;
                         OutStream_L: OutStream;
                     begin
-                        // FN TB 16.07.14 ...
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
                             PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
@@ -874,8 +852,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                             TempPrintMatrixContainer_GTT.Next();
                             PrintNonItemLineCaptions_G := LastLineWasItemLine_L and not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
                         end;
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -890,7 +866,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                                         CopyStream(OutStream_L, InStream_L);
                                     end;
                                 end;
-                        // ... FN TB 12.08.14
 
                         if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
                             TempPrintMatrixContainer_GTT."No." := '';
@@ -898,11 +873,8 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, "Return Shipment Header"."Language Code");
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> '');  // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 18.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 18.06.18
-                                                                                                    // ... FN TB 16.07.14
-
-                        // FN CLI 12.12.17 ...
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
                         if Vendor_GT."BET FN Use Vendor Colours" then begin
                             VendorColoursAssigned_LT.Reset();
                             VendorColoursAssigned_LT.SetRange("Item No.", TempPrintMatrixContainer_GTT."No.");
@@ -924,21 +896,18 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                             ReturnReasonDescription_G := ReturnReason_LT.Description
                         else
                             ReturnReasonDescription_G := '';
-                        //... FN CLI 12.12.17
 
-                        ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No.");//BEDAV SF 17.04.15
+                        ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No.");
 
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 16.07.14 ...
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
                         TempPrintMatrixContainer_GTT.Reset();
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
-                        // ... FN TB 16.07.14
                     end;
                 }
                 dataitem(Total; "Integer")
@@ -1023,18 +992,14 @@ report 5079407 "BET FN Purchase Return Shpt FN"
             var
                 Language_LC: Codeunit Language;
             begin
-                // FN TB 16.07.14 ...
                 if not Vendor_GT.Get("Buy-from Vendor No.") then
                     Clear(Vendor_GT);
                 "Language Code" := Vendor_GT."Language Code";
-                // ... FN TB 16.07.14
 
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
                 CompanyInfo.Get();
-                // FN TB 16.07.14 ...
                 if PrintLogo_G then
                     CompanyInfo.CalcFields(Picture);
-                // ... FN TB 16.07.14
 
                 if RespCenter.Get("Responsibility Center") then begin
                     FormatAddr.RespCenter(CompanyAddr, RespCenter);
@@ -1063,8 +1028,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     if not CurrReport.Preview() then
                         SegManagement.LogDocument(
                           21, "No.", 0, 0, Database::Vendor, "Buy-from Vendor No.", "Purchaser Code", '', "Posting Description", '');
-
-                // FN TB 16.07.14 ...
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
@@ -1074,10 +1037,9 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                                                                             , TempPrintMatrixContainer_GTT
                                                                             , TempPrintMatrixContainerEntry_GTT
                                                                             , PrintAllSizes_G
-                                                                            , CompressSizes_G //FN ROP 15.06.18...
+                                                                            , CompressSizes_G
                                                                             );
                 end;
-                // ... FN TB 16.07.14
             end;
         }
     }
@@ -1141,10 +1103,8 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 18.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 18.06.18
                         end;
                     }
                     field("Compress Sizes"; CompressSizes_G)
@@ -1156,10 +1116,8 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field("Print Logo"; PrintLogo_G)
@@ -1296,7 +1254,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //BEDAV SF 17.04.15...
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 
@@ -1307,7 +1264,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
             exit(Item_LT."No. 2");
 
         exit(ItemNo_P);
-        //...BEDAV SF 17.04.15
     end;
 }
 

@@ -503,10 +503,8 @@ table 5079220 "BET FN EAN"
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         RecordRefToCheck: RecordRef;
     begin
-        // BEDAV THK 29.01.16...
         RecordRefToCheck.GetTable(Rec);
         BETFNFashionCheckMgt.CheckDelete(RecordRefToCheck);
-        // ...BEDAV THK 29.01.16
     end;
 
     trigger OnInsert()
@@ -627,7 +625,6 @@ table 5079220 "BET FN EAN"
         OnBeforeGetEAN_FN(ItemNo, ItemVariantCode, BETFNEAN_PT, IsHandled);
         if IsHandled then
             exit;
-        // BEDAV SF 22.02.16
         if ItemNo = '' then
             exit(false);
 

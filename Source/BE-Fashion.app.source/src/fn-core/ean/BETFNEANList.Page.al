@@ -4,7 +4,6 @@
 /// </summary>
 page 5079221 "BET FN EAN List"
 {
-    // BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet
     // BEDADV YB 23.02.17 - Fashion Cloud
 
     ApplicationArea = All;

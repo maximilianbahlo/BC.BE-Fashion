@@ -4,8 +4,6 @@
 /// </summary>
 page 5407551 "BET FN IT Activities"
 {
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
-    // beterna CLI 07.11.2018 #1235 Initialisierung
 
     Caption = 'Activities';
     PageType = CardPart;
@@ -101,13 +99,11 @@ page 5407551 "BET FN IT Activities"
 
     trigger OnOpenPage()
     begin
-        // beterna CLI 07.11.2018 #1235...
         Rec.Reset();
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert();
         end;
-        // ...beterna CLI 07.11.2018
     end;
 }
 

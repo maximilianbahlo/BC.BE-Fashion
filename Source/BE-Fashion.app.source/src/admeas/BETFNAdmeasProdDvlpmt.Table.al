@@ -4,16 +4,10 @@
 /// </summary>
 table 5138692 "BET FN Admeas Prod Dvlpmt"
 {
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
-    // beterna FD 22.06.17  - #859 Neue Erfassung
     //                      - TransferTemplate aus Maßtabellenzeile, da ggf. abweichende Maßtabelle von Template (manuelle Änderungen)
     //                      - Freigabe nur bei vollständig beendeten Erfassungen
     //                      - SetTemplateColumn auf Erfassungen geändert, sodass mehrere Messungen z.B. für Vorproduktionsmuster möglich
-    // beterna FD 26.06.17  - Übertragung nur der abgeschlossenen Erfassungen
-    // beterna FD 25.07.17  - Toleranz aus Vorlage übertragen
     //                      - Deaktivierung Prüfung auf Spaltenüberschriftenvorlage
-    // beterna FD 21.08.17  - Prüfung beim Holen des Templates
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 11 No. Series
 
     Caption = 'Admeas. Prod. Development';
     DrillDownPageId = "BET FN Admeas Prod Dvlpmt Lt";
@@ -82,10 +76,8 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             ToolTip = 'Specifies the Gradin Reference Size.';
             trigger OnValidate()
             begin
-                // beterna FD 21.06.17...
                 TestField("Gradin Reference Size");
                 UpdateOverwatch(Rec);
-                // ...beterna FD 21.06.17
             end;
         }
         field(8; "Template Column Header"; Code[10])
@@ -114,12 +106,10 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
-                // beterna FD 21.06.17...
                 if "No." <> xRec."No." then begin
                     NoSeries.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
-                // ...beterna FD 21.06.17
             end;
         }
         field(11; "No. Series"; Code[20])
@@ -142,7 +132,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
                 AlreadyLinkedErr: Label '%1 %2 is already linked with %3.\Please create a new %4.', Comment = '%1: TableCaption(), %2: "No.", %3: xRec."Admeasurement Scale No.", %4: TableCaption()';
             begin
-                // beterna FD 21.06.17...
                 if ("Admeasurement Scale No." <> xRec."Admeasurement Scale No.") and
                    (xRec."Admeasurement Scale No." <> '')
                 then
@@ -151,12 +140,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 BETFNAdmeasurementScale.Get("Admeasurement Scale No.");
                 BETFNAdmeasurementScale.TestField("Template Name");
                 BETFNAdmeasurementTemplate.Get(BETFNAdmeasurementScale."Template Name");
-                //AdmTempl_LT.TestField(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
                 "Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";
                 Validate("Template Column Header", BETFNAdmeasurementTemplate."Template Column Header");
                 Validate("Template Name", BETFNAdmeasurementScale."Template Name");
-                // ...beterna FD 21.06.17
             end;
         }
         field(13; "Last Date/Time Modified"; DateTime)
@@ -230,26 +216,22 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
     begin
         BETFNAdmeasProdDvlpmtLn.Reset();
-        BETFNAdmeasProdDvlpmtLn.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-        if not BETFNAdmeasProdDvlpmtLn.IsEmpty() then  // beterna FD 21.06.17
+        BETFNAdmeasProdDvlpmtLn.SetRange("Document No.", "No.");
+        if not BETFNAdmeasProdDvlpmtLn.IsEmpty() then
             BETFNAdmeasProdDvlpmtLn.DeleteAll();
 
         BETFNAdmeasProdDvlpmtTxt.Reset();
-        BETFNAdmeasProdDvlpmtTxt.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-        if not BETFNAdmeasProdDvlpmtTxt.IsEmpty() then  // beterna FD 21.06.17
+        BETFNAdmeasProdDvlpmtTxt.SetRange("Document No.", "No.");
+        if not BETFNAdmeasProdDvlpmtTxt.IsEmpty() then
             BETFNAdmeasProdDvlpmtTxt.DeleteAll();
-
-        // beterna FD 21.06.17...
         BETFNAdmeasProdRcdgHdr.Reset();
         BETFNAdmeasProdRcdgHdr.SetRange("Admeas. Prod. Dev. Doc. No.", "No.");
         if not BETFNAdmeasProdRcdgHdr.IsEmpty() then
             BETFNAdmeasProdRcdgHdr.DeleteAll(true);
-        // ...beterna FD 21.06.17
     end;
 
     trigger OnInsert()
     begin
-        // beterna FD 21.06.17...
         if "No." = '' then begin
             if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
@@ -257,8 +239,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 "No. Series" := GetNoSeriesCode();
             "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
-
-        // ...beterna FD 21.06.17
     end;
 
 
@@ -279,7 +259,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(): Boolean
     begin
-        // beterna FD 21.06.17
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
             Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
@@ -293,7 +272,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna FD 21.06.17
         BETFNPDMSetup.Get();
         if BETFNPDMSetup."Prod. Admeasurement Scale Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", BETFNPDMSetup.FieldNo("Prod. Admeasurement Scale Nos."));
@@ -305,7 +283,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     /// <returns>Return value of type Code[20].</returns>
     procedure GetNoSeriesCode(): Code[20]
     begin
-        // beterna FD 21.06.17
         TestNoSeries();
         exit(BETFNPDMSetup."Prod. Admeasurement Scale Nos.");
     end;
@@ -331,32 +308,27 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 BETFNAdmeasProdDvlpmt.SetCurrentKey("Item No.", "Size Run");
                 BETFNAdmeasProdDvlpmt.SetRange("Item No.", BETFNSizeRunsAssigned."Item No.");
                 BETFNAdmeasProdDvlpmt.SetRange("Size Run", BETFNSizeRunsAssigned."Size Run");
-                if not BETFNAdmeasProdDvlpmt.FindSet(true) then begin  // beterna FD 21.06.17
+                if not BETFNAdmeasProdDvlpmt.FindSet(true) then begin
                     BETFNAdmeasProdDvlpmt.Reset();
-                    BETFNAdmeasProdDvlpmt.Init();  // beterna FD 21.08.17
-                    BETFNAdmeasProdDvlpmt."No." := '';  // beterna FD 21.06.17
+                    BETFNAdmeasProdDvlpmt.Init();
+                    BETFNAdmeasProdDvlpmt."No." := '';
                     BETFNAdmeasProdDvlpmt.Validate("Item No.", BETFNSizeRunsAssigned."Item No.");
                     BETFNAdmeasProdDvlpmt.Validate("Size Run", BETFNSizeRunsAssigned."Size Run");
                     // Holen der Spaltenvorlage aus dem Template...
-                    // beterna FD 21.06.17...
                     BETFNAdmeasurementScale.Reset();
                     BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run");
                     BETFNAdmeasurementScale.SetRange("Item No.", BETFNSizeRunsAssigned."Item No.");
                     BETFNAdmeasurementScale.SetRange("Size Run", BETFNSizeRunsAssigned."Size Run");
                     BETFNAdmeasurementScale.SetRange("Active Version", true);
-                    if BETFNAdmeasurementScale.FindFirst() then begin  // beterna FD 21.08.17
+                    if BETFNAdmeasurementScale.FindFirst() then begin
                         BETFNAdmeasProdDvlpmt."Admeasurement Scale No." := BETFNAdmeasurementScale."No.";
-                        // ...beterna FD 21.06.17
                         BETFNAdmeasurementScale.TestField(BETFNAdmeasurementScale."Template Name");
                         BETFNAdmeasurementTemplate.Get(BETFNAdmeasurementScale."Template Name");
-                        //AdmTempl_LT.TestField(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                        BETFNAdmeasProdDvlpmt."Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";  // beterna FD 21.06.17
-                        BETFNAdmeasProdDvlpmt.Insert(true);  // beterna FD 21.06.17
-                                                             //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                                                             //AdmeasProdDev_LT.Validate("Template Column Header",AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                        BETFNAdmeasProdDvlpmt."Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";
+                        BETFNAdmeasProdDvlpmt.Insert(true);
                         BETFNAdmeasProdDvlpmt.Validate("Template Name", BETFNAdmeasurementScale."Template Name");
                         BETFNAdmeasProdDvlpmt.Modify();
-                    end;  // beterna FD 21.08.17
+                    end;
                 end;
             until BETFNSizeRunsAssigned.Next() = 0;
     end;
@@ -371,7 +343,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     var
         BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
     begin
-        // beterna FD 21.06.17
         if (ItemNo = '') or
            (SizeRun = '')
         then
@@ -395,7 +366,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     var
         BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
     begin
-        // beterna FD 22.06.17
         if BETFNAdmeasProdRcdgHdr.CreateNewRecording(BETFNAdmeasProdDvlpmt, BETFNAdmeasProdRcdgHdr, Confirm) then
             if Confirm then begin
                 BETFNAdmeasProdRcdgHdr.SetRecFilter();
@@ -418,11 +388,11 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         i: Integer;
         NextCounter: Integer;
     begin
-        BETFNAdmeasProdDvlpmt.TestField("Admeasurement Scale No.");  // beterna FD 21.06.17
+        BETFNAdmeasProdDvlpmt.TestField("Admeasurement Scale No.");
 
         ColumNo := 0;
         BETFNAdmeasurementScaleLn.Reset();
-        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasProdDvlpmt."Admeasurement Scale No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasProdDvlpmt."Admeasurement Scale No.");
         BETFNAdmeasurementScaleLn.SetRange("Item No.", BETFNAdmeasProdDvlpmt."Item No.");
         BETFNAdmeasurementScaleLn.SetRange("Size Run", BETFNAdmeasProdDvlpmt."Size Run");
         BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Size);
@@ -438,11 +408,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 end;
             end;
         end;
-
-        // beterna FD 22.06.17...
         BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Admeasurement);
         if not BETFNAdmeasurementScaleLn.Find('-')
-          or (ColumNo = 0)  // beterna FD 21.08.17
+          or (ColumNo = 0)
         then
             exit;
 
@@ -467,7 +435,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             BETFNAdmeasProdDvlpmtLn.Description := BETFNAdmeasurementScaleLn.Description;
             BETFNAdmeasProdDvlpmtLn."Template Name" := BETFNAdmeasurementScaleLn."Template Name";
             BETFNAdmeasProdDvlpmtLn."Template Line No." := BETFNAdmeasurementScaleLn."Template Line No.";
-            BETFNAdmeasProdDvlpmtLn.Tolerance := BETFNAdmeasurementScaleLn.Tolerance;  // beterna FD 25.07.17
+            BETFNAdmeasProdDvlpmtLn.Tolerance := BETFNAdmeasurementScaleLn.Tolerance;
 
             Clear(RecordRef);
             RecordRef.GetTable(BETFNAdmeasurementScaleLn);
@@ -479,7 +447,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             BETFNAdmeasProdDvlpmtLn."Admeas. Scale Line No." := BETFNAdmeasurementScaleLn."Line No.";
             BETFNAdmeasProdDvlpmtLn.Insert();
         until BETFNAdmeasurementScaleLn.Next() = 0;
-        // ...beterna FD 22.06.17
     end;
 
     /// <summary>
@@ -495,13 +462,10 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         i: Integer;
     begin
         if BETFNAdmeasProdDvlpmtLn.Get(BETFNAdmeasProdDvlpmt."No.", BETFNAdmeasProdDvlpmtLn."Line Type"::Size, 10000) then
-            // beterna FD 21.06.17
             BETFNAdmeasProdDvlpmtLn.Delete();
-        // beterna FD 22.06.17...
         BETFNAdmeasProdRcdgHdr.Reset();
         BETFNAdmeasProdRcdgHdr.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
         BETFNAdmeasProdRcdgHdr.SetRange(Status, BETFNAdmeasProdRcdgHdr.Status::Finished);
-        // beterna FD 26.06.17
         if not BETFNAdmeasProdRcdgHdr.Find('-') then
             exit;
 
@@ -537,11 +501,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     var
         CannotBeReleasedErr: Label '%1 %2 cannot be released, because of existing open recordings.', Comment = '%1, %2';
     begin
-        // beterna FD 22.06.17...
         if StatusParam = StatusParam::Released then
             if not CheckOpenRecordings(BETFNAdmeasProdDvlpmt) then
                 Error(CannotBeReleasedErr, TableCaption(), BETFNAdmeasProdDvlpmt."No.");
-        // ...beterna FD 22.06.17
 
         BETFNAdmeasProdDvlpmt.Validate(Status, StatusParam);
     end;
@@ -578,7 +540,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             exit;
 
         if not BETFNAdmeasProdDvlpmtLn.Get(BETFNAdmeasProdDvlpmt."No.", BETFNAdmeasProdDvlpmtLn."Line Type"::Size, 10000) then
-            // beterna FD 21.06.17
             exit;
 
         j := 0;
@@ -599,7 +560,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
         BETFNAdmeasProdDvlpmtLn2.Reset();
         BETFNAdmeasProdDvlpmtLn2.SetRange("Document No.", BETFNAdmeasProdDvlpmt."No.");
-        // beterna FD 21.06.17
         BETFNAdmeasProdDvlpmtLn2.SetRange("Line Type", BETFNAdmeasProdDvlpmtLn2."Line Type"::Admeasurement);
         if BETFNAdmeasProdDvlpmtLn2.Find('-') then
             repeat
@@ -635,7 +595,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     /// <param name="BETFNAdmeasProdDvlpmt">VAR Record "BET FN Admeas Prod Dvlpmt".</param>
     procedure UpdateOverwatch(var BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt")
     begin
-        // beterna FD 22.06.17
         TransferTemplate(BETFNAdmeasProdDvlpmt);
         SetTemplateColumn(BETFNAdmeasProdDvlpmt);
         GetValues(BETFNAdmeasProdDvlpmt);
@@ -658,7 +617,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         IntBuffer: Integer;
         SizeIndex: Integer;
     begin
-        // beterna FD 22.06.17
         BETFNAdmeasProdDvlpmt.TestField("Gradin Reference Size");
 
         BETFNAdmeasProdDvlpmtLnSizeLine.Reset();

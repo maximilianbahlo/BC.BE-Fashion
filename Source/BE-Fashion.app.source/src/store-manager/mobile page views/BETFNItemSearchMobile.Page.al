@@ -187,7 +187,6 @@ page 5407555 "BET FN Item Search Mobile"
                     var
                         BETFNColours: Page "BET FN Colours";
                     begin
-                        // BEDAV USC 15.10.15 lokale Page geändert
                         BETFNColours.LookupMode(true);
                         if BETFNColours.RunModal() = Action::LookupOK then begin
                             Text := BETFNColours.GetSelectionFilter();

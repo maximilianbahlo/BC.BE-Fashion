@@ -4,8 +4,6 @@
 /// </summary>
 table 5232581 "BET FN Logistician Cue"
 {
-    // BEDAV SF 16.03.16 new fields 60..61
-    // BEDAV SF 30.05.16 new fields 62..63
 
     Caption = 'Logistician Cue';
     DataClassification = CustomerContent;

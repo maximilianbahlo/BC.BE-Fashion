@@ -4,7 +4,6 @@
 /// </summary>
 page 5232701 "BET FN Posted Grat Lns Subp"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     Caption = 'Lines';
     DataCaptionFields = "Document No.";

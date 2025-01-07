@@ -45,12 +45,12 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
             TotalText := StrSubstNo(TotalTxt, GLSetup."LCY Code");
             TotalInclVATText := StrSubstNo(TotalInclVATTxt, GLSetup."LCY Code");
             TotalExclVATText := StrSubstNo(TotalExclVATTxt, GLSetup."LCY Code");
-            NewCurrencyCode_P := GLSetup."LCY Code";  //beterna LS 19.06.2018
+            NewCurrencyCode_P := GLSetup."LCY Code";
         end else begin
             TotalText := StrSubstNo(TotalTxt, CurrencyCode);
             TotalInclVATText := StrSubstNo(TotalInclVATTxt, CurrencyCode);
             TotalExclVATText := StrSubstNo(TotalExclVATTxt, CurrencyCode);
-            NewCurrencyCode_P := CurrencyCode;  //beterna LS 19.06.2018
+            NewCurrencyCode_P := CurrencyCode;
         end;
     end;
 
@@ -79,7 +79,6 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //beterna LS 25.06.2018
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 

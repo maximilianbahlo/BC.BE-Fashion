@@ -18,7 +18,6 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
         GetSourceDocuments_LR: Report "Get Source Documents";
         SourceDocSelection_LP: Page "Source Documents";
     begin
-        // beterna CLI 25.07.19 aus COD5751 Fkt. GetSingleInboundDoc
         Clear(GetSourceDocuments_LR);
         WhseReceiptHeader_PT.Find();
 
@@ -28,8 +27,6 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
         // Fashion : WhseRqst.FilterGroup(0);
         WhseRqst_LT.SetRange("Document Status", WhseRqst_LT."Document Status"::Released);
         WhseRqst_LT.SetRange("Completely Handled", false);
-
-        // BEDAV FD 15.03.16...
         case WhseReceiptHeader_PT."BET FN Destination Type" of
             WhseReceiptHeader_PT."BET FN Destination Type"::Vendor:  // WE aus Bestellungen/Avisen
                 begin
@@ -50,7 +47,6 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
                     WhseRqst_LT.SetRange("Destination No.", WhseReceiptHeader_PT."BET FN Destination No");
                 end;
         end;
-        // ...BEDAV FD 15.03.16
 
         if WhseReceiptHeader_PT."BET FN Currency Code" <> '' then
             WhseRqst_LT.SetRange("BET FN Currency Code", WhseReceiptHeader_PT."BET FN Currency Code")
@@ -82,12 +78,9 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
             GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
             GetSourceDocuments_LR.RunModal();
         end;
-
-        // beterna CLI 30.01.19...
         WhseReceiptHeader_PT.LockTable();
         ;
         WhseReceiptHeader_PT.Get(WhseReceiptHeader_PT."No.");
-        // ...beterna CLI 30.01.19
 
         WhseReceiptHeader_PT."Document Status" := WhseReceiptHeader_PT.GetHeaderStatus(0);
         WhseReceiptHeader_PT.Modify();
@@ -99,7 +92,6 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetSingleInboundDoc_FN(WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
-        // beterna CLI 25.07.19 aus COD5751
     end;
 
 }

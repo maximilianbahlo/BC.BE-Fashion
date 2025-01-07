@@ -4,11 +4,7 @@
 /// </summary>
 page 5232601 "BET FN Sales Agent Role Center"
 {
-    // BEDAV SF 14.03.16 - Aufruf Debitorenstruktur
-    // BEDAV FL 01.12.16 - Kontrollzeilen (#347)
-    // BEDAV USC 28.12.16 - Aufruf Artikelsuche und Debitorensuche
     // 
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
 
     Caption = 'Sales Agent Role Center';
     PageType = RoleCenter;

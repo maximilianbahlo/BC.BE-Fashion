@@ -5,7 +5,6 @@
 page 5232611 "BET FN Accountant Activs FN"
 {
     // Form 9073
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
 
     Caption = 'Activities';
     PageType = CardPart;

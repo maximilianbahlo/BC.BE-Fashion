@@ -4,8 +4,6 @@
 /// </summary>
 page 5232630 "BET FN Document Commission Lns"
 {
-    // BEDAV SF 04.05.15 manuell Prov Zeilen
-    // BEDAV DP 30.05.16 manuelle Prov. Felder nicht editierbar (erstellt von etc.)
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -129,7 +127,6 @@ page 5232630 "BET FN Document Commission Lns"
                 var
                     CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                 begin
-                    //BEDAV SF 04.05.15
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.CreateManuallyDocumentCommissionLine(Rec);
                 end;

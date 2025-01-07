@@ -15,7 +15,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     var
         Item_LT: Record Item;
     begin
-        // beterna CLI 24.02.19
         // Fashion WHS
         WhseJnlLine_PT."BET FN Item No 2" := WarehouseActivityLine_PT."BET FN Item No 2";
         WhseJnlLine_PT.Description := WarehouseActivityLine_PT.Description;
@@ -38,7 +37,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     /// <param name="ItemJnlLine_PT">Record "Item Journal Line".</param>
     procedure InsertFNFieldsFromItemJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
-        // beterna CLI 20.03.19
         // Fashion WHS
         WarehouseJournalLine_PT."BET FN EAN" := ItemJnlLine_PT."BET FN EAN Code";
 #pragma warning disable AL0432
@@ -63,7 +61,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     var
         Item_LT: Record Item;
     begin
-        // beterna CLI 26.04.19
         // Fashion WHS
         Item_LT.Get(WarehouseJournalLine_PT."Item No.");
         WarehouseJournalLine_PT."BET FN Item No 2" := WarehouseActivityLine_PT."BET FN Item No 2";
@@ -87,7 +84,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 31.07.19 aus TAB7311 Warehouse Journal Line
         // Fashion WHS
         if WarehouseJournalLine_PT."Item No." = '' then
             exit;
@@ -131,9 +127,7 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
-        // beterna CLI 31.07.19 aus TAB7311 Warehouse Journal Line
         // Fashion WHS
-        // BEDAV USC 15.10.15 ColourCode_P Code10 => Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -164,7 +158,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     var
         Location_LT: Record Location;
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7311 "Warehouse Journal Line" Whse. Document Type - OnValidate().
         // Fashion WHS
         if (Location_LT.Get(WarehouseJournalLine_PT."Location Code")) and

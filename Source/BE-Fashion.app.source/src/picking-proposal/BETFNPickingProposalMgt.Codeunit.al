@@ -51,13 +51,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         InventoryQuantity_L := 0;
         // Fashion WHS...
         /*
-        // ...Fashion WHS
         Location_LT.TestField("Directed Put-away and Pick",false);
         
         // Fashion WHS...
         */
         if not Location_LT."Bin Mandatory" then begin
-            // ...Fashion WHS
 
             ValueEntry_LT.Reset();
             ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code",
@@ -80,7 +78,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                                                             SalesLine_PT."Variant Code");
 
         end;
-        // ...Fashion WHS
 
         //bereits in WA
         WhseShpmtLine_LT.Reset();
@@ -141,19 +138,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // Fashion WHS...
         /*
         //Prüfung auskommentiert, da Lagerorte mit Stellplätzen und Zonen verwendet werden sollen
-        // ...Fashion WHS
         
         Location_LT.TestField("Directed Put-away and Pick",false);
         
         // Fashion WHS...
         */
-        // ...Fashion WHS
 
         InventoryQuantity_L := 0;
 
         // Fashion WHS...
         if not Location_LT."Bin Mandatory" then begin
-            // ...Fashion WHS
 
             ValueEntry_LT.Reset();
             ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code",
@@ -173,7 +167,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                                                         Location_P,
                                                         VariantCode_P);
         end;
-        // ...Fashion WHS
 
         WhseShpmtLine_LT.Reset();
         WhseShpmtLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code");
@@ -215,7 +208,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         QuantityToAllocate_L: Decimal;
         LineAlreadyExistsErr: Label 'Line already exists';
     begin
-        // BEDAV FD 26.01.17 Neuer Parameter CustomerBlockReasonCode_P
         if SalesLine_PT.FindSet() then
             repeat
                 BETFNICDSShipmentMgt.TestStatusReleasedForICDS(SalesLine_PT);
@@ -260,10 +252,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     if SalesLine_PT.Quantity = 0 then
                         DecimalBuffer_L := 0
                     else
-                        //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
                         //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
                         DecimalBuffer_L := Round(SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity);
-                    //...BEDAV LT 17.03.16
 
                     PickingProposalLine_LT."Amount (LCY)" := PickingProposalLine_LT.Quantity * DecimalBuffer_L;
 
@@ -295,7 +285,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     Item_LT.Get(PickingProposalLine_LT."Item No.");
                     PickingProposalLine_LT."Item No. 2" := Item_LT."No. 2";
                     PickingProposalLine_LT."Item Category Code" := SalesLine_PT."Item Category Code";
-                    PickingProposalLine_LT."Customer Block Reason Code" := CustomerBlockReasonCode_P; // BEDAV FD 26.01.17
+                    PickingProposalLine_LT."Customer Block Reason Code" := CustomerBlockReasonCode_P;
                     OnBeforeInsertPickingProposalLine(PickingProposalLine_LT, PickingProposalHeader_PT, SalesLine_PT, SalesHeader_LT);
                     if InsertLine_L then
                         PickingProposalLine_LT.Insert()
@@ -518,7 +508,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     if not FindWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, AllocationDocumentNo_L, FilterAllocationDocNo_P, PickingProposalLine_LT."Customer Block Reason Code") then begin
                         InsertWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, CopyStr(PickingProposalHeader_PT."Whs. Shipments for User", 1, 20));
                         WhseShpmtHeader_LT."BET FN Allocation Document No" := PickingProposalLine_LT."Document No.";
-                        WhseShpmtHeader_LT."BET FN Customer Block Rsn Code" := PickingProposalLine_LT."Customer Block Reason Code"; // BEDAV FD 26.01.17
+                        WhseShpmtHeader_LT."BET FN Customer Block Rsn Code" := PickingProposalLine_LT."Customer Block Reason Code";
                         WhseShpmtHeader_LT.Modify();
 
                         CreatedWhseShpmtHeader_PT.Init();
@@ -535,7 +525,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         OnBeforeModifyWhseShpmtLine(WhseShpmtLine_LT, WhseShpmtHeader_LT, SalesLine_LT, PickingProposalLine_LT);
                         WhseShpmtLine_LT.Modify();
                     end else begin
-                        // beterna SKe 11.02.2020 .. Bereinigung BC/AL, statt:
                         // WhseCreateSourceDoc_LC.SetOutstandingQuantity_FN(QuantityToShip_L);  //Menge setzen
                         // WhseCreateSourceDoc_LC.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
                         // WhseCreateSourceDoc_LC.GetWhseShpmtLine_FN(WhseShpmtLine_LT);
@@ -554,7 +543,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         WhseShpmtLine_LT.LockTable();
                         WhseShpmtLine_LT.FindLast();
                         WhseShpmtLine_LT.Validate(Quantity, QuantityToShip_L);
-                        // .. beterna SKe 11.02.2020
 
                         WhseShpmtLine_LT."BET FN Allocation Document No" := PickingProposalLine_LT."Document No.";
                         OnBeforeModifyWhseShpmtLine(WhseShpmtLine_LT, WhseShpmtHeader_LT, SalesLine_LT, PickingProposalLine_LT);
@@ -756,11 +744,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeader_PT."BET FN Destination Type" := WhseShpmtHeader_PT."BET FN Destination Type"::Customer;
         WhseShpmtHeader_PT."BET FN Destination No" := SalesLine_PT."Sell-to Customer No.";
         WhseShpmtHeader_PT.Insert(true);
-
-        // beterna CLI 30.07.19...
         // WhseShpmtHeader_PT.FillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT,SalesLine_PT);
         WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT);
-        // ...beterna CLI 30.07.19
         if AssignToUser_P <> '' then
             WhseShpmtHeader_PT.Validate("Assigned User ID", AssignToUser_P);
         OnBeforeModifyWhseShpmtHeader(WhseShpmtHeader_PT, SalesLine_PT);
@@ -771,21 +756,17 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         SalesHeader_LT: Record "Sales Header";
     begin
-        // BEDAV FD 26.01.17 Neuer Parameter CustomerBlockReasonCode_P
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
 
         WhseShpmtHeader_PT.Reset();
         WhseShpmtHeader_PT.SetRange("Location Code", SalesLine_PT."Location Code");
         WhseShpmtHeader_PT.SetRange("Shipping Agent Code", SalesHeader_LT."Shipping Agent Code");
         WhseShpmtHeader_PT.SetRange("Shipping Agent Service Code", SalesHeader_LT."Shipping Agent Service Code");
-
-        //BEDAV LT 17.04.15...
         //WhseShpmtHeader_PT.SetRange("Shipment Date",SalesLine_PT."Shipment Date");
         if SalesLine_PT."Shipment Date" > WorkDate() then
             WhseShpmtHeader_PT.SetRange("Shipment Date", SalesLine_PT."Shipment Date")
         else
             WhseShpmtHeader_PT.SetFilter("Shipment Date", '<=%1', WorkDate());
-        //...BEDAV LT 17.04.15
 
         WhseShpmtHeader_PT.SetRange("BET FN Source Type", Database::"Sales Line");
         WhseShpmtHeader_PT.SetRange("BET FN Source Subtype", SalesLine_PT."Document Type");
@@ -793,12 +774,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeader_PT.SetRange(Status, WhseShpmtHeader_PT.Status::Open);
         WhseShpmtHeader_PT.SetRange("BET FN Currency Code", SalesHeader_LT."Currency Code");
         WhseShpmtHeader_PT.SetRange("Shipment Method Code", SalesHeader_LT."Shipment Method Code");
-        // BEDAV USC 19.06.14..
         WhseShpmtHeader_PT.SetRange("BET FN Destination Type", WhseShpmtHeader_PT."BET FN Destination Type"::Customer);
         WhseShpmtHeader_PT.SetRange("BET FN Destination No", SalesLine_PT."Sell-to Customer No.");
-        // ..BEDAV USC 19.06.14
-
-        // BEDAV FL 12.05.14...
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Name", SalesHeader_LT."Ship-to Name");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Name 2", SalesHeader_LT."Ship-to Name 2");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Address", SalesHeader_LT."Ship-to Address");
@@ -808,7 +785,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Posting Code", SalesHeader_LT."Ship-to Post Code");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To County", SalesHeader_LT."Ship-to County");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Cntry Rgn Code", SalesHeader_LT."Ship-to Country/Region Code");
-        // ...BEDAV FL 12.05.14
 
         if FilterAllocationDocNo_P then
             WhseShpmtHeader_PT.SetRange("BET FN Allocation Document No", AllocationDocumentNo_P);
@@ -816,22 +792,13 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         //bei Vorauskasse immer nur EIN Auftrag je Warenausgang
         if (SalesHeader_LT."Prepayment %" <> 0) then
             WhseShpmtHeader_PT.SetRange("BET FN Source No", SalesLine_PT."Document No.");
-
-        //BEDAV LT 27.04.15...
         if SalesHeader_LT."BET FN Per Order One Whse Shpt" then begin
             WhseShpmtHeader_PT.SetRange("BET FN Per Order One Whse Shpt", true);
             WhseShpmtHeader_PT.SetRange("BET FN Source No", SalesLine_PT."Document No.");
         end else
             WhseShpmtHeader_PT.SetRange("BET FN Per Order One Whse Shpt", false);
-        //...BEDAV LT 27.04.15
-
-        //BEDAV SF 15.03.16...
         WhseShpmtHeader_PT.SetRange("BET FN Prepayment Invoice Pstd", false); //wenn Vorauszahlungsrechnung erstellt/gebucht, nicht mehr anfügen
-        //...BEDAV SF 15.03.16
-
-        // BEDAV FD 26.01.17...
         WhseShpmtHeader_PT.SetRange("BET FN Customer Block Rsn Code", CustomerBlockReasonCode_P);
-        // ...BEDAV FD 26.01.17
         OnAfterFilterWhseShipmentHeader(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);
         exit(WhseShpmtHeader_PT.FindFirst());
     end;
@@ -924,20 +891,18 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
                 PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
                 PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
-                // beterna MTH 26.09.18 ...
                 PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
                 PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
                 PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
-                // ... beterna MTH 26.09.18
                 PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
                 PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
                 OnAfterFilterQueryPickingProposal(PickingProposal_LQ, PickingProposalPresFilter_PT);
                 PickingProposal_LQ.Open();
                 while PickingProposal_LQ.Read() do begin
                     SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
-                    ExistsSourceNoInPickingProp_L := ExistsSourceNoInPickingProposal(SalesLine_LT."Document No.", SalesLine_LT."Line No.");//BEDAV SF 17.11.16
+                    ExistsSourceNoInPickingProp_L := ExistsSourceNoInPickingProposal(SalesLine_LT."Document No.", SalesLine_LT."Line No.");
                     SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
-                    if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0) and (not ExistsSourceNoInPickingProp_L) then begin //BEDAV SF 17.11.16 + ExistsSourceNoInPickingProp_L
+                    if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0) and (not ExistsSourceNoInPickingProp_L) then begin
                         NextLineNo_L := NextLineNo_L + 1;
                         CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
                     end;
@@ -965,11 +930,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
                     PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
                     PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
-                    // beterna MTH 26.09.18 ...
                     PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
                     PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
                     PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
-                    // ... beterna MTH 26.09.18
                     PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
                     PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
                     OnAfterFilterQueryPickingProposalItem(PickingProposal_LQ, PickingProposalPresFilter_PT, PickProposalItemPreselect_LT);
@@ -1094,17 +1057,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         if SalesLine_PT."Prepmt. Line Amount" <> 0 then
             if SalesLine_PT."Currency Code" <> '' then
                 SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-
-        // beterna MTH 26.09.18...
         Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
         PickingProposalPreselDet_LT."Customer Group" := Customer_LT."BET FN Customer Group";
         PickingProposalPreselDet_LT."Sell-to Name" := CopyStr(Customer_LT.Name, 1, MaxStrLen(PickingProposalPreselDet_LT."Sell-to Name"));
-        // ...beterna MTH 26.09.18
-
-        //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
         //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
         DecimalBuffer_L := Round(SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity);
-        //...BEDAV LT 17.03.16
         BETFNICDSShipmentMgt.SetFinalCustomerForICDSSalesOrder(PickingProposalPreselDet_LT, SalesLine_PT, DecimalBuffer_L);
 
         PickingProposalPreselDet_LT."Outstanding Amount (LCY)" := DecimalBuffer_L * PickingProposalPreselDet_LT."Outstanding Quantity";
@@ -1188,7 +1145,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
                     PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
                     PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
-                    PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";    // beterna MTH 26.09.18
+                    PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";
                     case SalesHeader_LT."Shipping Advice" of
                         SalesHeader_LT."Shipping Advice"::Partial:
                             PickingProposalPreselection_LT."Shipping Advice" := PickingProposalPreselection_LT."Shipping Advice"::Partial;
@@ -1198,7 +1155,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
                     if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
                         PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
-                    PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code"); // BEDAV FD 26.01.17
+                    PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code");
                     OnBeforeInsertPickingProposalPreselection(PickingProposalPreselection_LT, SalesHeader_LT);
                     PickingProposalPreselection_LT.Insert(true);
                 end;
@@ -1290,13 +1247,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount"
         then
             PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
-
-        // beterna CLI 07.05.2020 #1363...
         // if PickingProposalHeader_PT."Allocation sequence" =
         // PickingProposalHeader_PT."Allocation sequence"::"2"
         // then
         //  PickingProposalPreselection_LT.SetCurrentKey("Document No.","Max. Shipment Amount (LCY)");
-        // ...beterna CLI 07.05.2020
 
         PickingProposalPreselection_LT.Ascending(false);
         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
@@ -1412,7 +1366,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
             PickingProposalPreselection_LT."Outstanding Amount (LCY)" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Amount_LCY;
             PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
-            PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code"); // BEDAV FD 26.01.17
+            PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code");
 
             OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(PickingProposalPreselection_LT, SalesHeader_LT);
             PickingProposalPreselection_LT.Insert(true);
@@ -1467,7 +1421,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         then
             Error(StatusMustBePresetErr);
 
-        if not SkipAskConfirm_G then    // beterna MTH 26.09.18
+        if not SkipAskConfirm_G then
             if not ConfirmManagement.GetResponse(StrSubstNo(StartAllocationForLinesQst, PickingProposalPreselection_PT.Count()), false) then
                 exit;
 
@@ -1562,7 +1516,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         then
             Error(StatusMustBePresetErr);
 
-        if not SkipAskConfirm_G then    // beterna MTH 26.09.18
+        if not SkipAskConfirm_G then
             if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllocationQst, PickingProposalPreselection_PT.Count()), false) then
                 exit;
 
@@ -1663,7 +1617,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     begin
         PickingProposalPreselection_PT.SetRange("Whs. Shipment created", false);
         PickingProposalPreselection_PT.SetRange(Allocated, true);
-        if not SkipAskConfirm_G then    // beterna MTH 26.09.18
+        if not SkipAskConfirm_G then
             if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseShipmentsForLinesQst, PickingProposalPreselection_PT.Count()), false) then
                 exit;
 
@@ -1702,15 +1656,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         StartAllocation_L := ConfirmManagement.GetResponse(StrSubstNo(CreateWhseShipmentsWithPartialQst, PickingProposalPreselection_LT."No."), false)
                     else
                         StartAllocation_L := true;
-
-                    // beterna MTH 26.09.18...
                     if PercentValueToCreateWhseShipment_G > 0 then
                         if PickingProposalPreselection_LT."Outstanding Quantity" <> 0 then begin
                             AllocablePercent_L := Round((PickingProposalPreselection_LT."Allocable Quantity" * 100) / PickingProposalPreselection_LT."Outstanding Quantity", 1);
                             if AllocablePercent_L < PercentValueToCreateWhseShipment_G then
                                 StartAllocation_L := false;
                         end;
-                    // ...beterna MTH 26.09.18
 
                     if StartAllocation_L then begin
                         Clear(PickingProposalAggregation_LT);
@@ -1900,8 +1851,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item); // beterna CLI 08.11.2018 #1236
-        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);  // beterna CLI 16.04.2019 #1295
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
 
         NextLineNo_L := 0;
         Clear(PickingProposalMgt_LC);
@@ -1913,14 +1864,13 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPresFilter_LT.SetFilter("Sales Document No.", SalesHeader_PT."No.");
 
         PickingProposalMgt_LC.Preselection(PickingProposalPresFilter_LT, PickingProposalHeader_LT, true, '', '', '');
-        PickingProposalMgt_LC.AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_LT, NextLineNo_L, SalesHeader_PT."BET FN Customer Block Rsn Code"); // BEDAV FD 30.01.17
+        PickingProposalMgt_LC.AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_LT, NextLineNo_L, SalesHeader_PT."BET FN Customer Block Rsn Code");
         PickingProposalMgt_LC.CreateWhseShipments(PickingProposalHeader_LT, PickingProposalAggregation_LT, false,
                                                   TempWhseShpmtHeader_LTT, TempCustomer_LTT, true);
 
         TempWhseShpmtHeader_LTT.Reset();
         if TempWhseShpmtHeader_LTT.FindFirst() then begin
             if ShowWhseShipments_P then begin
-                //BEDAV LT 29.02.16 wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
                 //if Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
                 Clear(WhsShipHeader_LT);
                 WhsShipHeader_LT.SetRange("No.", TempWhseShpmtHeader_LTT."No.");
@@ -2069,11 +2019,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 if SalesLine_LT."Prepmt. Line Amount" <> 0 then
                     if SalesLine_LT."Currency Code" <> '' then
                         SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
-
-                //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
                 //DecimalBuffer_L := Round((SalesLine_LT."Amount (LCY)" + PrepaymentAmountLCY_L)  / SalesLine_LT.Quantity);
                 DecimalBuffer_L := Round(SalesLine_LT."BET FN Amount LCY" / SalesLine_LT.Quantity);
-                //...BEDAV LT 17.03.16
 
                 AmountLCY_P := AmountLCY_P + DecimalBuffer_L * SalesLine_LT."Outstanding Qty. (Base)";
                 AmountAllocatedLCY_P := AmountAllocatedLCY_P + DecimalBuffer_L * SalesLine_LT."BET FN Outstd Qty In Whse Base";
@@ -2145,7 +2092,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WarehouseEntry_LT.SetRange("Variant Code", VariantCode_P);
         WarehouseEntry_LT.CalcSums("BET FN Remaining Quantity");
         exit(WarehouseEntry_LT."BET FN Remaining Quantity");
-        // ...Fashion WHS
     end;
 
     procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
@@ -2168,7 +2114,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         ExistsOpenAllocPerSource_LQ: Query "BET FN Exists Open Alloc Src";
     begin
-        //BEDAV  SF 17.11.16 FN Ticket 744
         //Prüfen ob Auftragszeilen bereits in einer Zuteilung ist, die noch nicht abgeschlossen sind.
         Clear(ExistsOpenAllocPerSource_LQ);
         ExistsOpenAllocPerSource_LQ.SetRange(Filter_Source_No, SourceNo_P);
@@ -2181,20 +2126,17 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure SetSkipAskConfirm(SkipAskConfirm_P: Boolean)
     begin
-        //beterna MTH 26.09.18
         SkipAskConfirm_G := SkipAskConfirm_P;
     end;
 
     procedure SetPercentValueToCreateWarehouseShipment(PercentValueToCreateWhseShipment_P: Decimal)
     begin
-        // beterna MTH 26.09.18
         //Prozentwert von aussen mitgeben, wieviel Prozent mind. zugeteilt werden müssen, damit Warenausgang erstellt wird.
         PercentValueToCreateWhseShipment_G := PercentValueToCreateWhseShipment_P;
     end;
 
     procedure SetPreselectionFilterFromTemplate(var PickingProposalPresFilter_PT: Record "BET FN Picking Prpsl Pres Fltr"; PickPropBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup")
     begin
-        //beterna MTH 01.10.18
         PickingProposalPresFilter_PT.Reset();
         PickingProposalPresFilter_PT.SetFilter("Shipment Date", StrSubstNo('..%1', Format(CalcDate(PickPropBatchSetup_PT."Shipment Date Formula", WorkDate()))));
         PickingProposalPresFilter_PT.SetFilter("Location Code", PickPropBatchSetup_PT."Location Filter");
@@ -2228,19 +2170,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // Fashion WHS...
         /*
         //Prüfung auskommentiert, da Lagerorte mit Stellplätzen und Zonen verwendet werden sollen
-        // ...Fashion WHS
         
         Location_LT.TestField("Directed Put-away and Pick",false);
         
         // Fashion WHS...
         */
-        // ...Fashion WHS
 
         InventoryQuantity_L := 0;
 
         // Fashion WHS...
         if not Location_LT."Bin Mandatory" then begin
-            // ...Fashion WHS
 
             ValueEntry_LT.Reset();
             ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code",
@@ -2263,7 +2202,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                                                             SalesLine."Location Code",
                                                             SalesLine."Variant Code");
         end;
-        // ...Fashion WHS
 
         WhseShpmtLine_LT.Reset();
         WhseShpmtLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code");

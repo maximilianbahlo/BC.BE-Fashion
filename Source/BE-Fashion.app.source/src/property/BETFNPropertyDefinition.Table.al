@@ -4,7 +4,6 @@
 /// </summary>
 table 5138683 "BET FN Property Definition"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Property Definitions';
     DrillDownPageId = "BET FN Property Definition";

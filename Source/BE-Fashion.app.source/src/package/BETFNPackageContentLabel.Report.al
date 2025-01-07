@@ -4,7 +4,6 @@
 /// </summary>
 report 5079415 "BET FN Package Content Label"
 {
-    // beterna CLI 05.03.19 Code-Isolierung: Anpassung Variable FormatAddr_LC in Trigger "Package Header - OnAfterGetRecord" (COD365 -> COD5079419)
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -131,8 +130,6 @@ report 5079415 "BET FN Package Content Label"
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.DeleteAll();
                 FillTempPackageLines(TempPackageLine_GTT, CopyStr("No.", 1, 10));
-
-                // // beterna OW 01.07.20 ...
                 // TempBarcodeTenantMedia_GTT.Reset();
                 // TempBarcodeTenantMedia_GTT.DeleteAll();
                 // Clear(BarcodeScanMgt_LC);
@@ -147,7 +144,6 @@ report 5079415 "BET FN Package Content Label"
                 //     TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                 //     CopyStream(OutStream_L, InStream_L);
                 // end;
-                // // ... beterna OW 01.07.20
 
                 BETFNFashionSetup.Get();
                 if BETFNFashionSetup."Create Barcodes with BE-Code" then begin

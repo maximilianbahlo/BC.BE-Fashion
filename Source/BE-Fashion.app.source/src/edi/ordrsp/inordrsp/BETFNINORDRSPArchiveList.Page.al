@@ -4,7 +4,6 @@
 /// </summary>
 page 5079483 "BET FN IN ORDRSP Archive List"
 {
-    // BEDAV BL 02.02.2017 Layout
 
     ApplicationArea = All;
     Caption = 'IN ORDRSP Archives';
@@ -156,7 +155,6 @@ page 5079483 "BET FN IN ORDRSP Archive List"
                     PurchaseHeader_LT: Record "Purchase Header";
                     FashionPurchaseOrder_LP: Page "Purchase Order";
                 begin
-                    // BEDAV OL CZ 14.11.14
                     PurchaseHeader_LT.Reset();
                     PurchaseHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN ORDRSP Header");
                     PurchaseHeader_LT.SetRange("BET FN Source Subtype", 0);

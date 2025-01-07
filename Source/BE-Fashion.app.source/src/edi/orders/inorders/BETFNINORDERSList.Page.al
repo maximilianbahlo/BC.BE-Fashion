@@ -4,8 +4,6 @@
 /// </summary>
 page 5079460 "BET FN IN ORDERS List"
 {
-    // BEDAV BL 07.04.2016 : Aktionen bearbeitet
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN ORDERs';
@@ -247,7 +245,6 @@ page 5079460 "BET FN IN ORDERS List"
                         ConfirmManagement: Codeunit "Confirm Management";
                         CheckQst: Label 'Check %1 %2?', Comment = '%1 %2';
                     begin
-                        //BEDAV BL 07.04.2016
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                         if INORDERSHeader_LT.FindSet(true) then
                             if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, INORDERSHeader_LT.Count(), Rec.TableCaption()), false) then
@@ -280,7 +277,6 @@ page 5079460 "BET FN IN ORDERS List"
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create %1 Sales Orders?', Comment = '%1';
                     begin
-                        //BEDAV BL 07.04.2016
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                         if INORDERSHeader_LT.FindSet(true) then
                             if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, INORDERSHeader_LT.Count()), false) then

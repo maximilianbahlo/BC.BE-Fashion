@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5407858 "BET FN Item Appln Ent Ext" extends "Item Application Entry"
 {
-    // Fashion BEDAV USC 09.10.14 - neues Feld 5079200, für Ausgleichspostennr. bei Umlagerung eines Artikels mit Durchschnittspreisbewertung
     //                            - Key FN Old Entry No.,Cost Application
 
     fields

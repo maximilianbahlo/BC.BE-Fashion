@@ -4,8 +4,6 @@
 /// </summary>
 table 5079460 "BET FN IN SLSRPT Header"
 {
-    // BEDAV BL 10.01.2017 : Feld ID von "Manual Archived" von ID 5407700 zu ID 10005 geändert
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN SLSRPT Header';
     DrillDownPageId = "BET FN IN SLSRPT List";

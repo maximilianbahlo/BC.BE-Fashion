@@ -4,7 +4,6 @@
 /// </summary>
 report 5079234 "BET FN Copy Document Transfer"
 {
-    // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "OnPreReport" angepasst
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -97,10 +96,8 @@ report 5079234 "BET FN Copy Document Transfer"
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
         CopyDocMgt.SetProperties(IncludeHeader, false, false, false, false, false, false);
-        // beterna CLI 30.07.19...
         // CopyDocMgt.CopyTransferDocument_FN(DocNo,DocType_G,TransferHeader_GT,LinesWithQuantity_G);
         CopyDocumentMgtFunctions_LC.CopyTransferDocument_FN(DocNo, DocType_G, TransferHeader_GT, LinesWithQuantity_G);
-        // ...beterna CLI 30.07.19
     end;
 
     var

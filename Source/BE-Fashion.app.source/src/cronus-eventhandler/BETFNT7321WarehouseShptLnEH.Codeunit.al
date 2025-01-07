@@ -19,7 +19,7 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
             PrepaymentFNMgt_LC.CallCheckAllowDeleteWhseShipmentForLine(Rec);
 
             // [value-added-services]
-            BETFNValueAddedServMgt_LC.TraceWhseShptLineOnDelete(Rec); // beterna FD 02.11.20211
+            BETFNValueAddedServMgt_LC.TraceWhseShptLineOnDelete(Rec);
         end;
     end;
 

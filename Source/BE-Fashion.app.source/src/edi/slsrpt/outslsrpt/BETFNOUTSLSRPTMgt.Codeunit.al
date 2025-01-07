@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 {
-    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
 
 
     trigger OnRun()
@@ -158,14 +157,12 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                             EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
 
                         //Aktualisieren des Status bei zugehörigem Export Handler
-                        // BEDAV CZ 15.03.16 ...
                         OUTSLSRPTHeader2_LT.Reset();
                         OUTSLSRPTHeader2_LT.SetFilter("No.", '<>%1', OUTSLSRPTHeader_LT."No.");
                         OUTSLSRPTHeader2_LT.SetRange("Export Entry No.", OUTSLSRPTHeader_LT."Export Entry No.");
                         OUTSLSRPTHeader2_LT.SetRange("File created", false);
                         if OUTSLSRPTHeader2_LT.IsEmpty() then
                             EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
-                        // ... BEDAV CZ 15.03.16
 
                         Clear(ExportFileList);
                     end;
@@ -264,7 +261,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         GrossSalesPriceLCY: Decimal;
         NextEntryNo_L: Integer;
     begin
-        // [consignment] BEDAV CZ 17.02.16 ...
         // Prüfung ob überhaupt ein SLSRPT Posten erstellt werden soll..............
         if not CheckIfOutSlsrptEntryShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
             exit;
@@ -425,7 +421,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
-        // [consignment] BEDAV CZ 17.02.16 ...
         // Prüfung ob überhaupt ein SLSRPT Posten erstellt werden soll..............
         if not CheckIfOutSlsrptEntryShouldBeCreate(ValueEntry_PT, ValueEntry_PT."Item No.", ValueEntry_PT."Location Code") then
             exit;
@@ -569,10 +564,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         // Neue Funktion zu Erstellung von OUT SLSRPT
 
         EDISetup_LT.Get();
-        // beterna CLI 30.04.2020 #1259...
         // statt: EDISetup_LT.TestField(EDISetup_LT."ORDERS Message name");
         EDISetup_LT.TestField(EDISetup_LT."SLSRPT Message name");
-        // ...beterna CLI 30.04.2020
 
         OUTSLSRPTHeader_PT.Init();
         OUTSLSRPTHeader_PT."No." := '';

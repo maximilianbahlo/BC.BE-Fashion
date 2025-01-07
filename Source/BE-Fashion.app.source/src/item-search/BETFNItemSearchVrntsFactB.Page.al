@@ -4,9 +4,6 @@
 /// </summary>
 page 5407522 "BET FN Item Search Vrnts FactB"
 {
-    // BEDAV USC 14.02.13 aus ML übernommen
-    // BEDAV USC 02.12.14 Variable ItemNo_G entfernt
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Item Variants';
     PageType = ListPart;

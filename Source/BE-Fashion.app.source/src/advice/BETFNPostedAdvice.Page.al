@@ -4,7 +4,6 @@
 /// </summary>
 page 5232560 "BET FN Posted Advice"
 {
-    // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
 
     Caption = 'Posted Advice';
     DeleteAllowed = false;
@@ -210,10 +209,9 @@ page 5232560 "BET FN Posted Advice"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // [fashion-documents] ...
+                        // [fashion-documents]
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                        // ...[fashion-documents]
                     end;
                 }
             }

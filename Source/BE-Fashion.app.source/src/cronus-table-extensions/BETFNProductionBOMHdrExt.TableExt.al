@@ -5,11 +5,6 @@
 tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM Header"
 {
 
-    // BEDAV LT 24.03.15 Field Model No. 2
-    // BEDAV USC 22.07.15 Model Description: Text30 => Text50
-    // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna MTH 11.09.18 Einheit muss Basiseinheit des Artikels sein
-
     fields
     {
         field(5138661; "BET FN Model No"; Code[20])

@@ -4,9 +4,6 @@
 /// </summary>
 page 5079451 "BET FN IN PRICAT Subpage"
 {
-    // BEDAV OL CZ 11.11.14 Felder für Artikelattribute hinzugefügt
-    // beterna BL 10.05.2017 : Page nicht editierbar, Aktionen bearbeitet (#820)
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -440,18 +437,15 @@ page 5079451 "BET FN IN PRICAT Subpage"
                         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
                         INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     begin
-                        // beterna BL 10.05.2017 ...
                         CurrPage.SetSelectionFilter(INPRICATLine_LT);
                         INPRICATMgt_LC.SetIgnoreLine(INPRICATLine_LT, true);
                         CurrPage.Update(false);
 
                         /*statt:
-                        // BEDAV OL CZ 03.12.14
                         CurrPage.SetSelectionFilter(INPRICATLine_LT);
                         if not INPRICATLine_LT.IsEmpty() then
                           INPRICATLine_LT.ModifyAll("No Process",true);
                         */
-                        // ... beterna BL 10.05.2017
 
                     end;
                 }
@@ -466,18 +460,15 @@ page 5079451 "BET FN IN PRICAT Subpage"
                         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
                         INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     begin
-                        // beterna BL 10.05.2017 ...
                         CurrPage.SetSelectionFilter(INPRICATLine_LT);
                         INPRICATMgt_LC.SetIgnoreLine(INPRICATLine_LT, false);
                         CurrPage.Update(false);
 
                         /*statt:
-                        // BEDAV OL CZ 03.12.14
                         CurrPage.SetSelectionFilter(INPRICATLine_LT);
                         if not INPRICATLine_LT.IsEmpty() then
                           INPRICATLine_LT.ModifyAll("No Process",false);
                         */
-                        // ... beterna BL 10.05.2017
 
                     end;
                 }

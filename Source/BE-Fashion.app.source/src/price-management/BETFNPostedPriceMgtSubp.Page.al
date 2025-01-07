@@ -4,9 +4,6 @@
 /// </summary>
 page 5232623 "BET FN Posted Price Mgt Subp"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV FD 31.01.17 Ticket #788 "Item No. 2"
 
     AutoSplitKey = true;
     Caption = 'Lines';

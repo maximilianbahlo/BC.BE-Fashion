@@ -4,7 +4,6 @@
 /// </summary>
 page 5232637 "BET FN Advanced Text Mgt Lt"
 {
-    // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Text Management List';

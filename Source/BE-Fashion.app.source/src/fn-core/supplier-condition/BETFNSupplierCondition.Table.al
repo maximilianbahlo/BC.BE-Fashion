@@ -4,7 +4,6 @@
 /// </summary>
 table 5079255 "BET FN Supplier Condition"
 {
-    // BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
     // BET TK 13.06.19 #970 Reduce % Felder auf 1:2 Decimalstellen gestellt
 
     Caption = 'Supply Condition';
@@ -269,10 +268,8 @@ table 5079255 "BET FN Supplier Condition"
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_LTR: RecordRef;
     begin
-        // BEDAV THK 10.02.16...
         RecRefToCheck_LTR.GetTable(Rec);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-        // ...BEDAV THK 10.02.16
     end;
 
     trigger OnRename()

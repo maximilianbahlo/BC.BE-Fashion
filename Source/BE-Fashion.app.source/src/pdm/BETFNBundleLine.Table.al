@@ -4,8 +4,6 @@
 /// </summary>
 table 5138700 "BET FN Bundle Line"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV USC 29.10.15 Copy + Paste - Fehler behoben
 
     Caption = 'Bundle Line';
     DataCaptionFields = "Bundle No.", "Item No.";

@@ -6,7 +6,6 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
 {
     // Fashion NOS
     // 
-    // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'NOS Default Quantities to Replenish';
     DrillDownPageId = "BET FN NOS Sales Ent To Rplnsh";

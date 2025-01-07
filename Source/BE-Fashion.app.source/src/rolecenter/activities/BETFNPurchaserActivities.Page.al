@@ -6,10 +6,6 @@ page 5232609 "BET FN Purchaser Activities"
 {
     // Form 9073
     // 
-    // BEDAV LT 20.04.15 Field "Received Not Invoiced"
-    // BEDAV USC 01.07.15 "Overdue Date Filter" in OnOpenPage-Trigger setzen
-    // BEDAV SF 10.03.16. Funktionsaufruf Lieferdifferenzen
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
 
     Caption = 'Activities';
     PageType = CardPart;
@@ -223,7 +219,7 @@ page 5232609 "BET FN Purchaser Activities"
             Rec.Insert();
         end;
 
-        Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());  // BEDAV USC 01.07.15
+        Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());
     end;
 }
 

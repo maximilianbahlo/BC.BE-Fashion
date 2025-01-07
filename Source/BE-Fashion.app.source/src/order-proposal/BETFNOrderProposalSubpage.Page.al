@@ -4,8 +4,6 @@
 /// </summary>
 page 5232712 "BET FN Order Proposal Subpage"
 {
-    // beterna MTH 25.07.18 KBS
-    // beterna MTH 17.08.18 Artikelnummer muss 1. Feld in der Page sein - sonst fumktioniert die Indentation nicht!
 
     Caption = 'Lines';
     InsertAllowed = false;

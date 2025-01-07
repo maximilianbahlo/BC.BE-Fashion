@@ -4,7 +4,6 @@
 /// </summary>
 table 5407834 "BET FN Component Prov Dtl Ln"
 {
-    // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
 
     Caption = 'Comp. Providing Detail Line';
     DataClassification = CustomerContent;

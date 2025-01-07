@@ -4,7 +4,6 @@
 /// </summary>
 query 5407549 "BET FN SalesOrds WhseShpt "
 {
-    // BEDAV SF 26.02.16 Verwendung in C64
 
 
     elements

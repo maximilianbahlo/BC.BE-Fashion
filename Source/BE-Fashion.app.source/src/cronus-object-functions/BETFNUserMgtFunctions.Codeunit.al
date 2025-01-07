@@ -18,7 +18,6 @@ codeunit 5079416 "BET FN User Mgt Functions"
     /// <returns>Return value of type Code[10].</returns>
     procedure GetSalesFilter_FN(): Code[10]
     begin
-        // beterna CLI 26.02.19
         exit(GetSalesFilter2_FN(CopyStr(UserId(), 1, 50)));
     end;
 
@@ -31,7 +30,6 @@ codeunit 5079416 "BET FN User Mgt Functions"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna CLI 26.02.19
         if not HasGotSalesUserSetup_G then begin
             CompanyInformation_GT.Get();
             SalesUserRespCenter_G := CompanyInformation_GT."Responsibility Center";

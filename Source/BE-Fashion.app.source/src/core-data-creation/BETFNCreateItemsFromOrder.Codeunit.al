@@ -90,13 +90,11 @@ codeunit 5079300 "BET FN Create Items From Order"
             OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
 #pragma warning restore AL0432
             OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
-            Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");         // BEDAV CZ 11.03.16    --> Validierung der Retail Konsignationsart
+            Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");
             Item.Validate(Description, PurchaseLine.Description);
             Item.Validate("Item Category Code", PurchaseLine."Item Category Code");
-            // Item_GT."Product Group Code" := PurchaseLine_PT."Product Group Code";  // beterna CLI 09.12.2018
             Item.Validate(Description, PurchaseLine.Description);
             Item."Description 2" := PurchaseLine."Description 2";
-            // !! Item_GT."Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";                // BEDAV CZ 11.03.16
             Item."Vendor Item No." := PurchaseLine."Vendor Item No.";
             Item."BET FN Label Type" := PurchaseLine."BET FN Label Type";
             Item."BET FN Identification Nos Type" := PurchaseLine."BET FN Identification Nos Type";
@@ -105,11 +103,9 @@ codeunit 5079300 "BET FN Create Items From Order"
             Item."BET FN Division" := PurchaseLine."BET FN Division";
             Item."BET FN Main Waregroup" := PurchaseLine."BET FN Main Waregroup";
             Item."Item Category Code" := PurchaseLine."Item Category Code";
-            // BEDAV CZ 11.03.16 ...
             if not CalledFromEDI then
                 Item."Inventory Posting Group" := PurchaseLine."Posting Group";
             // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
-            // ... BEDAV CZ 11.03.16
             Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
             Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
             if (PurchaseLine."BET FN Identification Nos Type" = PurchaseLine."BET FN Identification Nos Type"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
@@ -182,20 +178,16 @@ codeunit 5079300 "BET FN Create Items From Order"
 
         IsHandled := false;
         OnBeforeColourHandling(Item, PurchaseLine, IsHandled);
-
-        // BEDAV USC 16.10.15 + 05.11.15...
         if (not IsHandled) and (PurchaseLine."BET FN Colour" <> '') then begin
             // Farben zugeordnet
             if not BETFNColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour") then begin
                 BETFNColoursAssigned.Init();
                 BETFNColoursAssigned.Validate("Item No.", Item."No.");
                 BETFNColoursAssigned.Validate("Colour Code", PurchaseLine."BET FN Colour");
-                // beterna DAN 15.11.17..
                 if BETFNFashionSetup."Use Vendor Colour as Internal" then begin
                     BETFNColoursAssigned."Colour Description" := PurchaseLine."BET FN Colour Description";
                     BETFNColoursAssigned."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
                 end;
-                // ..beterna DAN 15.11.17
                 OnBeforeInsertColoursAssigned(BETFNColoursAssigned, PurchaseLine);
                 BETFNColoursAssigned.Insert(true);
             end;
@@ -227,7 +219,6 @@ codeunit 5079300 "BET FN Create Items From Order"
                     end;
             end;
         end;
-        // ...BEDAV USC 16.10.15 + 05.11.15
 
         if PurchaseLine."BET FN Campaign No" <> '' then begin
             BETFNRetailActionAssigned.Init();
@@ -244,11 +235,11 @@ codeunit 5079300 "BET FN Create Items From Order"
             PurchaseLine."BET FN Size Run" := xPurchaseLine."BET FN Size Run";
             PurchaseLine."BET FN Size" := xPurchaseLine."BET FN Size";
             PurchaseLine."BET FN Colour" := xPurchaseLine."BET FN Colour";
-            PurchaseLine."BET FN Statistic Colour Code" := xPurchaseLine."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+            PurchaseLine."BET FN Statistic Colour Code" := xPurchaseLine."BET FN Statistic Colour Code";
             PurchaseLine."BET FN Colour Description" := xPurchaseLine."BET FN Colour Description";
-            PurchaseLine."BET FN Vendor Colour Code" := xPurchaseLine."BET FN Vendor Colour Code";   //beterna DAN 15.11.17
-            PurchaseLine."BET FN Vendor Colour Desc" := xPurchaseLine."BET FN Vendor Colour Desc";  //beterna DAN 15.11.17
-                                                                                                    // PurchaseLine_PT.GetVariant_FN(PurchaseLine_PT);
+            PurchaseLine."BET FN Vendor Colour Code" := xPurchaseLine."BET FN Vendor Colour Code";
+            PurchaseLine."BET FN Vendor Colour Desc" := xPurchaseLine."BET FN Vendor Colour Desc";
+            // PurchaseLine_PT.GetVariant_FN(PurchaseLine_PT);
             BETFNPurchaseLineFunctions.GetVariant_FN(PurchaseLine, 0);
             PurchaseLine.Modify();
         end;
@@ -637,20 +628,17 @@ codeunit 5079300 "BET FN Create Items From Order"
         PurchaseLine.TestField(Description);
         PurchaseLine.TestField("Item Category Code");
 
-        if not CalledFromEDI then     // BEDAV CZ 11.03.16
+        if not CalledFromEDI then
             PurchaseLine.TestField("Posting Group");
 
         PurchaseLine.TestField("BET FN Season");
         PurchaseLine.TestField("Unit Cost (LCY)");
         PurchaseLine.TestField("BET FN Gross Sales Price LCY");
         PurchaseLine.TestField("BET FN Label Price LCY");
-
-        // BEDAV USC 16.10.15..
         if Vendor."BET FN Use Vendor Colours" then begin
             PurchaseLine.TestField("BET FN Vendor Colour Code");
             PurchaseLine.TestField("BET FN Vendor Colour Desc");
         end;
-        // ...BEDAV USC 16.10.15
 
         if BETFNFashionSetup."Division used" then
             PurchaseLine.TestField("BET FN Division");

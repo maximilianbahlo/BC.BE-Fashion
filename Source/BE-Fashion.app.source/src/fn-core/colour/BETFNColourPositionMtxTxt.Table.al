@@ -4,7 +4,6 @@
 /// </summary>
 table 5138674 "BET FN Colour Position Mtx Txt"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Colour Position Matrix Text';
     DrillDownPageId = "BET FN Colour Position Mtx Txt";

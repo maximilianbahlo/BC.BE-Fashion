@@ -4,9 +4,6 @@
 /// </summary>
 table 5138664 "BET FN Prod BOM Mtx Buf"
 {
-    // BEDAV   LT  24.03.15 Field 505
-    // BEDAV   USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna ROP 12.06.18 - #1141 Field 1021..1040
 
     Caption = 'Prod. BOM Matrix Buffer';
     DataClassification = CustomerContent;

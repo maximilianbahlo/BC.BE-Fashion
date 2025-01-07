@@ -4,7 +4,6 @@
 /// </summary>
 table 5079487 "BET FN EDI Event Journal"
 {
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
 
     Caption = 'EDI Event Journal';
     DrillDownPageId = "BET FN EDI Event Journal";

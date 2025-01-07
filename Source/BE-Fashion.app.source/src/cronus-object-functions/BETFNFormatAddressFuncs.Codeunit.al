@@ -20,7 +20,7 @@ codeunit 5079419 "BET FN Format Address Funcs"
         FormatAddress_LC: Codeunit "Format Address";
     begin
         Clear(AddrArray_P);
-        Clear(CustAddrArray_P);  //BEDAV CLI 29.08.16
+        Clear(CustAddrArray_P);
         WhsShipLine_LT.Reset();
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_PT."No.");
         WhsShipLine_LT.SetFilter("Source No.", '<>%1', '');
@@ -29,22 +29,16 @@ codeunit 5079419 "BET FN Format Address Funcs"
                 WhsShipLine_LT."Source Document"::"Sales Order":
                     begin
                         SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, WhsShipLine_LT."Source No.");
-
-                        //BEDAV CLI 29.08.16 ...
                         //statt:
                         //SalesHeaderShipTo(AddrArray_P,SalesHeader_LT);
                         FormatAddress_LC.SalesHeaderShipTo(AddrArray_P, CustAddrArray_P, SalesHeader_LT);
-                        //... BEDAV CLI 29.08.16
 
                     end;
-
-                //BEDAV SF 10.09.15...
                 WhsShipLine_LT."Source Document"::"Outbound Transfer":
                     begin
                         TransferHeader_LT.Get(WhsShipLine_LT."Source No.");
                         FormatAddress_LC.TransferHeaderTransferTo(AddrArray_P, TransferHeader_LT);
                     end;
-            //...BEDAV SF 10.09.15
             end;
     end;
 
@@ -147,7 +141,6 @@ codeunit 5079419 "BET FN Format Address Funcs"
     var
         FormatAddress_LC: Codeunit "Format Address";
     begin
-        // Fashion BEDAV SF 25.05.16
         FormatAddress_LC.FormatAddr(AddrArray, Location.Name, Location."Name 2", Location.Contact, Location.Address, Location."Address 2", Location.City, Location."Post Code", Location.County, Location."Country/Region Code");
     end;
 

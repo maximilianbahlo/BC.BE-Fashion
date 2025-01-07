@@ -3,10 +3,6 @@
 /// </summary>
 table 5232727 "BET FN Shipping Agt Lbl Setup"
 {
-    // beterna YB 28.08.17 neue Felder ID 600-691 für Post CH angelegt
-    // beterna YB 01.09.17 Sumatra PDF Path und Sumatra PDF anlegelegt
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
-    // beterna bsf 01.10.2018 - neue Option "Interface Type"::"DHL Express"
 
     Caption = 'Shipping Agent Label Setup';
     DataClassification = CustomerContent;

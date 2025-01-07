@@ -4,7 +4,6 @@
 /// </summary>
 page 5079478 "BET FN IN ORDRSP"
 {
-    // BEDAV BL 02.02.2017 : Layout angepasst
 
     Caption = 'IN ORDRSP';
     DeleteAllowed = false;

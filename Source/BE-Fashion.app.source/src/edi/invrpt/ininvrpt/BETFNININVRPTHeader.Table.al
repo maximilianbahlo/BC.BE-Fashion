@@ -4,12 +4,7 @@
 /// </summary>
 table 5079465 "BET FN IN INVRPT Header"
 {
-    // BEDAV BL 10.01.2017 : Feld "Location Code" - Caption angepasst alt: Hausnr. (intern)
     //                       Feld "Manuel Archived" auf von Feld ID 5407700 auf Feld ID 10005 geändert (wie im Archiv)
-    // BEDAV BL 17.01.2017 : Feld 208 "Bill-to Address Code" gelöscht, nicht mehr verwendet (#815)
-    // BE-terna LW DAN 03.03.17 - neue Felder 114,115 aus FN-Standard übernommen
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN INVRPT Header';
     DrillDownPageId = "BET FN IN INVRPT List";

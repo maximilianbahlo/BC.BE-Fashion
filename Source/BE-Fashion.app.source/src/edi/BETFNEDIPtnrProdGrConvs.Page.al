@@ -4,7 +4,6 @@
 /// </summary>
 page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
 {
-    // BEDAV BL 10.03.2016 : erstellt
 
     ApplicationArea = All;
     UsageCategory = Lists;

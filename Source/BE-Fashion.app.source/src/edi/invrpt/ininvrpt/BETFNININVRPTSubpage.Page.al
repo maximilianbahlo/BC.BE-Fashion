@@ -4,8 +4,6 @@
 /// </summary>
 page 5079473 "BET FN IN INVRPT Subpage"
 {
-    // BEDAV BL 01.02.2017 : .Anp. Layout
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

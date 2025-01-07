@@ -4,39 +4,12 @@
 /// </summary>
 table 5079403 "BET FN Print Matrix Container"
 {
-    // FN TB 22.05.14 neue Felder "VAT Calculation Type", "Inv. Discount Amount"
     //                neue Funktionen AddQuantity, GetSizeFieldNo, SetSizes, TranslateSizes
     //                Funktionen FillPrintContainerFromT36, CreatePrintContainerLine umgebaut
-    // FN TB 26.05.14 Berechnung von Rechnungsrundung und MwSt.-Beträgen in Erstellfunktion von Matrix für Sales Header
     //                Funktion FillPrintContainerFromT38 wie FillPrintContainerFromT36 umgebaut
     //                Funktion FillPrintContainerFromT112 wie FillPrintContainerFromT36 umgebaut
-    // FN TB 02.06.14 in Fkt. FillPrintContainerFromT112: Zollpuffer nur bearbeiten, wenn es eine Artikelzeile ist
-    // FN TB 10.06.14 Funktionen FillPrintContainerFromT110, FillPrintContainerFromT114 umgebaut
-    // FN TB 13.06.14 Feld "Price inc. VAT" in "Amount incl. VAT" umbenannt, "Inv. Discount per Unit" in "Inv. Discount Amount" umbenannt
     //                neue Felder Amount, "Line Amount"
-    // FN TB 18.06.14 Funktionen FillPrintContainerFromT7322, FillPrintContainerPickingDoc umgebaut
-    // FN TB 24.06.14 neue Funktion FillPrintContainerFromT5079414
-    // FN TB 25.06.14 neue Funktionen FillPrintContainerFromT5740, FillPrintContainerFromT5744
-    // FN TB 09.07.14 neue Funktion FillPrintContainerFromT5746
-    // FN TB 11.07.14 neue Funktion FillPrintContainerFromT6660, Fkt FillPrintContainerFromT124 umgebaut
-    // FN TB 15.07.14 neue Funktionen FillPrintContainerFromT7316, FillPrintContainerFromT7318
-    // FN TB 22.07.14 Fkt. FillPrintContainerFromT36RetOr umgebaut
-    // FN TB 23.07.14 Fkt. FillPrintContainerFromT38RetOr umgebaut
-    // FN TB 24.07.14 Entry No. überall in 10000er-Schritten erhöhen um Möglichkeit für spezielle Sortierungen zu schaffen
-    // FN TB 17.11.14 in Fkt. FillPrintContainerFromT5740 Zeilen auf "Derived From Line No." = 0 gefiltert
-    // FN TB 12.01.15 neuer Parameter Weight in Fkt. CreateLineTariffNo, Aufrufe geändert
-    // FN TB 05.02.15 Feld "Colour Description" wurde in einigen Funktionen nicht gefüllt
-    // FN SF 26.03.15 new field 70002, eingebunden in alle Funktion
-    // FN LT 17.04.15 Description Paketinhaltsliste
-    // FN CLI 06.10.15 Fkt. FillPrintContainerFromT5079414, FillPrintContainerFromT5740, FillPrintContainerFromT5744,FillPrintContainerFromT5746 erweitert
-    // FN USC 16.10.15 Anpassungen an neues Farbdatenmodell (noch nicht fertig)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 15.03.2018 Ticket #1044: neues Feld 70004 Source Document, Fkt. "FillPrintContainerFromT7322" erweitert
-    // beterna ROP 07.06.2018 Ticket #1141: neue Felder 121..140,221..240,Anp.: IC_FillPrintContainerFromT38, FillPrintContainerDeliveryInfo, FillPrintContainerFromT122, GetSizeFieldNo, SetSizes, TranslateSizes
     //                        ,FillPrintContainerFromT38,CreatePrintContainerLine
-    // beterna LS  25.06.2018 : Anpassung FillPrintContainerFromT110
-    // beterna ROP 28.06.2018 Ticket #1139, Anp. FillPrintContainerFromT36..FillPrintContainerFromT5746, Fields 301..340,Field 500
-    // beterna CLI 05.11.2018 #1087 Fields 401..440, Fkt. GetPrintSize, Anp. Fkt. SetSizes
 
     Caption = 'Print Matrix Container';
     DataClassification = CustomerContent;
@@ -999,7 +972,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT36_FN(
                                                SalesHeader_PT
@@ -1016,7 +988,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT36RetOr_FN(
                                                      SalesHeader_PT
@@ -1031,7 +1002,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT110_FN(
                                                    SalesShipmentHeader_PT
@@ -1046,7 +1016,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT112_FN(
                                                  SalesInvoiceHeader_PT
@@ -1063,7 +1032,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT114_FN(
                                                    SalesCrMemoHeader_PT
@@ -1080,7 +1048,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT6660_FN(
                                                      ReturnReceiptHeader_PT
@@ -1095,7 +1062,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerDeliveryInfo_FN(
                                                          WhsShipHeader_PT
@@ -1108,7 +1074,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerPickingDoc_FN(
                                                       WhsShipHeader_PT
@@ -1123,7 +1088,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT7322_FN(
                                                     PostedWhseShipmentHeader_PT
@@ -1139,7 +1103,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT7316_FN(
                                                   WarehouseReceiptHeader_PT
@@ -1154,7 +1117,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT7318_FN(
                                                 PostedWhseReceiptHeader_PT
@@ -1169,7 +1131,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18 Erweiterung Parameter (CompressSizes_P,PrintReferenceSize_P) / Auslagerung
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT38_FN(
                                                    PurchaseHeader_PT
@@ -1180,14 +1141,12 @@ table 5079403 "BET FN Print Matrix Container"
                                                   , CompressSizes_P
                                                   , PrintReferenceSize_P
         );
-        // ...FN ROP 28.06.18
     end;
 
     procedure IC_FillPrintContainerFromT38(PurchaseHeader_PT: Record "Purchase Header"; CompanyName_P: Text[30]; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; QuantityType_P: Option Quantity,"Outstanding Quantity")
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.IC_FillPrintContainerFromT38_FN(
                                                     PurchaseHeader_PT
@@ -1202,7 +1161,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT38RetOr_FN(
                                                         PurchaseHeader_PT
@@ -1217,7 +1175,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT122_FN(
                                                     PurchaseInvoiceHeader_PT
@@ -1230,7 +1187,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT124_FN(
                                                   PurchCrMemoHdr_PT
@@ -1246,7 +1202,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT6650_FN(
                                                     ReturnShipmentHeader_PT
@@ -1261,7 +1216,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT5079414_FN(
                                                         PackageHeader_PT
@@ -1276,7 +1230,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT5079424_FN(
                                                         PackageHeaderArchive_PT
@@ -1291,7 +1244,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT5740_FN(
                                                     TransferHeader_PT
@@ -1306,7 +1258,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT5744_FN(
                                                       TransferShipmentHeader_PT
@@ -1321,7 +1272,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.FillPrintContainerFromT5746_FN(
                                                     TransferReceiptHeader_PT
@@ -1336,7 +1286,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.CreatePrintContainerLine_FN(
                                                    PrintMatrixContainer_PT
@@ -1353,7 +1302,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.CreatePrintContainerEntryLine_FN(
                                                   PrintMatrixContainer_PT
@@ -1368,7 +1316,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.GetNo2ColourSizeRunText_FN(
                                                 Itemno_P
@@ -1380,7 +1327,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.GetExtSalesCommentLine_FN(
                                                 SalesCommentLine_PT
@@ -1400,7 +1346,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.CreateLineTariffNo_FN(
                                             DocumentNo_P
@@ -1416,7 +1361,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.GetSalesCommentLine_FN(
                                               SalesCommentLine_PT
@@ -1430,7 +1374,6 @@ table 5079403 "BET FN Print Matrix Container"
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
-        //FN ROP 28.06.18...
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.TranslateSizes_FN(PrintMatrixContainer_PT, Language_P);
     end;

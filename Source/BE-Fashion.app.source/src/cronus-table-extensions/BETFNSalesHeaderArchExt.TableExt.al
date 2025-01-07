@@ -6,16 +6,6 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
 {
     // [edi],[intercompany],FK,KBS
     // 
-    // BEDAV USC 06.03.14 - fehlende Fashion-Felder angelegt
-    // BEDAV USC 30.07.14 -  neue Felder 5079490..5079492
-    // BEDAV LT 27.04.15 Field 5079493
-    // BEDAV LT 25.08.15 Caption Field 5407541
-    // BEDAV TK 05.10.2015 Ticket 569 Provisionszeilen Archiv mitlöschen
-    // BEDAV SF 01.03.16 Feld 5407701
-    // BEDAV BL 27.05.2016 alte EDI Felder 5079440 - 5079444 gelöscht, Source Felder 5407702 - 5407704 eingefügt
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
-    // beterna KWE 16.08.2019 - OnDelete() in COD5407816 ausgelagert
 
     fields
     {

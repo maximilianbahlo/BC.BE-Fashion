@@ -6,11 +6,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 {
     // //NL130408 Fehler bei Darstellung
     // 
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell  => NOCH NICHT FERTIG
-    // BEDAV CLI 02.02.16 Fkt. Code128 eingefügt
-    // beterna MTH 15.02.17 Statistikfarbe auf Variante schreiben
-    // beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
     TableNo = "Item Journal Line";
 
@@ -85,7 +80,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         ItemVariant.Validate("Item No.", ItemNo);
         ItemVariant.Validate(Code, FashNewVariant);
         ItemVariant."BET FN Colour" := ColourCode;
-        ItemVariant."BET FN Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";   //beterna MTH 15.02.17
+        ItemVariant."BET FN Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
         ItemVariant."BET FN Size Run" := SizeRunCode;
         ItemVariant."BET FN Size" := SizeCode;
         ItemVariant."BET FN Sequence" := NextVariantCode;
@@ -140,11 +135,9 @@ codeunit 5079305 "BET FN Create Vrnts And More"
                         EAN2_LT."Variant Code" := ItemJournalLine_PT."Variant Code";
                         EAN2_LT."Unit of Measure Code" := ItemJournalLine_PT."Unit of Measure Code";
                         EAN2_LT."Label Type" := ItemJournalLine_PT."BET FN Label Type";
-                        //EAN2_LT."Product Group Code" := ItemJournalLine_PT."Product Group Code";  // beterna CLI 09.12.2018
                         EAN2_LT."Item Category Code" := ItemJournalLine_PT."Item Category Code";
                         EAN2_LT."Size Run" := ItemJournalLine_PT."BET FN Size Run";
                         EAN2_LT.Size := ItemJournalLine_PT."BET FN Size";
-                        // BEDAV USC 15.10.15...
                         EAN2_LT."Colour Code" := ItemJournalLine_PT."BET FN Colour";
                         EAN2_LT."Statistic Colour Code" := ItemJournalLine_PT."BET FN Statistic Colour Code";
                         if Vendor_LT.Get(ItemJournalLine_PT."BET FN Vendor No") and Vendor_LT."BET FN Use Vendor Colours" then begin
@@ -157,7 +150,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
                                 EAN2_LT."Vendor Colour Desription" := VendorColoursAssigned_LT."Vendor Colour Description";
                             end;
                         end;
-                        // ...BEDAV USC 15.10.15
                         EAN2_LT.Season := ItemJournalLine_PT."BET FN Season";
                         EAN2_LT.Description := ItemJournalLine_PT.Description;
 #pragma warning disable AL0432

@@ -4,9 +4,6 @@
 /// </summary>
 page 5079282 "BET FN Main Waregroup"
 {
-    // BEDAV USC 22.07.14 - Fktn. GetSelectionFilter, SetSelection
-    // BEDAV DAN 01.03.17 #885 - Funktion zum Aufruf der Baumansicht
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     Caption = 'Main Waregroup';
@@ -181,10 +178,8 @@ page 5079282 "BET FN Main Waregroup"
         MainWaregroup_LT: Record "BET FN Main Waregroup";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV USC 22.07.14..
         CurrPage.SetSelectionFilter(MainWaregroup_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForMainWaregroup_FN(MainWaregroup_LT));
-        // ..BEDAV USC 22.07.14
     end;
 
     /// <summary>
@@ -193,7 +188,6 @@ page 5079282 "BET FN Main Waregroup"
     /// <param name="MainWaregroup_PT">VAR Record "BET FN Main Waregroup".</param>
     procedure SetSelection(var MainWaregroup_PT: Record "BET FN Main Waregroup")
     begin
-        // BEDAV USC 22.07.14
         CurrPage.SetSelectionFilter(MainWaregroup_PT);
     end;
 

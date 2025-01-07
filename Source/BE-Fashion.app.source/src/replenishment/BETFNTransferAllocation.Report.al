@@ -4,7 +4,6 @@
 /// </summary>
 report 5407804 "BET FN Transfer Allocation"
 {
-    // beterna CLI 13.11.17 Objekt aus Schortmann-DB (ID=50000) übernommen und angepasst
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;

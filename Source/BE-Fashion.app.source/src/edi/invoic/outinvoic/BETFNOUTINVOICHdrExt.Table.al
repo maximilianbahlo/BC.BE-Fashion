@@ -4,7 +4,6 @@
 /// </summary>
 table 5079497 "BET FN OUT INVOIC Hdr Ext"
 {
-    // BEDAV SK 26.03.12 BTEINV V.15, Zusätzl. Kopfsatz,
     //                   wegen Größenlimit ausgelagert aus IN INVOIC Header
     // HB LW 28.01.2014 Upgrade R2 gemerget
 

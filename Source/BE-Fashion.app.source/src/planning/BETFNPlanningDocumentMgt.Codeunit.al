@@ -1724,7 +1724,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     //### alle Datensätze des Views mit denen des Cubes vergleichen...
                                     //### wenn Daten gleich, dann aktualisiere View-Timestamp mit Beleg-Timestamp,
                                     //### sonst kennzeichne View als unaktuell (To Update = true)
-                                    PlanView2_LT.LockTable(); //BEDAV TK 141206 hole Satz zum schreiben
+                                    PlanView2_LT.LockTable();
                                     PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
                                     if not PlanCube_LT.IsEmpty() then    //### Cube ist aktueller als View: View markieren
@@ -1827,7 +1827,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 else
                     PlanStat_LT.SetRange(DateFilter, 0D);
 
-                PlanView2_LT.LockTable();   //BEDAV TK 061214 hole Satz zum schreiben
+                PlanView2_LT.LockTable();
                 PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
                 PlanStat_LT.CalcFields("Plan VK Umsatz"
@@ -1874,13 +1874,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     PlanView2_LT."Plan Sales Init. Inv." := PlanStat_LT."Plan VK Anfangsbestand";
                     PlanView2_LT."Plan Qty. Init. Inv." := PlanStat_LT."Plan Menge Anfangsbestand";
                     PlanView2_LT."Plan Cost Init. Inv." := PlanStat_LT."Plan EK Anfangsbestand";
-
-
-                    //### BEDAV ASH 150722... : Endbestände
                     PlanView2_LT."Plan Sales Closing Inv." := PlanView2_LT."Plan Sales Init. Inv." + PlanStat_LT."Plan VK Endbestand";
                     PlanView2_LT."Plan Qty. Closing Inv." := PlanView2_LT."Plan Qty. Init. Inv." + PlanStat_LT."Plan Menge Endbestand";
                     PlanView2_LT."Plan Cost Closing Inv." := PlanView2_LT."Plan Cost Init. Inv." + PlanStat_LT."Plan EK Endbestand";
-                    //### ...BEDAV ASH 150722
                 end;
 
                 //### Endbestand des ersten Monats berechnen, damit bestandsberechnung in weiteren Monaten stattfinden kann:
@@ -1989,7 +1985,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     PlanStat_LT.SetRange(DateFilter, 0D);
 
                 //### Werte ermitteln:
-                PlanView2_LT.LockTable();   //BEDAV TK 061214 hole Satz zum schreiben
+                PlanView2_LT.LockTable();
                 PlanView2_LT.Get(PlanView1_LT."View Entry No.");
                 PlanStat_LT.CalcFields("Plan EK Umsatz"
                                       , "Plan EK WE (Limit)"
@@ -2270,7 +2266,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         total_L: Integer;
         UpdateDescriptionsLbl: Label 'Update descriptions\@1@@@@@@@@@@@@@@@@@@@@@';
     begin
-        //### BEDAV ASH 141104...
         i_L := 0;
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
@@ -2339,7 +2334,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 end;
             until PlanDocLevel_LT.Next() = 0;
         end;
-        //### ...BEDAV ASH 141104
     end;
 
     /// <summary>

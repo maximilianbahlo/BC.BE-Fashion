@@ -6,7 +6,6 @@ codeunit 5232637 "BET FN Purchase Line Flags"
 {
     // Single Instance 
     // 
-    // beterna SKe 27.01.2020 - erstellt.
 
     SingleInstance = true;
 

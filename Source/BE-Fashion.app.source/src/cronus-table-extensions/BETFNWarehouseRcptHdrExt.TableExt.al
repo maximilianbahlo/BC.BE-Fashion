@@ -8,22 +8,12 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
     // 
     // Fashion [edi], [intercompany], WHS
     // 
-    // BEDAV CZ 09.03.16 Status auf IN DESADV Kopf zurücksetzen, falls Beleg gelöscht wird
-    // BEDAV SF 09.03.16 new fields 5079298..5079309 Avise
-    // BEDAV FD 15.03.16 - new fields 5079310..5079311 Advice
     //                   - Field 5079298 Boats Name renamed to Transport Reference (Name of Ship, Flight No., etc.)
     //                   - Field 5079309 Tariff Number renamed to Customs Registration No.
     //                   - new fields 5079312..5079314 für Vendor No. unabhängige Verarbeitungen (Umlagerung, VK-Reklamation)
     // Fashion CLI 06.04.16 Prüfung Lagermitarbeiter
-    // BEDAV BL 27.05.2016 : Source Felder 5407700 - 5407701, alte EDI Felder 5079440 (Created From IN DESADV), 5079441 (IN DESADV No.), 5232661 (Send as RECADV) gelöscht
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    // beterna CLI 31.07.19 Code-isolierung: - FN-Funktionen in COD5138716 "Warehouse Receipt Header Func." ausgelagert, Funktionsaufrufe angepasst:
     //                                             - CheckIfLinesExists_FN
-    // beterna CLI 09.08.19 Code-isolierung: - Feld 5407750 Allow Overship
-    // beterna KWE 27.08.2019 - OnDelete(), Location Code - OnValidate() in COD5407785 ausgelagert
 
     fields
     {
@@ -194,10 +184,8 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             ToolTip = 'Specifies the Destination Type.';
             trigger OnValidate()
             begin
-                // Fashion BEDAV FD 15.03.16...
                 if "BET FN Destination Type" <> xRec."BET FN Destination Type" then
                     Validate("BET FN Destination No", '');
-                // ...Fashion BEDAV FD 15.03.16
             end;
         }
         field(5079313; "BET FN Destination No"; Code[20])
@@ -217,7 +205,6 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
                 Vendor_LT: Record Vendor;
                 WarehouseReceiptHeaderFunc_LC: Codeunit "BET FN Warehouse Rcpt Hdr Func";
             begin
-                // Fashion BEDAV FD 15.03.16...
                 if "BET FN Destination No" <> xRec."BET FN Destination No" then begin
                     WarehouseReceiptHeaderFunc_LC.CheckIfLinesExists_FN(Rec);
 
@@ -241,7 +228,6 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
                                 "BET FN Destination Name" := Location_LT.Name;
                     end;
                 end;
-                // ...Fashion BEDAV FD 15.03.16
             end;
         }
         field(5079314; "BET FN Destination Name"; Text[100])

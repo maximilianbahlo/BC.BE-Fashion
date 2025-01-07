@@ -4,9 +4,6 @@
 /// </summary>
 table 5407831 "BET FN Purchase Component Line"
 {
-    // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
-    // beterna CLI 16.04.2019 #1278 Ermittlung Restmengen in Fkt. InitOutstandingQty angepasst
-    // beterna CLI 09.07.2019 #1313 Anpassung Mengenberechnung im Component Quantity - OnValidate-Trigger
 
     Caption = 'Purchase Component Line';
     DrillDownPageId = "BET FN Purchase Comp Lns Lt";
@@ -224,11 +221,8 @@ table 5407831 "BET FN Purchase Component Line"
             begin
                 if CurrFieldNo <> 0 then
                     TestProviding();
-
-                // beterna CLI 09.07.2019 #1313...
                 // statt: Quantity := "Purchase Quantity (Base)" * "Component Quantity";
                 Quantity := "Purchase Quantity" * "Component Quantity";
-                // ...beterna CLI 09.07.2019
 
                 "Manual changed" := "Component Quantity" <> "Original Component Quantity";
                 if ("Manual changed" <> xRec."Manual changed") and not "Manual changed" then begin
@@ -580,7 +574,6 @@ table 5407831 "BET FN Purchase Component Line"
     var
         IsHandled: Boolean;
     begin
-        // beterna CLI 16.04.2019...
         // statt:
         // if "Quantity Provided" > "Consumed Quantity" then begin
         //  "Outstanding Quantity" := Quantity - "Quantity Provided" - "Canceled Qty. to Provide";
@@ -591,7 +584,6 @@ table 5407831 "BET FN Purchase Component Line"
             "Outstanding Quantity" := Quantity - "Quantity Provided"
         else
             "Outstanding Quantity" := Quantity - "Consumed Quantity";
-        // ...beterna CLI 16.04.2019
 
         //"Outstanding Quantity" := "Purchase Outstanding Qty." * "Component Quantity";
 

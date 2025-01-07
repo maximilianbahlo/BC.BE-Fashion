@@ -4,9 +4,6 @@
 /// </summary>
 table 5407720 "BET FN IN INVRPT Line Archive"
 {
-    // BEDAV BL 17.01.2017 : Feld 1022 "Whse. Rcpt. Qty." gelöscht --> nicht im Import verwendet (#815)
-    // BEDAV BL 01.02.2017 : div. Felder eingefügt
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete
 
     Caption = 'IN INVRPT Line Archive';
@@ -290,7 +287,7 @@ table 5407720 "BET FN IN INVRPT Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVRPT Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVRPT Line", "Document No.", "Line No.");
     end;
 
     procedure GetCurrency(): Code[10]

@@ -4,7 +4,6 @@
 /// </summary>
 page 5232672 "BET FN Quality Check Subpage"
 {
-    // BEDAV SF 26.07.16 #725
 
     AutoSplitKey = true;
     Caption = 'Lines';

@@ -4,8 +4,6 @@
 /// </summary>
 table 5407711 "BET FN EDI Export Header"
 {
-    // beterna TSC 21.08.2017 Neue Option "Adjustment" in Feld "OUT INVRPT Type"
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'EDI Export Header';
     DrillDownPageId = "BET FN EDI Export List";

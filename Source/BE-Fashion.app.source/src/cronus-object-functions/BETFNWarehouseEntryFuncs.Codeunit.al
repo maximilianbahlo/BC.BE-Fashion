@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5138667 "BET FN Warehouse Entry Funcs"
 {
-    // beterna CLI 07.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7301 ausgelagert, Fkt. SetDontCheckNegativeInventory und
-    // beterna KWE 07.01.2020 - Event aus bc15cu2 übernommen
 
     Permissions = tabledata "Warehouse Entry" = rm;
 
@@ -17,7 +15,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     /// <param name="WarehouseJournalLine_PT">Record "Warehouse Journal Line".</param>
     procedure FillFNFieldsOnWhseEntry(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     begin
-        // beterna CLI 07.05.19
         if WarehouseJournalLine_PT."Phys. Inventory" then begin
             WarehouseEntry_PT."Registering Date" := WarehouseJournalLine_PT."Registering Date";
             WarehouseEntry_PT."BET FN Registering Time" := 0T;
@@ -37,10 +34,8 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         WarehouseEntry_PT."BET FN Size" := WarehouseJournalLine_PT."BET FN Size";
         WarehouseEntry_PT."BET FN Colour" := WarehouseJournalLine_PT."BET FN Colour";
         WarehouseEntry_PT."BET FN Item Category Code" := WarehouseJournalLine_PT."BET FN Item Category Code";
-        // beterna MTH 13.03.18 ...
         //statt: WarehouseEntry_PT.Open := true;
         WarehouseEntry_PT."BET FN Open" := (WarehouseEntry_PT.Quantity <> 0);
-        // ... beterna MTH 13.03.18
         WarehouseEntry_PT."BET FN Positive" := (WarehouseEntry_PT.Quantity > 0);
         WarehouseEntry_PT."BET FN Remaining Quantity" := WarehouseEntry_PT.Quantity;
         WarehouseEntry_PT."BET FN Remaining Quantity Base" := WarehouseEntry_PT."Qty. (Base)";
@@ -56,7 +51,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         WhseEntry1_LT: Record "Warehouse Entry";
         WhseEntry2_LT: Record "Warehouse Entry";
     begin
-        // beterna CLI 07.05.19
         // Fashion WHS...
         WhseEntry1_LT.Reset();
         // Faschion YB 25.11.16 ...
@@ -108,7 +102,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
                     end;
                 WhseEntry2_LT.Modify();
             until (WhseEntry1_LT.Next() = 0) or (not WhseEntry_PT."BET FN Open");
-        // ...Fashion WHS
     end;
 
     /// <summary>
@@ -121,7 +114,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         Item_LT: Record Item;
         Zone_LT: Record Zone;
     begin
-        // beterna SKe 24.07.2019
         // FN Felder füllen in COD 7301 "Whse. Jnl.-Register Line" InsertToBinContent()
         BinContent."BET FN Size Run" := WarehouseEntry."BET FN Size Run";
         BinContent."BET FN Size" := WarehouseEntry."BET FN Size";
@@ -130,7 +122,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         Item_LT.Get(BinContent."Item No.");
         BinContent."BET FN Item Description" := Item_LT.Description;
         BinContent."BET FN Item No 2" := WarehouseEntry."BET FN Item No 2";
-        BinContent."BET FN Registering Date" := WarehouseEntry."Registering Date";  // beterna CLI 12.08.19
+        BinContent."BET FN Registering Date" := WarehouseEntry."Registering Date";
 
         // Wenn keine gesteuerte Einlagerung, dann soll der BinContent nicht pauschal auf fixed gesetzt werden
         // NUR wenn auf die Zone das Kennzeichen Fixed hat, wird dieses auf den Bin Content übernommen, da weiter oben Fixed auch auf True aus der Produktion gesetzt werden kann, obwohl die Zone evtl. nicht das Kennzeichen fixied hat
@@ -150,8 +142,6 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     var
         WhseEntry2_LT: Record "Warehouse Entry";
     begin
-        // beterna SKe 30.07.2019
-        // FN Bin Update per FN Postenausgleich
         if WhseEntry_PT.Quantity > 0 then begin
             if Bin_PT.Empty then begin
                 Bin_PT.Empty := false;

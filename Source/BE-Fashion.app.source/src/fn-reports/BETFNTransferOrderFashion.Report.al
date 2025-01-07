@@ -6,11 +6,6 @@ report 5079397 "BET FN Transfer Order Fashion"
 {
     // FN      TB  25.06.14 Bericht 5703 kopiert und angepasst
     // FN      TB  12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // BEDAV   bg  SF 06.01.14 Barcode,Artikelnr2.,Bemerkungen,Adressfelder ordentlich dargestellt
-    // BEDAV   SF  17.04.15 Artikelnr2. schaltbar
-    // BEDAV   SF  20.05.16 Barcode + EAN aus ADDIN generieren
-    // BEDAV   HW  12.09.16 MediaSet-Picture Umstellung
-    // beterna ROP 14.06.18 #1141, Anp. Transfer Header - OnAfterGetRecord()
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -104,7 +99,6 @@ report 5079397 "BET FN Transfer Order Fashion"
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 25.06.14: alle folgenden DataItems eins weniger eingerückt, PageLoop -> SendHeaderFields
                     end;
                 }
                 dataitem(DimensionLoop1; "Integer")
@@ -705,8 +699,8 @@ report 5079397 "BET FN Transfer Order Fashion"
                             TempPrintMatrixContainer_GTT.Next();
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> '');  // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 19.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 19.06.18
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
@@ -785,10 +779,9 @@ report 5079397 "BET FN Transfer Order Fashion"
                                                                              , TempPrintMatrixContainer_GTT
                                                                              , TempPrintMatrixContainerEntry_GTT
                                                                              , PrintAllSizes_G
-                                                                             , CompressSizes_G //FN ROP 14.06.18
+                                                                             , CompressSizes_G
                                                                              );
                 end;
-                // ... FN TB 25.06.14
             end;
         }
     }
@@ -839,10 +832,8 @@ report 5079397 "BET FN Transfer Order Fashion"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 19.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 19.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -854,10 +845,8 @@ report 5079397 "BET FN Transfer Order Fashion"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(PrintQuantityType; PrintQuantityType_G)
@@ -948,7 +937,6 @@ report 5079397 "BET FN Transfer Order Fashion"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //BEDAV SF 17.04.15...
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 
@@ -959,7 +947,6 @@ report 5079397 "BET FN Transfer Order Fashion"
             exit(Item_LT."No. 2");
 
         exit(ItemNo_P);
-        //...BEDAV SF 17.04.15
     end;
 }
 

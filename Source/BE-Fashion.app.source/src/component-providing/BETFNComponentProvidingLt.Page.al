@@ -4,7 +4,6 @@
 /// </summary>
 page 5407833 "BET FN Component Providing Lt"
 {
-    // beterna MTH 25.07.18 KBS
 
     ApplicationArea = All;
     Caption = 'Component Providings';

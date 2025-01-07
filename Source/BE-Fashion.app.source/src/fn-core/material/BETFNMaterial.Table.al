@@ -4,12 +4,6 @@
 /// </summary>
 table 5138681 "BET FN Material"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV USC 27.05.2014 Feld Picture und Funktion GetAttachment eingebaut
-    // BEDAV USC 22.07.15 Description: Text30 => Text50
-    // BEDAV USC 14.09.16 Fkt. GetAttachment enfernt, stattdessen ist zentrale Fkt. GetPictureForRecord in CU Fashion Document Mgt. zu verwenden
-    // BEDAV FD 01.02.17 Löschen der Beschreibungszeilen
 
     Caption = 'Material';
     LookupPageId = "BET FN Material List";
@@ -98,17 +92,13 @@ table 5138681 "BET FN Material"
         RecRef_LRR: RecordRef;
     begin
         // PDM
-        // [fashion-documents] ...
+        // [fashion-documents] 
         RecRef_LRR.GetTable(Rec);
         FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
-        // ...[fashion-documents]
-
-        //BEDAV FD 01.02.17...
         MaterialDescription_LT.Reset();
         MaterialDescription_LT.SetRange("Source Code", Code);
         MaterialDescription_LT.SetRange(Type, MaterialDescription_LT.Type::Material);
         MaterialDescription_LT.DeleteAll();
-        //...BEDAV FD 01.02.17
     end;
 
     trigger OnRename()

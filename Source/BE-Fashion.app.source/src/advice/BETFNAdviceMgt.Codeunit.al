@@ -1463,7 +1463,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         Location: Record Location;
         LocationCode: Text;
     begin
-        // beterna CLI 25.07.19 aus COD5751
         if WarehouseRequest.FindSet() then begin
             repeat
                 if Location.RequireReceive(WarehouseRequest."Location Code") then

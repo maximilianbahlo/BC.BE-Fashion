@@ -4,7 +4,6 @@
 /// </summary>
 page 5232720 "BET FN Pickg Prpsl Order Subp"
 {
-    // BEDAV FD 26.01.17 Felder Sperrcode und Beschreibung eingeblendet
 
     Caption = 'Picking Proposal Preselection';
     DeleteAllowed = false;
@@ -279,7 +278,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
     begin
         Allocable_G := 0;
         if PickingProposalHeader_LT.Get(Rec."Document No.") then
-            // beterna CLI 07.05.2020 #1363...
             // statt:
             // if PickingProposalHeader_LT."Allocation sequence" =
             // PickingProposalHeader_LT."Allocation sequence"::"2"
@@ -292,7 +290,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
             // end;
             if Rec."Outstanding Amount (LCY)" <> 0 then
                 Allocable_G := Round(Rec."Allocable Amount (LCY)" * 10000 / Rec."Outstanding Amount (LCY)", 1);
-        // ...beterna CLI 07.05.2020
 
         NoOnFormat();
         SelltoCustomerNoOnFormat();

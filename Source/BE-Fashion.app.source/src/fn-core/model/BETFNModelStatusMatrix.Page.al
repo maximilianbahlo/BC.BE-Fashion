@@ -4,9 +4,6 @@
 /// </summary>
 page 5138690 "BET FN Model Status Matrix"
 {
-    // BEDAV USC 07.10.13 aus FN602Demo übernommen und angepasst
-    // BEDAV USC
-    // beterna CLI 04.03.19 Code-Isolierung: Fkt. SetColumns --> Referenz Variable MatrixMgt_LC geändert (COD9200 -> COD5079202)
 
     ApplicationArea = All;
     Caption = 'Model Status Matrix';

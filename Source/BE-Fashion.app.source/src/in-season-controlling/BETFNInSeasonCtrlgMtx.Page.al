@@ -5,9 +5,6 @@
 /// </summary>
 page 5232689 "BET FN In Season Ctrlg Mtx"
 {
-    // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
-    // beterna FD 04.09.18  - Merge JF/ML-Erweiterungen
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
     //                             - "Calendar WeekVisible" -> CalendarWeekVisible_G
     //                             - "Weekly Stock TurnoverVisible" -> WeeklyStockTurnoverVisible_G
     //                             - "Weekly Sales RateVisible" -> WeeklySalesRateVisible_G
@@ -57,7 +54,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     trigger OnValidate()
                     begin
                         GOnAfterValidate(VarType_G::CompressionType);
-                        UpdateColumnsVisible();  // beterna FD 04.09.18
+                        UpdateColumnsVisible();
                     end;
                 }
                 field(CompanyFilter; InSeasonControllingMatrix_GT."Company Filter")
@@ -69,7 +66,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        // beterna FD 04.09.18
 
                         if Page.RunModal(0, Company_GT) = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Company Filter" := Company_GT.Name;
@@ -91,7 +87,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     var
                         ItemCategories_LP: Page "Item Categories";
                     begin
-                        // beterna FD 04.09.18
                         ItemCategories_LP.LookupMode(true);
                         if ItemCategories_LP.RunModal() = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Item Category Filter" := CopyStr(ItemCategories_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Item Category Filter"));
@@ -118,9 +113,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                             Item_GT.SetFilter("Item Category Code", InSeasonControllingMatrix_GT."Item Category Filter");
                         end else
                             Item_GT.Reset();
-
-
-                        // beterna FD 04.09.18
                         ItemList_LP.LookupMode(true);
                         ItemList_LP.SetTableView(Item_GT);
                         if ItemList_LP.RunModal() = Action::LookupOK then begin
@@ -143,7 +135,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     var
                         Colours_LP: Page "BET FN Colours";
                     begin
-                        // beterna FD 04.09.18
                         Colours_LP.LookupMode(true);
                         if Colours_LP.RunModal() = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Colour Filter" := CopyStr(Colours_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Colour Filter"));
@@ -166,7 +157,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     var
                         Season_LP: Page "BET FN Season";
                     begin
-                        // beterna FD 04.09.18
                         Season_LP.LookupMode(true);
                         if Season_LP.RunModal() = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Season Filter" := CopyStr(Season_LP.GetSelectionFilter_FN(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Season Filter"));
@@ -200,7 +190,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     var
                         VendorList_LP: Page "Vendor List";
                     begin
-                        // beterna BB GVO 13.11.17...
                         VendorList_LP.LookupMode(true);
                         if VendorList_LP.RunModal() = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Vendor Filter" := CopyStr(VendorList_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Vendor Filter"));
@@ -222,7 +211,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     var
                         LocationList_LP: Page "Location List";
                     begin
-                        // beterna FD 04.09.18
                         LocationList_LP.LookupMode(true);
                         if LocationList_LP.RunModal() = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Location Filter" := CopyStr(LocationList_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Location Filter"));
@@ -232,7 +220,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                     trigger OnValidate()
                     begin
-                        GOnAfterValidate(VarType_G::Location);  // bbeterna FD 04.09.18
+                        GOnAfterValidate(VarType_G::Location);
                     end;
                 }
                 field(PriceGroupFilter; InSeasonControllingMatrix_GT."Price Group Filter")
@@ -241,7 +229,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        // beterna BB GVO 13.11.17...
                         if Page.RunModal(0, CustomerPriceGroup_GT) = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Price Group Filter" := CustomerPriceGroup_GT.Code;
                             GOnAfterValidate(VarType_G::PriceGroup);
@@ -250,7 +237,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                     trigger OnValidate()
                     begin
-                        GOnAfterValidate(VarType_G::PriceGroup);  // beterna FD 04.09.18
+                        GOnAfterValidate(VarType_G::PriceGroup);
                     end;
                 }
                 field(DateFilter; InSeasonControllingMatrix_GT."Date Filter")
@@ -259,7 +246,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                     trigger OnValidate()
                     begin
-                        GOnAfterValidate(VarType_G::StartDate);  // beterna FD 04.09.18
+                        GOnAfterValidate(VarType_G::StartDate);
                     end;
                 }
                 field(SeasonTypeFilter; InSeasonControllingMatrix_GT."Season Type Filter")
@@ -290,7 +277,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                     trigger OnValidate()
                     begin
-                        GOnAfterValidate(VarType_G::ItemNo);  // beterna BB FD 17.10.17
+                        GOnAfterValidate(VarType_G::ItemNo);
                     end;
                 }
                 field(ReductionSum; ReductionSum_G)
@@ -554,7 +541,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                         SetRecModified_L: Boolean;
                     begin
-                        // beterna FD 04.09.18
                         if Rec."New Gr. Sales Price" <> xRec."New Gr. Sales Price" then begin
                             if (Rec."Gr. Sales Price Red Doc. No." <> '') and (Rec."Gr. Sales Price Red Line No." <> 0) then begin
                                 Clear(TempControllingMatrix_LTT);
@@ -680,7 +666,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                         ContinueErr: Label 'There are %1 with value 0. Continue?', Comment = '%1';
                         UpdateReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
                     begin
-                        // beterna FD 04.09.18
                         Clear(DialogMgt_LC);
                         Clear(ControllingMatrixMgt_LC);
                         TempControllingMatrix_LTT.Copy(Rec, true);
@@ -759,7 +744,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 //         // Text002_L: Label 'Do you want to open the item restacking?';
                 //         // ProposeGrossSalesPrice_L: Decimal;
                 //     begin
-                //         // beterna FD 04.09.18
                 //         /*ToDo
                 //         Clear(ControllingMatrixMgt_GC);
                 //         if ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
@@ -851,7 +835,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     begin
-        exit(SaveRecords());  // beterna FD 04.09.18
+        exit(SaveRecords());
     end;
 
     var
@@ -882,23 +866,21 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     /// </summary>
     procedure CallMatrixCreation()
     begin
-        // beterna FD 04.09.18...
         if Created_G then
             SaveRecords();
-        // ...beterna FD 04.09.18
 
         Clear(ControllingMatrixMgt_GC);
         CopyFiltersFromPage();
         CopyValuesToRec();
-        ControllingMatrixMgt_GC.SetSwimmingLocation(CalcWithSwimmingLoc_G);  // beterna FD 04.09.18
-        ControllingMatrixMgt_GC.SetCalcNoOfBranches(CalcNoOfBranches_G);  // beterna FD 04.09.18
-        ControllingMatrixMgt_GC.SetCalcMode(0);  // beterna FD 04.09.18
-        ControllingMatrixMgt_GC.SetSalesRateToFilter(Rec."Sales Rate To Filter");  // beterna FD 04.09.18
+        ControllingMatrixMgt_GC.SetSwimmingLocation(CalcWithSwimmingLoc_G);
+        ControllingMatrixMgt_GC.SetCalcNoOfBranches(CalcNoOfBranches_G);
+        ControllingMatrixMgt_GC.SetCalcMode(0);
+        ControllingMatrixMgt_GC.SetSalesRateToFilter(Rec."Sales Rate To Filter");
         Created_G := ControllingMatrixMgt_GC.CreateMatrix(Rec);
 
         EntriesModified_G := false;
         Rec.Reset();
-        if Rec.FindFirst() then;  // beterna FD 04.09.18
+        if Rec.FindFirst() then;
         UpdateReductionAmount();
 
         CurrPage.Update(false);
@@ -906,7 +888,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
     local procedure UpdateColumnsVisible()
     begin
-        //exit;  // beterna FD 04.09.18
 
         case InSeasonControllingMatrix_GT."Compression Type" of
             InSeasonControllingMatrix_GT."Compression Type"::"Item Category":
@@ -1070,7 +1051,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                         InSeasonControllingMatrix_LTT.Init();
                         InSeasonControllingMatrix_LTT.TransferFields(Rec);
                         InSeasonControllingMatrix_LTT.Insert();
-                        InSeasonControllingMatrix_LTT.SetFilter("Price Group Filter", InSeasonControllingMatrix_GT."Price Group Filter");  // beterna FD 04.09.18
+                        InSeasonControllingMatrix_LTT.SetFilter("Price Group Filter", InSeasonControllingMatrix_GT."Price Group Filter");
                         InSeasonControllingMgt_LC.CallCreateReduction(InSeasonControllingMatrix_LTT, InSeasonControllingMatrix_GT."Compression Type", true);
                     until Rec.Next() = 0;
                 EntriesModified_G := false;
@@ -1089,9 +1070,9 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         SetFlowFilters(Rec.FieldNo("Vendor Filter"), InSeasonControllingMatrix_GT."Vendor Filter");
         SetFlowFilters(Rec.FieldNo("Location Filter"), InSeasonControllingMatrix_GT."Location Filter");
         SetFlowFilters(Rec.FieldNo("Company Filter"), InSeasonControllingMatrix_GT."Company Filter");
-        if InSeasonControllingMatrix_GT."Date Filter" <> 0D then  // beterna FD 04.09.18
-            SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(InSeasonControllingMatrix_GT."Date Filter")));  // beterna FD 04.09.18
-        SetFlowFilters(Rec.FieldNo("Location Filter"), InSeasonControllingMatrix_GT."Location Filter");  // beterna FD 04.09.18
+        if InSeasonControllingMatrix_GT."Date Filter" <> 0D then
+            SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(InSeasonControllingMatrix_GT."Date Filter")));
+        SetFlowFilters(Rec.FieldNo("Location Filter"), InSeasonControllingMatrix_GT."Location Filter");
     end;
 
     local procedure CopyValuesToRec()
@@ -1104,11 +1085,11 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         Rec."Reduction Sum" := InSeasonControllingMatrix_GT."Reduction Sum";
         Rec."Gross Sales Profit Cumulative" := InSeasonControllingMatrix_GT."Gross Sales Profit Cumulative";
         Rec.Summary := InSeasonControllingMatrix_GT.Summary;
-        Rec."Company Filter" := InSeasonControllingMatrix_GT."Company Filter";  // beterna FD 04.09.18
-        Rec."Date Filter" := InSeasonControllingMatrix_GT."Date Filter";  // beterna FD 04.09.18
-        Rec."Location Filter" := InSeasonControllingMatrix_GT."Location Filter";  // beterna FD 04.09.18
-        Rec."Price Group Filter" := InSeasonControllingMatrix_GT."Price Group Filter";  // beterna FD 04.09.18
-        Rec."Sales Rate To Filter" := InSeasonControllingMatrix_GT."Sales Rate To Filter";  // beterna FD 04.09.18
+        Rec."Company Filter" := InSeasonControllingMatrix_GT."Company Filter";
+        Rec."Date Filter" := InSeasonControllingMatrix_GT."Date Filter";
+        Rec."Location Filter" := InSeasonControllingMatrix_GT."Location Filter";
+        Rec."Price Group Filter" := InSeasonControllingMatrix_GT."Price Group Filter";
+        Rec."Sales Rate To Filter" := InSeasonControllingMatrix_GT."Sales Rate To Filter";
     end;
 
     local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
@@ -1126,7 +1107,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna FD 04.09.18
         FashionSetup_LT.Get();
         Clear(ControllingMatrixMgt_GC);
         if not ExternalCall_G then begin
@@ -1145,7 +1125,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     /// <param name="InSeasonControllingMatrixFilter_PT">VAR Record "BET FN In Season Ctrlg Mtx".</param>
     procedure SetFiltersFromExternal(var InSeasonControllingMatrixFilter_PT: Record "BET FN In Season Ctrlg Mtx")
     begin
-        // beterna FD 04.09.18
         ExternalCall_G := true;
         InSeasonControllingMatrix_GT := InSeasonControllingMatrixFilter_PT;
     end;
@@ -1159,7 +1138,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;
         InSeasonControllingMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
     begin
-        // beterna FD 04.09.18
         TempInSeasonLocContMatrix_LTT.Reset();
         InSeasonControllingMatrix_LT := Rec;
         InSeasonControllingMatrix_LT.SetFilter("Location Filter", InSeasonControllingMatrix_GT."Location Filter");

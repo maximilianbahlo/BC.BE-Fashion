@@ -4,9 +4,6 @@
 /// </summary>
 codeunit 5079431 "BET FN Functions"
 {
-    // beterna CLI 15.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD91 ausgelagert
-    // beterna CLI 13.05.19 CallPurchPostWithSupressedCommit eingefügt
-    // beterna CLI 14.05.19 keine Änderung
 
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending Removal';
@@ -25,7 +22,6 @@ codeunit 5079431 "BET FN Functions"
     var
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
     begin
-        // beterna CLI 13.05.19
         // Buchung CU 90 ohne COMMIT.
         BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
@@ -41,7 +37,6 @@ codeunit 5079431 "BET FN Functions"
     var
         ConfirmManagement: Codeunit "Confirm Management";
     begin
-        // beterna CLI 15.03.19
         case PurchaseHeader_PT."Document Type" of
             PurchaseHeader_PT."Document Type"::"Return Order":
                 // [intercompany]

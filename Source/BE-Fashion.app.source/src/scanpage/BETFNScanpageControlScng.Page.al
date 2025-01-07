@@ -4,8 +4,6 @@
 /// </summary>
 page 5407509 "BET FN Scanpage Control Scng"
 {
-    // beterna MTH 07.03.17 Anp. Caption + AddIn
-    // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
 
     ApplicationArea = All;
     UsageCategory = Tasks;
@@ -320,7 +318,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.GetTextEanQtyRemOfTotal();
                         this.UpdateQuantities();
                         this.GetTextQtyRemOfTotal();
-                        //...BEDAV bf LT 03.03.16
                     end;
                 }
                 action("3 Delete Package")
@@ -332,14 +329,11 @@ page 5407509 "BET FN Scanpage Control Scng"
                     trigger OnAction()
                     begin
                         this.DeletePackage();
-
-                        //BEDAV bf LT 03.03.16...
                         this.Input_G := this.WarehouseShipmentHeader_GT."No.";
                         this.EvaluateInput();
                         this.GetTextEanQtyRemOfTotal();
                         this.UpdateQuantities();
                         this.GetTextQtyRemOfTotal();
-                        //...BEDAV bf LT 03.03.16
                     end;
                 }
                 action("4 Open Whse. Shipment for posting")
@@ -436,10 +430,8 @@ page 5407509 "BET FN Scanpage Control Scng"
 
                     trigger OnAction()
                     begin
-                        //BEDAV bf LT 03.03.16...
                         this.MultiplierIsEditable_G := true;
                         this.InputIsEditable_G := false;
-                        //...BEDAV bf LT 03.03.16
                     end;
                 }
                 action("96 Open Whse. Shipment")
@@ -1103,10 +1095,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         ShipmentNotReleasedTxt: Label 'Shipment %1 is not released.', Comment = '%1';
     begin
         case Step_P of
-            //BEDAV bf LT 10.08.15...
             0:  //Paket
                 PackageHeader_LT.Get(Input_P);
-            //...BEDAV bf LT 10.08.15
             1: // Warenausgang
                 begin
                     WarehouseShipmentHeader_LT.Get(Input_P);
@@ -1565,13 +1555,11 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// </summary>
     procedure OpenShipment()
     begin
-        //BEDAV bf LT 03.03.16...
         if this.WarehouseShipmentHeader_GT."No." <> '' then begin
             Page.RunModal(Page::"Warehouse Shipment", this.WarehouseShipmentHeader_GT);
             this.WarehouseShipmentHeader_GT.Get(this.WarehouseShipmentHeader_GT."No.");
         end else
             this.SetError(this.ScanWhseShipFirstTxt);
-        //...BEDAV bf LT 03.03.16
     end;
 
     /// <summary>
@@ -1892,8 +1880,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.OpenPackage_G := '';
 
         this.ShowCustShipComments_G := false;
-        this.MultiplierIsEditable_G := false;    //BEDAV bf LT 03.03.16
-        this.InputIsEditable_G := true;          //BEDAV bf LT 03.03.16
+        this.MultiplierIsEditable_G := false;
+        this.InputIsEditable_G := true;
     end;
 
     // [Obsolete('Replaced by OnDirectShipmentPostingOnBeforeWhsePostShipRun', '23.1')]

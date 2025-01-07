@@ -4,11 +4,6 @@
 /// </summary>
 codeunit 5079466 "BET FN IN ORDRSP Mgt"
 {
-    // BEDAV BL 20.07.2016 : EDIPartner.GET in Checkfunktionen in if umgelagert -> Fehler nur in Fehlerprotokoll nicht als Fehlermeldung bei Prüfung
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // beterna BL 10.05.2017 : Fkt. UpdateEAN,SetIgnoreLine (#820)
-    // beterna BL 30.07.2018 : Ignore Line aus abbprüfen
-    // beterna CLI22.10.2018 - #943 Fkt. CompressInORDRSPLine
 
 
     trigger OnRun()
@@ -75,12 +70,10 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
                 Clear(DialogMgt_L);
                 DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
             end;
-            // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
@@ -201,19 +194,13 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDRSP Header", EDIEventJournal_LT."Event No.");
                     end;
                 end;
-
-                // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
                     DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
-            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
-
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
 
@@ -283,7 +270,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         INORDRSPLine_LT.Reset();
         INORDRSPLine_LT.SetRange("Document No.", INORDRSPHeader_PT."No.");
-        INORDRSPLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INORDRSPLine_LT.SetRange("Ignore Line", false);
         if INORDRSPLine_LT.FindSet(true) then begin
 
             // Prüfen, ob ORDRSP im akt. Mandant verarbeitet werden darf
@@ -423,10 +410,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         NotValidErr: Label '%1 not valid.', Comment = '%1';
         ErrorText_L: Text;
     begin
-        // beterna BL 30.07.2018 ...
         if INORDRSPLine_PT."Ignore Line" then
             exit(true);
-        // ... beterna BL 30.07.2018
 
         INORDRSPLine_PT."Has Error" := false;
 
@@ -723,7 +708,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         INORDRSPLine_LT.Reset();
         INORDRSPLine_LT.SetRange("Document No.", INORDRSPHeader_PT."No.");
-        INORDRSPLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INORDRSPLine_LT.SetRange("Ignore Line", false);
         if INORDRSPLine_LT.FindSet() then
             repeat
 
@@ -733,10 +718,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                 INORDRSPLine_PT.SetRange("Location Code", INORDRSPLine_LT."Location Code");
                 INORDRSPLine_PT.SetRange("Vendor Order No.", INORDRSPLine_LT."Vendor Order No.");
                 INORDRSPLine_PT.SetRange("Customer Order No.", INORDRSPLine_LT."Customer Order No.");
-                // beterna CLI 22.10.2018...
                 //if not INORDRSPLine_PT.FindSet() then begin
                 if not INORDRSPLine_PT.FindFirst() then begin
-                    // ...beterna CLI 22.10.2018
                     INORDRSPLine_PT.Reset();
                     INORDRSPLine_PT.Init();
                     INORDRSPLine_PT.TransferFields(INORDRSPLine_LT);
@@ -775,7 +758,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         INORDRSPLine_PT.Reset();
         INORDRSPLine_PT.SetRange("Document No.", INORDRSPHeader_PT."No.");
-        INORDRSPLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INORDRSPLine_PT.SetRange("Ignore Line", false);
         if INORDRSPLine_PT.FindSet(true) then begin
 
             //Verarbeitung Für EK-Kopf finden + löschen
@@ -1103,7 +1086,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
     begin
-        //beterna BL 10.05.2017
         if INORDRSPLine_PT.FindSet(true) then begin
             if INORDRSPHeader_LT."No." <> INORDRSPLine_PT."Document No." then begin
                 INORDRSPHeader_LT.Get(INORDRSPLine_PT."Document No.");
@@ -1122,7 +1104,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         EAN_LT: Record "BET FN EAN";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
     begin
-        //beterna BL 10.05.2017
 
         INORDRSPHeader_LT.Get(INORDRSPLine_PT."Document No.");
         INORDRSPHeader_LT.TestField("Document created", false);

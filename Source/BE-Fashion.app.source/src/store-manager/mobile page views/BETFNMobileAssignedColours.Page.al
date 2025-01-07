@@ -46,7 +46,6 @@ page 5407570 "BET FN Mobile Assigned Colours"
                 // field(UnitPrice; "Unit Price")
                 // {
                 // }
-                // ... beterna CLI 21.10.21
                 field(PictureMedia; Rec."Picture (Media)")
                 {
                     ToolTip = 'Specifies the value of the Picture (Media) field.';

@@ -4,9 +4,6 @@
 /// </summary>
 table 5079292 "BET FN Distribution Line Sale"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV DAN #790 13.12.2016 Optimierung Modul
-    // beterna USC 27.11.17 Korrektur der Lookup- und DrilldownPageID (#1039)
 
     Caption = 'Distribution Sale';
     DataCaptionFields = "Allocation Type", "Distribution No.";
@@ -3728,11 +3725,8 @@ table 5079292 "BET FN Distribution Line Sale"
         Recref1_LTR.GetTable(DistribLineRestQty_LT);
         Recref2_LTR.GetTable(DistribLineActualQty_LT);
         Recref_LTR.GetTable(DistribLineBranch_LT);
-
-        // BEDAV DAN #790 Wenn nur eine Filiale vorhanden, dann würde der Block übersprungen werden..
         //if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') and Recref_LTR.Find('-') then begin
         if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') then begin
-            // ..BEDAV DAN #790
             // Abrufmenge, jedoch nur, wenn der Rec keine Abrufzeile ist, da in dieser alter Wert noch drin steht
             if not ("Line Type" = "Line Type"::Distribute) then begin
                 Fieldref2_L := Recref2_LTR.Field(ChangedFieldNo_P);
@@ -3742,7 +3736,7 @@ table 5079292 "BET FN Distribution Line Sale"
             end;
 
             // alle Filialmengen
-            if Recref_LTR.FindSet(false) then    // BEDAV DAN #790 Findset erst hier
+            if Recref_LTR.FindSet(false) then
                 repeat
                     Fieldref_L := Recref_LTR.Field(ChangedFieldNo_P);
                     tmp_L := Fieldref_L.Value();
@@ -3778,7 +3772,6 @@ table 5079292 "BET FN Distribution Line Sale"
                 Error('%1 not found.', DistribLineActualQty_LT.TableCaption());
             if DistribLineActualQty_LT.IsEmpty() then
                 Error('%1 not found.', DistribLineActualQty_LT.TableCaption());
-            //DistribLineBranch_LT.Find('-');  // BEDAV DAN #790 auskommentiert, nicht notwendig, würde Fehler werfen, wenn nur 1 Filiale im Verteiler
         end;
     end;
 

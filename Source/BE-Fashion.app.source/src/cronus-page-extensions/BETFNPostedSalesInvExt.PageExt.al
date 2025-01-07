@@ -64,11 +64,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        // BEDAV BL 17.05.2016 ...
                         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, Rec."No.",
                                         EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
-
-                        // ... BEDAV BL 17.05.2016
                     end;
                 }
             }
@@ -87,7 +84,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 var
                     BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
                 begin
-                    // Fashion BEDAV SF 23.03.16
                     Clear(BETFNEmailDocumentMgt);
                     BETFNEmailDocumentMgt.CreateAndSendEmailDocumentEntryFromDocument(Database::"Sales Invoice Header", Rec.SystemId);
                 end;
@@ -107,10 +103,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 var
                     CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                 begin
-                    // beterna MTH 07.03.17...
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec, true);
-                    // ...beterna MTH 07.03.17
                 end;
             }
             action("BET FN Commission Allowed")
@@ -124,10 +118,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 var
                     CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                 begin
-                    // beterna MTH 07.03.18...
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec, false);
-                    // ...beterna MTH 07.03.18
                 end;
             }
         }

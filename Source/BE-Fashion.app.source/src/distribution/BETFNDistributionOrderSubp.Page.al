@@ -4,8 +4,6 @@
 /// </summary>
 page 5079294 "BET FN Distribution Order Subp"
 {
-    // BEDAV DAN #790 12.12.2016 Optimierung Modul
-    // beterna DAN #909 09.05.17 Editierbarkeit Verteilmenge
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -358,16 +356,13 @@ page 5079294 "BET FN Distribution Order Subp"
 
     trigger OnAfterGetCurrRecord()
     begin
-        // BEDAV DAN #790 ..
 
         if xAttachedTo_G <> Rec."Attached to" then
             UpdateSizeCaption();
-        // ..BEDAV DAN #790
     end;
 
     trigger OnAfterGetRecord()
     begin
-        // BEDAV DAN #790 ..
         Rec.SetCurrentKey("Distribution No.", Rec."Line No.");  //wg. automatischer Spaltensortierung
         if not VisibilityProcessed_G then
             DisplaySizes();
@@ -377,7 +372,6 @@ page 5079294 "BET FN Distribution Order Subp"
         GetDistributionRecRef();
         SetFieldsEditable();
         FieldEmphasize_G := Rec."Line Type" in [Rec."Line Type"::Inventory, Rec."Line Type"::Rest];
-        // ..BEDAV DAN #790
     end;
 
     trigger OnInit()
@@ -467,8 +461,6 @@ page 5079294 "BET FN Distribution Order Subp"
             Editable_L := true
         else
             Editable_L := false;
-
-        // BEDAV DAN #790 ..
         Field1Editable_G := CheckFieldEditable(Rec.FieldNo("Field 1")) and Editable_L;
         Field2Editable_G := CheckFieldEditable(Rec.FieldNo("Field 2")) and Editable_L;
         Field3Editable_G := CheckFieldEditable(Rec.FieldNo("Field 3")) and Editable_L;
@@ -499,7 +491,6 @@ page 5079294 "BET FN Distribution Order Subp"
         Field28Editable_G := CheckFieldEditable(Rec.FieldNo("Field 28")) and Editable_L;
         Field29Editable_G := CheckFieldEditable(Rec.FieldNo("Field 29")) and Editable_L;
         Field30Editable_G := CheckFieldEditable(Rec.FieldNo("Field 30")) and Editable_L;
-        // ..BEDAV DAN #790
     end;
 
     /// <summary>
@@ -524,7 +515,6 @@ page 5079294 "BET FN Distribution Order Subp"
     /// <returns>Return value of type Text.</returns>
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
-        // BEDAV USC 11.02.13..
         if Name_G[FieldNo_P] = '' then
             exit(' ')
         else
@@ -540,8 +530,6 @@ page 5079294 "BET FN Distribution Order Subp"
             exit(false);
 
         Value_L := Format(DistributionLine_GRR.Field(FieldNo_P));
-
-        // beterna DAN 09.05.17..
         // if Value_L = '' then begin
         //  exit(false);
         if Value_L = '' then
@@ -549,7 +537,6 @@ page 5079294 "BET FN Distribution Order Subp"
                 exit(CheckInventoryRecRef(FieldNo_P))
             else
                 exit(false);
-        // ..beterna DAN 09.05.17
 
         if Evaluate(Qty_L, Value_L) and (Qty_L > 0) then
             exit(true);
@@ -577,7 +564,6 @@ page 5079294 "BET FN Distribution Order Subp"
     var
         IntegerBuffer_L: Integer;
     begin
-        //BEDAV DAN #790 erstellt
         IntegerBuffer_L := GetMaxSizeRange();
 
         //QuantityTotalVisible_G := IntegerBuffer_L > 1;
@@ -671,7 +657,6 @@ page 5079294 "BET FN Distribution Order Subp"
         DistributionLineSale_LT: Record "BET FN Distribution Line Sale";
         DistributionLine_LRR: RecordRef;
     begin
-        // beterna DAN 09.05.17
         if Rec."Attached to" <> 0 then begin
             DistributionLineSale_LT.Reset();
             DistributionLineSale_LT.SetCurrentKey("Distribution No.", "Line Type", "Item No.", Colour, "Size Run", "Branch No.");

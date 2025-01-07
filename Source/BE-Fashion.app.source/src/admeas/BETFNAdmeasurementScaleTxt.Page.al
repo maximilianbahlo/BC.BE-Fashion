@@ -4,7 +4,6 @@
 /// </summary>
 page 5138693 "BET FN Admeasurement Scale Txt"
 {
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
     //                      - Texteditor
 
     ApplicationArea = All;
@@ -53,7 +52,6 @@ page 5138693 "BET FN Admeasurement Scale Txt"
 
                 trigger OnAction()
                 begin
-                    // beterna FD 21.06.17
                     CurrPage.SaveRecord();
                     Rec.EditTextLines();
                 end;

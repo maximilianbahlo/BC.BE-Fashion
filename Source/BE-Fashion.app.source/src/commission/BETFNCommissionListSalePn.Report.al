@@ -4,7 +4,6 @@
 /// </summary>
 report 5079373 "BET FN Commission List SalePn"
 {
-    // BEDAV DAN 05.10.16 Seriennummer vom Artikelposten holen
 
 
     ApplicationArea = All;

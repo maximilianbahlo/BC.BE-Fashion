@@ -4,8 +4,6 @@
 /// </summary>
 table 5232726 "BET FN Picking Prpsl Pres Fltr"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna MTH 26.09.18 Felder 208..210
 
     Caption = 'Picking Proposal Pres. Filter';
     DataClassification = CustomerContent;

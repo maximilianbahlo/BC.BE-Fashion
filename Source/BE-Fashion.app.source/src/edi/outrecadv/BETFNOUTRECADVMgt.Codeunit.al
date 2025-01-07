@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5232661 "BET FN OUT RECADV Mgt"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
 
 
     trigger OnRun()

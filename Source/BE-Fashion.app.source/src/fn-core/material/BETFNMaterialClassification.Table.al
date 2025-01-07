@@ -4,7 +4,6 @@
 /// </summary>
 table 5138706 "BET FN Material Classification"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Material Class';
     DrillDownPageId = "BET FN Material Classification";

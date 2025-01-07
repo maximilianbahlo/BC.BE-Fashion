@@ -4,15 +4,10 @@
 /// </summary>
 table 5079215 "BET FN Colour"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
     // Fashion EKM - neues Feld "Dummy"
-    // BEDAV CLI 30.09.15 Fkt. SynchronizeVendorColours entfernt
-    // BEDAV USC 14.10.15 - Feld 3 "Main Colour" entfernt
     //                    - Key "Main Colour, Code" entfernt
     //                    - Feld 4 "Statistic Colour Code" angelegt
     //                    - neuer Key "Statistic Colour Code, Code"
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Colour';
     DataCaptionFields = "Code";
@@ -136,7 +131,6 @@ table 5079215 "BET FN Colour"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         ColourInUseByItemErr: Label 'You cannot delete the colour. It is already used by an item.';
     begin
-        // BEDAV USC 15.10.15
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Colour Code", Code);
         if not ColoursAssigned_LT.IsEmpty() then

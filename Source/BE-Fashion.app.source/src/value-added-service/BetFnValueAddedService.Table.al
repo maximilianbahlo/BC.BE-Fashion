@@ -6,8 +6,6 @@ table 5594070 "BET FN Value Added Service"
 {
     // version FN,VAS
 
-    // beterna FD 02.11.2021  - #16223 Value Added Services
-
     Caption = 'Value Added Service';
     DrillDownPageId = "BET FN Value Added Services";
     LookupPageId = "BET FN Value Added Services";

@@ -95,10 +95,8 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 var
                     PurchaseCreditMemoFunctions_LC: Codeunit "BET FN Purchase Cr Memo Funcs";
                 begin
-                    // Fashion BEDAV USC 28.01.15...
                     PurchaseCreditMemoFunctions_LC.GetReturnShipmentHeaders(Rec);
                     CurrPage.Update(false);
-                    // ...Fashion BEDAV USC 28.01.15
                 end;
             }
             action("BET FN Get OUT SLSRPT Entries")
@@ -112,7 +110,6 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 var
                     ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
                 begin
-                    // Fashion BEDAV CZ 26.04.16...
                     Clear(ConsignmentMgt_LC);
                     ConsignmentMgt_LC.StartCalcSlsrptEntries(Rec);
                 end;

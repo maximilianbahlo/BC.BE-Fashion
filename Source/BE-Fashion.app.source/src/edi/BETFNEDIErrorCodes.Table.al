@@ -4,7 +4,6 @@
 /// </summary>
 table 5407703 "BET FN EDI Error Codes"
 {
-    // BEDAV BL 05.04.2016 : Message Name: "IN ORDERS" ergänzt
 
     Caption = 'EDI Error Codes';
     DrillDownPageId = "BET FN EDI Error Codes";
@@ -226,8 +225,6 @@ table 5407703 "BET FN EDI Error Codes"
 
         CreateErrorCode('IRPT0009', 5, 'Keine gültige Umlagerungsmenge (Umlagerung)');
         EDIErrorCodesSetup_LT."IN INVRPT No Valid Tr. Qty" := 'IRPT0009';
-
-        //BEDAV BL 05.04.2016 ...
         //IN ORDERS Fehlercodes
         CreateErrorCode('IORD0001', 6, 'Datum nicht gültig.');
         EDIErrorCodesSetup_LT."IN ORDERS Date Not Valid" := 'IORD0001';
@@ -240,7 +237,6 @@ table 5407703 "BET FN EDI Error Codes"
 
         CreateErrorCode('IORD0004', 6, 'Keine gültige Absender ID.');
         EDIErrorCodesSetup_LT."IN ORDERS ID Sender Not Valid" := 'IORD0004';
-        // ... BEDAV BL 05.04.2016
 
         EDIErrorCodesSetup_LT.Modify();
     end;

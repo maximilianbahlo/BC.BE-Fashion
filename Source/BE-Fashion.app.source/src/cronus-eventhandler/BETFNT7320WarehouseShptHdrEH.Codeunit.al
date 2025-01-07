@@ -27,7 +27,6 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        // beterna CLI 23.08.19
         WhseShpmtHeaderFunctions_LC.UpdateWhsShptLines_FN(Rec, CurrFieldNo);
     end;
 
@@ -89,7 +88,6 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        // [pmde] beterna SFI 09.04.20
         WhseShpmtHeaderFunctions_LC.OnAfterValidatePickingType_FN(Rec, xRec, CurrFieldNo);
     end;
 }

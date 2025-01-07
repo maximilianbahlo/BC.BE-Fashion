@@ -5,11 +5,6 @@
 /// </summary>
 page 5079369 "BET FN Create Variants View"
 {
-    // BEDAV   USC 04.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV   DP  22.12.15 SetFieldsVisible
-    // BEDAV   SF  18.03.16 NAV Standard nachbilden (speichern über OK)
-    // beterna ROP 11.06.18 #1141,Anp. Fkt. CreateTable,UpdateItemVariants,SetSelectionsAsCurrentColour,SetFieldsVisible,ShowSize;Fields "Create Variant Size 21".."Create Variant Size 40"
-    // beterna ROP 03.07.18 #1141,Fkt. SetFieldsEditable
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -338,13 +333,13 @@ page 5079369 "BET FN Create Variants View"
 
     trigger OnAfterGetRecord()
     begin
-        SetFieldsEditable();    //FN ROP 03.07.18
+        SetFieldsEditable();
     end;
 
     trigger OnClosePage()
     begin
         if not PreventOnCloseTrigger then begin
-            UpdateItemVariants(); //BEDAV SF 18.03.16
+            UpdateItemVariants();
             DeleteTable();
         end;
     end;
@@ -352,7 +347,7 @@ page 5079369 "BET FN Create Variants View"
     trigger OnOpenPage()
     begin
         CreateTable();
-        SetFieldsVisible();//FN DP 22.12.15
+        SetFieldsVisible();
         PreventOnCloseTrigger := false;
     end;
 
@@ -461,8 +456,6 @@ page 5079369 "BET FN Create Variants View"
         SizeCaption_G[18] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '18' + ',' + Rec."Size 18";
         SizeCaption_G[19] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '19' + ',' + Rec."Size 19";
         SizeCaption_G[20] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '20' + ',' + Rec."Size 20";
-
-        //FN ROP 11.06.18...
         SizeCaption_G[21] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '21' + ',' + Rec."Size 21";
         SizeCaption_G[22] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '22' + ',' + Rec."Size 22";
         SizeCaption_G[23] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '23' + ',' + Rec."Size 23";
@@ -483,14 +476,12 @@ page 5079369 "BET FN Create Variants View"
         SizeCaption_G[38] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '38' + ',' + Rec."Size 38";
         SizeCaption_G[39] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '39' + ',' + Rec."Size 39";
         SizeCaption_G[40] := '11,' + ConvertStr(Rec."Size Run", ',', '.') + ',' + '40' + ',' + Rec."Size 40";
-        // ...FN ROP 11.06.18
     end;
 
     procedure CheckIfVariantExists(ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_LT.SetRange("Item No.", ItemNo_P);
@@ -545,10 +536,8 @@ page 5079369 "BET FN Create Variants View"
 
                         RecRef_LTR.GetTable(Rec);
                         Index_L := 1;
-                        //FN ROP 11.06.18...
                         for FieldNo_L := Rec.FieldNo("Size 1") to Rec.FieldNo("Size 40") do begin
                             //statt:for FieldNo_L := FieldNo("Size 1") to FieldNo("Size 20") do begin
-                            // ...FN ROP 11.06.18
                             FieldRef_L := RecRef_LTR.Field(FieldNo_L);
                             FieldRef_L.Value(SizeArray_L[Index_L]);
 
@@ -594,10 +583,8 @@ page 5079369 "BET FN Create Variants View"
         if CreateVariants_LT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(CreateVariants_LT);
-                //FN ROP 11.06.18...
                 for FieldNo_L := Rec.FieldNo("Create Variant Size 1") to Rec.FieldNo("Create Variant Size 40") do begin
                     //statt:for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 20") do begin
-                    // ...FN ROP 11.06.18
                     Evaluate(CreateVariantForSize_L, Format(RecRef_LTR.Field(FieldNo_L)));
                     SizeCode_L := Format(RecRef_LTR.Field(FieldNo_L - (Rec.FieldNo("Create Variant Size 1") - Rec.FieldNo("Size 1"))));
                     if CreateVariantForSize_L then begin
@@ -650,10 +637,8 @@ page 5079369 "BET FN Create Variants View"
             repeat
                 RecRef_LTR.GetTable(CreateVariants_LT);
                 RecRefCurrentColour_LTR.GetTable(Rec);
-                //FN ROP 11.06.18...
                 for FieldNo_L := Rec.FieldNo("Create Variant Size 1") to Rec.FieldNo("Create Variant Size 40") do begin
                     //statt:for FieldNo_L := FieldNo("Create Variant Size 1") to FieldNo("Create Variant Size 20") do begin
-                    // ...FN ROP 11.06.18
                     FieldRef_L := RecRef_LTR.Field(FieldNo_L);
                     Evaluate(CreateVariantForSize_L, Format(RecRefCurrentColour_LTR.Field(FieldNo_L)));
                     FieldRef_L.Value(CreateVariantForSize_L);
@@ -680,16 +665,12 @@ page 5079369 "BET FN Create Variants View"
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         MaxSizeRunLength_L: Integer;
     begin
-        //FN DP 22.12.15
         MaxSizeRunLength_L := 1;
-
-        //FN ROP 03.07.18...
         if Rec.FindSet() then;
         repeat
-            // ...FN ROP 03.07.18
             if SizeRunsTotal_LT.Get(Rec."Size Run") then begin
                 SizeRunsTotal_LT.CalcFields("No. of Sizes");
-                if MaxSizeRunLength_L < SizeRunsTotal_LT."No. of Sizes" then //FN ROP 03.07.18
+                if MaxSizeRunLength_L < SizeRunsTotal_LT."No. of Sizes" then
                     MaxSizeRunLength_L := SizeRunsTotal_LT."No. of Sizes";
             end;
 
@@ -712,8 +693,6 @@ page 5079369 "BET FN Create Variants View"
             FieldVisible18_G := 17 < MaxSizeRunLength_L;
             FieldVisible19_G := 18 < MaxSizeRunLength_L;
             FieldVisible20_G := 19 < MaxSizeRunLength_L;
-
-            //FN ROP 11.06.18...
             FieldVisible21_G := 20 < MaxSizeRunLength_L;
             FieldVisible22_G := 21 < MaxSizeRunLength_L;
             FieldVisible23_G := 22 < MaxSizeRunLength_L;
@@ -734,16 +713,14 @@ page 5079369 "BET FN Create Variants View"
             FieldVisible38_G := 37 < MaxSizeRunLength_L;
             FieldVisible39_G := 38 < MaxSizeRunLength_L;
             FieldVisible40_G := 39 < MaxSizeRunLength_L;
-        // ...FN ROP 11.06.18
 
-        until Rec.Next() = 0;   //beterna CB MTH 03.07.18
+        until Rec.Next() = 0;
     end;
 
     local procedure SetFieldsEditable()
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
     begin
-        //FN ROP 03.07.18
 
         if SizeRunsTotal_LT.Get(Rec."Size Run") then
             SizeRunsTotal_LT.CalcFields("No. of Sizes");

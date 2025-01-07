@@ -4,8 +4,6 @@
 /// </summary>
 table 5138665 "BET FN Prod BOM Consump"
 {
-    // BEDAV LT 24.03.15 Field 14
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Production BOM Consumption';
     DataClassification = CustomerContent;

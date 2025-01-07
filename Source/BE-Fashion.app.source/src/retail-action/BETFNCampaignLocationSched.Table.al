@@ -4,7 +4,6 @@
 /// </summary>
 table 5407732 "BET FN Campaign Location Sched"
 {
-    // beterna FD 05.09.18 Objekt erstellt - Übernahme aus JF
 
     Caption = 'Campaign Location Schedule';
     LookupPageId = "BET FN Campaign Location Sched";

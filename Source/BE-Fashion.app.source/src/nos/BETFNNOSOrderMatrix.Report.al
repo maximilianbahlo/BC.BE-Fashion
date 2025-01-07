@@ -4,7 +4,6 @@
 /// </summary>
 report 5079395 "BET FN NOS Order Matrix"
 {
-    // BEDAV FD 29.04.16 OldColour_G Code10 -> Code35
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;

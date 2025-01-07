@@ -4,7 +4,6 @@
 /// </summary>
 page 5232729 "BET FN Sales Area Mgt Activs"
 {
-    // BEDAV USC 13.07.16 Rollencenter angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)
 
     Caption = 'Activities';
     PageType = CardPart;

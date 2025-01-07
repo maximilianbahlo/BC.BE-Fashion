@@ -16,9 +16,7 @@ codeunit 5138712 "BET FN Location Functions"
     var
         DimMgt_LC: Codeunit DimensionManagement;
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB14
-        // BEDAV THK 27.03.14
         DimMgt_LC.ValidateDimValueCode(FieldNumber_P, ShortcutDimCode_P);
         DimMgt_LC.SaveDefaultDim(Database::Location, Location_PT.Code, FieldNumber_P, ShortcutDimCode_P);
         Location_PT.Modify();

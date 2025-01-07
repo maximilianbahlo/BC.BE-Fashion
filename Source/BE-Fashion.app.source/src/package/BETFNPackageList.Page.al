@@ -4,7 +4,6 @@
 /// </summary>
 page 5232552 "BET FN Package List"
 {
-    // BEDAV BSF 31.03.16 - Versandlabel erstellen / löschen
 
     ApplicationArea = All;
     Caption = 'Packages';
@@ -163,10 +162,9 @@ page 5232552 "BET FN Package List"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // [fashion-documents] ...
+                        // [fashion-documents]
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                        // ...[fashion-documents]
                     end;
                 }
             }

@@ -4,7 +4,6 @@
 /// </summary>
 page 5138724 "BET FN Collections List"
 {
-    // BEDAV USC 07.10.13 Model Status Matrix wieder eingebaut
 
     ApplicationArea = All;
     Caption = 'Collections';

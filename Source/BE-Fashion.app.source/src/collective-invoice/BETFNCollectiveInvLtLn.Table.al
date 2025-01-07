@@ -4,7 +4,6 @@
 /// </summary>
 table 5407838 "BET FN Collective Inv Lt Ln"
 {
-    // beterna MTH 08.10.18 Objekt erstellt aus bb
 
     Caption = 'Collective Invoice List Line';
     DrillDownPageId = "BET FN Collective Inv Lt Lns";

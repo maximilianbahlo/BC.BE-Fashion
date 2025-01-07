@@ -459,8 +459,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Field3Editable_G := true;
         Field2Editable_G := true;
         Field1Editable_G := true;
-
-        //FN ROP 12.06.18...
         Field21Editable_G := true;
         Field22Editable_G := true;
         Field23Editable_G := true;
@@ -481,7 +479,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Field38Editable_G := true;
         Field39Editable_G := true;
         Field40Editable_G := true;
-        // ...FN ROP 12.06.18
     end;
 
     var
@@ -661,8 +658,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Field18Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 18"));
         Field19Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 19"));
         Field20Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 20"));
-
-        //FN ROP 12.06.18...
         Field21Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 21"));
         Field22Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 22"));
         Field23Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 23"));
@@ -683,7 +678,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Field38Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 38"));
         Field39Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 39"));
         Field40Editable_G := LineEditable_L and CreateInventoryMatrix_GC.FieldKeepInStockQtyIsEditable(Rec, Rec, Rec.FieldNo("Field 40"));
-        // ...FN ROP 12.06.18
     end;
 
     procedure ShowDetails()

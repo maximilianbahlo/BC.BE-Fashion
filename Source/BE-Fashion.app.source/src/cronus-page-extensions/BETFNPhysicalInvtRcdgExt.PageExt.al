@@ -132,14 +132,12 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Clear(LastScanColourText_G);
                         Clear(LastEAN_G);
 
-                        //EAN_LT.Get(Barcode_G);  //beterna DAN 07.11.17
-
                         Rec.Modify(true);
 
-                        Barcode_L := Barcode_G;// Fashion beterna SFI 06.07.18
+                        Barcode_L := Barcode_G;
                         BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_G, Rec, Cancel_G, '', Factor_G);
-                        Barcode_G := Barcode_L;// Fashion beterna SFI 06.07.18
-                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,  //beterna CLI 01.08.19
+                        Barcode_G := Barcode_L;
+                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,
                                                 LastScanItemNo_G,
                                                 LastScanItemDescription_G,
                                                 LastScanSize_G,
@@ -185,14 +183,12 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                         Clear(LastScanColourText_G);
                         Clear(LastEAN_G);
 
-                        //EAN_LT.Get(Barcode_G);  //beterna DAN 07.11.17
-
                         Rec.Modify(true);
 
-                        Barcode_L := CopyStr(Value, 1, 20);// Fashion beterna SFI 06.07.18
+                        Barcode_L := CopyStr(Value, 1, 20);
                         BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L, Rec, Cancel_G, '', Factor_G);
-                        Barcode_G := Barcode_L;// Fashion beterna SFI 06.07.18
-                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,  //beterna CLI 01.08.19
+                        Barcode_G := Barcode_L;
+                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,
                                                 LastScanItemNo_G,
                                                 LastScanItemDescription_G,
                                                 LastScanSize_G,
@@ -418,10 +414,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             UseAssignedColours := true
         else
             UseAssignedColours := false;
-
-        // beterna CLI 01.08.19...
         PhysInvtRecordHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
-        // ...beterna CLI 01.08.19
     end;
 
     var

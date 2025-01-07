@@ -230,7 +230,7 @@ table 5138641 "BET FN Planning Level"
     // var
     //     PlanDocLevel_LT: Record "Planning Document Level";
     begin
-        exit(false);    //### BEDAV LINK 120523 : Prüfung deaktiviert
+        exit(false);
 
         // PlanDocLevel_LT.Reset();
         // PlanDocLevel_LT.SetRange("Index Code", PlanLevel_P."Index Code");

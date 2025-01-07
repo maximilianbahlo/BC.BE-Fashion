@@ -4,9 +4,6 @@
 /// </summary>
 page 5407674 "BET FN MDE Scan Whse Receipt"
 {
-    // beterna SFI 06.04.20 initialisiert
-    // beterna SFI 30.06.20 #1425
-    // beterna SFI 30.06.20 FN1426 Rechtschreibung
 
     Caption = 'MDE Scan Whse. Receipt';
     PageType = Document;
@@ -239,7 +236,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
                     BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(CopyStr(Value, 1, 50));
-                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location, BETFNMDEScannedValue::Quantity, BETFNMDEScannedValue::"Whse. Receipt"]) then begin // beterna SFI 30.06.20
+                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location, BETFNMDEScannedValue::Quantity, BETFNMDEScannedValue::"Whse. Receipt"]) then begin
                     ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
                     HasError_L := true;
                 end;

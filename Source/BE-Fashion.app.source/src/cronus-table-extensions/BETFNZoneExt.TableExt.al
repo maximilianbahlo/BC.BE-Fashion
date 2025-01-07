@@ -5,10 +5,7 @@
 tableextension 5232670 "BET FN Zone Ext" extends Zone
 {
     // Fashion WHS
-    // FN WHS Multipicking 2 Step FL 07.04.16 Feld 5232695
     // 
-    // BEDAV FL 14.04.16 BinIsMultiPicking
-    // beterna KWE 26.08.2019 - "BinIsMultiPicking_FN" in COD5232573 ausgelagert
 
     fields
     {

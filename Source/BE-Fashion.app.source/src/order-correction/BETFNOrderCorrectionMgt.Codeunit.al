@@ -79,7 +79,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 OrderCorrectionLine_LT.Validate("Item No.", ItemVariant_LT."Item No.");
                 OrderCorrectionLine_LT.Validate("Substitute Item No.", TempOrderCorrectionLine_LTT."Substitute Item No.");
                 OrderCorrectionLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
-                //beterna MTH 06.08.18...
                 // in Variant Code - OnValidate() verschoben
                 /*
                 OrderCorrectionLine_LT."Substitute Colour" := TempOrderCorrectionLine_LT."Substitute Colour";
@@ -90,11 +89,10 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 ItemVariant2_LT.SetRange("Item No.",TempOrderCorrectionLine_LT."Substitute Item No.");
                 ItemVariant2_LT.SetRange("Size Run",TempOrderCorrectionLine_LT."Substitute Size Run");
                 ItemVariant2_LT.SetRange(Size,ItemVariant_LT.Size);
-                ItemVariant2_LT.SetRange(Colour,TempOrderCorrectionLine_LT.Colour);  // BEDAV USC 06.07.15 korrigiert
+                ItemVariant2_LT.SetRange(Colour,TempOrderCorrectionLine_LT.Colour);  
                 if ItemVariant2_LT.FindFirst() then
                   OrderCorrectionLine_LT.Validate("Substitute Size",ItemVariant2_LT.Size);
                 */
-                //...beterna MTH 06.08.18
                 OrderCorrectionLine_LT.Insert(true);
             until ItemVariant_LT.Next() = 0;
 
@@ -305,7 +303,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
         WarehouseShipmentLine.Reset();
         WarehouseShipmentLine.SetCurrentKey("Source No.", "Source Line No.", "Source Subtype", "Source Type");
-        WarehouseShipmentLine.SetRange("Source Type", SourceType_P);  // BEDAV USC 01.09.14 korrigiert
+        WarehouseShipmentLine.SetRange("Source Type", SourceType_P);
         WarehouseShipmentLine.SetRange("Source Subtype", DocumentType);
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         WarehouseShipmentLine.SetRange("Source Line No.", DocumentLineNo);
@@ -345,12 +343,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     SalesLine_LT.SetRange("Document Type", DocumentType_P);
                     SalesLine_LT.SetRange("Document No.", DocumentNo_P);
                     SalesLine_LT.SetFilter("Line No.", '>%1', DocumentLineNo_P);
-                    if SalesLine_LT.FindFirst() then  // beterna USC 03.07.17 FindFirst() anstatt FindSet() (#948)
+                    if SalesLine_LT.FindFirst() then
                         exit(DocumentLineNo_P + Round((SalesLine_LT."Line No." - DocumentLineNo_P) / 2, 1))
                     else
                         exit(DocumentLineNo_P + 10000);
                 end;
-            // beterna USC 03.07.17 Case Purchase Line ergänzt (#948)...
             Database::"Purchase Line":
                 begin
                     PurchaseLine_LT.Reset();
@@ -362,7 +359,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     else
                         exit(DocumentLineNo_P + 10000);
                 end;
-            // ...beterna USC 03.07.17
             else
                 Error(LineNoNotKnownErr);
         end;
@@ -624,10 +620,10 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                             NewSalesLine.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
                                             NewSalesLine.Validate("Location Code", NewSalesLine."Location Code");
                                             NewSalesLine.Validate(Quantity, QuantityToCancel);
-                                            if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
+                                            if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin
                                                 NewSalesLine.Validate("Unit Price", SalesLine."Unit Price");
                                                 NewSalesLine.Validate("Line Discount %", SalesLine."Line Discount %");
-                                            end;//BEDAV SF 22.02.16
+                                            end;
                                             OnBeforeInsertNewSalesLine(OrderCorrectionLine_PT, SalesLine, NewSalesLine);
                                             NewSalesLine.Insert(true);
                                         end;

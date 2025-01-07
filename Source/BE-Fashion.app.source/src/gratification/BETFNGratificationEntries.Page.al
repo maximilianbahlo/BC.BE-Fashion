@@ -4,7 +4,6 @@
 /// </summary>
 page 5232702 "BET FN Gratification Entries"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
     UsageCategory = Lists;

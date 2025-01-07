@@ -6,10 +6,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 {
     // Fashion FK
     // 
-    // BEDAV LT 20.04.15 Field 5079256
-    // BEDAV SF 26.02.16 new field 5079257 Frachtkosten
-    // BEDAV SF 16.03.16 new fields 5079258..5079259
-    // BEDAV SF 30.05.16 new field 5079262..5079263
 
     fields
     {

@@ -6,12 +6,6 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
 {
     // [edi],[intercompany],KBS,[commission]
     // 
-    // BEDAV LT 27.04.15 Field 5079493
-    // BEDAV SF 18.02.16 new field 5407541
-    // BEDAV SF 15.03.16 new field 5407680 Vorauszahlung
-    // BEDAV CZ 24.05.16 Felder 5079440..5079445
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
 
     fields
     {

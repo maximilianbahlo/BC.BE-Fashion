@@ -4,10 +4,6 @@
 /// </summary>
 table 5079259 "BET FN Posted Price Mgt Dtl Ln"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Pstd. Price Management Detail Line';
     DrillDownPageId = "BET FN Posted Pr Mgt Dtl Lns";

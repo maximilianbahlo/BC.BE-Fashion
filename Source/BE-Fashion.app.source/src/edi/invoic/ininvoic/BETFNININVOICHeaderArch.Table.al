@@ -4,9 +4,6 @@
 /// </summary>
 table 5079477 "BET FN IN INVOIC Header Arch"
 {
-    // BEDAV FL 09.02.17 - Delete Trigger
-    // beterna BL 16.03.2017 - Delete Trigger (#891)
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN INVOIC Header Archive';
     DrillDownPageId = "BET FN IN INVOIC Archive List";
@@ -641,17 +638,15 @@ table 5079477 "BET FN IN INVOIC Header Arch"
         ININVOICLineArchive_LT: Record "BET FN IN INVOIC Line Archive";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV FL 09.02.17...
         ININVOICLineArchive_LT.Reset();
         ININVOICLineArchive_LT.SetRange("Document No.", "No.");
         ININVOICLineArchive_LT.SetRange("Version No.", "Version No.");
         if not ININVOICLineArchive_LT.IsEmpty() then
             ININVOICLineArchive_LT.DeleteAll(true);
-        // ...BEDAV OL FL 09.02.17
 
         if ININVOICHeaderExtArchive_LT.Get("No.") then
             ININVOICHeaderExtArchive_LT.Delete(true);
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVOIC Header", "No.", 0); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN INVOIC Header", "No.", 0);
     end;
 }

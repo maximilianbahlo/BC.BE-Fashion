@@ -5,7 +5,6 @@
 page 5232612 "BET FN Controlling Activities"
 {
     // Form 9073
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
     //                      CueGroup ControlActions RunpageMode korrigiert
 
     Caption = 'Activities';

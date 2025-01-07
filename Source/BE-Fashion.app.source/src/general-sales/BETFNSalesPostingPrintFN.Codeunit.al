@@ -84,7 +84,6 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
                     if SalesHeader.Ship then
                         PrintShip(SalesHeader);
                     if not SalesHeader."BET FN Transfer Customer" then
-                        // beterna MTH 14.09.18
                         if SalesHeader.Invoice then
                             PrintInvoice(SalesHeader);
                 end;

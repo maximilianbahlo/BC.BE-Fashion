@@ -104,7 +104,6 @@ page 5407687 "BET FN MDE Bin Contents"
                                                                           Rec."Zone Code",
                                                                           Rec."Bin Code",
                                                                           false);
-        // ...Fashion WHS
     end;
 
 

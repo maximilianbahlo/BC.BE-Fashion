@@ -4,11 +4,6 @@
 /// </summary>
 page 5079458 "BET FN IN ORDERS"
 {
-    // BEDAV BL 05.04.2016 : interne Felder eingefügt (EDI Partner, Umlagerungsdeb., Keine Freigabe nach Auftragserstellung)
-    // BEDAV BL 07.05.2016 : Auftragsart (variabel) eingefügt
-    // BEDAV BL 08.05.2016 : Layout, Aktion Manuelles Archivieren
-    // BEDAV BL 01.02.2017 : einheitliches Pagelayout für EDI Belege
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN ORDER';
     DeleteAllowed = false;

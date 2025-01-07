@@ -5,10 +5,7 @@
 tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment Header"
 {
     // [intercompany]
-    // BEDAV USC 28.01.15 Felder 5079483..5079485 --> für Rücklieferbelege holen in ungeb. EK-GS  --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
     // CZ 24.05.16 Felder 5079440..5079445
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 09.07.2019 #1310 Felder 5079493..5079495 eingefügt
 
     fields
     {

@@ -4,11 +4,6 @@
 /// </summary>
 page 5407751 "BET FN EDI Partner Card"
 {
-    // BEDAV BL 18.03.2016 : Aktionen für Umschlüsselungen + OUT PRICAT Erstellung
-    // BEDAV BL 24.03.2016 : Feld "Sugg. Retail Price Mandatory" eingeblendet
-    // BEDAV BL 05.04.2016 : Gruppe für IN ORDERS eingefügt
-    // BEDAV BL 09.05.2016 : OUT INVOIC
-    // beterna TSC 21.08.2017 : Felder "Create OUT INVRPT Adjustment","OUT INVRPT Adj. Document Type" eingeblendet
 
     ApplicationArea = All;
     UsageCategory = None;

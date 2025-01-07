@@ -37,7 +37,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure AssignHeaderValues_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     begin
-        // beterna USC 01.02.2018
         // Copy FN fields from header to line
         SalesLine."BET FN Order Date" := SalesHeader."Order Date";
         SalesLine."BET FN Order Season" := SalesHeader."BET FN Order Season";
@@ -55,7 +54,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         // [distribution]
         SalesLine."BET FN Block Order" := SalesHeader."BET FN Block Order";
 
-        SalesLine."BET FN Due Date" := SalesHeader."Due Date";  // beterna USC 28.11.17 #1049
+        SalesLine."BET FN Due Date" := SalesHeader."Due Date";
     end;
 
     /// <summary>
@@ -68,7 +67,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna KWE 24.07.2019
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
@@ -95,7 +93,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         FirstLineUpdate_L: Boolean;
         LineNo_L: Integer;
     begin
-        // beterna KWE 05.08.2019
         // orig TAB37 Sales Line THK 14.04.16.
         if (SalesLine_PT."BET FN Lot Code" <> '') and (SalesLine_PT."BET FN Size" = '') then begin
             LotHead_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Lot Code");
@@ -147,7 +144,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB37
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document Type", "Document No.");
@@ -172,7 +168,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB37
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
@@ -202,7 +197,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
     begin
-        // beterna KWE 06.08.2019
         // Übernommen aus TAB37
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
@@ -238,12 +232,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
         OnBeforeGetEANFromSalesLine(SalesLine_PT, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna KWE 06.08.2019
         // Übernommen aus TAB37
         if ((SalesLine_PT."BET FN Identification Nos Type" <> SalesLine_PT."BET FN Identification Nos Type"::Default) and (SalesLine_PT."Variant Code" = '')) or (SalesLine_PT.Type <> SalesLine_PT.Type::Item) then
             exit;
-        // BEDAV SF 22.02.16...
         if EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then
             SalesLine_PT."BET FN EAN Code" := EAN_LT.Code
 
@@ -260,12 +251,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
         DiffQty_L: Decimal;
         ModifyNotPossibleErr: Label 'Modify not possible, because there is almost a higher quantity in shipment (outstanding quantity shipment %1, outstanding quantity order %2).', Comment = '%1 %2';
     begin
-        // beterna KWE 06.08.2019
         // Übernommen aus TAB37
-        // beterna BL 30.07.2018 (#1125) ...
         if OrigSalesLine_PT."Document Type" in [OrigSalesLine_PT."Document Type"::"Credit Memo", OrigSalesLine_PT."Document Type"::"Return Order"] then
             exit;
-        // ... beterna BL 30.07.2018
 
         if SalesLine_PT.Quantity < 0 then
             exit;
@@ -330,7 +318,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin
-        // beterna KWE 06.08.2019
         // Übernommen aus TAB37
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetCurrentKey("No.", "Variant Code", "Bill-to Customer No.", Type);
@@ -340,11 +327,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesInvoiceLine_LT.SetRange("No.", SalesLine_PT."No.");
         SalesInvoiceLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
         SalesInvoiceLine_LT.SetRange("BET FN Currency Code", SalesLine_PT."Currency Code");
-        SalesInvoiceLine_LT.SetFilter(Quantity, '>%1', 0);  // BEDAV LT 30.10.14
+        SalesInvoiceLine_LT.SetFilter(Quantity, '>%1', 0);
         OnBeforeFindLastInvoicePrice(SalesLine_PT, SalesInvoiceLine_LT);
         if SalesInvoiceLine_LT.FindLast() then begin
-
-            // BEDAV TK 07.08.2015 Ticket 29
             SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
             SalesInvoiceHeader_LT.Get(SalesInvoiceLine_LT."Document No.");
             if (SalesInvoiceLine_LT."VAT %" = SalesLine_PT."VAT %") and
@@ -363,7 +348,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 if SalesInvoiceLine_LT."Inv. Discount Amount" <> 0 then
                     SalesLine_PT."Allow Invoice Disc." := false;
                 exit(true);
-                // BEDAV TK 07.08.2015 Ticket 29
             end else
                 exit(false);
             // Ende Ticket 29
@@ -377,7 +361,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CallGetSingleFashionAttributesForItemNo(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     begin
-        // beterna SKe 18.09.2019
         // Call GetSingleFashionAttributes_FN()
         if CurrFieldNo_P = SalesLine_PT.FieldNo("No.") then
             GetSingleFashionAttributes_FN(SalesLine_PT);
@@ -394,7 +377,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna KWE 06.08.2019
         // Get() item variant, size run, size or colour if only one of them exists for the item
         if (SalesLine_PT.Type <> SalesLine_PT.Type::Item) or (SalesLine_PT."No." = '') then
             exit;
@@ -433,7 +415,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         KeyDataCalcMgt_LC: Codeunit "BET FN Key Data Calculate Mgt";
         UnitCostLCY_L: Decimal;
     begin
-        // beterna KWE 06.08.2019
         // Set correct unit cost on return order
         // Orig: TAB37 Sales Line
         IsHandled_P := false;
@@ -499,7 +480,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
         SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
     begin
-        // beterna KWE 06.08.2019
         // Übernommen aus TAB37
         SalesLine_PT.TestField(Type, SalesLine_PT.Type::Item);
         SalesLine_PT.TestField("No.");
@@ -527,11 +507,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
         OnBeforeCheckAvailabilityInSalesOrderLine_FN(SalesLine_PT, CurrFieldNo_P, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna KWE 06.08.2019
         // Check item availability
         // Prüfung auch bei Validierung Zeilen, wenn Notwendig
-        // Orig: TAB37 Sales Line BEDAV SF 22.04.15
         if CurrFieldNo_P = 0 then
             exit;
 
@@ -549,14 +526,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         if SalesLine_PT."BET FN Order Type Variable" = '' then
             exit;
-
-        // beterna CLI 30.04.2020...#1358
         if SalesLine_PT."Shipment Date" = 0D then
             exit;
 
         if SalesLine_PT."Outstanding Quantity" = 0 then
             exit;
-        // ...beterna CLI 30.04.2020
 
         OrderType_LT.Get(OrderType_LT.Type::Sale, SalesLine_PT."BET FN Order Type Variable");
         if not OrderType_LT."Check Availability" then
@@ -582,7 +556,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
         SalesHeader_LT: Record "Sales Header";
     begin
-        // beterna KWE 06.08.2019
         // Orig: TAB37 Sales Line SF 04.05.15
         if (SalesLine_PT."Shipment No." <> '') or (SalesLine_PT."Return Receipt No." <> '') then
             exit;
@@ -616,7 +589,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="NewWhsShipmentDate_P">Date.</param>
     procedure ChangeWhseShipmentDateOnSalesLines_FN(var SalesLine_PT: Record "Sales Line"; NewWhsShipmentDate_P: Date)
     begin
-        // beterna KWE 06.08.2019
         // Orig: TAB37 Sales Line SF 04.05.15
         SalesLine_PT.FindSet();
         repeat
@@ -638,7 +610,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         ChangeReturnReasonQst: Label 'Would you like to Change the return reason on the sales lines %1?\Continue.', Comment = '%1';
         ChooseReturnReasonMsg: Label 'Choose Return Reason';
     begin
-        // beterna KWE 06.08.2019
         // Orig: TAB37 Sales Line SF 04.05.15
         if not ConfirmManagement.GetResponse(StrSubstNo(ChangeReturnReasonQst, SalesLine_PT.Count()), true) then
             Error(CancelledByUserErr);
@@ -667,7 +638,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna KWE 06.08.2019
         // Set weight fields for item/item variant
         // Orig: TAB37 Sales Line MTH 27.07.18
         if SalesLine_PT.Type <> SalesLine_PT.Type::Item then
@@ -695,7 +665,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure SetModificationFieldsOnSalesLine_FN(var SalesLine_PT: Record "Sales Line")
     begin
-        // beterna SKe 06.09.2019
         // Set last modification fields
         SalesLine_PT."BET FN Last Modn User ID" := BETFNHelpersGeneral.ReturnUserId();
         SalesLine_PT."BET FN Last Modification Date" := WorkDate();
@@ -712,7 +681,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 10.09.2019
         // Skip shipment date calculation using calendar
         FashionSetup_LT.Get();
         if not FashionSetup_LT."Use Calendar for Sale" then begin
@@ -732,7 +700,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         DimensionManagement: Codeunit DimensionManagement;
         DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
-        // beterna SKe 11.09.2019
         // DIM of Location
         DimensionManagement.AddDimSource(DimSource, DimensionManagement.SalesLineTypeToTableID(SalesLine_PT.Type), SalesLine_PT."No.", true);
         DimensionManagement.AddDimSource(DimSource, Database::Job, SalesLine_PT."Job No.");
@@ -746,7 +713,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure ResetAmountLCY(var SalesLine_PT: Record "Sales Line")
     begin
-        // beterna SKe 11.09.2019
         // Set "Amount (LCY)" to zero if amount/quantity is zero (#745).
         if SalesLine_PT.Amount = 0 then
             SalesLine_PT."BET FN Amount LCY" := 0;
@@ -763,7 +729,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader_LT: Record "Sales Header";
         Date_L: Date;
     begin
-        // beterna SKe 11.09.2019
         // Calculate "Amount (LCY)"
         // instead of: SalesHeader.GetDate()
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
@@ -799,7 +764,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         DiscountAmount_L: Decimal;
         LineAmount_L: Decimal;
     begin
-        // beterna SKe 11.09.2019
         // Update "Canceled Amount (LCY)"
         // aus Sales Line
         if not SalesLine_PT."BET FN Canceled" then
@@ -840,7 +804,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader_LT: Record "Sales Header";
         Date_L: Date;
     begin
-        // beterna SKe 11.09.2019
         // Calculate "Canceled Amount (LCY)"
         // aus Sales Line
         // instead of: SalesHeader.GetDate()
@@ -876,7 +839,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         Date_L: Date;
         RealizedSalesLineAmount_L: Decimal;
     begin
-        // beterna SKe 12.09.2019
         // Calculate "Discount Amount Gross (LCY)"
         // aus Sales Line
         if not (SalesLine_PT.Type in [SalesLine_PT.Type::Item, SalesLine_PT.Type::Resource]) then
@@ -901,8 +863,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine_PT."BET FN Real Gs Sales Pr LCY" := Round(RealizedSalesLineAmount_L / SalesLine_PT.Quantity)
         else
             SalesLine_PT."BET FN Real Gs Sales Pr LCY" := 0;
-
-        // BEDAV LT 20.04.15 Wenn Währung <> '' dann in MW umrechnen
         if SalesHeader_LT."Currency Code" <> '' then begin
             Currency_LT.Get(SalesHeader_LT."Currency Code");
             Currency_LT.InvoiceRoundingDirection();
@@ -995,9 +955,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
                             SalesLine_PT."BET FN Colour Description" := '';
                 end;
         end;
-        // beterna SFI 09.07.18 Check if item is assigned to order season
         CheckSeasonInSalesLine(SalesLine_PT, true);
-        // beterna MTH 27.07.18 Set weight fields for item/item variant #1158
         Item_LT.Get(SalesLine_PT."No.");
         GetWeights_FN(SalesLine_PT, Item_LT);
 
@@ -1017,8 +975,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         OnBeforeSetEANCode(SalesLine_PT, xSalesLine_PT, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna SKe 17.09.2019
         // Set EAN code for item variant
         if SalesLine_PT."Variant Code" <> xSalesLine_PT."Variant Code" then
             SalesLine_PT."BET FN EAN Code" := '';
@@ -1033,7 +989,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="Currency_PT">Record Currency.</param>
     procedure InitOutstandingAmount_FN(var SalesLine_PT: Record "Sales Line"; Currency_PT: Record Currency)
     begin
-        // beterna SKe 18.09.2019
         // Calc FN outstanding amount fields
         if SalesLine_PT.Quantity = 0 then begin
             SalesLine_PT."BET FN Net Outstanding Amount" := 0;
@@ -1053,7 +1008,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="Item_PT">Record Item.</param>
     procedure CopyFromItem_FN(var SalesLine_PT: Record "Sales Line"; Item_PT: Record Item)
     begin
-        // beterna SKe 18.09.2019
         // Copy attributes from item
         SalesLine_PT."BET FN Season" := Item_PT."BET FN Season";
         SalesLine_PT.Validate(SalesLine_PT."BET FN Identification Nos Type", Item_PT."BET FN Identification Nos Type");
@@ -1083,7 +1037,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader_LT: Record "Sales Header";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
     begin
-        // beterna SKe 18.09.2019
         // Set inner company fields
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
         InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
@@ -1096,7 +1049,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure GetUnitPriceForReturnOrder(var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
     begin
-        // beterna SKe 18.09.2019
         // Get() unit price for sales return order from last posted invoice
         IsHandled_P := false;
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."Variant Code" <> '') then
@@ -1110,7 +1062,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure TestStatusOpen(var SalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLi 20.05.2022
         // TestStatusOpen
         SalesLine_PT.TestStatusOpen();
     end;
@@ -1124,7 +1075,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 19.09.2019
         // Skip date updates in sales order
         IsHandled_P := false;
         BETFNHelpersSetup_LC.GetFashionSetup(FashionSetup_LT);
@@ -1145,7 +1095,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
         ColourFromItemNotAssignedToOrderSeasonErr: Label 'The colour "%1" from item "%2" is not assigned to order season "%3".', Comment = '%1 %2 %3';
     begin
-        // Fashion beterna SFI 09.07.18
         // Check if item is assigned to order season
         if not SalesHeaderFunctions_LC.CheckSeasonColour(1, SalesLine_PT."BET FN Order Type Variable") then
             exit(true);
@@ -1181,7 +1130,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Line Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     begin
-        // beterna KWE 24.01.2020
         // Übernommen aus TAB37 - CreateDim().
         // Für DIM vom Lagerort
         TableID[4] := Database::Location;

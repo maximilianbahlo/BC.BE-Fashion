@@ -24,11 +24,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
     // ML THK 08.01.13 Auch Bestellarchiv nach Artikelnr. durchsuchen
     // ML CZ 09.01.13 Field 65222 hinzugefügt
     // ML CZ 10.01.13 Field 65223 hinzugefügt
-    // BEDAV SK 22.10.13 Neu Feld 65227 Warenannahmedatum
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna FD 04.09.18  - Merge JF/ML-Erweiterungen
-    // beterna CLI 09.07.2019 #1318 Feld 116 "Last Order No." erweitert (Code10 > Code20)
 
     Caption = 'In-Season Controlling Matrix';
     DataClassification = CustomerContent;

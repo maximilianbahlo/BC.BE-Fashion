@@ -4,7 +4,6 @@
 /// </summary>
 page 5079480 "BET FN IN ORDRSP List"
 {
-    // BEDAV BL 02.02.2017 : Layout
 
     ApplicationArea = All;
     Caption = 'IN ORDRSPs';

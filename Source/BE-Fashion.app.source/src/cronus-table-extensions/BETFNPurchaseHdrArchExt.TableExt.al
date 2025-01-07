@@ -6,12 +6,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
 {
     // Fashion IC, KBS, [nos], OV, ProcessChain, [commission]
     // 
-    // BEDAV BL 27.05.2016 : alte EDI Felder 5079440 - 5079444 gelöscht, Source Felder 5079493 - 5079495 eingefügt
-    // FN beterna FD 09.03.17  - #867 Agentur-/Werkverwaltung
     //                         - Neue Felder 5407710..5407720
-    // FN beterna FD 23.05.17  - Felder aus Agentur-/Werkverwaltung ausgelagert und hier auf FlowField umgestellt
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
 
     fields
     {

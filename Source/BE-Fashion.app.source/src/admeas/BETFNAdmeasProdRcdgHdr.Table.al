@@ -4,7 +4,6 @@
 /// </summary>
 table 5407729 "BET FN Admeas Prod Rcdg Hdr"
 {
-    // beterna FD 25.07.17  - Übertragung Toleranz
 
     Caption = 'Admeas. Prod. Recording Header';
     DrillDownPageId = "BET FN Admeas Prod Rcdg Lt";
@@ -254,7 +253,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
                 RecordRefDest.SetTable(BETFNAdmeasProdRcdgLn);
                 BETFNAdmeasProdRcdgLn."Admeas. Scale No." := BETFNAdmeasurementScaleLn."Document No.";
                 BETFNAdmeasProdRcdgLn."Admeas. Scale Line No." := BETFNAdmeasurementScaleLn."Line No.";
-                BETFNAdmeasProdRcdgLn.Tolerance := BETFNAdmeasurementScaleLn.Tolerance;  // beterna FD 25.07.17
+                BETFNAdmeasProdRcdgLn.Tolerance := BETFNAdmeasurementScaleLn.Tolerance;
                 BETFNAdmeasProdRcdgLn.Insert();
             until BETFNAdmeasurementScaleLn.Next() = 0;
         end;

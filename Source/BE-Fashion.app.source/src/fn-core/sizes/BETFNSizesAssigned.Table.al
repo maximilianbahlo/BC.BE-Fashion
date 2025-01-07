@@ -5,7 +5,6 @@
 table 5079208 "BET FN Sizes Assigned"
 {
     // Fashion EKM
-    // beterna ROP 07.06.18 #1141, Anp. CheckForSizeRunGroup
 
     Caption = 'Sizes Assigned';
     DataCaptionFields = "Size Run", Size;
@@ -158,8 +157,6 @@ table 5079208 "BET FN Sizes Assigned"
             SizeRunGroup_LT.AlterSizesAssignedComp(TempSizesAssigned_LTT, Rec, AlterationType_P);
             SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT, TempSizesAssigned_LTT);
         end;
-
-        //FN ROP 07.06.18...
         case AlterationType_P of
             AlterationType_P::Insert:
                 begin
@@ -171,7 +168,6 @@ table 5079208 "BET FN Sizes Assigned"
                         Error(CannotAssignMoreErr, Cnt_L, SizesErr);
                 end;
         end;
-        // ...FN ROP 07.06.18
     end;
 
     /// <summary>

@@ -4,9 +4,6 @@
 /// </summary>
 codeunit 5079464 "BET FN IN PRICAT Mgt"
 {
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // beterna BL 10.05.2017 : Fkt. UpdateEAN, IgnoreLine
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
 
     trigger OnRun()
@@ -73,12 +70,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
-            // Fashion BEDAV YB 30.11.16 ...
             if not this.HideDialog then begin
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
             end;
-            // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
@@ -246,19 +241,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         BETFNEDIMgt.RollbackImport(Database::"BET FN IN PRICAT Header", BETFNEDIEventJournal."Event No.");
                     end;
                 end;
-
-                // Fashion BEDAV YB 30.11.16 ...
                 if not this.HideDialog then
                     BETFNDialogMgt.UpdateDialogToIndexValue(ImportFileList.Count());
-            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
-
-            // Fashion BEDAV YB 30.11.16 ...
             if not this.HideDialog then
                 BETFNDialogMgt.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else begin
             BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
             Commit();
@@ -1089,7 +1078,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         //Größenkonvertierung
         if not BETFNEDISizeConversion.Get(Vendor."No.", BETFNINPRICATLine."Size 1", BETFNINPRICATLine."Size 2",
-                                        BETFNINPRICATLine."Product Group Code Vendor", BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")      //BEDAV OL CZ 07.08.14
+                                        BETFNINPRICATLine."Product Group Code Vendor", BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
         then begin
             BETFNEDISizeConversion.Init();
             BETFNEDISizeConversion."Vendor No. internal" := Vendor."No.";
@@ -1245,8 +1234,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         this.OnBeforeCheckEanItemVariantExists(BETFNINPRICATLine, Result, IsHandled);
         if IsHandled then
             exit(Result);
-
-        // BEDAV MR CZ 01.10.15
 
         BETFNEDIErrorCodesSetup.Get();
 
@@ -2238,7 +2225,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure SetIgnoreLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; SetIgnore_P: Boolean)
     begin
-        //beterna BL 10.05.2017
         if INPRICATLine_PT.FindSet(true) then
             repeat
                 INPRICATLine_PT.TestField("EAN created", false);
@@ -2251,7 +2237,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        //beterna BL 10.05.2017
         INPRICATLine_PT.TestField("EAN created", false);
         INPRICATLine_PT.TestField("No Process", false);
 

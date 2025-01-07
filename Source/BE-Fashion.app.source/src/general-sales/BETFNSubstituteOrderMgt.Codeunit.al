@@ -143,11 +143,9 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeDeleteLinksForOrderSalesLines(SalesLine_PT,IsHandled);
+        OnBeforeDeleteLinksForOrderSalesLines(SalesLine_PT, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna SKe 09.09.2019
         // clear links on linked sales line
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Order) and (SalesLine_PT."BET FN From Return Order No" <> '') then begin
             SalesLine_LT.Get(SalesLine_LT."Document Type"::"Return Order", SalesLine_PT."BET FN From Return Order No", SalesLine_PT."BET FN From Return Order Ln No");
@@ -163,11 +161,9 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeDeleteLinksForReturnOrderSalesLines(SalesLine_PT,IsHandled);
+        OnBeforeDeleteLinksForReturnOrderSalesLines(SalesLine_PT, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna SKe 09.09.2019
         // clear links on linked sales line
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."BET FN Substitute Order No" <> '') then begin
             SalesLine_LT.Get(SalesLine_LT."Document Type"::Order, SalesLine_PT."BET FN Substitute Order No", SalesLine_PT."BET FN Substitute Order Ln No");

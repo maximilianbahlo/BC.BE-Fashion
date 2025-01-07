@@ -4,7 +4,6 @@
 /// </summary>
 report 5407835 "BET FN Get Retail Action Items"
 {
-    // beterna FD 05.09.18 Objekt angelegt - Übernahme aus ML
 
     ApplicationArea = All;
     UsageCategory = None;

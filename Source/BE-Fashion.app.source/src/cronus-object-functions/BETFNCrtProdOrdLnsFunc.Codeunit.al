@@ -3,9 +3,6 @@
 /// Modules: 
 ///
 /// COD99000787 "Create Prod. Order Lines" kopiert
-/// beterna CLI 26.07.19 Code-Isolierung 
-/// BE-terna hha 2023.10.20 Update from BC22.5 
-///
 /// Could be replaced by using OnBeforeCopyFromSalesOrder() and OnAfterInitProdOrderLine
 /// if ProdHeader was temporarily rewritten to Source Type :: Sales Order, e.g. with an additional sign.
 /// </summary>
@@ -70,7 +67,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         SalesHeader: Record "Sales Header";
         ErrorOccured: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         MfgSetup.Get();
 
         ProdOrder2_PT.TestField("Source No.");
@@ -137,11 +133,9 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         if not ProcessProdOrderLines(Direction_P, LetDueDateDecrease_P) then
             ErrorOccured := true;
         CheckMultiLevelStructure(Direction_P, true, LetDueDateDecrease_P);
-        // beterna CLI 26.07.19...
         // exit(not ErrorOccured);
         ErrorOccured_P := not ErrorOccured;
         IsHandled_P := true;
-        // ...beterna CLI 26.07.19
     end;
 
     /// <summary>
@@ -239,10 +233,8 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
 
-        //BE-terna hha +++
         if ProdOrder."Source Type" = ProdOrder."Source Type"::"BET FN Item Group" then
             SalesLine.SetRange("No.", ProdOrder."BET FN Source No Fashion");
-        //BE-terna hha ---
 
         if SalesLine.FindSet() then
             repeat
@@ -271,7 +263,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
                 InitProdOrderLine(SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code");
 
-                //BE-terna hha +++
                 ProdOrderLine."BET FN Source Type" := ProdOrder."Source Type";
                 ProdOrderLine."BET FN Source No" := ProdOrder."Source No.";
                 ProdOrderLine."BET FN Source Reference No" := SalesLine."Line No.";
@@ -279,7 +270,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                 ProdOrderLine."BET FN Colour" := SalesLine."BET FN Colour";
                 ProdOrderLine."BET FN Size Run" := SalesLine."BET FN Size Run";
                 ProdOrderLine."BET FN Size" := SalesLine."BET FN Size";
-                //BE-terna hha ---
 
                 ProdOrderLine.Description := SalesLine.Description;
                 ProdOrderLine."Description 2" := SalesLine."Description 2";
@@ -327,7 +317,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         InsertNew := false;
 
         case ProductionOrderLocal."Source Type" of
-            //BE-terna hha +++
             ProductionOrderLocal."Source Type"::"BET FN Item Group":
                 begin
                     InsertNew := true;
@@ -338,7 +327,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                     if not CopyFromSalesOrder(SalesHeader) then
                         ErrorOccured := true;
                 end;
-        //BE-terna hha ---
         end;
 
         OnAfterCreateProdOrderLine(ProductionOrderLocal, VariantCode, ErrorOccured);

@@ -10,7 +10,6 @@ codeunit 5232579 "BET FN Job Queue Functions"
     var
         NewRunDate: Date;
     begin
-        // beterna CLI 31.03.2020 #1348
         // copied from Codeunit 448 "Job Queue Dispatcher" Procedure "CalcNextRunTimeForRecurringJob" 
         if (Format(JobQueueEntry."Next Run Date Formula") <> '') then begin
             NewRunDate := CalcDate(JobQueueEntry."Next Run Date Formula", DT2Date(StartingDateTime));
@@ -18,8 +17,6 @@ codeunit 5232579 "BET FN Job Queue Functions"
             NewRunDateTime := CreateDateTime(NewRunDate, JobQueueEntry."Starting Time");
             IsHandled := true;
         end else begin
-
-            // beterna CLI 30.03.2020 #1348...
             // statt:  if JobQueueEntry."No. of Minutes between Runs" > 0 then
             //           NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."No. of Minutes between Runs")
             //         else begin
@@ -27,7 +24,6 @@ codeunit 5232579 "BET FN Job Queue Functions"
                 NewRunDateTime := AddMinutesToDateTime(StartingDateTime, JobQueueEntry."No. of Minutes between Runs");
                 NewRunDateTime += (JobQueueEntry."BET FN No of Sec betw Runs" * 1000);
             end else begin
-                // ...beterna CLI 30.03.2020
                 if JobQueueEntry."Earliest Start Date/Time" <> 0DT then
                     StartingDateTime := JobQueueEntry."Earliest Start Date/Time";
                 NewRunDateTime := CreateDateTime(DT2Date(StartingDateTime) + 1, 0T);

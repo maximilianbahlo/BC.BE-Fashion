@@ -682,7 +682,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         OnLbl: Label 'on ';
         TextTxt: Label '%3%1: #%2##################', Comment = '%1 %2 %3';
     begin
-        //BEDAV OL CZ 05.08.14
         PhysInventoryManagement_LT.Reset();
         PhysInventoryManagement_LT.SetRange("Journal Created", false);
         PhysInventoryManagement_LT.SetRange("Phys. Inventory Date Confirmed", true);
@@ -722,8 +721,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         //     CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date" - 1
         // else
         //     CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date";
-
-        // beterna FD 15.07.21 deaktiviert, weil unklar
         // if WorkDate() <= CreationDate_L then begin
         //     if GuiAllowed() and (HideDialog_G = false) then
         //         Message(StrSubstNo(PhysInvtHasToBeCreatedForLocationMsg, PhysInventoryManagement_PT."Location Code", CreationDate_L + 1));
@@ -905,10 +902,10 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         FileName_L: Text;
     begin
         //FileManagement_LC.BLOBImportWithFilter(TempBlob_LC, '', '', FileName_P, '');
-        FileName_L := BLOBImportWithFilter_FN(TempBlob_LC, '', '', FileName_P, 'csv,txt'); // beterna FD 16.07.2021
+        FileName_L := BLOBImportWithFilter_FN(TempBlob_LC, '', '', FileName_P, 'csv,txt');
         if FileName_L = '' then
             exit;
-        ReadPhysInventoryFile(FileName_L, CreateNewRecording_P, PhysInvtOrderHeader_PT, PhysInvtRecordingHeader_PT, TempBlob_LC); // beterna FD 16.07.2021 FileName_P
+        ReadPhysInventoryFile(FileName_L, CreateNewRecording_P, PhysInvtOrderHeader_PT, PhysInvtRecordingHeader_PT, TempBlob_LC);
     end;
 
     procedure BLOBImportWithFilter_FN(var TempBlob: Codeunit "Temp Blob"; DialogCaption: Text; Name: Text; FileFilter: Text; ExtFilter: Text): Text
@@ -919,7 +916,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         NVOutStream: OutStream;
         ErrorMessage: Text;
     begin
-        // beterna FD 16.07.2021 übernommen aus FileManagement
         // ExtFilter examples: 'csv,txt' if you only accept *.csv and *.txt or '*.*' if you accept any extensions
         ClearLastError();
 
@@ -1035,7 +1031,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure CreateNewPhysInvRecording(FileName_P: Text; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; Date_P: Date; ShelfBinCode_P: Code[10]; LocationCode_P: Code[10])
     begin
-        //BEDAV OL CZ 05.08.14
         PhysInvtRecordingHeader_PT.Reset();
         PhysInvtRecordingHeader_PT.Init();
         PhysInvtRecordingHeader_PT."Order No." := PhysInventoryOrderHeader_PT."No.";
@@ -1054,7 +1049,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
     begin
-        //BEDAV OL CZ 05.08.14
         PhysInvtRecordingLine_LT.Init();
         PhysInvtRecordingLine_LT."Order No." := PhysInvtRecordingHeader_PT."Order No.";
         PhysInvtRecordingLine_LT."Recording No." := PhysInvtRecordingHeader_PT."Recording No.";
@@ -1076,7 +1070,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
     begin
-        //BEDAV OL CZ 05.08.14
         PhysInvtRecordingLine_LT.Reset();
         PhysInvtRecordingLine_LT.SetRange("Order No.", PhysInvtRecordingHeader_PT."Order No.");
         PhysInvtRecordingLine_LT.SetRange("Recording No.", PhysInvtRecordingHeader_PT."Recording No.");

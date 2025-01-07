@@ -4,10 +4,6 @@
 /// </summary>
 table 5407723 "BET FN IN ORDERS Line Archive"
 {
-    // BEDAV BL 05.04.2016 : "Error Text" auf FlowField und Text 80 -> 250 geändert
-    // BEDAV BL 18.04.2016 : neue Felder 104 - 107
-    // BEDAV BL 06.05.2016 : neue Felder 108 + 109
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete
 
     Caption = 'IN ORDERS Line Archive';
@@ -246,6 +242,6 @@ table 5407723 "BET FN IN ORDERS Line Archive"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN Orders Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN Orders Line", "Document No.", "Line No.");
     end;
 }

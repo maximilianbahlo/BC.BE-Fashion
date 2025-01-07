@@ -4,8 +4,6 @@
 /// </summary>
 query 5407658 "BET FN In Seas Item Colr Invt"
 {
-    // beterna JF FD 11.10.17  - From_Date_Filter ergänzt
-    // beterna JF FD 12.10.17  - Sales Quantity (IC) ergänzt
 
 
     elements

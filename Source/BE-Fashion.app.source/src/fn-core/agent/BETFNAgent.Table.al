@@ -5,7 +5,6 @@
 table 5079239 "BET FN Agent"
 {
     // [commission]
-    // beterna MTH 07.03.18 Felder 13..14
 
     Caption = 'Agent';
     DrillDownPageId = "BET FN Agent List";

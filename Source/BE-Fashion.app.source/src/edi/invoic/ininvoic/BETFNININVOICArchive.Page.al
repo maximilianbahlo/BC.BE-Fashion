@@ -4,8 +4,6 @@
 /// </summary>
 page 5079470 "BET FN IN INVOIC Archive"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 2047, 3017, 3018
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN INVOIC Archive';
     DelayedInsert = true;

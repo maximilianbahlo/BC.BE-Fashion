@@ -4,7 +4,6 @@
 /// </summary>
 page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
 {
-    // beterna ROP 13.06.18 - #1141, "Field 21".."Field 40"
 
     AutoSplitKey = true;
     Caption = 'Matrix';
@@ -543,10 +542,8 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
 
     trigger OnClosePage()
     begin
-        //Fashion BEDAV FLB 12.01.06...
         Rec.CheckInsertedLinesForDelete();
         Rec.ReleaseOpenedPurchDocs();
-        //...Fashion BEDAV FLB 12.01.06
     end;
 
     var
@@ -662,7 +659,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
 
     local procedure FieldOnAfterValidate()
     begin
-        CurrPage.Update(true); //BEDAV FD 16.09.09 true
+        CurrPage.Update(true);
     end;
 
     local procedure SetFieldsEditable()

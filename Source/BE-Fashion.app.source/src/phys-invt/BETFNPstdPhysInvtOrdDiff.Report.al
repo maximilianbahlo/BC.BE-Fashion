@@ -4,7 +4,6 @@
 /// </summary>
 report 5079204 "BET FN Pstd Phys Invt Ord Diff"
 {
-    // beterna CLI 29.05.20 #1261: - ersetzt Report 5876 "Pstd. Phys. Invt. Order Diff."
     //                             - CalcFields für Feld "No. Finished Recordings ergänzt"
     DefaultLayout = RDLC;
     RDLCLayout = './layout/PostedPhysInvtOrderDiffFN.rdlc';
@@ -17,7 +16,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
         dataitem("Posted Phys. Invt. Order Hdr"; "Pstd. Phys. Invt. Order Hdr")
         {
             RequestFilterFields = "No.";
-            CalcFields = "No. Finished Recordings";  // beterna CLI 29.05.20 #1261
+            CalcFields = "No. Finished Recordings";
             column(Post__Phys__Invt__Order_Header_No_; "No.")
             {
             }

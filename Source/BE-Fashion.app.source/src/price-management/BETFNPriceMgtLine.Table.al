@@ -4,15 +4,6 @@
 /// </summary>
 table 5079252 "BET FN Price Mgt Line"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 18.12.15 Erfassung auf Farbebene
-    // BEDAV FD 31.01.17 Ticket #788 "Item No. 2"
-    // beterna TK 14.09.2017 #1003 Default Customer Price Group -> Customer Price Group
-    // beterna MTH 15.02.17 #1086 Keine Änderung, wenn Detailzeilen existieren
-    // beterna USC 01.03.2018 #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Price Management Line';
     DataClassification = CustomerContent;
@@ -53,7 +44,7 @@ table 5079252 "BET FN Price Mgt Line"
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
                 ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.', Comment = '%1';
             begin
-                TestField("Perform Reduction", false);   //beterna MTH 15.02.17
+                TestField("Perform Reduction", false);
 
                 // früher OnInsert:
                 GetFashionSetup();
@@ -64,12 +55,12 @@ table 5079252 "BET FN Price Mgt Line"
                 // .. früher OnInsert
 
                 if "Item No." <> xRec."Item No." then begin
-                    Validate("Colour Code", '');   //beterna MTH 15.02.17
+                    Validate("Colour Code", '');
                     Modified := true;
                 end;
 
                 if Item_LT.Get("Item No.") then begin
-                    "Item No. 2" := Item_LT."No. 2"; // BEDAV FD 31.01.17
+                    "Item No. 2" := Item_LT."No. 2";
                     Brand := Item_LT."BET FN Brand";
                     "Item Category Code" := Item_LT."Item Category Code";
                     Description := Item_LT.Description;
@@ -83,8 +74,8 @@ table 5079252 "BET FN Price Mgt Line"
                 PriceManagementLine_LT.SetRange("Document No.", "Document No.");
                 PriceManagementLine_LT.SetRange("Item No.", "Item No.");
                 PriceManagementLine_LT.SetFilter("Line No.", '<>%1', "Line No.");
-                if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
-                    PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
+                if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then
+                    PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");
                 if not PriceManagementLine_LT.IsEmpty() then
                     Error(ItemAlreadyExistsErr, "Item No.");
 
@@ -236,7 +227,6 @@ table 5079252 "BET FN Price Mgt Line"
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
             begin
-                // BEDAV USC 15.10.15
                 ColoursAssigned_LT.Reset();
                 ColoursAssigned_LT.SetFilter("Item No.", "Item No.");
                 if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then
@@ -245,7 +235,7 @@ table 5079252 "BET FN Price Mgt Line"
 
             trigger OnValidate()
             begin
-                TestField("Perform Reduction", false);   //beterna MTH 15.02.17
+                TestField("Perform Reduction", false);
 
                 if "Colour Code" <> xRec."Colour Code" then
                     Modified := true;
@@ -351,11 +341,9 @@ table 5079252 "BET FN Price Mgt Line"
                 Notification_L: Notification;
                 ItemAlreadyRecordedMsg: Label 'Item %1 is already recorded in Price Management %2.', Comment = '%1 %2';
             begin
-                //BEDAV FD 18.12.15...
                 GetFashionSetup();
                 if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then
                     TestField("Colour Code");
-                //...BEDAV FD 18.12.15
 
                 // GW USC 13.11.13...
                 if "Perform Reduction" then begin
@@ -364,8 +352,8 @@ table 5079252 "BET FN Price Mgt Line"
                     PriceMgtDetailLine_LT.SetRange("Item No.", "Item No.");
                     PriceMgtDetailLine_LT.SetRange("Customer Price Group", Rec."Customer Price Group");    // different price groups are allowed
 
-                    if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
-                        PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");                                      //BEDAV FD 18.12.15
+                    if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then
+                        PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");
 
                     OnBeforeFindPriceMgtDetailLineOnValidatePerformReduction(Rec, PriceMgtDetailLine_LT);
 
@@ -377,14 +365,13 @@ table 5079252 "BET FN Price Mgt Line"
                         exit;
                     end;
                 end;
-                // ...GW USC 13.11.13
 
                 Clear(PriceManagementMgt_LC);
                 if "Perform Reduction" then begin
                     if "Perform Reduction" <> xRec."Perform Reduction" then begin
                         Item_LT.Get("Item No.");
-                        if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
-                            Item_LT.SetRange("BET FN Colour Filter", "Colour Code");                                                            //BEDAV FD 18.12.15
+                        if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then
+                            Item_LT.SetRange("BET FN Colour Filter", "Colour Code");
                         PriceManagementMgt_LC.InsertDetailLines(Rec, Item_LT);
                     end;
                 end else
@@ -461,13 +448,11 @@ table 5079252 "BET FN Price Mgt Line"
             // var
             //     Item_LT: Record Item;
             // begin
-            //     // BEDAV FD 31.01.17...
             //     Item_LT.Reset();
             //     if "Item No." <> '' then
             //         Item_LT.Get("Item No.");
             //     if Page.RunModal(0, Item_LT) = Action::LookupOK then
             //         Validate("Item No.", Item_LT."No.");
-            //     // ...BEDAV FD 31.01.17
             // end;
 
             trigger OnValidate()
@@ -480,7 +465,6 @@ table 5079252 "BET FN Price Mgt Line"
                 "Preparing Date" := WorkDate();
 
                 InitHeaderDefaults();
-                // BEDAV FD 31.01.17...
                 if "Item No. 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -490,7 +474,6 @@ table 5079252 "BET FN Price Mgt Line"
                     else
                         Error(NoIsNotUniqueErr);
                 end;
-                // ...BEDAV FD 31.01.17
             end;
         }
         field(5407705; "Rounded Price Code"; Code[10])
@@ -544,8 +527,6 @@ table 5079252 "BET FN Price Mgt Line"
         // PriceManagementLine_LT.Reset();
         // PriceManagementLine_LT.SetRange("Document No.", "Document No.");
         // PriceManagementLine_LT.SetRange("Item No.", "Item No.");
-        // if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
-        //     PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
         // if not PriceManagementLine_LT.IsEmpty() then
         //     Error(ItemAlreadyExistsErr, "Item No.");
 

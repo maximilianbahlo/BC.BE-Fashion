@@ -4,7 +4,6 @@
 /// </summary>
 table 5407832 "BET FN Component Providing Hdr"
 {
-    // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
 
     Caption = 'Component Providing Header';
     DrillDownPageId = "BET FN Component Providing Lt";

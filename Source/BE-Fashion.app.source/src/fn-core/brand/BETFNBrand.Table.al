@@ -4,7 +4,6 @@
 /// </summary>
 table 5079226 "BET FN Brand"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Brand Code';
     DrillDownPageId = "BET FN Brands List";

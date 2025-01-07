@@ -4,7 +4,6 @@
 /// </summary>
 page 5138677 "BET FN Calculation Template Ln"
 {
-    // BEDAV SF 18.07.16 #682 Felder eingeblendet
 
     AutoSplitKey = true;
     Caption = 'Calculation Template Line';

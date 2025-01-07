@@ -4,8 +4,6 @@
 /// </summary>
 page 5407624 "BET FN IN ORDERS Archive Sub"
 {
-    // BEDAV BL 18.04.2016 : Layout
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

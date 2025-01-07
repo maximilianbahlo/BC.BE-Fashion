@@ -4,7 +4,6 @@
 /// </summary>
 table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
 {
-    // BEDAV BL 10.03.2016 : erstellt
 
     Caption = 'EDI Item Partner Hierarchy Conversion';
     DrillDownPageId = "BET FN EDI Ptnr ItemHrchy Conv";

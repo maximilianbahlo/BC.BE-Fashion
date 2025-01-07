@@ -44,7 +44,6 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     end;
 
     /// <summary>
-    /// beterna SKe 25.07.2019
     /// Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
     /// Instead, Codeunit "TransferOrder-Without Transfer" must be used
     /// </summary>

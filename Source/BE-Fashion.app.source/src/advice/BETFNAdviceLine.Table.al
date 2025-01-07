@@ -603,7 +603,6 @@ table 5079407 "BET FN Advice Line"
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant.SetRange("Item No.", ItemNo);
@@ -741,7 +740,6 @@ table 5079407 "BET FN Advice Line"
 
     local procedure CalcBaseQty(Qty: Decimal): Decimal
     begin
-        //BEDAV CLI 05.04.16
         TestField("Qty. per Unit of Measure");
         exit(Round(Qty * "Qty. per Unit of Measure", 0.00001));
     end;

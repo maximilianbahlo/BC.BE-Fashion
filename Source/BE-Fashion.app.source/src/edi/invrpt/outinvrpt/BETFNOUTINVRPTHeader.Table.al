@@ -4,7 +4,6 @@
 /// </summary>
 table 5079467 "BET FN OUT INVRPT Header"
 {
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'OUT INVRPT Header';
     DrillDownPageId = "BET FN OUT INVRPT List";

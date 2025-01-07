@@ -4,7 +4,6 @@
 /// </summary>
 table 5232582 "BET FN PDM Cue"
 {
-    // BEDAV USC 13.07.16 Felder 100..106 ENTW_FN_Demo_216 (Ticket 721)
 
     Caption = 'PDM Cue';
     DataClassification = CustomerContent;

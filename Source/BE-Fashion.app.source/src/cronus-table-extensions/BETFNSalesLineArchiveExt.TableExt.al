@@ -7,14 +7,6 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
 
     // [intercompany], KBS, [consignment], [commission]
     // 
-    // BEDAV SF 28.03.15 new fields 5079415..5079416
-    // BEDAV LT 11.08.15 Field 5079417
-    // BEDAV USC 14.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna MTH 25.07.18 KBS - Felder 5407832..5407833
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna CLI 05.08.19 Code-Isolierung: - FN-Funktion "DeleteCommissionLines_FN" in COD5138730 "Sales Line Archive Functions" ausgelagert, Funktionsaufruf angepasst
-    // beterna KWE 16.08.2019 - OnDelete() FN-Code in COD5232649 ausgelagert
 
     fields
     {

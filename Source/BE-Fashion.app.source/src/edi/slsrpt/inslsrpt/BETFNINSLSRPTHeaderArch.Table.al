@@ -4,13 +4,8 @@
 /// </summary>
 table 5407717 "BET FN IN SLSRPT Header Arch"
 {
-    // BEDAV OL CZ 21.10.14 Salesreport No. als key hinzugefügt
-    // BEDAV BL 01.02.2017 : div. Felder archivieren
     // 
-    // BEDAV FL 09.02.17 - Zeilen löschen im Delete Trigger
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete Trigger
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN SLSRPT Header Archive';
     DrillDownPageId = "BET FN IN SLSRPT Archive List";
@@ -302,14 +297,12 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         INSLSRPTLineArchive_LT: Record "BET FN IN SLSRPT Line Archive";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV FL 09.02.17...
         INSLSRPTLineArchive_LT.Reset();
         INSLSRPTLineArchive_LT.SetRange("Document No.", "No.");
         INSLSRPTLineArchive_LT.SetRange("Version No.", "Version No.");
         if not INSLSRPTLineArchive_LT.IsEmpty() then
             INSLSRPTLineArchive_LT.DeleteAll(true);
-        // ...BEDAV FL 09.02.17
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", "No.", 0); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", "No.", 0);
     end;
 }

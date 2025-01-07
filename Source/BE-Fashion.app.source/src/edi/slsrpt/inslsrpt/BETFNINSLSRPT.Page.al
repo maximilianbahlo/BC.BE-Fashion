@@ -4,8 +4,6 @@
 /// </summary>
 page 5079467 "BET FN IN SLSRPT"
 {
-    // BEDAV BL 01.02.2017 : Page Layout angeglichen
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN SLSRPT';
     DeleteAllowed = false;

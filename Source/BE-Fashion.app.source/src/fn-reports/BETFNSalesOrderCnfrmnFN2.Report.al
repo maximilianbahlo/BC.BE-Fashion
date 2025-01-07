@@ -4,32 +4,16 @@
 /// </summary>
 report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 {
-    // FN TB 23.05.14 Bericht 205 kopiert und für Matrixdruck angepasst
-    // FN TB 11.06.14 Layout an offiziellen Styleguide angepasst
-    // FN TB 13.06.14 an Änderungen von Betragsfeldern in Matrix Container angepasst
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Order Confirmation" = true
-    // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
-    // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
-    // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
     // 
-    // BEDAV HW 12.09.16 Picture als MediaSet+ Anp. CustAddr "Sales Header" - OnAfterGetRecord
     // 
     // FN      CLI 27.06.17 Ticket #923: Fehlende Gesamtmenge Matrix ergänzt
     // FN      CLI 15.03.18 Ticket #1066: Fieldcaptions durch Textkonstanten ersetzt
     // FN      CLI 19.03.18 Ticket #741: RDLC-Layout angepasst -> Textbox "STRSUBSTNO_Text004_CopyText_1" vergrößert
     // 
-    // beterna LS  05.06. - 12.06.2018 : Fußzeilen-Array füllen,
     //                                   Stornierte Artikel andrucken, Anp. KOPIE-Kennzeichnung, Layout Anpassungen,
     //                                   Caption "Referenznr." statt "Ihre Referenz" verwendet,
     //                                   Druck nur bei Freigegebenen Aufträgen möglich, E-Post Layout auswählbar
     //                                   Häkchen für Stornotabelle
-    // beterna ROP 14.06.18 #1141, Anp.Sales Header - OnAfterGetRecord()
-    // beterna LS  15.06.2018 : Code-Auslagerung in CodeUnits "Format Document" und "Fashion Layout Mgt."
-    // beterna LS  18.06.2018 : Korrektur RDLC-Layout (unsichtbare Zeile am Ende)
-    // beterna ROP 29.06.2018 #1139, Druck von Ländergrößen
-    // beterna LS  04.07.2018 : Status als ReqFilterField für Sales Header
-    // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -470,7 +454,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                     trigger OnPreDataItem()
                     begin
-                        //beterna LS 06.06.2018
                         CancelledPosNo_G := 0;
                     end;
                 }
@@ -844,8 +827,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                         NNC_VatAmt2 := VATAmount;
                         NNC_TotalExclVAT2 := VATBaseAmount;
-
-                        // FN TB 12.08.14 ...
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
@@ -861,18 +842,14 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                             end;
                         end else
                             Clear(Item_GT);
-                        // ... FN TB 12.08.14
-
-                        // FN TB 22.05.14 ...
-                        ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Sales Line"."Item Reference No." = '', ItemReferenceNoLbl), 1, MaxStrLen(ItemReferenceNoCaption_G)); //beterna LS 07.06.2018
+                        ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Sales Line"."Item Reference No." = '', ItemReferenceNoLbl), 1, MaxStrLen(ItemReferenceNoCaption_G));
 
                         if not SizesAssigned_LT.Get("Sales Line"."BET FN Size Run", "Sales Line"."BET FN Size") then
                             Clear(SizesAssigned_LT);
                         if SizesAssigned_LT."Print Size" <> '' then
                             "Sales Line"."BET FN Size" := SizesAssigned_LT."Print Size";
-                        // ... FN TB 22.05.14
 
-                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Line"."No.");//BEDAV SF 28.03.15
+                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Line"."No.");
                     end;
 
                     trigger OnPostDataItem()
@@ -882,10 +859,8 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 19.05.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 19.05.14
                         MoreLines := TempSalesLine.Find('+');
                         while MoreLines and (TempSalesLine.Description = '') and (TempSalesLine."Description 2" = '') and
                               (TempSalesLine."No." = '') and (TempSalesLine.Quantity = 0) and
@@ -1576,7 +1551,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                         trigger OnAfterGetRecord()
                         begin
-                            // FN TB 20.05.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
@@ -1587,16 +1561,13 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                             if DisplayAssemblyInfo then
                                 AsmInfoExistsForLine := TempSalesLine.AsmToOrderExists(AsmHeader);
-                            // ... FN TB 20.05.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 20.05.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 20.05.14
                         end;
                     }
                     dataitem("Print Matrix Reference Loop"; "Integer")
@@ -1616,7 +1587,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                         var
                             SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         begin
-                            // FN TB 20.05.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
@@ -1632,16 +1602,13 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
                                 TempSalesLine."BET FN Size" := SizesAssigned_LT."Print Size";
-                            // ... FN TB 20.05.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 20.05.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 20.05.14
                         end;
                     }
                     dataitem(AdvancedTextMgtHdr_SalesLineMatrix; "BET FN Advanced Text Mgt Hdr")
@@ -1686,7 +1653,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                         InStream_L: InStream;
                         OutStream_L: OutStream;
                     begin
-                        // FN TB 20.05.14 ...
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
                             PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
@@ -1695,8 +1661,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                             TempPrintMatrixContainer_GTT.Next();
                             PrintNonItemLineCaptions_G := LastLineWasItemLine_L and not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
                         end;
-
-                        // FN TB 12.08.14 ...
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
@@ -1714,7 +1678,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                             Clear(Item_GT);
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
                         end;
-                        // ... FN TB 12.08.14
 
                         if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
                             TempPrintMatrixContainer_GTT."No." := '';
@@ -1722,8 +1685,8 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, "Sales Header"."Language Code");
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                         if "Sales Header"."Prices Including VAT" or
                            not (TempPrintMatrixContainer_GTT."VAT Calculation Type" = TempPrintMatrixContainer_GTT."VAT Calculation Type"::"Full VAT")
@@ -1738,16 +1701,14 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                         NNC_TotalInclVAT2 := TotalAmountInclVAT;
                         NNC_VatAmt2 := VATAmount;
                         NNC_TotalExclVAT2 := VATBaseAmount;
-                        // ... FN TB 20.05.14
 
-                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");//BEDAV SF 28.03.15
+                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");
 
-                        TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum; //FN CLI 27.06.17
+                        TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum;
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 19.05.14 ...
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
@@ -1755,7 +1716,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
 
                         PrintNonItemDiscountCaption_G := false;
-                        // ... FN TB 19.05.14
                     end;
                 }
                 dataitem(VATCounter; "Integer")
@@ -2173,7 +2133,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                 trigger OnAfterGetRecord()
                 begin
-                    // FN TB 20.05.14 Funktionen zum Rundung berechnen und MwSt. Zeilen aufbauen in OnAfterGetRecord von Sales Header verschoben
 
                     if Number > 1 then
                         CopyText := CopyLbl;
@@ -2189,7 +2148,7 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                     NNC_SalesLineLineAmt := 0;
                     NNC_SalesLineInvDiscAmt := 0;
 
-                    TotalQty_G := 0;  //FN CLI 27.06.17
+                    TotalQty_G := 0;
                 end;
 
                 trigger OnPostDataItem()
@@ -2201,7 +2160,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 trigger OnPreDataItem()
                 begin
                     NoOfLoops := Abs(NoOfCopies) + 1;
-                    //CopyText := ''; beterna LS 06.06.2018
                     SetRange(Number, 1, NoOfLoops);
                 end;
             }
@@ -2213,15 +2171,11 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 Language_LC: Codeunit Language;
                 SalesPost: Codeunit "Sales-Post";
             begin
-                TestField(Status, Status::Released); //beterna LS 08.06.2018
+                TestField(Status, Status::Released);
 
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
-
-                //beterna LS 15.06.2018...
                 FormatAddressFields("Sales Header");
                 FormatDocumentFields("Sales Header");
-
-                //...beterna LS 15.06.2018 statt:
                 // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
@@ -2230,15 +2184,11 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Sales Header"."Dimension Set ID");
-
-                //beterna LS 15.06.2018
-                //beterna LS 11.06.2018...
                 // Clear(SalesPurchPerson);
                 // SalesPersonText := '';
                 //
                 // if ("Salesperson Code" <> '') and SalesPurchPerson.Get("Salesperson Code") then
                 //  SalesPersonText := Text000;
-                //...beterna LS 11.06.2018 statt:
 
                 // if "Salesperson Code" = '' then begin
                 //  Clear(SalesPurchPerson);
@@ -2251,31 +2201,29 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 // if "Your Reference" = '' then
                 //  ReferenceText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := YourReferenceLbl;
-                //  //... FN CLI 15.03.18
-
-                //beterna LS 15.06.2018
+                //  
                 // if "VAT Registration No." = '' then
                 //  VATNoText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := VatRegistrationNoLbl;
-                //  //... FN CLI 15.03.18
+                //  
                 //
                 // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := StrSubstNo(Text006,GLSetup."LCY Code");
-                //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 22.05.14
+                //  CurrencyCode_G := GLSetup."LCY Code"; 
                 // end else begin
                 //  TotalText := StrSubstNo(Text001,"Currency Code");
                 //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
                 //  TotalExclVATText := StrSubstNo(Text006,"Currency Code");
-                //  CurrencyCode_G := "Currency Code"; // FN TB 22.05.14
+                //  CurrencyCode_G := "Currency Code"; 
                 // end;
                 //
                 // FormatAddr.SalesHeaderBillTo(CustAddr,"Sales Header");
@@ -2294,14 +2242,12 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 //  PrepmtPaymentTerms.TranslateDescription(PrepmtPaymentTerms,"Language Code");
                 // end;
                 //
-                //beterna LS 11.06.2018...
                 //  if "Shipment Method Code" = '' then
                 //   ShipmentMethod.Init()
                 //  else if ShipmentMethod.Get("Shipment Method Code") then
                 //   ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code")
                 //  else
                 //   ShipmentMethod.Init();
-                //...beterna LS 11.06.2018 statt:
 
                 // if "Shipment Method Code" = '' then
                 //  ShipmentMethod.Init()
@@ -2310,7 +2256,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
                 // end;
                 //
-                // FormatAddr.SalesHeaderShipTo(ShipToAddr,CustAddr,"Sales Header"); //BEDAV HW 12.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
                 // for i := 1 to ArrayLen(ShipToAddr) do
                 //  if ShipToAddr[i] <> CustAddr[i] then
@@ -2333,9 +2278,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                               "Salesperson Code", "Campaign No.", "Posting Description", "Opportunity No.");
                     end;
                 end;
-
-                //beterna LS 15.06.2018
-                // FN TB 20.05.14 ...
                 // if "External Document No." <> '' then
                 //  ExternalDocumentNoCaption_G := ExtDocNoLbl
                 // else
@@ -2388,7 +2330,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                 PrepmtVATAmount := TempPrepmtVATAmountLine.GetTotalVATAmount();
                 PrepmtVATBaseAmount := TempPrepmtVATAmountLine.GetTotalVATBase();
                 PrepmtTotalAmountInclVAT := TempPrepmtVATAmountLine.GetTotalAmountInclVAT();
-                // ... aus CopyLoop OnAfterGetRecord verschoben
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
@@ -2400,15 +2341,11 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                                                                             , TempPrintMatrixContainerEntry_GTT
                                                                             , 0
                                                                             , PrintAllSizes_G
-                                                                            , CompressSizes_G      //FN ROP 14.06.18
-                                                                            , PrintReferenceSize_G //FN ROP 29.06.18
+                                                                            , CompressSizes_G
+                                                                            , PrintReferenceSize_G
                                                                             );
                 end;
-                // ... FN TB 20.05.14
-
-                //FN ROP 29.06.18...
                 if Customer_GT.Get("Sales Header"."Sell-to Customer No.") then;
-                // ...FN ROP 29.06.18
             end;
 
             trigger OnPreDataItem()
@@ -2495,7 +2432,7 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
                         begin
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
-                                CompressSizes_G := false; //FN ROP 21.06.18
+                                CompressSizes_G := false;
                             end;
                         end;
                     }
@@ -2508,10 +2445,8 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 21.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 21.06.18
                         end;
                     }
                     field("Compress Sizes"; CompressSizes_G)
@@ -2523,10 +2458,8 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field("Print Reference Size"; PrintReferenceSize_G)
@@ -2571,8 +2504,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
         trigger OnInit()
         begin
             LogInteractionEnable := true;
-
-            //beterna LS 12.06.2018
             PrintCancelledPos_G := true;
         end;
 
@@ -2582,8 +2513,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
             LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Ord. Cnfrmn.") <> '';
 
             LogInteractionEnable := LogInteraction;
-
-            //beterna LS 11.06.2018
             if ShowInternalInfo then
                 PrintMatrix_G := false;
 
@@ -2600,23 +2529,18 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
         GLSetup.Get();
         CompanyInfo.Get();
         SalesSetup.Get();
-        // FN TB 23.05.14 ...
         FashionSetup_GT.Get();
 
         ShowPrintCompanyLogo_G := not (SalesSetup."Logo Position on Documents" = SalesSetup."Logo Position on Documents"::"No Logo");
         if not ShowPrintCompanyLogo_G then
             PrintCompanyLogo_G := false;
-        // ... FN TB 23.05.14
     end;
 
     trigger OnPreReport()
     begin
-        //beterna LS 15.06.2018...
         if PrintCompanyLogo_G then
             FashionLayoutMgt_GC.SetLogoPosition(SalesSetup."Logo Position on Documents",
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
-        //...beterna LS 15.06.2018 statt:
-        // FN TB 20.05.14 ... aus OnInitReport verschoben
         // if PrintCompanyLogo_G then
         //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::"No Logo":;
@@ -2635,7 +2559,6 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
         //        CompanyInfo2.CalcFields(Picture);
         //      end;
         //  end;
-        // ... FN TB 20.05.14
 
         CurrReportNo := Report::"BET FN Sales Order Cnfrmn FN";
     end;
@@ -2865,11 +2788,8 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
         FormatAddr.GetCompanyAddr(SalesHeader."Responsibility Center", RespCenter, CompanyInfo, CompanyAddr);
         FormatAddr.SalesHeaderBillTo(CustAddr, SalesHeader);
         ShowShippingAddr := FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, SalesHeader);
-
-        //beterna LS 11.06.2018...
         if UseEpostLayout_G then
             CompressArray(CustAddr);
-        //...beterna LS 11.06.2018
     end;
 
     local procedure FormatDocumentFields(SalesHeader: Record "Sales Header")

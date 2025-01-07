@@ -26,13 +26,10 @@ codeunit 5407528 "BET FN Delete Old Datas"
         DeleteDate := CalcDate(BETFNFashionSetup."Delete Printjobs", Today());
         if DeleteDate >= Today() then
             exit;
-
-        // beterna THK 28.04.20...
         BETFNLabelPrintJobHeader.Reset();
         BETFNLabelPrintJobHeader.SetRange("Document Date", 0D, DeleteDate);
         if not BETFNLabelPrintJobHeader.IsEmpty() then
             BETFNLabelPrintJobHeader.DeleteAll(true);
-        // ...beterna THK 28.04.20
     end;
 
     procedure ClearJobQuery()

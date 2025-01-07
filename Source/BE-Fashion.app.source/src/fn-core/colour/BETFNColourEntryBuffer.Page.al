@@ -4,13 +4,7 @@
 /// </summary>
 page 5232544 "BET FN Colour Entry Buffer"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV THK 15.12.15 - Farbauswahl aus Farbtabelle
     //                    - div. Pageeigenschaften geändert
-    // BEDAV THK 30.12.15 - "Vendor Colour Code" und "Vendor Colour Description" hinzugefügt + Sichtbarkeit
-    // BEDAV CLI 09.03.16 - Anpassungen zugeordnete Farben
-    // beterna DAN 20.11.17 - Überarbeitet für Kreditorfarben
-    // beterna MTH 15.02.17 Filter auf Kreditor bei Kreditorfarben
 
     Caption = 'Colour Entry Buffer';
     DeleteAllowed = false;
@@ -52,10 +46,8 @@ page 5232544 "BET FN Colour Entry Buffer"
                         FashionSetup_LT.Get();
 
                         if Vendor_LT.Get(Item_LT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
-                            //beterna MTH 15.02.17...
                             VendorColour_LT.Reset();
                             VendorColour_LT.SetRange("Vendor No.", Vendor_LT."No.");
-                            //...beterna MTH 15.02.17
                             if Page.RunModal(0, VendorColour_LT) = Action::LookupOK then
                                 Rec.Validate("Colour Code", VendorColour_LT."Vendor Colour Code")
                             else
@@ -68,8 +60,6 @@ page 5232544 "BET FN Colour Entry Buffer"
                                 RecRef_LTR.SetTable(Rec);
                             end else
                                 exit;
-
-                        //BEDAV CLI 09.03.16 ...
                         if not ColoursAssigned_LT.Get(Rec."Item No.", Rec."Colour Code") then begin
                             ColoursAssigned_LT.Init();
                             ColoursAssigned_LT."Item No." := Rec."Item No.";
@@ -84,7 +74,6 @@ page 5232544 "BET FN Colour Entry Buffer"
                             ColoursAssigned_LT."Item Description" := Rec."Item Description";
                             ColoursAssigned_LT.Insert();
                         end;
-                        //... BEDAV CLI 09.03.16
 
                         if Vendor_LT."BET FN Use Vendor Colours" then
                             if not VendorColoursAssigned_LT.Get(Rec."Item No.", Rec."Colour Code", Item_LT."Vendor No.", Rec."Vendor Colour Code") then begin
@@ -147,7 +136,7 @@ page 5232544 "BET FN Colour Entry Buffer"
         RecRef_LRR.GetTable(Rec);
         PictureMgt_LC.GetColourPicture(RecRef_LRR);
         RecRef_LRR.SetTable(Rec);
-        SetVisibility(Rec); // BEDAV THK 30.12.15
+        SetVisibility(Rec);
     end;
 
     /// <summary>
@@ -211,7 +200,6 @@ page 5232544 "BET FN Colour Entry Buffer"
     var
         Vendor_LT: Record Vendor;
     begin
-        // BEDAV THK 30.12.15
         if Vendor_LT.Get(ColourEntryBuffer_PT."Vendor No.") then
             VendorColourVisible_G := Vendor_LT."BET FN Use Vendor Colours";
     end;

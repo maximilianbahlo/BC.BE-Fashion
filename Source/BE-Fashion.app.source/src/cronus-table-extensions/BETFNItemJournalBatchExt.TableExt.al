@@ -42,7 +42,6 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
                                 Error(RecordAlreadyExistingErr, ItemJournalBatch_LT.TableCaption(), ItemJournalBatch_LT.Name, FieldCaption("BET FN Location Code"), "BET FN Location Code");
                         until ItemJournalTemplate_LT.Next() = 0;
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232651; "BET FN Posting Date"; Date)

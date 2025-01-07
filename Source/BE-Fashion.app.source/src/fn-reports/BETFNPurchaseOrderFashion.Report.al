@@ -4,18 +4,6 @@
 /// </summary>
 report 5079320 "BET FN Purchase Order Fashion"
 {
-    // FN TB 27.05.14 Bericht 405 kopiert und für Matrixdruck angepasst
-    // FN TB 13.06.14 an Änderungen von Betragsfeldern in Matrix Container angepasst
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN SF 17.04.15 Artikelnr2. schaltbar
-    // FN CLI 22.09.15 Druck Lieferantenfarbe
-    // BEDAV HW 12.09.16 Picture auskommentiert
-    // beterna USC 12.07.17 #954 if .. then begin .. end ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
-    // FN CLI 13.11.17 Druck Lieferantenartikelnr. wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist
-    // beterna USC 29.12.2017 #1069 CommentLine3 hatte auf Sales Comment Line referenziert anstatt Purch. Comment Line
-    // beterna LS  22.06.2018 : Code-Kapselung, Footer, Layoutanpassungen
-    // beterna ROP 29.06.2018 #1139, Ländergrößen
-    // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -546,8 +534,6 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         TotalInvoiceDiscountAmount -= "Purchase Line"."Inv. Discount Amount";
                         TotalAmount += "Purchase Line".Amount;
-
-                        // FN TB 12.08.14 ...
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
@@ -563,12 +549,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                             end;
                         end else
                             Clear(Item_GT);
-                        // ... FN TB 12.08.14
-
-                        //beterna LS 22.06.2018...
                         ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Purchase Line"."Item Reference No." <> '', ItemReferenceNoLbl), 1, MaxStrLen(ItemReferenceNoCaption_G));
-                        //...beterna LS 22.06.2018 statt:
-                        // FN TB 22.05.14 ...
                         // if "Purchase Line"."Cross-Reference No." = '' then
                         //  Clear(CrossReferenceNoCaption_G)
                         // else
@@ -578,31 +559,17 @@ report 5079320 "BET FN Purchase Order Fashion"
                             Clear(SizesAssigned_LT);
                         if SizesAssigned_LT."Print Size" <> '' then
                             "Purchase Line"."BET FN Size" := SizesAssigned_LT."Print Size";
-                        // ... FN TB 22.05.14
-
-                        //FN CLI 13.11.17 ...
-                        //ReportItemNo_G := GetReportItemNo("Purchase Line"."No."); //BEDAV SF 17.04.15
-                        //... FN CLI 13.11.17
-
-                        // FN CLI 22.09.15 ...
                         if Vendor_GT."BET FN Use Vendor Colours" then
-                            // beterna USC 12.07.17 #954 if .. then BEGIn .. end
-                            //FN CLI 13.11.17 ...
                             //statt:
                             //if VendorColoursAssigned_LT.Get(ReportItemNo_G,"Purchase Line".Colour,"Purchase Header"."Buy-from Vendor No.","Purchase Line"."Vendor Colour Code") then begin
                             if VendorColoursAssigned_LT.Get("Purchase Line"."No.", "Purchase Line"."BET FN Colour", "Purchase Header"."Buy-from Vendor No.", "Purchase Line"."BET FN Vendor Colour Code") then begin
-                                //... FN CLI 13.11.17
                                 "Purchase Line"."BET FN Colour" := VendorColoursAssigned_LT."Vendor Colour Code";
                                 "Purchase Line"."BET FN Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
                             end;
-                        // ... FN CLI 22.09.15
-
-                        //FN CLI 13.11.17 ...
                         if Vendor_GT."BET FN Use Vendor Colours" then
                             ReportItemNo_G := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen(ReportItemNo_G))
                         else
-                            ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo("Purchase Line"."No."); //BEDAV SF 17.04.15
-                        //... FN CLI 13.11.17
+                            ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo("Purchase Line"."No.");
                     end;
 
                     trigger OnPostDataItem()
@@ -612,10 +579,8 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 27.05.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 27.05.14
 
                         MoreLines := TempPurchLine2.Find('+');
                         while MoreLines and (TempPurchLine2.Description = '') and (TempPurchLine2."Description 2" = '') and
@@ -1249,7 +1214,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                         var
                             SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         begin
-                            // FN TB 27.05.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
@@ -1262,18 +1226,15 @@ report 5079320 "BET FN Purchase Order Fashion"
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
                                 TempPurchLine2."BET FN Size" := SizesAssigned_LT."Print Size";
-                            // ... FN TB 27.05.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 27.05.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
                             TempPrintMatrixContainerEntry_GTT.SetRange("Document Type", TempPrintMatrixContainer_GTT."Document Type");
                             TempPrintMatrixContainerEntry_GTT.SetRange("Document No.", TempPrintMatrixContainer_GTT."Document No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 27.05.14
                         end;
                     }
                     dataitem("Print Matrix Reference Loop"; "Integer")
@@ -1293,7 +1254,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                         var
                             SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         begin
-                            // FN TB 20.05.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
@@ -1309,18 +1269,15 @@ report 5079320 "BET FN Purchase Order Fashion"
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
                                 TempPurchLine2."BET FN Size" := SizesAssigned_LT."Print Size";
-                            // ... FN TB 20.05.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 20.05.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
                             TempPrintMatrixContainerEntry_GTT.SetRange("Document Type", TempPrintMatrixContainer_GTT."Document Type");
                             TempPrintMatrixContainerEntry_GTT.SetRange("Document No.", TempPrintMatrixContainer_GTT."Document No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 20.05.14
                         end;
                     }
 
@@ -1333,7 +1290,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                         InStream_L: InStream;
                         OutStream_L: OutStream;
                     begin
-                        // FN TB 27.05.14 ...
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
                             PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
@@ -1342,8 +1298,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                             TempPrintMatrixContainer_GTT.Next();
                             PrintNonItemLineCaptions_G := LastLineWasItemLine_L and not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
                         end;
-
-                        // FN TB 12.08.14 ...
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
@@ -1361,7 +1315,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                             Clear(Item_GT);
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
                         end;
-                        // ... FN TB 12.08.14
 
                         if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
                             TempPrintMatrixContainer_GTT."No." := '';
@@ -1376,11 +1329,8 @@ report 5079320 "BET FN Purchase Order Fashion"
                         TotalAmount := TotalSubTotal - TotalInvoiceDiscountAmount;
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> ''); // FN ROP 15.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> ''); // FN ROP 15.06.18
-                        // ... FN TB 27.05.14
-
-                        // FN CLI 22.09.15 ...
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
                         if Vendor_GT."BET FN Use Vendor Colours" then begin
                             VendorColoursAssigned_LT.Reset();
                             VendorColoursAssigned_LT.SetRange("Item No.", TempPrintMatrixContainer_GTT."No.");
@@ -1392,21 +1342,15 @@ report 5079320 "BET FN Purchase Order Fashion"
                                 TempPrintMatrixContainer_GTT.Modify();
                             end;
                         end;
-                        // ... FN CLI 22.09.15
-
-                        //FN CLI 13.11.17 ...
                         //statt:
-                        //ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
                         if Vendor_GT."BET FN Use Vendor Colours" then
                             ReportItemNo_G := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen(ReportItemNo_G))
                         else
-                            ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
-                        //... FN CLI 13.11.17
+                            ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 27.05.14 ...
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
@@ -1414,7 +1358,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
 
                         PrintNonItemDiscountCaption_G := false;
-                        // ... FN TB 27.05.14
                     end;
                 }
                 dataitem(VATCounter; "Integer")
@@ -1880,7 +1823,6 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                 trigger OnAfterGetRecord()
                 begin
-                    // FN TB 27.05.14 Funktionen zum Rundung berechnen und MwSt. Zeilen aufbauen in OnAfterGetRecord von Purchase Header verschoben
 
                     if Number > 1 then
                         CopyText := CopyLbl;
@@ -1899,7 +1841,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                 trigger OnPreDataItem()
                 begin
                     NoOfLoops := Abs(NoOfCopies) + 1;
-                    //CopyText := ''; beterna LS 22.06.2018
                     SetRange(Number, 1, NoOfLoops);
                 end;
             }
@@ -1910,14 +1851,11 @@ report 5079320 "BET FN Purchase Order Fashion"
                 TempPurchLine: Record "Purchase Line" temporary;
                 Language_LC: Codeunit Language;
             begin
-                Vendor_GT.Get("Buy-from Vendor No."); // FN TB 27.05.14
-                "Language Code" := Vendor_GT."Language Code"; // FN TB 27.05.14
+                Vendor_GT.Get("Buy-from Vendor No.");
+                "Language Code" := Vendor_GT."Language Code";
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
-
-                //beterna LS 22.06.2018...
                 FormatAddressFields("Purchase Header");
                 FormatDocumentFields("Purchase Header");
-                //...beterna LS 22.06.2018 statt:
                 // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
@@ -1926,8 +1864,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
-
-                //beterna LS 22.06.2018
                 // if "Purchaser Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  PurchaserText := '';
@@ -1951,12 +1887,12 @@ report 5079320 "BET FN Purchase Order Fashion"
                 //  TotalText := StrSubstNo(Total2Lbl,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(TotalInclVatLbl,GLSetup."LCY Code");
                 //  TotalExclVATText := StrSubstNo(TotalExclVatLbl,GLSetup."LCY Code");
-                //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 22.05.14
+                //  CurrencyCode_G := GLSetup."LCY Code"; 
                 // end else begin
                 //  TotalText := StrSubstNo(Total2Lbl,"Currency Code");
                 //  TotalInclVATText := StrSubstNo(TotalInclVatLbl,"Currency Code");
                 //  TotalExclVATText := StrSubstNo(TotalExclVatLbl,"Currency Code");
-                //  CurrencyCode_G := "Currency Code"; // FN TB 22.05.14
+                //  CurrencyCode_G := "Currency Code"; 
                 // end;
                 //
                 // FormatAddr.PurchHeaderBuyFrom(BuyFromAddr,"Purchase Header");
@@ -1997,8 +1933,6 @@ report 5079320 "BET FN Purchase Order Fashion"
                           "Purchaser Code", '', "Posting Description", '');
                     end;
                 end;
-
-                // FN TB 26.05.14 ...
                 // aus OnAfterGetRecord von CopyLoop verschoben ...
                 Clear(TempPurchLine2);
                 Clear(PurchPost);
@@ -2044,20 +1978,16 @@ report 5079320 "BET FN Purchase Order Fashion"
                 PrepmtVATAmount := TempPrepmtVATAmountLine.GetTotalVATAmount();
                 PrepmtVATBaseAmount := TempPrepmtVATAmountLine.GetTotalVATBase();
                 PrepmtTotalAmountInclVAT := TempPrepmtVATAmountLine.GetTotalAmountInclVAT();
-                // ... aus OnAfterGetRecord von CopyLoop verschoben
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
                     // TempPrintMatrixContainerEntry_GTT.Reset();
                     // TempPrintMatrixContainerEntry_GTT.DeleteAll();
-                    //FN ROP 28.06.18...
                     TempPrintMatrixContainer_GTT.FillPrintContainerFromT38("Purchase Header", TempPrintMatrixContainer_GTT, TempPrintMatrixContainerEntry_GTT, 0, PrintAllSizes_G, CompressSizes_G, PrintReferenceSize_G);
                     //statt:TempPrintMatrixContainer_GTT.FillPrintContainerFromT38("Purchase Header",TempPrintMatrixContainer_GTT,TempPrintMatrixContainerEntry_GTT,0,PrintAllSizes_G);
-                    // ...FN ROP 28.06.18
 
                 end;
-                // ... FN TB 26.05.14
             end;
         }
     }
@@ -2087,7 +2017,6 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         trigger OnValidate()
                         begin
-                            //beterna LS 22.06.2018
                             if ShowInternalInfo then
                                 PrintMatrix_G := false;
                         end;
@@ -2140,7 +2069,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         begin
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
-                                CompressSizes_G := false;//FN ROP 14.06.18
+                                CompressSizes_G := false;
                             end;
                         end;
                     }
@@ -2153,7 +2082,6 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
                         end;
@@ -2167,7 +2095,6 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
                         end;
@@ -2205,12 +2132,10 @@ report 5079320 "BET FN Purchase Order Fashion"
             LogInteractionEnable := LogInteraction;
 
             // PrintMatrix_G := true; #19243
-
-            //beterna LS 22.06.2018
             if ShowInternalInfo then
                 PrintMatrix_G := false;
 
-            PrintReferenceSize_G := true;//FN ROP 29.06.18
+            PrintReferenceSize_G := true;
         end;
     }
 
@@ -2226,11 +2151,9 @@ report 5079320 "BET FN Purchase Order Fashion"
 
     trigger OnPreReport()
     begin
-        // FN TB 27.05.14 ...
         CompanyInfo.Get();
         if PrintCompanyLogo_G then
             CompanyInfo.CalcFields(CompanyInfo.Picture);
-        // ... FN TB 27.05.14
 
         CurrReportNo := Report::"BET FN Purchase Order Fashion";
     end;

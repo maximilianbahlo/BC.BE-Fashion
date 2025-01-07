@@ -4,9 +4,6 @@
 /// </summary>
 table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
 {
-    // beterna LF bsf 23.08.2017 - neues Feld "Pickup"
-    // beterna YB 28.08.17 - neue Option in "Interface Type" - "Post CH"
-    // beterna YB 28.08.17 - neue Felder für "Post CH" - 5079360 angelegt
 
     Caption = 'Shipping Agent Label Buffer Header';
     TableType = Temporary;

@@ -4,7 +4,6 @@
 /// </summary>
 table 5138731 "BET FN Status Colours"
 {
-    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Status Colours';
     DrillDownPageId = "BET FN Status Colours";
@@ -105,13 +104,11 @@ table 5138731 "BET FN Status Colours"
     //     Width_L: Integer;
     //     Height_L: Integer;
     begin
-        // beterna KWE 12.10.21 disabled ...
         // Clear(Picture);
         // Picture.CreateOutStream(OutStream_L);
         // Width_L := 10;
         // Height_L := 10;
         // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
-        // ... beterna KWE 12.10.21 disabled
     end;
 
     local procedure ValidateColorRGB(Red: Integer; Green: Integer; Blue: Integer)

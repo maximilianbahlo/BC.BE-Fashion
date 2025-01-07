@@ -147,8 +147,6 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
     var
         PhysInvtOrderHeaderFunc_LC: Codeunit "BET FN Phys Invt Ord Hdr Func";
     begin
-        // beterna CLI 01.08.19...
         PhysInvtOrderHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
-        // ...beterna CLI 01.08.19
     end;
 }

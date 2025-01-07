@@ -331,7 +331,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     begin
         //### Berechnung Bestand Rohwarenlager:
         Clear(InventoryperLocation_LQ);
-        // beterna CLI 20.05.20 #1238...
         // statt:
         // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo_P);
         // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant_P);
@@ -340,7 +339,6 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         InventoryperLocation_LQ.SetRange(VariantCode, VariantCode_P);
         InventoryperLocation_LQ.SetFilter(LocationCode, LocationCode_P);
         InventoryperLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-        // ...beterna CLI 20.05.20
         InventoryperLocation_LQ.Open();
         if InventoryperLocation_LQ.Read() then
             InventoryQty_L := InventoryperLocation_LQ.InventoryQty_Sum

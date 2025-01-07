@@ -4,7 +4,6 @@
 /// </summary>
 page 5079497 "BET FN OUT DESADV Subpage"
 {
-    // BEDAV BL 02.01.2017 : Feld "EPC" eingefügt
 
     Caption = 'Lines';
     DeleteAllowed = false;

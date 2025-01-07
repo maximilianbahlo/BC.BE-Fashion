@@ -7,16 +7,6 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
 
     // [intercompany],KBS,[consignment],[commission]
     // 
-    // BEDAV SF 26.03.15 new fields 5079393..5079394
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 22.02.16 new fields 5079202..5079203
-    // BEDAV USC 05.04.16 Key angelegt: No.,Type
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna MTH 25.07.18 KBS - Felder 5407830..5407833
-    // beterna CLI 19.10.2018 - #1227 Auslösen von Events nur wenn EK-Zeilen erstellt werden
-    // beterna CLI 12.08.2019 - Merge BC140RTM auf BC140CU2
-    // beterna KWE 09.09.2019 - Vendor Item No. - OnValidate() in COD5407847 ausgelagert
     //                        - "PostedWhseRcptShown_FN" in COD5232586 ausgelagert
 
     fields

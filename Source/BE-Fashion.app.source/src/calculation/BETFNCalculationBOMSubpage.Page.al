@@ -4,7 +4,6 @@
 /// </summary>
 page 5138678 "BET FN Calculation BOM Subpage"
 {
-    // beterna CLI 09.12.2018 Feld "Product Group" im Zuge Upgrade BC 130 CU1 gelöscht
 
     AutoSplitKey = true;
     Caption = 'Lines';

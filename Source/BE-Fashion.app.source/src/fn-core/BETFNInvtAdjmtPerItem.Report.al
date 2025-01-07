@@ -4,7 +4,6 @@
 /// </summary>
 report 5079339 "BET FN Invt Adjmt Per Item"
 {
-    // beterna CLI 03.04.2019 #1296 Objekt angelegt
 
     ApplicationArea = All;
     UsageCategory = None;

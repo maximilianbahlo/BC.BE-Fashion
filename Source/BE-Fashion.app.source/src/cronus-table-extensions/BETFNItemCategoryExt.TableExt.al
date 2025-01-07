@@ -8,13 +8,6 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
     // 
     // Fashion [nos],[consignment]
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV TK 21.09.16 Felder 5407702 bis 5407706 angelegt da in 2017 BETA entfernt
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 09.12.2018 Feld 5079344Manage Product Groupsim Zuge des Upgrades auf BC 130 CU1 gelöscht
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5079312 No. Series
-    // beterna KWE 19.08.2019 - OnRename(), OnDelete() in COD5407851 ausgelagert
 
     fields
     {

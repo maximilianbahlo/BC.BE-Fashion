@@ -9,7 +9,6 @@ codeunit 5407635 "BET FN T10ShipmentMethodEH"
     var
         ShipmentMethodFunctions_LC: Codeunit "BET FN Shipment Method Funcs";
     begin
-        // beterna KWE 07.08.2019
         // [cronus-object-functions] Check if delete is allowed.
         if RunTrigger then
             ShipmentMethodFunctions_LC.CheckIfDeleteIsAllowed(Rec);

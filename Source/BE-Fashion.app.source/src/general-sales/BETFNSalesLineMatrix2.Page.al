@@ -968,8 +968,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
         else
             MatrixMgt_GC.CreateMatrixFromSalesLine(SalesLine_GT, Rec, IsCompleteDocument_G, ShowAllColours_G);
 
-        Rec.Reset();  // beterna DAN 09.08.17
-        TempMatrixBufferForProcesses_GTT.Copy(Rec, true);  //beterna DAN 05.05.17 temp. Tabelle für Prozesse/Prüfungen etc.
+        Rec.Reset();
+        TempMatrixBufferForProcesses_GTT.Copy(Rec, true);
         SetupMatrixForm();
         DisplaySizes();
 
@@ -1132,10 +1132,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
     begin
         MatrixMgt_LC.CreateTotals(MatrixBuffer_PT, EntryNoSize_P);
-
-        // beterna DAN 05.05.17 nur so funktioniert TAB und ENTER
         Rec.Get(Rec."Entry No.");
-        // ..beterna DAN 05.05.17
     end;
 
     procedure DisplaySizes()
@@ -1166,8 +1163,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldVisible18_G := IntegerBuffer_L > 17;
         FieldVisible19_G := IntegerBuffer_L > 18;
         FieldVisible20_G := IntegerBuffer_L > 19;
-
-        //FN ROP 11.06.18...
         FieldVisible21_G := IntegerBuffer_L > 20;
         FieldVisible22_G := IntegerBuffer_L > 21;
         FieldVisible23_G := IntegerBuffer_L > 22;
@@ -1188,9 +1183,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldVisible38_G := IntegerBuffer_L > 37;
         FieldVisible39_G := IntegerBuffer_L > 38;
         FieldVisible40_G := IntegerBuffer_L > 39;
-        // ...FN ROP 11.06.18
 
-        MaxSizes_G := IntegerBuffer_L; // beterna DAN 05.05.17 zur optimierten Verwendung an anderer Stelle
+        MaxSizes_G := IntegerBuffer_L;
     end;
 
     procedure CallDeleteQuantitiesForDate()
@@ -1239,7 +1233,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
             SalesLine_LT."BET FN Colour" := MatrixBuffer_PT.Colour;
             SalesLine_LT."BET FN Size Run" := MatrixBuffer_PT."Size Run";
             SalesLine_LT."Shipment Date" := AvailabilityCalcMgt_LC.GetFirstShpmtDateFromSlsMatrix(MatrixBuffer_PT, TempMatrixBufferForProcesses_GTT);
-            SalesLine_LT."Location Code" := MatrixBuffer_PT."Location Code";  // beterna THK 07.07.17
+            SalesLine_LT."Location Code" := MatrixBuffer_PT."Location Code";
             SalesLine_PT."Shipment Date" := SalesLine_LT."Shipment Date";
 
             if not CalledFromSalesLine_P then
@@ -1268,7 +1262,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MaxInput_L: Decimal;
         TempDec_L: Decimal;
     begin
-        MatrixBuffer_PT.Get(CurrentMatrixBuffer_PT."Entry No.");  //beterna DAN 05.05.17
+        MatrixBuffer_PT.Get(CurrentMatrixBuffer_PT."Entry No.");
         RecRef_LTR.GetTable(MatrixBuffer_PT);
         FieldRef_LFR := RecRef_LTR.Field(FieldNo_P);
         if not Evaluate(CurrInputDec_L, Format(FieldRef_LFR.Value())) then
@@ -1309,10 +1303,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
                    TempAvailabilityMatrixLine_GTT.Colour, TempAvailabilityMatrixLine_GTT."Line No."))
                 then begin
                     RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
-                    //FN ROP 11.06.18...
                     FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
                     //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
-                    // ...FN ROP 11.06.18
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
                         InputDec_L := 0;
                     MaxInput_L := MaxInput_L + InputDec_L;
@@ -1342,10 +1334,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
         if TempAvailabilityMatrixLine_GTT.FindLast() then begin
             RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
-            //FN ROP 11.06.18...
             FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
             //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
-            // ...FN ROP 11.06.18
 
             if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
                 InputDec_L := 0;
@@ -1361,7 +1351,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         MatrixBuffer_PT.SetRange(Colour, CurrentMatrixBuffer_PT.Colour);
         MatrixBuffer_PT.SetFilter("Entry No.", '>%1', CurrentMatrixBuffer_PT."Entry No.");
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
-        MatrixBuffer_PT.SetRange("Location Code", CurrentMatrixBuffer_PT."Location Code");  // beterna THK 07.07.17
+        MatrixBuffer_PT.SetRange("Location Code", CurrentMatrixBuffer_PT."Location Code");
         if MatrixBuffer_PT.Find('-') then begin
             repeat
                 TempAvailabilityMatrixLine_GTT.Reset();
@@ -1369,11 +1359,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 TempAvailabilityMatrixLine_GTT.SetFilter(Date, '..%1', MatrixBuffer_PT."Delivery Date");
                 if TempAvailabilityMatrixLine_GTT.FindLast() then begin
                     RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
-
-                    //FN ROP 11.06.18...
                     FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
                     //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
-                    // ...FN ROP 11.06.18
 
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
                         InputDec_L := 0;
@@ -1398,11 +1385,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
             if TempAvailabilityMatrixLine_GTT.Find('+') then
                 repeat
                     RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
-
-                    //FN ROP 11.06.18...
                     FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - TempAvailabilityMatrixLine_GTT.FieldNo("Field 1")));
                     //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
-                    // ...FN ROP 11.06.18
 
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
                         InputDec_L := 0;
@@ -1470,8 +1454,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 MatrixBuffer_PT."Field 19" := FormatDecValue(CurrInputDec_L);
             MatrixBuffer_PT.FieldNo("Field 20"):
                 MatrixBuffer_PT."Field 20" := FormatDecValue(CurrInputDec_L);
-
-            //FN ROP 11.06.18...
             MatrixBuffer_PT.FieldNo("Field 21"):
                 MatrixBuffer_PT."Field 21" := FormatDecValue(CurrInputDec_L);
             MatrixBuffer_PT.FieldNo("Field 22"):
@@ -1512,7 +1494,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 MatrixBuffer_PT."Field 39" := FormatDecValue(CurrInputDec_L);
             MatrixBuffer_PT.FieldNo("Field 40"):
                 MatrixBuffer_PT."Field 40" := FormatDecValue(CurrInputDec_L);
-        // ...FN ROP 11.06.18
 
         end;
         MatrixBuffer_PT.Modify();
@@ -1674,8 +1655,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 FieldEditable19_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 19"));
             if MaxSizes_G > 19 then
                 FieldEditable20_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 20"));
-
-            //FN ROP 11.06.18...
             if MaxSizes_G > 20 then
                 FieldEditable21_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 21"));
             if MaxSizes_G > 21 then
@@ -1716,16 +1695,13 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 FieldEditable39_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 39"));
             if MaxSizes_G > 39 then
                 FieldEditable40_G := MatrixMgt_GC.CheckIfVariantExists(TempMatrixBufferForProcesses_GTT, Rec, Rec.FieldNo("Field 40"));
-            // ...FN ROP 11.06.18
         end;
     end;
 
     local procedure FieldOnAfterValidate(FieldNo_P: Integer)
     begin
-        // beterna DAN 05.05.17 notwendig, damit Process temp. Tabelle die Änderung kennt
         Rec."Line Modified" := true;
         Rec.Modify();
-        // ..beterna DAN 05.05.17
         CheckAvailability(FieldNo_P, TempMatrixBufferForProcesses_GTT, SalesLine_GT, false, Rec);
         UpdateTotals(TempMatrixBufferForProcesses_GTT, Rec."Entry No. Size");
     end;
@@ -1759,7 +1735,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         ConfirmManagement: Codeunit "Confirm Management";
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
-        //BEDAV SF 18.03.16
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
                 exit(false);

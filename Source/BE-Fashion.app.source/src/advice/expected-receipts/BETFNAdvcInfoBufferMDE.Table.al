@@ -4,7 +4,6 @@
 /// </summary>
 table 5407681 "BET FN Advc Info Buffer MDE"
 {
-    // beterna WX MG 12.03.20  #29827
 
     Caption = 'Advice Information Buffer';
     TableType = Temporary;

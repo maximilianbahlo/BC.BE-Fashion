@@ -4,10 +4,6 @@
 /// </summary>
 report 5079231 "BET FN Sales Return Receipt FN"
 {
-    // BEDAV   SF  18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
-    // BEDAV   CLI 29.08.16 Fkt. Return Receipt Header - OnAfterGetRecord -> Aufruf Fkt. FormatAddr.SalesRcptBillTo mit zusätzlichem Parameter
-    // BEDAV   HW  12.09.16 Picture korrekt holen
-    // beterna ROP 14.06.18 #1141, Anp. Return Receipt Header - OnAfterGetRecord()
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -371,7 +367,6 @@ report 5079231 "BET FN Sales Return Receipt FN"
                         if Type = Type::Item then
                             if not Item_GT.Get("No.") then
                                 Clear(Item_GT)
-                            //BEDAV HW 12.09.16...
                             else begin
                                 RecRef_LTR.GetTable(Item_GT);
                                 FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR);
@@ -381,7 +376,6 @@ report 5079231 "BET FN Sales Return Receipt FN"
                                     CopyStream(OutStream_L, InStream_L);
                                 end;
                             end;
-                        //...BEDAV HW 12.09.16
 
                         if SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
                             if SizesAssigned_LT."Print Size" <> '' then
@@ -391,10 +385,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 10.07.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 10.07.14
 
                         MoreLines := Find('+');
                         while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) do
@@ -842,8 +834,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
                             TempPrintMatrixContainer_GTT."No." := '';
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                         ReportNo_G := GetReportNo(TempPrintMatrixContainer_GTT."No.");
                     end;
@@ -952,11 +944,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 else
                     ReferenceText := CopyStr(FieldCaption("Your Reference"), 1, MaxStrLen(ReferenceText));
                 FormatAddr.SalesRcptShipTo(ShipToAddr, "Return Receipt Header");
-
-                //BEDAV CLI 29.08.16 ...
                 //statt:FormatAddr.SalesRcptBillTo(CustAddr,"Return Receipt Header");
                 FormatAddr.SalesRcptBillTo(CustAddr, ShipToAddr, "Return Receipt Header");
-                //... BEDAV CLI 29.08.16
 
                 ShowCustAddr := "Bill-to Customer No." <> "Sell-to Customer No.";
                 for i := 1 to ArrayLen(CustAddr) do
@@ -976,7 +965,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     TempPrintMatrixContainer_GTT.FillPrintContainerFromT6660("Return Receipt Header", TempPrintMatrixContainer_GTT,
                                                             TempPrintMatrixContainerEntry_GTT
                                                             , PrintAllSizes_G
-                                                            , CompressSizes_G //FN ROP 14.06.18
+                                                            , CompressSizes_G
                                                             );
                 end;
             end;
@@ -1042,10 +1031,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 22.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 22.06.18
                         end;
                     }
                     field("Compress Sizes"; CompressSizes_G)
@@ -1057,10 +1044,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field("Print Item Picture"; PrintItemPicture_G)
@@ -1136,8 +1121,6 @@ report 5079231 "BET FN Sales Return Receipt FN"
                         CompanyInfo3.CalcFields(Picture);
                     end;
             end;
-
-        // BEDAV USC 14.09.16
         // if PrintItemPicture_G then
         //  Item_GT.SetAutoCalcFields(Picture);
     end;

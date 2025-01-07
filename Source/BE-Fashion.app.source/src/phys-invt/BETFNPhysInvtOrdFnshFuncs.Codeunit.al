@@ -10,7 +10,6 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
     begin
-        // beterna SKe 19.07.2019
         // Inventurterminverwaltung aktualisieren
         if PhysInvtOrderHeader_PT."BET FN Crtd By Phys Invt Mgt" then begin
             PhysInventoryManagement_LT.Reset();
@@ -27,7 +26,6 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
         PhysInvtOrderLine2_LT: Record "Phys. Invt. Order Line";
         ErrorText_L: Text[250];
     begin
-        // beterna CLI 20.05.2021
         // Allow Phys. Inventory Order Lines without recording --> Code copied and modified from COD5880 "Phys. Invt. Order Finish" Procedure "CheckOrderLine"
         CheckLine_FN(PhysInvtOrderLine_PT);
         Item_PT.Get(PhysInvtOrderLine_PT."Item No.");
@@ -45,7 +43,6 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
 
     local procedure CheckLine_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line");
     begin
-        // beterna CLI 20.05.2021
         // Allow Phys. Inventory Order Lines without recording
         PhysInvtOrderLine_PT.TestField("Item No.");
         PhysInvtOrderLine_PT.TestField("Qty. Exp. Calculated", true);
@@ -58,7 +55,6 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSamePhysInvtOrderLine_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var IsHandled: Boolean; var PhysInvtOrderLine2: Record "Phys. Invt. Order Line")
     begin
-        // beterna CLI 20.05.2021
     end;
 
     procedure OnAfterSetFilters(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")

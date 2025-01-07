@@ -13,7 +13,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsFromSalesLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", SalesLine_PT."No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", SalesLine_PT."Variant Code");
         WhseShptLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
@@ -29,7 +28,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
         FashionSetup_LT.Get();
         if FashionSetup_LT."Init. Whse. Qty. to Ship" then
             WarehouseShipmentLine_PT.Validate(WarehouseShipmentLine_PT."Qty. to Ship", 0);
@@ -44,7 +42,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure FillFNFieldsInPurchLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; PurchLine_PT: Record "Purchase Line")
     begin
-        // beterna CLI 24.07.19 aus COD5750 Fkt. FromPurchLine2ShptLine
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", PurchLine_PT."No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", PurchLine_PT."Variant Code");
         WhseShptLine_PT."BET FN EAN Code" := PurchLine_PT."BET FN EAN Code";
@@ -58,7 +55,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     /// <param name="TransLine_PT">Record "Transfer Line".</param>
     procedure FillFNFieldsInTransLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
     begin
-        // beterna CLI 25.07.19 aus COD5750 Fkt. FromTransLine2ShptLine
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", TransLine_PT."Item No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", TransLine_PT."Variant Code");
         WhseShptLine_PT."BET FN EAN Code" := TransLine_PT."BET FN EAN Code";
@@ -73,7 +69,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckQtyPerUnitOfMeasure(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB 7321 "Warehouse Shipment Line" Qty. to Ship (Base) - OnValidate().
 
         WarehouseShipmentLine_PT.TestField(WarehouseShipmentLine_PT."Qty. per Unit of Measure", 1);
@@ -89,7 +84,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB 7321 "Warehouse Shipment Line" Variant Code - OnValidate().
 
         if ItemVariant_LT.Get(WarehouseShipmentLine_PT."Item No.", WarehouseShipmentLine_PT."Variant Code") then begin
@@ -111,20 +105,17 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         SalesHeader_LT: Record "Sales Header";
     begin
-        // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
         WhseShpmtLine_PT."BET FN Unit Price" := SalesLine_PT."Unit Price";
         WhseShpmtLine_PT."BET FN Line Discount Pctg" := SalesLine_PT."Line Discount %";
 
         // Fashion WHS...
         if Bin_LT.Get(WhseShpmtLine_PT."Location Code", WhseShpmtLine_PT."Bin Code") then
             WhseShpmtLine_PT."Zone Code" := Bin_LT."Zone Code";
-        // ...Fashion WHS
 
         if SalesLine_PT."Prepmt. Line Amount" <> 0 then
             if SalesLine_PT."Currency Code" <> '' then
                 SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
         if SalesLine_PT.Quantity <> 0 then begin
-            // beterna CLI 19.10.2018...
             //  WhseShpmtLine_PT.Amount := Round(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount") / SalesLine_PT.Quantity)
             //                             * WhseShpmtLine_PT."Qty. Outstanding");
             //  WhseShpmtLine_PT."Amount (LCY)" := Round(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity)
@@ -140,15 +131,12 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
             WhseShpmtLine_PT."BET FN Amount LCY" := Round((SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. Outstanding");
             WhseShpmtLine_PT."BET FN Amount Quantity To Ship" := Round((SalesLine_PT.Amount / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. to Ship");
             WhseShpmtLine_PT."BET FN Amount LCY Qty To Shp" := Round((SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. to Ship");
-            // ...beterna CLI 19.10.2018
         end;
 
         WhseShpmtLine_PT."BET FN Currency Code" := SalesLine_PT."Currency Code";
         WhseShpmtLine_PT."BET FN Latest Shipment Date" := SalesLine_PT."BET FN Latest Shipment Date";
         WhseShpmtLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
         WhseShpmtLine_PT."BET FN Item No 2" := SalesLine_PT."BET FN No 2";
-
-        // BEDAV TK 02.09.2015 Ticket 205 TKFülle Betragsfelder...
         WhseShpmtLine_PT."BET FN Line Discount Amount" := Round(
                                                      Round(WhseShpmtLine_PT."Qty. Outstanding" * WhseShpmtLine_PT."BET FN Unit Price") *
                                                      WhseShpmtLine_PT."BET FN Line Discount Pctg" / 100);
@@ -163,7 +151,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         GeneralLedgerSetup_LT.Get();
         WhseShpmtLine_PT."BET FN Curr Code Sugd Ret Pr" := GeneralLedgerSetup_LT."LCY Code";
         WhseShpmtLine_PT."BET FN Customer Price Group" := SalesLine_PT."Customer Price Group";
-        // ...BEDAV TK 02.09.2015
     end;
 
     /// <summary>
@@ -177,8 +164,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         SalesLine_LT: Record "Sales Line";
         PrepaymentAmountLCY_L: Decimal;
     begin
-        // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
-        if WhsShipLine_PT."Source Type" <> Database::"Sales Line" then  // BEDAV LT 06.01.15 Sales Line statt Transfer Line
+        if WhsShipLine_PT."Source Type" <> Database::"Sales Line" then
             exit;
 
         SalesLine_LT.Get(SalesLine_LT."Document Type"::Order, WhsShipLine_PT."Source No.", WhsShipLine_PT."Source Line No.");
@@ -208,7 +194,6 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     var
         PackageLine_LT: Record "BET FN Package Line";
     begin
-        // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
         PackageLine_LT.Reset();
         PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
         PackageLine_LT.SetRange("Shipment No.", WhsShipLine_PT."No.");

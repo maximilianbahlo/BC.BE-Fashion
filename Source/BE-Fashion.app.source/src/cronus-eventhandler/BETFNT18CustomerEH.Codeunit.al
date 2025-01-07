@@ -31,7 +31,6 @@ codeunit 5407802 "BET FN T18CustomerEH"
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
-        // beterna FD 02.11.2021
         BETFNValueAddedServMgt_LC.CustomerOnAfterValidateValueAddedServiceGroup(Rec, xRec, CurrFieldNo);
     end;
 
@@ -50,7 +49,6 @@ codeunit 5407802 "BET FN T18CustomerEH"
     var
         CustomerFunctions_LC: Codeunit "BET FN Customer Functions";
     begin
-        // beterna KWE 16.08.2019
         if RunTrigger and not Rec.IsTemporary() then begin
             // [cronus-object-functions] Reset "Customer No." on linked contacts.
             CustomerFunctions_LC.DeleteCustomerNoOnContacts(Rec);

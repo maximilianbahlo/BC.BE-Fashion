@@ -4,10 +4,6 @@
 /// </summary>
 page 5079459 "BET FN IN ORDERS Subpage"
 {
-    // BEDAV BL 08.04.2016 : Layout
-    // BEDAV BL 11.04.2016 : Artikelnummer (intern),Variantcode (intern)
-    // BEDAV BL 06.02.2016 : Aktionen zugefügt (EAN Aktualisieren, Ignore Line)
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

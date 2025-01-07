@@ -16,8 +16,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna CLI 02.08.19 
         // aus TAB5406 Prod. Order Line
         if (ProdLine_PT."BET FN Identification Nos Type" <> ProdLine_PT."BET FN Identification Nos Type"::Default) then
             if ProdLine_PT."Item No." <> '' then
@@ -53,8 +51,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna CLI 02.08.19
         // aus TAB5406 Prod. Order Line
         if (ProdLine_PT."Finished Quantity" <> 0) then
             if (ProdLine_PT."BET FN Colour" <> xProdLine_PT."BET FN Colour") or (ProdLine_PT."BET FN Size Run" <> xProdLine_PT."BET FN Size Run") or (ProdLine_PT."BET FN Size" <> xProdLine_PT."BET FN Size") then
@@ -74,15 +70,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna CLI 02.08.19 
         // aus TAB5406 Prod. Order Line
         if EAN_LT.Get(EANNoCode_P) then begin
             ProdLine_PT."Item No." := EAN_LT."Item No.";
             ProdLine_PT.Validate(ProdLine_PT."Item No.");
             ProdLine_PT."BET FN EAN Code" := EANNoCode_P;
             ProdLine_PT."BET FN Colour" := EAN_LT."Colour Code";
-            // BEDAV USC 15.10.15
             ProdLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             ProdLine_PT."BET FN Size" := EAN_LT.Size;
             ProdLine_PT."BET FN Identification Nos Type" := ProdLine_PT."BET FN Identification Nos Type"::EAN;
@@ -104,8 +97,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Quantity - OnValidate().
         ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Quantity To Produce", ProdOrderLine_PT.Quantity);
     end;
@@ -124,8 +115,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Variant Code - OnValidate().
         if ProdOrderLine_PT."Variant Code" <> '' then begin
             ItemVariant_LT.Get(ProdOrderLine_PT."Item No.", ProdOrderLine_PT."Variant Code");
@@ -151,8 +140,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna KWE 19.08.2019
         // Übernommen aus TAB5406 Item No. - OnValidate().
         ProductionOrder_LT.Get(ProdOrderLine_PT.Status, ProdOrderLine_PT."Prod. Order No.");
         if ProductionOrder_LT."Source Type" <> ProductionOrder_LT."Source Type"::Family then begin

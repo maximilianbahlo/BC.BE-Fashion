@@ -4,33 +4,10 @@
 /// </summary>
 report 5079401 "BET FN Sales Invoice Fashion"
 {
-    // FN TB 02.06.14.. : Bericht 206 kopiert und für Matrixdruck angepasst
     //                    in Funktion CollectAsmInformation neuen Parameter eingefügt, Aufrufe (nur dieser Bericht) angepasst
-    // FN TB 13.06.14 an Änderungen von Betragsfeldern in Matrix Container angepasst
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen Invoice = true
-    // FN TB 12.01.15 Zollinformationen
-    // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
-    // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
-    // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
-    // BEDAV SF 17.03.16 Bei Vorauszahlung Preis/Menge nicht andrucken, da Sachkonto etc. (wichtig:Betrag)
-    // BEDAV USC 17.06.16 Quellcode in Fkt. GenerateBufferFromShipment optimiert
     // 
-    // BEDAV HW 12.09.16 Sales Invoice Header - OAfterGetRecord +CustAddr, Picture als MediaSet
     // 
-    // FN CLI 27.06.17 Ticket #923: Fehlende Gesamtmenge Matrix ergänzt
-    // FN CLI 15.03.18 Ticket #1066: Fieldcaptions durch Textkonstanten ersetzt
-    // FN CLI 17.04.18 Ticket #791: Textkonstanten in DataItem SendHeaderFields verschoben, RDLC-Layout angepasst
     // 
-    // beterna LS  07.06.2018 : Fußzeile eingefügt, Referenznr. andrucken wenn vorhanden, Anp. KOPIE-Kennzeichung, Layout Anpassungen
-    // beterna LS  14.06.2018 : Gewicht aus dem Artikel füllen wenn in Sales Line leer, Layoutanpassungen
-    // beterna LS  18.06.2018 : Layout Anpassungen, Zolltinfo-Zusammenfassungstabelle (für Zeilen), Code-Kapselung
-    // beterna LS  19.06.2018 : Korrektur Zollinfo-Tabelle (Zeilen)
-    // beterna LS  25.06.2018 : Bugfix - Zolltabelle bei Stapeldruck mit Matrix
-    // beterna ROP 29.06.2018 #1139, Ländergrößen
-    // beterna CLI 05.11.2018 #1087 PrintSize
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 02.10.19 Entfernung OPP-Modul, Globale Variablen (OPPDisc2_G..OPPDisc5_G) angelegt, Dataset angepasst, Code auskommentiert
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -879,8 +856,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         TotalAmountVAT += "Amount Including VAT" - Amount;
                         TotalAmountInclVAT += "Amount Including VAT";
                         TotalPaymentDiscountOnVAT += -("Line Amount" - "Inv. Discount Amount" - "Amount Including VAT");
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -895,12 +870,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                         CopyStream(OutStream_L, InStream_L);
                                     end;
                                 end;
-                        // ... FN TB 12.08.14
-
-                        // FN TB 02.06.14 ...
-                        //beterna LS 18.06.2018...
                         ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Item Reference No." <> '', YourRefLbl), 1, MaxStrLen(ItemReferenceNoCaption_G));
-                        //...beterna LS 18.06.2018 statt:
                         // if "Cross-Reference No." = '' then
                         //  Clear(CrossReferenceNoCaption_G)
                         // else
@@ -910,15 +880,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                             Clear(SizesAssigned_LT);
                         if SizesAssigned_LT."Print Size" <> '' then
                             "BET FN Size" := SizesAssigned_LT."Print Size";
-                        // ... FN TB 02.06.14
-
-                        // FN TB 12.01.15 ...
                         if PrintTarifInfo_G and (Type = Type::Item) then begin
-                            //beterna LS 19.06.2018...
                             TempTariffBufferInvoiceLine_GTT.Init();
                             TempTariffBufferInvoiceLine_GTT := "Sales Invoice Line";
-
-                            //beterna LS 14.06.2018...
                             case true of
                                 ("Net Weight" <> 0):
                                     TempTariffBufferInvoiceLine_GTT."Net Weight" := "Net Weight" * Quantity;
@@ -928,11 +892,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                         TempTariffBufferInvoiceLine_GTT."Net Weight" := "Net Weight" * Quantity;
                                     end;
                             end;
-                            //...beterna LS 14.06.2018
 
                             if not TempTariffBufferInvoiceLine_GTT.Get("Document No.", "Line No.") then
                                 TempTariffBufferInvoiceLine_GTT.Insert();
-                            //...beterna LS 19.06.2018
 
                             if not TariffNumber_GT.Get(Item_GT."Tariff No.") then
                                 Clear(TariffNumber_GT);
@@ -943,30 +905,24 @@ report 5079401 "BET FN Sales Invoice Fashion"
                             Clear(TariffNumber_GT);
                             Clear(CountryRegionOfOrigin_GT);
                         end;
-                        // ... FN TB 12.01.15
 
-                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Invoice Line"."No.");//BEDAV SF 28.03.15
+                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Invoice Line"."No.");
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 02.06.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 02.06.14
                         TempVATAmountLine.DeleteAll();
                         TempSalesShipmentBuffer.Reset();
                         TempSalesShipmentBuffer.DeleteAll();
                         FirstValueEntryNo := 0;
-
-                        // FN TB 16.06.14 ... aus OnAfterGetRecord von CopyLoop verschoben
                         TotalSubTotal := 0;
                         TotalInvoiceDiscountAmt := 0;
                         TotalAmount := 0;
                         TotalAmountVAT := 0;
                         TotalAmountInclVAT := 0;
                         TotalPaymentDiscountOnVAT := 0;
-                        // ... FN TB 16.06.14
 
                         MoreLines := Find('+');
                         while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) and (Amount = 0) do
@@ -1097,7 +1053,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                     trigger OnAfterGetRecord()
                     begin
-                        //beterna LS 07.06.2018...
                         LastLine_PaymentTerms_G := 1;
                         //DueDate_G := CalcDate("Due Date Calculation", "Sales Invoice Header"."Document Date");
                         DueDate_G := "Sales Invoice Header"."Due Date";
@@ -1108,7 +1063,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                 //PayDate1_G := CalcDate("Discount Date Calculation", "Sales Invoice Header"."Document Date");
                                 PayDate1_G := "Sales Invoice Header"."Pmt. Discount Date";
                                 LastLine_PaymentTerms_G += 1;
-                                // beterna CLI 02.10.19...
                                 //    if ("Payment Terms"."OPP Discount % 2" > 0) then begin
                                 //      PayDate2_G := CALCDATE("OPP Discount Date Calc. 2","Sales Invoice Header"."Document Date");
                                 //      LastLine_PaymentTerms_G += 1;
@@ -1128,17 +1082,13 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                 //        end;
                                 //      end;
                                 //    end;
-                                // ...beterna CLI 02.10.19
                             end;
                         end else
                             "Payment Terms"."Discount %" := 0;
-                        // beterna CLI 02.10.19...
                         //  "Payment Terms"."OPP Discount % 2" := 0;
                         //  "Payment Terms"."OPP Discount % 3" := 0;
                         //  "Payment Terms"."OPP Discount % 4" := 0;
                         //  "Payment Terms"."OPP Discount % 5" := 0;
-                        // ...beterna CLI 02.10.19
-                        //...beterna LS 07.06.2018
                     end;
                 }
                 dataitem("Print Matrix Loop"; "Integer")
@@ -1821,7 +1771,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         var
                             SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         begin
-                            // FN TB 16.06.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
@@ -1836,16 +1785,13 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
                                 SalesInvoiceLine_GT."BET FN Size" := SizesAssigned_LT."Print Size";
-                            // ... FN TB 16.06.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 16.06.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 16.06.14
                         end;
                     }
 
@@ -1857,7 +1803,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         InStream_L: InStream;
                         OutStream_L: OutStream;
                     begin
-                        // FN TB 10.06.14 ...
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
                             PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
@@ -1869,8 +1814,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         if TempPrintMatrixContainer_GTT.Sum <> 0 then
                             PostedShipmentDate := FindPostedShipmentDateForMatrixLine(TempPrintMatrixContainer_GTT, TempPrintMatrixContainerEntry_GTT);
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -1887,7 +1830,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                 end;
                         end else
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
-                        // ... FN TB 12.08.14
 
                         if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
                             TempPrintMatrixContainer_GTT."No." := '';
@@ -1895,13 +1837,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, "Sales Invoice Header"."Language Code");
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                         // Summen werden in Funktion CalcVATAmountLines gebildet. Aufruf im Header
-                        // ... FN TB 10.06.14
-
-                        // FN TB 12.01.15 ...
                         if PrintTarifInfo_G and (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item) then begin
                             if not TariffNumber_GT.Get(Item_GT."Tariff No.") then
                                 Clear(TariffNumber_GT);
@@ -1911,16 +1850,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                             Clear(TariffNumber_GT);
                             Clear(CountryRegionOfOrigin_GT);
                         end;
-                        // ... FN TB 12.01.15
 
-                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");//BEDAV SF 28.03.15
+                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");
 
-                        TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum; //FN CLI 27.06.17
+                        TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum;
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 10.06.14 ...
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
@@ -1928,7 +1865,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         TempPrintMatrixContainer_GTT.Reset();
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
-                        // ... FN TB 10.06.14
                     end;
                 }
                 dataitem(VATCounter; "Integer")
@@ -2103,7 +2039,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                     trigger OnAfterGetRecord()
                     begin
-                        // FN TB 12.01.15 ...
                         if Number = 1 then
                             TempTariffNoBuffer_GTT.FindSet()
                         else
@@ -2115,7 +2050,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                             Clear(CountryRegionOfOrigin_GT);
 
                         Quantity_G := TempTariffNoBuffer_GTT.Price; // damit das AutoFormat raus ist
-                        // ... FN TB 12.01.15
                     end;
 
                     trigger OnPreDataItem()
@@ -2177,9 +2111,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     if Number > 1 then
                         CopyText := CopyLbl;
 
-                    // FN TB 16.06.14: Total-Variablen auf 0 setzen in On PreData von Sales Invoice Line
-
-                    TotalQty_G := 0;  //FN CLI 27.06.17
+                    TotalQty_G := 0;
                 end;
 
                 trigger OnPostDataItem()
@@ -2193,7 +2125,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     NoOfLoops := Abs(NoOfCopies) + Cust."Invoice Copies" + 1;
                     if NoOfLoops <= 0 then
                         NoOfLoops := 1;
-                    //CopyText := ''; beterna LS 07.06.2018
                     SetRange(Number, 1, NoOfLoops);
                 end;
             }
@@ -2207,11 +2138,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 "Language Code" := Cust."Language Code";
 
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
-
-                //beterna LS 18.06.2018...
                 FormatAddressFields("Sales Invoice Header");
                 FormatDocumentFields("Sales Invoice Header");
-                //...beterna LS 18.06.2018 statt:
                 // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
@@ -2220,15 +2148,13 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
-
-                //beterna LS 18.06.2018
                 // if "Order No." = '' then
                 //  OrderNoText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  OrderNoText := FIELDCAPTION("Order No.");
                 //  OrderNoText := Text5079223_G;
-                //  //... FN CLI 15.03.18
+                //  
                 //
                 // if "Salesperson Code" = '' then begin
                 //  SalesPurchPerson.Init();
@@ -2241,37 +2167,35 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 // if "Your Reference" = '' then
                 //  ReferenceText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := Text5079211_G;
-                //  //... FN CLI 15.03.18
+                //  
                 //
                 // if "VAT Registration No." = '' then
                 //  VATNoText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := Text5079225_G;
-                //  //... FN CLI 15.03.18
+                //  
                 //
                 // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := StrSubstNo(Text006,GLSetup."LCY Code");
-                //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 02.06.14
+                //  CurrencyCode_G := GLSetup."LCY Code"; 
                 // end else begin
                 //  TotalText := StrSubstNo(Text001,"Currency Code");
                 //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
                 //  TotalExclVATText := StrSubstNo(Text006,"Currency Code");
-                //  CurrencyCode_G := "Currency Code"; // FN TB 02.06.14
+                //  CurrencyCode_G := "Currency Code"; 
                 // end;
                 //
                 // FormatAddr.SalesInvBillTo(CustAddr,"Sales Invoice Header");
-                // //beterna LS 13.06.2018...
                 // if UseEpostLayout_G then
                 //  COMPRESSARRAY(CustAddr);
-                // //...beterna LS 13.06.2018
                 //
                 // if "Payment Terms Code" = '' then
                 //  PaymentTerms.Init()
@@ -2287,7 +2211,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
                 // end;
                 //
-                // FormatAddr.SalesInvShipTo(ShipToAddr,CustAddr,"Sales Invoice Header"); //BEDAV HW 09.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
                 // for i := 1 to ArrayLen(ShipToAddr) do
                 //  if ShipToAddr[i] <> CustAddr[i] then
@@ -2303,20 +2226,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                             SegManagement.LogDocument(
                               4, "No.", 0, 0, Database::Customer, "Bill-to Customer No.", "Salesperson Code",
                               "Campaign No.", "Posting Description", '');
-
-                //beterna LS 18.06.2018
-                // FN TB 02.06.14 ...
                 // if "External Document No." <> '' then
                 //  ExternalDocumentNoCaption_G := Text5079209_G
                 // else
                 //  Clear(ExternalDocumentNoCaption_G);
-
-                //beterna LS 25.06.2018...
                 if PrintTarifInfo_G then begin
                     TempTariffNoBuffer_GTT.Reset();
                     TempTariffNoBuffer_GTT.DeleteAll();
                 end;
-                //...beterna LS 25.06.2018
 
                 CalcFields("Amount Including VAT");
                 RemainingAmount := GetRemainingAmount();
@@ -2338,27 +2255,19 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                                                             , PrintAllSizes_G
                                                                             , CompressSizes_G
                                                                             , PrintReferenceSize_G
-                                                                            );  //beterna LS 14.06.2018
+                                                                            );
                     CalcVATAmountLines("Sales Invoice Header", TempVATAmountLine);
                 end;
-                // ... FN TB 02.06.14
-
-                //beterna LS 18.06.2018
-                // //beterna LS 07.06.2018...
                 // FashionLayoutMgt_GC.GetFooterFromSalesInvoice(Report::"Sales - Invoice FN","Sales Invoice Header",FooterArray_G);
                 //
                 // if ("No. Printed" = 0) then
                 //  CopyText := ''
                 // else
                 //  CopyText := Text003;
-                //...beterna LS 07.06.2018
-
-                //beterna LS 19.06.2018...
                 if PrintTarifInfo_G then begin
                     TempTariffBufferInvoiceLine_GTT.Reset();
                     TempTariffBufferInvoiceLine_GTT.DeleteAll();
                 end;
-                //...beterna LS 19.06.2018
 
                 Clear(Customer_GT);
                 if Customer_GT.Get("Bill-to Customer No.") then;
@@ -2391,7 +2300,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         trigger OnValidate()
                         begin
-                            //beterna LS 14.06.2018
                             if ShowInternalInfo then
                                 PrintMatrix_G := false;
                         end;
@@ -2420,7 +2328,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         begin
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
-                                CompressSizes_G := false;//FN ROP 21.06.18
+                                CompressSizes_G := false;
                             end;
                         end;
                     }
@@ -2433,10 +2341,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 21.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 21.06.18
                         end;
                     }
                     field("Compress Sizes"; CompressSizes_G)
@@ -2448,10 +2354,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field("Print Reference Size"; PrintReferenceSize_G)
@@ -2502,12 +2406,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
         begin
             InitLogInteraction();
             LogInteractionEnable := LogInteraction;
-
-            //beterna LS 14.06.2018
             if ShowInternalInfo then
                 PrintMatrix_G := false;
 
-            PrintReferenceSize_G := true;//FN ROP 29.06.18
+            PrintReferenceSize_G := true;
         end;
     }
 
@@ -2520,25 +2422,19 @@ report 5079401 "BET FN Sales Invoice Fashion"
         GLSetup.Get();
         CompanyInfo.Get();
         SalesSetup.Get();
-
-        // FN TB 02.06.14 ...
         FashionSetup_GT.Get();
 
         ShowPrintCompanyLogo_G := not (SalesSetup."Logo Position on Documents" = SalesSetup."Logo Position on Documents"::"No Logo");
         if not ShowPrintCompanyLogo_G then
             PrintCompanyLogo_G := false;
-        // ... FN TB 02.06.14
         CompanyInfo.VerifyAndSetPaymentInfo();
     end;
 
     trigger OnPreReport()
     begin
-        //beterna LS 18.06.2018...
         if PrintCompanyLogo_G then
             FashionLayoutMgt_GC.SetLogoPosition(SalesSetup."Logo Position on Documents",
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
-        //...beterna LS 18.06.2018 statt:
-        // FN TB 02.06.14 ... aus OnInitReport verschoben
         // if PrintCompanyLogo_G then
         //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::Left:
@@ -2557,7 +2453,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         //        CompanyInfo2.CalcFields(Picture);
         //      end;
         //  end;
-        // ... FN TB 02.06.14
 
         if not CurrReport.UseRequestPage() then
             InitLogInteraction();
@@ -3005,11 +2900,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
         FormatAddr.GetCompanyAddr(SalesInvoiceHeader."Responsibility Center", RespCenter, CompanyInfo, CompanyAddr);
         FormatAddr.SalesInvBillTo(CustAddr, SalesInvoiceHeader);
         ShowShippingAddr := FormatAddr.SalesInvShipTo(ShipToAddr, CustAddr, SalesInvoiceHeader);
-
-        //beterna LS 18.06.2018...
         if UseEpostLayout_G then
             CompressArray(CustAddr);
-        //...beterna LS 18.06.2018
     end;
 
     /// <summary>
@@ -3024,7 +2916,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         SalesShipmentLine: Record "Sales Shipment Line";
         ValueEntry: Record "Value Entry";
     begin
-        // FN TB 10.06.14 : neuer Parameter SalesInvoiceLine_PT
         //                  "Sales Invoice Line" durch SalesInvoiceLine_PT ersetzt
 
         TempPostedAsmLine.DeleteAll();
@@ -3104,7 +2995,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin
-        // FN TB 02.06.14 ...
         VATAmountLine_PT.Reset();
         VATAmountLine_PT.DeleteAll();
 
@@ -3139,8 +3029,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 TotalAmountInclVAT += SalesInvoiceLine_LT."Amount Including VAT";
                 TotalPaymentDiscountOnVAT += -(SalesInvoiceLine_LT."Line Amount" - SalesInvoiceLine_LT."Inv. Discount Amount" - SalesInvoiceLine_LT."Amount Including VAT");
             until SalesInvoiceLine_LT.Next() = 0;
-
-        // ... FN TB 02.06.14
     end;
 
     local procedure FindPostedShipmentDateForMatrixLine(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"): Date
@@ -3149,7 +3037,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
         SalesShipmentHeader: Record "Sales Shipment Header";
     begin
-        // FN TB 11.06.14 ...
         NextEntryNo := 1;
         if PrintMatrixContainer_PT."Shipment No." <> '' then
             if SalesShipmentHeader.Get(PrintMatrixContainer_PT."Shipment No.") then
@@ -3193,7 +3080,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
             exit("Sales Invoice Header"."Posting Date");
 
         exit(0D);
-        // ... FN TB 11.06.14
     end;
 }
 

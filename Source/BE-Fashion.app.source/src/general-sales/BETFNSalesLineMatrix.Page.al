@@ -741,8 +741,6 @@ page 5079331 "BET FN Sales Line Matrix"
         Field18_OnFormat();
         Field19_OnFormat();
         Field20_OnFormat();
-
-        //FN ROP 13.06.18...
         Field21_OnFormat();
         Field22_OnFormat();
         Field23_OnFormat();
@@ -763,7 +761,6 @@ page 5079331 "BET FN Sales Line Matrix"
         Field38_OnFormat();
         Field39_OnFormat();
         Field40_OnFormat();
-        // ...FN ROP 13.06.18
     end;
 
     trigger OnClosePage()
@@ -796,8 +793,6 @@ page 5079331 "BET FN Sales Line Matrix"
         FieldEditable18_G := true;
         FieldEditable19_G := true;
         FieldEditable20_G := true;
-
-        //FN ROP 13.06.18...
         FieldEditable21_G := true;
         FieldEditable22_G := true;
         FieldEditable23_G := true;
@@ -818,7 +813,6 @@ page 5079331 "BET FN Sales Line Matrix"
         FieldEditable38_G := true;
         FieldEditable39_G := true;
         FieldEditable40_G := true;
-        // ...FN ROP 13.06.18
 
         LotQuantityEditable_G := true;
         LotQuantityVisible_G := true;
@@ -973,8 +967,6 @@ page 5079331 "BET FN Sales Line Matrix"
         SizeCaption_G[18] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '18' + ',' + SizeRunLine_PT."Field 18";
         SizeCaption_G[19] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '19' + ',' + SizeRunLine_PT."Field 19";
         SizeCaption_G[20] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '20' + ',' + SizeRunLine_PT."Field 20";
-
-        //FN ROP 13.06.18...
         SizeCaption_G[21] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '21' + ',' + SizeRunLine_PT."Field 21";
         SizeCaption_G[22] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '22' + ',' + SizeRunLine_PT."Field 22";
         SizeCaption_G[23] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '23' + ',' + SizeRunLine_PT."Field 23";
@@ -995,7 +987,6 @@ page 5079331 "BET FN Sales Line Matrix"
         SizeCaption_G[38] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '38' + ',' + SizeRunLine_PT."Field 38";
         SizeCaption_G[39] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '39' + ',' + SizeRunLine_PT."Field 39";
         SizeCaption_G[40] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '40' + ',' + SizeRunLine_PT."Field 40";
-        // ...FN ROP 13.06.18
     end;
 
     procedure CheckVariantExists(LotLine_PT: Record "BET FN Sales Line Matrix"; FieldNo_P: Integer) ItemVarFound: Boolean

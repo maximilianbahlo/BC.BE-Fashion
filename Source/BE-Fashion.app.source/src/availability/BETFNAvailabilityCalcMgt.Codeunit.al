@@ -6,26 +6,13 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 {
     // Fashion NAS,WHS
     // 
-    // BEDAV USC 08.01.14 Fkt. CreateDateBuffer und CalculateValues: PurchaseLocationFilter_L in Fkt. auf 1024 erhöht
-    // BEDAV LT 06.01.15 GetVariantAvailability -->Exit in Calculation deaktiviert, da sonst keine Verfügbkt. angezeigt, wenn es keine Posten/Bestellungen gibt (nur Aufträge)
-    // BEDAV LT 26.03.15 CreatePrecalculation -->Filter Artikel Nr. 2
-    // BEDAV LT 20.04.15 Verfügbarkeit im Stapel berechnen Feld Lagerort füllen
-    // BEDAV USC 02.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV SF 18.02.16 new fkt. ShowSalesCrMemoFromReturnOrder
-    // BEDAV CLI 05.04.16 Ticket 636 - Berechnung Basismengen für Aviszeile angepasst ("Outstanding Quantity" -> "Outstanding Quantity (Base)")
-    // BEDAV CLI 06.04.16 Berechnung Basismengen für Verkaufszeile angepasst ("Outstanding Quantity" -> "Outstanding Quantity (Base)")
-    // BEDAV SF 09.05.16 Verfügbarkeit Montageaufträge beachten: Anhand Einrichtung im Fashion aktivierbar
     //                      - Montageauftragskopf --> Zugänge erhöhen Verfügbarkeit (analog Avise)
     //                      - Montageauftragszeilen --> Abgänge reduzieren Verfügbarkeit (analog Aufträgen)
-    // BEDAV SF 19.05.16 Verfügbarkeit optional mit Fertigungsaufträgen
     //                      - Fertigungszeilen --> Zugänge erhöhen Verfügbarkeit (analog Avise)
     //                      - Fertigungskomponenten --> Abgänge reduzieren Verfügbarkeit (analog Aufträgen)
     // 
-    // BEDAV SF 14.06.16 Verfügbarkeit optional mit Umlagerungen
     //                      - Transfer Line --> Transfer To Location --> Zugänge erhöhen Verfügbarkeit
     //                      - Transfer Line --> Transfer From Location --> Abgänge reduzieren Verfügbarkeit
-    // beterna ROP 12.06.18 - #1141, Anp. Fkt. CreateQtyLine, SumAvailability, CalculateAvailability, ModifyTempRecord, CreatePrecalculation, CreateSizeBuffer,CalculateValues
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
 
     trigger OnRun()
@@ -82,7 +69,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Clear(PlanCode_L);
 
         GetFullAvailDate(FullAvailDate_L, PlanCode_L, SalesLine_PT."No.", SalesLine_PT."BET FN Colour", '',
-          //SalesLine_PT."Product Group Code",  // beterna CLI 09.12.2018
           SalesLine_PT."BET FN Division", SalesLine_PT."Item Category Code", SalesLine_PT."BET FN Order Season", NextWeek_L,
           CompanyName_L);
 
@@ -194,10 +180,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         SizeBuffer_PT.Sequence := SizesAssigned_LT.Sequence;
                         SizeBuffer_PT.Insert();
                         Index_L := Index_L + 1;
-                    //FN ROP 12.06.18...
                     until (SizesAssigned_LT.Next() = 0) or (Index_L = 40);
                     //statt:until (SizesAssigned_LT.Next() = 0) OR (Index_L = 20);
-                    // ...FN ROP 12.06.18
                 end;
             end;
         end;
@@ -208,8 +192,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ProductPlanning_LT: Record "BET FN Product Planning";
         Item_LT: Record Item;
     begin
-        // Fashion BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
-        // beterna CLI 09.12.2018 Parameter ProdGroupCode_P gelöscht
         if not Item_LT.Get(ItemNo_P) then
             exit
         else begin
@@ -223,7 +205,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                            ItemNo_P,                           // Artikel
                            ColourCode_P,                       // Farbe
                            VendorNo_P,                         // Lieferant
-                                                               //ProdGroupCode_P,                    // Produktgruppe  //beterna CLI 09.12.2018
                            DivisionCode_P,                     // Abteilung
                            ItemCatCode_P,                      // Warengruppe
                            SeasonCode_P,                       // Saison
@@ -251,7 +232,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchaseLocationFilter_L: Text;
     begin
         // Fashion USC 08.01.2014 - PurchaseLocationFilter_L auf 1024 erhöht
-        // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
         AvailDateBuffer_PT.Reset();
         AvailDateBuffer_PT.DeleteAll();
 
@@ -262,7 +242,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             PurchaseLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Purch", CompanyName_P)
         else
             PurchaseLocationFilter_L := LocationCode_P;
-        // ...Fashion WHS
 
         if CompanyName_P <> '' then
             PurchLine_LT.ChangeCompany(CompanyName_P);
@@ -412,8 +391,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 then
                     AvailDateBuffer_PT.Insert();
             end;
-
-        // BEDAV SF 09.05.16 Montageaufträge...
         FashionSetup_LT.Get();
         if FashionSetup_LT."Availability with Assembly Ord" then begin
             if CompanyName_P <> '' then
@@ -479,9 +456,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDateBuffer_PT.Insert();
                 end;
         end;
-        // ...BEDAV SF 09.05.16
-
-        //BEDAV SF 19.05.16 Fertigungsaufträge...
         if FashionSetup_LT."Availability with Prod.Orders" then begin
             if CompanyName_P <> '' then
                 ProdOrderLine_LT.ChangeCompany(CompanyName_P);
@@ -546,10 +520,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDateBuffer_PT.Insert();
                 end;
         end;
-        //...BEDAV SF 19.05.16
-
-
-        //BEDAV SF 14.06.16...TransferLines
         if FashionSetup_LT."Availability with Trans.Order" then begin
             if CompanyName_P <> '' then
                 TransferLine_LT.ChangeCompany(CompanyName_P);
@@ -614,7 +584,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         AvailDateBuffer_PT.Insert();
                 end;
         end;
-        //...BEDAV SF 14.06.16
     end;
 
     procedure CalculateValues(CompanyName_P: Text[30]; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; ToDate_P: Date; var AvailDateBuffer_PT: Record "BET FN Availability Date Buf"; NextWeek_P: Date; FullAvailDate_P: Date; PlanCode_P: Code[20]; SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; var NextLineNo_P: Integer)
@@ -1167,7 +1136,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT.Date := LineDate_P;
         AvailabilityMatrixLine_PT.Text := Description_P;
         AvailabilityMatrixLine_PT."Item No." := SalesLine_PT."No.";
-        AvailabilityMatrixLine_PT."Item No. 2" := SalesLine_PT."BET FN No 2"; //BEDAV LT 20.04.15
+        AvailabilityMatrixLine_PT."Item No. 2" := SalesLine_PT."BET FN No 2";
         AvailabilityMatrixLine_PT."Size Run" := SalesLine_PT."BET FN Size Run";
         AvailabilityMatrixLine_PT.Colour := SalesLine_PT."BET FN Colour";
 
@@ -1206,8 +1175,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT."Field 18" := QtyArray_P[18];
         AvailabilityMatrixLine_PT."Field 19" := QtyArray_P[19];
         AvailabilityMatrixLine_PT."Field 20" := QtyArray_P[20];
-
-        //FN ROP 12.06.18...
         AvailabilityMatrixLine_PT."Field 21" := QtyArray_P[21];
         AvailabilityMatrixLine_PT."Field 22" := QtyArray_P[22];
         AvailabilityMatrixLine_PT."Field 23" := QtyArray_P[23];
@@ -1228,7 +1195,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT."Field 38" := QtyArray_P[38];
         AvailabilityMatrixLine_PT."Field 39" := QtyArray_P[39];
         AvailabilityMatrixLine_PT."Field 40" := QtyArray_P[40];
-        // ...FN ROP 12.06.18
 
         AvailabilityMatrixLine_PT."Start Date" := FromDate_P;
         AvailabilityMatrixLine_PT."End Date" := ToDate_P;
@@ -1415,10 +1381,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         if SizeCode_P <> '' then
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1")
         else
-            //FN ROP 12.06.18...
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 40");
         //statt:LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 20");
-        // ...FN ROP 12.06.18
 
         if TempAMLineAvail_LTT.Find('-') then
             repeat
@@ -1602,9 +1566,9 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         VariantCode_L: Code[10];
         DecimalSumBuffer_L: Decimal;
     begin
-        #pragma warning disable AL0432
+#pragma warning disable AL0432
         OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
-        #pragma warning restore AL0432
+#pragma warning restore AL0432
         OnBeforeGetQtyFromSalesLineMatrix2(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
         if IsHandled then
             exit(DecimalSumBuffer_L);
@@ -2062,7 +2026,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Item_LT: Record Item;
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
     begin
-        // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
         Item_LT.Get(ItemNo_P);
         if (SizeCode_P = '') and (not DefaultItemHasNoItemVariant(ItemNo_P)) then
             exit(0);
@@ -2191,8 +2154,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AdviceLine_PT.ChangeCompany(CompanyName_P);
         AdviceLine_PT.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Expected Receipt Date", "Ignore in Availability");
         AdviceLine_PT.SetRange("Ignore in Availability", false);
-
-        // BEDAV SF 09.05.16...
         AssemblyHeader_PT.Reset();
         AssemblyHeader_PT.ChangeCompany(CompanyName_P);
         AssemblyHeader_PT.SetCurrentKey("Item No.", "Variant Code", "Location Code", Status, "Due Date", "BET FN Colour");
@@ -2201,9 +2162,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AssemblyLine_PT.ChangeCompany(CompanyName_P);
         AssemblyLine_PT.SetCurrentKey("No.", "Variant Code", "Location Code", "Due Date", "BET FN Colour");
         AssemblyLine_PT.SetRange(Type, AssemblyLine_PT.Type::Item);
-        // ...BEDAV SF 09.05.16
-
-        // BEDAV SF 19.05.16...
         ProdOrderLine_PT.Reset();
         ProdOrderLine_PT.ChangeCompany(CompanyName());
         ProdOrderLine_PT.SetCurrentKey("Item No.", "Variant Code", "Location Code", Status, "Due Date");
@@ -2213,9 +2171,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ProdOrderComponent_PT.ChangeCompany(CompanyName());
         ProdOrderComponent_PT.SetCurrentKey("Item No.", "Variant Code", "Location Code", Status, "Due Date");
         ProdOrderComponent_PT.SetFilter(Status, '%1|%2', ProdOrderLine_PT.Status::"Firm Planned", ProdOrderLine_PT.Status::Released);
-        // ...BEDAV SF 19.05.16
-
-        //BEDAV SF 14.06.16...
         NegAdjTransferLine_LT.Reset();
         NegAdjTransferLine_LT.ChangeCompany(CompanyName_P);
         NegAdjTransferLine_LT.SetCurrentKey("Transfer-from Code", Status, "Derived From Line No.", "Item No.", "Variant Code", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Shipment Date", "In-Transit Code");
@@ -2223,7 +2178,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PosAdjTransferLine_LT.Reset();
         PosAdjTransferLine_LT.ChangeCompany(CompanyName_P);
         PosAdjTransferLine_LT.SetCurrentKey("Transfer-to Code", Status, "Derived From Line No.", "Item No.", "Variant Code", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Receipt Date", "In-Transit Code");
-        //...BEDAV SF 14.06.16
     end;
 
     procedure SetItemFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; ItemNo_P: Code[20]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
@@ -2452,7 +2406,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                 SalesLine_LT.Type := SalesLine_LT.Type::Item;
 
                                 SalesLine_LT."No." := Item_LT."No.";
-                                SalesLine_LT."BET FN No 2" := Item_LT."No. 2"; //BEDAV LT 20.04.15
+                                SalesLine_LT."BET FN No 2" := Item_LT."No. 2";
 
                                 SalesLine_LT."BET FN Colour" := TempColoursAssigned_LTT."Colour Code";
                                 SalesLine_LT."BET FN Size Run" := SizeRunsAssigned_LT."Size Run";
@@ -2489,7 +2443,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                             if TempAvailMatrixLineShow_LTT."Line Type" = TempAvailMatrixLineShow_LTT."Line Type"::Available then begin
                                                 TempAvailMatrixLineShow_LTT."Item Category Code" := Item_LT."Item Category Code";
                                                 TempAvailMatrixLineShow_LTT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
-                                                TempAvailMatrixLineShow_LTT.Location := SalesLine_LT."Location Code";  //BEDAV LT 20.04.15
+                                                TempAvailMatrixLineShow_LTT.Location := SalesLine_LT."Location Code";
                                             end;
 
                                             TempAvailMatrixLineShow_LTT.Insert();
@@ -2510,10 +2464,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                                         RecRef_LTR.GetTable(TempAvailMatrixLine_LTT);
 
                                                         for Index_L := TempAvailMatrixLineShow_LTT.FieldNo("Field 1") to
-                                                            //FN ROP 12.06.18...
                                                             TempAvailMatrixLineShow_LTT.FieldNo("Field 40") do begin
                                                             //statt:AvailMatrixLineShowTemp_LTT.FieldNo("Field 20") do begin
-                                                            // ...FN ROP 12.06.18
                                                             if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then
                                                                 DecimalBuffer_L := 0;
                                                             if not Evaluate(DecimalBufferShow_L, Format(RecRefShow_LTR.Field(Index_L))) then
@@ -2781,7 +2733,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
     begin
-        //BEDAV SF 18.02.16
         ReturnReceiptHeader_LT.Reset();
         ReturnReceiptHeader_LT.SetCurrentKey("Return Order No.");
         ReturnReceiptHeader_LT.SetRange("Return Order No.", SalesReturnOrderNo_P);

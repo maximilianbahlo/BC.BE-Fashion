@@ -4,8 +4,6 @@
 /// </summary>
 table 5079484 "BET FN IN DESADV Line Arch"
 {
-    // BEDAV BL 02.02.2017 : Felder 1028/1029
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete (#891)
 
     Caption = 'IN DESADV Line Archive';
@@ -345,6 +343,6 @@ table 5079484 "BET FN IN DESADV Line Arch"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Line", "Document No.", "Line No."); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Line", "Document No.", "Line No.");
     end;
 }

@@ -4,16 +4,8 @@
 /// </summary>
 report 5079406 "BET FN Purchase Credit Memo FN"
 {
-    // FN TB 11.07.14 Bericht 407 kopiert und angepasst
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN SF 17.04.15 Artikelnr2. schaltbar
     //         CLI 08.09.15 Ticket 533
     // FN      DP  05.01.16 Layoutanpassungen, Andruck von Beschreibung 2
-    // BEDAV   HW  12.09.16 Picture als MediaSet
-    // beterna ROP 18.06.18 #1141, Anp. Purch. Cr. Memo Hdr. - OnAfterGetRecord()
-    // beterna LS  22.06.2018 : Code-Auslagerung, Footer, Layout Anpassungen
-    // beterna ROP 29.06.2018 : #1139, Ländergrößen
-    // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -587,8 +579,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         TotalAmountVAT += "Amount Including VAT" - Amount;
                         TotalAmountInclVAT += "Amount Including VAT";
                         TotalPaymentDiscountOnVAT += -("Line Amount" - "Inv. Discount Amount" - "Amount Including VAT");
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -603,17 +593,13 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                                         CopyStream(OutStream_L, InStream_L);
                                     end;
                                 end;
-                        // ... FN TB 12.08.14
-
-                        // FN TB 11.07.14 ...
                         if SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
                             if SizesAssigned_LT."Print Size" <> '' then
                                 "BET FN Size" := SizesAssigned_LT."Print Size";
-                        // ... FN TB 11.07.14
 
-                        ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo("Purch. Cr. Memo Line"."No."); //BEDAV SF 17.04.15
+                        ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo("Purch. Cr. Memo Line"."No.");
 
-                        PrintDescr2_G := "Purch. Cr. Memo Line".Type = "Purch. Cr. Memo Line".Type::"G/L Account";//FN DP  05.01.16
+                        PrintDescr2_G := "Purch. Cr. Memo Line".Type = "Purch. Cr. Memo Line".Type::"G/L Account";
                     end;
 
                     trigger OnPreDataItem()
@@ -623,7 +609,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         VatAmountTxt: Label 'VAT Amount';
                         VatTxt: Label '%1% VAT', Comment = '%1';
                     begin
-                        // FN TB 11.07.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
 
@@ -634,7 +619,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         TotalAmountVAT := 0;
                         TotalAmountInclVAT := 0;
                         TotalPaymentDiscountOnVAT := 0;
-                        // ... FN TB 11.07.14
 
                         TempVATAmountLine_GTT.DeleteAll();
                         MoreLines := Find('+');
@@ -1240,46 +1224,38 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
                             trigger OnAfterGetRecord()
                             begin
-                                // FN TB 11.07.14 ...
                                 if FirstComment_G then begin
                                     SizeFromComment_G := CopyStr(StrSubstNo('%1 %2', SizeLbl, PurchCrMemoLine_GT."BET FN Size"), 1, 10);
                                     FirstComment_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
-                                // ... FN TB 11.07.14
                             end;
 
                             trigger OnPreDataItem()
                             begin
-                                // FN TB 11.07.14 ...
                                 SetRange("Document Type", "Document Type"::"Posted Credit Memo");
                                 SetRange("No.", PurchCrMemoLine_GT."Document No.");
                                 SetRange("Document Line No.", PurchCrMemoLine_GT."Line No.");
 
                                 FirstComment_G := true;
-                                // ... FN TB 11.07.14
                             end;
                         }
 
                         trigger OnAfterGetRecord()
                         begin
-                            // FN TB 11.07.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
                             PurchCrMemoLine_GT.Get(TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
-                            // ... FN TB 11.07.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 11.07.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 11.07.14
                         end;
                     }
 
@@ -1291,7 +1267,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         InStream_L: InStream;
                         OutStream_L: OutStream;
                     begin
-                        // FN TB 11.07.14 ...
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
                             PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
@@ -1300,8 +1275,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                             TempPrintMatrixContainer_GTT.Next();
                             PrintNonItemLineCaptions_G := LastLineWasItemLine_L and not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
                         end;
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -1318,7 +1291,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                                 end;
                         end else
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
-                        // ... FN TB 12.08.14
 
                         if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
                             TempPrintMatrixContainer_GTT."No." := '';
@@ -1326,24 +1298,21 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, "Purch. Cr. Memo Hdr."."Language Code");
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 18.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 18.06.18
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                         // Summen werden in Funktion CalcTempVATAmountLine_GTTs gebildet. Aufruf im Header
-                        // ... FN TB 11.07.14
 
-                        ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
+                        ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 11.07.14 ...
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
                         TempPrintMatrixContainer_GTT.Reset();
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
-                        // ... FN TB 11.07.14
                     end;
                 }
                 dataitem(VATCounter; "Integer")
@@ -1549,8 +1518,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 begin
                     if Number > 1 then
                         CopyText := CopyLbl;
-
-                    // FN TB 11.07.14 Betragssummen zurücksetzen in OnPreDataItem von "Purch. Cr. Memo Hdr."
                 end;
 
                 trigger OnPostDataItem()
@@ -1562,7 +1529,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 trigger OnPreDataItem()
                 begin
                     NoOfLoops := Abs(NoOfCopies) + 1;
-                    //CopyText := ''; beterna LS 22.06.2018
                     SetRange(Number, 1, NoOfLoops);
                 end;
             }
@@ -1571,18 +1537,13 @@ report 5079406 "BET FN Purchase Credit Memo FN"
             var
                 Language_LC: Codeunit Language;
             begin
-                // FN TB 12.08.14 ...
                 if not Vendor_GT.Get("Buy-from Vendor No.") then
                     Clear(Vendor_GT);
                 "Language Code" := Vendor_GT."Language Code";
-                // ... FN TB 12.08.14
 
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
-
-                //beterna LS 22.06.2018...
                 FormatAddressFields("Purch. Cr. Memo Hdr.");
                 FormatDocumentFields("Purch. Cr. Memo Hdr.");
-                //...beterna LS 22.06.2018 statt:
                 // if RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
@@ -1591,8 +1552,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
-
-                //beterna LS 22.06.2018
                 // if "Return Order No." = '' then
                 //  ReturnOrderNoText := ''
                 // else
@@ -1621,12 +1580,12 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := StrSubstNo(Text007,GLSetup."LCY Code");
-                //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 18.07.14
+                //  CurrencyCode_G := GLSetup."LCY Code"; 
                 // end else begin
                 //  TotalText := StrSubstNo(Text001,"Currency Code");
                 //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
                 //  TotalExclVATText := StrSubstNo(Text007,"Currency Code");
-                //  CurrencyCode_G := "Currency Code"; // FN TB 18.07.14
+                //  CurrencyCode_G := "Currency Code"; 
                 // end;
                 // FormatAddr.PurchCrMemoPayTo(VendAddr,"Purch. Cr. Memo Hdr.");
                 // if "Applies-to Doc. No." = '' then
@@ -1642,8 +1601,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                           16, "No.", 0, 0, Database::Vendor, "Buy-from Vendor No.", "Purchaser Code", '', "Posting Description", '');
 
                 PricesIncludingVAT := Format("Prices Including VAT");
-
-                // FN TB 11.07.14 ...
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
@@ -1653,12 +1610,11 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                                                                             , TempPrintMatrixContainer_GTT
                                                                             , TempPrintMatrixContainerEntry_GTT
                                                                             , PrintAllSizes_G
-                                                                            , CompressSizes_G //FN ROP 18.06.18 ...
+                                                                            , CompressSizes_G
                                                                             , PrintReferenceSize_G
                                                                             );
                     CalcTempVATAmountLine_GTTs("Purch. Cr. Memo Hdr.", TempVATAmountLine_GTT);
                 end;
-                // ... FN TB 11.07.14
             end;
         }
     }
@@ -1688,7 +1644,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
                         trigger OnValidate()
                         begin
-                            //beterna LS 22.06.2018
                             if ShowInternalInfo then
                                 PrintMatrix_G := false;
                         end;
@@ -1711,7 +1666,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         begin
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
-                                CompressSizes_G := false;//FN ROP 18.06.18
+                                CompressSizes_G := false;
                             end;
                         end;
                     }
@@ -1724,10 +1679,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 18.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 18.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -1739,10 +1692,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 18.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 18.06.18
                         end;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
@@ -1786,12 +1737,10 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         begin
             LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Cr. Memo") <> '';
             LogInteractionEnable := LogInteraction;
-
-            //beterna LS 22.06.2018
             if ShowInternalInfo then
                 PrintMatrix_G := false;
 
-            PrintReferenceSize_G := true;//FN ROP 29.06.18
+            PrintReferenceSize_G := true;
         end;
     }
 
@@ -1810,10 +1759,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
             InitLogInteraction();
 
         CompanyInfo.Get();
-        // FN TB 11.07.14 ...
         if PrintLogo_G then
             CompanyInfo.CalcFields(Picture);
-        // ... FN TB 11.07.14
 
         CurrReportNo := Report::"BET FN Purchase Credit Memo FN";
     end;
@@ -1978,7 +1925,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     var
         PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
     begin
-        // FN TB 11.07.14 ...
         TempVATAmountLine_GTT_PT.Reset();
         TempVATAmountLine_GTT_PT.DeleteAll();
 
@@ -2013,8 +1959,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 TotalAmountInclVAT += PurchCrMemoLine_LT."Amount Including VAT";
                 TotalPaymentDiscountOnVAT += -(PurchCrMemoLine_LT."Line Amount" - PurchCrMemoLine_LT."Inv. Discount Amount" - PurchCrMemoLine_LT."Amount Including VAT");
             until PurchCrMemoLine_LT.Next() = 0;
-
-        // ... FN TB 11.07.14
     end;
 
     local procedure FormatAddressFields(var PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr.")

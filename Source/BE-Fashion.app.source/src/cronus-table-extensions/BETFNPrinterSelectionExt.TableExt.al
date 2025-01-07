@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5079297 "BET FN Printer Selection Ext" extends "Printer Selection"
 {
-    // BEDAV FN SAL - Feld "Printer Path" für direkte Ansteuerung ZPL-Druck
 
     fields
     {

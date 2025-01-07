@@ -4,9 +4,7 @@
 /// </summary>
 tableextension 5232560 "BET FN Sales Comment Line Ext" extends "Sales Comment Line"
 {
-    // beterna KWE 05.08.2019 - unbenutzte Fkt. "ShowSalesComment_FN" gelöscht
     //                        - Fkt. "CopyDiffDocsCommentLines_FN", "CopyExtCommentLines_FN" in COD5138708 ausgelagert
-    // beterna KWE 08.08.2019 - OnInsert() in COD5407676 ausgelagert
 
     fields
     {

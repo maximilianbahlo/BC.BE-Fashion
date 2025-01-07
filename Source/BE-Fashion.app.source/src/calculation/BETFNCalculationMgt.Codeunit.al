@@ -52,15 +52,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
                 CalcLine_LT."Calculation 4" := CalcLineTemplate_LT."Template Amount 4";
                 CalcLine_LT."Calculation 5" := CalcLineTemplate_LT."Template Amount 5";
                 CalcLine_LT."Comment from Template" := CalcLineTemplate_LT.Comment;
-
-                //BEDAV SF 18.07.16...
                 CalcLine_LT."Sales Type" := CalcLineTemplate_LT."Sales Type";
                 CalcLine_LT."Sales Code" := CalcLineTemplate_LT."Sales Code";
                 CalcLine_LT."For Calc.List is Purch Price" := CalcLineTemplate_LT."For Calc.List is Purch Price";
                 CalcLine_LT."For Calc.List is Sales Price" := CalcLineTemplate_LT."For Calc.List is Sales Price";
                 CalcLine_LT."For Calc.List is GrSales Price" := CalcLineTemplate_LT."For Calc.List is GrSales Price";
                 CalcLine_LT."For Calc.List is Margin" := CalcLineTemplate_LT."For Calc.List is Margin";
-                //...BEDAV SF 18.07.16
 
                 CalcLine_LT.Insert(true);
             until CalcLineTemplate_LT.Next() = 0
@@ -599,7 +596,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
             ProductionBOMLine_LT.SetRange("BET FN Base BOM", true)
         else begin
             ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
-            // beterna CLI 21.02.19...
             //statt:
             //  ProductionBOMLine_LT.SetFilter("Ingredient Size Run",ProductionBOMHeader_LT.GetFilter("Model Size Run Filter"));
             //  ProductionBOMLine_LT.SetFilter("Ingredient Size",ProductionBOMHeader_LT.GetFilter("Model Size Filter"));
@@ -607,7 +603,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
             ProductionBOMLine_LT.SetFilter("BET FN Model Size Run", ProductionBOMHeader_LT.GetFilter("BET FN Model Size Run Filter"));
             ProductionBOMLine_LT.SetFilter("BET FN Model Size", ProductionBOMHeader_LT.GetFilter("BET FN Model Size Filter"));
             ProductionBOMLine_LT.SetFilter("BET FN Model Colour", ProductionBOMHeader_LT.GetFilter("BET FN Model Colour Filter"));
-            // ...beterna CLI 21.02.19
         end;
         Window_L.Open(LineLbl);
         Count1 := ProductionBOMLine_LT.Count();
@@ -668,8 +663,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         OnBeforeCreateSalesPrice(CalculationHeader_PT, AskConfirm_P, IsHandled);
         if IsHandled then
             exit;
-
-        //BEDAV SF 18.07.16
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(CreateSalesPriceQst, false) then
                 exit;

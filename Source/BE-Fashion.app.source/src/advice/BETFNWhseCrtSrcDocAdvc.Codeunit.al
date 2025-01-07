@@ -48,7 +48,6 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         WhseReceiptLine."Bin Code" := PostedWhseReceiptLine_LT."Bin Code";
 
         SetQtysOnRcptLine(WhseReceiptLine, Abs(AdviceLine.Quantity), Abs(AdviceLine."Quantity (Base)"));
-        // BEDAV TK 30.06.2015 Ticket 458 Avis nicht mehrfach in WE holen
         PurchLineBuffer_LT."Direct Unit Cost" := PostedWhseReceiptLine_LT."BET FN Direct Unit Cost";
         PurchLineBuffer_LT."Line Discount %" := PostedWhseReceiptLine_LT."BET FN Line Discount Pctg";
         PurchLineBuffer_LT.Quantity := AdviceLine.Quantity;
@@ -57,7 +56,6 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         PurchLineBuffer_LT."Currency Code" := PostedWhseReceiptLine_LT."BET FN Currency Code";
 
         WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine, PurchLineBuffer_LT);
-        // beterna CLI 30.07.19
         WhseReceiptLine."BET FN Order No" := AdviceLine."Source No.";
         WhseReceiptLine."BET FN Order Line No" := AdviceLine."Source Line No.";
 

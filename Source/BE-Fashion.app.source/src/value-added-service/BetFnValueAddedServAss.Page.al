@@ -6,8 +6,6 @@ page 5594071 "BET FN Value Added Serv. Ass."
 {
     // version FN,VAS
 
-    // beterna FD 02.11.2021  - #16223 Value Added Services
-
     Caption = 'Value Added Services Assigned';
     PageType = List;
     SourceTable = "BET FN Value Added Serv. Ass.";

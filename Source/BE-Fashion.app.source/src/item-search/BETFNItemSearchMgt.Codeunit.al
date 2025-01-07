@@ -235,7 +235,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         then begin
             ColoursAssigned_LT.Reset();
             ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
-            ColoursAssigned_LT.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));  // BEDAV USC 16.10.15
+            ColoursAssigned_LT.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));
             if ColoursAssigned_LT.IsEmpty() then
                 Copy_L := false;
         end;

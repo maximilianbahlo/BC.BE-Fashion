@@ -4,14 +4,9 @@
 /// </summary>
 codeunit 5079456 "BET FN OUT PRICAT Mgt"
 {
-    // BEDAV BL 24.03.2016 : Steuerung "empf. VK-Preis Pflicht" bei Feld Prüfung
-    // BEDAV BL 15.04.2016 : CheckEDIInfoOn... Funktionen, GetSalesDocFrom... Funktionen
-    // BEDAV BL 02.01.2017 : Fkt. CheckCreateOUTPRICATOnOrderType angepasst (#793)
     //                       "Consignment" über "Umlagerungsdebitor" statt über Artikel füllen (#747)
     //                       "Colour Description" mit CopyStr zuschneiden (#747)
     //                       Filter für SalesHeaderArchive/SalesLineArchive ergänzt (#804)
-    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
-    // beterna BL 31.07.2018 : CreatePRICATFromArchSalesOrder - Korrektur Variablenverwendung
 
 
     trigger OnRun()
@@ -111,7 +106,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
                 // Datei Kopfsatz
                 IsHandled := false;
-                OnExportGlobalTempRecToFileBeforeHeaderData(TempOUTPRICATHeaderTemp_GTT,ExportFileList,IsHandled);
+                OnExportGlobalTempRecToFileBeforeHeaderData(TempOUTPRICATHeaderTemp_GTT, ExportFileList, IsHandled);
                 if not IsHandled then begin
                     RecRef_LTR.GetTable(TempOUTPRICATHeaderTemp_GTT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTPRICATHeaderTemp_GTT); //statt: OUTPRICATHeaderTemp_GT.FieldNo("ID Sender");
@@ -121,7 +116,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
                 // Positionsdaten
                 IsHandled := false;
-                OnExportGlobalTempRecToFileBeforePositionData(TempOUTPRICATHeaderTemp_GTT,ExportFileList,IsHandled);
+                OnExportGlobalTempRecToFileBeforePositionData(TempOUTPRICATHeaderTemp_GTT, ExportFileList, IsHandled);
                 if not IsHandled then begin
                     OUTPRICATLine_LT.Reset();
                     OUTPRICATLine_LT.SetRange("Document No.", TempOUTPRICATHeaderTemp_GTT."No.");
@@ -220,7 +215,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
         ErrorText_L: Text;
     begin
-        //BEDAV BL 08.03.2016
 
         //Überprüfung des Export Eintrags, ob alle Daten vorhanden sind, die zum Erstellen eines OUT PRICATS benötigt werden
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -263,7 +257,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
         ErrorText_L: Text;
     begin
-        //BEDAV BL 15.04.2016
 
         GetSalesDocFromPstdWhseShipment(PostedWhseShipmentHeader_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
@@ -302,7 +295,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
         ErrorText_L: Text;
     begin
-        //BEDAV BL 15.04.2016
 
         GetSalesDocFromSalesShipment(SalesShipmentHeader_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
@@ -341,7 +333,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
         ErrorText_L: Text;
     begin
-        //BEDAV BL 15.04.2016
 
         GetSalesDocFromArchSalesOrder(SalesHeaderArchive_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
@@ -468,7 +459,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         //EAN
         IsHandled := false;
-        OnCheckEDIInfoInSalesLineBeforeCheckEAN(SalesLine_PT,EAN_LT,IsHandled);
+        OnCheckEDIInfoInSalesLineBeforeCheckEAN(SalesLine_PT, EAN_LT, IsHandled);
         if not IsHandled then
             if not EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -534,14 +525,12 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Empf. VK-Preis
-        //BEDAV BL 24.03.2016 ...
         if EDIPartner_LT."Sugg. Retail Price Mandatory" and (SalesLine_PT."BET FN Suggested Retail Price" = 0) and (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Quote) then begin
             EDIExportHandler_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
         end;
-        // ... BEDAV BL 24.03.2016
 
         //Währung, codiert (VK)
         if EDIMgt_PC.GetEDICurrency(SalesLine_PT."Currency Code") = '' then begin
@@ -605,7 +594,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     var
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         SalesLine_LT: Record "Sales Line";
-        LineNo_L: Integer;        
+        LineNo_L: Integer;
     begin
         CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, SalesHeader_PT, EDIExportHandler_PT);
         LineNo_L := 1;
@@ -621,7 +610,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, LineNo_L, SalesLine_LT);
                 LineNo_L += 1;
             until SalesLine_LT.Next() = 0;
-            OnCreatePRICATFromSalesQuoteOrOrderAfterCreatePRICATLineFromSalesLine(OUTPRICATHeader_LT,SalesHeader_PT);
+            OnCreatePRICATFromSalesQuoteOrOrderAfterCreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, SalesHeader_PT);
         end;
     end;
 
@@ -637,11 +626,11 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, TempSalesHeader_LTT, EDIExportHandler_PT);
 
         LineNo_L := 1;
-        if TempSalesLine_LTT.FindSet() then // beterna BL 31.07.2018 statt: SalesLineArchive_LT
+        if TempSalesLine_LTT.FindSet() then
             repeat
                 CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, LineNo_L, TempSalesLine_LTT);
                 LineNo_L += 1;
-            until TempSalesLine_LTT.Next() = 0; // beterna BL 31.07.2018 statt: SalesLineArchive_LT
+            until TempSalesLine_LTT.Next() = 0;
     end;
 
     procedure CreatePRICATFromPostedWhseShip(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
@@ -767,7 +756,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         Item_LT.Get(SalesLine_PT."No.");
         ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour");
         IsHandled := false;
-        OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT,EAN_LT,IsHandled);
+        OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT, EAN_LT, IsHandled);
         if not IsHandled then
             EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
         Season_LT.Get(SalesLine_PT."BET FN Season");
@@ -805,7 +794,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                                                                   SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTPRICATLine_LT."Customer Item No."));
         OUTPRICATLine_LT."Size 1" := SalesLine_PT."BET FN Size Run";
         OUTPRICATLine_LT."Size 2" := SalesLine_PT."BET FN Size";
-        OUTPRICATLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTPRICATLine_LT."Colour Description")); //BEDAV BL 02.01.2017 statt: ColoursAssigned_LT."Colour Description";
+        OUTPRICATLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTPRICATLine_LT."Colour Description"));
         OUTPRICATLine_LT."Form-/Model Code" := '';
         OUTPRICATLine_LT."Tariff No." := CopyStr(Item_LT."Tariff No.", 1, MaxStrLen(OUTPRICATLine_LT."Tariff No."));
         OUTPRICATLine_LT."Serial No." := '';
@@ -858,10 +847,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         OUTPRICATLine_LT."Area Item" := EDIMgt_LC.ConvertInternalBoolean(SalesZone_LT.Get(Item_LT."BET FN Sales Zone") and (SalesZone_LT."Area Type" = SalesZone_LT."Area Type"::Area));
         OUTPRICATLine_LT.NOS := EDIMgt_LC.ConvertInternalBoolean(Item_LT."BET FN NOS");
-        ///BEDAV BL 02.01.2017...
         OUTPRICATLine_LT.Consignment := EDIMgt_LC.ConvertInternalBoolean(Customer_LT."BET FN Transfer Customer");
         //statt: OUTPRICATLine_LT.Consignment := EDIMgt_LC.ConvertInternalBoolean(Item_LT."Purchase Type" = Item_LT."Purchase Type"::"Consigned Goods");
-        //...BEDAV BL 02.01.2017
         OUTPRICATLine_LT."Private Brand" := EDIMgt_LC.ConvertInternalBoolean(Brands_LT.Get(Item_LT."BET FN Brand") and Brands_LT."Own Brand");
 
         OUTPRICATLine_LT.Present := '';
@@ -930,18 +917,16 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     FieldRefNo_L := RecRef_P.Field(PostedWhseShipmentHeader_LT.FieldNo("No."));
                     if PostedWhseShipmentHeader_LT.Get(FieldRefNo_L.Value()) then
                         if PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line" then begin
-                            //BEDAV BL 02.01.2017...
                             if SalesHeader_LT.Get(PostedWhseShipmentHeader_LT."BET FN Source Subtype", PostedWhseShipmentHeader_LT."BET FN Source No") then begin
                                 TempSalesHeader_LTT.TransferFields(SalesHeader_LT);
                                 TempSalesHeader_LTT.Insert();
                             end else begin
                                 //statt: if not TempSalesHeader_LTT.Get(PostedWhseShipmentHeader_LT."Source Subtype",PostedWhseShipmentHeader_LT."Source No.") then begin
-                                //...BEDAV BL 02.01.2017
                                 SalesHeaderArchive_LT.Reset();
                                 SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
                                 SalesHeaderArchive_LT.SetRange("No.", PostedWhseShipmentHeader_LT."BET FN Source No");
                                 SalesHeaderArchive_LT.SetRange("Document Type", PostedWhseShipmentHeader_LT."BET FN Source Subtype");
-                                SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                                SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
                                 if SalesHeaderArchive_LT.FindLast() then begin
                                     TempSalesHeader_LTT.TransferFields(SalesHeaderArchive_LT);
                                     TempSalesHeader_LTT.Insert();
@@ -949,7 +934,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             end;
 
                             EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(TempSalesHeader_LTT."Sell-to Customer No.", 0);
-                            //BEDAV BL 02.01.2017 statt: "Order Type"::Purchase
                             if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, TempSalesHeader_LTT."BET FN Order Type Variable")) and
                                (EDIPartnerOrderTypes_LT."Create OUT PRICAT" = EDIPartnerOrderTypes_LT."Create OUT PRICAT"::"Whse. Shipment Post")
                             then
@@ -984,7 +968,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         SalesLine_LT: Record "Sales Line";
         SalesLineArchive_LT: Record "Sales Line Archive";
     begin
-        //BEDAV BL 15.04.2016
 
         Clear(SalesLineTemp_PTT);
         Clear(SalesHeaderTemp_PTT);
@@ -995,7 +978,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
             SalesHeaderArchive_LT.SetRange("Document Type", PostedWhseShipmentHeader_PT."BET FN Source Subtype");
             SalesHeaderArchive_LT.SetRange("No.", PostedWhseShipmentHeader_PT."BET FN Source No");
-            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
             SalesHeaderArchive_LT.FindLast();
             SalesHeaderTemp_PTT.TransferFields(SalesHeaderArchive_LT);
         end;
@@ -1013,7 +996,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                         SalesLineArchive_LT.SetRange("Document No.", PostedWhseShipmentLine_LT."Source No.");
                         SalesLineArchive_LT.SetRange("Document Type", PostedWhseShipmentLine_LT."Source Subtype");
                         SalesLineArchive_LT.SetRange("Line No.", PostedWhseShipmentLine_LT."Source Line No.");
-                        SalesLineArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                        SalesLineArchive_LT.SetRange("BET FN Last Archived Version", true);
                         SalesLineArchive_LT.FindLast();
                         SalesLineTemp_PTT.TransferFields(SalesLineArchive_LT);
                     end;
@@ -1026,7 +1009,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     var
         SalesLineArchive_LT: Record "Sales Line Archive";
     begin
-        //BEDAV BL 15.04.2016
 
         SalesHeaderTemp_PTT.TransferFields(SalesHeaderArchive_PT);
         SalesHeaderTemp_PTT.Insert();
@@ -1052,7 +1034,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         SalesLineArchive_LT: Record "Sales Line Archive";
         SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
-        //BEDAV BL 15.04.2016
 
         Clear(SalesLineTemp_PTT);
         Clear(SalesHeaderTemp_PTT);
@@ -1063,7 +1044,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
             SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
             SalesHeaderArchive_LT.SetRange("No.", SalesShipmentHeader_PT."Order No.");
-            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
             SalesHeaderArchive_LT.FindLast();
             SalesHeaderTemp_PTT.TransferFields(SalesHeaderArchive_LT);
         end;
@@ -1081,7 +1062,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     SalesLineArchive_LT.SetRange("Document No.", SalesShipmentLine_LT."Order No.");
                     SalesLineArchive_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     SalesLineArchive_LT.SetRange("Line No.", SalesShipmentLine_LT."Order Line No.");
-                    SalesLineArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                    SalesLineArchive_LT.SetRange("BET FN Last Archived Version", true);
                     SalesLineArchive_LT.FindLast();
                     SalesLineTemp_PTT.TransferFields(SalesLineArchive_LT);
                 end;
@@ -1118,6 +1099,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt");
     begin
     end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckEDIInfoInSalesHeader2(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesHeader: Record "Sales Header"; var EDIMgt: Codeunit "BET FN EDI Mgt"; EDIPartner: Record "BET FN EDI Partner"; EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; OUTPRICATHeader: Record "BET FN OUT PRICAT Header")
     begin

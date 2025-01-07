@@ -34,10 +34,8 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        // BEDAV BL 17.05.2016
                         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, Rec."No.",
                                         EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
-                        // ... BEDAV BL 17.05.2016
                     end;
                 }
                 action("BET FN Mailing Entries")
@@ -84,7 +82,6 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 var
                     EMailDocumentMgt_LC: Codeunit "BET FN Email Document Mgt";
                 begin
-                    // Fashion BEDAV SF 23.03.16..
                     Clear(EMailDocumentMgt_LC);
                     EMailDocumentMgt_LC.CreateAndSendEmailDocumentEntryFromDocument(Database::"Sales Cr.Memo Header", Rec.SystemId);
                 end;

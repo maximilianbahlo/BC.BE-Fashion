@@ -4,8 +4,6 @@
 /// </summary>
 page 5232603 "BET FN Logistician Role Center"
 {
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     Caption = 'Logistician Role Center';
     PageType = RoleCenter;

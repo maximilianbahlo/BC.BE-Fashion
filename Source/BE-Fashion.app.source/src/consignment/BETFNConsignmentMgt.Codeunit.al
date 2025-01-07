@@ -5,9 +5,6 @@
 codeunit 5407705 "BET FN Consignment Mgt"
 {
     // !!!!! KOMPLETE CODEUNIT IST [consignment] !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    // beterna CLI 17.10.2018 - #1223 Fkt. CheckVendorConsignmentVendor -> hartes GET auf KReditor entfernt
-    // beterna SKe 08.04.2019 - SetProcessedOnEDIExportEntry() (EPIC #12679).
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     Permissions = tabledata "Item Ledger Entry" = rm,
                   tabledata "Sales Shipment Header" = rm,
@@ -435,7 +432,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
         ItemLedgEntries_LT: Record "Item Ledger Entry";
     begin
-        // beterna KWE 06.08.2019
         // Reset consignment invoice entries
         // Orig: TAB38 Purchase Header
         if not ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (PurchaseHeader_PT."BET FN Purchase Type" = PurchaseHeader_PT."BET FN Purchase Type"::"Consigned Goods")) then
@@ -470,7 +466,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
         ItemLedgEntries_LT: Record "Item Ledger Entry";
     begin
-        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         // Reset consignment entries
         if not ((PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."BET FN Purchase Type" = PurchaseLine_PT."BET FN Purchase Type"::"Consigned Goods")) then
             exit;
@@ -509,14 +504,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ErrorText_L: Text;
     begin
         // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
-        // beterna CLI 17.10.2018...
         // Vendor_LT.Get(VendorNo_P);
         if not Vendor_LT.Get(VendorNo_P) then
             if ThrowError_P then
                 Error(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P)
             else
                 exit(false);
-        // ...beterna CLI 17.10.2018
         if not (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
             if ThrowError_P then begin
                 ErrorText_L := StrSubstNo(VendorTxt, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption("BET FN Retail Consignment Type"),
@@ -1682,7 +1675,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
     begin
-        // beterna SKe 08.04.2019
         // EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung
         if (PurchRcptLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry") then begin
             EDIExportEntry_LT.LockTable();

@@ -453,11 +453,10 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNKeepInStockQties.SetRange("Item No.", Item."No.");
         BETFNKeepInStockQties.DeleteAll();
         // Fashion PDM...
-        // [fashion-documents] ...
+        // [fashion-documents]
         RecordRef.GetTable(Item);
         BETFNFashionDocumentMgt.SetCalledFromItemDelete(true);
         BETFNFashionDocumentMgt.RemoveDocumentsEx(RecordRef, false);
-        // ...[fashion-documents]
         BETFNCalculationHeader.Reset();
         BETFNCalculationHeader.SetCurrentKey("Item No.");
         BETFNCalculationHeader.SetRange("Item No.", Item."No.");
@@ -478,11 +477,8 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNAdmeasProdDvlpmt.Reset();
         BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item."No.");
         BETFNAdmeasProdDvlpmt.DeleteAll();
-        // ...Fashion PDM
-        // Fashion TB...
         RecordRef.GetTable(Item);
         BETFNAdvancedTextMgt.TraceRecordDelete(RecordRef);
-        // ...Fashion TB
         BETFNSeasonColour.Reset();
         BETFNSeasonColour.SetRange("Item No.", Item."No.");
         BETFNWashingLabelsAssigned.Reset();

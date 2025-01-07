@@ -4,8 +4,6 @@
 /// </summary>
 table 5138662 "BET FN Prod BOM Colour Mtx"
 {
-    // BEDAV LT 24.03.15 Field 12
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Production BOM Colour Matrix';
     DataClassification = CustomerContent;

@@ -4,16 +4,7 @@
 /// </summary>
 page 5079373 "BET FN Purch Line Matrix Lot"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV THK 29.12.15 - EK-Kopf übergeben
     //                    - Fkt. "Neue Zeile" überarbeitet
-    // BEDAV THK 30.12.15 - Kred.-Farben in Farbpuffer befüllen
-    // BEDAV THK 22.01.16 - Artikelnr. + Beschreibung sichtbar
-    // BEDAV CLI 02.02.16 - PageActions 5079201, 5079202, 5079203, 5079205, 5079206 ersetzen Fkt. "Neue Zeile"
-    // BEDAV CLI 09.03.16 - OnOpenPage-Trigger erweitert
-    // BEDAV SF 18.03.16 neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt
-    // beterna CLI 30.06.17 - auskommentierten Code vom 02.02.16 aus OnOpenPage-Trigger gelöscht
-    // beterna ROP 27.06.18 - #1141, Field 21..Field 40
 
     Caption = 'Purch. Line Matrix Lot';
     DeleteAllowed = false;
@@ -995,11 +986,8 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     begin
         SetFieldsEditable();
         CheckIfLineTypeBold(Rec);
-
-        //FN ROP 03.07.18...
         SizeRunHide_G := not (Rec."Line Type" in [Rec."Line Type"::Quantity, Rec."Line Type"::"Quantity to Receive", Rec."Line Type"::"Quantity Lot Base", Rec."Line Type"::"Reference Size"]);
         //statt:SizeRunHide_G := not ("Line Type" IN["Line Type"::Quantity,"Line Type"::"Quantity to Receive","Line Type"::"Quantity Lot Base"]);
-        // ...FN ROP 03.07.18
 
         Description2StyleExpr_G := Rec."Line Type" = Rec."Line Type"::Space;
         LotCountEditable_G := (Rec."Lot Code" <> '') and (Rec."Line Type" = Rec."Line Type"::Quantity);
@@ -1008,10 +996,8 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
     trigger OnClosePage()
     begin
-        //BEDAV SF 18.03.16...
         if not DisbandMatrixFromActionMenue_G then
             DisbandMatrix(true);
-        //...BEDAV SF 18.03.16
     end;
 
     trigger OnInit()
@@ -1036,8 +1022,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field18Visible_G := true;
         Field19Visible_G := true;
         Field20Visible_G := true;
-
-        //FN ROP 27.06.18...
         Field21Visible_G := true;
         Field22Visible_G := true;
         Field23Visible_G := true;
@@ -1058,7 +1042,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field38Visible_G := true;
         Field39Visible_G := true;
         Field40Visible_G := true;
-        // ...FN ROP 27.06.18
 
         QuantityTotalVisible_G := true;
         Field1Editable_G := true;
@@ -1081,8 +1064,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field18Editable_G := true;
         Field19Editable_G := true;
         Field20Editable_G := true;
-
-        //FN ROP 27.06.18...
         Field21Editable_G := true;
         Field22Editable_G := true;
         Field23Editable_G := true;

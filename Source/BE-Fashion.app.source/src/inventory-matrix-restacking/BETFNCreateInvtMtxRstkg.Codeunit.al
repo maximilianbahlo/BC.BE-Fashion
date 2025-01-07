@@ -251,7 +251,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                     Matrix_LFR.Value(ItemVariant_LT.Code);
                 end;
                 i_L += 1;
-            until (SizesAssigned_LT.Next() = 0) or (i_L = InventoryMatrix_PT.FieldNo("Field 20"));   //beterna MTH 15.02.17  OR (i_L = 20)
+            until (SizesAssigned_LT.Next() = 0) or (i_L = InventoryMatrix_PT.FieldNo("Field 20"));
 
         while i_L <= InventoryMatrix_PT.FieldNo("Field 20") do begin
             Matrix_LFR := Matrix_LRR.Field(i_L);
@@ -268,7 +268,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         ItemLedgerEntry_LT.Reset();
         ItemLedgerEntry_LT.SetCurrentKey("Item No.");
         ItemLedgerEntry_LT.SetRange("Item No.", Item_PT."No.");
-        ItemLedgerEntry_LT.SetFilter("BET FN Size Run", Item_PT.GetFilter("BET FN Size Run Filter")); //BEDAV LOS 31.03.10 SetRange -> SetFilter
+        ItemLedgerEntry_LT.SetFilter("BET FN Size Run", Item_PT.GetFilter("BET FN Size Run Filter"));
         ItemLedgerEntry_LT.SetRange("BET FN Colour", Item_PT.GetFilter("BET FN Colour Filter"));
         ItemLedgerEntry_LT.SetRange(Open, true);
         ItemLedgerEntry_LT.SetRange(Positive, true);
@@ -298,7 +298,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         Value_L: Code[20];
     begin
         //RM 07.09.07 von CU 5079330 hierher kompiert und angepasst
-        //01 BEDAV FL 09.05.2007 BEGIN...
         InventoryMatrix_LT := InventoryMatrix_RP;
         Clear(RecordRef_L);
         InventoryMatrix_RP.SetFilter(InventoryMatrix_RP."Line Type", '<>%1', InventoryMatrix_RP."Line Type"::Size);
@@ -315,8 +314,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
 
         InventoryMatrix_RP := InventoryMatrix_LT;
         exit(false);
-
-        //...BEDAV ENDE
     end;
 }
 

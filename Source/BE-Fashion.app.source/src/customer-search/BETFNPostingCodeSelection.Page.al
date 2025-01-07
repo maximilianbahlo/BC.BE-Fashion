@@ -4,8 +4,6 @@
 /// </summary>
 page 5079301 "BET FN Posting Code Selection"
 {
-    // BEDAV CLI 17.12.15 Fkt. GetSelectionFilterPostCode_FN, GetSelectionFilterCity_FN eingefügt
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilterPostCode_FN" und"GetSelectionFilterCity_FN" geändert (COD46 -> COD5079425)
 
     ApplicationArea = Basic, Suite;
     Caption = 'Post Code Selection';
@@ -63,7 +61,6 @@ page 5079301 "BET FN Posting Code Selection"
         PostCode_LT: Record "Post Code";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BE-terna Fashion BEDAV CLI 17.12.15
         CurrPage.SetSelectionFilter(PostCode_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
     end;
@@ -73,7 +70,6 @@ page 5079301 "BET FN Posting Code Selection"
         PostCode_LT: Record "Post Code";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BE-terna Fashion BEDAV CLI 17.12.15
         CurrPage.SetSelectionFilter(PostCode_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForCity_FN(PostCode_LT));
     end;

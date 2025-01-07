@@ -4,7 +4,6 @@
 /// </summary>
 page 5407629 "BET FN EDI Item Category Con"
 {
-    // beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 gelöscht
 
     ApplicationArea = All;
     Caption = 'EDI Item Category Conversion';

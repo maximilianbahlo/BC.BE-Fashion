@@ -4,9 +4,6 @@
 /// </summary>
 table 5232580 "BET FN Fashion Cue"
 {
-    // BEDAV USC 06.05.2013 EDI FlowFields entfernt, es existiert eine separate Tabelle für diese
-    // BEDAV SF 22.04.15 new field 2100
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     Caption = 'Fashion Cue';
     DataClassification = CustomerContent;

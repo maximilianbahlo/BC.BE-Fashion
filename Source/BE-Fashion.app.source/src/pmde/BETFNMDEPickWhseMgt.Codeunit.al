@@ -824,7 +824,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                         exit;
 
                     BETFNGeneralScanMgt.ScannEANToPackage(BETFNPackageHeader, TempBETFNMDEProcess.Barcode, WarehouseActivityLine."Qty. to Handle");
-                    //...
                 end;
         end;
     end;
@@ -940,7 +939,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     FillNextTextArray1[5] := '';
                 end;
         end;
-        //...Abweichgungen im Prozess
 
         TempBETFNMDEProcess."Next Scan Information 1" := StrSubstNo(NextText1,
                                                               FillNextTextArray1[1],

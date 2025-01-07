@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
 {
-    // beterna SKe 16.04.2019 - erstellt.
 
     Permissions = tabledata "Sales Shipment Header" = rm;
 
@@ -16,7 +15,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     /// <param name="IsHandled_P">Boolean.</param>
     procedure CancelGLAndResourceLines(var SalesShipmentLine_PT: Record "Sales Shipment Line"; var IsHandled_P: Boolean)
     begin
-        // beterna SKe 16.04.2019
         // Stornofunktion von Resourcen- und Sachkontozeilen in der VK-Lieferung. Funktionalität in Fashion bisher nicht funktionsfähig
     end;
 
@@ -28,7 +26,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     var
         TempSalesShptHeaderBuffer_LTT: Record "Sales Shipment Header" temporary;
     begin
-        // beterna SKe 16.04.2019
         // Setzt "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile
         // Ersetzt das Konzept über temp. Tabelle "SalesShptHeaderTemp_GTT" Fkt. ModifySalesShpmtHeaders_FN() in CU 5815.
         GetCanceledSalesShipHeaders(SalesShptLine_PT, TempSalesShptHeaderBuffer_LTT);
@@ -44,7 +41,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     var
         SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
-        // beterna SKe 16.04.2019
         // Verkaufslieferköpfe aus stornierten Verkaufslieferzeilen sammeln.
         SalesShipmentLine_LT.CopyFilters(SalesShipmentLine_PT);
         SalesShipmentLine_LT.SetRange(Correction, true); // wird bei Buchung in CU 5815 gefiltert/gesetzt
@@ -63,7 +59,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
         SalesShptHeader_LT: Record "Sales Shipment Header";
         SalesShptLine_LT: Record "Sales Shipment Line";
     begin
-        // beterna SKe 16.04.2019
         // "Shipped Not Invoiced" auf VK-Lieferkopf setzen. Übernommen aus CU 80.
         SalesShptHeader_PTT.Reset();
         if SalesShptHeader_PTT.FindSet() then
@@ -88,7 +83,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     /// <param name="SalesShipmentLine_PT">VAR Record "Sales Shipment Line".</param>
     procedure CheckSalesShptLine_FN(var SalesShipmentLine_PT: Record "Sales Shipment Line")
     begin
-        // beterna SKe 16.04.2019
         // Fashion Checks
         SalesShipmentLine_PT.TestField("BET FN Quantity In Invoice", 0);
     end;
@@ -103,10 +97,8 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     var
         Item_LT: Record Item;
     begin
-        // beterna SKe 16.04.2019
         // Fashion Felder auf Item Journal Line füllen
         ItemJournalLine_PT."Item Category Code" := SalesShipmentLine_PT."Item Category Code";
-        //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine_PT."BET FN Colour" := SalesShipmentLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Size Run" := SalesShipmentLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := SalesShipmentLine_PT."BET FN Size";
@@ -143,7 +135,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     /// <param name="OldSalesShipmentLine_PT">Record "Sales Shipment Line".</param>
     procedure FillFashionFieldsOnNewSalesShptLine(var NewSalesShipmentLine_PT: Record "Sales Shipment Line"; OldSalesShipmentLine_PT: Record "Sales Shipment Line")
     begin
-        // beterna SKe 16.04.2019
         // Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen
         NewSalesShipmentLine_PT."BET FN Amount LCY" := -OldSalesShipmentLine_PT."BET FN Amount LCY";
         NewSalesShipmentLine_PT."BET FN Amount" := -OldSalesShipmentLine_PT."BET FN Amount";

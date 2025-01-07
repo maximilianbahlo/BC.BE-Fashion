@@ -4,8 +4,6 @@
 /// </summary>
 table 5138634 "BET FN Planning Entry (DWH)"
 {
-    // BEDAV LINK 110330 : 3 separate Felder für Speicherung des Anfangsbestandes
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Planning Entry (DWH)';
     DrillDownPageId = "BET FN Planning Entries DWH";

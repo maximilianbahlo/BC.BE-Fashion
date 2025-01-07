@@ -471,10 +471,8 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                    (ShipToAddress_LT."BET FN Src Shp To Addr Cust No" <> Customer_PT."BET FN Head Establishment No") and
                    (ShipToAddress_LT."BET FN Src Shp To Addr Cust No" <> Customer_PT."BET FN Organization Unit No")
                 then begin
-                    // beterna SFI 10.08.18 ...
                     ShipToAddress_LT."BET FN Source Ship To Code" := '';
                     ShipToAddress_LT."BET FN Src Shp To Addr Cust No" := '';
-                    // ... beterna SFI 10.08.18
                     ShipToAddress_LT.Delete(true);
                 end;
             until ShipToAddress_LT.Next() = 0;

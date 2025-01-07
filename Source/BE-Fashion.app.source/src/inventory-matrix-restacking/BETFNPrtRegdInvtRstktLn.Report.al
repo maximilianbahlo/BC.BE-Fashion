@@ -4,8 +4,6 @@
 /// </summary>
 report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
 {
-    // beterna CLI 03.11.17 Objekt aus Schortmann-DB übernommen und angepasst
-    // beterna CLI 27.03.18 benutzerdefinierter Code im RDLC angepasst
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;

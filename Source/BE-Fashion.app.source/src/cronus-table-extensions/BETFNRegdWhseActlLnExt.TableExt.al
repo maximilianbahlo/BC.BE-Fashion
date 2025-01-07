@@ -6,8 +6,6 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
 {
     // Fashion WHS
     // 
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     fields
     {

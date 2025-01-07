@@ -4,12 +4,9 @@
 /// </summary>
 codeunit 5079471 "BET FN Delete EDI Data Archive"
 {
-    // BEDAV FL 09.02.17 - Objekt NEU
-    // beterna BL 16.03.2017 - OnRun Trigger, INORDERSArchive_DeleteOldData (#857)
 
     trigger OnRun()
     begin
-        //beterna BL 16.03.2017 ...
         INPRICATArchive_DeleteOldData();
         INORDRSPArchive_DeleteOldData();
         INDESADVArchive_DeleteOldData();
@@ -20,7 +17,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         INORDERSArchive_DeleteOldData();
 
         EDIErrorCodesArchive_DeleteOldData();
-        //... beterna BL 16.03.2017
     end;
 
     procedure EDIErrorCodesArchive_DeleteOldData()
@@ -336,7 +332,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         i: Integer;
         DeleteDataTxt: Label 'Table %1 - delete data', Comment = '%1';
     begin
-        // beterna BL 16.03.2017 ...
         DeleteDate_L := EDISetup_LT.CalcDateArchiv_INORDERS();
         if DeleteDate_L >= Today() then
             exit;
@@ -363,7 +358,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
 
         Commit();
-        // ... beterna BL 16.03.2017
     end;
 
     local procedure GetCounter(): Integer

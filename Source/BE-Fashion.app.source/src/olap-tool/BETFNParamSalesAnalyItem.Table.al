@@ -4,7 +4,6 @@
 /// </summary>
 table 5407612 "BET FN Param Sales Analy Item"
 {
-    // BEDAV CLI 18.08.15 Felder 20, 21 hinzugefügt
 
     Caption = 'Parameter Sales Analysis Item';
     DataClassification = CustomerContent;

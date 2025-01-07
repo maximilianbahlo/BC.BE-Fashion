@@ -4,9 +4,6 @@
 /// </summary>
 page 5079243 "BET FN Division"
 {
-    // BEDAV USC 22.07.14 - Fktn. GetSelectionFilter, SetSelection
-    // BEDAV DAN 01.03.17 #885 - Funktion zum Aufruf der Baumansicht
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     Caption = 'Division';
@@ -172,10 +169,8 @@ page 5079243 "BET FN Division"
         Division_LT: Record "BET FN Division";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV USC 22.07.14..
         CurrPage.SetSelectionFilter(Division_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForDivision_FN(Division_LT));
-        // ..BEDAV USC 22.07.14
     end;
 
     /// <summary>
@@ -184,7 +179,6 @@ page 5079243 "BET FN Division"
     /// <param name="Division_PT">VAR Record "BET FN Division".</param>
     procedure SetSelection(var Division_PT: Record "BET FN Division")
     begin
-        // BEDAV USC 22.07.14
         CurrPage.SetSelectionFilter(Division_PT);
     end;
 

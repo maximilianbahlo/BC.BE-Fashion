@@ -7,46 +7,18 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
     // EDI, FK, [intercompany], KBS, [commission], WHS
     // 
-    // BEDAV SF 17.04.15 PostMarkedDocuments (Für Rechnung und Gutschriften im Stapel)
-    // BEDAV SF 22.04.15 new fkt. ErrorIfSalesLinesExist + Anp. Validate "Order Type (variable)"
-    // BEDAV LT 27.04.15 Field 5079493
-    // BEDAV USC 29.04.15 DIM vom Lagerort
-    // BEDAV SF 04.05.15 new fkt. IsReorder
-    // BEDAV USC 24.07.15 neue Fkt. SetIsCalledFromSalesPrice_FN (Fehler ID 446)
-    // BEDAV LT 25.08.15 Caption Field 5407541
-    // BEDAV USC 26.10.15 Anpssung an neues Farbdatenmodell
-    // BEDAV FL 23.02.16 Fkt. CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN, Verw. in C80
-    // BEDAV SF 26.02.16 new fields 5407699..5407700 Frachtkosten
-    // BEDAV TK 08.03.16 neuer Index "Status,Shipment Date,Responsibility Center"
-    // BEDAV SF 15.03.16 5407680 Vorauszahlung   , Feld Compress Prepayment --> initValue von true auf False
-    // BEDAV FL 04.04.16 Shipping Agent /-service vom Lagerort bei Reklamationen / Gutschriften für Label Druck
-    // BEDAV CZ 24.05.16 EDI Felder 5079440..5079446 entfernt
-    // BEDAV BL 26.05.2016 Feld 5079442 "PRICAT Catalog" wieder eingefügt
-    // BEDAV DAN 17.10.16 #679 Beachten Serviceartikel für Anpassung BEDAV FL 23.02.16
-    // BEDAV FD 26.01.17 Field 5407705 Customer Block Reason Code und Vererbung aus Sell-To und Bill-To Customer
     //                   Field 5407706 Customer Block Reason Description
-    // Fashion BEDAV TJ 13.02.17 new field 5232604 / Anp. Fkt. CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN
-    // beterna YB 04.09.17 "Ship-to Country/Region Code" wird befüllt vom Customer
-    // beterna DAN 28.09.17 #1011 Anpassung Identnummern in GetLastScanInformation_FN
-    // beterna MTH 08.03.18 - Anp. RecreateSalesLines -> Provisionszeilen
     //                      - Zurücksetzen Abrechnungbeleg als Event
-    // beterna SFI 06.07.18 Lieferadressen immer Aktualisieren, nicht an Bedingungen knüpfen
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Caption von Lieferantenkondition auf Kundenkondition geändert
     //                          Diescount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
-    // beterna KWE 26.07.2019 - Fkt. "CalculateReduce_FN", "SetNoStyle_FN", "SetShipDateStyle_FN",
     //                          "GetLastScanInformation_FN", "InsertSalesLineFromItemNo2_FN",
     //                          "PostMarkedDocuments_FN", "IsReorder_FN", "CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN",
     //                          "UpdatePmtDiscDate_FN", "ErrorIfSalesLinesExist_FN" in COD5079400 ausgelagert
-    // beterna CLI 12.08.2019 - Merge BC140RTM auf BC140CU2
-    // beterna KWE 20.08.2019 - OnDelete() in COD5407803 ausgelagert
     //                        - Promised Delivery Date - OnValidate(), Ship-to Country/Region Code - OnValidate(),
     //                          Document Date - OnValidate(), Shipment Method Code - OnValidate(), Order Date - OnValidate(),
     //                          Ship-to Code - OnValidate(), Due Date - OnValidate(), Shipment Date - OnValidate(),
     //                          Payment Terms Code - OnValidate() in COD5407803 ausgelagert
     //                        - Events "OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN"
     //                                 "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" angelegt
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
     fields
     {
@@ -119,7 +91,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                     if not "BET FN Transfer Customer" then
                         Validate("BET FN Transfer Cust Loc Code", '');
 
-                InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(Rec, SalesLine_LT, 0); //Fashion BEDAV TJ 15.02.17
+                InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(Rec, SalesLine_LT, 0);
             end;
         }
         field(5079246; "BET FN Transfer Cust Loc Code"; Code[10])
@@ -136,7 +108,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 if CurrFieldNo = FieldNo("BET FN Transfer Cust Loc Code") then
                     Validate("BET FN Transfer Customer", "BET FN Transfer Cust Loc Code" <> '');
 
-                InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(Rec, SalesLine_LT, 0); //Fashion BEDAV TJ 15.02.17
+                InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(Rec, SalesLine_LT, 0);
             end;
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
@@ -166,9 +138,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                     Validate("Sell-to Customer No.");
                 end else
                     if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Customer, "Sell-to Customer No.", "BET FN Supplier Condition") then begin
-                        if SupplierCondition_LT."Payment Terms Code" <> '' then   // BEDAV USC 17.07.14
+                        if SupplierCondition_LT."Payment Terms Code" <> '' then
                             Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
-                        if SupplierCondition_LT."Valuta Days" <> 0 then   // BEDAV USC 17.07.14
+                        if SupplierCondition_LT."Valuta Days" <> 0 then
                             Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
                         if SupplierCondition_LT."Fixed Due Date" <> 0D then
                             Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
@@ -368,7 +340,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                 OrderTypeRequiresInventoryCheckErr: Label 'The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.', Comment = '%1';
             begin
-                // BEDAV SF 22.04.15...
                 if xRec."BET FN Order Type Variable" <> "BET FN Order Type Variable" then
                     if "BET FN Order Type Variable" <> '' then begin
                         OrderType_LT.Get(OrderType_LT.Type::Sale, "BET FN Order Type Variable");
@@ -376,7 +347,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                             SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
                     end else
                         SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
-                // ...BEDAV SF 22.04.15
 
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Type Variable"), 1, 100), false);
             end;

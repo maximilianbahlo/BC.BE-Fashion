@@ -4,7 +4,6 @@
 /// </summary>
 table 5079444 "BET FN EDI Size Conversion"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'EDI Size Conversion';
     DrillDownPageId = "BET FN EDI Size Conversion";

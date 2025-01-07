@@ -163,7 +163,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo(Quantity));

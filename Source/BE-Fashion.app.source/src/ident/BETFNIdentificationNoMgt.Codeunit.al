@@ -844,7 +844,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
         else
             IdentCard_PT."Label Price (LCY)" := PurchaseLine_PT."BET FN Label Price LCY";
         IdentCard_PT."Item Category Code" := PurchaseLine_PT."Item Category Code";
-        //IdentCard_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         IdentCard_PT."Label Type" := PurchaseLine_PT."BET FN Label Type";
         IdentCard_PT."Ident Numbers Type" := PurchaseLine_PT."BET FN Identification Nos Type";
         IdentCard_PT.Season := PurchaseLine_PT."BET FN Season";
@@ -894,7 +893,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
         else
             IdentCard_PT."Label Price (LCY)" := ItemJournalLine_PT."BET FN Label Price LCY";
         IdentCard_PT."Item Category Code" := ItemJournalLine_PT."Item Category Code";
-        //IdentCard_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         IdentCard_PT."Label Type" := ItemJournalLine_PT."BET FN Label Type";
         IdentCard_PT."Ident Numbers Type" := ItemJournalLine_PT."BET FN Identification Nos Type";
         IdentCard_PT.Season := ItemJournalLine_PT."BET FN Season";
@@ -979,12 +977,11 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     if not ReservationEntry_LT.IsEmpty() then begin
                         ReservationEntry_LT.CalcSums(Quantity);
                         QtyAssigned_L := ReservationEntry_LT.Quantity;
-                        ReservationEntry_LT.FindFirst();    //beterna MTH 28.11.17
+                        ReservationEntry_LT.FindFirst();
                     end;
                     if WarehouseReceiptLine_LT."Qty. to Receive" > QtyAssigned_L then begin
                         QtyToAssign_L := WarehouseReceiptLine_LT."Qty. to Receive" - QtyAssigned_L;
                         PurchaseLine_LT.Get(WarehouseReceiptLine_LT."Source Subtype", WarehouseReceiptLine_LT."Source No.", WarehouseReceiptLine_LT."Source Line No.");
-                        //beterna MTH 28.11.17...
                         if PurchaseLine_LT."BET FN Identification Nos Type" = PurchaseLine_LT."BET FN Identification Nos Type"::"Group Ident" then begin
                             if QtyAssigned_L <> 0 then begin
                                 IdentCard_LT.Get(ReservationEntry_LT."Lot No.");
@@ -992,7 +989,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
                             end else
                                 CreateIdentNoForPurchLine(PurchaseLine_LT, QtyToAssign_L);
                         end else
-                            //...beterna MTH 28.11.17
                             CreateIdentNoForPurchLine(PurchaseLine_LT, QtyToAssign_L);
                     end;
                 end;
@@ -1015,7 +1011,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-        PurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);   //beterna SM MTH 17.01.18
+        PurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         if PurchaseLine_LT.FindSet(false) then
             repeat
                 Item_LT.Get(PurchaseLine_LT."No.");
@@ -1031,11 +1027,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     if not ReservationEntry_LT.IsEmpty() then begin
                         ReservationEntry_LT.CalcSums(Quantity);
                         QtyAssigned_L := ReservationEntry_LT.Quantity;
-                        ReservationEntry_LT.FindFirst();    //beterna MTH 28.11.17
+                        ReservationEntry_LT.FindFirst();
                     end;
                     if PurchaseLine_LT.Quantity > QtyAssigned_L then begin
                         QtyToAssign_L := PurchaseLine_LT.Quantity - QtyAssigned_L;
-                        //beterna MTH 28.11.17...
                         if PurchaseLine_LT."BET FN Identification Nos Type" = PurchaseLine_LT."BET FN Identification Nos Type"::"Group Ident" then begin
                             if QtyAssigned_L <> 0 then begin
                                 IdentCard_LT.Get(ReservationEntry_LT."Lot No.");
@@ -1043,7 +1038,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
                             end else
                                 CreateIdentNoForPurchLine(PurchaseLine_LT, QtyToAssign_L);
                         end else
-                            //...beterna MTH 28.11.17
                             CreateIdentNoForPurchLine(PurchaseLine_LT, QtyToAssign_L);
                     end;
                 end;

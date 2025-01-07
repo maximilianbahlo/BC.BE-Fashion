@@ -4,12 +4,9 @@
 /// </summary>
 table 5079206 "BET FN Size Runs Assigned"
 {
-    // BEDAV   USC 11.06.13  Felder 4..5 angelegt
     //                       Key Item No.,Size Run Group Sequence angelegt
     // 
-    // BEDAV   FL  08.05.14  Fkt. ValidateSizeRun
     //                       Wenn der Artikelkategorie Größengänge zugeordnet sind, dann diese verwenden, andernfalls alle Größengänge anzeigen
-    // beterna ROP 11.06.18  #1141, Fkt. ValidateSizeRun (Pflege Texte)
 
     Caption = 'Size Runs Assigned';
     DataCaptionFields = "Item No.", "Size Run";

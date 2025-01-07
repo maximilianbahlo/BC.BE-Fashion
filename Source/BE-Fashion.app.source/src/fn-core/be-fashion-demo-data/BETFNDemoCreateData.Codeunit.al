@@ -196,7 +196,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         WarehouseSetup: Record "Warehouse Setup";
     begin
-        // beterna SKe 18.12.2019
         // Creates initial empty setup records
         // FN
         if not BETFNFashionSetup.Get() then
@@ -899,7 +898,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
     begin
-        // beterna SKe 20.12.2019
         // Create FN Locations
 
         BETFNFashionSetup.Get();

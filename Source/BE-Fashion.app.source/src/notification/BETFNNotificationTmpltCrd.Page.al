@@ -4,7 +4,6 @@
 /// </summary>
 page 5407546 "BET FN Notification Tmplt Crd"
 {
-    // BEDAV SF 16.02.16 PArt not Text Link auf Notification gesetzt
 
     Caption = 'Notification Template View';
     PageType = Card;

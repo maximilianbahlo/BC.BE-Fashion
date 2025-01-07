@@ -4,15 +4,7 @@
 /// </summary>
 tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM Line"
 {
-    // BEDAV SF 19.03.15 Validate No. Prüfung ob Farb-/Größenmatrix angelegt ist
-    // BEDAV LT 24.03.15 Field 5138681..5138682
-    // BEDAV USC 22.07.15 Description 3: Text30 => Text65
     //                    Description 2: Text30 => Text50
-    // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna MTH 25.07.18 KBS Feld 5407830 "Will Be Provided"
-    // beterna CLI 09.12.2018 - Feld 5138676 Product Group Code im Zuge Upgrade auf BC130 gelöscht, Code angepasst
-    // beterna CLI 08.07.2019 - Test Toolkit: Prüfung FN-Setup für Test
 
     fields
     {
@@ -247,7 +239,6 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             var
                 ProductionBOMLine_LT: Record "Production BOM Line";
             begin
-                // beterna MTH 25.07.18...
                 TestField(Type, Type::Item);
 
                 if "BET FN Base BOM" then begin
@@ -259,7 +250,6 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
                     if not ProductionBOMLine_LT.IsEmpty() then
                         ProductionBOMLine_LT.ModifyAll("BET FN Will Be Provided", "BET FN Will Be Provided");
                 end;
-                // ...beterna MTH 25.07.18
             end;
         }
         #endregion FN KBS

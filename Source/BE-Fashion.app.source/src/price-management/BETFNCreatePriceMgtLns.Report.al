@@ -4,12 +4,6 @@
 /// </summary>
 report 5079251 "BET FN Create Price Mgt Lns"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV FD 18.12.15 Preisverwaltungszeilen auf Farbebene
-    // BEDAV FD 31.01.17 Optimierung Farbebene
-    // beterna TK 25.04.2018 #1121 Code aus OnInit und OnPreReport in On PreDataItem verschoben
-    // beterna FD 05.09.18  Kopplung In-Season <> Preisverwaltung mit Preisvorgabe
 
     ApplicationArea = All;
     UsageCategory = None;

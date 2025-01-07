@@ -4,9 +4,6 @@
 /// </summary>
 page 5079494 "BET FN IN DESADV Subpage"
 {
-    // BEDAV BL 02.02.2017
-    // beterna BL 10.05.2017 - Aktionen UpdateEAN,SetIgnoreLine
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;
@@ -256,7 +253,6 @@ page 5079494 "BET FN IN DESADV Subpage"
                         INDESADVLine_LT: Record "BET FN IN DESADV Line";
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                     begin
-                        // beterna BL 10.05.2017 ...
                         CurrPage.SetSelectionFilter(INDESADVLine_LT);
                         INDESADVMgt_LC.SetIgnoreLine(INDESADVLine_LT, true);
                         CurrPage.Update(false);
@@ -266,7 +262,6 @@ page 5079494 "BET FN IN DESADV Subpage"
                         RecRef_LTR.GetTable(INDESADVLine_LT);
                         EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                         */
-                        // ... beterna BL 10.05.2017
 
                     end;
                 }
@@ -282,7 +277,6 @@ page 5079494 "BET FN IN DESADV Subpage"
                         INDESADVLine_LT: Record "BET FN IN DESADV Line";
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                     begin
-                        // beterna BL 10.05.2017
                         CurrPage.SetSelectionFilter(INDESADVLine_LT);
                         INDESADVMgt_LC.SetIgnoreLine(INDESADVLine_LT, false);
                         CurrPage.Update(false);
@@ -300,7 +294,6 @@ page 5079494 "BET FN IN DESADV Subpage"
                         INDESADVLine_LT: Record "BET FN IN DESADV Line";
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                     begin
-                        // beterna BL 10.05.2017
                         INDESADVMgt_LC.UpdateEAN(INDESADVLine_LT);
                         CurrPage.Update(false);
                     end;

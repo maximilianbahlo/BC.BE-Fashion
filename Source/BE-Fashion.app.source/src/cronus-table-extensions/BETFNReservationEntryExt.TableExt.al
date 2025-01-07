@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5232695 "BET FN Reservation Entry Ext" extends "Reservation Entry"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     fields
     {

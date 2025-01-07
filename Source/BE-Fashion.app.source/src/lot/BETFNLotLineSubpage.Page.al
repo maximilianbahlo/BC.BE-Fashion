@@ -4,12 +4,8 @@
 /// </summary>
 page 5079212 "BET FN Lot Line Subpage"
 {
-    // BEDAV USC 05.06.14: komplett überarbeitet
-    // BEDAV THK 14.04.16 - Darstellung nur noch temporär
     //                       - div. Felder nicht mehr editierbar
     //                       - Zeilen nur noch modifizierbar
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell -> Tab. "Lot Line" nur noch temporär
-    // BEDAV DAN 21.10.16 Neue Farbe zufügen in existierendes Lot
 
     Caption = 'Lot Line';
     DataCaptionFields = "Item No.", "Lot Code";

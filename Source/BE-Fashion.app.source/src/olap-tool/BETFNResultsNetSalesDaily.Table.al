@@ -4,7 +4,6 @@
 /// </summary>
 table 5407663 "BET FN Results Net Sales Daily"
 {
-    // FN CLI 23.02.16 Objekt angelegt
 
     Caption = 'Results Net Sales Daily';
     DataClassification = CustomerContent;

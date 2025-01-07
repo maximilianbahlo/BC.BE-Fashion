@@ -4,9 +4,6 @@
 /// </summary>
 table 5407691 "BET FN Receipt Difference Buf"
 {
-    // beterna PhK 15.03.18 #1054 Summe unterleifert Pos Adjustment --> NEg Adjustment
-    // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
-    // beterna KWE 09.05.19 - Code-Isolierung: InputDialog ausgelagert
 
     Caption = 'Receipt Difference';
     DataClassification = CustomerContent;
@@ -403,7 +400,7 @@ table 5407691 "BET FN Receipt Difference Buf"
 
                     case FashionSetup_LT."Advice Qty.Diff.Type" of
                         FashionSetup_LT."Advice Qty.Diff.Type"::"Pos./Neg. Adj.":
-                            RcptDifferences2_LT.SetRange("Entry Type", RcptDifferences2_LT."Entry Type"::"Negative Adjmt."); // beterna PhK 15.03.2018 #1054
+                            RcptDifferences2_LT.SetRange("Entry Type", RcptDifferences2_LT."Entry Type"::"Negative Adjmt.");
                         FashionSetup_LT."Advice Qty.Diff.Type"::Purchase:
                             RcptDifferences2_LT.SetRange("Entry Type", RcptDifferences2_LT."Entry Type"::Purchase);
                     end;

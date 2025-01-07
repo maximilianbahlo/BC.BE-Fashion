@@ -4,9 +4,6 @@
 /// </summary>
 page 5407780 "BET FN IN INVRPT Archive"
 {
-    // BEDAV BL 01.02.2017 : Layout
-    // BEDAV BL 02.02.2017 : Navigate Aktionen eingefügt
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN INVRPT Archive';
     DeleteAllowed = false;

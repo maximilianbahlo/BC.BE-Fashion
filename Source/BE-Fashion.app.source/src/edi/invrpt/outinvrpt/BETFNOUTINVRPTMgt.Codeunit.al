@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079470 "BET FN OUT INVRPT Mgt"
 {
-    // beterna TSC 22.08.2017 OUT INVRPT auch für Zu-/Abgänge
-    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
 
 
     trigger OnRun()
@@ -229,7 +227,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
-        // BEDAV CZ 22.02.16 ...
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
             exit;
@@ -355,7 +352,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
-        // BEDAV CZ 22.02.16 ...
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryTransferShouldBeCreate(ValueEntry_PT, ValueEntry_PT."Item No.", ValueEntry_PT."Location Code") then
             exit;
@@ -484,7 +480,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
-        // BEDAV CZ 22.02.16 ...
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryPhysInventoryShouldBeCreate(PhysInventoryLedgerEntry_PT, PhysInventoryLedgerEntry_PT."Item No.", PhysInventoryLedgerEntry_PT."Location Code") then
             exit;
@@ -533,7 +528,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT.Quantity := PhysInventoryLedgerEntry_PT."Qty. (Phys. Inventory)";
         EDIExportEntry_LT."Retail Consigment Type" := PhysInventoryLedgerEntry_PT."BET FN Retail Consignment Type";
         EDIExportEntry_LT."Phys. Inventory" := true;
-        // beterna SKe 09.04.2019 -> prüfen, ob Differenzbestellung erstellt werden muss?
         EDIExportEntry_LT.Insert();
 
     end;
@@ -576,7 +570,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
-        // beterna TSC 22.08.2017 ...
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
             exit;
@@ -637,7 +630,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
     begin
-        // beterna TSC 22.08.2017 ...
 
         // Nur Posten vom Typ Zu-/Abgang zulassen
         if not (ItemLedgerEntry_PT."Entry Type" in [ItemLedgerEntry_PT."Entry Type"::"Negative Adjmt.", ItemLedgerEntry_PT."Entry Type"::"Positive Adjmt."]) then
@@ -746,7 +738,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     OUTINVRPTHeader_PT."GLN Receiver Location" := EDIMgt_LC.GetGLN(2, EDIExportHeader_PT."Transfer To Location Code", '', Parameter_L, ErrorText_L);
                     OUTINVRPTHeader_PT."Transfer Date" := EDIMgt_LC.ConvertInternalDate(EDIExportHeader_PT."Posting Date From");
                 end;
-            //beterna TSC 22.08.2017...
             EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
                 begin
                     OUTINVRPTHeader_PT."GLN Seller" := EDIMgt_LC.GetGLN(2, EDIExportHeader_PT."Inventory Location Code", '', Parameter_L, ErrorText_L);
@@ -754,7 +745,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     OUTINVRPTHeader_PT."GLN Location" := EDIMgt_LC.GetGLN(2, EDIExportHeader_PT."Inventory Location Code", '', Parameter_L, ErrorText_L);
                     OUTINVRPTHeader_PT."Inventory Report Date" := EDIMgt_LC.ConvertInternalDate(EDIExportHeader_PT."Posting Date From");
                 end;
-        //...beterna TSC 22.08.2017
         end;
 
         // Referenzen merken!!
@@ -798,10 +788,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 OUTINVRPTLine_LT."Inventory Movement Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity), 1, MaxStrLen(OUTINVRPTLine_LT."Inventory Movement Quantity"));
             EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
                 OUTINVRPTLine_LT."Current Inventory" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity), 1, MaxStrLen(OUTINVRPTLine_LT."Current Inventory"));
-            //beterna TSC 22.08.2017...
             EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
                 OUTINVRPTLine_LT."Inventory Correction Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity), 1, MaxStrLen(OUTINVRPTLine_LT."Inventory Correction Quantity"));
-        //...beterna TSC 22.08.2017
         end;
 
         OUTINVRPTLine_LT."EDI Export Entry No." := EDIExportLine_PT."Source Entry No.";
@@ -844,8 +832,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         if not EDISLSRPTExportLine_LT.IsEmpty() then begin
             Parameter_L := EDIExportHeader_PT.Brand;
-
-            //beterna TSC 22.08.2017...
             case EDIExportHeader_PT."OUT INVRPT Type" of
                 EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
                     begin
@@ -915,7 +901,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
               end;
             end;
             */
-            //...beterna TSC 22.08.2017
 
             // GLN Empfänger überprüfen !!
             EDIMgt_LC.GetGLN(0, EDIExportHeader_PT."Vendor No.", '', Parameter_L, ErrorText_L);

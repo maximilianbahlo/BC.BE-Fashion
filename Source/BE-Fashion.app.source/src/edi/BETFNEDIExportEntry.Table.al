@@ -4,10 +4,6 @@
 /// </summary>
 table 5407709 "BET FN EDI Export Entry"
 {
-    // beterna TSC 21.08.2017 Zusätzliche Option "Adjustment" Feld "OUT INVRPT Type"
-    // beterna USC 01.03.2018 #1074 Code10 => Code20 bei Item Category Code
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna SKe 09.04.2019 Korrektur Captions, Textvariablen.
 
     Caption = 'EDI Export Entry';
     DataClassification = CustomerContent;

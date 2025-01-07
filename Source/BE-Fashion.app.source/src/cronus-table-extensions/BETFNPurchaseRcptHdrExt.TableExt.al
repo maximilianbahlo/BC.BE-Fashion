@@ -6,18 +6,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
 {
     // Fashion [edi],[intercompany],KBS,[nos],OV
     // 
-    // BEDAV USC 30.07.14 - neue Felder 5079490..5079492
-    // BEDAV USC 18.11.14 - Feld "Quantity in Invoice" CalcFormula korrigiert
-    // BEDAV SF 22.02.16 - new fields 5079202..5079203
-    // BEDAV CZ 24.05.16 - EDI Felder 5079440..5079445 entfernt
-    // BEDAV USC 29.12.16 - Feld "Vendor Invoice No." Code20=>Code35 (#798)
-    // FN beterna FD 09.03.17  - #867 Agentur-/Werkverwaltung
     //                         - Neue Felder 5407710..5407720
-    // FN beterna FD 23.05.17  - Felder aus Agentur-/Werkverwaltung ausgelagert und hier auf FlowField umgestellt
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
-    // beterna CLI 09.07.2019 #1310 Felder 5079493..5079495 eingefügt
-    // beterna KWE 10.12.2019 - OnDelete um IsDocumentDeletionAllowed erweitert
 
     fields
     {

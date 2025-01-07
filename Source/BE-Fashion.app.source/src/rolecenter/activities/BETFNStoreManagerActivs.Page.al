@@ -5,8 +5,6 @@
 page 5232607 "BET FN Store Manager Activs"
 {
     // Form 9073
-    // BEDAV CLI 18.12.15 Drilldown-PageID für Verkäufer und Artikelaktionen hinzugefügt
-    // beterna USC 05.07.17 Action "Stapel einrichten" eingebaut (#960)
     //                      CueGroup-Actions korrigiert (RunPageMode Create statt Edit)
 
     Caption = 'Activities';

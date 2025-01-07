@@ -16,8 +16,6 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 05.07.2019
-        // FN IC IC Inbox Verarbeitung
         if not ICSetup_LT.Get() then
             exit;
 

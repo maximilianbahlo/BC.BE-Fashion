@@ -4,9 +4,6 @@
 /// </summary>
 table 5079479 "BET FN OUT INVOIC Header"
 {
-    // BEDAV BL 25.04.2016 : Source Subtype eingefügt
-    // BEDAV BL 04.05.2016 : Div. Felder bearbeitet
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'OUT INVOIC Header';
     DrillDownPageId = "BET FN OUT INVOIC List";

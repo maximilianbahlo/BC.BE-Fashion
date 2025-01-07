@@ -4,7 +4,6 @@
 /// </summary>
 table 5079348 "BET FN Sales Bonus Item"
 {
-    // BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Sales Bonus Items';
     DataClassification = CustomerContent;

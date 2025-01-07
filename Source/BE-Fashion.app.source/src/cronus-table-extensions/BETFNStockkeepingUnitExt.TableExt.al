@@ -4,8 +4,6 @@
 /// </summary>
 tableextension 5232674 "BET FN Stockkeeping Unit Ext" extends "Stockkeeping Unit"
 {
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna KWE 19.08.2019 - Vendor Item No. - OnValidate() in COD5232647 ausgelagert
 
     fields
     {

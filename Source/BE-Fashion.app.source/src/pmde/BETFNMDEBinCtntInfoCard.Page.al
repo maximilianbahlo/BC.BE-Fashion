@@ -98,6 +98,5 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
                                                                           Rec."Zone Code",
                                                                           Rec."Bin Code",
                                                                           false);
-        // ...Fashion WHS
     end;
 }

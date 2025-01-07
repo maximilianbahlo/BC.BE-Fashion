@@ -4,7 +4,6 @@
 /// </summary>
 table 5079250 "BET FN Item Category Vendor"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Item Category Vendor';
     DataCaptionFields = "Item Category Code";

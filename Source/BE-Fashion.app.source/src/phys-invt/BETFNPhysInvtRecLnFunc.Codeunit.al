@@ -10,7 +10,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
         if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) then
             if (PhysInvRecLine_PT."Item No." <> '') then
                 if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then begin
@@ -38,7 +37,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
     begin
-        // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
         if (PhysInvRecLine_PT.Quantity <> 0) then
             if (PhysInvRecLine_PT."BET FN Colour" <> xPhysInvRecLine_PT."BET FN Colour") or (PhysInvRecLine_PT."BET FN Size Run" <> xPhysInvRecLine_PT."BET FN Size Run") or (PhysInvRecLine_PT."BET FN Size" <> xPhysInvRecLine_PT."BET FN Size") then
                 Error(AttributeChangeNotAllowedErr);
@@ -48,16 +46,13 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
         if EANNo_P <> '' then begin
             EAN_LT.Get(EANNo_P);
             PhysInvRecLine_PT."Item No." := EAN_LT."Item No.";
             PhysInvRecLine_PT.Validate(PhysInvRecLine_PT."Item No.");
             PhysInvRecLine_PT."BET FN EAN Code" := EANNo_P;
             PhysInvRecLine_PT."BET FN Colour" := EAN_LT."Colour Code";
-            // BEDAV USC 15.10.15
             PhysInvRecLine_PT."BET FN Statistic Colour Code" := EAN_LT."Statistic Colour Code";
-            // BEDAV USC 15.10.15
             PhysInvRecLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             PhysInvRecLine_PT."BET FN Size" := EAN_LT.Size;
             PhysInvRecLine_PT."BET FN Identification Nos Type" := PhysInvRecLine_PT."BET FN Identification Nos Type"::EAN;
@@ -70,26 +65,20 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna CLI 31.07.19 aus TAB5878 Phys. Invt. Record Line
         if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) and (PhysInvRecLine_PT."Variant Code" = '') then
             exit;
-
-        // BEDAV SF 22.02.16...
         if EAN_LT.GetEAN_FN(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code", EAN_LT) then
             PhysInvRecLine_PT."BET FN EAN Code" := EAN_LT.Code
-        // ...BEDAV SF 22.02.16
     end;
 
     procedure FillFNFielsOnPhysInvtRecordLine(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     begin
-        // beterna CLI 23.08.19 aus TAB5878 "Phys. Invt. Record Line" OnInsert
         PhysInvtRecordLine_PT."Date Recorded" := WorkDate();
         PhysInvtRecordLine_PT."Time Recorded" := Time();
     end;
 
     procedure FillFNFielsOnPhysInvtRecordLineFromTempRec(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine_PT: Record "Phys. Invt. Record Line" temporary)
     begin
-        // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
         PhysInvtRecordLine_PT."BET FN Loc Code Phys Invt File" := TempPhysInvtRecordLine_PT."BET FN Loc Code Phys Invt File";
         PhysInvtRecordLine_PT."BET FN Quantity Phys Invt File" := TempPhysInvtRecordLine_PT."BET FN Quantity Phys Invt File";
         PhysInvtRecordLine_PT."BET FN EAN Code Phys Invt File" := TempPhysInvtRecordLine_PT."BET FN EAN Code Phys Invt File";
@@ -106,7 +95,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         Item_LT: Record Item;
     begin
-        // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
         Item_LT.Get(PhysInvtRecordLine_PT."Item No.");
         PhysInvtRecordLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
         PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
@@ -116,7 +104,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Variant Code OnValidate
         if PhysInvtRecordLine_PT."BET FN Identification Nos Type" <> PhysInvtRecordLine_PT."BET FN Identification Nos Type"::Default then begin
             if PhysInvtRecordLine_PT."Variant Code" <> '' then begin
                 ItemVariant_LT.Get(PhysInvtRecordLine_PT."Item No.", PhysInvtRecordLine_PT."Variant Code");

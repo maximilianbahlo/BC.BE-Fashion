@@ -4,12 +4,6 @@
 /// </summary>
 codeunit 5079327 "BET FN Replenishment Mgt"
 {
-    // Fashion USC 08.01.2014 - Fkt. CalcReplenishmentBuffer: LocationFilter_L auf 1024 erhöht
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
-    // BE.Terna FN FL 20.03.17 - In Transfer Header, Feld 5232650 gelöscht und zugehörige Fkt. / Programmierungen auf FN Standard Feld 5407541f verschoben
-    // beterna MTH 15.02.17 Testfield verschoben
-
-
     trigger OnRun()
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -88,8 +82,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             ReplenishmentHeader_PT.TestField("Expected Receipt Date Order");
             ReplenishmentHeader_PT.TestField("Create Type of Purchase Order");
         end;
-
-        //ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula");    //beterna MTH 15.02.17 Nur relevant wenn Nachsortierung über Abverkauf
 
         //temp. Tabelle füllen mit notwendigen Werten u. anschließend entsprechend des Rankings über Tabelle zu laufen u. die Werte zu berechnen
         IsHandled := false;
@@ -185,7 +177,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 CorrFactor_L := GetCorrectionFactor(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                     TempReplenishmentLineBuffer_LTT.Colour,
                                                                     TempReplenishmentLineBuffer_LTT."Location Code");
-                                if (CorrFactor_L <> 1) and (CorrFactor_L <> 0) then  // BEDAV USC 25.13 CORRfACTOR <> 0 ergänzt
+                                if (CorrFactor_L <> 1) and (CorrFactor_L <> 0) then
                                     KeepinStockQtySurcharge_L := Round((TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" * CorrFactor_L) -
                                                                         TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity", 1);
                                 TempReplenishmentLineBuffer_LTT."Correction Factor" := CorrFactor_L;
@@ -385,7 +377,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 //Abverkauf
                                 ColoursAssigned_PT."Restocking by"::Sales:
                                     begin
-                                        ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula"); //beterna MTH 15.02.17
+                                        ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula");
 
                                         NOSSalesEntryToReplenish_LT.Reset();
                                         NOSSalesEntryToReplenish_LT.SetCurrentKey("Posting Date", "Location Code", "Item No.", Colour);
@@ -613,7 +605,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSCorrectionFactor_LT: Record "BET FN NOS Correction Factor";
         Item_LT: Record Item;
     begin
-        // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
 
         //Suche MIT Lagerort
         NOSCorrectionFactor_LT.Reset();
@@ -1016,11 +1007,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure CreateTransferHeader(ReplenishmentLine_PT: Record "BET FN Replenishment Line"; ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var TransferHeader_PT: Record "Transfer Header")
     begin
         TransferHeader_PT.Reset();
-        // BE.Terna FN FL 20.03.17...
         TransferHeader_PT.SetCurrentKey("BET FN Source No", "BET FN Source Subtype", "Transfer-from Code", "Transfer-to Code", Status);
         TransferHeader_PT.SetRange("BET FN Source Type", Database::"BET FN Replenishment Header");
         TransferHeader_PT.SetRange("BET FN Source No", ReplenishmentLine_PT."Document No.");
-        // ...BE.Terna FN FL 20.03.17
         // statt:
         //!!TransferHeader_PT.SetRange("From Replenishment Doc.-No.",ReplenishmentLine_PT."Document No.");
 
@@ -1038,12 +1027,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         TransferHeader_PT.Validate("Transfer-from Code", ReplenishmentLine_PT."Replenishment from Location");
         TransferHeader_PT.Validate("Transfer-to Code", ReplenishmentLine_PT."Location Code");
-        // BE.Terna FN FL 20.03.17...
         TransferHeader_PT."BET FN Source Type" := Database::"BET FN Replenishment Header";
         TransferHeader_PT."BET FN Source No" := ReplenishmentLine_PT."Document No.";
-        // ...BE.Terna FN FL 20.03.17
-        // statt:
-        //!!TransferHeader_PT."From Replenishment Doc.-No." := ReplenishmentLine_PT."Document No.";
 
         OnBeforeModifyTransferHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, TransferHeader_PT);
 

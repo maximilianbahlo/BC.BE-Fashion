@@ -4,7 +4,6 @@
 /// </summary>
 page 5079311 "BET FN Item Distribution Lines"
 {
-    // BEDAV USC 01.07.14 Variablen und Quellcode optimiert
     AutoSplitKey = true;
     Caption = 'Lines';
     DataCaptionFields = "Allocation Type", "Distribution No.";
@@ -468,13 +467,10 @@ page 5079311 "BET FN Item Distribution Lines"
             ShowSize(DistribLineSize_LT);
 
         DirectShipVisible_G := Rec."Allocation Type" = Rec."Allocation Type"::Purchase;
-
-        // BEDAV DAN #790 ..
         Rec.SetCurrentKey("Distribution No.", Rec."Line No.");  //wg. automatischer Spaltensortierung
         if not VisibilityProcessed_G then
             DisplaySizes();
         GetDistributionRecRef();
-        // ..BEDAV DAN #790
         SetFieldsEditable();
         FieldsOnFormat();
     end;
@@ -673,8 +669,6 @@ page 5079311 "BET FN Item Distribution Lines"
         ProposalColumnEditable := Editable_L;
         RankingColumnEditable := Editable_L;
         FieldEditable_G := Editable_L;
-
-        // BEDAV DAN #790 ..
         Field1Editable_G := CheckFieldEditable(Rec.FieldNo("Field 1")) and Editable_L;
         Field2Editable_G := CheckFieldEditable(Rec.FieldNo("Field 2")) and Editable_L;
         Field3Editable_G := CheckFieldEditable(Rec.FieldNo("Field 3")) and Editable_L;
@@ -705,7 +699,6 @@ page 5079311 "BET FN Item Distribution Lines"
         Field28Editable_G := CheckFieldEditable(Rec.FieldNo("Field 28")) and Editable_L;
         Field29Editable_G := CheckFieldEditable(Rec.FieldNo("Field 29")) and Editable_L;
         Field30Editable_G := CheckFieldEditable(Rec.FieldNo("Field 30")) and Editable_L;
-        // ..BEDAV DAN #790
     end;
 
     local procedure FieldsOnFormat()
@@ -777,7 +770,6 @@ page 5079311 "BET FN Item Distribution Lines"
     var
         IntegerBuffer_L: Integer;
     begin
-        //BEDAV DAN #790 erstellt
         IntegerBuffer_L := GetMaxSizeRange();
 
         //QuantityTotalVisible_G := IntegerBuffer_L > 1;

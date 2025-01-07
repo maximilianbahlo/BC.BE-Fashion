@@ -16,12 +16,9 @@ codeunit 5232558 "BET FN Ship To Address Funcs"
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_LTR: RecordRef;
     begin
-        // beterna KWE 22.08.2019
         // Übernommen aus TAB222 "Ship-to Address" - OnDelete().
-        // BEDAV SF 16.02.16...
         RecRefToCheck_LTR.GetTable(ShiptoAddress_PT);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-        // ...BEDAV SF 16.02.16
     end;
 
     /// <summary>
@@ -34,7 +31,6 @@ codeunit 5232558 "BET FN Ship To Address Funcs"
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
-        // beterna KWE 22.08.2019
         // Übernommen aus TAB222 "Ship-to Address" - OnRename().
         Error(RenameNotAllowedErr);
     end;

@@ -26,7 +26,6 @@ codeunit 5138640 "BET FN Purch Stats Entrs Mgt"
     // Window_L: Dialog;
     // ConnectionCreated_L: Boolean;
     begin
-        // //### BEDAV ASH 140317...
 
         // exit;     //### für Demo deaktiviert, damit generierte Statistikposten nicht gelöscht werden
 
@@ -66,7 +65,6 @@ codeunit 5138640 "BET FN Purch Stats Entrs Mgt"
         // ODBCConnection_L.Close();
 
         // Window_L.Close();
-        // //### ...BEDAV ASH 140317
     end;
 }
 

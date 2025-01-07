@@ -4,7 +4,6 @@
 /// </summary>
 table 5232725 "BET FN Pickg Prpsl Item Presel"
 {
-    // BEDAV USC 21.10.15 + 29.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Picking Proposal Item Preselection';
     DrillDownPageId = "BET FN Pickg Prpsl Item Presel";
@@ -271,7 +270,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     var
         ThereAreMultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);

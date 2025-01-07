@@ -285,7 +285,6 @@ table 5079368 "BET FN Fashion Default Dim"
         DimCode_L: Code[20];
         i: Integer;
     begin
-        //BEDAV AD 05.04.09...
         FashSetup_LT.Get();
         for i := 1 to 10 do begin
             case i of

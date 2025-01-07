@@ -18,7 +18,6 @@ codeunit 5138718 "BET FN Warehouse Ee Funcs"
         Users_LP: Page Users;
         ChooseNewWhseEmployeeMsg: Label 'Choose New Warehouse Employee.';
     begin
-        // beterna CLI 31.07.19 aus TAB7301 "Warehouse Employee"
         Message(ChooseNewWhseEmployeeMsg);
         User_LT.Reset();
         User_LT.SetFilter("User Name", '<>%1', WarehouseEmployee_PT."User ID");

@@ -482,7 +482,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             TempWhseSplitSpecification_GT.Reset();
             TempWhseSplitSpecification_GT.DeleteAll();
         end;
-        // ...PostWhs
 
         TempHandlingSpecification2_LT.Reset();
         if ItemJnlPostLine_GC.CollectTrackingSpecification(TempHandlingSpecification2_LT) then begin
@@ -498,19 +497,14 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                             TempWhseSplitSpecification_GT."Source Ref. No." := TransferLine_PT."Line No.";
                             TempWhseSplitSpecification_GT.Insert();
                         end;
-
-                    // ...PostWhs
                     ItemEntryRelation_LT.Init();
                     ItemEntryRelation_LT."Item Entry No." := TempHandlingSpecification2_LT."Entry No.";
                     ItemEntryRelation_LT."Serial No." := TempHandlingSpecification2_LT."Serial No.";
                     ItemEntryRelation_LT."Lot No." := TempHandlingSpecification2_LT."Lot No.";
                     ItemEntryRelation_LT.TransferFieldsTransShptLine(TransShptLine_PT);
                     ItemEntryRelation_LT.Insert();
-
-                    // beterna DAN 08.11.17..
                     TempItemEntryRelation_GTT := ItemEntryRelation_LT;
                     TempItemEntryRelation_GTT.Insert();
-                    // ..beterna DAN 08.11.17
 
                     TempHandlingSpecification_GT := TempHandlingSpecification2_LT;
                     TempHandlingSpecification_GT."Source Prod. Order Line" := TransShptLine_PT."Line No.";
@@ -658,7 +652,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         ReservationEntry_LT: Record "Reservation Entry";
         TransferReceiptLine_LT: Record "Transfer Receipt Line";
     begin
-        // beterna DAN 08.11.17 erstellt
         TempItemEntryRelation_GTT.Reset();
         if TempItemEntryRelation_GTT.FindSet() then
             repeat

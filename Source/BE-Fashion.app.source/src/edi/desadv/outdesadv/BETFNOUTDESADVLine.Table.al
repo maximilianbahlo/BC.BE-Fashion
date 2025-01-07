@@ -4,7 +4,6 @@
 /// </summary>
 table 5079486 "BET FN OUT DESADV Line"
 {
-    // BEDAV BL 02.01.2017 : Feld 1028 lt. Schnittstellenbeschreibung ergänzt
 
     Caption = 'OUT DESADV Line';
     DataClassification = CustomerContent;

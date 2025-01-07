@@ -4,7 +4,6 @@
 /// </summary>
 table 5138642 "BET FN Planning Document"
 {
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Planning Document';
     DrillDownPageId = "BET FN Planning Documents";

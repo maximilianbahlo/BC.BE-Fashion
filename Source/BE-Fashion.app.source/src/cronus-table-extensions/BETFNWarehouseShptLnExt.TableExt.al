@@ -14,20 +14,10 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
     // 
     // Fashion MDE,Scan,WHS
     // 
-    // BEDAV LT 06.01.15 UpdateAmountsToShip_FN nur bei Auftrag
-    // BEDAV TK 02.09.2015 Ticket 205 TKFülle Betragsfelder
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV CLI 18.12.15 Anpassung Fkt. CreatePickDoc
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna USC 13.03.2018 - #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 19.10.2018 - #1210 Berechnung Betrag auf WA-Zeile in Fkt. "FillWhseShpmtLineFields_FN" angepasst
-    // beterna CLI 09.12.2018 - Feld 5079225Product Group Code im zuge Upgrade auf BC130 gelöscht
-    // beterna CLI 30.07.2019 - Code-Isolierung: FN-Funktionen in COD5138701 "Whse. Shpt. Line Functions" ausgelagert:
     //                             - FillWhseShpmtLineFields_FN
     //                             - UpdateAmountsToShip_FN
     //                             - DeletePackageLines_FN
     //                        - Funktion "GetVariant_FN" wegen Nichtverwendung im Code gelöscht
-    // beterna KWE 26.08.2019 - OnDelete(), Qty. to Ship - OnValidate(), Qty. to Ship (Base) - OnValidate(),
     //                          Variant Code - OnValidate() in COD5232641 ausgelagert
 
     fields
@@ -331,7 +321,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             begin
                 // Fashion Scan...
                 ScanMgt_LC.CheckQtyManualPackage(Rec);
-                // ...Fashion Scan
             end;
         }
         field(5407509; "BET FN Quantity Packed Temp"; Decimal)

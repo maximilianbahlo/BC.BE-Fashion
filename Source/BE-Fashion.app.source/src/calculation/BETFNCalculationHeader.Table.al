@@ -4,9 +4,6 @@
 /// </summary>
 table 5138666 "BET FN Calculation Header"
 {
-    // BEDAV USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV SF 18.07.16 new field 600..601 #682
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 6 No. Series
     // SKe 24.08.2021 - removed fields "Create from User", "Create Date". Replaced with system fields.
 
     Caption = 'Calculation Header';

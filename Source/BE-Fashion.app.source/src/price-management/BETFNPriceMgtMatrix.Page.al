@@ -5,8 +5,6 @@
 /// </summary>
 page 5232625 "BET FN Price Mgt Matrix"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     UsageCategory = None;
     Caption = 'Price Management Matrix';
@@ -779,11 +777,8 @@ page 5232625 "BET FN Price Mgt Matrix"
                 Counter_L := Counter_L + 1;
                 FieldNo_L := FieldNo_L + 1;
             until SizesAssigned_LT.Next() = 0;
-
-            // beterna CLI 19.05.20 #1405...
             // statt: for FieldNo_L := (FieldNo("Field 1") + Counter_L) to (FieldNo("Field 20") + 1) do begin
             for FieldNo_L := (Rec.FieldNo("Field 1") + Counter_L) to (Rec.FieldNo("Field 40") + 1) do begin
-                // ...beterna CLI 19.05.20
                 SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + ' ';
                 SetEditable(Counter_L, false);
                 Counter_L := Counter_L + 1;
@@ -836,7 +831,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 Field19Edtiable := SetEditable_P;
             20:
                 Field20Edtiable := SetEditable_P;
-            // beterna CLI 19.05.20 #1405...
             21:
                 Field21Edtiable := SetEditable_P;
             22:
@@ -877,7 +871,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 Field39Edtiable := SetEditable_P;
             40:
                 Field40Edtiable := SetEditable_P;
-        // ...beterna CLI 19.05.20
         end;
     end;
 

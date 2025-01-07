@@ -6,7 +6,6 @@ page 5407717 "BET FN MDE Warehouse Receipts"
 {
     // Fashion
     // 
-    // BEDAV FD 15.03.16 Avisinformationen, Destination No.
 
     ApplicationArea = Warehouse;
     Caption = 'MDE Warehouse Receipts';

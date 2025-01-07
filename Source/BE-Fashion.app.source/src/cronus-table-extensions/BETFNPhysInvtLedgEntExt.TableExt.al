@@ -7,11 +7,7 @@ tableextension 5407868 "BET FN Phys Invt Ledg Ent Ext" extends "Phys. Inventory 
     // 
     // Fashion [consignment]
     // 
-    // BEDAV USC 17.10.14 - Key "Posting Date,Item Category Code,Location Code" geändert in "Item Category Code,Location Code,Posting Date"
     //                      neuer Key "Item No.,Phys Invt Counting Period Type,Posting Date"
-    // BEDAV USC 15.10.15 - Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Code
 
 
     fields

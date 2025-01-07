@@ -4,13 +4,6 @@
 /// </summary>
 table 5232711 "BET FN Order Proposal Line"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 22.07.15 Felder "Description" und "Description 2" geändert Text30 => Text50
-    // BEDAV LT 05.10.15 Field Vendor No. von Code10 auf Code20
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna MTH 25.07.18 KBS
-    // beterna MTH 17.08.18 div. Optmierungen
 
     Caption = 'Order Proposal Line';
     DrillDownPageId = "BET FN Order Proposal Lines";
@@ -222,11 +215,8 @@ table 5232711 "BET FN Order Proposal Line"
                     "Replenishment Qty." := 0;
                     exit;
                 end;
-
-                // beterna MTH 17.08.18...
                 UpdateSumLine(FieldNo("Replenishment Qty."));
                 "Create Replenishment" := "Replenishment Qty." <> 0;
-                // ...beterna MTH 17.08.18
             end;
         }
         field(201; "Create Replenishment"; Boolean)
@@ -319,18 +309,17 @@ table 5232711 "BET FN Order Proposal Line"
             if OrderProposalLine_LT.FindSet() then
                 repeat
                     OrderProposalLine2_LT := OrderProposalLine_LT;
-                    OrderProposalLine2_LT.TestField("Replenishment Created", false);   // beterna MTH 17.08.18
-                    OrderProposalLine2_LT.Delete(false);    // beterna MTH 17.08.18 statt true
+                    OrderProposalLine2_LT.TestField("Replenishment Created", false);
+                    OrderProposalLine2_LT.Delete(false);
                 until OrderProposalLine_LT.Next() = 0;
         end else
-            UpdateSumLine(0);   // beterna MTH 17.08.18
+            UpdateSumLine(0);
     end;
 
     local procedure UpdateSumLine(FieldNo_P: Integer)
     var
         SUMProposalLine_LT: Record "BET FN Order Proposal Line";
     begin
-        // beterna MTH 17.08.18
         if Sum then
             exit;
         if "Sum Line No." = 0 then

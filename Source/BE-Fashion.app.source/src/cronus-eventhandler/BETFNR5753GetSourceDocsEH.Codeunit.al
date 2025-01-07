@@ -42,7 +42,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         BETFNGetSourceDocsMgt.FillFNFieldsFromWhseRequest(WarehouseRequest, WhseShptHeader);
 
         // [value-added-services]
-        BETFNValueAddedServMgt.VASSalesHeader2WhseShptHeader(SalesHeader, WhseShptHeader); // beterna FD 02.11.2021
+        BETFNValueAddedServMgt.VASSalesHeader2WhseShptHeader(SalesHeader, WhseShptHeader);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnPurchaseLineOnAfterGetRecordOnBeforeCreateRcptHeader, '', false, false)]

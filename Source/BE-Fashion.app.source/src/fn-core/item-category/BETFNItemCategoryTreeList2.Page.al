@@ -4,7 +4,6 @@
 /// </summary>
 page 5407627 "BET FN Item CategoryTree List2"
 {
-    // BEDAV DAN 01.03.2017 erstellt #885
     //   - Page arbeitet auf temp. Item Category
     //   - Die Ebenen Division, Main Waregroup und Item Category werden zusammen gemappt und einem lfd. Code wg. Absicherung gleicher PK
     //   - Konkreter Datensatz ist identifizierbar über Indentation (D = 0, MW = 1, IC = 2) und Parent Category (Code in der jew. Tabelle)

@@ -8,7 +8,6 @@ codeunit 5232570 "BET FN Item Jnl Tmplt Funcs"
 
     procedure OnAfterValidateType(ItemJournalTemplate_PT: Record "Item Journal Template"; SourceCodeSetup_PT: Record "Source Code Setup")
     begin
-        // beterna KWE 30.08.2019
         // Übernommen aus TAB82 "Item Journal Template" Type - OnValidate().
 
         case ItemJournalTemplate_PT.Type of

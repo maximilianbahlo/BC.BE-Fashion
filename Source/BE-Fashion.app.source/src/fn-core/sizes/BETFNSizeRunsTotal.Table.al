@@ -4,7 +4,6 @@
 /// </summary>
 table 5079205 "BET FN Size Runs Total"
 {
-    // BEDAV USC 11.06.13 Felder 6..7 angelegt
 
     Caption = 'Size Runs Total';
     DataCaptionFields = "Code";

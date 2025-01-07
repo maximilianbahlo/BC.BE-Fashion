@@ -309,8 +309,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // beterna THK 17.04.20
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromWarehouseReceipt(Rec, false, false, false, true);
                 end;
             }

@@ -105,7 +105,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 MatrixBuffer_PT."Source No." := '';
                                 MatrixBuffer_PT.Insert();
 
-                                SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);  // BEDAV SF 04.03.16
+                                SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);
 
                                 MatrixBuffer_PT.Get(MatrixBuffer_PT."Entry No.");
                                 UpdateTotals(RecRefTotal_LTR, MatrixBuffer_PT);
@@ -140,7 +140,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRefTotal_LTR.Close();
                 end;
             until SizeRunsAssigned_LT.Next() = 0;
-        CheckMatrixBuffer(MatrixBuffer_PT);  // BEDAV SF 28.05.15
+        CheckMatrixBuffer(MatrixBuffer_PT);
     end;
 
     procedure CreateMatrixFromTransferLine(var TransferLine_PT: Record "Transfer Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
@@ -223,7 +223,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 MatrixBuffer_PT."Source No." := TransferLine_PT."Document No.";
                                 MatrixBuffer_PT.Insert();
 
-                                SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);  // BEDAV SF 04.03.16
+                                SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);
                                 SetQuantitiesFromTransferLine(MatrixBuffer_PT, Item_LT, RecRefCurrentSize_LTR);
 
                                 MatrixBuffer_PT.Get(MatrixBuffer_PT."Entry No.");
@@ -259,8 +259,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRefTotal_LTR.Close();
                 end;
             until SizeRunsAssigned_LT.Next() = 0;
-        CheckMatrixBuffer(MatrixBuffer_PT);  // BEDAV SF 28.05.15
-        MatrixBuffer_PT.Reset();  // beterna USC 07.04.17 (#889)
+        CheckMatrixBuffer(MatrixBuffer_PT);
+        MatrixBuffer_PT.Reset();
     end;
 
     procedure SetSizes(var RecRef_PTR: RecordRef; Item_PT: Record Item)
@@ -324,10 +324,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TransferLine_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
 
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
 
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
@@ -397,10 +395,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 TempMatrixBuffer_LTT.Get(MatrixBuffer_PT."Entry No. Size");
                 RecRefSize_LTR.GetTable(TempMatrixBuffer_LTT);
                 RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-                //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
                     //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                    // ...FN ROP 12.06.18
 
                     if RecRefQuantity_LTR.FieldExist(Index_L) then begin
                         if not Evaluate(DecimalBuffer_L, Format(RecRefQuantity_LTR.Field(Index_L))) then
@@ -482,11 +478,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Index_L: Integer;
     begin
         RecRef_LTR.GetTable(MatrixBuffer_PT);
-
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRef_LTR.FieldExist(Index_L) then begin
                 if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then
                     DecimalBuffer_L := 0;
@@ -524,11 +517,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Index_L: Integer;
     begin
         RecRef_LTR.GetTable(MatrixBuffer_PT);
-
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRef_LTR.FieldExist(Index_L) then begin
                 FieldRef_LFR := RecRef_LTR.Field(Index_L);
                 FieldRef_LFR.Value(Format(RecRefTotal_PTR.Field(Index_L)));
@@ -561,7 +551,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
-        // Fashion beterna SFI 01.08.18 Ansonsten werden die Mengen von dem aktuellen GG auf die Summe geschrieben MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
         if MatrixBuffer_PT.Find('-') then begin
             RecRefTotal_LTR.Open(Database::"BET FN Matrix Buffer");
             repeat
@@ -571,7 +560,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Total);
-        // Fashion beterna SFI 01.08.18 MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
         if MatrixBuffer_PT.FindFirst() then begin
             SetTotals(MatrixBuffer_PT, RecRefTotal_LTR);
             RecRefTotal_LTR.Close();
@@ -662,13 +650,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if ((CurrentMatrixBuffer_PT."Lot Code" <> '') or (CurrentMatrixBuffer_PT."Line Type" <> CurrentMatrixBuffer_PT."Line Type"::Quantity)) and
           (CurrentMatrixBuffer_PT."Line Type" <> CurrentMatrixBuffer_PT."Line Type"::"Quantity Lot Base") then
             exit(false);
-
-        // BEDAV THK 29.12.15...
         if (CurrentMatrixBuffer_PT."Line Type" = CurrentMatrixBuffer_PT."Line Type"::"Quantity Lot Base") and
            CurrentMatrixBuffer_PT."Lot Exists"
         then
             exit(false);
-        // ...BEDAV THK 29.12.15
 
         if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then begin
             PurchaseHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
@@ -686,10 +671,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 ItemVariant_LT.Reset();
                 ItemVariant_LT.SetCurrentKey("Item No.", Code);
                 ItemVariant_LT.SetRange("Item No.", CurrentMatrixBuffer_PT."Item No.");
-                // BEDAV SF 06.02.17 ...
                 if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then
                     ItemVariant_LT.SetRange("BET FN Blocked For Purchase", false);
-                // ...BEDAV SF 06.02.17
                 if ItemVariant_LT.IsEmpty() and (FieldNo_P = MatrixBuffer_PT.FieldNo("Field 1")) then
                     exit(true);
 
@@ -701,10 +684,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 ItemVariant_LT.SetRange("BET FN Colour", CurrentMatrixBuffer_PT.Colour);
                 ItemVariant_LT.SetRange("BET FN Size Run", CurrentMatrixBuffer_PT."Size Run");
                 ItemVariant_LT.SetRange("BET FN Size", Format(RecRef_LTR.Field(FieldNo_P)));
-                // BEDAV SF 06.02.17 ...
                 if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then
                     ItemVariant_LT.SetRange("BET FN Blocked For Purchase", false);
-                // ...BEDAV SF 06.02.17
             end;
 
             exit(not ItemVariant_LT.IsEmpty());
@@ -764,7 +745,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         NextEntryNo_L: Integer;
     begin
-        // BEDAV THK 29.12.15 überarbeitet
         PurchaseLine_PT.TestField(Type, PurchaseLine_PT.Type::Item);
         PurchaseLine_PT.TestField("No.");
 
@@ -817,10 +797,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLine_LT.SetRange("BET FN Lot Code", MatrixBuffer_PT."Lot Code");
 
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
                     ItemVariant_LT.Reset();
@@ -843,21 +821,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         FieldRef_LFR := RecRefQuantity_LTR.Field(Index_L);
                         FieldRef_LFR.Value(Format(PurchaseLine_LT.Quantity));
                         HasChanged_L := true;
-
-                        // BEDAV THK 29.12.15 - nur, wenn Variante nicht existiert
-                        // // BEDAV CLI 23.11.15 ..
                         // end else begin
-                        //  Vendor_LT.Get(PurchaseHeader_GT."Buy-from Vendor No."); // BEDAV THK 29.12.15
-                        //  //Vendor_LT.Get(PurchaseLine_LT."Buy-from Vendor No."); // BEDAV THK 29.12.15
                         //  if Vendor_LT."Purchase only allowed Variants" then begin
                         //    FieldRef_LFR := RecRefQuantity_LTR.Field(Index_L);
                         //    FieldRef_LFR.Value(FashionSetup_LT."Symb. Invalid Variants Matrix");
                         //    HasChanged_L := true;
                         //  end;
-                        // // .. BEDAV CLI 23.11.15
 
                     end;
-                    // BEDAV THK 29.12.15...
                 end else begin
                     Vendor_LT.Get(PurchaseHeader_GT."Buy-from Vendor No.");
                     if Vendor_LT."BET FN Purch Only Allowd Vrnts" then begin
@@ -865,7 +836,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         FieldRef_LFR.Value(FashionSetup_LT."Symb. Invalid Variants Matrix");
                         HasChanged_L := true;
                     end;
-                    // ...BEDAV THK 29.12.15
                 end;
             end;
 
@@ -888,7 +858,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             end;
         end;
 
-        RecRefQuantity_LTR.SetTable(MatrixBuffer_PT); // BEDAV THK 29.12.15
+        RecRefQuantity_LTR.SetTable(MatrixBuffer_PT);
         if HasChanged_L then
             RecRefQuantity_LTR.Modify();
     end;
@@ -915,10 +885,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLine_LT.SetRange("BET FN Lot Code", MatrixBuffer_PT."Lot Code");
 
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
                     ItemVariant_LT.Reset();
@@ -963,7 +931,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             end;
         end;
 
-        RecRefQuantity_LTR.SetTable(MatrixBuffer_PT); // BEDAV THK 29.12.15
+        RecRefQuantity_LTR.SetTable(MatrixBuffer_PT);
         if HasChanged_L then
             RecRefQuantity_LTR.Modify();
     end;
@@ -1014,10 +982,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     TempMatrixBuffer_LTT.Get(MatrixBuffer_PT."Entry No. Size");
                     RecRefSize_LTR.GetTable(TempMatrixBuffer_LTT);
                     RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-                    //FN ROP 12.06.18...
                     for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
                         //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                        // ...FN ROP 12.06.18
 
                         if RecRefQuantity_LTR.FieldExist(Index_L) then begin
                             if not Evaluate(DecimalBuffer_L, Format(RecRefQuantity_LTR.Field(Index_L))) then
@@ -1147,20 +1113,16 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             if PurchaseLineCheck_LT.Next() = 0 then begin
                                 if Quantity_P <> PurchaseLine_LT."BET FN Lot Quantity" then begin
                                     PurchaseLine_LT.Validate("BET FN Lot Quantity", Quantity_P);
-                                    // beterna CLI 06.08.19...
                                     // PurchaseLine_LT.UpdateLotQuantity_FN(PurchaseLine_LT);
                                     PurchaseLineFunctions_LC.UpdateLotQuantity_FN(PurchaseLine_LT);
-                                    // ...beterna CLI 06.08.19
                                     ModifyLine_L := true;
                                 end;
                             end else
                                 if (Quantity_P * PurchaseLine_LT."BET FN Lot Quantity Base") > PurchaseLine_LT."Quantity Received" then begin
                                     if PurchaseLine_LT."Quantity Received" <> PurchaseLine_LT.Quantity then begin
                                         PurchaseLine_LT.Validate("BET FN Lot Quantity", PurchaseLine_LT."Quantity Received" / PurchaseLine_LT."BET FN Lot Quantity Base");
-                                        // beterna CLI 06.08.19...
                                         // PurchaseLine_LT.UpdateLotQuantity_FN(PurchaseLine_LT);
                                         PurchaseLineFunctions_LC.UpdateLotQuantity_FN(PurchaseLine_LT);
-                                        // ...beterna CLI 06.08.19
                                         ModifyLine_L := true;
                                     end;
                                     Quantity_P := Quantity_P - (PurchaseLine_LT."Quantity Received" / PurchaseLine_LT."BET FN Lot Quantity Base");
@@ -1203,10 +1165,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
 
                         if ModifyLine_L then begin
-                            // beterna CLI 07.08.19...
                             // PurchaseLine_LT.SetNOSInHeader_FN(PurchaseLine_LT);
                             PurchaseLineFunctions_LC.SetNOSInHeader_FN(PurchaseLine_LT);
-                            // ...beterna CLI 07.08.19
                             PurchaseLine_LT.Modify();
                         end;
                     until (Quantity_P = 0) or (PurchaseLine_LT.Next() = 0);
@@ -1232,10 +1192,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     end else
                         if Quantity_P <> PurchaseLine_LT."BET FN Lot Quantity" then begin
                             PurchaseLine_LT.Validate("BET FN Lot Quantity", Quantity_P);
-                            // beterna CLI 06.08.19...
                             // PurchaseLine_LT.UpdateLotQuantity_FN(PurchaseLine_LT);
                             PurchaseLineFunctions_LC.UpdateLotQuantity_FN(PurchaseLine_LT);
-                            // ...beterna CLI 06.08.19
                             ModifyLine_L := true;
                         end;
 
@@ -1270,10 +1228,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     end;
 
                     if ModifyLine_L then begin
-                        // beterna CLI 07.08.19...
                         // PurchaseLine_LT.SetNOSInHeader_FN(PurchaseLine_LT);
                         PurchaseLineFunctions_LC.SetNOSInHeader_FN(PurchaseLine_LT);
-                        // ...beterna CLI 07.08.19
                         PurchaseLine_LT.Modify();
                     end;
 
@@ -1300,26 +1256,22 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PurchaseLine_LT.Validate("No.", MatrixBuffer_PT."Item No.");
                 if MatrixBuffer_PT."Lot Code" = '' then begin
                     PurchaseLine_LT.Validate("Variant Code", VariantCode_P);
-                    PurchaseLine_LT."BET FN Vendor Colour Code" := MatrixBuffer_PT."Vendor Colour Code";               // BEDAV THK 30.12.15
-                    PurchaseLine_LT."BET FN Vendor Colour Desc" := MatrixBuffer_PT."Vendor Colour Description"; // BEDAV THK 30.12.15
-                    MatrixBuffer_PT.CalcFields("Statistic Colour Code");  // beterna CLI 11.10.19 #1349
-                    PurchaseLine_LT."BET FN Statistic Colour Code" := MatrixBuffer_PT."Statistic Colour Code";   //beterna MTH 15.02.17
+                    PurchaseLine_LT."BET FN Vendor Colour Code" := MatrixBuffer_PT."Vendor Colour Code";
+                    PurchaseLine_LT."BET FN Vendor Colour Desc" := MatrixBuffer_PT."Vendor Colour Description";
+                    MatrixBuffer_PT.CalcFields("Statistic Colour Code");
+                    PurchaseLine_LT."BET FN Statistic Colour Code" := MatrixBuffer_PT."Statistic Colour Code";
                     PurchaseLine_LT.Validate(Quantity, Quantity_P);
                 end else begin
                     PurchaseLine_LT.Validate("BET FN Lot Code", MatrixBuffer_PT."Lot Code");
                     //PurchaseLine_LT.Modify();
                     PurchaseLine_LT.Validate("BET FN Lot Quantity", Quantity_P);
-                    // beterna CLI 06.08.19...
                     // PurchaseLine_LT.UpdateLotQuantity_FN(PurchaseLine_LT);
                     PurchaseLineFunctions_LC.UpdateLotQuantity_FN(PurchaseLine_LT);
-                    // ...beterna CLI 06.08.19
                 end;
                 PurchaseLine_LT.Validate("Location Code", MatrixBuffer_PT."Location Code");
                 PurchaseLine_LT.Validate("Expected Receipt Date", MatrixBuffer_PT."Delivery Date");
-                // beterna CLI 07.08.19...
                 // PurchaseLine_LT.SetNOSInHeader_FN(PurchaseLine_LT);
                 PurchaseLineFunctions_LC.SetNOSInHeader_FN(PurchaseLine_LT);
-                // ...beterna CLI 07.08.19
                 PurchaseLine_LT.Modify();
             end;
     end;
@@ -1341,8 +1293,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         CurrentEntryNoSize_L: Integer;
         NextEntryNo_L: Integer;
     begin
-        //BEDAV THK 15.12.15 - überarbeitet
-        //BEDAV FD 29.04.16 LastColourCode_L Code10 -> Code35
         TempColourEntryBuffer_GTT.Reset();
         if TempColourEntryBuffer_GTT.IsEmpty() then
             exit;
@@ -1413,7 +1363,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                         //Größenzeile
                         if (xSizeRunGroup_L <> SizeRunsAssigned_LT."Size Run Group")
-                           or (SizeRunsAssigned_LT."Size Run Group" = '') //BEDAV THK 14.12.15
+                           or (SizeRunsAssigned_LT."Size Run Group" = '')
                         then begin
                             MatrixBuffer_PT.Reset();
                             MatrixBuffer_PT.SetRange("Item No.", PurchLine_GT."No.");
@@ -1534,10 +1484,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 ColoursAssigned_LT."Colour Code" := MatrixBuffer_PT.Colour;
                 ColoursAssigned_LT.Insert();
             end else begin
-                if ColoursAssigned_LT."Statistic Colour Code" = '' then begin  // BEDAV USC 16.10.15
-                    MatrixBuffer_PT.CalcFields("Statistic Colour Code");  // beterna CLI 11.10.19 #1349
-                    ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");  // BEDAV USC 16.10.15
-                end;  // beterna CLI 11.10.19 #1349
+                if ColoursAssigned_LT."Statistic Colour Code" = '' then begin
+                    MatrixBuffer_PT.CalcFields("Statistic Colour Code");
+                    ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");
+                end;
                 ColoursAssigned_LT.Modify();
             end;
     end;
@@ -1751,7 +1701,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         OneLoop_L := Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default;
         if SizeRunsAssigned_LT.Find('-') or OneLoop_L then begin
-            GetLocationFilter(SalesLine_PT."Location Code", LocationFilter_L);  // beterna THK 07.07.17
+            GetLocationFilter(SalesLine_PT."Location Code", LocationFilter_L);
             OnCreateMatrixFromSlsLineOnAfterGetLocFilter(SalesLine_PT, MatrixBuffer_PT, LocationFilter_L,
             MatrixLocationFilter);
             if not (IsCompleteDocument_P or NoWindows_G) then begin
@@ -1796,7 +1746,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 MatrixBuffer_PT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
                 MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
                 if not MatrixBuffer_PT.Find('-') then begin
-                    // Fashion beterna SFI 29.06.18 auskommentiert, da bei N Größengängen nur der 1. Größengang funktioniert
                     // MatrixBuffer_PT.Init();
                     // MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     // NextEntryNo_L := NextEntryNo_L + 10000;
@@ -1830,7 +1779,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         TempColoursAssigned_LTT.DeleteAll();
 
                         repeat
-                            // Fashion beterna SFI 09.07.18...
                             if SalesHeaderFunctions_LC.CheckSeasonColour(1, SalesHeader_LT."BET FN Order Type Variable") then begin
                                 //NOS Farben immer mitnehmen
                                 if ColoursAssigned_LT.NOS then begin
@@ -1851,7 +1799,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                                 TempColoursAssigned_LTT.Insert();
                             end;
-                        // ... Fashion beterna SFI 09.07.18
                         //STATT:
                         // if ShowAllColours_P OR IsCompleteDocument_P then begin
                         //  if IsCompleteDocument_P then begin
@@ -1914,8 +1861,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                     FilterSizeRunCode_L := TempSizeRunsTotal_LTT.Code
                                 else
                                     FilterSizeRunCode_L := SizeRunsAssigned_LT."Size Run";
-
-                                // Fashion beterna SFI 29.06.18 ...
                                 MatrixBuffer_PT.Init();
                                 MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                 NextEntryNo_L := NextEntryNo_L + 10000;
@@ -1937,7 +1882,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 RecRefCurrentSize_LTR := RecRef_LTR;
                                 if Counter_G[1] > 1 then
                                     SkipPrintReferences_L := false;
-                                // ... Fashion beterna SFI 29.06.18
 
                                 SalesLine_LT.Reset();
                                 SalesLine_LT.SetCurrentKey("Document No.", "No.");
@@ -1947,11 +1891,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 SalesLine_LT.SetRange("No.", SalesLine_PT."No.");
                                 SalesLine_LT.SetRange("BET FN Size Run", FilterSizeRunCode_L);
                                 SalesLine_LT.SetRange("BET FN Colour", TempColoursAssigned_LTT."Colour Code");
-                                // beterna THK 07.07.17...
                                 SalesLine_LT.SetFilter("Location Code", LocationFilter_L);
                                 // statt:
-                                //SalesLine_LT.SetRange("Location Code",SalesLine_PT."Location Code");  // BEDAV USC 17.07.14
-                                // ...beterna THK 07.07.17
                                 if SalesLine_LT.Find('-') then begin
                                     SalesLineFound_L := true;
                                     TempSalesLine_LTT.Reset();
@@ -2032,12 +1973,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 end;
 
                                 if (IsCompleteDocument_P and SalesLineFound_L) or not IsCompleteDocument_P then begin
-                                    // beterna ZN THK 07.07.17...
                                     Location_LT.Reset();
                                     Location_LT.SetFilter(Code, LocationFilter_L);
                                     if Location_LT.FindSet() then
                                         repeat
-                                            // ...beterna ZN THK 07.07.17
                                             repeat
                                                 MatrixBuffer_PT.Reset();
                                                 MatrixBuffer_PT.SetCurrentKey("Item No.", Colour, "Size Run");
@@ -2045,20 +1984,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 MatrixBuffer_PT.SetRange("Size Run", FilterSizeRunCode_L);
                                                 MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
                                                 MatrixBuffer_PT.SetRange(Colour, TempColoursAssigned_LTT."Colour Code");
-                                                MatrixBuffer_PT.SetRange("Location Code", Location_LT.Code);  // beterna THK 07.07.17
+                                                MatrixBuffer_PT.SetRange("Location Code", Location_LT.Code);
 
                                                 if SalesLineFound_L then begin
                                                     MatrixBuffer_PT.SetRange("Delivery Date", TempSalesLine_LTT."Shipment Date");
                                                     MatrixBuffer_PT.SetRange("Delivery Date 2", TempSalesLine_LTT."BET FN Latest Shipment Date");
-                                                    //MatrixBuffer_PT.SetRange("Location Code",TempSalesLine_LTT."Location Code");  // beterna THK 07.07.17
                                                 end else begin
                                                     MatrixBuffer_PT.SetRange("Delivery Date", SalesLine_PT."Shipment Date");
                                                     MatrixBuffer_PT.SetRange("Delivery Date 2", SalesLine_PT."BET FN Latest Shipment Date");
-                                                    //MatrixBuffer_PT.SetRange("Location Code",SalesLine_PT."Location Code");  // BEDAV USC 17.07.14 SalesLine_PT anstatt SalesHeader_LT  // beterna THK 07.07.17
                                                 end;
 
                                                 if MatrixBuffer_PT.IsEmpty() then begin
-                                                    //FN ROP 27.06.18...
                                                     if not SkipPrintReferences_L then
                                                         SkipPrintReferences_L := not CheckMatrixForInsertRefSize(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT."No.", FilterSizeRunCode_L, TempColourEntryBuffer_GTT."Colour Code", SalesLine_PT."BET FN Ship To Cntry Rgn Code");
 
@@ -2091,7 +2027,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                     //nur einmal drucken, bei einem Größengang
                                                     if Counter_G[1] = 1 then
                                                         SkipPrintReferences_L := true;
-                                                    //...FN ROP 27.06.18
 
                                                     MatrixBuffer_PT.Init();
                                                     MatrixBuffer_PT."Entry No." := NextEntryNo_L;
@@ -2104,13 +2039,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                     if SalesLineFound_L then begin
                                                         MatrixBuffer_PT."Delivery Date" := TempSalesLine_LTT."Shipment Date";
                                                         MatrixBuffer_PT."Delivery Date 2" := TempSalesLine_LTT."BET FN Latest Shipment Date";
-                                                        //MatrixBuffer_PT."Location Code" := TempSalesLine_LTT."Location Code";  // beterna THK 07.07.17
                                                     end else begin
                                                         MatrixBuffer_PT."Delivery Date" := SalesLine_PT."Shipment Date";
                                                         MatrixBuffer_PT."Delivery Date 2" := SalesLine_PT."BET FN Latest Shipment Date";
-                                                        //MatrixBuffer_PT."Location Code" := SalesLine_PT."Location Code";  // BEDAV USC 17.07.14 SalesLine_PT anstatt SalesHeader_LT  // beterna THK 07.07.17
                                                     end;
-                                                    MatrixBuffer_PT."Location Code" := Location_LT.Code;  // beterna THK 07.07.17
+                                                    MatrixBuffer_PT."Location Code" := Location_LT.Code;
                                                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Quantity;
                                                     MatrixBuffer_PT."Entry No. Size" := CurrentEntryNoSize_L;
                                                     MatrixBuffer_PT."Source Type" := Database::"Sales Line";
@@ -2120,16 +2053,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                                                     LinesWritten_L := true;
 
-                                                    SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);//BEDAV SF 04.03.16
+                                                    SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);
 
                                                     SetQuantitiesFromSalesLine(MatrixBuffer_PT, Item_LT, RecRefCurrentSize_LTR);
                                                     MatrixBuffer_PT.Get(MatrixBuffer_PT."Entry No.");
                                                     UpdateTotals(RecRefTotal_LTR, MatrixBuffer_PT);
                                                 end;
                                             until EndLoopSalesLines(TempSalesLine_LTT, SalesLineFound_L);
-                                        // beterna THK 07.07.17...
                                         until Location_LT.Next() = 0;
-                                    // ...beterna THK 07.07.17
                                 end;
                             until TempSizeRunsTotal_LTT.Next() = 0;
 
@@ -2142,7 +2073,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                         NextEntryNo_L := NextEntryNo_L + 10000;
                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
-                        // beterna SFI 01.08.18 MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Total;
                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
                         MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
@@ -2155,7 +2085,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                         NextEntryNo_L := NextEntryNo_L + 10000;
                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
-                        // beterna SFI 01.08.18 MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Space;
                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
                         MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
@@ -2175,7 +2104,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         end;
 
         CheckMatrixBuffer(MatrixBuffer_PT);
-        MatrixBuffer_PT.Reset();  // beterna USC 07.04.17 (#889)
+        MatrixBuffer_PT.Reset();
     end;
 
     procedure EndLoopSalesLines(var SalesLine_PT: Record "Sales Line"; SalesLineFound_P: Boolean): Boolean
@@ -2206,10 +2135,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SalesLine_LT.SetRange("Shipment Date", MatrixBuffer_PT."Delivery Date");
         SalesLine_LT.SetRange("BET FN Latest Shipment Date", MatrixBuffer_PT."Delivery Date 2");
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
                     ItemVariant_LT.Reset();
@@ -2278,10 +2205,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 TempMatrixBuffer_LTT.Get(MatrixBuffer_PT."Entry No. Size");
                 RecRefSize_LTR.GetTable(TempMatrixBuffer_LTT);
                 RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-                //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
                     //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                    // ...FN ROP 12.06.18
                     if RecRefQuantity_LTR.FieldExist(Index_L) then begin
                         if not Evaluate(DecimalBuffer_L, Format(RecRefQuantity_LTR.Field(Index_L))) then
                             DecimalBuffer_L := 0;
@@ -2307,7 +2232,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 SalesLine_LT.SetRange("No.", MatrixBuffer_PT."Item No.");
                 SalesLine_LT.SetRange("BET FN Size Run", MatrixBuffer_PT."Size Run");
                 SalesLine_LT.SetRange("BET FN Colour", MatrixBuffer_PT.Colour);
-                SalesLine_LT.SetRange("Location Code", MatrixBuffer_PT."Location Code");  // BEDAV USC 17.07.14
+                SalesLine_LT.SetRange("Location Code", MatrixBuffer_PT."Location Code");
                 if SalesLine_LT.FindSet(true) then
                     repeat
                         TempMatrixBuffer_LTT.Reset();
@@ -2406,7 +2331,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             end else
                                 SalesLine_LT.FieldError(Quantity, StrSubstNo(MustBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped")));
 
-                        if SalesLine_LT."BET FN Price From Sales Inv No" = '' then begin //BEDAV SF 18.02.16
+                        if SalesLine_LT."BET FN Price From Sales Inv No" = '' then begin
                             if SavePrice_P <> SalesLine_LT."Unit Price" then begin
                                 SalesLine_LT.Validate("Unit Price", SavePrice_P);
                                 ModifyLine_L := true;
@@ -2416,7 +2341,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 SalesLine_LT.Validate("Line Discount %", SaveDiscount_P);
                                 ModifyLine_L := true;
                             end;
-                        end;  //BEDAV SF 18.02.16
+                        end;
 
                         if SaveSuggestedRetailPrice_P <> SalesLine_LT."BET FN Suggested Retail Price" then begin
                             SalesLine_LT.Validate("BET FN Suggested Retail Price", SaveSuggestedRetailPrice_P);
@@ -2445,7 +2370,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         ModifyLine_L := true;
                     end;
 
-                    if SalesLine_LT."BET FN Price From Sales Inv No" = '' then begin //BEDAV SF 18.02.16
+                    if SalesLine_LT."BET FN Price From Sales Inv No" = '' then begin
                         if SavePrice_P <> SalesLine_LT."Unit Price" then begin
                             SalesLine_LT.Validate("Unit Price", SavePrice_P);
                             ModifyLine_L := true;
@@ -2455,7 +2380,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             SalesLine_LT.Validate("Line Discount %", SaveDiscount_P);
                             ModifyLine_L := true;
                         end;
-                    end; //BEDAV SF 18.02.16
+                    end;
 
                     if SaveSuggestedRetailPrice_P <> SalesLine_LT."BET FN Suggested Retail Price" then begin
                         SalesLine_LT.Validate("BET FN Suggested Retail Price", SaveSuggestedRetailPrice_P);
@@ -2488,12 +2413,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 SalesLine_LT.Validate("Variant Code", VariantCode_P);
                 SalesLine_LT.Validate(Quantity, Quantity_P);
                 SalesLine_LT.Validate("Location Code", MatrixBuffer_PT."Location Code");
-                if SalesLine_LT."BET FN Price From Sales Inv No" = '' then begin //BEDAV SF 18.02.16
+                if SalesLine_LT."BET FN Price From Sales Inv No" = '' then begin
                     if (MatrixBuffer_PT.Price <> 0) then
                         SalesLine_LT.Validate("Unit Price", MatrixBuffer_PT.Price);
                     if (MatrixBuffer_PT."Discount %" <> 0) then
                         SalesLine_LT.Validate("Line Discount %", MatrixBuffer_PT."Discount %");
-                end;//BEDAV SF 18.02.16
+                end;
                 if (MatrixBuffer_PT."Price 2" <> 0) then
                     SalesLine_LT.Validate("BET FN Suggested Retail Price", MatrixBuffer_PT."Price 2");
                 SalesLine_LT.Validate("Shipment Date", MatrixBuffer_PT."Delivery Date");
@@ -2601,10 +2526,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 if MatrixBuffer_PT.FindFirst() then begin
                     RecRefFrom_LTR.GetTable(TempMatrixBuffer_LTT);
                     RecRefTo_LTR.GetTable(MatrixBuffer_PT);
-                    //FN ROP 12.06.18...
                     for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
                         //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                        // ...FN ROP 12.06.18
                         MatrixBuffer_LT := MatrixBuffer_PT;
                         if CheckIfVariantExists(MatrixBuffer_PT, MatrixBuffer_PT, Index_L) then begin
                             FieldRef_LFR := RecRefTo_LTR.Field(Index_L);
@@ -2655,10 +2578,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 end;
 
                 RecRef_LTR.GetTable(MatrixBuffer_PT);
-                //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
                     //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                    // ...FN ROP 12.06.18
                     if Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then begin
                         FieldRef_LFR := RecRef_LTR.Field(Index_L);
                         FieldRef_LFR.Value('');
@@ -2681,7 +2602,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         DecimalBuffer_L: Decimal;
         Index_L: Integer;
     begin
-        // BEDAV USC 03.11.15 FromColour_P, ToColour_P  Code 10=>Code35
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         MatrixBuffer_PT.SetRange(Colour, FromColour_P);
@@ -2714,10 +2634,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 if MatrixBuffer_PT.FindFirst() then begin
                     RecRefFrom_LTR.GetTable(TempMatrixBuffer_LTT);
                     RecRefTo_LTR.GetTable(MatrixBuffer_PT);
-                    //FN ROP 12.06.18...
                     for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
                         //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                        // ...FN ROp 12.06.18
                         MatrixBuffer_LT := MatrixBuffer_PT;
                         if CheckIfVariantExists(MatrixBuffer_PT, MatrixBuffer_PT, Index_L) then begin
                             FieldRef_LFR := RecRefTo_LTR.Field(Index_L);
@@ -2749,7 +2667,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Index_L: Integer;
         DeleteAllQuantitiesQst: Label 'Delete all quantities for Order %1 Item %2, Colour %3, Size Run %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
-        // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
         if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllQuantitiesQst, MatrixBuffer_PT."Source No.", MatrixBuffer_PT."Item No.", Colour_P, SizeRun_P), false) then
             exit;
 
@@ -2760,10 +2677,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if MatrixBuffer_PT.FindSet(true) then
             repeat
                 RecRef_LTR.GetTable(MatrixBuffer_PT);
-                //FN ROP 12.06.18...
                 for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
                     //for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-                    // ...FN ROP 12.06.18
                     if Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then begin
                         FieldRef_LFR := RecRef_LTR.Field(Index_L);
                         FieldRef_LFR.Value('');
@@ -2832,10 +2747,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
             exit;
 
         if (FieldNo_P < MatrixBuffer_PT.FieldNo("Field 1")) or
-          //FN ROP 12.06.18...
           (FieldNo_P > MatrixBuffer_PT.FieldNo("Field 40"))
         //statt:(FieldNo_P > MatrixBuffer_PT.FieldNo("Field 20"))
-        // ...FN ROP 12.06.18
         then
             exit;
 
@@ -2866,11 +2779,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
             MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Total)
         else
             MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::"Total Receipt");
-        // beterna DAN 17.11.17..
         //MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
         MatrixBuffer_PT.SetRange("Item No.", TempMatrixBuffer_LTT."Item No.");
-        // ..beterna DAN 17.11.17
-        MatrixBuffer_PT.SetRange("Lot Code", TempMatrixBuffer_LTT."Lot Code"); // BEDAV THK 29.12.15
+        MatrixBuffer_PT.SetRange("Lot Code", TempMatrixBuffer_LTT."Lot Code");
         if MatrixBuffer_PT.FindFirst() then begin
             RecRefSumLine_LTR.GetTable(MatrixBuffer_PT);
             FieldRefSumLine_LFR := RecRefSumLine_LTR.Field(FieldNo_P);
@@ -2926,7 +2837,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         EntryNoSize_L: Integer;
         Index_L: Integer;
     begin
-        // BEDAV USC 03.11.15 Colour_L Code 10=>Code35
         if (MatrixBuffer_PT."Source Type" = Database::"Transfer Line") or
            (MatrixBuffer_PT."Source Type" = Database::"BET FN Distribution Line Purch")
         then
@@ -3018,7 +2928,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                         Database::"BET FN Advice Line":
                                             begin
                                                 AdviceHeader_LT.Get(WhseRcptLine_LT."Source No.");
-                                                if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, AdviceHeader_LT."First Order No.") then // BEDAV THK 14.04.16 statt "Order No."
+                                                if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, AdviceHeader_LT."First Order No.") then
                                                     VendorNo_L := PurchHeader_LT."Pay-to Vendor No.";
                                             end;
                                     end;
@@ -3106,11 +3016,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         MatrixBuffer_PT.Get(EntryNoSize_L);
         RecRefSize_LTR.GetTable(MatrixBuffer_PT);
-
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             Clear(Size_L);
             Clear(DecimalBuffer_L);
             Clear(Price_L);
@@ -3170,7 +3077,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                             Database::"BET FN Advice Line":
                                                 begin
                                                     AdviceHeader_LT.Get(WhseRcptLine_LT."Source No.");
-                                                    if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, AdviceHeader_LT."First Order No.") then // BEDAV THK 14.04.16 statt "Order No."
+                                                    if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, AdviceHeader_LT."First Order No.") then
                                                         VendorNo_L := PurchHeader_LT."Pay-to Vendor No.";
                                                 end;
                                         end;
@@ -3323,7 +3230,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
         ReferenceSizeExistsForCountryErr: Label 'The reference Size %2 exists for the country %1.', Comment = '%1 %2';
     begin
-        // Fashion beterna SFI 29.06.18
         if ReferenceSize_P = '' then
             exit(false);
 
@@ -3607,8 +3513,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Clear(ColoursAssigned_LT);
         ColoursAssigned_LT.SetFilter("Item No.", PurchaseLineMatrix_LT."Item No.");
         ColoursAssigned_LT.SetFilter("Colour Code", PurchaseLineMatrix_PT.GetFilter(Colour));
-
-        // Fashion beterna SFI 29.06.18...
         PurchaseLineMatrix_PT.Init();
         PurchaseLineMatrix_PT."Document Class" := PurchaseLineMatrix_PT."Document Class"::Purchase;
         PurchaseLineMatrix_PT."Document Type" := PurchaseLineMatrix_LT."Document Type";
@@ -3630,7 +3534,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLineMatrix_PT.Prefacing := PurchaseLineMatrix_LT.Prefacing;
         PurchaseLineMatrix_PT."Colour Description" := CountryRegionCode_P;
         PurchaseLineMatrix_PT.Insert();
-        // ... Fashion beterna SFI 29.06.18
 
         RecordRef_LRR.GetTable(PurchaseLineMatrix_PT);
         for Index_L := PurchaseLineMatrix_PT.FieldNo("Field 1") to PurchaseLineMatrix_PT.FieldNo("Field 40") do
@@ -3697,8 +3600,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if not CallFromQtyLotBase_P then
             if MatrixBuffer_PT."Lot Quantity" = xMatrixBuffer_PT."Lot Quantity" then
                 exit;
-
-        // BEDAV THK 29.12.15...
         CurrMatrixBuffer_LT := MatrixBuffer_PT;
         CopyMatrixBufferTemp(MatrixBufferTemp_PT, TempMatrixBuffer_LTT);
         TempMatrixBuffer_LTT.Reset();
@@ -3708,7 +3609,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         if TempMatrixBuffer_LTT.FindSet() then
             repeat
                 MatrixBuffer_PT.Get(TempMatrixBuffer_LTT."Entry No.");
-                // ...BEDAV THK 29.12.15
 
                 //Größenzeile ermitteln
                 MatrixBufferTemp_PT.Reset();
@@ -3720,7 +3620,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 MatrixBufferTemp_PT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
                 MatrixBufferTemp_PT.SetRange("Lot Code", MatrixBuffer_PT."Lot Code");
                 MatrixBufferTemp_PT.SetRange(Colour, MatrixBuffer_PT.Colour);
-                MatrixBufferTemp_PT.SetRange("Size Run", MatrixBuffer_PT."Size Run"); // BEDAV THK 29.12.15
+                MatrixBufferTemp_PT.SetRange("Size Run", MatrixBuffer_PT."Size Run");
                 MatrixBufferTemp_PT.SetRange("Line Type", MatrixBufferTemp_PT."Line Type"::"Quantity Lot Base");
                 MatrixBufferTemp_PT.FindFirst();
                 MatrixQtyLotBaseRecRef_LRR.GetTable(MatrixBufferTemp_PT);
@@ -3729,7 +3629,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 MatrixBufferTemp_PT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
                 MatrixBufferTemp_PT.SetRange("Lot Code", MatrixBuffer_PT."Lot Code");
                 MatrixBufferTemp_PT.SetRange(Colour, MatrixBuffer_PT.Colour);
-                MatrixBufferTemp_PT.SetRange("Size Run", MatrixBuffer_PT."Size Run"); // BEDAV THK 29.12.15
+                MatrixBufferTemp_PT.SetRange("Size Run", MatrixBuffer_PT."Size Run");
                 MatrixBufferTemp_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type");
                 if MatrixBufferTemp_PT.Find('-') then begin
                     TempMatrixBufferSave_LTTT.Reset();
@@ -3738,10 +3638,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         TempMatrixBufferSave_LTTT := MatrixBufferTemp_PT;
 
                         i := MatrixBufferTemp_PT.FieldNo("Field 1");
-                        //FN ROP 12.06.18...
                         for i := MatrixBufferTemp_PT.FieldNo("Field 1") to MatrixBufferTemp_PT.FieldNo("Field 40") do begin
                             //statt:for i := MatrixBufferTemp_PT.FieldNo("Field 1") to MatrixBufferTemp_PT.FieldNo("Field 20") do begin
-                            // ...FN ROP 12.06.18
                             MatrixQtyRecRef_LRR.GetTable(MatrixBufferTemp_PT);
                             if not Evaluate(Size_L, Format(MatrixSizeRecRef_LRR.Field(i))) then
                                 Size_L := '';
@@ -3753,7 +3651,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 if QtyBase_L <> 0 then begin
                                     xMatrixBuffer_LT := MatrixBufferTemp_PT;
 
-                                    Qty_L := QtyBase_L * CurrMatrixBuffer_LT."Lot Quantity"; // BEDAV THK 29.12.15 statt MatrixBuffer_PT
+                                    Qty_L := QtyBase_L * CurrMatrixBuffer_LT."Lot Quantity";
 
                                     FieldRef_LFR := MatrixQtyRecRef_LRR.Field(i);
                                     if Qty_L = 0 then
@@ -3762,8 +3660,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                         FieldRef_LFR.Value := Format(Qty_L);
 
                                     FieldRef_LFR := MatrixQtyRecRef_LRR.Field(MatrixBufferTemp_PT.FieldNo("Lot Quantity"));
-                                    if CurrMatrixBuffer_LT."Lot Quantity" <> 0 then             // BEDAV THK 29.12.15 statt MatrixBuffer_PT
-                                        FieldRef_LFR.Value := CurrMatrixBuffer_LT."Lot Quantity"  // BEDAV THK 29.12.15 statt MatrixBuffer_PT
+                                    if CurrMatrixBuffer_LT."Lot Quantity" <> 0 then
+                                        FieldRef_LFR.Value := CurrMatrixBuffer_LT."Lot Quantity"
                                     else
                                         FieldRef_LFR.Value := 0;
 
@@ -3782,10 +3680,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         end;
                     until MatrixBufferTemp_PT.Next() = 0;
                 end;
-            until TempMatrixBuffer_LTT.Next() = 0;  // BEDAV THK 29.12.15
+            until TempMatrixBuffer_LTT.Next() = 0;
 
         //Cusor setzen
-        MatrixBuffer_PT.Get(CurrMatrixBuffer_LT."Entry No."); // BEDAV THK 29.12.15
+        MatrixBuffer_PT.Get(CurrMatrixBuffer_LT."Entry No.");
         MatrixBufferTemp_PT.Get(MatrixBuffer_PT."Entry No.");
         MatrixBuffer_PT := MatrixBufferTemp_PT;
     end;
@@ -3838,7 +3736,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     ColoursAssigned_LT.Init();
                     ColoursAssigned_LT."Item No." := ColourEntryBuffer_PT."Item No.";
                     ColoursAssigned_LT.Validate("Colour Code", ColourEntryBuffer_PT."Colour Code");
-                    ColoursAssigned_LT."Statistic Colour Code" := ColourEntryBuffer_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+                    ColoursAssigned_LT."Statistic Colour Code" := ColourEntryBuffer_PT."Statistic Colour Code";
                     ColoursAssigned_LT."Colour Description" := ColourEntryBuffer_PT."Colour Description";
                     ColoursAssigned_LT.Insert();
 
@@ -3850,8 +3748,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     TempMatrixBuffer_LTT.Colour := ColourEntryBuffer_PT."Colour Code";
                     TempMatrixBuffer_LTT.Insert();
                 end else begin
-                    if ColourEntryBuffer_PT."Statistic Colour Code" <> ColoursAssigned_LT."Statistic Colour Code" then begin  // BEDAV USC 16.10.15
-                        ColoursAssigned_LT."Statistic Colour Code" := ColourEntryBuffer_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+                    if ColourEntryBuffer_PT."Statistic Colour Code" <> ColoursAssigned_LT."Statistic Colour Code" then begin
+                        ColoursAssigned_LT."Statistic Colour Code" := ColourEntryBuffer_PT."Statistic Colour Code";
                         UpdateColour_L := true;
                     end;
 
@@ -3920,7 +3818,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PurchLine_LT.SetRange("No.", ColourEntryBuffer_PT."Item No.");
                 PurchLine_LT.SetRange("BET FN Colour", ColourEntryBuffer_PT."Colour Code");
                 if not PurchLine_LT.IsEmpty() then begin
-                    PurchLine_LT.ModifyAll("BET FN Statistic Colour Code", ColourEntryBuffer_PT."Statistic Colour Code");  // BEDAV USC 16.10.15
+                    PurchLine_LT.ModifyAll("BET FN Statistic Colour Code", ColourEntryBuffer_PT."Statistic Colour Code");
                     PurchLine_LT.ModifyAll("BET FN Colour Description", ColourEntryBuffer_PT."Colour Description");
                 end;
             until ColourEntryBuffer_PT.Next() = 0;
@@ -3954,7 +3852,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNoBase_L: Integer;
         ColourMenuLbl: Label '&je Farbe ein Lot,&Mehrfarblot,&Einfarblot';
     begin
-        //BEDAV THK 15.12.15 - überarbeitet
         TempColourEntryBuffer_GTT.Reset();
         if TempColourEntryBuffer_GTT.IsEmpty() then
             exit;
@@ -4148,10 +4045,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         LotHeader_LT: Record "BET FN Lot Header";
     begin
-        // BEDAV THK 29.12.15 Parameter geändert - vorher MatrixBuffer_PT
         LotHeader_LT.Reset();
-        //LotHeader_LT.SetRange("Item No.",MatrixBuffer_PT."Item No."); // BEDAV THK 29.12.15
-        LotHeader_LT.SetRange("Item No.", ItemNo_P);                     // BEDAV THK 29.12.15
+        LotHeader_LT.SetRange("Item No.", ItemNo_P);
         exit(not LotHeader_LT.IsEmpty());
     end;
 
@@ -4161,7 +4056,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         NoLotsFoundErr: Label 'No Lots were found for Item No. %1.', Comment = '%1';
     begin
-        // BEDAV THK 29.12.15 - Parameter Rec_PT durch PurchaseLine_PT ersetzt - überarbeitet
         if not CheckLotHeaderExists(PurchaseLine_PT."No.") then begin
             Message(NoLotsFoundErr, PurchaseLine_PT."No.");
             exit;
@@ -4198,7 +4092,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         CurrentEntryNoSize_L: Integer;
         NextEntryNoBase_L: Integer;
     begin
-        //BEDAV THK 17.12.15 - überarbeitet
         PurchaseLine_PT.TestField(Type, PurchaseLine_PT.Type::Item);
         PurchaseLine_PT.TestField("No.");
 
@@ -4381,11 +4274,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         ColoursAssigned_LT."Item No." := MatrixBuffer_PT."Item No.";
                         ColoursAssigned_LT.Validate("Colour Code", MatrixBuffer_PT.Colour);
                         ColoursAssigned_LT."Colour Description" := CopyStr(MatrixBuffer_PT."Description 2", 1, MaxStrLen(ColoursAssigned_LT."Colour Description"));
-                        ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");  // BEDAV USC 16.10.15
+                        ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");
                         ColoursAssigned_LT.Insert();
 
-                        ColoursAssigned_LT.Validate("RGB Value"); // BEDAV THK 30.12.15
-                        ColoursAssigned_LT.Modify();                // BEDAV THK 30.12.15
+                        ColoursAssigned_LT.Validate("RGB Value");
+                        ColoursAssigned_LT.Modify();
                     end;
                 until MatrixBuffer_PT.Next() = 0;
 
@@ -4400,12 +4293,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 ColoursAssigned_LT."Item No." := MatrixBuffer_PT."Item No.";
                 ColoursAssigned_LT.Validate("Colour Code", MatrixBuffer_PT.Colour);
                 ColoursAssigned_LT."Colour Description" := CopyStr(MatrixBuffer_PT."Description 2", 1, MaxStrLen(ColoursAssigned_LT."Colour Description"));
-                MatrixBuffer_PT.CalcFields("Statistic Colour Code");  // beterna CLI 11.10.19 #1349
-                ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");  // BEDAV USC 16.10.15
+                MatrixBuffer_PT.CalcFields("Statistic Colour Code");
+                ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");
                 ColoursAssigned_LT.Insert();
 
-                ColoursAssigned_LT.Validate("RGB Value"); // BEDAV THK 30.12.15
-                ColoursAssigned_LT.Modify();                // BEDAV THK 30.12.15
+                ColoursAssigned_LT.Validate("RGB Value");
+                ColoursAssigned_LT.Modify();
             end;
         end;
     end;
@@ -4416,7 +4309,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         LotMgt_LC: Codeunit "BET FN Lot Mgt";
     begin
-        // BEDAV THK 14.04.16 - komplett überarbeitet
         if LotHeader_LT.Get(CurrMatrixBuffer_PT."Item No.", CurrMatrixBuffer_PT."Lot Code") then
             exit;
 
@@ -4475,12 +4367,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.CopyFilters(TempMatrixBufferSave_LTTT);
         MatrixBuffer_PT.Get(TempMatrixBufferSave_LTTT."Entry No.");
         RecRefMatrix_LRR.GetTable(MatrixBuffer_PT);
-
-        // BEDAV THK 14.04.16... Programmierung auf Basis "Lot Line" wurde entfernt
-        //FN ROP 12.06.18...
         for FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do begin
             //statt:for FieldIndex_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if not Evaluate(MatrixSize_L, Format(RecRefMatrixSize_LRR.Field(FieldIndex_L))) then
                 MatrixSize_L := '';
             if not Evaluate(QuantityBuffer_L, Format(RecRefMatrix_LRR.Field(FieldIndex_L))) then
@@ -4502,14 +4390,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 LotMgt_LC.CreateLotDetailLine(MatrixBuffer_PT."Item No.", MatrixBuffer_PT."Lot Code", VariantCode_L, QuantityBuffer_L);
             end;
         end;
-        // ...BEDAV THK 14.04.16
     end;
 
     local procedure CreateMatrixSize(PurchaseLine_PT: Record "Purchase Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer)
     var
         PurchaseLine_LT: Record "Purchase Line";
     begin
-        // BEDAV THK 29.12.15
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
@@ -4538,14 +4424,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MultiDate_L: Boolean;
         CurrentEntryNoSize_L: Integer;
     begin
-        // BEDAV THK 29.12.15
         Item_LT.Get(PurchaseLine_PT."No.");
         PurchaseHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
-
-        //FN ROP 03.07.18...
         Clear(Vendor_LT);
         if Vendor_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.") then;
-        // ...FN ROP 03.07.18
 
         // Prüfen, ob bereits Matrixzeilen existieren
         MatrixBuffer_PT.Reset();
@@ -4560,12 +4442,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
             CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Space,
                                   0, '', '', TempTempColourEntryBuffer_LTTT, '', false, 0, SingleQuantitiesLbl);
         end;
-
-        // beterna DAN 05.09.17..
         MultiDate_L := IsMultiShipmentDate(PurchaseLine_PT, PurchaseHeader_LT."Expected Receipt Date");
         if MultiDate_L then
             GetShipmentDates(PurchaseLine_PT, TempDateBuffer_LTT);
-        // ..beterna DAN 050.9.17
 
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.", PurchaseLine_PT."No.");
@@ -4598,22 +4477,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             NextEntryNo_P += 100;
                             CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Size, 0, SizeRunsTotal_LT.Code, SizeRunsTotal_LT."Size Run Group",
                                                   TempColourEntryBuffer_GTT, '', false, NextEntryNo_P, '');
-
-                            //beterna MTH 09.08.18...
                             // RecRef_LTR.GetTable(MatrixBuffer_PT);
                             // SetSizes(RecRef_LTR,Item_LT);
                             // RecRefCurrentSize_LTR := RecRef_LTR;
-                            //...beterna MTH 09.08.18
 
                         end;
-                        //beterna MTH 09.08.18...
                         RecRef_LTR.GetTable(MatrixBuffer_PT);
                         SetSizes(RecRef_LTR, Item_LT);
                         RecRefCurrentSize_LTR := RecRef_LTR;
-                        //...beterna MTH 09.08.18
                         CurrentEntryNoSize_L := MatrixBuffer_PT."Entry No.";
-
-                        //FN ROP 03.07.18...
                         if CheckMatrixForInsertRefSize(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT."No.", SizeRunsTotal_LT.Code, TempColourEntryBuffer_GTT."Colour Code", Vendor_LT."Country/Region Code") then begin
                             NextEntryNo_P += 100;
                             CreatePurchMatrixLine(MatrixBuffer_PT
@@ -4632,9 +4504,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                             SetReferenceSizes2(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT, Vendor_LT."Country/Region Code");
                         end;
-                        // ...FN ROP 03.07.18
-
-                        // beterna DAN 05.09.17..
                         if MultiDate_L then begin
                             TempDateBuffer_LTT.Reset();
                             TempDateBuffer_LTT.FindSet(false);
@@ -4659,14 +4528,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                     MatrixBuffer_PT."Delivery Date" := TempDateBuffer_LTT."Period Start";
                                     MatrixBuffer_PT.Modify();
                                     if not MatrixLineExists_L then begin
-                                        SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);//BEDAV SF 04.03.16
+                                        SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);
                                         SetQuantitiesFromPurchaseLine(MatrixBuffer_PT, Item_LT, RecRefCurrentSize_LTR);
                                         UpdateTotals(RecRefTotal_LTR, MatrixBuffer_PT);
                                     end;
                                 end;
                             until TempDateBuffer_LTT.Next() = 0;
                         end else begin
-                            // ..beterna DAN 05.09.17
                             // Mengenzeile
                             MatrixBuffer_PT.Reset();
                             MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
@@ -4685,12 +4553,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                 CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Quantity, 0, SizeRunsTotal_LT.Code, SizeRunsTotal_LT."Size Run Group",
                                                       TempColourEntryBuffer_GTT, '', false, CurrentEntryNoSize_L, TempColourEntryBuffer_GTT."Colour Description");
                                 if not MatrixLineExists_L then begin
-                                    SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);//BEDAV SF 04.03.16
+                                    SetMatrixViewForNonEditable(MatrixBuffer_PT, RecRefCurrentSize_LTR);
                                     SetQuantitiesFromPurchaseLine(MatrixBuffer_PT, Item_LT, RecRefCurrentSize_LTR);
                                     UpdateTotals(RecRefTotal_LTR, MatrixBuffer_PT);
                                 end;
                             end;
-                        end;   // beterna DAN 05.09.17
+                        end;
                     until SizeRunsAssigned_LT.Next() = 0;
             until TempColourEntryBuffer_GTT.Next() = 0;
 
@@ -4717,7 +4585,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TempLotHeader_LTT: Record "BET FN Lot Header" temporary;
         PurchaseLine_LT: Record "Purchase Line";
     begin
-        // BEDAV THK 29.12.15
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
@@ -4760,7 +4627,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixLotLineExists_L: Boolean;
         CurrentEntryNoSize_L: Integer;
     begin
-        // BEDAV THK 29.12.15
         Item_LT.Get(PurchaseLine_PT."No.");
         PurchaseHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
 
@@ -4779,23 +4645,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
         end;
 
         LotHeader_LT.Get(Item_LT."No.", LotCode_P);
-
-        // BEDAV THK 14.04.16...
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
         SizeRunsAssigned_LT.FindFirst();
-        // ...BEDAV THK 14.04.16
 
         //Größenzeile
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Item No.", Item_LT."No.");
         MatrixBuffer_PT.SetRange("Lot Code", LotCode_P);
-        MatrixBuffer_PT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");  // BEDAV THK 14.04.16 statt LotLine_LT."Size Run"
+        MatrixBuffer_PT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
         if not MatrixBuffer_PT.FindFirst() then begin
-            SizeRunsTotal_LT.Get(SizeRunsAssigned_LT."Size Run"); // BEDAV THK 14.04.16 statt LotLine_LT."Size Run"
+            SizeRunsTotal_LT.Get(SizeRunsAssigned_LT."Size Run");
             NextEntryNo_P += 10000;
-            CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Size, LotHeader_LT."Lot Type", SizeRunsAssigned_LT."Size Run", // BEDAV THK 14.04.16 statt LotLine_LT."Size Run"
+            CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Size, LotHeader_LT."Lot Type", SizeRunsAssigned_LT."Size Run",
                                   SizeRunsTotal_LT."Size Run Group", TempTempColourEntryBuffer_LTTT, LotHeader_LT."Lot Code", true, NextEntryNo_P, '');
         end;
         CurrentEntryNoSize_L := MatrixBuffer_PT."Entry No.";
@@ -4806,7 +4669,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefTotal_LTR.Open(Database::"BET FN Matrix Buffer");
 
         //Lotbasismengenzeile
-        // BEDAV THK 14.04.16... Anpassung an neues Lot-Datenmodell, alte Programmierung entfernt
         LotDetailLine_LT.Reset();
         LotDetailLine_LT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", Size);
         LotDetailLine_LT.SetRange("Item No.", Item_LT."No.");
@@ -4859,7 +4721,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     TempMatrixBuffer_LTT.Insert();
                 end;
             until LotDetailLine_LT.Next() = 0;
-        // ...BEDAV THK 14.04.16
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Total);
@@ -4869,7 +4730,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             //Summenzeile
             Clear(TempTempColourEntryBuffer_LTTT);
             NextEntryNo_P += 10000;
-            CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Total, LotHeader_LT."Lot Type", SizeRunsAssigned_LT."Size Run",  // BEDAV THK 14.04.16 statt LotLine_LT."Size Run"
+            CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_P, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Total, LotHeader_LT."Lot Type", SizeRunsAssigned_LT."Size Run",
                                   SizeRunsTotal_LT."Size Run Group", TempTempColourEntryBuffer_LTTT, LotHeader_LT."Lot Code", true, CurrentEntryNoSize_L, '');
             SetTotals(MatrixBuffer_PT, RecRefTotal_LTR);
 
@@ -4902,7 +4763,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNoBase_L: Integer;
         NextEntryNoLine_L: Integer;
     begin
-        // BEDAV THK 29.12.15
         TempColourEntryBuffer_GTT.Reset();
         if TempColourEntryBuffer_GTT.IsEmpty() then
             exit;
@@ -5064,7 +4924,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Item_LT: Record Item;
         PurchaseHeader_LT: Record "Purchase Header";
     begin
-        // BEDAV THK 29.12.15
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.Init();
         MatrixBuffer_PT."Entry No." := NextEntryNo_P;
@@ -5099,12 +4958,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
             NextEntryNo_P += 1;
             MatrixBuffer_PT."Entry No." := NextEntryNo_P;
         end;
-        // ... TK FN 01.04.2021
     end;
 
     local procedure GetNextEntryNo(NextEntryNo_P: Integer; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; ItemNo_P: Code[20]): Integer
     begin
-        // BEDAV THK 29.12.15
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         MatrixBuffer_PT.SetRange("Item No.", ItemNo_P);
@@ -5128,8 +4985,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         QtyperLot_L: Decimal;
         Index_L: Integer;
     begin
-        // BEDAV THK 29.12.15
-        // BEDAV THK 14.04.16 - Komplett überarbeitet, Anpassung an neues Lot-Datenmodell
         FashionSetup_LT.Get();
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey("Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %", "BET FN Lot Code");
@@ -5142,10 +4997,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLine_LT.SetRange("BET FN Lot Code", MatrixBuffer_PT."Lot Code");
 
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if Item_PT."BET FN Identification Nos Type" = Item_PT."BET FN Identification Nos Type"::Default then begin
                     ItemVariant_LT.Reset();
@@ -5179,7 +5032,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                         HasChanged_L := true;
                     end;
-                    // BEDAV THK 29.12.15...
                 end else begin
                     Vendor_LT.Get(PurchaseHeader_GT."Buy-from Vendor No.");
                     if Vendor_LT."BET FN Purch Only Allowd Vrnts" then begin
@@ -5187,7 +5039,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         FieldRef_LFR.Value(FashionSetup_LT."Symb. Invalid Variants Matrix");
                         HasChanged_L := true;
                     end;
-                    // ...BEDAV THK 29.12.15
                 end;
             end;
 
@@ -5209,7 +5060,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         LotHeader_LT: Record "BET FN Lot Header";
     begin
-        // BEDAV THK 29.12.15
         LotHeader_LT.Reset();
         LotHeader_LT.SetRange("Item No.", ItemNo_P);
         if LotHeader_LT.FindLast() then begin
@@ -5217,7 +5067,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             while LotHeader_LT.Get(ItemNo_P, LotCode_R) do
                 LotCode_R := IncStr(LotCode_R);
         end else
-            LotCode_R := '001';  // BEDAV THK 14.04.16 statt '01'
+            LotCode_R := '001';
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Item No.", ItemNo_P);
@@ -5232,14 +5082,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetPurchaseHeader(PurchaseHeader_PT: Record "Purchase Header")
     begin
-        // BEDAV THK 29.12.15
         PurchaseHeader_GT := PurchaseHeader_PT;
     end;
 
     local procedure SetColourEntryBuffer(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer"; ItemNo_P: Code[20]; ColourCode_P: Code[35]; ClearBuffer_P: Boolean)
     begin
-        // BEDAV THK 29.12.15
-        // BEDAV FD 29.04.16 ColourCode_P Code10 -> Code35
         if ClearBuffer_P then begin
             ColourEntryBuffer_PT.Reset();
             ColourEntryBuffer_PT.DeleteAll();
@@ -5262,7 +5109,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         HasChanged_L: Boolean;
         Index_L: Integer;
     begin
-        //BEDAV SF 04.03.16
         //Für nicht editierbare Felder in der Matrix ein Trennzeichen einfügen. Bessere Optik
 
         FashionSetup_LT.Get();
@@ -5275,10 +5121,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         CurrentMatrixBuffer_LT := MatrixBuffer_PT;
 
         RecRefQuantity_LTR.GetTable(MatrixBuffer_PT);
-        //FN ROP 12.06.18...
         for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 40") do
             //statt:for Index_L := MatrixBuffer_PT.FieldNo("Field 1") to MatrixBuffer_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 12.06.18
             if RecRefCurrentSize_PTR.FieldExist(Index_L) then begin
                 if not CheckIfVariantExists(MatrixBuffer_PT, MatrixBuffer_PT, Index_L) then begin
                     FieldRef_LFR := RecRefQuantity_LTR.Field(Index_L);
@@ -5297,7 +5141,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         LocationGroup_LT: Record "BET FN Location Group";
         Location_LT: Record Location;
     begin
-        // beterna THK 07.07.17
         Clear(LocationFilter_P);
         Location_LT.Get(LocationCode_P);
         if Location_LT."BET FN Avail Loc Gr Sales Ord" <> '' then
@@ -5310,7 +5153,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         PurchaseLine_LT: Record "Purchase Line";
     begin
-        // beterna DAN 05.09.17 erstellt
 
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
@@ -5325,7 +5167,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         PurchaseLine_LT: Record "Purchase Line";
     begin
-        // beterna DAN 05.09.17 erstellt
 
         if not DateBuffer_PTT.IsTemporary() then
             exit;
@@ -5368,8 +5209,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
 
         //PrintContainerCompSetup_LT.Get();
-
-        // FN TB 26.05.14 ...
         Clear(TempSalesLine_LTT);
         Clear(SalesPost_LC);
         TempVATAmountLine_LTT.DeleteAll();
@@ -5377,28 +5216,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SalesPost_LC.GetSalesLines(SalesHeader_PT, TempSalesLine_LTT, 0);
         TempSalesLine_LTT.CalcVATAmountLines(0, SalesHeader_PT, TempSalesLine_LTT, TempVATAmountLine_LTT);
         TempSalesLine_LTT.UpdateVATOnLines(0, SalesHeader_PT, TempSalesLine_LTT, TempVATAmountLine_LTT);
-        // ... FN TB 26.05.14
-
-        // FN TB 28.05.14 ...
         MoreLines_L := TempSalesLine_LTT.Find('+');
         while MoreLines_L and (TempSalesLine_LTT."No." = '') and (TempSalesLine_LTT.Description = '') and
               (TempSalesLine_LTT."Description 2" = '') and (TempSalesLine_LTT.Quantity = 0) and (TempSalesLine_LTT.Amount = 0)
         do
             MoreLines_L := TempSalesLine_LTT.Next(-1) <> 0;
         TempSalesLine_LTT.SetRange("Line No.", 0, TempSalesLine_LTT."Line No.");
-        // ... FN TB 28.05.14
 
         if QuantityType_P = QuantityType_P::"Outstanding Quantity" then
             TempSalesLine_LTT.SetFilter("Outstanding Quantity", '<>%1', 0);
-
-        //FN ROP 29.06.18...
         RecRef_LTR.GetTable(SalesHeader_PT);
         CountryCode_L := GetCountryForSizeTranslation_FN(RecRef_LTR);
-        // ...FN ROP 29.06.18
 
         if TempSalesLine_LTT.Find('-') then
             repeat
-                // FN TB 22.05.14 ...
                 if TempSalesLine_LTT.Type = TempSalesLine_LTT.Type::Item then begin
                     // bestehende Zeilen nach Aggregierungskriterien filtern (mindestens alle Felder die in Bericht ausgegeben werden, außer Größen und Mengen)
                     PrintMatrixContainer_PT.Reset();
@@ -5434,7 +5265,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := TempSalesLine_LTT.Type;
                     PrintMatrixContainerBuffer_LT."No." := TempSalesLine_LTT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := TempSalesLine_LTT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempSalesLine_LTT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempSalesLine_LTT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := TempSalesLine_LTT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := TempSalesLine_LTT."Shipment Date";
                     PrintMatrixContainerBuffer_LT.Price := TempSalesLine_LTT."Unit Price";
@@ -5452,8 +5283,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."VAT Identifier" := TempSalesLine_LTT."VAT Identifier";
                     PrintMatrixContainerBuffer_LT."Colour Description" := TempSalesLine_LTT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TempSalesLine_LTT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Line";//FN ROP 14.06.18
-                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;//FN ROP 29.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Line";
+                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;
 
                     NextEntryNo_L += 10000;
 
@@ -5461,9 +5292,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , PrintAllSizes_P
-                                                , CompressSizes_P //FN ROP 14.06.18
-                                                , QuantityType_P  //FN ROP 15.06.18
-                                                , PrintReferenceSize_P//FN ROP 29.06.18
+                                                , CompressSizes_P
+                                                , QuantityType_P
+                                                , PrintReferenceSize_P
                                               );
                 end;
 
@@ -5495,15 +5326,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 end;
 
                 // Beträge erhöhen
-                // FN TB 13.06.14 ...
                 PrintMatrixContainer_PT."Amount incl. VAT" += TempSalesLine_LTT."Amount Including VAT";
                 PrintMatrixContainer_PT."Inv. Discount Amount" += TempSalesLine_LTT."Inv. Discount Amount";
                 PrintMatrixContainer_PT.Amount += TempSalesLine_LTT.Amount;
                 PrintMatrixContainer_PT."Line Amount" += TempSalesLine_LTT."Line Amount";
-                // ... FN TB 13.06.14
 
                 PrintMatrixContainer_PT.Modify();
-            // ... FN TB 22.05.14
             until TempSalesLine_LTT.Next() = 0;
     end;
 
@@ -5576,7 +5404,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     PrintMatrixContainerBuffer_LT."No." := TempSalesLine_LTT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := TempSalesLine_LTT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempSalesLine_LTT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempSalesLine_LTT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := TempSalesLine_LTT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT.Price := TempSalesLine_LTT."Unit Price";
                     PrintMatrixContainerBuffer_LT."Line Discount %" := TempSalesLine_LTT."Line Discount %";
@@ -5586,15 +5414,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := CopyStr(TempSalesLine_LTT."Unit of Measure", 1, MaxStrLen(PrintMatrixContainerBuffer_LT."Unit of Measure"));
                     PrintMatrixContainerBuffer_LT."Colour Description" := TempSalesLine_LTT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TempSalesLine_LTT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 15.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
 
@@ -5649,19 +5477,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         SalesShipmentLine_LT.Reset();
         SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_PT."No.");
-
-        // FN TB 10.06.14 ...
         MoreLines_L := SalesShipmentLine_LT.Find('+');
         while MoreLines_L and (SalesShipmentLine_LT."No." = '') and (SalesShipmentLine_LT.Description = '') and
               (SalesShipmentLine_LT."Description 2" = '') and (SalesShipmentLine_LT.Quantity = 0)
         do
             MoreLines_L := SalesShipmentLine_LT.Next(-1) <> 0;
         SalesShipmentLine_LT.SetRange("Line No.", 0, SalesShipmentLine_LT."Line No.");
-        // ... FN TB 10.06.14
 
         if SalesShipmentLine_LT.Find('-') then
             repeat
-                // FN TB 10.06.14 ...
                 if SalesShipmentLine_LT.Type = SalesShipmentLine_LT.Type::Item then begin
                     // bestehende Zeilen nach Aggregierungskriterien filtern (mindestens alle Felder die in Bericht ausgegeben werden, außer Größen und Mengen)
                     PrintMatrixContainer_PT.Reset();
@@ -5683,7 +5507,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     else
                         CreateNewLine_L := true;
                 end else
-                    CreateNewLine_L := true;  //beterna LS 25.06.2018 true statt false
+                    CreateNewLine_L := true;
 
                 if CreateNewLine_L then begin
                     // neue Zeile anlegen
@@ -5694,7 +5518,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Allow Invoice Disc." := SalesShipmentLine_LT."Allow Invoice Disc.";
                     PrintMatrixContainerBuffer_LT."No." := SalesShipmentLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := SalesShipmentLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := SalesShipmentLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := SalesShipmentLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := SalesShipmentLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := SalesShipmentLine_LT."Posting Date";
                     PrintMatrixContainerBuffer_LT."Location Code" := SalesShipmentLine_LT."Location Code";
@@ -5705,15 +5529,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Suggested Retail Price" := SalesShipmentLine_LT."BET FN Suggested Retail Price";
                     PrintMatrixContainerBuffer_LT."Colour Description" := SalesShipmentLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := SalesShipmentLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Shipment Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Shipment Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
                 end;
@@ -5736,7 +5560,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainer_PT.Sum := QuantityBuffer_L;
                 end;
                 PrintMatrixContainer_PT.Modify();
-            // ... FN TB 10.06.14
             until SalesShipmentLine_LT.Next() = 0;
     end;
 
@@ -5766,22 +5589,18 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
-
-        // FN TB 28.05.14 ...
         MoreLines_L := SalesInvoiceLine_LT.Find('+');
         while MoreLines_L and (SalesInvoiceLine_LT."No." = '') and (SalesInvoiceLine_LT.Description = '') and
               (SalesInvoiceLine_LT."Description 2" = '') and (SalesInvoiceLine_LT.Quantity = 0) and (SalesInvoiceLine_LT.Amount = 0)
         do
             MoreLines_L := SalesInvoiceLine_LT.Next(-1) <> 0;
         SalesInvoiceLine_LT.SetRange("Line No.", 0, SalesInvoiceLine_LT."Line No.");
-        // ... FN TB 28.05.14
 
         RecRef_LTR.GetTable(SalesInvoiceHeader_PT);
         CountryCode_L := GetCountryForSizeTranslation_FN(RecRef_LTR);
 
         if SalesInvoiceLine_LT.Find('-') then
             repeat
-                // FN TB 28.05.14 ...
                 if SalesInvoiceLine_LT.Type = SalesInvoiceLine_LT.Type::Item then begin
                     // bestehende Zeilen nach Aggregierungskriterien filtern (mindestens alle Felder die in Bericht ausgegeben werden, außer Größen und Mengen)
                     PrintMatrixContainer_PT.Reset();
@@ -5820,7 +5639,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := SalesInvoiceLine_LT.Type;
                     PrintMatrixContainerBuffer_LT."No." := SalesInvoiceLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := SalesInvoiceLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := SalesInvoiceLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := SalesInvoiceLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := SalesInvoiceLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := SalesInvoiceLine_LT."Shipment Date";
                     PrintMatrixContainerBuffer_LT.Price := SalesInvoiceLine_LT."Unit Price";
@@ -5841,17 +5660,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."VAT Identifier" := SalesInvoiceLine_LT."VAT Identifier";
                     PrintMatrixContainerBuffer_LT."Colour Description" := SalesInvoiceLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := SalesInvoiceLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Invoice Line";//FN ROP 14.06.18
-                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;//FN ROP 29.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Invoice Line";
+                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           // FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  // FN ROP 14.06.18
-                                               , PrintReferenceSize_P      // FN ROP 29.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
+                                               , PrintReferenceSize_P
                                              );
                 end;
 
@@ -5877,23 +5696,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 end;
 
                 // Beträge erhöhen
-                // FN TB 13.06.14 ...
                 PrintMatrixContainer_PT."Amount incl. VAT" += SalesInvoiceLine_LT."Amount Including VAT";
                 PrintMatrixContainer_PT."Inv. Discount Amount" += SalesInvoiceLine_LT."Inv. Discount Amount";
                 PrintMatrixContainer_PT.Amount += SalesInvoiceLine_LT.Amount;
                 PrintMatrixContainer_PT."Line Amount" += SalesInvoiceLine_LT."Line Amount";
-                // ... FN TB 13.06.14
 
                 PrintMatrixContainer_PT.Modify();
-                // ... FN TB 28.05.14
 
                 // Zolltarifnr.
-                if PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item then // FN TB 02.06.14
+                if PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item then
                     CreateLineTariffNo_FN(SalesInvoiceLine_LT."Document No."
                                          , SalesInvoiceLine_LT."No."
                                          , SalesInvoiceLine_LT.Quantity
                                          , SalesInvoiceLine_LT."Line Amount"
-                                         , SalesInvoiceLine_LT."Net Weight" // FN TB 12.01.15
+                                         , SalesInvoiceLine_LT."Net Weight"
                                          , TariffnoBuffer_PT
                                         );
 
@@ -5920,24 +5736,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         SalesCrMemoLine_LT.Reset();
         SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
-
-        // FN TB 10.06.14 ...
         MoreLines_L := SalesCrMemoLine_LT.Find('+');
         while MoreLines_L and (SalesCrMemoLine_LT."No." = '') and (SalesCrMemoLine_LT.Description = '') and
               (SalesCrMemoLine_LT."Description 2" = '') and (SalesCrMemoLine_LT.Quantity = 0) and (SalesCrMemoLine_LT.Amount = 0)
         do
             MoreLines_L := SalesCrMemoLine_LT.Next(-1) <> 0;
         SalesCrMemoLine_LT.SetRange("Line No.", 0, SalesCrMemoLine_LT."Line No.");
-        // ... FN TB 10.06.14
-
-        //FN ROP 03.07.18...
         RecRef_LTR.GetTable(SalesCrMemoHeader_PT);
         CountryCode_L := GetCountryForSizeTranslation_FN(RecRef_LTR);
-        // ...FN ROP 03.07.18
 
         if SalesCrMemoLine_LT.Find('-') then
             repeat
-                // FN TB 10.06.14 ...
                 if SalesCrMemoLine_LT.Type = SalesCrMemoLine_LT.Type::Item then begin
                     // bestehende Zeilen nach Aggregierungskriterien filtern (mindestens alle Felder die in Bericht ausgegeben werden, außer Größen und Mengen)
                     PrintMatrixContainer_PT.Reset();
@@ -5968,7 +5777,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Allow Invoice Disc." := SalesCrMemoLine_LT."Allow Invoice Disc.";
                     PrintMatrixContainerBuffer_LT."No." := SalesCrMemoLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := SalesCrMemoLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := SalesCrMemoLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := SalesCrMemoLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := SalesCrMemoLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := SalesCrMemoLine_LT."Shipment Date";
                     PrintMatrixContainerBuffer_LT.Price := SalesCrMemoLine_LT."Unit Price";
@@ -5980,8 +5789,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := CopyStr(SalesCrMemoLine_LT."Unit of Measure", 1, MaxStrLen(PrintMatrixContainerBuffer_LT."Unit of Measure"));
                     PrintMatrixContainerBuffer_LT."Colour Description" := SalesCrMemoLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := SalesCrMemoLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Cr.Memo Line";//FN ROP 14.06.18
-                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L; //FN ROP 03.07.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Cr.Memo Line";
+                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
@@ -6013,23 +5822,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 end;
 
                 // Beträge erhöhen
-                // FN TB 13.06.14 ...
                 PrintMatrixContainer_PT."Amount incl. VAT" += SalesCrMemoLine_LT."Amount Including VAT";
                 PrintMatrixContainer_PT."Inv. Discount Amount" += SalesCrMemoLine_LT."Inv. Discount Amount";
                 PrintMatrixContainer_PT.Amount += SalesCrMemoLine_LT.Amount;
                 PrintMatrixContainer_PT."Line Amount" += SalesCrMemoLine_LT."Line Amount";
-                // ... FN TB 13.06.14
 
                 PrintMatrixContainer_PT.Modify();
-                // ... FN TB 10.06.14
 
                 // Zolltarifnr.
-                if PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item then // FN TB 10.06.14
+                if PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item then
                     CreateLineTariffNo_FN(SalesCrMemoLine_LT."Document No."
                                          , SalesCrMemoLine_LT."No."
                                          , SalesCrMemoLine_LT.Quantity
                                          , SalesCrMemoLine_LT."Line Amount"
-                                         , SalesCrMemoLine_LT."Net Weight" // FN TB 12.01.15
+                                         , SalesCrMemoLine_LT."Net Weight"
                                          , TariffnoBuffer_PT
                                        );
 
@@ -6046,7 +5852,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 11.07.14: neue Funktion
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -6094,7 +5899,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Allow Invoice Disc." := ReturnReceiptLine_LT."Allow Invoice Disc.";
                     PrintMatrixContainerBuffer_LT."No." := ReturnReceiptLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := ReturnReceiptLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := ReturnReceiptLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := ReturnReceiptLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := ReturnReceiptLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := ReturnReceiptLine_LT."Shipment Date";
                     PrintMatrixContainerBuffer_LT.Price := ReturnReceiptLine_LT."Unit Price";
@@ -6105,15 +5910,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := CopyStr(ReturnReceiptLine_LT."Unit of Measure", 1, MaxStrLen(PrintMatrixContainerBuffer_LT."Unit of Measure"));
                     PrintMatrixContainerBuffer_LT."Colour Description" := ReturnReceiptLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := ReturnReceiptLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Return Receipt Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Return Receipt Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
                 end;
@@ -6225,7 +6030,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Location Code" := WhsShipLine_LT."Location Code";
                     PrintMatrixContainerBuffer_LT.Description := WhsShipLine_LT.Description;
                     PrintMatrixContainerBuffer_LT."No. 2" := WhsShipLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Warehouse Shipment Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Warehouse Shipment Line";
 
                     if SalesLine_LT.Quantity <> 0 then
                         PrintMatrixContainerBuffer_LT."Amount incl. VAT" := SalesLine_LT."Amount Including VAT" / SalesLine_LT.Quantity;
@@ -6234,9 +6039,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
-                                                , false // FN TB 22.05.14 erstmal mit false belegen -> Verhalten wie früher
-                                                , false // FN ROP 14.06.18
-                                                , QuantityType_L::Quantity //FN ROP 14.06.18
+                                                , false
+                                                , false
+                                                , QuantityType_L::Quantity
                                                 , false
                                               );
 
@@ -6258,19 +6063,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 RecRef_LTR.GetTable(PrintMatrixContainer_PT);
 
                 for i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 1") to
-                           //FN ROP 07.06.18...
                            PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40")
                 //statt:PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20")
-                // ...FN ROP 07.06.18
                 do begin
                     SizeCount_L := SizeCount_L + 1;
                     SizeBuffer_L := '';
                     SizeBuffer_L := Format(RecRef_LTR.Field(i_L));
                     if SizeBuffer_L = WhsShipLine_LT."BET FN Size" then
-                        //FN ROP 07.06.18...
                         i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40");
                     //statt:i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20");
-                    // ...FN ROP 07.06.18
                 end;
 
                 DecimalBuffer_L := 0;
@@ -6297,7 +6098,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 18.06.14: Verwendung von PrintContainerCompSetup_LT ausgebaut, neuer Parameter PrintAllSizes_P
 
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -6326,22 +6126,21 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PrintMatrixContainerBuffer_LT.Type::Item;
                     PrintMatrixContainerBuffer_LT."No." := WhsShipLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := WhsShipLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := WhsShipLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := WhsShipLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Location Code" := WhsShipLine_LT."Location Code";
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := WhsShipLine_LT."Unit of Measure Code";
                     PrintMatrixContainerBuffer_LT.Description := WhsShipLine_LT.Description;
                     PrintMatrixContainerBuffer_LT."Colour Description" := WhsShipLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := WhsShipLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Warehouse Shipment Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Warehouse Shipment Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , PrintAllSizes_P
-                                                , CompressSizes_P           //FN ROP 14.06.18
-                                                , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                                , CompressSizes_P
+                                                , QuantityType_L::Quantity
                                                 , false
                                              );
                 end;
@@ -6352,17 +6151,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                  , WhsShipLine_LT."No."
                                                  , WhsShipLine_LT."Line No."
                                               );
-
-                // FN TB 18.06.14 ...
                 // Menge eintragen
-                QuantityBuffer_L := WhsShipLine_LT."Qty. Outstanding"; // FN TB 18.07.14: Qty. Outstanding
+                QuantityBuffer_L := WhsShipLine_LT."Qty. Outstanding";
 
                 PrintMatrixContainer_PT.Get(PrintMatrixContainer_PT."Entry No.");
 
                 AddQuantity_FN(PrintMatrixContainer_PT, WhsShipLine_LT."BET FN Size", QuantityBuffer_L);
 
                 PrintMatrixContainer_PT.Modify();
-            // ... FN TB 18.06.14
             until WhsShipLine_LT.Next() = 0;
     end;
 
@@ -6376,16 +6172,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 18.06.14: Verwendung von PrintContainerCompSetup_LT ausgebaut, neuer Parameter PrintAllSizes_P
         //PrintContainerCompSetup_LT.Get();
 
         PostedWhseShipmentLine_LT.Reset();
         PostedWhseShipmentLine_LT.SetRange("No.", PostedWhseShipmentHeader_PT."No.");
-
-        //FN ROP 29.06.18...
         RecRef_LTR.GetTable(PostedWhseShipmentHeader_PT);
         Country_L := GetCountryForSizeTranslation_FN(RecRef_LTR);
-        // ...FN ROP 29.06.18
 
         if PostedWhseShipmentLine_LT.Find('-') then
             repeat
@@ -6402,10 +6194,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PrintMatrixContainer_PT.SetRange(Price, PostedWhseShipmentLine_LT."BET FN Unit Price");
                 PrintMatrixContainer_PT.SetRange("Line Discount %", PostedWhseShipmentLine_LT."BET FN Line Discount Pctg");
                 PrintMatrixContainer_PT.SetRange("Order No.", PostedWhseShipmentLine_LT."Source No.");
-                //FN CLI 15.03.18 ...
                 //statt:  PrintMatrixContainer_PT.SetRange("Description 2",Format(PostedWhseShipmentLine_LT."Source Document",0,1)); // Auftrag,Rücksendung,...
                 PrintMatrixContainer_PT.SetRange("Source Document", PostedWhseShipmentLine_LT."Source Document");
-                //... FN CLI 15.03.18
                 PrintMatrixContainer_PT.SetRange("Unit of Measure", PostedWhseShipmentLine_LT."Unit of Measure Code");
 
                 if not PrintMatrixContainer_PT.FindFirst() then begin
@@ -6415,24 +6205,21 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PrintMatrixContainerBuffer_LT.Type::Item;
                     PrintMatrixContainerBuffer_LT."No." := PostedWhseShipmentLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := PostedWhseShipmentLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PostedWhseShipmentLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := PostedWhseShipmentLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := PostedWhseShipmentLine_LT."Posting Date";
                     PrintMatrixContainerBuffer_LT."Location Code" := PostedWhseShipmentLine_LT."Location Code";
                     PrintMatrixContainerBuffer_LT.Price := PostedWhseShipmentLine_LT."BET FN Unit Price";
                     PrintMatrixContainerBuffer_LT."Line Discount %" := PostedWhseShipmentLine_LT."BET FN Line Discount Pctg";
                     PrintMatrixContainerBuffer_LT."Order No." := PostedWhseShipmentLine_LT."Source No.";
-                    //FN CLI 15.03.18 ...
                     //statt:  PrintMatrixContainerBuffer_LT."Description 2" := Format(PostedWhseShipmentLine_LT."Source Document",0,1); // Auftrag,Rücksendung,...
                     PrintMatrixContainerBuffer_LT."Description 2" := PostedWhseShipmentLine_LT."Description 2";
                     PrintMatrixContainerBuffer_LT."Source Document" := PostedWhseShipmentLine_LT."Source Document"; // Auftrag,Rücksendung,...
-                                                                                                                    //... FN CLI 15.03.18
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := PostedWhseShipmentLine_LT."Unit of Measure Code";
                     PrintMatrixContainerBuffer_LT.Description := PostedWhseShipmentLine_LT.Description;
                     PrintMatrixContainerBuffer_LT."Colour Description" := PostedWhseShipmentLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := PostedWhseShipmentLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Posted Whse. Shipment Line";//FN ROP 14.06.18
-                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := Country_L;//FN ROP 29.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Posted Whse. Shipment Line";
+                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := Country_L;
 
 
                     NextEntryNo_L += 10000;
@@ -6440,9 +6227,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
-                                               , PrintReferenceSize_G      //FN ROP 29.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
+                                               , PrintReferenceSize_G
                                               );
                 end;
 
@@ -6452,8 +6239,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 , PostedWhseShipmentLine_LT."No."
                                                 , PostedWhseShipmentLine_LT."Line No."
                                                 );
-
-                // FN TB 18.06.14 ...
                 // Menge eintragen
                 QuantityBuffer_L := PostedWhseShipmentLine_LT.Quantity;
 
@@ -6465,7 +6250,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PrintMatrixContainer_PT.Amount += PostedWhseShipmentLine_LT."BET FN Amount";
 
                 PrintMatrixContainer_PT.Modify();
-            // ... FN TB 18.06.14
             until PostedWhseShipmentLine_LT.Next() = 0;
     end;
 
@@ -6501,14 +6285,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PrintMatrixContainerBuffer_LT.Type::Item;
                     PrintMatrixContainerBuffer_LT."No." := WarehouseReceiptLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := WarehouseReceiptLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := WarehouseReceiptLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := WarehouseReceiptLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Location Code" := WarehouseReceiptLine_LT."Location Code";
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := WarehouseReceiptLine_LT."Unit of Measure Code";
                     PrintMatrixContainerBuffer_LT.Description := WarehouseReceiptLine_LT.Description;
                     PrintMatrixContainerBuffer_LT."Colour Description" := WarehouseReceiptLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := WarehouseReceiptLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Warehouse Receipt Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Warehouse Receipt Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
@@ -6575,7 +6358,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PrintMatrixContainerBuffer_LT.Type::Item;
                     PrintMatrixContainerBuffer_LT."No." := PostedWhseReceiptLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := PostedWhseReceiptLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PostedWhseReceiptLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := PostedWhseReceiptLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := PostedWhseReceiptLine_LT."Posting Date";
                     PrintMatrixContainerBuffer_LT."Location Code" := PostedWhseReceiptLine_LT."Location Code";
@@ -6583,15 +6365,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Description := PostedWhseReceiptLine_LT.Description;
                     PrintMatrixContainerBuffer_LT."Colour Description" := PostedWhseReceiptLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := PostedWhseReceiptLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Posted Whse. Receipt Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Posted Whse. Receipt Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
                 end;
@@ -6640,11 +6422,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchPost_LC.GetPurchLines(PurchaseHeader_PT, TempPurchaseLine_LTT, 0);
         TempPurchaseLine_LTT.CalcVATAmountLines(0, PurchaseHeader_PT, TempPurchaseLine_LTT, TempVATAmountLine_LTT);
         TempPurchaseLine_LTT.UpdateVATOnLines(0, PurchaseHeader_PT, TempPurchaseLine_LTT, TempVATAmountLine_LTT);
-
-        //FN ROP 28.06.18...
         RecRef_LTR.GetTable(PurchaseHeader_PT);
         CountryCode_L := GetCountryForSizeTranslation_FN(RecRef_LTR);
-        // ...FN ROP 28.06.18
 
         if TempPurchaseLine_LTT.Find('-') then
             repeat
@@ -6681,7 +6460,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := TempPurchaseLine_LTT.Type;
                     PrintMatrixContainerBuffer_LT."No." := TempPurchaseLine_LTT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := TempPurchaseLine_LTT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempPurchaseLine_LTT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempPurchaseLine_LTT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := TempPurchaseLine_LTT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := TempPurchaseLine_LTT."Expected Receipt Date";
                     PrintMatrixContainerBuffer_LT.Price := TempPurchaseLine_LTT."Direct Unit Cost";
@@ -6697,8 +6476,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."VAT Identifier" := TempPurchaseLine_LTT."VAT Identifier";
                     PrintMatrixContainerBuffer_LT."Colour Description" := TempPurchaseLine_LTT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TempPurchaseLine_LTT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purchase Line";//FN ROP 15.06.18
-                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;//FN ROP 28.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purchase Line";
+                    PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;
 
                     NextEntryNo_L += 10000;
 
@@ -6732,17 +6511,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 end;
 
                 // Beträge erhöhen
-                // FN TB 13.06.14 ...
                 PrintMatrixContainer_PT."Amount incl. VAT" += TempPurchaseLine_LTT."Amount Including VAT";
                 PrintMatrixContainer_PT."Inv. Discount Amount" += TempPurchaseLine_LTT."Inv. Discount Amount";
                 PrintMatrixContainer_PT.Amount += TempPurchaseLine_LTT.Amount;
                 PrintMatrixContainer_PT."Line Amount" += TempPurchaseLine_LTT."Line Amount";
-                // ... FN TB 13.06.14
 
                 PrintMatrixContainer_PT.Modify();
 
             until TempPurchaseLine_LTT.Next() = 0;
-        // ... FN TB 26.05.14
     end;
 
     procedure IC_FillPrintContainerFromT38_FN(PurchaseHeader_PT: Record "Purchase Header"; CompanyName_P: Text[30]; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; QuantityType_P: Option Quantity,"Outstanding Quantity")
@@ -6810,7 +6586,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PurchaseLine_LT.Type;
                     PrintMatrixContainerBuffer_LT."No." := PurchaseLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := PurchaseLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PurchaseLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PurchaseLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := PurchaseLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Date 1" := PurchaseLine_LT."Expected Receipt Date";
                     PrintMatrixContainerBuffer_LT.Price := PurchaseLine_LT."Direct Unit Cost";
@@ -6827,8 +6603,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , false
-                                                , false                    //FN ROP 14.06.18
-                                                , QuantityType_P           //FN ROP 14.06.18
+                                                , false
+                                                , QuantityType_P
                                                 , false
                                               );
 
@@ -6857,19 +6633,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRef_LTR.GetTable(PrintMatrixContainer_PT);
 
                     for i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 1") to
-                               //FN ROP 07.06.18...
                                PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40")
                     //statt:PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20")
-                    // ...FN ROP 07.06.18
                     do begin
                         SizeCount_L := SizeCount_L + 1;
                         SizeBuffer_L := '';
                         SizeBuffer_L := Format(RecRef_LTR.Field(i_L));
                         if SizeBuffer_L = PurchaseLine_LT."BET FN Size" then// begin
-                            //FN ROP 07.06.18...
                             i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40");
                         //statt:i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20");
-                        // ...FN ROP 07.06.18
                         //end;
                     end;
 
@@ -6948,7 +6720,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := TempPurchaseLine_LTT.Type;
                     PrintMatrixContainerBuffer_LT."No." := TempPurchaseLine_LTT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := TempPurchaseLine_LTT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempPurchaseLine_LTT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TempPurchaseLine_LTT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := TempPurchaseLine_LTT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT.Price := TempPurchaseLine_LTT."Direct Unit Cost";
                     PrintMatrixContainerBuffer_LT."Line Discount %" := TempPurchaseLine_LTT."Line Discount %";
@@ -6966,8 +6738,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
                 end;
@@ -7055,7 +6827,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PurchaseInvoiceLine_LT.Type;
                     PrintMatrixContainerBuffer_LT."No." := PurchaseInvoiceLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := PurchaseInvoiceLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PurchaseInvoiceLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PurchaseInvoiceLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := PurchaseInvoiceLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT.Price := PurchaseInvoiceLine_LT."Direct Unit Cost";
                     PrintMatrixContainerBuffer_LT."Line Discount %" := PurchaseInvoiceLine_LT."Line Discount %";
@@ -7064,15 +6836,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Order No." := PurchaseInvoiceLine_LT."Order No.";
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := CopyStr(PurchaseInvoiceLine_LT."Unit of Measure", 1, MaxStrLen(PrintMatrixContainerBuffer_LT."Unit of Measure"));
                     PrintMatrixContainerBuffer_LT."No. 2" := PurchaseInvoiceLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purch. Inv. Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purch. Inv. Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , false
-                                               , false                     //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , false
+                                               , QuantityType_L::Quantity
                                                , false
                                               );
 
@@ -7096,19 +6868,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     RecRef_LTR.GetTable(PrintMatrixContainer_PT);
 
                     for i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 1") to
-                               //FN ROP 07.06.18...
                                PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40")
                     //statt:PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20")
-                    // ...FN ROP 07.06.18
                     do begin
                         SizeCount_L := SizeCount_L + 1;
                         SizeBuffer_L := '';
                         SizeBuffer_L := Format(RecRef_LTR.Field(i_L));
                         if SizeBuffer_L = PurchaseInvoiceLine_LT."BET FN Size" then
-                            //FN ROP 07.06.18...
                             i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40");
                         //statt:i_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20");
-                        // ...FN ROP 07.06.18
                     end;
 
                     DecimalBuffer_L := 0;
@@ -7145,11 +6913,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
 
         //PrintContainerCompSetup_LT.Get();
-
-        //FN ROP 28.06.18...
         Clear(Vendor_LT);
         if Vendor_LT.Get(PurchCrMemoHdr_PT."Buy-from Vendor No.") then;
-        // ...FN ROP 28.06.18
 
         PurchCrMemoLine_LT.Reset();
         PurchCrMemoLine_LT.SetRange("Document No.", PurchCrMemoHdr_PT."No.");
@@ -7185,7 +6950,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := PurchCrMemoLine_LT.Type;
                     PrintMatrixContainerBuffer_LT."No." := PurchCrMemoLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := PurchCrMemoLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PurchCrMemoLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PurchCrMemoLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := PurchCrMemoLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT.Price := PurchCrMemoLine_LT."Direct Unit Cost";
                     PrintMatrixContainerBuffer_LT."Line Discount %" := PurchCrMemoLine_LT."Line Discount %";
@@ -7196,7 +6961,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := CopyStr(PurchCrMemoLine_LT."Unit of Measure", 1, MaxStrLen(PrintMatrixContainerBuffer_LT."Unit of Measure"));
                     PrintMatrixContainerBuffer_LT."Colour Description" := PurchCrMemoLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := PurchCrMemoLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purch. Cr. Memo Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purch. Cr. Memo Line";
                     PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := Vendor_LT."Country/Region Code";
 
                     NextEntryNo_L += 10000;
@@ -7204,8 +6969,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , PrintReferenceSize_P
                                               );
                 end;
@@ -7281,7 +7046,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Type := ReturnShipmentLine_LT.Type;
                     PrintMatrixContainerBuffer_LT."No." := ReturnShipmentLine_LT."No.";
                     PrintMatrixContainerBuffer_LT.Colour := ReturnShipmentLine_LT."BET FN Colour";
-                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := ReturnShipmentLine_LT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Statistic Colour Code" := ReturnShipmentLine_LT."BET FN Statistic Colour Code";
                     PrintMatrixContainerBuffer_LT."Size Run" := ReturnShipmentLine_LT."BET FN Size Run";
                     PrintMatrixContainerBuffer_LT."Reason Code" := ReturnShipmentLine_LT."Return Reason Code";
                     PrintMatrixContainerBuffer_LT."Location Code" := ReturnShipmentLine_LT."Location Code";
@@ -7289,15 +7054,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT.Description := ReturnShipmentLine_LT.Description;
                     PrintMatrixContainerBuffer_LT."Colour Description" := ReturnShipmentLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := ReturnShipmentLine_LT."BET FN No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Return Shipment Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Return Shipment Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
 
@@ -7334,7 +7099,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 24.06.14 ...
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -7359,28 +7123,24 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     PrintMatrixContainerBuffer_LT."No." := PackageLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := PackageLine_LT.Colour;
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PackageLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := PackageLine_LT."Size Run";
 
                     //      PrintMatrixContainerBuffer_LT.Description := PackageLine_LT.Description;
-                    PackageLine_LT.CalcFields("Colour Description"); //FN CLI 06.10.15
+                    PackageLine_LT.CalcFields("Colour Description");
                     PrintMatrixContainerBuffer_LT."Colour Description" := PackageLine_LT."Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := PackageLine_LT."Item No. 2";
-
-                    //FN LT 17.04.15...
                     Item_LT.Get(PackageLine_LT."Item No.");
                     PrintMatrixContainerBuffer_LT.Description := Item_LT.Description;
-                    //...FN LT 17.04.15
 
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"BET FN Package Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"BET FN Package Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , PrintAllSizes_P
-                                                , CompressSizes_P           //FN ROP 14.06.18
-                                                , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                                , CompressSizes_P
+                                                , QuantityType_L::Quantity
                                                 , false
                                              );
                 end;
@@ -7401,7 +7161,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                 PrintMatrixContainer_PT.Modify();
             until PackageLine_LT.Next() = 0;
-        // ... FN TB 24.06.14
     end;
 
     procedure FillPrintContainerFromT5079424_FN(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
@@ -7413,7 +7172,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 24.06.14 ...
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -7438,28 +7196,24 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     PrintMatrixContainerBuffer_LT."No." := PackageLineArchive_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := PackageLineArchive_LT.Colour;
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PackageLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := PackageLineArchive_LT."Size Run";
 
                     //      PrintMatrixContainerBuffer_LT.Description := PackageLine_LT.Description;
-                    PackageLineArchive_LT.CalcFields("Colour Description"); //FN CLI 06.10.15
+                    PackageLineArchive_LT.CalcFields("Colour Description");
                     PrintMatrixContainerBuffer_LT."Colour Description" := PackageLineArchive_LT."Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := PackageLineArchive_LT."Item No. 2";
-
-                    //FN LT 17.04.15...
                     Item_LT.Get(PackageLineArchive_LT."Item No.");
                     PrintMatrixContainerBuffer_LT.Description := Item_LT.Description;
-                    //...FN LT 17.04.15
 
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"BET FN Package Line Archive";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"BET FN Package Line Archive";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , PrintAllSizes_P
-                                                , CompressSizes_P           //FN ROP 14.06.18
-                                                , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                                , CompressSizes_P
+                                                , QuantityType_L::Quantity
                                                 , false
                                              );
                 end;
@@ -7480,7 +7234,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                 PrintMatrixContainer_PT.Modify();
             until PackageLineArchive_LT.Next() = 0;
-        // ... FN TB 24.06.14
     end;
 
     procedure FillPrintContainerFromT5740_FN(TransferHeader_PT: Record "Transfer Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
@@ -7491,14 +7244,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 25.06.14 ...
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
 
         TransferLine_LT.Reset();
         TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
-        TransferLine_LT.SetRange("Derived From Line No.", 0); // FN TB 17.11.14
+        TransferLine_LT.SetRange("Derived From Line No.", 0);
         if TransferLine_LT.Find('-') then
             repeat
                 PrintMatrixContainer_PT.Reset();
@@ -7517,22 +7269,21 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     PrintMatrixContainerBuffer_LT."No." := TransferLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := TransferLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TransferLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := TransferLine_LT."BET FN Size Run";
 
                     PrintMatrixContainerBuffer_LT.Description := TransferLine_LT.Description;
-                    TransferLine_LT.CalcFields("BET FN Colour Description"); //FN CLI 06.10.2015
+                    TransferLine_LT.CalcFields("BET FN Colour Description");
                     PrintMatrixContainerBuffer_LT."Colour Description" := TransferLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TransferLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , PrintAllSizes_P
-                                                , CompressSizes_P          //FN ROP 14.06.18
-                                                , QuantityType_L::Quantity //FN ROP 14.06.18
+                                                , CompressSizes_P
+                                                , QuantityType_L::Quantity
                                                 , false
                                              );
                 end;
@@ -7553,7 +7304,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                 PrintMatrixContainer_PT.Modify();
             until TransferLine_LT.Next() = 0;
-        // ... FN TB 25.06.14
     end;
 
     procedure FillPrintContainerFromT5744_FN(TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
@@ -7564,7 +7314,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 25.06.14 ...
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -7589,25 +7338,22 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     PrintMatrixContainerBuffer_LT."No." := TransferShipmentLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := TransferShipmentLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TransferShipmentLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := TransferShipmentLine_LT."BET FN Size Run";
 
                     PrintMatrixContainerBuffer_LT.Description := TransferShipmentLine_LT.Description;
-                    //FN CLI 06.10.2015 ...
                     PrintMatrixContainerBuffer_LT."Unit of Measure" := TransferShipmentLine_LT."Unit of Measure Code";
                     TransferShipmentLine_LT.CalcFields("BET FN Colour Description");
-                    //... FN CLI 06.10.2015
                     PrintMatrixContainerBuffer_LT."Colour Description" := TransferShipmentLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TransferShipmentLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Shipment Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Shipment Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
                                                 , PrintAllSizes_P
-                                                , CompressSizes_P           //FN ROP 14.06.18
-                                                , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                                , CompressSizes_P
+                                                , QuantityType_L::Quantity
                                                 , false
                                              );
                 end;
@@ -7628,7 +7374,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                 PrintMatrixContainer_PT.Modify();
             until TransferShipmentLine_LT.Next() = 0;
-        // ... FN TB 25.06.14
     end;
 
     procedure FillPrintContainerFromT5746_FN(TransferReceiptHeader_PT: Record "Transfer Receipt Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
@@ -7639,7 +7384,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        // FN TB 09.07.14 ...
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -7664,22 +7408,21 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     PrintMatrixContainerBuffer_LT."No." := TransferReceiptLine_LT."Item No.";
                     PrintMatrixContainerBuffer_LT.Colour := TransferReceiptLine_LT."BET FN Colour";
-                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := TransferReceiptLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
                     PrintMatrixContainerBuffer_LT."Size Run" := TransferReceiptLine_LT."BET FN Size Run";
 
                     PrintMatrixContainerBuffer_LT.Description := TransferReceiptLine_LT.Description;
-                    TransferReceiptLine_LT.CalcFields("BET FN Colour Description"); //FN CLI 06.10.2015
+                    TransferReceiptLine_LT.CalcFields("BET FN Colour Description");
                     PrintMatrixContainerBuffer_LT."Colour Description" := TransferReceiptLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TransferReceiptLine_LT."BET FN Item No 2";
-                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Receipt Line";//FN ROP 14.06.18
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Receipt Line";
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
                                                , PrintAllSizes_P
-                                               , CompressSizes_P           //FN ROP 14.06.18
-                                               , QuantityType_L::Quantity  //FN ROP 15.06.18
+                                               , CompressSizes_P
+                                               , QuantityType_L::Quantity
                                                , false
                                              );
                 end;
@@ -7700,27 +7443,24 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                 PrintMatrixContainer_PT.Modify();
             until TransferReceiptLine_LT.Next() = 0;
-        // ... FN TB 09.07.14
     end;
 
     procedure CreatePrintContainerLine_FN(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; EntryNo_P: Integer; PrintMatrixContainerBuffer_PT: Record "BET FN Print Matrix Container"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; QuantityType_P: Option Quantity,"Outstanding Quantity"; PrintReferenceSize_P: Boolean)
     begin
         PrintMatrixContainer_PT.Init();
         PrintMatrixContainer_PT."Entry No." := EntryNo_P;
-        // FN TB 22.05.14 ...
         PrintMatrixContainer_PT.TransferFields(PrintMatrixContainerBuffer_PT, false);
         PrintMatrixContainer_PT.Insert();
 
         // Größen eintragen
         SetSizes_FN(PrintMatrixContainer_PT
                     , PrintAllSizes_P
-                    , CompressSizes_P  //FN ROP 14.06.18
-                    , QuantityType_P   //FN ROP 14.06.18
-                    , PrintReferenceSize_P //FN ROP 28.06.18
+                    , CompressSizes_P
+                    , QuantityType_P
+                    , PrintReferenceSize_P
                     );
 
         PrintMatrixContainer_PT.Modify();
-        // ... FN TB 22.05.14
     end;
 
     procedure CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; DocumentType_P: Enum "BET FN Print Mtx Cnt Doc Typ"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
@@ -7811,7 +7551,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         end;
         TariffNoBuffer_PT.Price := TariffNoBuffer_PT.Price + Quantity_P;
         TariffNoBuffer_PT."Line Discount %" := TariffNoBuffer_PT."Line Discount %" + Amount_P;
-        TariffNoBuffer_PT."Quantity 2" := TariffNoBuffer_PT."Quantity 2" + (Weight_P * Quantity_P); // FN TB 12.01.15
+        TariffNoBuffer_PT."Quantity 2" := TariffNoBuffer_PT."Quantity 2" + (Weight_P * Quantity_P);
         TariffNoBuffer_PT.Modify();
     end;
 
@@ -7897,14 +7637,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
         LoopCounter_L: Integer;
         SizeCount_L: Integer;
     begin
-        // FN TB 22.05.14 ...
         RecRef_LTR.GetTable(PrintMatrixContainer_PT);
 
         for LoopCounter_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 1") to
-                             //FN ROP 07.06.18...
                              PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40")
         //statt:PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20")
-        // ...FN ROP 07.06.18
         do begin
             SizeCount_L := SizeCount_L + 1;
             SizeBuffer_L := '';
@@ -7912,7 +7649,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             if SizeBuffer_L = Size_P then
                 exit(SizeCount_L);
         end;
-        // ... FN TB 22.05.14
     end;
 
     local procedure SetSizes_FN(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; QuantityType_P: Option Quantity,"Outstanding Quantity"; PrintReferenceSize_P: Boolean)
@@ -7951,25 +7687,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                     FieldRef_LFR := RecRef_LTR.Field((PrintMatrixContainer_PT.FieldNo("Size 1") - 1) + FieldCounter_L);
                     FieldRef_LFR.Value(SizesAssigned_LT.Size);
-
-                    //FN ROP 28.06.18...
                     if PrintReferenceSize_P
                     then begin
                         FieldRef_LFR := RecRef_LTR.Field((PrintMatrixContainer_PT.FieldNo("Reference Size 1") - 1) + FieldCounter_L);
                         FieldRef_LFR.Value(GetSizeTranslationByCountry(PrintMatrixContainer_PT."Size Run", SizesAssigned_LT.Size, PrintMatrixContainer_PT."Country/Region Ref.Size Code", PrintReferenceSize_P));
                     end else begin
                         FieldRef_LFR := RecRef_LTR.Field((PrintMatrixContainer_PT.FieldNo("Reference Size 1") - 1) + FieldCounter_L);
-                        // beterna CLI 05.11.2018 #1087 ...
                         //FieldRef_LFR.Value(SizesAssigned_LT.Size);
                         FieldRef_LFR.Value(GetPrintSize_FN(PrintMatrixContainer_PT."Size Run", SizesAssigned_LT.Size));
-                        // ...beterna CLI 05.11.2018
                     end;
-                    // ...FN ROP 28.06.18
-
-                    // beterna CLI 05.11.2018 #1087...
                     FieldRef_LFR := RecRef_LTR.Field((PrintMatrixContainer_PT.FieldNo("Print Size 1") - 1) + FieldCounter_L);
                     FieldRef_LFR.Value(GetPrintSize_FN(PrintMatrixContainer_PT."Size Run", SizesAssigned_LT.Size));
-                    // ...beterna CLI 05.11.2018
                 end;
 
             until (SizesAssigned_LT.Next() = 0) or (FieldCounter_L = 40);
@@ -7987,16 +7715,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SizeBuffer_L: Code[10];
         FieldCounter_L: Integer;
     begin
-        // FN TB 22.05.14 ...
         if PrintMatrixContainer_PT.Type <> PrintMatrixContainer_PT.Type::Item then
             exit;
 
         RecRef_LTR.GetTable(PrintMatrixContainer_PT);
         for FieldCounter_L := PrintMatrixContainer_PT.FieldNo("Size 1") to
-                              //FN ROP 07.06.18...
                               PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40")
         //statt:PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20")
-        // ...FN ROP 07.06.18
         do begin
             FieldRef_LFR := RecRef_LTR.Field(FieldCounter_L);
             SizeBuffer_L := FieldRef_LFR.Value();
@@ -8008,7 +7733,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             end;
         end;
         RecRef_LTR.SetTable(PrintMatrixContainer_PT);
-        // ... FN TB 22.05.14
     end;
 
     procedure InsertQuanitiy_FN(QuantityType_P: Option Quantity,"Outstanding Quantity"; PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; TempPurchaseLine_PTT: Record "Purchase Line" temporary; var QuantityBuffer_P: Decimal)
@@ -8561,7 +8285,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Steps: Integer;
         PreviousColumnSetCouldNotBeFoundErr: Label 'The previous column set could not be found.';
     begin
-        // beterna CLI 24.02.19
         // Kopie von GenerateMatrixData, erweitert um zweite CaptionFieldNo
         Clear(CaptionSet);
         CaptionRange := '';

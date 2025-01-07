@@ -4,7 +4,6 @@
 /// </summary>
 page 5138692 "BET FN Admeasurement Scale Ln"
 {
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
 
     AutoSplitKey = true;
     Caption = 'Lines';
@@ -191,7 +190,7 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     begin
         Clear(SizeCaption);
         BETFNAdmeasurementScaleLn.Reset();
-        BETFNAdmeasurementScaleLn.SetRange("Document No.", Rec."Document No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", Rec."Document No.");
         BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Size);
         if BETFNAdmeasurementScaleLn.Find('-') then
             ShowSize(BETFNAdmeasurementScaleLn)
@@ -240,7 +239,6 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     /// <returns>Return value of type Text.</returns>
     procedure GetCaptionClassValue(FieldNo: Integer): Text
     begin
-        // BEDAV USC 13.02.13..
         // statt: if SizeCaption[FieldNo_P] = '' then
         if SizeCaption[FieldNo] = '' then
             exit(' ');

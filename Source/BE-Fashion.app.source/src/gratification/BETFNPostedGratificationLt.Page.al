@@ -4,7 +4,6 @@
 /// </summary>
 page 5232703 "BET FN Posted Gratification Lt"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
     Caption = 'Posted Gratifications';

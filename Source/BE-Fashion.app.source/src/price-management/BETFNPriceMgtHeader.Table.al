@@ -4,13 +4,6 @@
 /// </summary>
 table 5079251 "BET FN Price Mgt Header"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 + 12.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV SF 26.03.15 Löschen Preisverwaltung Lagerorte
-    // beterna TK 14.09.2017 #1003 Preisverwaltung beachtet Preisgruppen nicht
-    // beterna FD 05.09.18  - Kopplung In-Season <> Preisverwaltung
-    // beterna CLI 25.10.2018 - #1005: Textkonstante 5079205_G angepasst, Funktion ReductionDate-OnValidate angepasst
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 4 No. Series
 
     Caption = 'Price Management';
     DrillDownPageId = "BET FN Price Mgt List";
@@ -47,7 +40,7 @@ table 5079251 "BET FN Price Mgt Header"
                 if "Reduction Date" <> xRec."Reduction Date" then begin
 
                     if (Status <> Status::Open) and (Status <> Status::Processed) then
-                        Error(AllAttributesProtectedErr, Status::Released);  // beterna CLI 25.10.2018
+                        Error(AllAttributesProtectedErr, Status::Released);
 
                     // Update price management lines
                     PriceManagementLine_LT.Reset();
@@ -188,7 +181,6 @@ table 5079251 "BET FN Price Mgt Header"
                 Item_LT: Record Item;
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
             begin
-                // beterna TK 14.09.2017 #1003 Preisverwaltung beachtet Preisgruppen nicht ...
                 if xRec."Customer Price Group" <> Rec."Customer Price Group" then begin
                     TestModStatus();
                     PriceManagementLine_LT.Reset();
@@ -206,7 +198,6 @@ table 5079251 "BET FN Price Mgt Header"
                             PriceManagementLine_LT.Modify();
                         until PriceManagementLine_LT.Next() = 0;
                 end;
-                // ...beterna TK 14.09.2017 #1003
             end;
         }
         field(21; "From In-Season Controlling"; Boolean)
@@ -261,13 +252,11 @@ table 5079251 "BET FN Price Mgt Header"
             var
                 PriceManagementLine_LT: Record "BET FN Price Mgt Line";
             begin
-                // beterna TK 24.05.2020 #1326 B1060 Eckpreiscode wird nicht unterst´Š¢tzt ...
                 PriceManagementLine_LT.Reset();
                 PriceManagementLine_LT.SetRange("Document No.", "No.");
                 if not PriceManagementLine_LT.IsEmpty() then
                     PriceManagementLine_LT.ModifyAll("Rounded Price Code", "Rounded Price Code");
                 RecalculateLines(Rec, xRec."Rounded Price Code", Rec."Rounded Price Code");
-                // ... Ende
             end;
         }
     }
@@ -373,7 +362,6 @@ table 5079251 "BET FN Price Mgt Header"
         Item_LT: Record Item;
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
     begin
-        // beterna TK 24.05.2020 #1326 B1060 Eckpreiscode wird nicht unterstützt
         if xRoundedPriceCode_P <> RoundedPriceCode_P then begin
             PriceManagement_P.TestModStatus();
             PriceManagementLine_LT.Reset();
@@ -390,7 +378,6 @@ table 5079251 "BET FN Price Mgt Header"
                     PriceManagementLine_LT.Modify();
                 until PriceManagementLine_LT.Next() = 0;
         end;
-        // ...beterna TK 14.09.2017 #1003
     end;
 }
 

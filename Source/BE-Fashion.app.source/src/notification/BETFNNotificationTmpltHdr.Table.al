@@ -4,11 +4,6 @@
 /// </summary>
 table 5232610 "BET FN Notification Tmplt Hdr"
 {
-    // BEDAV SF 11.09.15 Betreff spezifizieren
-    // beterna CLI 22.10.2018 - #1138: Prüfung auf NotificationCode in Fkt. "SendNOT" ergänzt
-    // beterna CLI 18.03.2019 - Code-Isolierung: lokale Variable in Fkt. "CreateSMTPMail" angelegt, Code angepasst
-    // beterna KWE 25.03.2019 - Code-Isolierung: SetText() .NET gekapselt, HtmlEncode() entfernt
-    // beterna CLI 17.05.19 keine Änderung
 
     Caption = 'Notification Template Header';
     DrillDownPageId = "BET FN Notification Tmplt View";
@@ -83,10 +78,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         NotificationUseSetup_LT: Record "BET FN Notification Use Setup";
         NOTTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
     begin
-        // beterna CLI 22.10.2018...
         if NotificationCode_P = '' then
             exit;
-        // ...beterna CLI 22.10.2018
         NotificationUseSetup_LT.Get(NotificationCode_P);
         if not NotificationUseSetup_LT.Active then
             exit;

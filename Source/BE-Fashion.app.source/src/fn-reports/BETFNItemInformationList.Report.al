@@ -4,7 +4,6 @@
 /// </summary>
 report 5079370 "BET FN Item Information List"
 {
-    // beterna USC 05.07.17 Variable CompName_G Text30 => Text50 (#948)
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;

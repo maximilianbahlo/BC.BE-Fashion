@@ -4,9 +4,6 @@
 /// </summary>
 page 5407786 "BET FN IN ORDERS Archive List"
 {
-    // BEDAV BL 07.04.2016 : Aktionen bearbeitet
-    // BEDAV BL 01.02.2017 : Archivefelder eingeblendet
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN ORDERs';

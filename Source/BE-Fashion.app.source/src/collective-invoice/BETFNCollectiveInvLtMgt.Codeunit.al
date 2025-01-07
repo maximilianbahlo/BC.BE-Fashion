@@ -61,8 +61,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         CustLedgerEntry_LT.Reset();
         CustLedgerEntry_LT.SetFilter("Document Date", InvoiceListHeader_PT."Date Filter");
         CustLedgerEntry_LT.SetFilter("Document Type", '%1 | %2', CustLedgerEntry_LT."Document Type"::Invoice, CustLedgerEntry_LT."Document Type"::"Credit Memo");
-
-        // beterna CLI 02.10.19...
         // if InvoiceListHeader_PT."Association No." <> '' then begin
         //  CustLedgerEntry_LT.SetCurrentKey("OPP Association No.",Open,"Document Date");
         //  CustLedgerEntry_LT.SetRange("OPP Association No.",InvoiceListHeader_PT."Association No.");
@@ -72,7 +70,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         // end;
         CustLedgerEntry_LT.SetCurrentKey("Customer No.", Open, "Document Date");
         CustLedgerEntry_LT.SetRange("Customer No.", InvoiceListHeader_PT."Bill-to Customer No.");
-        // ...beterna CLI 02.10.19
 
         if CustLedgerEntry_LT.FindSet(true) then
             repeat
@@ -125,7 +122,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     InvoiceListLine_LT."Source Document Date" := CustLedgerEntry_LT."Document Date";
                     InvoiceListLine_LT."Sell-to Customer No." := CustLedgerEntry_LT."Sell-to Customer No.";
                     InvoiceListLine_LT."Bill-to Customer No." := CustLedgerEntry_LT."Customer No.";
-                    // InvoiceListLine_LT."Association No." := CustLedgerEntry_LT."OPP Association No.";  // beterna CLI 02.10.19
                     InvoiceListLine_LT."Currency Code" := CustLedgerEntry_LT."Currency Code";
                     InvoiceListLine_LT.Insert();
                 end;
@@ -175,17 +171,14 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         AttachmentStream: InStream;
         OutStream: OutStream;
     begin
-        // beterna CLI 02.10.19 Lokale Variable Association_LT Rec 5157814 gelöscht
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
 
         case true of
-            // beterna CLI 02.10.19...
             //  InvoiceListHeader_PT."Association No." <> '' :
             //    BEGIN
             //      Association_LT.Get(Association_LT.Type::Customer,InvoiceListHeader_PT."Association No.");
             //      Customer_LT.Get(Association_LT."Leading Account No.");
             //    end;
-            // ...beterna CLI 02.10.19
             InvoiceListHeader_PT."Bill-to Customer No." <> '':
                 Customer_LT.Get(InvoiceListHeader_PT."Bill-to Customer No.");
         end;

@@ -4,15 +4,7 @@
 /// </summary>
 table 5079311 "BET FN Distribution Hdr Purch"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV MTH 01.07.15 - Filialklassen
     //                    - div. Optimierungen
-    // BEDAV USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV YB 29.11.16 Neue Felder für FilterPage angelegt (Ticket 750)
-    // BEDAV DAN 14.12.16 Verteilerposten löschen (#786)
-    // beterna USC 10.04.17 Caption von Feld 501 korrigiert (#939)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Distribution Header';
     DataCaptionFields = "Allocation Type", "No.";
@@ -176,8 +168,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
                 if xRec.Stored and not Stored then begin
                     if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToResetQst, "No."), false) then
                         Error('');
-
-                    // BEDAV MTH 01.07.15 ...
                     DistributionLine_LT.Reset();
                     DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
                     DistributionLine_LT.SetRange("Distribution No.", "No.");
@@ -189,7 +179,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
                                 TransferHeader_LT.Delete(true);
                         until DistributionLine_LT.Next() = 0;
                     end;
-                    // ... BEDAV MTH 01.07.15
 
                     DistributionLine_LT.Reset();
                     DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
@@ -331,22 +320,19 @@ table 5079311 "BET FN Distribution Hdr Purch"
         DistributionEntry_LT: Record "BET FN Distribution Entry";
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
     begin
-        TestField(Stored, false);    // BEDAV MTH 01.07.15
+        TestField(Stored, false);
 
         DistributionLine_LT.Reset();
         DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
         DistributionLine_LT.SetRange("Distribution No.", "No.");
         if not DistributionLine_LT.IsEmpty() then
             DistributionLine_LT.DeleteAll(true);
-
-        // BEDAV DAN #786 14.12.16..
         DistributionEntry_LT.Reset();
         DistributionEntry_LT.SetCurrentKey("Distribution No.");
         DistributionEntry_LT.SetRange("Distribution No.", "No.");
         DistributionEntry_LT.SetRange("Allocation Type", "Allocation Type");
         if not DistributionEntry_LT.IsEmpty() then
             DistributionEntry_LT.DeleteAll(true);
-        // ..BEDAV DAN #786 14.12.16
     end;
 
     trigger OnInsert()

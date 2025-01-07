@@ -4,9 +4,6 @@
 /// </summary>
 table 5407534 "BET FN Temporary Phys Invt Dev"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     Caption = 'Temp. Phys. Inventory Deviances';
     DataClassification = CustomerContent;

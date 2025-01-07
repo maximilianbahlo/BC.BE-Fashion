@@ -4,13 +4,8 @@
 /// </summary>
 table 5079390 "BET FN Receipt Book"
 {
-    // BEDAV LT 27.07.09 Vendor Name 30->50
-    // BEDAV FD 17.12.15 - Feldname Feld 4 von "Vendor No." auf "Vendor/Customer No." geändert
     //                   - Herkunftsbelegnr. für belegbezogene Warenannahme (Bestellung, Avis, Reklamation)
     //                   - Wareneingang aus Wareneingangsbuch errichten
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 25.07.19 - Code-Isolierung: Fkt. aus COD5701 in COD5138703 ausgelagert, Funktionsaufruf angepasst
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 6 No. Series
 
     Caption = 'Receipt Book';
     DrillDownPageId = "BET FN Receipt Book List";
@@ -285,8 +280,6 @@ table 5079390 "BET FN Receipt Book"
         OnBeforeCreateWhseReceipt(ReceiptBook_PT, IsHandled);
         if IsHandled then
             exit;
-
-        // BEDAV FD 17.12.15
         ReceiptBook_PT.TestField("Source Document No.");
 
         case ReceiptBook_PT."Source Document" of

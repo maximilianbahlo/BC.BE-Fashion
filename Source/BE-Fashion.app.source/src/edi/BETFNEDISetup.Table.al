@@ -4,14 +4,7 @@
 /// </summary>
 table 5079440 "BET FN EDI Setup"
 {
-    // BEDAV USC 28.05.13 Felder 151 + 152 aus Terrax übernommen
-    // BEDAV USC 20.03.15 Felder 153 + 154 aus Pohland übernommen
-    // BEDAV BL 05.04.2016 Feld 176 "Verwende IN ORDERS" eingefügt
-    // BEDAV BL 17.05.2016 Felder 122,123,126 Text3 -> Code10, TableRelation zu "EDI Charge Sign"
     // 
-    // BEDAV FL 09.02.17 - Löschen Archiv Daten, div. Fkt.
-    // beterna BL 16.03.2017 - Feld 308
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'EDI Setup';
     DataClassification = CustomerContent;
@@ -755,92 +748,74 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_EDIErrorCodes(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. Error C. Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INPRICAT(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN PRICAT Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INORDRSP(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN ORDRSP Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INDESADV(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN DESADV Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INREMADV(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN REMADV Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INSLSRPT(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN SLSRPT Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_ININVOICE(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN INVOICE Arch", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INSINVRPT(): Date
     begin
-        // BEDAV FL 09.02.17...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN INVRPT Arch.", Today()));
-        // ...BEDAV FL 09.02.17
     end;
 
     procedure CalcDateArchiv_INORDERS(): Date
     begin
-        // beterna BL 16.03.2017 ...
         if not Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN ORDERS Arch.", Today()));
-        // ... beterna BL 16.03.2017
     end;
 
     internal procedure SetABSSharedKeyImport(ABSSharedKeyImport: Text)

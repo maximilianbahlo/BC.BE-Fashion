@@ -6,7 +6,6 @@ tableextension 5407853 "BET FN General Journal Ln Ext" extends "Gen. Journal Lin
 {
 
     // [intercompany]
-    // beterna KWE 05.08.2019 - "CopyFromPurchHeader", "CopyFromSalesHeader": FN-Code ausgelagert
 
     fields
     {

@@ -4,8 +4,6 @@
 /// </summary>
 table 5407714 "BET FN EDI Partner Season Conv"
 {
-    // BEDAV BL 10.03.2016 : erstellt
-    // BEDAV BL 05.04.2016 : Color Cycle (Feld 3) entfernt
 
     Caption = 'EDI Partner Season Conversion';
     DrillDownPageId = "BET FN EDI Partner Seas Convs";

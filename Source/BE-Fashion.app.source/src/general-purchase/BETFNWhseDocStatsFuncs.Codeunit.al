@@ -10,7 +10,6 @@ codeunit 5138691 "BET FN Whse Doc Stats Funcs"
     var
         WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";
     begin
-        // beterna KWE 24.07.2019
         // Übernommen aus PAG7330 "Posted Whse. Receipt" Action5079200()
 
         WhseDocStatistics_LP.SetIsCalledFromPostedDoc(true);

@@ -4,7 +4,6 @@
 /// </summary>
 table 5232650 "BET FN BE Warehouse Setup"
 {
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'BE-Warehouse Setup';
     LookupPageId = "BET FN BE Warehouse Setup";

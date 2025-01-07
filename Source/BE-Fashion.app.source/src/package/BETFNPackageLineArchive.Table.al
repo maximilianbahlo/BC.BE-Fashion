@@ -4,8 +4,6 @@
 /// </summary>
 table 5079424 "BET FN Package Line Archive"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV USC 22.11.16 fehlende Felder von Package Line angelegt
 
     Caption = 'Package Line Archive';
     DataClassification = CustomerContent;

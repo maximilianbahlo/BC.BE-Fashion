@@ -6,9 +6,6 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
 {
     // [fashion-documents],MDE,MDM
     // 
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV FL 09.02.15 Feld 5079206
-    // BEDAV ASH 160314  Feld 5407621 (Erlaube Buchung Korrekturbeleg)
 
     fields
     {

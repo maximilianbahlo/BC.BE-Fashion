@@ -4,13 +4,7 @@
 /// </summary>
 page 5079440 "BET FN EDI Setup"
 {
-    // BEDAV USC 28.05.13 REMADV-Felder eingebaut
-    // BEDAV USC 20.03.15 OUT RECADV-Felder eingebaut
-    // BEDAV BL 22.03.2016 OnOpenPage Trigger
-    // BEDAV BL 05.04.2016 Feld "Process IN ORDERS" eingefügt
     // 
-    // BEDAV FL 09.02.17 - Register "Löschen Archivierter Daten" + Fkt. zum Löschen hist. Daten ---> ebenfalls Codeunit für NAS
-    // beterna BL 16.03.2017 - Register "Löschen Archivierter Daten" IN ORDERS ergänzts
 
     ApplicationArea = All;
     Caption = 'BE-terna Fashion EDI Setup';
@@ -607,10 +601,8 @@ page 5079440 "BET FN EDI Setup"
                     ConfirmManagement: Codeunit "Confirm Management";
                     DeleteHistDataContinueQst: Label 'Delete historical Data. Continue?';
                 begin
-                    // BEDAV FL 09.02.17...
                     if ConfirmManagement.GetResponse(DeleteHistDataContinueQst, false) then
                         DeleteEDIDataArchive_LC.Run();
-                    // ...BEDAV FL 09.02.17
                 end;
             }
             action(CheckConnection)

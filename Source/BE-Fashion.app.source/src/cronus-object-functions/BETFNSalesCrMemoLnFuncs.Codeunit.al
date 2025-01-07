@@ -14,7 +14,6 @@ codeunit 5138709 "BET FN Sales Cr Memo Ln Funcs"
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB115
         // [commission]
         PostedDocCommissionLine_LT.Reset();

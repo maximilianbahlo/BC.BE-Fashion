@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079427 "BET FN Release Sales Doc FN"
 {
-    // beterna SKe 27.06.2019 - erstellt.
 
     TableNo = "Sales Header";
 

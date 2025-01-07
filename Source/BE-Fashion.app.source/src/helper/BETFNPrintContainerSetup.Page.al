@@ -5,7 +5,6 @@
 /// </summary>
 page 5232533 "BET FN Print Container Setup"
 {
-    // BEDAV NKD LOS 11.09.12 Show "Purch. Order Lot Compr."
 
     ApplicationArea = All;
     Caption = 'Print Container Setup';
@@ -392,12 +391,10 @@ page 5232533 "BET FN Print Container Setup"
 
     trigger OnOpenPage()
     begin
-        // beterna CLI 07.11.19 #1365...
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert();
         end;
-        // ...beterna CLI 07.11.19
     end;
 }
 

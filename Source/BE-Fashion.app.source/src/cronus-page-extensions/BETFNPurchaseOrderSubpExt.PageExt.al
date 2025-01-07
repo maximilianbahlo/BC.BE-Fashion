@@ -707,16 +707,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Vendor: Record Vendor;
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        // BEDAV USC 16.10.15..
         Vendor.Get(Rec."Buy-from Vendor No.");
         BETFNPurchLnMatrixMgt.SetVendorColours(Vendor."BET FN Use Vendor Colours");
-        // ..BEDAV USC 16.10.15
 
         BETFNCreateItem();
 
         BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
 
-        CurrPage.Update();  // BEDAV USC
+        CurrPage.Update();
     end;
 
     /// <summary>
@@ -766,7 +764,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Rec."BET FN Size Run" := '';
         Rec."BET FN Size" := '';
         Rec."BET FN Colour" := '';
-        Rec."BET FN Statistic Colour Code" := '';  // BEDAV USC 16.10.15
+        Rec."BET FN Statistic Colour Code" := '';
         Rec."BET FN Colour Description" := '';
         Rec."BET FN EAN Code" := '';
         Rec."Direct Unit Cost" := 0;
@@ -817,15 +815,13 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     exit;
 
             PurchLine_LT.FindSet(true);
-            //BEDAV LT 20.04.15...
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(PurchLine_LT.Count(), CancelledTxt);
-            //...BEDAV LT 20.04.15
             repeat
-                DialogMgt_LC.UpdateDialog(50); //BEDAV LT 20.04.15
+                DialogMgt_LC.UpdateDialog(50);
                 if IsCancel_P then begin
                     PurchLine_LT.Validate("BET FN Canceled", true);
-                    if PurchLine_LT."BET FN Canceled Quantity" > 0 then begin  //BEDAV LT 20.04.15
+                    if PurchLine_LT."BET FN Canceled Quantity" > 0 then begin
                         PurchLine_LT."BET FN Cancel Reason Code" := CancelReasonCode_LT.Code;
                         PurchLine_LT."BET FN Cancel User" := BETFNHelpersGeneral.ReturnUserId();
                     end;
@@ -837,7 +833,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 PurchLine_LT.Modify();
             until PurchLine_LT.Next() = 0;
-            DialogMgt_LC.CloseDialog();  //BEDAV LT 20.04.15
+            DialogMgt_LC.CloseDialog();
 
             BETFNOnAfterCancelSelectedLines(PurchHeader_LT);
         end;
@@ -847,12 +843,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     var
         Vendor: Record Vendor;
     begin
-        // BEDAV USC 05.11.15...
         Vendor.SetLoadFields("BET FN Use Vendor Colours");
 
         if Vendor.Get(VendorNo) then
             BETFNShowVendorColours := Vendor."BET FN Use Vendor Colours";
-        // ..BEDAV USC 05.11.15
     end;
 
     /// <summary>

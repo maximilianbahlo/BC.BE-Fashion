@@ -44,7 +44,6 @@ report 5079335 "BET FN Create Consignment Inv"
                             // Zurück zum Lieferanten?...
                             if (ReadyToInvoice_G > 0) and RestBackToVendor_G then
                                 FindOpenEntries(OrdLine_GT);
-                            // ...Zurück zum Lieferanten?
                             ItemEntryRelation_LT.SetCurrentKey("Source ID", "Source Type");
                             ItemEntryRelation_LT.SetRange("Source Type", Database::"Purch. Rcpt. Line");
                             ItemEntryRelation_LT.SetRange("Source Subtype", 0);
@@ -110,7 +109,6 @@ report 5079335 "BET FN Create Consignment Inv"
                                     PurchReceiptLine_LT.SetRange("Line No.", "Line No.");
                                     PurchReceiptLine_LT.Find('-');
                                     GetReceipts_LC.SetPurchHeader(InvHead_GT);
-                                    // GetReceipts_LC.SetNoTracking_FN(true); // beterna SKe 22.07.2019 auskommentiert fü FN BC - Report wird nicht mehr verwendet.
                                     GetReceipts_LC.CreateInvLines(PurchReceiptLine_LT);
                                     InvLineInserted_G := true;
                                 end;

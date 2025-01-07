@@ -7,10 +7,7 @@ report 5407830 "BET FN Collective Invoice List"
     // BB DP 28.05.15 - HB Caption entfernt
     // BB DP 28.09.15 - Layout: Seitenränder unten/oben ergänzt
     //                - Layout: Rechnungslistennr. wird im Kopf angedruckt
-    // beterna CLI 10.10.18 - Labels angepasst
     //                      - Layout angepasst
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 02.10.19 OPP-Modul entfernt, globela Vraibale (CustOPPAssSortCode_G) eingefügt, DataSet angepasst
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;

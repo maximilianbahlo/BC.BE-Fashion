@@ -4,14 +4,7 @@
 /// </summary>
 table 5407532 "BET FN Physical Invt D Arch"
 {
-    // BEDAV OL CZ 04.08.14 aus Demo übernommen
-    // BEDAV bg LT 06.02.15 Field 1000
-    // BEDAV bg LT 06.02.15 Primkey auf "Entry No." geändert
-    // BEDAV SF 29.03.15 Merge
-    // BEDAV bg SF 22.04.15 new field 26, Felder Expected Qty., Qty. Actual um Posting Date + Posted Document erweitert.
     // Fashion CLI 07.04.16 Prüfung Lagermitarbeiter
-    // BEDAV DAN 28.02.17 Feld Document No. von 10 --> 20 wg. TAB5407531
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
 
     Caption = 'Phys. Inventory Date Archive';
@@ -269,7 +262,6 @@ table 5407532 "BET FN Physical Invt D Arch"
         PhysInventoryDateArchive_LT: Record "BET FN Physical Invt D Arch";
         WMSManagement: Codeunit "WMS Management";
     begin
-        //BEDAV bg LT 04.03.15 copy from Whse. Shipment HEader
         if Find(Which) then begin
             PhysInventoryDateArchive_LT := Rec;
             while true do begin
@@ -299,7 +291,6 @@ table 5407532 "BET FN Physical Invt D Arch"
         NextSteps: Integer;
         RealSteps: Integer;
     begin
-        //BEDAV bg LT 04.03.15 copy from Whse. Shipment HEader
         RealSteps := 0;
         if Steps <> 0 then begin
             PhysInventoryDateArchive_LT := Rec;

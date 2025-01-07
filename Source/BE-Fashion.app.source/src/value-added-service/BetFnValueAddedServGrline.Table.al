@@ -6,8 +6,6 @@ table 5594073 "BET FN Value Added Serv.GrLine"
 {
     // version FN,VAS
 
-    // beterna FD 02.11.2021  - #16223 Value Added Services
-
     Caption = 'Value Added Service Group Line';
     DataClassification = CustomerContent;
 

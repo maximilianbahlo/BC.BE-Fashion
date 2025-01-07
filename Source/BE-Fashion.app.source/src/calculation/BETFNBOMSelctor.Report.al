@@ -4,7 +4,6 @@
 /// </summary>
 report 5138643 "BET FN BOM Selctor"
 {
-    // BEDAV USC 24.06.16 Ticket 712 œbergabe der Filterwerte korrigiert
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -137,9 +136,7 @@ report 5138643 "BET FN BOM Selctor"
 
     procedure SetRecord(var ProductionBOMHeader_P: Record "Production BOM Header")
     begin
-        // BEDAV USC 24.06.16...
         ProductionBOMHeader_P.Get(ProductionBOMHeader_GT."No.");
-        // beterna CLI 21.02.19...
         // statt:
         // ProductionBOMHeader_P."Model Size Run Filter" := ProductionBOMHeader_GT."Model Size Run Filter";
         // ProductionBOMHeader_P."Model Size Filter" := ProductionBOMHeader_GT."Model Size Filter";
@@ -152,9 +149,7 @@ report 5138643 "BET FN BOM Selctor"
 
         if ColourFilterText_G <> '' then
             ProductionBOMHeader_P.SetFilter("BET FN Model Colour Filter", ColourFilterText_G);
-        // ...beterna CLI 21.02.19
         // statt: ProductionBOMHeader_P.COPYFILTERS(ProductionBOMHeader_GT);
-        // ...BEDAV USC 24.06.16
     end;
 }
 

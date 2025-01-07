@@ -15,7 +15,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna USC 01.02.2018
         FashionSetup_LT.Get();
         SalesHeader_PT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
         OnAfterInitSalesHeader(SalesHeader_PT);
@@ -28,7 +27,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure SetModificationFieldsOnSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     begin
-        // beterna USC 01.02.2018
         // set modification fields
         SalesHeader_PT."BET FN Last Modn User ID" := BETFNHelpersGeneral.ReturnUserId();
         SalesHeader_PT."BET FN Last Modification Date" := WorkDate();
@@ -44,7 +42,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="ChangedFieldName_P">Text[100].</param>
     procedure UpdateSalesLineByChangedFieldName_FN(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; ChangedFieldName_P: Text[100])
     begin
-        // beterna USC 01.02.2018
         // update sales line fields with values from sales header
         case ChangedFieldName_P of
             SalesHeader_PT.FieldName(SalesHeader_PT."Location Code"):
@@ -86,7 +83,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         DiscardChangesErr: Label 'Discard Changes.';
         UpdatePurchaseLinesQst: Label 'Update Sales Lines?';
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
         case SalesHeader_PT."BET FN Discount Type" of
             SalesHeader_PT."BET FN Discount Type"::Addition:
@@ -127,7 +123,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <returns>Return value of type Text.</returns>
     procedure SetNoStyle_FN(SalesHeader_PT: Record "Sales Header"): Text
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
         if SalesHeader_PT.Status = SalesHeader_PT.Status::Open then
             exit('Attention');
@@ -141,7 +136,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <returns>Return value of type Text.</returns>
     procedure SetShipDateStyle_FN(SalesHeader_PT: Record "Sales Header"): Text
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
         if SalesHeader_PT."BET FN Outstanding Order Qty" > 0 then
             if SalesHeader_PT."Shipment Date" <= WorkDate() then
@@ -234,7 +228,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
         NextLineNo_L: Integer;
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
 
         SalesHeader_PT.TestField("Location Code");
@@ -334,10 +327,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         OrderType_LT: Record "BET FN Order Type";
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
-
-        // BEDAV SF 04.05.15
         if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order then
             exit(false);
 
@@ -362,9 +352,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT: Record "Sales Line";
         ItemsWithoutShipmentNotAllowedErr: Label 'Document with items without a shipment is not allowed (Document %1, line %2) for location %3.', Comment = '%1 %2 %3';
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
-        // BEDAV FL 23.02.16
         // Rechnungen / Gutschriften dürfen nur Artikelzeilen haben bei denen eine Lieferung wurde
         if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) then
             exit;
@@ -382,7 +370,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetFilter("No.", '<>%1', '');
         SalesLine_LT.SetFilter("Variant Code", '<>%1', '');
-        SalesLine_LT.SetRange("BET FN Is Innercompany Posting", false);  // Fashion BEDAV TJ 13.02.17 wenn Innercompanybuchung Prüfung nicht notewendig, da Rechnung und Gutschrift ohne Lieferung erzeugt werden
+        SalesLine_LT.SetRange("BET FN Is Innercompany Posting", false);
         case true of
             SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Invoice:
                 SalesLine_LT.SetRange("Shipment No.", '');
@@ -392,16 +380,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
         if not SalesLine_LT.IsEmpty() then begin
             SalesLine_LT.FindSet(false);
             repeat
-                // BEDAV DAN 17.10.16 Beachten Service Artikel ..
                 Item_LT.Get(SalesLine_LT."No.");
                 if Item_LT.Type = Item_LT.Type::Inventory then begin
-                    // ..BEDAV DAN 17.10.16
                     Location_LT.Get(SalesLine_LT."Location Code");
                     if ((SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Invoice) and (not Location_LT."BET FN Allow SalesInv ItemShpt")) or
                      ((SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo") and (not Location_LT."BET FN Allow SalesCrM ItemShpt"))
                     then
                         Error(ItemsWithoutShipmentNotAllowedErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.", SalesLine_LT."Location Code");
-                end;     // BEDAV DAN 17.10.16
+                end;
             until SalesLine_LT.Next() = 0;
         end;
     end;
@@ -412,7 +398,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure UpdatePmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header")
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB36
         // Updates the payment discount date to due date if discount % is zero
         if SalesHeader_PT."Payment Discount %" = 0 then
@@ -433,9 +418,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLinesExistErr: Label 'You can not change field %1 on the sales header, because sales lines exists.', Comment = '%1';
         LineExistsLbl: Label 'Line exists';
     begin
-        // beterna KWE 06.08.2019
         // Übernommen aus TAB36
-        // BEDAV SF 22.04.15
         if CustomText_P <> '' then
             CustomText_P := '\\' + CustomText_P;
         if SalesHeader_PT.SalesLinesExist() and not SalesHeader_PT.GetHideValidationDialog() then begin
@@ -462,7 +445,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         OnBeforeValidateShipmentDate(SalesHeader_PT, xSalesHeader_PT, CurrFieldNo_P, IsHandled);
         if IsHandled then
             exit;
-        // beterna KWE 20.08.2019
         // validate "Shipmend Date" with "Promised Delivery Date"
         // Übernommen aus TAB36 "Sales Header" Promised Delivery Date - OnValidate().
         SalesHeader_PT.Validate(SalesHeader_PT."Shipment Date", SalesHeader_PT."Promised Delivery Date");
@@ -478,7 +460,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna KWE 20.08.2019
         // update "Ship-to Country/Region Code" on sales line
         // Übernommen aus TAB36 "Sales Header" Ship-to Country/Region Code - OnValidate().
         // ToDo Refactoring notwendig über UpdateSalesLine
@@ -499,7 +480,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateValutaDays(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Document Date - OnValidate().
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
@@ -514,7 +494,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateValutaDays2(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Shipment Method Code - OnValidate().
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
@@ -528,7 +507,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure UpdateOrderDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 20.08.2019
         // update "Order Date" on sales line
         // Übernommen aus TAB36 "Sales Header" Order Date - OnValidate().
         SalesHeader_PT.UpdateSalesLines(CopyStr(SalesHeader_PT.FieldCaption(SalesHeader_PT."Order Date"), 1, 100), false);
@@ -544,7 +522,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        // beterna KWE 20.08.2019
         // update "Ship-to Code" on sales line
         // Übernommen aus TAB36 "Sales Header" Ship-to Code - OnValidate().
         // ToDo Refactoring notwendig über UpdateSalesLine
@@ -564,7 +541,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure UpdateDueDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 20.08.2019
         // update "Due Date"" on sales line
         // Übernommen aus TAB36 "Sales Header" Due Date - OnValidate().
         SalesHeader_PT.UpdateSalesLines(CopyStr(SalesHeader_PT.FieldCaption(SalesHeader_PT."Due Date"), 1, 100), false);
@@ -578,7 +554,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateShipmentDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Shipment Date - OnValidate().
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
@@ -600,7 +575,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = Fieldcaption, %2 = RecordId';
         ShadowLocCodeErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
     begin
-        // beterna FD 27.01.2022
         if SalesHeader_PT."BET FN Shadow Loc Customer" then
             if SalesHeader_PT."BET FN Transfer Customer" then
                 Error(ValueNotFalseErr, SalesHeader_PT.FieldCaption("BET FN Transfer Customer"), SalesHeader_PT.RecordId());
@@ -635,7 +609,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateShadowLocationCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna FD 27.01.2022
         if CurrFieldNo_P = SalesHeader_PT.FieldNo("BET FN Shadow Location Code") then
             SalesHeader_PT.Validate("BET FN Shadow Loc Customer", SalesHeader_PT."BET FN Shadow Location Code" <> '');
     end;
@@ -672,7 +645,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         PaymentTerms_LT: Record "Payment Terms";
         DueDateCalcStartingDate_L: Date;
     begin
-        // beterna KWE 20.08.2019
         // "Due Date"-calculation using payment terms
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(SalesHeader_PT);
@@ -698,7 +670,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         PaymentTerms_LT: Record "Payment Terms";
         DueDateCalcStartingDate_L: Date;
     begin
-        // beterna KWE 20.08.2019
         // "Due Date"-calculation using payment terms
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
 
@@ -724,7 +695,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         DueDateCalcStartingDate_L: Date;
     begin
-        // beterna KWE 20.08.2019
         // "Due Date"-calculation using payment terms
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
 
@@ -741,7 +711,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure SetDeletedManually(var SalesHeader_PT: Record "Sales Header")
     begin
-        // beterna SKe 02.09.2019
         // Set "Deleted manually"
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
             SalesHeader_PT."BET FN Deleted Manually" := true;
@@ -757,7 +726,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
     begin
-        // beterna SKe 02.09.2019
         BETFNBlockOrderMgt.SetBlockOrderFromCustomer(SalesHeader_PT, Customer_PT);
     end;
 
@@ -768,10 +736,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetShipToCountryRegionCodeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Ship-to Country/Region Code" #deprecated
         // WITH SalesHeader_PT do begin
-        //  "Ship-to Country/Region Code" := Customer_PT."Country/Region Code"; // beterna YB 04.09.17
         // end;
     end;
 
@@ -782,7 +748,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetPriorityFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Priority"
         SalesHeader_PT."BET FN Priority" := Customer_PT.Priority;
     end;
@@ -794,7 +759,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetCustomerTypeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Customer Type"
         SalesHeader_PT."BET FN Customer Type" := Customer_PT."BET FN Customer Type";
     end;
@@ -806,7 +770,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetBusinessTypeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Business Type"
         SalesHeader_PT."BET FN Business Type" := Customer_PT."BET FN Business Type";
     end;
@@ -818,7 +781,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetInvoiceSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Invoice Copies" #deprecated
         SalesHeader_PT."BET FN Invoice Copies" := Customer_PT."Invoice Copies";
     end;
@@ -830,7 +792,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetAgentNoFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Agent No."
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Agent No", Customer_PT."BET FN Agent No");
     end;
@@ -842,7 +803,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetSupplierConditionFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Supplier Condition"
         if Customer_PT."BET FN Def Condition" <> '' then
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", Customer_PT."BET FN Def Condition");
@@ -856,7 +816,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     [Obsolete('replaced by Standard', '23.5')]
     procedure SetDefShipToAddrFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set "Def. Ship-To-Address"
         if Customer_PT."BET FN Def Ship To Address" <> '' then
             SalesHeader_PT.Validate(SalesHeader_PT."Ship-to Code", Customer_PT."BET FN Def Ship To Address");
@@ -869,10 +828,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure SetWhseShipSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 02.09.2019
         // Set whse ship settings.
         SalesHeader_PT."BET FN Per Order One Whse Shpt" := Customer_PT."BET FN Per Order One Whse Shpt";
-        //BEDAV LT 27.04.15
         SalesHeader_PT."BET FN Only One Shpt Allowd" := Customer_PT."BET FN Only One Shpt Allowd";
 
     end;
@@ -892,8 +849,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         OnBeforeCheckIfShipToAddressesExist(Customer_PT, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna SKe 03.09.2019
         // check if additional shipping adresses exist
         ShiptoAddress_LT.Reset();
         ShiptoAddress_LT.SetRange("Customer No.", Customer_PT."No.");
@@ -912,7 +867,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="Customer_PT">Record Customer.</param>
     procedure ClearSupplierCondition(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
-        // beterna SKe 03.09.2019
         // Clear "Supplier Condition" - bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
         if (SalesHeader_PT."Sell-to Customer No." <> xSalesHeader_PT."Sell-to Customer No.") and
                (xSalesHeader_PT."Sell-to Customer No." <> '')
@@ -930,7 +884,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SkipUpdateAmounts(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     begin
-        // beterna SKe 04.09.2019
         // skip update amounts on sales line for performance reasons (whse shipment posting).
         // amounts will be updated while sales order gets released anyway
         if (SalesHeader_PT."VAT Base Discount %" = xSalesHeader_PT."VAT Base Discount %") then
@@ -944,7 +897,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SkipCheckCreditLimit(var SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
     begin
-        // beterna SKe 05.09.2019
         // skip credit limit check for temporary records (FN price finding GetSalesPrice_FN() uses temporary sales header).
         IsHandled_P := true;
     end;
@@ -959,7 +911,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         OrderType_LT: Record "BET FN Order Type";
     begin
-        // Fashion beterna SFI 09.07.18 Matrix Mgt, und T37
         if not OrderType_LT.Get(Type_P, OrderType_P) then
             exit(false);
 
@@ -971,7 +922,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     local procedure CalcDueDateStartingDate_FN(SalesHeader_PT: Record "Sales Header") DueDateCalcStartingDate_L: Date
     begin
-        // beterna KWE 20.08.2019
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
         if SalesHeader_PT."BET FN Value Date Date" <> 0D then
             DueDateCalcStartingDate_L := SalesHeader_PT."BET FN Value Date Date"

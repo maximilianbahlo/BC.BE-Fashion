@@ -4,8 +4,6 @@
 /// </summary>
 page 5232717 "BET FN Picking Proposal"
 {
-    // BEDAV USC 29.10.14 - SubPageLink bei FactBox Picking Proposal Details ergänzt
-    // beterna MTH 28.09.18 Filter von Template übernehmen
 
     Caption = 'Picking Proposal';
     PageType = Document;
@@ -184,7 +182,6 @@ page 5232717 "BET FN Picking Proposal"
                         Clear(PickingProposalPreselection_LR);
                         OnBeforeStartPickingProposalPreselection(Rec, IsHandled);
                         if not IsHandled then begin
-                            // beterna MTH 28.09.18...
                             if Rec."Pick. Prop. Template Code" <> '' then begin
                                 PickingProposalBatchSetup_LT.Get(Rec."Pick. Prop. Template Code");
 
@@ -193,7 +190,6 @@ page 5232717 "BET FN Picking Proposal"
 
                                 PickingProposalPreselection_LR.SetTableView(PickingProposalPresFilter_LT);
                             end;
-                            // ...beterna MTH 28.09.18
 
                             PickingProposalPreselection_LR.SetPickPropHeader(Rec);
                             PickingProposalPreselection_LR.RunModal();

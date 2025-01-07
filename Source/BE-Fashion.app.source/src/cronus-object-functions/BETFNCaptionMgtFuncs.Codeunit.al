@@ -68,7 +68,6 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     [Obsolete('#35167 Pending removal - Grouped in Fct. GetCaptionFromCaptionArea()', '25.1')]
     procedure CallGetPlanningIndexAndTran(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
-        // beterna CLI 16.05.19
         if CaptionArea = '13' then begin
             Caption := GetPlanningIndexAndTran(CaptionExpr);
             Resolved := true;

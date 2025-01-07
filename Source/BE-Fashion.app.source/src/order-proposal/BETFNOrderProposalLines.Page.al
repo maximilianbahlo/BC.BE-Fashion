@@ -4,7 +4,6 @@
 /// </summary>
 page 5232711 "BET FN Order Proposal Lines"
 {
-    // beterna MTH 25.07.18 KBS
 
     ApplicationArea = All;
     UsageCategory = Lists;

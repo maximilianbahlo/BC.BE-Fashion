@@ -11,8 +11,6 @@ report 5079405 "BET FN Purchase Invoice FN"
     //   <change id="DACH0002" dev="AUGMENTUM" date="2008-04-23" area="REGNO" feature="NAVCORS2447"
     //     baseversion="DACH4.00" releaseversion="DACH6.00">Localized - Report Transformation</change>
     // </changelog>
-    // FN SF 17.04.15 Artikelnr2. schaltbar
-    // FN DP 17.12.15 Layoutanpassungen
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -1081,7 +1079,7 @@ report 5079405 "BET FN Purchase Invoice FN"
         begin
             LogInteraction_G := SegManagement_GC.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Inv.") <> '';
             LogInteractionEnable_G := LogInteraction_G;
-            PrintReferenceSize_G := true;//FN ROP 29.06.18
+            PrintReferenceSize_G := true;
         end;
     }
 
@@ -1212,7 +1210,6 @@ report 5079405 "BET FN Purchase Invoice FN"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //BEDAV SF 17.04.15...
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 
@@ -1223,7 +1220,6 @@ report 5079405 "BET FN Purchase Invoice FN"
             exit(Item_LT."No. 2");
 
         exit(ItemNo_P);
-        //...BEDAV SF 17.04.15
     end;
 }
 

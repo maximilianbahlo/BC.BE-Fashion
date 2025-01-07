@@ -4,7 +4,6 @@
 /// </summary>
 query 5407655 "BET FN In Season Item Cat Desc"
 {
-    // beterna FD 04.09.18  - Merge aus JF/ML-Erweiterungen
 
     OrderBy = descending(Year), descending(Calendar_Week);
 

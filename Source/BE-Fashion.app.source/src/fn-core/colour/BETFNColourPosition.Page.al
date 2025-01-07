@@ -4,7 +4,6 @@
 /// </summary>
 page 5138679 "BET FN Colour Position"
 {
-    // BEDAV FD 17.03.16 Actions überarbeitet
 
     ApplicationArea = All;
     UsageCategory = Lists;

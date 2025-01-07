@@ -4,8 +4,6 @@
 /// </summary>
 page 5232594 "BET FN IN REMADV List"
 {
-    // BEDAV FLB 29.03.11 Objekt angelegt
-    // BEDAV USC 27.05.13 in NAV 2013 eingebaut und im Nummernereich verschoben
 
     ApplicationArea = All;
     Caption = 'IN REMADVs';

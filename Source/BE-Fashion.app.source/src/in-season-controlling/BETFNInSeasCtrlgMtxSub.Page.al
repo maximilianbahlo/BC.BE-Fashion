@@ -241,7 +241,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                             PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                             SetRecModified_L: Boolean;
                         begin
-                            // beterna FD 04.09.18
                             if Rec."New Gr. Sales Price" <> xRec."New Gr. Sales Price" then begin
                                 if (Rec."Gr. Sales Price Red Doc. No." <> '') and (Rec."Gr. Sales Price Red Line No." <> 0) then begin
                                     Clear(TempControllingMatrix_LTT);
@@ -363,7 +362,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                             end;
 
                             if CreateReduction_L then begin
-                                TempControllingMatrix2_LTT.SetFilter("Price Group Filter", Rec."Price Group Filter");  // beterna FD 04.09.18
+                                TempControllingMatrix2_LTT.SetFilter("Price Group Filter", Rec."Price Group Filter");
                                 ControllingMatrixMgt_LC.CallCreateReduction(TempControllingMatrix2_LTT, BETFNInSeasonCtrlgMtx_GT."Compression Type", true);
                             end else
                                 if UpdateReduction_L then begin
@@ -373,7 +372,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                                 end;
                             DialogMgt_LC.UpdateDialog(0);
                         until TempControllingMatrix_LTT.Next() = 0;
-                    //... ML CZ 28.12.12
                     DialogMgt_LC.CloseDialog();
 
                     EntriesModified_G := false;
@@ -507,7 +505,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;
         InSeasonControllingMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
     begin
-        // beterna FD 04.09.18
         TempInSeasonLocContMatrix_LTT.Reset();
         InSeasonControllingMatrix_LT := Rec;
         InSeasonControllingMatrix_LT.SetFilter("Location Filter", Rec."Location Filter");

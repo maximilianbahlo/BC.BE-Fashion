@@ -4,7 +4,6 @@
 /// </summary>
 query 5407631 "BET FN Advanced Invt Info SO"
 {
-    // BEDAV SCH ASH 160120 : "Option Order"
 
     Caption = 'Advanced Inv. Information Sales Orders';
     OrderBy = ascending(Location_Code), ascending(Shipment_Date), ascending(Order_Type_variable), ascending(Document_No);

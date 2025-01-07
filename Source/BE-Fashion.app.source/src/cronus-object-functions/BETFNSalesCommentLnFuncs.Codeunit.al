@@ -23,8 +23,6 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
         OnBeforeCopyDiffDocsCommentLines_FN(FromDocumentType_P, ToDocumentType_P, FromNo_P, ToNo_P, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB44
         NewSalesCommentLine_LT.Reset();
         NewSalesCommentLine_LT.SetRange("Document Type", ToDocumentType_P);
@@ -76,7 +74,6 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
         NewSalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB44
         SalesCommentLine_LT.Reset();
         SalesCommentLine_LT.SetRange("Document Type", FromDocumentType_P);
@@ -105,7 +102,6 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
         OnBeforeOnInsertEvent(SalesCommentLine_PT, IsHandled);
         if IsHandled then
             exit;
-        // beterna KWE 08.08.2019
         // Set FN categorization fields on Sales Comment Line
         case SalesCommentLine_PT."Document Type" of
             SalesCommentLine_PT."Document Type"::Order:

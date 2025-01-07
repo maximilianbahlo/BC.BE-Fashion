@@ -4,7 +4,6 @@
 /// </summary>
 page 5407534 "BET FN Physical Inventory Devs"
 {
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     ApplicationArea = All;
     UsageCategory = Lists;

@@ -11,8 +11,6 @@ codeunit 5138685 "BET FN Prod Jnl Mgt Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna KWE 15.07.2019
         //Fill fashion fields inInsertConsumptionJnlLine().
         ItemJournalLine_PT.Validate("Variant Code", ProdOrderComp_PT."Variant Code");
     end;

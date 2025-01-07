@@ -16,8 +16,6 @@ codeunit 5079404 "BET FN Global Dimension Funcs"
     var
         Location_LT: Record Location;
     begin
-        // beterna USC 01.02.2018
-        // Fashion BEDAV CLI 05.10.15
         if Location_LT.Get(LocationCode_P) then begin
             case GlobalDimCodeNo_P of
                 1:
@@ -38,12 +36,9 @@ codeunit 5079404 "BET FN Global Dimension Funcs"
     /// <param name="NewDimValue">Code[20].</param>
     procedure CallUpdateLocationGlobalDimCode(GlobalDimCodeNo: Integer; TableID: Integer; AccNo: Code[20]; NewDimValue: Code[20])
     begin
-        // beterna USC 01.02.2018
         case TableID of
-            // Fashion BEDAV CLI 05.10.15 ..
             Database::Location:
                 UpdateLocationGlobalDimCode_FN(GlobalDimCodeNo, AccNo, NewDimValue);
-        // ..Fashion BEDAV CLI 05.10.15
         end;
     end;
 }

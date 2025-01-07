@@ -4,13 +4,7 @@
 /// </summary>
 table 5407722 "BET FN IN ORDERS Header Arch"
 {
-    // BEDAV BL 05.04.2016 : "Error Text" zu FlowField und Text 80 -> 250 , div. interne Felder eingefügt
-    // BEDAV BL 07.04.2016 : div. interne Felder eingefügt
-    // BEDAV BL 13.02.2017 : OnDelete - Löschen der Archivzeilen
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete
-    // beterna CLI 15.11.18 Captions ergänzt
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN ORDERS Header Archive';
     DrillDownPageId = "BET FN IN ORDERS Archive List";
@@ -410,7 +404,6 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         INORDERSLineArchive2_LT: Record "BET FN IN ORDERS Line Archive2";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // beterna BL 16.03.2017 ...
         INORDERSLineArchive2_LT.Reset();
         INORDERSLineArchive2_LT.SetRange("Document No.", "No.");
         INORDERSLineArchive2_LT.SetRange("Version No.", "Version No.");
@@ -420,7 +413,6 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDERS Header", "No.", 0);
 
         /*statt:
-        // BEDAV BL 13.02.2017 ...
         INORDERSLineArchive_LT.Reset();
         INORDERSLineArchive_LT.SetRange("Document No.","Document No.");
         INORDERSLineArchive_LT.SetRange("Version No.","Version No.");
@@ -430,9 +422,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
          INORDERSLine_LT.SetRange("Document No.","No.");
          INORDERSLine_LT.DeleteAll();
         }
-        // ... BEDAV BL 13.02.2017
         */
-        // ... beterna BL 16.03.2017
 
     end;
 

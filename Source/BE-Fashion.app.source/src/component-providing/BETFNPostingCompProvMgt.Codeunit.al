@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 {
-    // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
 
     TableNo = "BET FN Post Consumptions";
     Permissions = tabledata "BET FN Post Consumptions" = rm;

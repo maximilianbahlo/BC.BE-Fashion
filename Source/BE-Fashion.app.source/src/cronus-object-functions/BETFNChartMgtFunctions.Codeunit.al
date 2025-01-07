@@ -22,7 +22,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         TopFiveItemsChartDescriptionTxt: Label 'This Pie chart shows the five items with the highest total sales value.';
         TopTenItemsChartDescriptionTxt: Label 'This chart shows the ten  items with the highest total sales value.';
     begin
-        // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
             Codeunit::"BET FN Top Five Items Cht Mgt":
                 begin
@@ -78,7 +77,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         TopFiveItemsChartMgt_LC: Codeunit "BET FN Top Five Items Cht Mgt";
         TopTenItemsChartMgt_LC: Codeunit "BET FN Top Ten Items Chart Mgt";
     begin
-        // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
             Codeunit::"BET FN Top Five Items Cht Mgt":
                 begin
@@ -131,7 +129,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         TopFiveItemsChartNameTxt: Label 'Top Five Items by Sales Value';
         TopTenItemsChartNameTxt: Label 'Top ten Items by Sales Value';
     begin
-        // beterna CLI 20.05.19
         // analog COD1315
         InsertChartDefinition_FN(Codeunit::"BET FN Top Five Items Cht Mgt", TopFiveItemsChartNameTxt);
         InsertChartDefinition_FN(Codeunit::"BET FN Top Ten Items Chart Mgt", TopTenItemsChartNameTxt);
@@ -152,7 +149,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     var
         UserChartPeriodSetup_LT: Record "BET FN User Chart Period Setup";
     begin
-        // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
             Codeunit::"BET FN Sales By Brand Cht Mgt":
                 begin
@@ -200,7 +196,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         TopFiveItemsChartMgt_LC: Codeunit "BET FN Top Five Items Cht Mgt";
         TopTenItemsChartMgt_LC: Codeunit "BET FN Top Ten Items Chart Mgt";
     begin
-        // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
             Codeunit::"BET FN Top Five Items Cht Mgt":
                 begin
@@ -260,7 +255,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure UpdateNextPrevious_FN(var ChartDefinition_PT: Record "Chart Definition"; var UpdateNextPrevious_P: Boolean; var IsHandled_P: Boolean)
     begin
-        // beterna CLI 20.05.19
         if ChartDefinition_PT."Code Unit ID" in
             [Codeunit::"BET FN Sales By Brand Cht Mgt",
              Codeunit::"BET FN Adviced Boxes Chart Mgt",
@@ -285,7 +279,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     var
         MediumStatusTxt: Label '%1 | View by %2', Comment = '%1 Account Schedule Chart Setup Name, %2 Period Length, %3 Current time';
     begin
-        // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
             Codeunit::"BET FN Sales By Brand Cht Mgt",
             Codeunit::"BET FN Adviced Boxes Chart Mgt",
@@ -303,7 +296,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     var
         ChartDefinition: Record "Chart Definition";
     begin
-        // beterna CLI 20.05.19
         if not ChartDefinition.Get(ChartCodeunitId, ChartName) then begin
             ChartDefinition."Code Unit ID" := ChartCodeunitId;
             ChartDefinition."Chart Name" := ChartName;
@@ -316,7 +308,6 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     var
         LastUsedChart_LT: Record "Last Used Chart";
     begin
-        // beterna CLI 20.05.19
         // analog COD1315
         if LastUsedChart_LT.Get(UserId()) then begin
             LastUsedChart_LT.Validate(LastUsedChart_LT."Code Unit ID", ChartDefinition_PT."Code Unit ID");

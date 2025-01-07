@@ -5,9 +5,6 @@
 /// </summary>
 table 5079353 "BET FN Stocktaking Depr Invt"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Stockt. Depr. Inventory';
     DataCaptionFields = "No.";

@@ -57,8 +57,6 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         if not CurrLineWithPrice.IsDiscountAllowed() then
             exit;
         CurrLineWithPrice.Verify();
-
-        // BE-terna Fashion ..
         // Set "whole discount" from header as line discount.
         if BETFNSalesPriceCalcFuncs.SetWholeDiscountOnSalesLineV16(TempPriceListLine, CurrLineWithPrice) then
             exit;
@@ -100,7 +98,6 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             FoundPrice := CalcBestAmount(AmountType::Price, PriceCalculationBufferMgt, TempPriceListLine);
         if not FoundPrice then
             PriceCalculationBufferMgt.FillBestLine(AmountType::Price, TempPriceListLine);
-        // BE-terna Fashion ..
         FoundSurcharge := BETFNPurchPriceCalcFuncs.VendorOversizeSurchargeV16(TempPriceListLine, CurrLineWithPrice);
         if FoundSurcharge then
             FoundPrice := true;
@@ -289,11 +286,9 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     local procedure AddSupportedSetup(var TempPriceCalculationSetup: Record "Price Calculation Setup" temporary)
     begin
         TempPriceCalculationSetup.Init();
-        // BE-terna Fashion
         // statt:
         // TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"Business Central (Version 16.0)");
         TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"BET FN BE-Fashion");
-        // ... BE-terna Fashion
         TempPriceCalculationSetup.Method := TempPriceCalculationSetup.Method::"Lowest Price";
         TempPriceCalculationSetup.Enabled := not IsDisabled();
         TempPriceCalculationSetup.Default := true;

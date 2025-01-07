@@ -6,17 +6,8 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
 {
     // [intercompany]
     // 
-    // BEDAV USC 26.01.15 in Fkt. InsertInvLineFromRetShptLine Übertragung Status von Kopf auf Zeile
-    // BEDAV USC 28.01.15 Felder 5079441, 5079442 angelegt
     //                    in Fkt. InsertInvLineFromRetShptLine Änderungen vorgenommen
     //                    Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna CLI 12.08.2019 Merge  BC140RTm auf BC140CU2
-    // beterna KWE 02.09.2019 - Vendor Item No. - OnValidate(), "InsertInvLineFromRetShptLine" in COD5407646 ausgelagert
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
     fields
     {

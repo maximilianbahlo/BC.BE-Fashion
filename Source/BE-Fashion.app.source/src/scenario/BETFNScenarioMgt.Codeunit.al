@@ -107,15 +107,12 @@ codeunit 5138641 "BET FN Scenario Mgt"
         ScenarioDimension_LT.Reset();
         ScenarioDimension_LT.SetRange("Scenario Code", Scenario_P);
         if ScenarioDimension_LT.Count() > 0 then begin
-
-            //### BEDAV LINK 110107...
             //LfdNo := 0;
             FSE_LT.Reset();
             if FSE_LT.FindLast() then
                 LfdNo_L := FSE_LT."Entry No."
             else
                 LfdNo_L := 0;
-            //### ...BEDAV LINK 110107
 
             Fluctuation_L := 1;
             DateTime_G := 0DT;  //### Zeitstempel für Randomfunktion
@@ -279,11 +276,8 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     //### Umsatz/WE EK:
                     if (Calculation_L + 100) <> 0 then begin
                         FSE_RT."S Cost Amount" := 100 * FSE_RT."S Realized Gross Sales Amount" / (Calculation_L + 100);
-
-                        //### BEDAV LINK 110331...
                         //FSE_RT."P Cost Amount" := 100 * FSE_RT."P Inventory Value Sales" / (Calculation + 100);
                         FSE_RT."P Cost Amount" := 100 * FSE_RT."P Inventory Value Sales" / (CalculationWR_L + 100);
-                        //### ...BEDAV LINK 110331
 
                         //FSE_RT."I Cost Amount" := 100 * FSE_RT."I Inventory Value Sales" / (Calculation + 100);
                     end else begin
@@ -293,12 +287,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
                     //### noch DS-Preis ermitteln und Menge berechnen:
                     AvgPrice_L := GetAvgPrice(CopyStr(FSE_RT."Item Category Code", 1, 10), FSE_RT."Main Waregroup", FSE_RT.Division, Scenario_P);
-
-                    //### BEDAV LINK 120224...
                     if FSE_RT."Item No." <> '' then
                         if Item_LT.Get(FSE_RT."Item No.") then
                             AvgPrice_L := Item_LT."Unit Price";
-                    //### ...BEDAV LINK 120224
 
                     if AvgPrice_L <> 0 then begin
                         FSE_RT."S Quantity" := Round(FSE_RT."S Realized Gross Sales Amount" / AvgPrice_L, 1);
@@ -380,13 +371,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
                     //### noch DS-Preis ermitteln und Menge berechnen:
                     AvgPrice_L := GetAvgPrice(CopyStr(FSE_RT."Item Category Code", 1, 10), FSE_RT."Main Waregroup", FSE_RT.Division, Scenario_P);
-
-
-                    //### BEDAV LINK 120224...
                     if FSE_RT."Item No." <> '' then
                         if Item_LT.Get(FSE_RT."Item No.") then
                             AvgPrice_L := Item_LT."Unit Price";
-                    //### ...BEDAV LINK 120224
 
                     if AvgPrice_L <> 0 then
                         FSE_RT."I Quantity" := Round(FSE_RT."I Inventory Value Sales" / AvgPrice_L, 1)
@@ -560,12 +547,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
             //### noch DS-Preis ermitteln und Menge berechnen:
             AvgPrice_L := GetAvgPrice(CopyStr(PSE_RT."Item Category Code", 1, 10), PSE_RT."Main Waregroup", PSE_RT.Division, Scenario_P);
-
-            //### BEDAV LINK 120224...
             if PSE_RT."Item No." <> '' then
                 if Item_LT.Get(PSE_RT."Item No.") then
                     AvgPrice_L := Item_LT."Unit Price";
-            //### ...BEDAV LINK 120224
 
 
             if AvgPrice_L <> 0 then
@@ -740,8 +724,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     end;
 
                 //### Lagerortgruppe ab FN602 nicht mehr 1:n !
-
-                //### BEDAV LINK 120629... : bei Lagerort --> Lagerortgruppe + Land ergänzen
                 Database::Location:
                     begin
                         //### Lagerortgruppe:
@@ -749,16 +731,12 @@ codeunit 5138641 "BET FN Scenario Mgt"
                             FR_L := RR_L.Field(10);    //### Lagerortgruppe
                             FR_L.Value(Location_LT."BET FN No Of GLN");
                         end;
-
-                        //### BEDAV ASH 130724...
                         //### Land:
                         if Location_LT.Get(DimLineCode_P) then begin
                             FR_L := RR_L.Field(11);
                             FR_L.Value(Location_LT."Country/Region Code");
                         end;
-                        //### ...BEDAV ASH 130724
                     end;
-                //### ...BEDAV LINK 120629
 
 
                 //### Kunde: Vertreter ergänzen

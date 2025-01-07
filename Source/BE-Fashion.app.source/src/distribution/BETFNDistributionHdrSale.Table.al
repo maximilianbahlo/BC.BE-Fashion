@@ -4,12 +4,6 @@
 /// </summary>
 table 5079291 "BET FN Distribution Hdr Sale"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV DAN #790 13.12.2016 Optimierung Modul
-    // beterna KWE 05.08.2019 - SalesLineFunctions_LC verwendet
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 66 No. Series
 
     Caption = 'Distribution Header Sale';
     DataCaptionFields = "Allocation Type", "No.", "Item No.", "Item Description";
@@ -861,7 +855,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         CustHeadquarter_LT: Record Customer;
         BranchNoTxt: Label 'Branch No.:';
     begin
-        // BEDAV DAN #790 ..
         //if CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.") then
         //  CustHeadquarter_LT.TestField("No.",CustHeadquarter_LT."Head Establishment");
         CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.");
@@ -875,7 +868,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
                 DistributionLine_LT."Description 2" := CustHeadquarter_LT."Name 2";
             DistributionLine_LT.Modify();
         end else begin
-            // ..BEDAV DAN #790
             CustHeadquarter_LT.TestField("No.", CustHeadquarter_LT."BET FN Head Establishment No");
 
             CustBranch_LT.Reset();
@@ -892,7 +884,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                         DistributionLine_LT.Modify();
                     end;
                 until CustBranch_LT.Next() = 0;
-        end;    //BEDAV DAN #790
+        end;
 
         // Leere Zeile einfügen
         PreFillDistribLine(DistributionLine_LT, DistributionLine_LT."Line Type"::" ");

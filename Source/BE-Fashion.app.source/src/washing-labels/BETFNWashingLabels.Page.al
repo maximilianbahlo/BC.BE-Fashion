@@ -6,8 +6,6 @@
 page 5079344 "BET FN Washing Labels"
 {
     // USC 28.07.11 neue Pflegesymbole-Page
-    // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
-    // beterna KWE 25.04.19 - Code-Isolierung: OnInsertRecord - CreateBitmap() entfernt
 
     ApplicationArea = All;
     UsageCategory = Lists;

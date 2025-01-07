@@ -57,7 +57,6 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
         SalesValue_L: array[100] of Decimal;
         TotalSalesValue_L: array[100] of Decimal;
     begin
-        //BEDAV AS FD 08.02.17
         BusChartBuf_PT.SetPeriodXAxis();
 
         AddSalesMeasure(BusChartBuf_PT, TotalSalesLCYTxt, '', BusChartBuf_PT."Chart Type"::Line.AsInteger());
@@ -88,7 +87,6 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
         ToDate_L: Date;
         PeriodNo_L: Integer;
     begin
-        //BEDAV FD 08.02.17
         FromDate_L := BusChartBuf_PT.CalcFromDate(BusChartBuf_PT."Period Filter Start Date");
         for PeriodNo_L := 1 to NoOfPeriods_P do begin
             ToDate_L := BusChartBuf_PT.CalcToDate(FromDate_L);

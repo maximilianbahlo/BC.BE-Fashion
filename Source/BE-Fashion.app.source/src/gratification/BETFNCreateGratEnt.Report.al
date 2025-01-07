@@ -4,7 +4,6 @@
 /// </summary>
 report 5079246 "BET FN Create Grat Ent"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
     UsageCategory = None;

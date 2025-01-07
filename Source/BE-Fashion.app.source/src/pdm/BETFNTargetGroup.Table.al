@@ -4,7 +4,6 @@
 /// </summary>
 table 5138720 "BET FN Target Group"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Target Group';
     DrillDownPageId = "BET FN Target Group";

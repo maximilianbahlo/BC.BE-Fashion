@@ -4,7 +4,6 @@
 /// </summary>
 page 5079454 "BET FN OUT PRICAT Subpage"
 {
-    // BEDAV BL 11.03.2016 Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

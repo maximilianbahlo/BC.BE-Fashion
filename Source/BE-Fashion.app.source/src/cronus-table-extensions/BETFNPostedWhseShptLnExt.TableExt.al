@@ -5,9 +5,6 @@
 tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Shipment Line"
 {
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 09.12.2018 - Feld 5079225Product Group Code im zuge Upgrade auf BC130 gelöscht
 
     fields
     {

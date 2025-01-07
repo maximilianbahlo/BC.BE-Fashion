@@ -4,10 +4,6 @@
 /// </summary>
 report 5407612 "BET FN Brief InFormation Dyn"
 {
-    // FN CLI 18.01.15 Anpassung RDLC-Layout
-    // FN CLI 20.01.16 Umstellung auf SQL-Verbindung mit ODBC
-    // FN CLI 26.01.16 Detailfilter geändert
-    // FN CLI 27.01.16 Fkt. CheckDetailGroupingFilter eingefügt
 
     ApplicationArea = All;
     UsageCategory = Administration;
@@ -309,12 +305,12 @@ report 5407612 "BET FN Brief InFormation Dyn"
                         ToolTip = 'Specifies the value of the Details field.';
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            CheckDetailGroupingFilter(); //FN CLI 27.01.16
+                            CheckDetailGroupingFilter();
                         end;
 
                         trigger OnValidate()
                         begin
-                            CheckDetailGroupingFilter(); //FN CLI 27.01.16
+                            CheckDetailGroupingFilter();
                         end;
                     }
                     field("Detail Filter"; DetailFilter)
@@ -391,12 +387,12 @@ report 5407612 "BET FN Brief InFormation Dyn"
                         ToolTip = 'Specifies the value of the Grouping field.';
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            CheckDetailGroupingFilter(); //FN CLI 27.01.16
+                            CheckDetailGroupingFilter();
                         end;
 
                         trigger OnValidate()
                         begin
-                            CheckDetailGroupingFilter(); //FN CLI 27.01.16
+                            CheckDetailGroupingFilter();
                         end;
                     }
                     field("Grouping Filter"; GroupingFilter)

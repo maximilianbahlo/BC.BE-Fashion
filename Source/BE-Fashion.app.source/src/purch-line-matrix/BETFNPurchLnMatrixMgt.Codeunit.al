@@ -299,14 +299,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT.Prefacing := Prefacing_P;
                             MatrixLine_LT.Insert();
                             GetSizes(MatrixLine_LT, SizeRunsAssigned_LT);
-
-                            //FN ROP 27.06.18...
                             Clear(MatrixMgt_LC);
                             if MatrixMgt_LC.GetPurchLineMatrixValueForSizeTranslation(PurchLine_LT, RecordRef_LRR, Item_LT, SizeLineNo_L, Vendor_LT) then begin
                                 LineNo_L := SizeLineNo_L;
                                 MatrixMgt_LC.SetReferenceSizesPurch(RecordRef_LRR, MatrixLine_LT, Item_LT, LineNo_L, Vendor_LT."Country/Region Code");
                             end;
-                            // ...FN ROP 27.06.18
 
                             if PurchLine_LT."BET FN Lot Code" = '' then
                                 CreateColourLines(PurchLine_LT, SizeRunsAssigned_LT, SizeLineNo_L)
@@ -518,7 +515,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     MatrixLine_LT."Field 38" := LotLines_LT."Field 38";
                     MatrixLine_LT."Field 39" := LotLines_LT."Field 39";
                     MatrixLine_LT."Field 40" := LotLines_LT."Field 40";
-                    // ...FN ROP 11.06.18
 
                     MatrixLine_LT.Insert();
                     PickQuantity(MatrixLine_LT, PurchLine_PT);
@@ -628,7 +624,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                         MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Qty.";
                         MatrixLine_LT.Colour := ColoursAssigned_LT."Colour Code";
                         MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
-                        //BEDAV CLI 22.09.15 ..
                         if UseVendorColours_G then
                             if VendorColoursAssigned_LT.FindFirst() then begin
                                 MatrixLine_LT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
@@ -637,7 +632,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                                 MatrixLine_LT."Vendor Colour Code" := '';
                                 MatrixLine_LT."Vendor Colour Description" := '';
                             end;
-                        //.. BEDAV CLI 22.09.15
                         MatrixLine_LT."Size Run" := SizeRunsAssigned_PT."Size Run";
                         MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
                         MatrixLine_LT.Insert();
@@ -1075,7 +1069,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 ColoursAssigned_LT."Item No." := MatrixLine_PT."Item No.";
                 ColoursAssigned_LT."Colour Code" := MatrixLine_PT.Colour;
                 ColoursAssigned_LT."Colour Description" := MatrixLine_PT."Colour Description";
-                ColoursAssigned_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                ColoursAssigned_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";
                 ColoursAssigned_LT.Insert();
             end;
         end;
@@ -1123,7 +1117,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 PurchLine_LT.Validate("BET FN Colour", MatrixLine_PT.Colour);
                 PurchLine_LT.Validate("BET FN Vendor Colour Code", MatrixLine_PT."Vendor Colour Code");
             end else begin
-                //.. BEDAV CLI 12.08.15
                 if Abs(Quant_P) > Abs(PurchLine_LT."Outstanding Quantity") then begin
                     PurchaseLineFlags_LC.SetFashNoPriceActualizing(true);
                     PurchaseLineFlags_LC.SetWhseAllowOvership(true);

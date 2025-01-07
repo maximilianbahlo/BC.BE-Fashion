@@ -2,8 +2,6 @@ query 5594136 "BET FN EDS Purch. Invoices"
 {
     // version FN,EDS
 
-    // beterna MM FD 16.09.2020  - Übernahme aus AS
-
     elements
     {
         dataitem(Purchase_Line; "Purchase Line")

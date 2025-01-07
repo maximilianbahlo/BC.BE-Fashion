@@ -5,8 +5,6 @@
 report 5079201 "BET FN Get Source Advices"
 {
 
-    // beterna SKe 07.02.2020 Created. 
-
     // Report ist used as replacement for Cronus-report "Get Source Documents" when the source document for a warehouse receipt is an advice.
 
     Caption = 'Get Source Advices';
@@ -51,7 +49,7 @@ report 5079201 "BET FN Get Source Advices"
                                 WhseReceiptHeader.TestField("BET FN Source Type", Database::"BET FN Advice Line")
                             else begin
                                 WhseReceiptHeader."BET FN Source Type" := Database::"BET FN Advice Line";
-                                GetSourceDocumentsMgt_LC.AddWhsReceiptHeaderFieldsFromAdviceHeader_FN("Warehouse Request", WhseReceiptHeader);  // BEDAV LT 16.03.16
+                                GetSourceDocumentsMgt_LC.AddWhsReceiptHeaderFieldsFromAdviceHeader_FN("Warehouse Request", WhseReceiptHeader);
                                 WhseReceiptHeader.Modify();
                             end;
 

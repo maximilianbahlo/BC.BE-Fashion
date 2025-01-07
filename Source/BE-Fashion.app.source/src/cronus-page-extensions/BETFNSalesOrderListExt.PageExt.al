@@ -120,7 +120,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    // Fashion BEDAV LT 17.04.15
                     AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder(Rec."No.");
                 end;
             }

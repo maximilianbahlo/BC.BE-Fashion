@@ -7,60 +7,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
     // 
     // Fashion [edi],[intercompany],KBS,[consignment],[commission],TB
     // 
-    // BEDAV USC 05.02.14 TableData Purch. Rcpt. Line=rm
-    // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
-    // BEDAV SF 26.03.15 new fields 5079393..5079394
-    // BEDAV MTH 30.06.15 Anp. VerifyFashionAttributes_FN - wenn bsbw. unbekannte Größe eingtragen, dann Fehler, wenn unbekannte Varianten nicht erlaubt
-    // BEDAV TK 09.07.2015 Ticket 470 Fehler im Lot Handling löschen eines Lots geht nicht.
-    // BEDAV CLI 07.08.15 Fkt. CheckItemVariantExists_FN erweitert --> Prüfung Fashion Setup "Einkauf nur erlaubte Varianten"
-    // BEDAV CLI 10.08.15 - neue Felder      5079395      Vendor Colour                Kreditor Farbe                Code 35
     //                                       5079396      Vendor colour Description    Kred. Farbe Beschreibung      Text
-    // BEDAV CLI 14.08.15 - Size OnValidate und OnLookup => Trigger erweitert
-    // BEDAV CLI 19.08.15 - ColourLookUp => Trigger erweitert
-    // BEDAV TK 21.08.2015 Ticket 45
-    // BEDAV TK 18.09.2015 Ticket 510
-    // BEDAV CLI 21.09.15 Prüfung auf Kennzeichen "Use Vendor Colours"
-    // BEDAV CLI 30.09.15 - Fkt. GetHouseColour_FN -> einfügen von Kreditorenfarben in Kreditorenfarbtabelle entfernt
     //                    - Feld 5079215 "Colour" -> ValidateTableRelation=No, TestTableRelation=No
     //                    - Feld 5079395 "Vendor Colour" -> ValidateTableRelation=No, TestTableRelation=No
-    // BEDAV USC 15.10.15 + 06.11.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV THK 14.12.15 - Farbbeschreibung bei Variantenvalidierung übernehmen
-    // BEDAV CLI 07.01.16 Anpassung Size-OnLookup
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // BEDAV CZ 24.02.16 Frachtkostenzeile bei Freigabe aus CU 415 erstellen, falls in T38 Frachtkosten angegegeben wurden
-    // BEDAV CZ 14.03.16 Quantity in Cr. Memo füllen + zurücksetzen
-    // BEDAV TK 05.04.2016 Ticket 573 Aktualisierung des Lagerortes führt zu Fehler...
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
-    // BEDAV TK 15.04.2016 Ticket 664 nach Artikelwechsel stehen alte Farben auf der Zeile
-    // BEDAV FD 29.04.16 CheckItemVariantExists_FN Colour_P Code10 -> Code35
-    // BEDAV USC 01.06.16 Colour Description Text 30 => Text 50
-    // BEDAV SF 26.07.16 #727Vendor Order No. von 20 --> 35
-    // BEDAV MTH 08.08.16 #696 Validieren "Variant Code" in EAN-Code - OnValidate()
-    // BEDAV DAN 19.10.16 #770 eigene lokale Currency Variable statt überschreiben der Belegwährungsvariable (analog Standard)
-    // BEDAV DAN 21.10.16 #749 Verhinderung Rekursion durch Anpassung im NAV-Standard
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
     //                   #745 "Amount (LCY)" leeren bei Menge 0
-    // BEDAV TJ 08.02.17 new field 5232608
-    // BEDAV TJ 13.02.17 Anp. Location Code-OnValidate
-    // beterna USC 20.04.2017 VALIDATE im LOOKUP vom Feld Size (#894)
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna DAN 15.11.17 Kreditorfarbe
-    // beterna DAN 20.11.17 Artikelfindung über Beschreibung nur bei leerer Kreditorartikelnr.
-    // beterna TK  23.11.2017 Performance SumIndexFiled "Outstanding Quantity" bei Schlüssel
     //                                    "Document No.,Type,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %,Lot Code"
     //                        ergänzt
-    // beterna MTH 15.02.17 - Farbbeschreibung von Statistikfarbe
     //                      - Berechnung Artikelpreise auch wenn Nr. noch nicht vorhanden - Anlegen von Artikeln auf Bestellzeile
     //                      - div. Anpassungen Kreditorenfarben
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna SFI 06.07.18 #1101 Permission ergänzt TableData Return Shipment Line=rm
-    // beterna FD 19.07.18  #1176 Lotmengen validieren
-    // beterna MTH 25.07.18 KBS - Felder 5407830..5407833
-    // beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
-    // beterna CLI 02.11.2018 #1117 check if item creation from description is allowed
-    // beterna CLI 07.12.2018 Upgrade auf BC 130 CU1
-    // beterna SKe 09.04.2019 - Felder 5407706..5407709 EDI Konsignation gelöscht (EPIC #12679).
-    // beterna CLI 06.08.2019 - Code-Isolierung: - FN-Funktionen in COD5079403 "Purchase Line Functions" ausgelagert, Funktionsaufrufe angepasst
     //                                           - nicht verwendete FN-Funktionen gelöscht:
     //                                                     - CheckChangeOK_FN
     //                                                     - RoundedPrice_FN
@@ -70,22 +24,17 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
     //                                                     - SetChgIdentNoAnyway_FN
     //                                                     - GetUnitCostSK_FN
     //                                                     - UpdateDirectOrderNot_FN
-    // beterna CLI 07.08.2019 - Code-Isolierung: - FN-Funktionen in COD5079403 "Purchase Line Functions" ausgelagert, Funktionsaufrufe angepasst
     //                                           - nicht verwendete FN-Funktionen gelöscht:
     //                                                     - SetIsCalledByICUpdate_FN
-    // beterna CLI 08.08.2019 - Code-Isolierung: - nicht verwendete FN-Funktionen gelöscht:
     //                                                     - StopCreateVariants_FN
     //                                                     - NonPriceActualization_FN
     //                                                     - WareHouseAllowOvership_FN
-    // beterna CLI 09.08.2019 - Code-Isolierung: - FN-Funktionen in COD5079403 "Purchase Line Functions" ausgelagert, Funktionsaufrufe angepasst
     //                                           - nicht verwendete FN-Funktionen gelöscht:
     //                                                     - WareHouseAllowChangeQty_FN
     //                                                     - SetCallFromWhsReceipt_FN
     //                                                     - SetNoCommCreation_FN
     //                                                     - DontOpenItemChargePage_FN
     //                                                     - SetCalledFromDelete_FN
-    // beterna CLI 12.08.2019 - Merge BC140RTM auf BC140CU2
-    // beterna CLI 13.08.2019 - Fkt. UpdateDirectOrders_FN und UpdateDirectOrdersNot_FN wieder eingespielt
 
     fields
     {
@@ -110,12 +59,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             begin
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
-                        // beterna CLI 07.12.18...
                         // GetItem();
                         // TestField("Ident Numbers Type",Item."Ident Numbers Type");
                         GetItem_BETFN(Item_LT, "No.");
                         TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
-                        // ...beterna CLI 07.12.18
                     end else
                         if "Item Category Code" <> '' then begin
                             ItemCat_LT.Get("Item Category Code");
@@ -165,9 +112,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 ItemVariant_LT: Record "Item Variant";
                 Vendor_LT: Record Vendor;
             begin
-                // BEDAV CLI 14.08.15 ..
-                Vendor_LT.Get("Buy-from Vendor No.");   // BEDAV USC 08.11.15
-                if Vendor_LT."BET FN Purch Only Allowd Vrnts" then begin  // BEDAV USC 08.11.15
+                Vendor_LT.Get("Buy-from Vendor No.");
+                if Vendor_LT."BET FN Purch Only Allowd Vrnts" then begin
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                     ItemVariant_LT.SetRange("Item No.", "No.");
@@ -176,18 +122,15 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
                     if Type = Type::Item then
                         if Page.RunModal(Page::"Item Variants", ItemVariant_LT) = Action::LookupOK then
-                            Validate("BET FN Size", ItemVariant_LT."BET FN Size");  // beterna USC 20.04.2017 VALIDATE
-                    // BEDAV CLI 07.01.16 ..
+                            Validate("BET FN Size", ItemVariant_LT."BET FN Size");
                 end else
                     if "BET FN Size Run" <> '' then begin
                         SizesAssigned_LT.Reset();
                         SizesAssigned_LT.SetRange("Size Run", "BET FN Size Run");
 
                         if Page.RunModal(Page::"BET FN Sizes Assigned", SizesAssigned_LT) = Action::LookupOK then
-                            Validate("BET FN Size", SizesAssigned_LT.Size);  // beterna USC 20.04.2017 VALIDATE
+                            Validate("BET FN Size", SizesAssigned_LT.Size);
                     end;
-                // .. BEDAV CLI 07.01.16
-                // .. BEDAV CLI 14.08.15
             end;
 
             trigger OnValidate()
@@ -632,13 +575,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 CanNotBeNegativeErr: Label '%1 can not be negative.', Comment = '%1';
             begin
                 if "BET FN Gross Sales Price LCY" < 0 then
-                    Error(CanNotBeNegativeErr, FieldCaption("BET FN Gross Sales Price LCY"));  // BEDAV TK 21.08.2015 Ticket 45
-
-                // BEDAV TK 05.04.2016 Ticket 573...
+                    Error(CanNotBeNegativeErr, FieldCaption("BET FN Gross Sales Price LCY"));
                 if (Type = Type::Item)
-                //AND ("No." <> '')    //beterna MTH 15.02.17 ausk. - Artikelanlage auf Bestellzeile
                 then
-                    // ...BEDAV TK 05.04.2016
                     if VATPostingSetup_LT.Get("VAT Bus. Posting Group", "VAT Prod. Posting Group") then begin
                         if VATPostingSetup_LT."VAT Calculation Type" = VATPostingSetup_LT."VAT Calculation Type"::"Normal VAT" then
                             "Unit Price (LCY)" := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
@@ -646,7 +585,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                         if Type = Type::Item then
                             PurchaseLineFunctions_LC.CalculateProfit_FN(Rec);
                         "BET FN Label Price LCY" := "BET FN Gross Sales Price LCY";
-                    end; // BEDAV TK 05.04.2016 Ticket 573
+                    end;
 
                 if CurrFieldNo <> Rec.FieldNo("Direct Unit Cost") then
                     PurchaseLineFunctions_LC.CalcUnitCostConsignment(Rec);
@@ -1028,7 +967,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 Vendor_LT: Record Vendor;
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
             begin
-                // BEDAV USC 06.11.15
                 if ("Document Type" <> "Document Type"::Order)
                   or (Type <> Type::Item)
                   or (not PurchaseLineFunctions_LC.CheckItemExists_FN(Rec))

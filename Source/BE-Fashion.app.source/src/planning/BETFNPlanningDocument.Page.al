@@ -6,7 +6,6 @@
 #pragma warning disable AL0432
 page 5138640 "BET FN Planning Document"
 {
-    // BEDAV ASH 141104 : Funktion zum Aktualisieren der Beschreibungsfelder im Beleg
 
     UsageCategory = None;
     Caption = 'Planning Document';

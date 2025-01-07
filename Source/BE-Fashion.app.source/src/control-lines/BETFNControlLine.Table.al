@@ -4,12 +4,8 @@
 /// </summary>
 table 5232609 "BET FN Control Line"
 {
-    // #347 BEDAV FL 01.12.16 - Objekt NEU
     //                          Ein Öffnen der Belege hinter den Kennzahlen für andere als den aktuellen Mandant wurde aktuell nicht realisiert, da StartSession nicht mit einem gefilterten Record funktioniert!
-    // BEDAV YB 22.02.2017 Ticket 874 - Mehrmandantenfähigkeit für alle Kontrollzeilen
     //                                - Funktionen "CreateURL" und "RunURL" um neue Page in anderer Session zu öffnen
-    // beterna FL 20.03.17 Kontrollzeilen für FICO #807
-    // beterna USC 05.07.17 Fktn. "CreateURL", "RunURL" aus CU Master Data Mgt. in diese Tabelle übernommen, entsprechende Aufrufe korrigiert (#953)
 
     Caption = 'Control Line';
     DataClassification = CustomerContent;
@@ -30,14 +26,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies No. of IC Errors.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ICInboxTransaction_GT.Reset();
                 ICInboxTransaction_GT.SetRange("BET FN Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ICInboxTransaction_GT);
                 CreateURL(2, Company, 1, Page::"IC Inbox Transactions", Database::"IC Inbox Transaction", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(12; "IC Queue"; Integer)
@@ -48,14 +42,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies No. of IC Queues.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ICInboxTransaction_GT.Reset();
                 ICInboxTransaction_GT.SetRange("BET FN Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ICInboxTransaction_GT);
                 CreateURL(2, Company, 1, Page::"IC Inbox Transactions", Database::"IC Inbox Transaction", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(13; "IC Handled Transactions"; Integer)
@@ -68,12 +60,10 @@ table 5232609 "BET FN Control Line"
             var
                 HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
             begin
-                // BEDAV YB 22.02.2017 ...
                 HandledICInboxTrans_LT.Reset();
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(HandledICInboxTrans_LT);
                 CreateURL(2, Company, 1, Page::"Handled IC Inbox Transactions", Database::"Handled IC Inbox Trans.", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(14; "IC Canceled Transactions"; Integer)
@@ -84,14 +74,12 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ICInboxTransaction_GT.Reset();
                 ICInboxTransaction_GT.SetRange("Line Action", ICInboxTransaction_GT."Line Action"::Cancel);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ICInboxTransaction_GT);
                 CreateURL(2, Company, 1, Page::"IC Inbox Transactions", Database::"IC Inbox Transaction", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(20; "IN PRICAT Without Error"; Integer)
@@ -102,14 +90,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming PRICAT-documents without error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INPRICATHeader_GT.Reset();
                 INPRICATHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INPRICATHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN PRICAT List", Database::"BET FN IN PRICAT Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(21; "IN PRICAT Error"; Integer)
@@ -120,14 +106,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming PRICAT -documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INPRICATHeader_GT.Reset();
                 INPRICATHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INPRICATHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN PRICAT List", Database::"BET FN IN PRICAT Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(30; "IN ORDRSP Without Error"; Integer)
@@ -138,14 +122,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming ORDRSP-documents without error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INORDRSPHeader_GT.Reset();
                 INORDRSPHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INORDRSPHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN ORDRSP List", Database::"BET FN IN ORDRSP Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(31; "IN ORDRSP Error"; Integer)
@@ -156,14 +138,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming ORDRSP -documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INORDRSPHeader_GT.Reset();
                 INORDRSPHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INORDRSPHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN ORDRSP List", Database::"BET FN IN ORDRSP Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(40; "IN DESADV Without Error"; Integer)
@@ -174,14 +154,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming DESADV-documents without error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INDESADVHeader_GT.Reset();
                 INDESADVHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INDESADVHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN DESADV List", Database::"BET FN IN DESADV Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(41; "IN DESADV Error"; Integer)
@@ -192,14 +170,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming DESADV-documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INDESADVHeader_GT.Reset();
                 INDESADVHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INDESADVHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN DESADV List", Database::"BET FN IN DESADV Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(50; "IN SLSRPT Without Error"; Integer)
@@ -210,14 +186,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INSLSRPTHeader_GT.Reset();
                 INSLSRPTHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INSLSRPTHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN SLSRPT List", Database::"BET FN IN SLSRPT Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(51; "IN SLSRPT Error"; Integer)
@@ -228,14 +202,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 INSLSRPTHeader_GT.Reset();
                 INSLSRPTHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INSLSRPTHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN SLSRPT List", Database::"BET FN IN SLSRPT Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(60; "IN INVRPT Without Error"; Integer)
@@ -246,14 +218,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ININVRPTHeader_GT.Reset();
                 ININVRPTHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ININVRPTHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN INVRPT List", Database::"BET FN IN INVRPT Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(61; "IN INVRPT Error"; Integer)
@@ -264,14 +234,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ININVRPTHeader_GT.Reset();
                 ININVRPTHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ININVRPTHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN INVRPT List", Database::"BET FN IN INVRPT Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(70; "IN INVOIC Without Error"; Integer)
@@ -282,14 +250,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming INVOIC-documents without error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ININVOICHeader_GT.Reset();
                 ININVOICHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ININVOICHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN INVOIC List", Database::"BET FN IN INVOIC Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(71; "IN INVOIC Error"; Integer)
@@ -300,14 +266,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of incoming INVOIC-documents with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 ININVOICHeader_GT.Reset();
                 ININVOICHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(ININVOICHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN INVOIC List", Database::"BET FN IN INVOIC Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(80; "OUT ORDERS To Create"; Integer)
@@ -318,7 +282,6 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Create.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -327,7 +290,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(81; "OUT ORDERS To Export"; Integer)
@@ -338,7 +300,6 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Export.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -347,7 +308,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(82; "OUT ORDERS To Create Error"; Integer)
@@ -358,7 +318,6 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -367,7 +326,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(83; "OUT ORDERS To Export Error"; Integer)
@@ -378,7 +336,6 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -387,7 +344,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(90; "IN ORDERS Without Error"; Integer)
@@ -398,14 +354,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the value of the IN ORDERS Without Error field.', Comment = '%';
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017
                 ININVOICHeader_GT.Reset();
                 ININVOICHeader_GT.SetRange("Has Error", false);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INORDERSHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN ORDERS List", Database::"BET FN IN ORDERS Header", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(91; "IN ORDERS Error"; Integer)
@@ -416,14 +370,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the value of the IN ORDERS Error field.', Comment = '%';
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 ININVOICHeader_GT.Reset();
                 ININVOICHeader_GT.SetRange("Has Error", true);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(INORDERSHeader_GT);
                 CreateURL(2, Company, 1, Page::"BET FN IN ORDERS List", Database::"BET FN IN ORDERS Header", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(100; "JobQueue Ready"; Integer)
@@ -434,14 +386,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of ready Job Queues.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 JobQueueEntry_GT.Reset();
                 JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::Ready);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(JobQueueEntry_GT);
                 CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(101; "JobQueue In Process"; Integer)
@@ -452,14 +402,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of Job Queues In Process.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 JobQueueEntry_GT.Reset();
                 JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::"In Process");
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(JobQueueEntry_GT);
                 CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(102; "JobQueue Error"; Integer)
@@ -470,14 +418,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies No. of Job Queues with error.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 JobQueueEntry_GT.Reset();
                 JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::Error);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(JobQueueEntry_GT);
                 CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(103; "JobQueue On Hold"; Integer)
@@ -488,14 +434,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of Job Queues on fold.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 JobQueueEntry_GT.Reset();
                 JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::"On Hold");
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(JobQueueEntry_GT);
                 CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(104; "JobQueue Finished"; Integer)
@@ -506,14 +450,12 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of Job Queues finished.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 JobQueueEntry_GT.Reset();
                 JobQueueEntry_GT.SetRange(Status, JobQueueEntry_GT.Status::Finished);
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(JobQueueEntry_GT);
                 CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(105; "JobQueue Total"; Integer)
@@ -524,13 +466,11 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the number of total Job Queues.';
             trigger OnLookup()
             begin
-                // BEDAV YB 22.02.2017 ...
                 JobQueueEntry_GT.Reset();
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(JobQueueEntry_GT);
                 CreateURL(2, Company, 1, Page::"Job Queue Entries", Database::"Job Queue Entry", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(110; "OUT PRICAT To Create"; Integer)
@@ -541,7 +481,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -550,7 +489,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(111; "OUT PRICAT To Export"; Integer)
@@ -561,7 +499,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -570,7 +507,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(112; "OUT PRICAT To Create Error"; Integer)
@@ -581,7 +517,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -590,7 +525,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(113; "OUT PRICAT To Export Error"; Integer)
@@ -601,7 +535,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -610,7 +543,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(120; "OUT ORDRSP To Create"; Integer)
@@ -621,7 +553,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -630,7 +561,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(121; "OUT ORDRSP To Export"; Integer)
@@ -641,7 +571,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -650,7 +579,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(122; "OUT ORDRSP To Create Error"; Integer)
@@ -661,7 +589,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -670,7 +597,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(123; "OUT ORDRSP To Export Error"; Integer)
@@ -681,7 +607,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -690,7 +615,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(130; "OUT DESADV To Create"; Integer)
@@ -701,7 +625,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -710,7 +633,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(131; "OUT DESADV To Export"; Integer)
@@ -721,7 +643,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -730,7 +651,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(132; "OUT DESADV To Create Error"; Integer)
@@ -741,7 +661,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -750,7 +669,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(133; "OUT DESADV To Export Error"; Integer)
@@ -761,7 +679,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -770,7 +687,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(140; "OUT INVOIC To Create"; Integer)
@@ -781,7 +697,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -790,7 +705,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(141; "OUT INVOIC To Export"; Integer)
@@ -801,7 +715,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -810,7 +723,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(142; "OUT INVOIC To Create Error"; Integer)
@@ -821,7 +733,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -830,7 +741,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(143; "OUT INVOIC To Export Error"; Integer)
@@ -841,7 +751,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -850,7 +759,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(150; "OUT INVRPT To Create"; Integer)
@@ -861,7 +769,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -870,7 +777,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(151; "OUT INVRPT To Export"; Integer)
@@ -881,7 +787,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -890,7 +795,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(152; "OUT INVRPT To Create Error"; Integer)
@@ -901,7 +805,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -910,7 +813,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(153; "OUT INVRPT To Export Error"; Integer)
@@ -921,7 +823,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -930,7 +831,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(160; "OUT SLSRPT To Create"; Integer)
@@ -941,7 +841,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -950,7 +849,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(161; "OUT SLSRPT To Export"; Integer)
@@ -961,7 +859,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", false);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -970,7 +867,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(162; "OUT SLSRPT To Create Error"; Integer)
@@ -981,7 +877,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Create);
@@ -990,7 +885,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(163; "OUT SLSRPT To Export Error"; Integer)
@@ -1001,7 +895,6 @@ table 5232609 "BET FN Control Line"
 
             trigger OnLookup()
             begin
-                // beterna BL 29.08.2017 ...
                 EDIExportHandler_GT.Reset();
                 EDIExportHandler_GT.SetRange("Has Error", true);
                 EDIExportHandler_GT.SetRange(Status, EDIExportHandler_GT.Status::Export);
@@ -1010,7 +903,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(EDIExportHandler_GT);
                 CreateURL(2, Company, 1, Page::"BET FN EDI Export Handler List", Database::"BET FN EDI Export Handler", RecordRef_GTR);
-                // ... beterna BL 29.08.2017
             end;
         }
         field(202; "S. Shpt. Shipped Not Invoiced"; Integer)
@@ -1023,7 +915,6 @@ table 5232609 "BET FN Control Line"
             var
                 SalesShipmentHeader_LT: Record "Sales Shipment Header";
             begin
-                // BEDAV YB 22.02.2017 ...
                 SalesShipmentHeader_LT.Reset();
                 SalesShipmentHeader_LT.SetCurrentKey("BET FN Shipped Not Invoiced");
                 SalesShipmentHeader_LT.SetRange("BET FN Shipped Not Invoiced", true);
@@ -1031,7 +922,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(SalesShipmentHeader_LT);
                 CreateURL(2, Company, 1, Page::"Posted Sales Shipments", Database::"Sales Shipment Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(203; "P. Rcpt. Received Not Invoiced"; Integer)
@@ -1044,7 +934,6 @@ table 5232609 "BET FN Control Line"
             var
                 PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
             begin
-                // BEDAV YB 22.02.2017 ...
                 PurchRcptHeader_LT.Reset();
                 PurchRcptHeader_LT.SetCurrentKey("BET FN Received Not Invoiced");
                 PurchRcptHeader_LT.SetRange("BET FN Received Not Invoiced", true);
@@ -1052,7 +941,6 @@ table 5232609 "BET FN Control Line"
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(PurchRcptHeader_LT);
                 CreateURL(2, Company, 1, Page::"Posted Purchase Receipts", Database::"Purch. Rcpt. Header", RecordRef_GTR);
-                // ... BEDAV YB 22.02.2017
             end;
         }
         field(400; "Allow Posting From"; Date)
@@ -1062,13 +950,11 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the Allow Posting From Date.';
             trigger OnLookup()
             begin
-                // beterna FL 20.03.17 #807...
                 GeneralLedgerSetup_GT.Reset();
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(GeneralLedgerSetup_GT);
                 CreateURL(2, Company, 1, Page::"General Ledger Setup", Database::"General Ledger Setup", RecordRef_GTR);
-                // ...beterna FL 20.03.17 #807
             end;
         }
         field(401; "Allow Posting To"; Date)
@@ -1078,13 +964,11 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the Allow Posting To Date.';
             trigger OnLookup()
             begin
-                // beterna FL 20.03.17 #807 ...
                 GeneralLedgerSetup_GT.Reset();
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(GeneralLedgerSetup_GT);
                 CreateURL(2, Company, 1, Page::"General Ledger Setup", Database::"General Ledger Setup", RecordRef_GTR);
-                // ...beterna FL 20.03.17 #807
             end;
         }
         field(402; "Last Open Inv. Period Name"; Text[50])
@@ -1094,13 +978,11 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the Last Open Inv. Period Name.';
             trigger OnLookup()
             begin
-                // beterna FL 20.03.17 #807 ...
                 InventoryPeriod_GT.Reset();
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(InventoryPeriod_GT);
                 CreateURL(2, Company, 1, Page::"Inventory Periods", Database::"Inventory Period", RecordRef_GTR);
-                // ...beterna FL 20.03.17 #807
             end;
         }
         field(403; "Last Open Inv. Period End Date"; Date)
@@ -1110,13 +992,11 @@ table 5232609 "BET FN Control Line"
             ToolTip = 'Specifies the Last Open Inv. Period End Date.';
             trigger OnLookup()
             begin
-                // beterna FL 20.03.17 #807...
                 InventoryPeriod_GT.Reset();
 
                 Clear(RecordRef_GTR);
                 RecordRef_GTR.GetTable(InventoryPeriod_GT);
                 CreateURL(2, Company, 1, Page::"Inventory Periods", Database::"Inventory Period", RecordRef_GTR);
-                // ...beterna FL 20.03.17 #807
             end;
         }
     }
@@ -1473,7 +1353,6 @@ table 5232609 "BET FN Control Line"
         UpdateListMsg: Label 'Update List: ';
         LocationFilter_L: Text;
     begin
-        // beterna FL 20.03.17 #807...
         LocationFilter_L := '';
         LocationFilter_L := ControlLine_PT.CalcTransitLocationFilter();
 
@@ -1509,8 +1388,6 @@ table 5232609 "BET FN Control Line"
             until ControlLineCompanySetup_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
-
-        // ...beterna FL 20.03.17 #807
     end;
 
     local procedure InitLine(var ControlLine_PT: Record "BET FN Control Line"; CompanyName_P: Text[50])
@@ -1566,7 +1443,6 @@ table 5232609 "BET FN Control Line"
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         URL_L: Text;
     begin
-        // BEDAV YB 22.02.2017 #874 ...
         if ObjectType_P <> ObjectType_P::Page then
             Error('');
 
@@ -1766,7 +1642,6 @@ table 5232609 "BET FN Control Line"
                         Page.Run(ObjectID_P, PurchRcptHeader_LT);
                 end;
 
-            // #807 BE.Terna FN FL 20.03.17 Kontrollzeilen für FICO...
             Database::"General Ledger Setup":
                 begin
                     GeneralLedgerSetup_LT.Reset();
@@ -1798,7 +1673,6 @@ table 5232609 "BET FN Control Line"
                     else
                         Page.Run(ObjectID_P, InventoryPeriod_LT);
                 end;
-            // ...#807 BE.Terna FN FL 20.03.17 Kontrollzeilen für FICO
 
             else begin
                 URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
@@ -1808,15 +1682,12 @@ table 5232609 "BET FN Control Line"
                     Page.Run(ObjectID_P);
             end;
         end;
-        // ...BEDAV YB 22.02.2017
     end;
 
     procedure RunURL(URL_P: Text)
     begin
-        // BEDAV YB 22.02.2017 #874...
         if URL_P <> '' then
             Hyperlink(URL_P);
-        // ...BEDAV YB 22.02.2017
     end;
 }
 

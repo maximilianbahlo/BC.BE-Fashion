@@ -439,7 +439,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
 
         PurchaseLine.SetCurrentKey(
-        "Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "Expected Receipt Date", "Outstanding Quantity"); //BEDAV LOS 07.01.11
+        "Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "Expected Receipt Date", "Outstanding Quantity");
 
         PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
         PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);

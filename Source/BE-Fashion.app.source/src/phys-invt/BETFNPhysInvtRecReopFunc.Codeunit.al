@@ -12,7 +12,6 @@ codeunit 5138696 "BET FN Phys Invt Rec Reop Func"
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
     begin
-        // beterna SKe 19.07.2019
         // Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind
         if PhysInventoryOrderHeader_LT.Get(PhysInvtRecordHeader_PT."Order No.") and
                PhysInventoryOrderHeader_LT."BET FN Crtd By Phys Invt Mgt"
@@ -33,7 +32,6 @@ codeunit 5138696 "BET FN Phys Invt Rec Reop Func"
 
     procedure FillFNFieldsInPhysInvtOrderLine(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
-        // beterna SKe 19.07.2019
         // FN Felder füllen
         // Neuberechnung der Inventurdifferenzen
         if PhysInvtOrderLine_PT."Qty. Recorded (Base)" - PhysInvtOrderLine_PT."Qty. Expected (Base)" >= 0 then begin

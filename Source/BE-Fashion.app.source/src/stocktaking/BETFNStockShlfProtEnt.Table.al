@@ -5,7 +5,6 @@
 /// </summary>
 table 5079286 "BET FN Stock Shlf Prot Ent"
 {
-    // BEDAV DAN 05.10.16 Table Relation für Seriennummer und Lotnummer entfernt
 
     Caption = 'Stockt. Shelf Protocol Entry';
     DrillDownPageId = "BET FN Stock Shlf Prot Ent";

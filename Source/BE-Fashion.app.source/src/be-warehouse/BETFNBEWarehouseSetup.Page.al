@@ -4,9 +4,6 @@
 /// </summary>
 page 5232650 "BET FN BE Warehouse Setup"
 {
-    // beterna SFI 26.04.20 diverse Felder gelöscht, siehe Tabelle
-    // beterna THK 29.04.20 - "Phys. Invt. W. T. Name" und "Phys. Invt. W. B. Name" hinzugefügt #PMDE
-    // beterna THK 06.05.20 - "Item Jnl. Template Name" und "Item Jnl. Batch Name" hinzugefügt
     //                      - "Whse. Cor. J. Template" und "Whse. Cor. J. Batch" hinzugefügt
 
     Caption = 'BE-Warehouse Setup';

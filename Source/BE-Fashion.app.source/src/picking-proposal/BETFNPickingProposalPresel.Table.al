@@ -4,8 +4,6 @@
 /// </summary>
 table 5232718 "BET FN Picking Proposal Presel"
 {
-    // BEDAV FD 26.01.17 Übertragung von Debitorensperre
-    // beterna MTH 26.09.18 Kundengruppe
 
     Caption = 'Picking Proposal Preselection';
     DataClassification = CustomerContent;
@@ -173,7 +171,6 @@ table 5232718 "BET FN Picking Proposal Presel"
                 CustBlockReason_LT: Record "BET FN Customer Block Reason";
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
             begin
-                // BEDAV FD 26.01.17...
                 TestField(Allocated, false);
                 TestField("Whs. Shipment created", false);
 
@@ -194,7 +191,6 @@ table 5232718 "BET FN Picking Proposal Presel"
 
                     UpdatePickingProposalLine(Rec, FieldName("Blocking Code"));
                 end;
-                // ...BEDAV FD 26.01.17
             end;
         }
         field(70; "Blocking Code Description"; Text[50])
@@ -360,7 +356,6 @@ table 5232718 "BET FN Picking Proposal Presel"
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
     begin
-        // BEDAV FD 26.01.17...
         PickingProposalLine_LT.Reset();
         PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
         PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
@@ -373,7 +368,6 @@ table 5232718 "BET FN Picking Proposal Presel"
                 FieldName("Blocking Code"):
                     PickingProposalLine_LT.ModifyAll("Customer Block Reason Code", PickingProposalPreselection_PT."Blocking Code");
             end;
-        // ...BEDAV FD 26.01.17
     end;
 }
 

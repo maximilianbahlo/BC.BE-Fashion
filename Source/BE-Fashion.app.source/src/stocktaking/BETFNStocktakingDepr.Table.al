@@ -5,8 +5,6 @@
 /// </summary>
 table 5079350 "BET FN Stocktaking Depr"
 {
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 16 No. Series
 
     Caption = 'Stocktaking Depreciation';
     DataCaptionFields = "No.", Description;

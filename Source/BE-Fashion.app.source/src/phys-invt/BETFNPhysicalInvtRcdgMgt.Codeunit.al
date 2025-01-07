@@ -308,7 +308,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 
     procedure SetReturnValues(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; Description_P: Text[30])
     begin
-        // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35
         ItemNo_G := ItemNo_P;
         ColourCode_G := ColourCode_P;
         SizeRunCode_G := SizeRunCode_P;
@@ -318,7 +317,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 
     procedure GetReturnValues(var ItemNo_P: Code[20]; var ColourCode_P: Code[35]; var SizeRunCode_P: Code[10]; var SizeCode_P: Code[10]; var Description_P: Text[30])
     begin
-        // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35
         ItemNo_P := ItemNo_G;
         ColourCode_P := ColourCode_G;
         SizeRunCode_P := SizeRunCode_G;

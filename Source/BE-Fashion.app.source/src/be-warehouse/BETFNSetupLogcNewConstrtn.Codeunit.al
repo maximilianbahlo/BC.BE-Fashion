@@ -7,8 +7,6 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     // ACHTUNG: NUR Temporäre Verwendung für Testzwecke!!!!!
     // 
     // 
-    // BEDAV FL 14.03.15 Neue Fkt. CreateDummyInventoryForWhseShptDocument --> um für einen WA die Mengen in der Kommissionierzone zubuchen zu können, um die MDE Kommissionierung zu testen
-    // BEDAV FL 18.03.16 Neue Fkt. CreateDummyInventoryForZone, SetMinMaxValuesForBinContents --> Für Tests der Nachschubberechnung C5407679
 
 
     trigger OnRun()

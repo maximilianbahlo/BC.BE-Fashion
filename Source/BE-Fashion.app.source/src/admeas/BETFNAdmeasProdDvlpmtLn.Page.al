@@ -4,8 +4,6 @@
 /// </summary>
 page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
 {
-    // beterna FD 22.06.17  - #859 Primärschlüssel
-    // beterna FD 25.07.17  - Hervorhebung Abweichungen
 
     AutoSplitKey = true;
     Caption = 'Lines';
@@ -185,7 +183,6 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
 
     trigger OnAfterGetCurrRecord()
     begin
-        // beterna FD 22.06.17...
         BETFNAdmeasProdDvlpmtLn.Reset();
         BETFNAdmeasProdDvlpmtLn.SetRange("Document No.", Rec."Document No.");
         BETFNAdmeasProdDvlpmtLn.SetRange("Item No.", Rec."Item No.");
@@ -193,12 +190,11 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
         BETFNAdmeasProdDvlpmtLn.SetRange("Line Type", BETFNAdmeasProdDvlpmtLn."Line Type"::Size);
         if BETFNAdmeasProdDvlpmtLn.Find('-') then
             ShowSize(BETFNAdmeasProdDvlpmtLn);
-        // ...beterna FD 22.06.17
     end;
 
     trigger OnAfterGetRecord()
     begin
-        FieldEmphasis(Rec);  // beterna FD 27.06.17
+        FieldEmphasis(Rec);
     end;
 
     var
@@ -264,7 +260,6 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
         IntBuffer: Integer;
         SizeIndex: Integer;
     begin
-        // beterna FD 25.07.17
         Clear(DiffSize01Style);
         Clear(DiffSize02Style);
         Clear(DiffSize03Style);

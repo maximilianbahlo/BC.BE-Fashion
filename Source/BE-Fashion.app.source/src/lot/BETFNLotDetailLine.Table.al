@@ -4,8 +4,6 @@
 /// </summary>
 table 5079210 "BET FN Lot Detail Line"
 {
-    // BEDAV THK 14.04.16 - Ticket 665: Lotzeileninformationen speichern
-    // BEDAV DAN 21.10.16 #744 Farbzähler beim Löschen der Detailzeilen beachten
 
     Caption = 'Lot Detail Line';
     DataClassification = CustomerContent;

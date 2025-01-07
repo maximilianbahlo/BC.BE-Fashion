@@ -4,9 +4,6 @@
 /// </summary>
 page 5138691 "BET FN Admeasurement Scale"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel, Update aus AS
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -33,10 +30,8 @@ page 5138691 "BET FN Admeasurement Scale"
                     {
                         trigger OnAssistEdit()
                         begin
-                            // beterna FD 21.06.17...
                             if Rec.AssistEdit() then
                                 CurrPage.Update();
-                            // ...beterna FD 21.06.17
                         end;
                     }
                     field("Item No."; Rec."Item No.")
@@ -192,7 +187,6 @@ page 5138691 "BET FN Admeasurement Scale"
 
                     trigger OnAction()
                     begin
-                        // beterna FD 21.06.17
                         Rec.CreateNewVersion(Rec);
                         CurrPage.Update(false);
                     end;
@@ -269,7 +263,7 @@ page 5138691 "BET FN Admeasurement Scale"
 
     trigger OnAfterGetRecord()
     begin
-        PageEditable := (Rec.Status = Rec.Status::Open) and Rec."Active Version";  // beterna FD 21.06.17
+        PageEditable := (Rec.Status = Rec.Status::Open) and Rec."Active Version";
     end;
 
     trigger OnOpenPage()

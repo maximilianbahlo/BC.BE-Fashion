@@ -4,8 +4,6 @@
 /// </summary>
 page 5232688 "BET FN In Season Subpage"
 {
-    // beterna FD 04.09.18  - Merge JF/ML-Erweiterungen
-    // beterna KWE 22.07.2019 - ShowDetails() Aufruf angepasst
 
     Caption = 'Tracking';
     DeleteAllowed = false;
@@ -29,7 +27,7 @@ page 5232688 "BET FN In Season Subpage"
 
                     trigger OnDrillDown()
                     begin
-                        ShowDetails();  // beterna JF FD 11.10.17
+                        ShowDetails();
                     end;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
@@ -153,9 +151,7 @@ page 5232688 "BET FN In Season Subpage"
         Item_LT: Record Item;
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
-        // beterna FD 04.09.18
         if Item_LT.Get(Rec."Item No.") then
-            // beterna KWE 22.07.2019 - Aufruf angepasst
             ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
     end;
 }

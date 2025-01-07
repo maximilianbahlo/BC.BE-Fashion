@@ -8,7 +8,6 @@ table 5407529 "BET FN Customer Structure Buf"
     // HB SKe 05.01.14 Feld 31 "Post Code", 32 "Country/Region Code" (Ticket #1167).
     // HB SKe 14.01.15 Felder 33 - 55. Caption Feld Name 2 korrigiert (Workshop 14.01.15).
     // HB SKe 15.01.15 Felder 56 - 61 (Workshop 14.01.15).
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Customer Structure Buffer';
     DataClassification = CustomerContent;

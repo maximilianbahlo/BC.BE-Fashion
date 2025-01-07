@@ -4,10 +4,6 @@
 /// </summary>
 page 5079205 "BET FN Size Run List"
 {
-    // BEDAV   USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
-    // beterna ROP 07.06.18 - #1141 Anzeige Sizes 21..40, Array G_G Dim 30 --> 40, OnAfterGetRecord()
-    // beterna ROP 03.07.18 - #1139 Fkt. Ländergrößen
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     Caption = 'Size Runs';
@@ -409,22 +405,17 @@ page 5079205 "BET FN Size Run List"
         SizesAssi_GT.SetCurrentKey("Size Run", Sequence);
         SizesAssi_GT.SetRange("Size Run", Rec.Code);
         i_G := 0;
-
-        //FN ROP 07.06.18...
         if Over20SizesVisible_G then
             DimLimit_L := 40
         else
             DimLimit_L := 30;
-        // ...FN ROP 07.06.18
 
         if SizesAssi_GT.FindSet() then
             repeat
                 i_G := i_G + 1;
                 G_G[i_G] := SizesAssi_GT.Size;
-            //FN ROP 07.06.18...
             until (i_G = DimLimit_L) or (SizesAssi_GT.Next() = 0)
         //statt:until (i_G = 30) OR (SizesAssi_GT.Next() = 0)
-        // ...FN ROP 07.06.18
     end;
 
     trigger OnOpenPage()
@@ -432,7 +423,7 @@ page 5079205 "BET FN Size Run List"
         // [licensing]
         CheckLicence();
 
-        Over20SizesVisible_G := true;//FN ROP 07.06.18
+        Over20SizesVisible_G := true;
     end;
 
     var
@@ -460,7 +451,6 @@ page 5079205 "BET FN Size Run List"
     /// <param name="SizeRunsTotal_PT">VAR Record "BET FN Size Runs Total".</param>
     procedure SetSelection(var SizeRunsTotal_PT: Record "BET FN Size Runs Total")
     begin
-        // BEDAV USC 23.07.14
         CurrPage.SetSelectionFilter(SizeRunsTotal_PT);
     end;
 

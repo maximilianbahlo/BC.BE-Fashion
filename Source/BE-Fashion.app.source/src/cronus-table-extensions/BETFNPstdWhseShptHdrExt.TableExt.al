@@ -7,17 +7,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
 
     // Fashion [edi],MDE,WHS
     // 
-    // BEDAV LT 27.04.15 Field 5407517
-    // BEDAV SF 15.03.16 new fields 5079300..5079304, Vorauszahlung
-    // BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    // FN WHS Multipicking 2 Step FL 08.04.16 Felder 5407523f
-    // BEDAV BL 27.05.2016 : altes EDI Feld 5079445 "Create OUT DESADV" gelöscht -> jetzt über EDI Partner, Key 5 = "Create OUT DESADV" gelöscht
-    // BEDAV FN SAL - Feld "Last Tracking ID"
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    // beterna CLI 12.08.19 Merge BC140RTM auf BC140CU2
-    // beterna KWE 06.12.19 OnDelete um IsDocumentDeletionAllowed erweitert
 
     fields
     {

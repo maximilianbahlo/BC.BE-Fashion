@@ -3,7 +3,6 @@
 /// </summary>
 query 5407680 "BET FN Purch Line W Outst Qty"
 {
-    // beterna IvA CW  09.01.19 BAW: new Filter ,"Size Run",Size
 
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Buy_from_Vendor_No);
 

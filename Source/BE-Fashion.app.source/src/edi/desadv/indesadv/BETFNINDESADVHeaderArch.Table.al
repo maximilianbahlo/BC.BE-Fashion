@@ -4,10 +4,7 @@
 /// </summary>
 table 5079483 "BET FN IN DESADV Header Arch"
 {
-    // BEDAV FL 09.02.17 - Delete Trigger
-    // beterna BL 16.03.2017 : Feld "Error Text" - CalcFormula angepasst, statt: "EDI Error Codes Assigned" -> "EDI Error Codes Ass. Archive" (#890)
     //                         OnDelete (#891)
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN DESADV Header Archive';
     DrillDownPageId = "BET FN IN DESADV Archive List";
@@ -227,14 +224,12 @@ table 5079483 "BET FN IN DESADV Header Arch"
         INDESADVLineArchive_LT: Record "BET FN IN DESADV Line Arch";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV FL 09.02.17...
         INDESADVLineArchive_LT.Reset();
         INDESADVLineArchive_LT.SetRange("Document No.", "No.");
         INDESADVLineArchive_LT.SetRange("Version No.", "Version No.");
         if not INDESADVLineArchive_LT.IsEmpty() then
-            INDESADVLineArchive_LT.DeleteAll(true); //beterna BL 16.03.2017 +TRUE
-        // ...BEDAV OL FL 09.02.17
+            INDESADVLineArchive_LT.DeleteAll(true);
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Header", "No.", 0); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Header", "No.", 0);
     end;
 }

@@ -4,7 +4,6 @@
 /// </summary>
 page 5232671 "BET FN Quality Check"
 {
-    // beterna FD 09.03.17  - #867 Agenturverwaltung
 
     Caption = 'Quality Check';
     DeleteAllowed = false;
@@ -132,7 +131,7 @@ page 5232671 "BET FN Quality Check"
                               "Source No." = field("Document No."),
                               "Source Line No." = field("Line No.");
             }
-            group("Order")
+            group(Order)
             {
                 Caption = 'Purchase Order';
                 group(Control5079229)
@@ -355,10 +354,9 @@ page 5232671 "BET FN Quality Check"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // [fashion-documents] ...
+                    // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                    // ...[fashion-documents]
                 end;
             }
             action("Value Entries")

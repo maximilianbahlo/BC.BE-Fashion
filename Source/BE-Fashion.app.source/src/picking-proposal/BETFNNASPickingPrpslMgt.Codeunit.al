@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 {
-    // beterna MTH 26.09.18 Objekt übernommen aus camano
 
 
     trigger OnRun()
@@ -71,7 +70,7 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
         PickPropHeader_LT.Insert(true);
         PickPropHeader_LT."Pick. Prop. Template Code" := PickPropBatchSetup_PT.Code;
         PickPropHeader_LT.Description := StrSubstNo(AutomaticRunTxt, PickPropBatchSetup_PT.Code);
-        PickPropHeader_LT."Allocation sequence" := PickPropHeader_LT."Allocation sequence"::"Order sorted by Priority and Order Date";  // beterna CLI 07.05.2020 #1363
+        PickPropHeader_LT."Allocation sequence" := PickPropHeader_LT."Allocation sequence"::"Order sorted by Priority and Order Date";
         PickPropHeader_LT."Created From Batch" := true;
         PickPropHeader_LT.Modify();
 

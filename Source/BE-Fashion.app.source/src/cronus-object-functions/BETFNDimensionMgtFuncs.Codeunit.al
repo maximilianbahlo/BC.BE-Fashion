@@ -14,7 +14,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
     begin
-        // beterna USC 07.02.2018
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"Item Category");
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::Location);
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"BET FN Brand");
@@ -34,7 +33,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         TableIDArr_L: array[10] of Integer;
         DimensionsAreNotValidErr: Label 'The dimensions that are used in transfer order %1, line no. %2 are not valid. %3.', Comment = '%1 %2 %3';
     begin
-        // beterna CLI 28.06.2019
         // aus COD5704 Fkt. CheckDimValuePosting
         // FN Dimensionsbehandlung
         TableIDArr_L[1] := Database::Item;
@@ -81,7 +79,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Item Journal Line Functions', '22.5')]
     procedure CreateItemJnlLineDim(var ItemJournalLine_PT: Record "Item Journal Line"; CallingFieldNo_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
-        // beterna SKe 12.02.2020
         // Use Location for dim-creation - replaces Type4, No4 in ItemJournalLine.CreateDim()/CreateDimWithProdOrderLine()
         case CallingFieldNo_P of
             ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."No."):
@@ -106,7 +103,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Purchase Line Functions', '22.5')]
     procedure CreatePurchaseLineDim(var PurchLine_PT: Record "Purchase Line"; CallingFieldNo_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
-        // beterna SKe 12.02.2020
         // Use Location for dim-creation - replaces Type5, No5 in PurchLine.CreateDim()
         TableID_P[5] := Database::Location;
         No_P[5] := PurchLine_PT."Location Code";
@@ -123,7 +119,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         DimensionManagement: Codeunit DimensionManagement;
         DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
-        // beterna SKe 12.02.2020
         // Create DIM from Location
         DimensionManagement.AddDimSource(DimSource, DimensionManagement.PurchLineTypeToTableID(PurchLine_PT.Type), PurchLine_PT."No.", true);
         DimensionManagement.AddDimSource(DimSource, Database::Job, PurchLine_PT."Job No.");
@@ -135,7 +130,6 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Transfer Line Functions', '22.5')]
     procedure CreateTransferLineDim(var TransferLine_PT: Record "Transfer Line"; FieldNo_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
-        // beterna SKe 12.02.2020
         // Use Location for dim-creation - replaces Type2, No2 in .CreateDim()
         TableID_P[2] := Database::Location;
         No_P[2] := TransferLine_PT."Transfer-from Code";

@@ -4,11 +4,6 @@
 /// </summary>
 table 5079202 "BET FN Matrix Buffer"
 {
-    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV   THK 30.12.15 - Felder 15 und 16 hinzugefügt
-    // BEDAV   THK 14.04.16 - "Lot Type": Options an "Lot Header" angepasst
-    // Beterna ROP 11.06.18 - #1141, Fields 1021..1040
-    // Beterna ROP 26.06.18 - #1139, Option "Line Type" erweitert ("Reference Size")
 
     Caption = 'Matrix Buffer';
     DataClassification = CustomerContent;

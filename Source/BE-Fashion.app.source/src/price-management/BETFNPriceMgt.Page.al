@@ -4,11 +4,6 @@
 /// </summary>
 page 5079252 "BET FN Price Mgt"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 13.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV TB 16.01.15 neue Pageaction "Drucke Änderungsliste" um Bericht 5079252 zu drucken
-    // Beterna PhK 16.03.18 Action Errichte Druckaufträge #1099
-    // BETERNA TK 25.04.2018 ##1121 diverse Fehlerbehebungen
 
     Caption = 'Price Management';
     PageType = Document;
@@ -74,7 +69,6 @@ page 5079252 "BET FN Price Mgt"
                     var
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     begin
-                        //BETERNA TK 25.04.2018 #1121 ...
                         Rec.Modify();
                         Commit();
                         //Ende
@@ -218,7 +212,6 @@ page 5079252 "BET FN Price Mgt"
                     var
                         LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
                     begin
-                        // beterna THK 20.04.20
                         LabelPrintJobMgt_LC.CreateLabelPrintJobFromPriceManagement(Rec, false, false, false, true);
                     end;
                 }

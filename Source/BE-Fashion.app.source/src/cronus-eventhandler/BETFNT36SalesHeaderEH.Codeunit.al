@@ -149,7 +149,6 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        // beterna KWE 20.08.2019
         // [cronus-object-functions] Update "Ship-to Code" on sales line.
         SalesHeaderFunctions_LC.UpdateShipToCodeOnSalesLines(Rec, xRec, CurrFieldNo);
 

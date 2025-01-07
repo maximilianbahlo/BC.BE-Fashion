@@ -12,7 +12,6 @@ codeunit 5079448 "BET FN Document Print Funcs"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure EmailPurchOrderDirectly(PurchaseHeader_PT: Record "Purchase Header")
     begin
-        // beterna CLI 10.05.19
         DoPrintPurchHeader_FN(PurchaseHeader_PT, true);
     end;
 
@@ -24,7 +23,6 @@ codeunit 5079448 "BET FN Document Print Funcs"
         QuoteLbl: Label 'Purchase Quote';
         DocName_L: Text[150];
     begin
-        // beterna CLI 10.05.19
         PurchHeader_PT.SetRange("No.", PurchHeader_PT."No.");
         DocumentPrint.CalcPurchDisc(PurchHeader_PT);
         if SendAsEmail_P then begin

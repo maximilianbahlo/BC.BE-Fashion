@@ -4,9 +4,6 @@
 /// </summary>
 page 5232619 "BET FN PDM Activities"
 {
-    // BEDAV USC 13.07.16 AAktualisierung des Rollencenters auf Basis ENTW_FN_Demo_216 (Ticket 721)
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
-    // beterna CLI 11.07.2019 #1324 Aktivität "Alle Modelle": Page 5138689 Model List in LookupPageID und DrilldownPageID eingefügt
 
     Caption = 'Activities';
     PageType = CardPart;

@@ -120,7 +120,6 @@ codeunit 5079210 "BET FN Lot Mgt"
         BETFNLotDetailLine.SetRange("Item No.", ItemNo_P);
         BETFNLotDetailLine.SetRange("Lot Code", LotCode_P);
         if BETFNLotDetailLine.FindSet() then begin
-            //BEDAV DAN 21.10.16..
             if AllColours_P then begin
                 BETFNColoursAssigned.Reset();
                 BETFNColoursAssigned.SetRange("Item No.", ItemNo_P);
@@ -132,30 +131,29 @@ codeunit 5079210 "BET FN Lot Mgt"
                         if BETFNSizeRunsAssigned.FindSet() then
                             repeat
                                 // Farbzeile
-                                CreateLotColourLine(ItemNo_P, 
-                                                    LotCode_P, 
-                                                    LotLine_PT, 
-                                                    NextLineNo, 
-                                                    SizeLineNo, 
-                                                    SizeRecordRef, 
+                                CreateLotColourLine(ItemNo_P,
+                                                    LotCode_P,
+                                                    LotLine_PT,
+                                                    NextLineNo,
+                                                    SizeLineNo,
+                                                    SizeRecordRef,
                                                     BETFNColoursAssigned."Colour Code",
-                                                    BETFNSizeRunsAssigned."Size Run", 
-                                                    '', 
+                                                    BETFNSizeRunsAssigned."Size Run",
+                                                    '',
                                                     0);
                             until BETFNSizeRunsAssigned.Next() = 0;
                     until BETFNColoursAssigned.Next() = 0;
             end;
-            //..BEDAV DAN 21.10.16
             repeat
-                CreateLotColourLine(ItemNo_P, 
-                                    LotCode_P, 
-                                    LotLine_PT, 
-                                    NextLineNo, 
-                                    SizeLineNo, 
-                                    SizeRecordRef, 
+                CreateLotColourLine(ItemNo_P,
+                                    LotCode_P,
+                                    LotLine_PT,
+                                    NextLineNo,
+                                    SizeLineNo,
+                                    SizeRecordRef,
                                     BETFNLotDetailLine.Colour,
-                                    BETFNLotDetailLine."Size Run", 
-                                    BETFNLotDetailLine.Size, 
+                                    BETFNLotDetailLine."Size Run",
+                                    BETFNLotDetailLine.Size,
                                     BETFNLotDetailLine.Quantity);
             until BETFNLotDetailLine.Next() = 0;
         end else begin
@@ -169,15 +167,15 @@ codeunit 5079210 "BET FN Lot Mgt"
                     if BETFNSizeRunsAssigned.FindSet() then
                         repeat
                             // Farbzeile
-                            CreateLotColourLine(ItemNo_P, 
-                                                LotCode_P, 
-                                                LotLine_PT, 
-                                                NextLineNo, 
-                                                SizeLineNo, 
-                                                SizeRecordRef, 
+                            CreateLotColourLine(ItemNo_P,
+                                                LotCode_P,
+                                                LotLine_PT,
+                                                NextLineNo,
+                                                SizeLineNo,
+                                                SizeRecordRef,
                                                 BETFNColoursAssigned."Colour Code",
-                                                BETFNSizeRunsAssigned."Size Run", 
-                                                '', 
+                                                BETFNSizeRunsAssigned."Size Run",
+                                                '',
                                                 0);
                         until BETFNSizeRunsAssigned.Next() = 0;
                 until BETFNColoursAssigned.Next() = 0;

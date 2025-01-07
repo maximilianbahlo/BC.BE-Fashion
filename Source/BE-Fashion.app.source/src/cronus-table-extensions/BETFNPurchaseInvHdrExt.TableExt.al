@@ -5,10 +5,6 @@
 tableextension 5232564 "BET FN Purchase Inv Hdr Ext" extends "Purch. Inv. Header"
 {
     // [intercompany],KBS
-    // BEDAV CZ 24.05.16 EDI Felder 5079440..5079445 entfernt
-    // beterna MTH 25.07.18 KBS Feld 5407832"Comp. Prov. Document No."
-    // beterna TK 13.06.19 #970 Discount % Felder auf 1:2 und Gesamtrabatt % auf 1:5 geändert
-    // beterna KWE 15.08.2019 - OnDelete() in COD5407818 ausgelagert
 
     fields
     {

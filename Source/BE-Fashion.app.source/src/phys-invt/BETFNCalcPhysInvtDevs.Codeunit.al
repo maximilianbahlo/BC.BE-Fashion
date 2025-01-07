@@ -100,7 +100,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         QueryDataLbl: Label 'Query Data';
         Donut_L: Option "-","\","|","/";
     begin
-        // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35
 
         // Fast ?
 
@@ -242,7 +241,6 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         QueryDataLbl: Label 'Query Data';
         Donut_L: Option "-","\","|","/";
     begin
-        // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35
 
         // Fast ?
 

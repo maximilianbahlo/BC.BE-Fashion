@@ -6,11 +6,6 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
 {
     // [customer-structure]
     // 
-    // BEDAV SF 16.02.16 Vorm löschen prüfen, ob in Verwendung
-    // BEDAV SF 14.03.16 new field 5079200 .. 5079202 Struktur
-    // BEDAV BL 25.05.2016 FlowField "No. of GLN" angepasst
-    // BEDAV BL 27.05.2016 "EDI alternative Consignee" gelöscht
-    // beterna KWE 22.08.2019 - OnDelete(), OnRename(), OnModify(), OnInsert() in COD5407644 ausgelagert
 
     fields
     {
@@ -25,7 +20,6 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
                 DestinationCustomer_LT: Record Customer;
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // Fashion BEDAV SF 14.03.16 Struktur ..
                 TestField("BET FN Src Shp To Addr Cust No", '');
                 TestField("BET FN Source Ship To Code", '');
                 Modify();

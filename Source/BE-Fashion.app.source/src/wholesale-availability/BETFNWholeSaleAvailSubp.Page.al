@@ -4,8 +4,6 @@
 /// </summary>
 page 5079308 "BET FN Whole Sale Avail Subp"
 {
-    // beterna ROP 12.06.18 - #1141, Field 21..40
-    // beterna CLI 18.11.2018 Größe 21..40
 
     Caption = 'Availability';
     Editable = false;
@@ -315,7 +313,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
                     SalesLines_LP: Page "Sales Lines";
                     FashionSalesOrder_LP: Page "Sales Order";
                 begin
-                    //BEDAV bg SF 13.04.15...
                     case Rec."Line Type" of
                         Rec."Line Type"::Order:
                             if Rec."Source Document No." <> '' then begin
@@ -350,7 +347,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
                                 PurchaseLines_LP.RunModal();
                             end;
                     end;
-                    //...BEDAV bg SF 13.04.15
                 end;
             }
         }
@@ -427,7 +423,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
         SizeCaption_G[18] := SizeRunLine_PT."Field 18";
         SizeCaption_G[19] := SizeRunLine_PT."Field 19";
         SizeCaption_G[20] := SizeRunLine_PT."Field 20";
-        // beterna CLI 18.11.2018...
         SizeCaption_G[21] := SizeRunLine_PT."Field 21";
         SizeCaption_G[22] := SizeRunLine_PT."Field 22";
         SizeCaption_G[23] := SizeRunLine_PT."Field 23";
@@ -448,7 +443,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
         SizeCaption_G[38] := SizeRunLine_PT."Field 38";
         SizeCaption_G[39] := SizeRunLine_PT."Field 39";
         SizeCaption_G[40] := SizeRunLine_PT."Field 40";
-        // ...beterna CLI 18.11.2018
     end;
 
     procedure ShowColumn(Type_P: Option Inventory,Availability,TheoInventory,SalesOrder)

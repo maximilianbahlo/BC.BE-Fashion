@@ -4,7 +4,6 @@
 /// </summary>
 table 5138669 "BET FN Calculation Template Ln"
 {
-    // BEDAV SF 18.07.16 - new fields 300..305 #682
     // SKe 24.08.2021 - #15228 rename Sales Type/Sales Code to Applies-to
 
     Caption = 'Calculation Template Line';

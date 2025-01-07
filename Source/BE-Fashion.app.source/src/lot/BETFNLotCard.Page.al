@@ -4,9 +4,6 @@
 /// </summary>
 page 5079211 "BET FN Lot Card"
 {
-    // BEDAV USC 15.07.15 InsertAllowed auf No gesetzt, da Funktionsaufruf "Errichte Lots" auf Artikelkarte verwendet werden soll
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
-    // BEDAV DAN 21.10.16 Neue Farben zufügen in existierendes Lot
 
     Caption = 'Lot Card';
     DataCaptionFields = "Item No.", "Lot Code";

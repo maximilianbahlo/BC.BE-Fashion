@@ -4,7 +4,6 @@
 /// </summary>
 table 5138699 "BET FN Model Status Mtx Items"
 {
-    // BEDAV USC 07.10.13 Tabelle für die Spalten in der Page Model Status Matrix
 
     Caption = 'Item';
     DataCaptionFields = "No.", Description;

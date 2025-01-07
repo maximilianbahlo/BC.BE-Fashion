@@ -4,14 +4,7 @@
 /// </summary>
 table 5232589 "BET FN Stock Value Entry"
 {
-    // BEDAV USC
-    // BEDAV TK 25.01.2013 Ausgleichslagerort für BI
     //   Field 21 Equation Location Code angelegt
-    // BEDAV USC 03.06.13 Document No. und Key eingebaut
-    // BEDAV TK 21.06.13 Feld "Reduction Qty." angelegt
-    // BEDAV SF 22.04.15 new fields 30..33
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna MTH 15.02.17 Felder 40..42
 
     Caption = 'Stock Value Entry';
     DrillDownPageId = "BET FN Stock Value Entries";

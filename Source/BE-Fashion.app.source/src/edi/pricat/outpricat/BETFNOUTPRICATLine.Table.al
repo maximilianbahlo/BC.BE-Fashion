@@ -4,8 +4,6 @@
 /// </summary>
 table 5079455 "BET FN OUT PRICAT Line"
 {
-    // BEDAV BL 10.03.2016 : neue Felder 1091 - 1095
-    // BEDAV BL 14.03.2016 : neue Felder 4-6,10
 
     Caption = 'OUT PRICAT Line';
     DrillDownPageId = "BET FN OUT PRICAT Subpage";

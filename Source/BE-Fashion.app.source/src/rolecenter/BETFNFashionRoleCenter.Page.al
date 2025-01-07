@@ -4,29 +4,12 @@
 /// </summary>
 page 5232620 "BET FN Fashion Role Center"
 {
-    // BEDAV BSF 11.03.2014 - neue Action für Ordervorschläge
-    // BEDAV MIG-OA FL 04.04.14 Gruppe Migration
     // 
-    // FN WHS Lagerplatz Logistik, Lagerplatzlogistik Einrichtung
     // Fashion Scan Kommissionierung Scan-Page
-    // BEDAV MDM 3.7.0 Stammdatenmandant Einträge
-    // BEDAV CLI 09.10.15 PageActions OLAP-Reports hinzugefügt
-    // BEDAV CLI 29.10.15 PageAction BI Test Tool hinzugefügt
-    // BEDAV CLI 09.11.15 PageAction OLAP Setup hinzugefügt
-    // BEDAV SF 14.03.16 Aufruf Debitorenstruktur
-    // BEDAV BL 27.05.2016 EDI mit Kunden eingefügt
     // 
-    // BEDAV HW 08.09.16 Aufruf Aufgabenwarteschlangen entfernt, da Page 670 nicht mehr existiert, in Gruppe NAS...
     //                   ExpandedType    SubTypeName      CaptionML
     //                   0        Action        <Page 670>DEU=Aufgabenwarteschlangen;ENU=Job Queues
-    // #347 BEDAV FL 01.12.16 - Kontrollzeilen + Setup
     // 
-    // BEDAV   YB  22.02.2017 Ticket 874 - Menügruppe "Kontrollzeilen" erweitern um "Kontrollzeilen Mandanteneinrichtung"
-    // BEDAV   YB  22.02.2017 Ticket 875 - MEnügruppe "NAS" erweitert auf "Kontrollzeilen NAS" und "Statistik"
-    // beterna ROP 27.06.2018 Ticket 1139- Menüeinträge "Ländergrößen"
-    // beterna KWE 10.04.19 - Code-Isolierung: Migration File Import Actions entfernt
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna KWE 10.07.19 - Action TextManagementSetup & MDE entfernt
 
     Caption = 'Role Center';
     PageType = RoleCenter;

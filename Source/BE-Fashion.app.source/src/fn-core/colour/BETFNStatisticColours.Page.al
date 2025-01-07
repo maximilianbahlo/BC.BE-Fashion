@@ -4,8 +4,6 @@
 /// </summary>
 page 5079219 "BET FN Statistic Colours"
 {
-    // BEDAV USC 14.10.15
-    // beterna KWE 25.04.19 - Code-Isolierung: RGB Value - OnAssistEdit entfernt
 
     ApplicationArea = All;
     Caption = 'Statistic Colours';

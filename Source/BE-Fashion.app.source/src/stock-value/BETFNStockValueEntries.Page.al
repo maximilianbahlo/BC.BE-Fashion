@@ -4,10 +4,7 @@
 /// </summary>
 page 5232589 "BET FN Stock Value Entries"
 {
-    // BEDAV USC 15.11.12
-    // BEDAV USC 03.06.13 Feld Document No. und Funktion Navigate
     // BEADV TK 21.06.13 Feld Reduction Qty.
-    // BEDAV SF 22.04.15 Felder ein/ausblenden
 
     ApplicationArea = All;
     UsageCategory = Lists;

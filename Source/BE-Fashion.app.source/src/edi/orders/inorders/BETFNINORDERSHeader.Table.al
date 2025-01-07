@@ -4,10 +4,6 @@
 /// </summary>
 table 5079456 "BET FN IN ORDERS Header"
 {
-    // BEDAV BL 05.04.2016 : "Error Text" zu FlowField und Text 80 -> 250 , div. interne Felder eingefügt
-    // BEDAV BL 07.04.2016 : div. interne Felder eingefügt
-    // BEDAV BL 08.04.2016 : OnDelete -> Archivieren des ORDERS Belegs bei Löschung
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN ORDERS Header';
     DrillDownPageId = "BET FN IN ORDERS List";

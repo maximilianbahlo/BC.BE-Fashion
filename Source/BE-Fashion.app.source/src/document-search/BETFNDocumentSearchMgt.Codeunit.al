@@ -3775,7 +3775,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         MaxCount_L: Integer;
     begin
 
-        //Purch. Orders...
         Found_L := false;
         PurchHeader_LT.Reset();
         PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::Order);
@@ -3814,10 +3813,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
             until (PurchHeader_LT.Next() = 0) or
                   ((MaxCount_L = MaxNoOfEntries_G) and (MaxNoOfEntries_G <> 0));
         end;
-        //...Purch. Order
 
         if InclArchiv_G then begin
-            //Archived Purch. Orders...
             PurchaseHeaderArchive_LT.Reset();
             PurchaseHeaderArchive_LT.SetRange("Document Type", PurchaseHeaderArchive_LT."Document Type"::Order);
             PurchaseHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
@@ -3856,7 +3853,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 until (PurchaseHeaderArchive_LT.Next() = 0) or
                       ((MaxCount_L = MaxNoOfEntries_G) and (MaxNoOfEntries_G <> 0));
             end;
-            //...Arch. Purch. Orders
         end;
 
         if Found_L then begin
@@ -3864,7 +3860,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
             exit;
         end;
 
-        //Purch. Invoice...
         Found_L := false;
         PurchHeader_LT.Reset();
         PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::Invoice);
@@ -3905,9 +3900,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Purch. Invoice
 
-        //Posted Purch. Invoices...
         Found_L := false;
         PurchInvHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -3947,9 +3940,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Posted Purch. Invoices
 
-        //Purch. Receipts...
         Found_L := false;
         PurchRcptHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -3992,9 +3983,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Purch. Receipts
 
-        //Warehouse Receipts...
         Found_L := false;
         WhseRcptHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4034,9 +4023,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Warehouse Receipts
 
-        //Posted Warehouse Receipts...
         Found_L := false;
         PostedWhseRcptHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then begin
@@ -4080,9 +4067,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Posted Warehouse Receipts
 
-        //Advice...
         Found_L := false;
         AdviceHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4124,9 +4109,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Advice
 
-        //Posted Advice...
         Found_L := false;
         PostedAdviceHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4144,11 +4127,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         if DocumentSearch_PT.GetFilter("Vendor Invoice No. Filter") <> '' then
             PostedAdviceHeader_LT.SetFilter("Vendor Invoice No.", GetFilterString(DocumentSearch_PT.GetFilter("Vendor Invoice No. Filter")));
 
-        /* ML THK 13.04.12
-        if SearchTable_PT.GetFilter("Season Filter") <> '' then begin
-          PostedAdviceHeader_LT.SetFilter("Order Season",GetFilterString(SearchTable_PT.GetFilter("Season Filter")));
-        end;
-        */
 
         if DocumentSearch_PT.GetFilter("Location Filter") <> '' then
             PostedAdviceHeader_LT.SetFilter("Target Location Code", DocumentSearch_PT.GetFilter("Location Filter"));
@@ -4175,9 +4153,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Posted Advice
 
-        //Purch. Return Orders...
         Found_L := false;
         PurchHeader_LT.Reset();
         PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::"Return Order");
@@ -4215,9 +4191,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Purch. Return Order
 
-        //Posted Purch. Return Order...
         Found_L := false;
         ReturnShipmentHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4254,9 +4228,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Posted Purch. Return Order
 
-        //Purch. Credit Memos...
         Found_L := false;
         PurchHeader_LT.Reset();
         PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::"Credit Memo");
@@ -4294,9 +4266,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Purch. Credit Memos
 
-        //Posted Purch. Credit Memos...
         Found_L := false;
         PurchCrMemoHeader_LT.Reset();
         if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4333,7 +4303,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
             Window_G.Close();
             exit;
         end;
-        //...Posted Purch. Credit Memos
         Window_G.Close();
 
     end;
@@ -4353,7 +4322,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
     begin
         Indentation_G := 0;
 
-        //Sales Orders...
         Found_L := false;
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::Order] then begin
             SalesHeader_LT.Reset();
@@ -4396,10 +4364,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Sales Order
 
             if InclArchiv_G then begin
-                //Archived Sales Orders...
                 SalesHeaderArchive_LT.Reset();
                 SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
                 SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
@@ -4444,13 +4410,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
                     exit;
                 end;
             end;
-
-            //...Arch. Sales Orders
         end;
 
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::Invoice] then begin
-            //Sales Invoice...
             Found_L := false;
             SalesHeader_LT.Reset();
             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Invoice);
@@ -4494,12 +4457,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Sales Invoice
         end;
 
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Posted Invoice"] then begin
-            //Posted Sales Invoices...
             Found_L := false;
             SalesInvoiceHeader_LT.Reset();
             if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4541,7 +4502,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Posted Sales Invoices
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Posted W. Shipment"] then begin
@@ -4584,12 +4544,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-
-            //...Sales Shipments
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Whse. Shipment"] then begin
-            //Warehouse Shipments...
             Found_L := false;
             WhseShptHeader_LT.Reset();
             if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4628,11 +4585,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Warehouse Shipments
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Posted W. Shipment"] then begin
-            //Posted Warehouse Shipments...
             Found_L := false;
             PostedWhseShptHeader_LT.Reset();
             if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then begin
@@ -4676,11 +4631,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Posted Warehouse Shipments
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Cr. Memo"] then begin
-            //Sales Credit Memos...
             Found_L := false;
             SalesHeader_LT.Reset();
             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::"Credit Memo");
@@ -4718,11 +4671,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Sales Credit Memos
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Posted Cr. Memo"] then begin
-            //Posted Sales Credit Memos...
             Found_L := false;
             SalesCrMemoHeader_LT.Reset();
             if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4759,12 +4710,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-
-            //...Posted Sales Credit Memos
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Return Order"] then begin
-            //Sales Return Order...
             Found_L := false;
             SalesHeader_LT.Reset();
             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::"Return Order");
@@ -4802,11 +4750,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-            //...Sales Return Order
         end;
 
         if DocumentSearch_PT."Starting Level" in [DocumentSearch_PT."Starting Level"::" ", DocumentSearch_PT."Starting Level"::"Posted Return Order"] then begin
-            //Posted Sales Return Order...
             Found_L := false;
             ReturnReceiptHeader_LT.Reset();
             if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then
@@ -4843,8 +4789,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 Window_G.Close();
                 exit;
             end;
-
-            //...Posted Sales Return ORder
         end;
 
 

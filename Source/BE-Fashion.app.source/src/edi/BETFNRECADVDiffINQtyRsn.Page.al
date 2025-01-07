@@ -4,7 +4,6 @@
 /// </summary>
 page 5232664 "BET FN RECADV Diff IN Qty Rsn"
 {
-    // BEDAV USC 20.03.15 aus Pohland übernommen
 
     ApplicationArea = All;
     UsageCategory = Lists;

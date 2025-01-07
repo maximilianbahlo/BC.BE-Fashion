@@ -4,7 +4,6 @@
 /// </summary>
 table 5407835 "BET FN Posted Purchase Comp Ln"
 {
-    // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
 
     Caption = 'Purchase Component Line';
     DataClassification = CustomerContent;

@@ -4,10 +4,6 @@
 /// </summary>
 page 5232648 "BET FN Process Chain Subpage"
 {
-    // BEDAV NKD LOS 20.07.12 Create Object
-    // BEDAV NKD LOS 24.07.12 Show "Create Check Document","Check Document No." + Aktion Erzeuge / Anzeige Prüfbeleg
-    // BEDAV LW 23042013 neues Feld Umsetzung > für Anzeige von Procedure Status
-    // BEDAV LW 25042013 neue Funktion "Copy Status Color" zum Laden der Status Bilder
 
     Caption = 'Lines';
     DataCaptionExpression = ProcessChainLbl;
@@ -144,8 +140,6 @@ page 5232648 "BET FN Process Chain Subpage"
         StyleStartDate_G := SetStyleStartDate();
         StyleActionDesc_G := SetStyleActionDesc();
         StyleConfirmedDate_G := SetStyleConfDate();
-
-        //CopyStatusColor; //  Bedav LW 25042013 Aufruf neue Funktion zum Laden der Status-Bilder
     end;
 
     var

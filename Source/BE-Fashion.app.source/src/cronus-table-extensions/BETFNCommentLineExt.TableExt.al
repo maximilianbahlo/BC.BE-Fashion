@@ -6,10 +6,7 @@ tableextension 5407684 "BET FN Comment Line Ext" extends "Comment Line"
 {
     // Fashion NOT,WHS
     // 
-    // FN not Fkt. MultilineTextDialog
-    // FN WHS Feld 5079200
     // 
-    // beterna USC 17.05.2017 Feld "Table Name" OptionCaption korrigiert, überflüssiges Komma entfernt (#911)
 
     fields
     {

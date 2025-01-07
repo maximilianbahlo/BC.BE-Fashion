@@ -16,7 +16,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure SetPurchHeader_FN(PurchHeader_PT: Record "Purchase Header")
     begin
-        // beterna SKe 07.08.2019
         // aus COD Purch. Price Calc. Mgt.
         PurchHeader_GT := PurchHeader_PT;
     end;
@@ -143,7 +142,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         PurchaseLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
         PurchaseLine."BET FN Size" := ItemVariant."BET FN Size";
         PurchaseLine."BET FN Colour" := ItemVariant."BET FN Colour";
-        PurchaseLine."BET FN Statistic Colour Code" := ItemVariant."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+        PurchaseLine."BET FN Statistic Colour Code" := ItemVariant."BET FN Statistic Colour Code";
         PurchaseLine."Unit of Measure Code" := UOMCode;
         PurchaseLine."BET FN Order Season" := SeasonCode;
         PurchaseLine."Document Type" := PurchaseLine."Document Type"::Order;
@@ -184,7 +183,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         AverageCostACY_L: Decimal;
         AverageCostLCY_L: Decimal;
     begin
-        // beterna SKe 07.08.2019
         // aus COD Purch. Price Calc. Mgt.
         Clear(Item_LT);
         Item_LT.Get(ItemNo_P);

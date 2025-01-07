@@ -23,7 +23,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         CalculateLinesTxt: Label 'Calculate lines...';
         TotalTxt: Label 'Total';
     begin
-        //### BEDAV OL ASH 151221... : Aufbau der Planungspostenanalyse
 
         Window_L.Open(CalculateLinesTxt);
 
@@ -49,7 +48,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         // TEST...
         //MergeTempTables(PlanEntryInfoTemp_RTT, TempPlanEntryInfo_LTT, TempTotalLines_LTT);
         //exit;
-        // ...TEST
 
 
 
@@ -104,8 +102,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         InvertTempTable(PlanEntryInfoTemp_RTT);
 
         Window_L.Close();
-
-        //### ...BEDAV OL ASH 151221
     end;
 
     /// <summary>
@@ -235,7 +231,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         if PlanEntry_LT.FindSet() then
             repeat
                 //### alternativ Leerezeilen hier ausblenden:
-                //...
 
                 //### Ebenenzuordnung dynamisch ermitteln (laut Setup):
                 LevelCodeArray_L[1] := GetLevelCode(PlanEntry_LT, PlanSetup_LT."OTB Level 1", DescriptionArray_L[1]);
@@ -408,7 +403,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         TempLine_LTT: Record "BET FN Planning Ent Info Temp" temporary;
         i_L: Integer;
     begin
-        //### BEDAV OL ASH 151222... : Tabelle absteigend sortieren und neue Tabelle aufsteigend füllen
 
         PlanEntryInfoTemp_RTT.Reset();
         PlanEntryInfoTemp_RTT.SetCurrentKey(Level1, Level2, Level3, Level4);
@@ -435,8 +429,6 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
                 PlanEntryInfoTemp_RTT.TransferFields(TempLine_LTT);
                 PlanEntryInfoTemp_RTT.Insert();
             until TempLine_LTT.Next() = 0;
-
-        //### ...BEDAV OL ASH 151222
     end;
 
     /// <summary>

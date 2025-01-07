@@ -757,7 +757,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     begin
         Clear(Quantity);
         Clear(BETFNInventoryPerLocation);
-        // beterna CLI 20.05.20 #1238...
         // statt:
         // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo);
         // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant);
@@ -766,7 +765,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         BETFNInventoryPerLocation.SetRange(VariantCode, Variant);
         BETFNInventoryPerLocation.SetFilter(LocationCode, LocationFilter);
         BETFNInventoryPerLocation.SetRange(Type, Item.Type::Inventory);
-        // ...beterna CLI 20.05.20
         BETFNInventoryPerLocation.Open();
         while BETFNInventoryPerLocation.Read() do
             Quantity += BETFNInventoryPerLocation.InventoryQty_Sum;
@@ -1044,7 +1042,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::Inventory;
         tempBETFNAdvancedInventoryInfo.Indentation := 0;
         tempBETFNAdvancedInventoryInfo."Item No." := ItemNo;
-        tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+        tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
         tempBETFNAdvancedInventoryInfo."Item Description" := CopyStr(GetItemDescription(tempBETFNAdvancedInventoryInfo), 1, 100);
         tempBETFNAdvancedInventoryInfo.Colour := Colour;
         tempBETFNAdvancedInventoryInfo."Colour Text" := CopyStr(GetColourText(tempBETFNAdvancedInventoryInfo), 1, 50);
@@ -1697,7 +1695,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
                     tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
                     tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
-                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
                     tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
                     tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoAO.Location_Code;
                     tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoAO.Document_No;
@@ -1777,7 +1775,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
                     tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
                     tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
-                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
                     tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
                     tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoTR.Transfer_from_Code;
                     tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoTR.Document_No;
@@ -1843,10 +1841,10 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             while BETFNAdvancedInvtInfoTR.Read() do
 
                 if (xDocumentNo <> BETFNAdvancedInvtInfoTR.Document_No)
-                  or (xDate <> BETFNAdvancedInvtInfoTR.Shipment_Date) then begin //### BEDAV SCH ASH 160413
+                  or (xDate <> BETFNAdvancedInvtInfoTR.Shipment_Date) then begin
 
                     xDocumentNo := BETFNAdvancedInvtInfoTR.Document_No;
-                    xDate := BETFNAdvancedInvtInfoTR.Shipment_Date;                 //### BEDAV SCH ASH 160413
+                    xDate := BETFNAdvancedInvtInfoTR.Shipment_Date;
 
                     //### Detailzeilen (Belege):
                     tempBETFNAdvancedInventoryInfo.Init();
@@ -1857,7 +1855,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
                     tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
                     tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
-                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
                     tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
                     tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoTR.Transfer_to_Code;
                     tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoTR.Document_No;
@@ -1890,7 +1888,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     // Hyphen1Txt: Label '----------';
     // Hyphen2Txt: Label '------------------------';
     begin
-        exit;   //### BEDAV SCH ASH 151210 : deaktiviert
+        exit;
 
         // tempBETFNAdvancedInventoryInfo.Init();
         // tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
@@ -1932,7 +1930,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         // tempBETFNAdvancedInventoryInfo."Value 19" := Hyphen1Txt;
         // tempBETFNAdvancedInventoryInfo."Value 20" := Hyphen1Txt;
 
-        // //FN ROP 13.06.18...
+        // 
         // tempBETFNAdvancedInventoryInfo."Value 21" := Hyphen1Txt;
         // tempBETFNAdvancedInventoryInfo."Value 22" := Hyphen1Txt;
         // tempBETFNAdvancedInventoryInfo."Value 23" := Hyphen1Txt;
@@ -1953,7 +1951,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         // tempBETFNAdvancedInventoryInfo."Value 38" := Hyphen1Txt;
         // tempBETFNAdvancedInventoryInfo."Value 39" := Hyphen1Txt;
         // tempBETFNAdvancedInventoryInfo."Value 40" := Hyphen1Txt;
-        // // ...FN ROP 13.06.18
+        // 
 
         // tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Separator;
 
@@ -1977,19 +1975,13 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             RecordRef.GetTable(tempBETFNAdvancedInventoryInfo);
             FieldCounter := 1;
             repeat
-
-                //FN ROP 13.06.18...
                 FieldRef := RecordRef.Field((TempBETFNAdvancedInventoryInfoGlobal.FieldNo("Variant 1") - 1) + FieldCounter);
                 //statt:FieldRef := RecordRef.Field(100 + FieldCounter);
-                // ...FN ROP 13.06.18
 
                 FieldRef.Value(ItemVariant.Code);
                 FieldCounter := FieldCounter + 1;
-
-            //FN ROP 13.06.18...
             until (ItemVariant.Next() = 0) or (FieldCounter > 40);
             //statt:until (ItemVariantTT.Next() = 0) OR (FieldCounter = 20);//An dieser Stelle wäre =21 oder >20 richtig
-            // ...FN ROP 13.06.18
 
             RecordRef.SetTable(tempBETFNAdvancedInventoryInfo);
         end;
@@ -2049,11 +2041,8 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         RecordRef.GetTable(tempBETFNAdvancedInventoryInfo);
         FieldCounter := 1;
         repeat
-
-            //FN ROP 13.06.18...
             FieldRef := RecordRef.Field((tempBETFNAdvancedInventoryInfo.FieldNo("Variant 1") - 1) + FieldCounter);
             //statt:FieldRef := RecordRef.Field(100 + FieldCounter);
-            // ...FN ROP 13.06.18
 
             if Format(FieldRef.Value()) <> '' then begin
 
@@ -2260,10 +2249,8 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             end;
 
             FieldCounter := FieldCounter + 1;
-        //FN ROP 13.06.18...
         until FieldCounter > 40;
         //statt:until FieldCounter = 20; //Hier wäre >20 order = 20 richtig
-        // ...FN ROP 13.06.18
 
         RecordRef.SetTable(tempBETFNAdvancedInventoryInfo);
 
@@ -2321,7 +2308,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
         tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationTotalLines();
         tempBETFNAdvancedInventoryInfo."Item No." := AdvancedInventoryInformationDetail_PTT."Item No.";
-        tempBETFNAdvancedInventoryInfo."Vendor No." := AdvancedInventoryInformationDetail_PTT."Vendor No."; //BEDAV SCH BL 15.01.2016
+        tempBETFNAdvancedInventoryInfo."Vendor No." := AdvancedInventoryInformationDetail_PTT."Vendor No.";
         tempBETFNAdvancedInventoryInfo."Item No. 2" := AdvancedInventoryInformationDetail_PTT."Item No. 2";
         tempBETFNAdvancedInventoryInfo."Location Code" := LocationCode_P;       //### leer oder Lagerort (bei Lagerortgruppierung)
         tempBETFNAdvancedInventoryInfo."Size Run" := AdvancedInventoryInformationDetail_PTT."Size Run";
@@ -2346,8 +2333,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         tempBETFNAdvancedInventoryInfo."Variant 18" := AdvancedInventoryInformationDetail_PTT."Variant 18";
         tempBETFNAdvancedInventoryInfo."Variant 19" := AdvancedInventoryInformationDetail_PTT."Variant 19";
         tempBETFNAdvancedInventoryInfo."Variant 20" := AdvancedInventoryInformationDetail_PTT."Variant 20";
-
-        //FN ROP 13.06.18...
         tempBETFNAdvancedInventoryInfo."Variant 21" := AdvancedInventoryInformationDetail_PTT."Variant 21";
         tempBETFNAdvancedInventoryInfo."Variant 22" := AdvancedInventoryInformationDetail_PTT."Variant 22";
         tempBETFNAdvancedInventoryInfo."Variant 23" := AdvancedInventoryInformationDetail_PTT."Variant 23";
@@ -2368,7 +2353,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         tempBETFNAdvancedInventoryInfo."Variant 38" := AdvancedInventoryInformationDetail_PTT."Variant 38";
         tempBETFNAdvancedInventoryInfo."Variant 39" := AdvancedInventoryInformationDetail_PTT."Variant 39";
         tempBETFNAdvancedInventoryInfo."Variant 40" := AdvancedInventoryInformationDetail_PTT."Variant 40";
-        // ...FN ROP 13.06.18
 
         InsertDateInformation(tempBETFNAdvancedInventoryInfo, AdvancedInventoryInformationDetail_PTT."Activity Date");
 
@@ -2585,12 +2569,10 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             //### Montageverbrauch:
             // tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail":
             // begin
-            //         //### BEDAV SCH ASH 151126 : PA statt MA:
             //         //      AssemblyHeader.Reset();
             //         //      AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
             //         //      AssemblyHeader.SetRecFilter();
             //         //      Page.Run(Page::"Assembly Order", AssemblyHeader);
-            //         //### ...BEDAV SCH ASH 151126
             //     end;
 
             //### Umlagerung (Eingang + Ausgang):
@@ -2809,7 +2791,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             NewEntryNo += 1;
             InsertTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoParam, tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfoLastLine, NewEntryNo);
         end;
-        //### ...BEDAV SCH ASH 151124
     end;
 
     local procedure GetIndentationDetailLines(): Integer
@@ -2827,7 +2808,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         //### Zeile für theoretischen Bestand initialisieren:
         tempBETFNAdvancedInventoryInfoR.Init();
         tempBETFNAdvancedInventoryInfoR."Item No." := tempBETFNAdvancedInventoryInfo."Item No.";
-        tempBETFNAdvancedInventoryInfoR."Vendor No." := tempBETFNAdvancedInventoryInfo."Vendor No."; //BEDAV SCH BL 15.01.2016
+        tempBETFNAdvancedInventoryInfoR."Vendor No." := tempBETFNAdvancedInventoryInfo."Vendor No.";
         tempBETFNAdvancedInventoryInfoR."Item No. 2" := tempBETFNAdvancedInventoryInfo."Item No. 2";
         tempBETFNAdvancedInventoryInfoR."Item Description" := tempBETFNAdvancedInventoryInfo."Item Description";
         tempBETFNAdvancedInventoryInfoR.Colour := tempBETFNAdvancedInventoryInfo.Colour;
@@ -2951,8 +2932,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         tempBETFNAdvancedInventoryInfo."Variant 18" := tempBETFNAdvancedInventoryInfoLastLine."Variant 18";
         tempBETFNAdvancedInventoryInfo."Variant 19" := tempBETFNAdvancedInventoryInfoLastLine."Variant 19";
         tempBETFNAdvancedInventoryInfo."Variant 20" := tempBETFNAdvancedInventoryInfoLastLine."Variant 20";
-
-        //FN ROP 13.06.18...
         tempBETFNAdvancedInventoryInfo."Variant 21" := tempBETFNAdvancedInventoryInfoLastLine."Variant 21";
         tempBETFNAdvancedInventoryInfo."Variant 22" := tempBETFNAdvancedInventoryInfoLastLine."Variant 22";
         tempBETFNAdvancedInventoryInfo."Variant 23" := tempBETFNAdvancedInventoryInfoLastLine."Variant 23";
@@ -2973,7 +2952,6 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         tempBETFNAdvancedInventoryInfo."Variant 38" := tempBETFNAdvancedInventoryInfoLastLine."Variant 38";
         tempBETFNAdvancedInventoryInfo."Variant 39" := tempBETFNAdvancedInventoryInfoLastLine."Variant 39";
         tempBETFNAdvancedInventoryInfo."Variant 40" := tempBETFNAdvancedInventoryInfoLastLine."Variant 40";
-        // ...FN ROP 13.06.18
 
         tempBETFNAdvancedInventoryInfo.Insert();
     end;

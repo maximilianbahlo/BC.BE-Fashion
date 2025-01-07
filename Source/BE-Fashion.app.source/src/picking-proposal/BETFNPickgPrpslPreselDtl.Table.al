@@ -4,8 +4,6 @@
 /// </summary>
 table 5232719 "BET FN Pickg Prpsl Presel Dtl"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna MTH 26.09.18 Kundengruppe
 
     Caption = 'Picking Proposal Presel. Det.';
     DrillDownPageId = "BET FN Pickg Prpsl Presel Dtl";

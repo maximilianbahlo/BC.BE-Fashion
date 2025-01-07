@@ -4,7 +4,6 @@
 /// </summary>
 page 5079312 "BET FN Item Distribution List"
 {
-    // BEDAV DAN #786 23.12.16 Aufruf Verteilerposten
 
     ApplicationArea = All;
     Caption = 'Item Distributions';

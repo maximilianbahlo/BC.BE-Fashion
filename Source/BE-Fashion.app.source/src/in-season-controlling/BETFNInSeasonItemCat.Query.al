@@ -4,7 +4,6 @@
 /// </summary>
 query 5407650 "BET FN In Season Item Cat"
 {
-    // beterna FD 04.09.18  - Merge JF/ML-Erweiterungen
 
 
     elements

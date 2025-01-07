@@ -6,23 +6,15 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
 {
     // Fashion WHS
     // 
-    // BEDAV USC 15.10.15+27.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // beterna CLI 01.08.19 Code-Isolierung: - FN-Funktionen in CO5079413 "Whse.Activ.-Line Functions" ausgelagert, Funtionsaufrufe angepasst:
     //                                               - VerifyFashionAttributes_FN
     //                                               - GetItemVariant_FN
     //                                               - GetSingleFashionAttributes_FN
     //                                               - LookUpModelCard_FN
     //                                               - GetEAN_FN
-    // beterna CLI 09.08.19 Code-Isolierung: - FN-Funktion SetDontShowMessage_FN gelöscht
-    // beterna KWE 22.08.2019 - OnInsert(), OnDelete() in COD5232646 ausgelagert
-    // beterna KWE 27.08.2019 - "OnValidateItemNoOnAfterValidateUoMCode_FN", "OnValidateBinCodeOnAfterGetBin_FN",
     //                          "OnValidateVariantCodeOnAfterGetItemVariant_FN" angelegt
     //                        - Bin Code - OnValidate(), Item No. - OnValidate(), Variant Code - OnValidate() in COD5232646 ausgelagert
-    // beterna KWE 28.08.2019 - "OnDeleteRelatedWhseActivLinesOnBeforeConfirm_FN", "OnDeleteRelatedWhseActivLinesOnBeforeConfirmDeleteLine_FN",
     //                          "OnDeleteRelatedWhseActivLinesOnBeforeMessage_FN" angelegt
     //                        - "DeleteRelatedWhseActivLines" in COD5232646 ausgelagert
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
     fields
     {
@@ -37,7 +29,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             begin
                 // Fashion WHS...
                 WhseActivLineFunctions_LC.LookUpModelCard_FN(Rec);
-                // ...Fashion WHS
             end;
 
             trigger OnValidate()
@@ -55,7 +46,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                     else
                         Error(NoIsNotUniqueErr);
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232651; "BET FN Colour"; Code[35])
@@ -70,7 +60,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             begin
                 // Fashion WHS...
                 WhseActivLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Colour"));
-                // ...Fashion WHS
             end;
         }
         field(5232652; "BET FN Size Run"; Code[10])
@@ -85,7 +74,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             begin
                 // Fashion WHS...
                 WhseActivLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size Run"));
-                // ...Fashion WHS
             end;
         }
         field(5232653; "BET FN Size"; Code[10])
@@ -100,7 +88,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             begin
                 // Fashion WHS...
                 WhseActivLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size"));
-                // ...Fashion WHS
             end;
         }
         field(5232654; "BET FN Colour Description"; Text[50])
@@ -142,7 +129,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                             end;
                     end;
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232656; "BET FN Create From User"; Code[50])

@@ -7,10 +7,6 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
     // neue Felder 5407541..5407543
     // Fashion WHS
     // 
-    // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe
-    // BEDAV SF 30.05.16 Source Felder auf Köpfe
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna KWE 09.12.2019 OnDelete um IsTransShipDeletionAllowed erweitert
 
     fields
     {

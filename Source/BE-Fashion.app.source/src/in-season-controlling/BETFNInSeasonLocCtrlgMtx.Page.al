@@ -4,7 +4,6 @@
 /// </summary>
 page 5232684 "BET FN In Season Loc Ctrlg Mtx"
 {
-    // beterna BB GVO 15.11.17 - Feld "Location Name" hinzugefügt
 
     ApplicationArea = All;
     UsageCategory = Lists;

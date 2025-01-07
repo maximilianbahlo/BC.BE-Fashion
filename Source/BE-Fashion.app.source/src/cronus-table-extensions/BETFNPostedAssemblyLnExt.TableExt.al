@@ -4,8 +4,6 @@
 /// </summary>
 tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly Line"
 {
-    // BEDAV SF 20.03.15 new fields 5079200..5079205
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     fields
     {

@@ -5,8 +5,6 @@
 tableextension 5232696 "BET FN Resource Ext" extends Resource
 {
     // Fashion [edi]
-    // BEDAV BL 09.05.2016 : neues Feld "EDI Charge Sign Code" - Steuerung Zu/Abschlagskennzeichen in EDI INVOIC
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     fields
     {

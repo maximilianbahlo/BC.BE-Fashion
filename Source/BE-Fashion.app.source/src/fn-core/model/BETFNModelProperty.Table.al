@@ -4,7 +4,6 @@
 /// </summary>
 table 5138680 "BET FN Model Property"
 {
-    // BEDAV USC 06.06.13 - isempty
     //                    - Eintragen/Löschen "Headline Pos. No." Property - OnValidate()
     //                    - Zulassen der Eingabe von mauellen Beschreibungszeilen und Zuordnen zu Kopfzeile
 

@@ -129,7 +129,6 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         EanUnkownTxt: Label 'EAN unknown.';
         EmptyScanTxt: Label 'Empty scan.';
     begin
-        // beterna THK 05.05.20 - Vorerst nur für EAN-Scan - Konzept für Scan von Serien- und Chargennr. muss zuerst noch erarbeitet werden
         MDEProcess_PT.TestField("Location Code");
         if Value_P = '' then begin
             ErrorMessage_P := EmptyScanTxt;

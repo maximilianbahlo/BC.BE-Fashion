@@ -4,10 +4,7 @@
 /// </summary>
 page 5232602 "BET FN Purchaser Role Center"
 {
-    // BEDAV BSF 11.03.2014 - neue Action für Ordervorschläge
-    // #347 BEDAV FL 01.12.16 - Kontrollzeilen
     // 
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
 
     Caption = 'Purchaser Role Center';
     PageType = RoleCenter;

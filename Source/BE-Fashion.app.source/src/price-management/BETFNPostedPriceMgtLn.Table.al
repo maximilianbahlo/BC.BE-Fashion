@@ -4,15 +4,8 @@
 /// </summary>
 table 5079258 "BET FN Posted Price Mgt Ln"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
     //                    Colour Code: Text250 => Code10
-    // BEDAV USC 22.07.15 Item No.: Text250 => Code20
     //                    Description Text30 => Text50
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 31.01.17 Ticket #788 "Item No. 2"
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Posted Price Management Line';
     DataClassification = CustomerContent;

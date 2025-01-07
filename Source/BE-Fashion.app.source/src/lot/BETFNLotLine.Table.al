@@ -4,10 +4,6 @@
 /// </summary>
 table 5079212 "BET FN Lot Line"
 {
-    // BEDAV   USC 06.08.12 - Feld 15 Size Line No. angelegt
-    // BEDAV   USC 15.10.15 - Anpassungen an neues Farbdatenmodell
-    // BEDAV   THK 14.04.16 - Ticket 665: Anpassung Lot-Datenmodell -> Tabelle wird nur noch temp. genutzt
-    // Beterna ROP 11.06.18 - #1141: Field 30..49 --> 101..120, New Fields: 121..140
 
     Caption = 'Lot Line';
     DataCaptionFields = "Item No.", "Lot Code";

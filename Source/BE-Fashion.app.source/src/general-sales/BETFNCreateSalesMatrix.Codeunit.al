@@ -281,7 +281,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
 
     procedure CreateSizeLine(SizeRun_P: Code[10]; Colour_P: Code[35])
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";
         TempInventoryMatrix_GT.Colour := Colour_P;
@@ -393,7 +392,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";
         TempInventoryMatrix_GT.Colour := Colour_P;

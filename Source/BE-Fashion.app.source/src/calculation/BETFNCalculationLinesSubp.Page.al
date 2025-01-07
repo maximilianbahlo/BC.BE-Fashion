@@ -4,7 +4,6 @@
 /// </summary>
 page 5138674 "BET FN Calculation Lines Subp"
 {
-    // BEDAV SF 18.07.16 #682 Felder eingeblendet
 
     AutoSplitKey = true;
     Caption = 'Lines';

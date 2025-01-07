@@ -4,9 +4,6 @@
 /// </summary>
 table 5407656 "BET FN Posted Logistic Cor Ln"
 {
-    // BEDAV FD 29.04.16  - Feldlõnge neues Farbdatenmodell Colour Code10 -> Code35
-    // BEDAV USC 19.01.17 - Feldlänge von Colour Text Text30=>Text50 (#823)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Posted Logistic Correction Line';
     DataClassification = CustomerContent;
@@ -188,7 +185,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
 
             trigger OnValidate()
             begin
-                // beterna THK 06.05.20
                 if "Zone Code" <> xRec."Zone Code" then
                     "Bin Code" := '';
             end;
@@ -206,7 +202,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
             var
                 Bin_LT: Record Bin;
             begin
-                // beterna THK 06.05.20
                 if "Bin Code" <> xRec."Bin Code" then
                     if Bin_LT.Get("Location Code", "Bin Code") then
                         "Zone Code" := Bin_LT."Zone Code";

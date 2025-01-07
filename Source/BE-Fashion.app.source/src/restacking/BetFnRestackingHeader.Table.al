@@ -244,7 +244,6 @@ table 5594111 "BET FN Restacking Header"
             FieldClass = FlowField;
             ToolTip = 'Specifies the No. of Loc. Scan finished.';
         }
-        // beterna CLI 10.11.21 Feld nach Absprache mit FDE auskommentiert...
         // field(102; Comment; Boolean)
         // {
         //     CalcFormula = exist ("Comment Line" where("Table Name" = const("18"),
@@ -261,7 +260,6 @@ table 5594111 "BET FN Restacking Header"
         //     Editable = false;
         //     FieldClass = FlowField;
         // }
-        // ...beterna CLI 10.11.21
         field(200; "Purchaser Code"; Code[10])
         {
             Caption = 'Purchaser Code';

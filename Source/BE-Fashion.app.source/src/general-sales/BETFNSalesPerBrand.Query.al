@@ -4,7 +4,6 @@
 /// </summary>
 query 5407692 "BET FN Sales Per Brand"
 {
-    // BEDAV FD 08.02.17  - Chartperformance
 
     Caption = 'Sales Per Brand';
 

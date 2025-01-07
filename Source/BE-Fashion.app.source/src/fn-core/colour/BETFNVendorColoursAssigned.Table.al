@@ -4,7 +4,6 @@
 /// </summary>
 table 5079217 "BET FN Vendor Colours Assigned"
 {
-    // BEDAV USC 14.10.15 neues Frabdatenmodell
 
     Caption = 'Vendor Colours Assigned';
     LookupPageId = "BET FN Vendor Colours Assigned";

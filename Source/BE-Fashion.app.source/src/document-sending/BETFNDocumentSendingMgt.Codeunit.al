@@ -14,7 +14,6 @@ codeunit 5079279 "BET FN Document Sending Mgt"
     /// <param name="SalesInvoiceHeader">VAR Record "Sales Invoice Header".</param>
     procedure SetPrintedOnSalesInvoiceHeader(var SalesInvoiceHeader: Record "Sales Invoice Header")
     begin
-        // Fashion BEDAV SF 29.03.16
         if SalesInvoiceHeader."BET FN To Print" then
             SalesInvoiceHeader."BET FN Printed" := true;
     end;
@@ -34,7 +33,6 @@ codeunit 5079279 "BET FN Document Sending Mgt"
     /// <param name="SalesCrMemoHeader">VAR Record "Sales Cr.Memo Header".</param>
     procedure SetPrintedOnSalesCrMemoHeader(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     begin
-        // Fashion BEDAV SF 29.03.16
         if SalesCrMemoHeader."BET FN To Print" then
             SalesCrMemoHeader."BET FN Printed" := true;
     end;

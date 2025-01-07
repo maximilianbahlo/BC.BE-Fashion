@@ -4,7 +4,6 @@
 /// </summary>
 page 5407531 "BET FN Physical Inventory Mgt"
 {
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     ApplicationArea = All;
     Caption = 'Phys. Inventory Management';
@@ -402,7 +401,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        //BEDAV OL CZ 05.08.14
         Clear(QtyRecorded_G);
         Clear(QtyExpected_G);
         Clear(Difference_G);
@@ -417,7 +415,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     trigger OnAfterGetRecord()
     begin
-        //BEDAV OL CZ 05.08.14
         Clear(QtyRecorded_G);
         Clear(QtyExpected_G);
         Clear(Difference_G);
@@ -432,12 +429,12 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(Rec.FindFirstAllowedRec(CopyStr(Which, 1, 1024)));//BEDAV bg LT 04.03.15
+        exit(Rec.FindFirstAllowedRec(CopyStr(Which, 1, 1024)));
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer
     begin
-        exit(Rec.FindNextAllowedRec(Steps));//BEDAV bg LT 04.03.15
+        exit(Rec.FindNextAllowedRec(Steps));
     end;
 
     trigger OnOpenPage()
@@ -445,7 +442,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
         GetRecFilters();
         UpdateRecFilters();
 
-        Rec.ErrorIfUserIsNotWhseEmployee();//BEDAV bg LT 04.03.15
+        Rec.ErrorIfUserIsNotWhseEmployee();
     end;
 
     var

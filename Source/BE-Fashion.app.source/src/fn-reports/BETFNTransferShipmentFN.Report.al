@@ -8,8 +8,6 @@ report 5079398 "BET FN Transfer Shipment FN"
     // FN      TB  12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
     // FN      SF  17.04.15 Artikelnr2. schaltbar MAtrix (Zeilen fehlt noch)
     // FN      CLI 06.10.15 RDLC-Layout angepasst
-    // BEDAV   HW  09.09.16 Picture angepasst
-    // beterna ROP 14.06.18 #1141, Anp. Transfer Shipment Header - OnAfterGetRecord()
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -258,9 +256,6 @@ report 5079398 "BET FN Transfer Shipment FN"
                         OutStream_L: OutStream;
                     begin
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
-
-                        // FN TB 25.06.14 ...
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -274,7 +269,6 @@ report 5079398 "BET FN Transfer Shipment FN"
                                     CopyStream(OutStream_L, InStream_L);
                                 end;
                             end;
-                        // ... FN TB 12.08.14
 
                         if "BET FN EAN Code" <> '' then begin
                             BETFNFashionSetup.Get();
@@ -291,18 +285,15 @@ report 5079398 "BET FN Transfer Shipment FN"
                         if SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
                             if SizesAssigned_LT."Print Size" <> '' then
                                 "BET FN Size" := SizesAssigned_LT."Print Size";
-                        // ... FN TB 25.06.14
 
-                        ReportItemNo_G := GetReportItemNo("Transfer Shipment Line"."Item No."); //BEDAV SF 17.04.15
+                        ReportItemNo_G := GetReportItemNo("Transfer Shipment Line"."Item No.");
 
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 25.06.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 25.06.14
 
                         MoreLines := Find('+');
                         while MoreLines and (Description = '') and ("Item No." = '') and (Quantity = 0) do
@@ -674,10 +665,8 @@ report 5079398 "BET FN Transfer Shipment FN"
                             TempPrintMatrixContainer_GTT.Next();
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Felder in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 19.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 19.06.18
-
-                        // FN TB 12.08.14 ...
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -691,15 +680,13 @@ report 5079398 "BET FN Transfer Shipment FN"
                                     CopyStream(OutStream_L, InStream_L);
                                 end;
                             end;
-                        // ... FN TB 12.08.14
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, '');
 
-                        ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
+                        ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No.");
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 25.06.14: neues DataItem
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
@@ -731,8 +718,6 @@ report 5079398 "BET FN Transfer Shipment FN"
 
                 if not ShipmentMethod.Get("Shipment Method Code") then
                     ShipmentMethod.Init();
-
-                // FN TB 25.06.14 ...
                 // Derzeit nicht im Layout
                 // BETFNFashionSetup.Get();
                 // if BETFNFashionSetup."Create Barcodes with BE-Code" then
@@ -747,10 +732,9 @@ report 5079398 "BET FN Transfer Shipment FN"
                                                                               , TempPrintMatrixContainer_GTT
                                                                               , TempPrintMatrixContainerEntry_GTT
                                                                               , PrintAllSizes_G
-                                                                              , CompressSizes_G //FN ROP 14.06.18...
+                                                                              , CompressSizes_G
                                                                               );
                 end;
-                // ... FN TB 25.06.14
             end;
         }
     }
@@ -801,10 +785,8 @@ report 5079398 "BET FN Transfer Shipment FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 19.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 19.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -816,10 +798,8 @@ report 5079398 "BET FN Transfer Shipment FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
@@ -897,7 +877,6 @@ report 5079398 "BET FN Transfer Shipment FN"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
     begin
-        //BEDAV SF 17.04.15...
         if not FashionSetup_LT.Get() then
             exit(ItemNo_P);
 
@@ -908,7 +887,6 @@ report 5079398 "BET FN Transfer Shipment FN"
             exit(Item_LT."No. 2");
 
         exit(ItemNo_P);
-        //...BEDAV SF 17.04.15
     end;
 }
 

@@ -5,7 +5,6 @@
 /// </summary>
 page 5232581 "BET FN Assgd Wshg Lbls FactB"
 {
-    // BEDAV FD 17.03.16 Editable = No
 
     Caption = 'Assigned Washing Labels';
     CardPageId = "BET FN Assgd Wshg Lbls FactB";

@@ -5,7 +5,6 @@
 /// </summary>
 page 5079485 "BET FN Required Components"
 {
-    // beterna CLI 09.12.2018 Feld "ProduktgruppenFilter" im zuge Upgrade auf BC 130 CU1 gelöscht
 
     ApplicationArea = All;
     Caption = 'Required Components for Manufactoring';

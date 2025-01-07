@@ -4,7 +4,6 @@
 /// </summary>
 table 5407526 "BET FN Customer Search"
 {
-    // BEDAV USC 23.07.14
 
     Caption = 'Customer Search';
     DataClassification = CustomerContent;

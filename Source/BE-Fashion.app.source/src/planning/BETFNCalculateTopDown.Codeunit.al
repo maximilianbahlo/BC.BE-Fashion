@@ -49,15 +49,12 @@ codeunit 5138639 "BET FN Calculate Top Down"
           (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then
             if not ConfirmManagement.GetResponse(StrSubstNo(DistributeQst, PlanDoc_LT."Distribution Type"), false) then
                 exit;
-
-        //### BEDAV LINK 120502...
         NoOfLines_G := 0;
         if PlanDoc_LT."Distribution Type" = PlanDoc_LT."Distribution Type"::Vergleichswerte then begin
             PlanView_RT.SetRange(Changed);    //### alle Zeilen dieser Ebene verteilen
             NoOfLines_G := PlanView_RT.Count();
             BaseValue_G := 0.1;
         end;
-        //### ...BEDAV LINK 120502
 
         if PlanView_RT.FindSet() then begin
             NoOfLines_L := PlanView_RT.Count();
@@ -151,7 +148,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanCube_LT.SetRange("Planning Document No.", PlanView_PT."Planning Document No.");
 
         if PlanSetup_LT."Show Fixed Column" then
-            PlanCube_LT.SetRange(Fixed, false);     //### BEDAV LINK 120502_2
+            PlanCube_LT.SetRange(Fixed, false);
 
         FilterText_L := '';
         FilterText_L := FilterText_L + PlanStat_LT.FieldCaption("Planning Document No.") + '=FILTER(' +
@@ -229,8 +226,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
             case PlanDoc_PT."Distribution Type" of
                 PlanDoc_PT."Distribution Type"::Vergleichswerte:
                     CalcTotalsPreviousYear(PlanCube_LT, PlanDoc_PT, PlanView_PT, SumArray_L);
-
-                //### BEDAV LINK 120502_2...
                 PlanDoc_PT."Distribution Type"::Planwerte:
                     begin
                         CalcTotalsPlan(PlanCube_LT, PlanDoc_PT, PlanView_PT, SumArray_L);
@@ -239,7 +234,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             CalcTotalsDeltaAndDistr(SumArray_L, SumArrayFixed_L, SumArrayDelta_L, SumArrayDistr_L, PlanView_PT);
                         end;
                     end;
-            //### ...BEDAV LINK 120502_2
             end
         else
             Error(PlanCubeNotFoundErr);
@@ -258,14 +252,12 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 case PlanDoc_PT."Distribution Type" of
                     PlanDoc_PT."Distribution Type"::Vergleichswerte:
                         DistributePreviousYear(PlanCube_LT, RefCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
-                    //### BEDAV LINK 120502_2...
                     PlanDoc_PT."Distribution Type"::Planwerte:
                         if PlanSetup_LT."Show Fixed Column" then
                             DistributePlanFixed(PlanCube_LT, PlanView_PT, lines_L, datetime_P,
                                                 PlanDoc_PT."No. of Date-Records", SumArrayDelta_L, SumArrayDistr_L)
                         else
                             DistributePlan(PlanCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
-                //### ...BEDAV LINK 120502_2
                 end;
 
                 i_L += 1;
@@ -469,16 +461,12 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     PlanCube_RT."Plan Cost Am. Purchase" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4]
                                                             * PlanViewSum_LT."Plan Cost Am. Purchase";
                 //### ...071217
-
-
-                //### BEDAV LINK 111014...
                 //### Menge Limit:
                 if Sum_Array_P[4] = 0 then
                     PlanCube_RT."Plan Qty. Purchase" := PlanViewSum_LT."Plan Qty. Purchase" / lines_P
                 else
                     PlanCube_RT."Plan Qty. Purchase" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4]
                                                             * PlanViewSum_LT."Plan Qty. Purchase";
-                //### ...BEDAV LINK 111014
 
 
                 //### alle restlichen (bestandsabhängige) Cube-Felder auf 0 setzen!
@@ -506,7 +494,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     if Sum_Array_P[1] = 0 then
                         PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P
                     else begin
-                        //### BEDAV LINK 120502...
                         //PlanCube_RT."Plan VK Anfangsbestand" := RefCube_RT."Vgl. VK Anfangsbestand" / Sum_Array_P[1]
                         //                                         * PlanViewSum_LT."Plan VK Anfangsbestand";
                         if PlanViewSum_LT."Plan Sales Init. Inv." = 0 then
@@ -515,7 +502,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             DefaultValue_L := PlanViewSum_LT."Plan Sales Init. Inv.";
                         PlanCube_RT."Plan Sales Init. Inv." := RefCube_RT."Ref. Sales Init. Inv." / Sum_Array_P[1]
                                                                  * DefaultValue_L;
-                        //### ...BEDAV LINK 120502
                     end;
                 end
                 else
@@ -523,7 +509,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         if Sum_Array_P[1] = 0 then
                             PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P  // * NoOfDateRecords_P
                         else begin
-                            //### BEDAV LINK 120502...
                             //PlanCube_RT."Plan VK Anfangsbestand" := RefCube_RT."Vgl. VK Anfangsbestand" / Sum_Array_P[1]
                             //                                         * PlanViewSum_LT."Plan VK Anfangsbestand";
                             if PlanViewSum_LT."Plan Sales Init. Inv." = 0 then
@@ -532,7 +517,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                 DefaultValue_L := PlanViewSum_LT."Plan Sales Init. Inv.";
                             PlanCube_RT."Plan Sales Init. Inv." := RefCube_RT."Ref. Sales Init. Inv." / Sum_Array_P[1]
                                                                      * DefaultValue_L;
-                            //### ...BEDAV LINK 120502
                         end;
                     end
                     else
@@ -542,7 +526,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     if Sum_Array_P[2] = 0 then
                         PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P
                     else begin
-                        //### BEDAV LINK 120502...
                         //PlanCube_RT."Plan Menge Anfangsbestand" := RefCube_RT."Vgl. Menge Anfangsbestand" / Sum_Array_P[2]
                         //                                         * PlanViewSum_LT."Plan Menge Anfangsbestand";
                         if PlanViewSum_LT."Plan Qty. Init. Inv." = 0 then
@@ -551,7 +534,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             DefaultValue_L := PlanViewSum_LT."Plan Qty. Init. Inv.";
                         PlanCube_RT."Plan Qty. Init. Inv." := RefCube_RT."Ref. Qty. Init. Inv." / Sum_Array_P[2]
                                                                  * DefaultValue_L;
-                        //### ...BEDAV LINK 120502
                     end;
                 end
                 else
@@ -559,7 +541,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         if Sum_Array_P[2] = 0 then
                             PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P //  * NoOfDateRecords_P
                         else begin
-                            //### BEDAV LINK 120502...
                             //PlanCube_RT."Plan Menge Anfangsbestand" := RefCube_RT."Vgl. Menge Anfangsbestand" / Sum_Array_P[2]
                             //                                         * PlanViewSum_LT."Plan Menge Anfangsbestand";
                             if PlanViewSum_LT."Plan Qty. Init. Inv." = 0 then
@@ -568,7 +549,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                 DefaultValue_L := PlanViewSum_LT."Plan Qty. Init. Inv.";
                             PlanCube_RT."Plan Qty. Init. Inv." := RefCube_RT."Ref. Qty. Init. Inv." / Sum_Array_P[2]
                                                                      * DefaultValue_L;
-                            //### ...BEDAV LINK 120502
                         end;
                     end
                     else
@@ -578,7 +558,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     if Sum_Array_P[3] = 0 then
                         PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P
                     else begin
-                        //### BEDAV LINK 120502...
                         //PlanCube_RT."Plan EK Anfangsbestand" := RefCube_RT."Vgl. EK Anfangsbestand" / Sum_Array_P[3]
                         //                                         * PlanViewSum_LT."Plan EK Anfangsbestand";
                         if PlanViewSum_LT."Plan Cost Init. Inv." = 0 then
@@ -587,7 +566,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             DefaultValue_L := PlanViewSum_LT."Plan Cost Init. Inv.";
                         PlanCube_RT."Plan Cost Init. Inv." := RefCube_RT."Ref. Cost Init. Inv." / Sum_Array_P[3]
                                                                  * DefaultValue_L;
-                        //### ...BEDAV LINK 120502
                     end;
                 end
                 else
@@ -595,7 +573,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         if Sum_Array_P[3] = 0 then
                             PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P //  * NoOfDateRecords_P
                         else begin
-                            //### BEDAV LINK 120502...
                             //PlanCube_RT."Plan EK Anfangsbestand" := RefCube_RT."Vgl. EK Anfangsbestand" / Sum_Array_P[3]
                             //                                         * PlanViewSum_LT."Plan EK Anfangsbestand";
                             if PlanViewSum_LT."Plan Cost Init. Inv." = 0 then
@@ -604,7 +581,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                 DefaultValue_L := PlanViewSum_LT."Plan Cost Init. Inv.";
                             PlanCube_RT."Plan Cost Init. Inv." := RefCube_RT."Ref. Cost Init. Inv." / Sum_Array_P[3]
                                                                      * DefaultValue_L;
-                            //### ...BEDAV LINK 120502
                         end;
                     end
                     else
@@ -617,7 +593,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     if Sum_Array_P[1] = 0 then
                         PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P // * NoOfDateRecords_P
                     else begin
-                        //### BEDAV LINK 120502...
                         //PlanCube_RT."Plan VK Anfangsbestand" := RefCube_RT."Vgl. VK Anfangsbestand" / Sum_Array_P[1]
                         //                                         * PlanViewSum_LT."Plan VK Anfangsbestand";
                         if PlanViewSum_LT."Plan Sales Init. Inv." = 0 then
@@ -626,7 +601,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             DefaultValue_L := PlanViewSum_LT."Plan Sales Init. Inv.";
                         PlanCube_RT."Plan Sales Init. Inv." := RefCube_RT."Ref. Sales Init. Inv." / Sum_Array_P[1]
                                                                  * DefaultValue_L;
-                        //### ...BEDAV LINK 120502
                     end;
                 end
                 else
@@ -634,7 +608,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         if Sum_Array_P[1] = 0 then
                             PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P * NoOfDateRecords_P
                         else begin
-                            //### BEDAV LINK 120502...
                             //PlanCube_RT."Plan VK Anfangsbestand" := RefCube_RT."Vgl. VK Anfangsbestand" / Sum_Array_P[1]
                             //                                         * PlanViewSum_LT."Plan VK Anfangsbestand";
                             if PlanViewSum_LT."Plan Sales Init. Inv." = 0 then
@@ -643,7 +616,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                 DefaultValue_L := PlanViewSum_LT."Plan Sales Init. Inv.";
                             PlanCube_RT."Plan Sales Init. Inv." := RefCube_RT."Ref. Sales Init. Inv." / Sum_Array_P[1]
                                                                      * DefaultValue_L;
-                            //### ...BEDAV LINK 120502
                         end;
                     end
                     else
@@ -654,7 +626,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     if Sum_Array_P[2] = 0 then
                         PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P // * NoOfDateRecords_P
                     else begin
-                        //### BEDAV LINK 120502...
                         //PlanCube_RT."Plan Menge Anfangsbestand" := RefCube_RT."Vgl. Menge Anfangsbestand" / Sum_Array_P[2]
                         //                                         * PlanViewSum_LT."Plan Menge Anfangsbestand";
                         if PlanViewSum_LT."Plan Qty. Init. Inv." = 0 then
@@ -663,7 +634,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             DefaultValue_L := PlanViewSum_LT."Plan Qty. Init. Inv.";
                         PlanCube_RT."Plan Qty. Init. Inv." := RefCube_RT."Ref. Qty. Init. Inv." / Sum_Array_P[2]
                                                                  * DefaultValue_L;
-                        //### ...BEDAV LINK 120502
                     end;
                 end
                 else
@@ -671,7 +641,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         if Sum_Array_P[2] = 0 then
                             PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P * NoOfDateRecords_P
                         else begin
-                            //### BEDAV LINK 120502...
                             //PlanCube_RT."Plan Menge Anfangsbestand" := RefCube_RT."Vgl. Menge Anfangsbestand" / Sum_Array_P[2]
                             //                                         * PlanViewSum_LT."Plan Menge Anfangsbestand";
                             if PlanViewSum_LT."Plan Qty. Init. Inv." = 0 then
@@ -680,7 +649,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                 DefaultValue_L := PlanViewSum_LT."Plan Qty. Init. Inv.";
                             PlanCube_RT."Plan Qty. Init. Inv." := RefCube_RT."Ref. Qty. Init. Inv." / Sum_Array_P[2]
                                                                      * DefaultValue_L;
-                            //### ...BEDAV LINK 120502
                         end;
                     end
                     else
@@ -691,7 +659,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     if Sum_Array_P[3] = 0 then
                         PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P // * NoOfDateRecords_P
                     else begin
-                        //### BEDAV LINK 120502...
                         //PlanCube_RT."Plan EK Anfangsbestand" := RefCube_RT."Vgl. EK Anfangsbestand" / Sum_Array_P[3]
                         //                                         * PlanViewSum_LT."Plan EK Anfangsbestand";
                         if PlanViewSum_LT."Plan Cost Init. Inv." = 0 then
@@ -700,7 +667,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                             DefaultValue_L := PlanViewSum_LT."Plan Cost Init. Inv.";
                         PlanCube_RT."Plan Cost Init. Inv." := RefCube_RT."Ref. Cost Init. Inv." / Sum_Array_P[3]
                                                                  * DefaultValue_L;
-                        //### ...BEDAV LINK 120502
                     end;
                 end
                 else
@@ -708,7 +674,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         if Sum_Array_P[3] = 0 then
                             PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P * NoOfDateRecords_P
                         else begin
-                            //### BEDAV LINK 120502...
                             //PlanCube_RT."Plan EK Anfangsbestand" := RefCube_RT."Vgl. EK Anfangsbestand" / Sum_Array_P[3]
                             //                                         * PlanViewSum_LT."Plan EK Anfangsbestand";
                             if PlanViewSum_LT."Plan Cost Init. Inv." = 0 then
@@ -717,7 +682,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                 DefaultValue_L := PlanViewSum_LT."Plan Cost Init. Inv.";
                             PlanCube_RT."Plan Cost Init. Inv." := RefCube_RT."Ref. Cost Init. Inv." / Sum_Array_P[3]
                                                                      * DefaultValue_L;
-                            //### ...BEDAV LINK 120502
                         end;
                     end
                     else
@@ -729,21 +693,18 @@ codeunit 5138639 "BET FN Calculate Top Down"
             if Sum_Array_P[4] = 0 then
                 PlanCube_RT."Plan Sales Amount" := PlanViewSum_LT."Plan Sales Amount" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan VK Umsatz" := RefCube_RT."Vgl. VK Umsatz" / Sum_Array_P[4] * PlanViewSum_LT."Plan VK Umsatz";
                 if PlanViewSum_LT."Plan Sales Amount" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Sales Amount";
                 PlanCube_RT."Plan Sales Amount" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
             //### "Plan VK Rabatt"
             if Sum_Array_P[5] = 0 then
                 PlanCube_RT."Plan Sal. Am. Discount" := PlanViewSum_LT."Plan Sales Discount" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan VK Rabatt" := RefCube_RT."Vgl. VK Rabatt" / Sum_Array_P[5]
                 //                                     * PlanViewSum_LT."Plan VK Rabatt";
                 if PlanViewSum_LT."Plan Sales Discount" = 0 then
@@ -751,7 +712,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Sales Discount";
                 PlanCube_RT."Plan Sal. Am. Discount" := RefCube_RT."Ref. Sal. Am. Discount" / Sum_Array_P[5] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
 
@@ -759,14 +719,12 @@ codeunit 5138639 "BET FN Calculate Top Down"
             if Sum_Array_P[6] = 0 then
                 PlanCube_RT."Plan Gross Sales Pr. Reduction" := PlanViewSum_LT."Plan Gross Sales Pr. Reduction" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan VK BPA" := RefCube_RT."Vgl. VK BPA" / Sum_Array_P[6] * PlanViewSum_LT."Plan VK BPA";
                 if PlanViewSum_LT."Plan Gross Sales Pr. Reduction" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Gross Sales Pr. Reduction";
                 PlanCube_RT."Plan Gross Sales Pr. Reduction" := RefCube_RT."Ref. Gross Sales Pr. Reduction" / Sum_Array_P[6] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
 
@@ -774,7 +732,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
             if Sum_Array_P[7] = 0 then
                 PlanCube_RT."Plan Sales Am. Purchase" := PlanViewSum_LT."Plan Sales Am. Purchase" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan VK WE (Limit)" := RefCube_RT."Vgl. VK WE (Limit)" / Sum_Array_P[7]
                 //                                      * PlanViewSum_LT."Plan VK WE (Limit)";
                 if PlanViewSum_LT."Plan Sales Am. Purchase" = 0 then
@@ -782,27 +739,23 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purchase";
                 PlanCube_RT."Plan Sales Am. Purchase" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
 
             if Sum_Array_P[9] = 0 then                     //### "Plan N Menge Umsatz"
                 PlanCube_RT."Plan Qty. Sale" := PlanViewSum_LT."Plan Qty. Sale" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan Menge Umsatz" := RefCube_RT."Vgl. Menge Umsatz" / Sum_Array_P[9] * PlanViewSum_LT."Plan Menge Umsatz";
                 if PlanViewSum_LT."Plan Qty. Sale" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Qty. Sale";
                 PlanCube_RT."Plan Qty. Sale" := RefCube_RT."Ref. Qty. Sale" / Sum_Array_P[9] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
             if Sum_Array_P[10] = 0 then                    //### "Plan N Menge WE (Limit)"
                 PlanCube_RT."Plan Qty. Purchase" := PlanViewSum_LT."Plan Qty. Purchase" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan Menge WE (Limit)" := RefCube_RT."Vgl. Menge WE (Limit)" / Sum_Array_P[10]
                 //                                      * PlanViewSum_LT."Plan Menge WE (Limit)";
                 if PlanViewSum_LT."Plan Qty. Purchase" = 0 then
@@ -810,21 +763,18 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Qty. Purchase";
                 PlanCube_RT."Plan Qty. Purchase" := RefCube_RT."Ref. Qty. Purchase" / Sum_Array_P[10] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
 
             if Sum_Array_P[12] = 0 then                   //### "Plan N EK Umsatz"
                 PlanCube_RT."Plan Cost of Sales" := PlanViewSum_LT."Plan Cost of Sales" / lines_P
             else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan EK Umsatz" := RefCube_RT."Vgl. EK Umsatz" / Sum_Array_P[12] * PlanViewSum_LT."Plan EK Umsatz";
                 if PlanViewSum_LT."Plan Cost of Sales" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Cost of Sales";
                 PlanCube_RT."Plan Cost of Sales" := RefCube_RT."Ref. Cost of Sales" / Sum_Array_P[12] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
             end;
 
             //### "Plan EK WE (Limit)" (EK-Limite 1 bis 5 werden wie EK-Limit verteilt !)
@@ -838,7 +788,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 PlanCube_RT."Plan Purch. Limit 4" := PlanViewSum_LT."Plan Purch. Limit 4" / lines_P;
                 PlanCube_RT."Plan Purch. Limit 5" := PlanViewSum_LT."Plan Purch. Limit 5" / lines_P;
             end else begin
-                //### BEDAV LINK 120502...
                 //PlanCube_RT."Plan EK WE (Limit)" := RefCube_RT."Vgl. EK WE (Limit)" / Sum_Array_P[13]
                 //                                      * PlanViewSum_LT."Plan EK WE (Limit)";
                 if PlanViewSum_LT."Plan Cost Am. Purchase" = 0 then
@@ -846,7 +795,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purchase";
                 PlanCube_RT."Plan Cost Am. Purchase" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
-                //### ...BEDAV LINK 120502
 
 
                 //### EK-Limite 1-5:
@@ -880,9 +828,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     DefaultValue_L := PlanViewSum_LT."Plan Purch. Limit 5";
                 PlanCube_RT."Plan Purch. Limit 5" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
             end;
-
-
-            //### BEDAV ASH 150722 : in EB-Felder die Bestandsdifferenzen eintragen:
             PlanCube_RT."Plan Sales Closing Inv." := PlanCube_RT."Plan Sales Am. Purchase" -
                                                      PlanCube_RT."Plan Sales Amount" -
                                                      PlanCube_RT."Plan Sal. Am. Discount" -
@@ -893,8 +838,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
             PlanCube_RT."Plan Qty. Closing Inv." := PlanCube_RT."Plan Qty. Purchase" -
                                                     PlanCube_RT."Plan Qty. Sale";
-
-            //### ...BEDAV ASH 150722
 
             PlanCube_RT."Time-Stamp" := datetime_P;
             PlanCube_RT.Modify();
@@ -993,8 +936,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK Freies Limit"));
         FR_G.CalcField();
         Sum_Array_R[18] := FR_G.Value();    // Freies Limit
-
-        //### BEDAV ASH 130123...
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK Limit 1"));
         FR_G.CalcField();
         Sum_Array_R[21] := FR_G.Value();
@@ -1014,7 +955,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK Limit 5"));
         FR_G.CalcField();
         Sum_Array_R[25] := FR_G.Value();
-        //### ...BEDAV ASH 130123
     end;
 
     /// <summary>
@@ -1031,7 +971,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         Filtertext2_L: Text[1024];
         Filtertext_L: Text[1024];
     begin
-        //### BEDAV LINK 120502_2...
 
         Filtertext_L := Filtertext_G;
         Filtertext_L := PlanStat_LT.FieldCaption(Fixed) + '=FILTER(' + Format(1) + ')' + ',' + Filtertext_L;
@@ -1108,11 +1047,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK WE (Limit)"));
         FR_G.CalcField();
         SumArray_R[13] := FR_G.Value();
-
-        //### ...BEDAV LINK 120502_2
-
-
-        //### BEDAV ASH 130123...
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK Limit 1"));
         FR_G.CalcField();
         SumArray_R[21] := FR_G.Value();
@@ -1132,7 +1066,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK Limit 5"));
         FR_G.CalcField();
         SumArray_R[25] := FR_G.Value();
-        //### ...BEDAV ASH 130123
     end;
 
     /// <summary>
@@ -1423,9 +1356,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         else
             PlanCube_RT."Plan Cost Am. Purchase" := PlanCube_RT."Plan Cost Am. Purchase" / Sum_Array_P[13]
                                                   * PlanViewSum_LT."Plan Cost Am. Purchase";
-
-
-        //### BEDAV ASH 150722 : in EB-Felder die Bestandsdifferenzen eintragen:
         PlanCube_RT."Plan Sales Closing Inv." := PlanCube_RT."Plan Sales Am. Purchase" -
                                                  PlanCube_RT."Plan Sales Amount" -
                                                  PlanCube_RT."Plan Sal. Am. Discount" -
@@ -1436,8 +1366,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         PlanCube_RT."Plan Qty. Closing Inv." := PlanCube_RT."Plan Qty. Purchase" -
                                                 PlanCube_RT."Plan Qty. Sale";
-
-        //### ...BEDAV ASH 150722
 
 
 
@@ -1535,7 +1463,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
 #pragma warning disable AL0432
-        //### BEDAV LINK 120502_2...
 
         //### Ist-Zeilen bei Einkaufsplanungen nicht neu berechnen:
         if PlanDoc_LT.Get(PlanCube_RT."Planning Document No.") and
@@ -1733,8 +1660,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         PlanCube_RT."Time-Stamp" := datetime_P;
         PlanCube_RT.Modify();
-
-        //### ...BEDAV LINK 120502_2
 #pragma warning restore AL0432
     end;
 
@@ -1746,7 +1671,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
     var
         PlanView_LT: Record "BET FN Planning View";
     begin
-        //### BEDAV ASH 160307...
 
         //### oberste Zeile (Gesamt, ohne Monate) verteilen:
         PlanView_LT.Reset();
@@ -1755,7 +1679,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanView_LT.SetRange(Date, 0D);
 
         CalcTopDown(PlanView_LT);
-        //### ...BEDAV ASH 160307
     end;
 }
 

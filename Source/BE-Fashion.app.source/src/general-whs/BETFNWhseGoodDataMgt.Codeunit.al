@@ -10,7 +10,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
-        // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -44,7 +43,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                 if CodeBuffer_L = '' then
                     CodeBuffer_L := Location_LT.Code
                 else
-                    CodeBuffer_L := CopyStr(CodeBuffer_L + '|' + Location_LT.Code, 1,100);
+                    CodeBuffer_L := CopyStr(CodeBuffer_L + '|' + Location_LT.Code, 1, 100);
             until Location_LT.Next() = 0;
         exit(CodeBuffer_L);
     end;
@@ -500,7 +499,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna THK 07.05.20
         if ItemJournalLine_PT."Bin Code" <> '' then
             if Location_LT.Get(WarehouseJournalLine_PT."Location Code") and Location_LT."Directed Put-away and Pick" then
                 if ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Positive Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."To Bin Code")) or

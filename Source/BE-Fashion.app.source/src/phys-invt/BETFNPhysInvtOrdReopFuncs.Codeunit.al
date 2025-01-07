@@ -10,7 +10,6 @@ codeunit 5138698 "BET FN Phys Invt OrdReop Funcs"
     var
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
     begin
-        // beterna SKe 19.07.2019
         // Inventurterminverwaltung aktualisieren
         if PhysInvtOrderHeader_PT."BET FN Crtd By Phys Invt Mgt" then begin
             PhysInventoryManagement_LT.Reset();

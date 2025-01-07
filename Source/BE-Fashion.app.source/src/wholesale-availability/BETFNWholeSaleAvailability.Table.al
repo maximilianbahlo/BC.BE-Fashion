@@ -4,9 +4,6 @@
 /// </summary>
 table 5079306 "BET FN Whole Sale Availability"
 {
-    // BEDAV   LT  20.04.15 Field "Item Description" von 30 auf 50 Zeichen
-    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna ROP 12.06.18 - #1141, Field 230..234 --> 330..334, Field 220..239
 
     Caption = 'Whole Sale Availability';
     DataCaptionFields = "Item No.";

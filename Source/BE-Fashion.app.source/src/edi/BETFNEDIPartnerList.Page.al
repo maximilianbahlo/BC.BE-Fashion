@@ -4,8 +4,6 @@
 /// </summary>
 page 5407750 "BET FN EDI Partner List"
 {
-    // BEDAV BL 10.03.2016 : Aktionen für Umschlüsselungen
-    // BEDAV BL 05.04.2016 : Aktion "Auftragsarten (IN ORDERS)"
 
     ApplicationArea = All;
     UsageCategory = Lists;

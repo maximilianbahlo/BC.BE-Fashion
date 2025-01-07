@@ -7,30 +7,13 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
     // Fashion NOS (Feld 5079250 umbenannt)
     // Fashion WHS
     // 
-    // BEDAV USC 14.11.14 nur bei stellplatzgeführten Lagerorten muss keine Prüfung auf "Transfer-from Location" <> "Transfer-to Location" erfolgen
-    // BEDAV SF 20.03.15 new fkt GetLastScannInformation
-    // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe aus Fashion Setup
-    // BEDAV SF 27.04.15 new fkt GetCompletlyInventory, GetAvailableQuantityWithItemFilter,InsertTransferLineFromItemNo2
-    // BEDAV SF 28.04.15 Anp. 27.04.15
-    // BEDAV TK 02.09.2015 Ticket 254
-    // BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
-    // FN BEDAV TJ 08.02.17 new field 5232668
     // 
     // BE.Terna FN FL 20.03.17 Feld 5232650 gelöscht und zugehörige Fkt. / Programmierungen auf FN Standard Feld 5407541f verschoben
-    // beterna DAN 28.09.17 #1011 Anpassung Identnummern in GetLastScanInformation_FN
-    // BEterna TK #1143 28.05.18 BEGIN end ergänzt
-    // beterna CLI 12.11.2018 #1238 Filter auf Typ Lagerbestand in Fkt. GetCompletlyInventory_FN ergänzt
-    // beterna CLI 24.07.2019 Neues Feld 5407544 Post as Sales.
-    // beterna CLI 02.08.19 Code-Isolierung: Funktionsaufrufe angepasst
-    // beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen in COD5079405 "Transfer Header Functions" ausgelagert:
     //                                                   - GetLastScannInformation_FN
     //                                                   - GetCompletlyInventory_FN
     //                                                   - GetAvailableQuantityWithItemFilter_FN
     //                                                   - InsertTransferLineFromItemNo2_FN
     //                                       - FN-Funktion "PrintRecords_FN" aufgrund Nichtverwendung gelöscht
-    // beterna KWE 19.08.2019 - "UpdateTransLines" FN-Code in COD5079405 ausgelagert
-    // beterna KWE 06.09.2019 - "DeleteOneTransferOrder" FN-Code entfernt
-    // beterna KWE 28.01.2020 - "OnBeforeShouldDeleteOneTransferOrder" angelegt
 
     fields
     {

@@ -9,26 +9,15 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     //                   UTF-8 Files ergänzt
     //                   ArchiveFile
     //                   Commit nach Dateitransaktion
-    // BEDAV BL 07.04.2016 CheckFunktionen angepasst (Fehlerausgabe über EDI Error Codes Assigned, div. Feldprüfungen angepasst)
     //                   BatchProcess/BatchCheck
-    // BEDAV BL 11.04.2016 CheckAvailability, prüfen pro Zeile, ob die Bestellmenge vorhanden ist
-    // BEDAV CZ 21.04.16 Stapelverarbeitung für NAS --> s.d. alle noch nicht verarbeiteten IN ORDERS-Belege einmal am Tag verarbeitet werden würden
-    // BEDAV BL 29.04.2016 Fehlertexte bearbeitet
-    // BEDAV BL 13.07.2016 : SetHideValidationDialog in CreateSalesHeader ergänzt
-    // BEDAV BL 22.07.2016 : Testfield auf Stornogrund bei Auftragserstellung
-    // BEDAV BL 04.08.2016 : Verfügbarkeitsprüfung nur, wenn kein Fehler aufgetreten ist in den vorhergehenden Prüfungen
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // BEDAV BL 02.01.2017 : Import über TempFileName statt FileName (#792)
     //                       Korrekte Tabellen-ID in Fehlertabelle nutzen (#796)
-    // BEDAV BL 31.01.2017 : Prüfung der Warenempfänger-Felder,wenn GLN Warenempfänger leer (#831)
-    // beterna BL 10.03.2017 : Prüfung Umlagerungslagerort korrigieren (#910)
 
 
     trigger OnRun()
     var
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
     begin
-        BatchProcessInORDERS(INORDERSHeader_LT, true);   // BEDAV CZ 21.04.16
+        BatchProcessInORDERS(INORDERSHeader_LT, true);
     end;
 
     var
@@ -83,21 +72,16 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
                 Clear(DialogMgt_L);
                 DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileLbl);
             end;
-            // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
-
-                // BEDAV CZ 14.03.16...
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
-                // ...BEDAV CZ 14.03.16
 
                 RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
@@ -199,7 +183,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             INORDERSLine_LT."Packing Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Packing Type"));
                             INORDERSLine_LT."Stock No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Stock No."));
                             INORDERSLine_LT."GLN Branch" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."GLN Branch"));
-                            INORDERSLine_LT."Origin EAN" := INORDERSLine_LT.EAN; //BEDAV BL 06.05.2016
+                            INORDERSLine_LT."Origin EAN" := INORDERSLine_LT.EAN;
                             INORDERSLine_LT.Insert();
                         end;
                     ConstKeySum_L:
@@ -214,18 +198,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
                     end;
                 end;
-                // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
                     DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
-            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
-
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
 
@@ -234,7 +213,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIMgt_LC.ArchiveFile(FileName_P);
 
         TempINORDERSHeader_LTT.Reset(); // process all read messages here, not just the last one
-        BatchProcessInORDERS(TempINORDERSHeader_LTT, true); // BEDAV BL 07.04.2016
+        BatchProcessInORDERS(TempINORDERSHeader_LTT, true);
     end;
 
     procedure BatchCheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header")
@@ -412,7 +391,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //GLN Warenempfänger
         GetPArticipantConsigneeGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Parameter_L, CodeBuffer_L);
-        //...BEDAV BL 31.01.2017
 
         //Auftragsart - über EDIPartner --> EDI Partner IN ORDER Order Types
         //1. EDI Partner finden, Fehler wenn keiner gefunden, Test ob EDI Partner geblockt ist
@@ -461,15 +439,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //Wenn Umlagerungsdebitor dann muss auf Customer der Lagerort hinterlegt sein
-        // beterna BL 10.05.2017 ...
         //statt: if INORDERSHeader_PT."Transfer Customer" and (not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) or (Customer_LT."Transfer Cust. Location Code" = '') then begin
         if INORDERSHeader_PT."Transfer Customer" then
             if not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.") or (Customer_LT."BET FN Transfer Cust Loc Code" = '') then begin
-                // ... beterna BL 10.05.2017
                 INORDERSHeader_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(EmptyOrNotFoundErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.TableCaption(), Customer_LT."No.");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Currency Code"));
-            end; //beterna BL 10.05.2017
+            end;
 
         INORDERSHeader_PT.Modify();
         exit(not INORDERSHeader_PT."Has Error");
@@ -596,12 +572,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         AvailabilityCannotBeCheckedIsEmptyErr: Label 'Availability cannot be checked. %1 is empty or could not be found.', Comment = '%1';
         ErrorText_L: Text;
     begin
-        // BEDAV BL 06.05.2016 ...
         if INORDERSLine_PT."Ignore Line" then
             exit(true);
-        // ... BEDAV BL 06.05.2016
-
-        //BEDAV BL 11.04.2016
         ErrorText_L := '';
         EDIErrorCodesSetup_LT.Get();
 
@@ -627,8 +599,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN Orders Line", INORDERSHeader_PT."No.", INORDERSLine_PT."Line No.", EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, INORDERSHeader_PT.FieldCaption("Order Type (variable)"));
             end;
 
-            if not HasAtLeastOneError_L then begin //BEDAV BL 04.08.2016
-                                                   //Mengen füllen, wenn berechnet
+            if not HasAtLeastOneError_L then begin
+                //Mengen füllen, wenn berechnet
                 AvailableQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT, INORDERSLine_PT."Delivery Date (internal)", FashionSetup_LT."Central Warehouse Whole Sale");
                 if AvailableQty_L >= INORDERSLine_PT."Order Quantity (internal)" then
                     INORDERSLine_PT."Available Quantity" := INORDERSLine_PT."Order Quantity (internal)"
@@ -638,7 +610,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                         INORDERSLine_PT."Not Available Quantity" := INORDERSLine_PT."Order Quantity (internal)" - INORDERSLine_PT."Available Quantity";
                     end else
                         INORDERSLine_PT."Not Available Quantity" := INORDERSLine_PT."Order Quantity (internal)";
-            end; //BEDAV BL 04.08.2016
+            end;
         end;
 
         INORDERSLine_PT."Has Error" := INORDERSLine_PT."Has Error" or HasAtLeastOneError_L;
@@ -805,7 +777,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesHeader_PT."No." := '';
         SalesHeader_PT.Insert(true);
 
-        SalesHeader_PT.SetHideValidationDialog(true); //BEDAV BL 13.07.2016
+        SalesHeader_PT.SetHideValidationDialog(true);
 
         SalesHeader_PT.Validate("Sell-to Customer No.", INORDERSHeader_PT."Sell-to Customer No.");
         if not (INORDERSHeader_PT."Bill-to Customer No." in ['', INORDERSHeader_PT."Sell-to Customer No."]) then
@@ -819,10 +791,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if INORDERSHeader_PT."Ship-to Code" <> '' then
             SalesHeader_PT.Validate("Ship-to Code", INORDERSHeader_PT."Ship-to Code")
         else begin
-            //BEDAV SCH BL 31.01.2017... wg. Standardlieferanschrift am Debitor
             if SalesHeader_PT."Ship-to Code" <> '' then
                 SalesHeader_PT.Validate("Ship-to Code", '');
-            //...BEDAV SCH BL 31.01.2017
             SalesHeader_PT."Ship-to Name" := CopyStr(INORDERSHeader_PT."Consignee Name", 1, MaxStrLen(SalesHeader_PT."Ship-to Name"));
             SalesHeader_PT."Ship-to Address" := CopyStr(INORDERSHeader_PT."Consignee Address", 1, MaxStrLen(SalesHeader_PT."Ship-to Address"));
             SalesHeader_PT."Ship-to City" := CopyStr(INORDERSHeader_PT."Consignee City", 1, MaxStrLen(SalesHeader_PT."Ship-to City"));
@@ -862,7 +832,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesLine_LT."Document No." := SalesHeader_PT."No.";
         SalesLine_LT."Line No." := NextLineNo_P;
         NextLineNo_P += 10000;
-        SalesLine_LT.SetHideValidationDialog(true); //BEDAV BL 13.07.2016
+        SalesLine_LT.SetHideValidationDialog(true);
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
         OnBeforeValidateSalesLineQtyINORDERS(SalesLine_LT, INORDERSLine_PT, INORDERSHeader_PT);
@@ -910,7 +880,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Customer"));
         end else begin
             Customer.Get(INORDERSHeader_PT."Sell-to Customer No.");
-            if not EDIMgt_LC.CheckCustomerForOrderImport(Customer, false, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
+            if not EDIMgt_LC.CheckCustomerForOrderImport(Customer, false, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then
                 INORDERSHeader_PT."Has Error" := true;
         end;
     end;
@@ -937,7 +907,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
             end else begin
                 Customer.Get(INORDERSHeader_PT."Bill-to Customer No.");
-                if not EDIMgt_LC.CheckCustomerForOrderImport(Customer, true, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
+                if not EDIMgt_LC.CheckCustomerForOrderImport(Customer, true, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then
                     INORDERSHeader_PT."Has Error" := true;
             end;
     end;
@@ -967,7 +937,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader.FieldCaption("GLN Consignee"));
             end;
         end else begin
-            //BEDAV BL 31.01.2017...
             if INORDERSHeader."Consignee Name" = '' then begin
                 INORDERSHeader."Has Error" := true;
                 ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader.FieldCaption("Consignee Name"), INORDERSHeader.FieldCaption("GLN Consignee"));
@@ -998,7 +967,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     procedure SetIgnoreLine(var InOrdersLine_PT: Record "BET FN IN Orders Line"; SetIgnore_P: Boolean)
     begin
-        //BEDAV BL 06.05.2016 (HB AxS 01.04.14)
         if InOrdersLine_PT.FindSet(true) then
             repeat
                 InOrdersLine_PT.TestField("Document created", false);
@@ -1011,7 +979,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        //BEDAV BL 06.05.2016 (HB AxS 01.04.14)
         InOrdersLine_PT.TestField("Document created", false);
         InOrdersLine_PT.TestField("Ignore Line", false);
 

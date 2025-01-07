@@ -15,9 +15,7 @@ codeunit 5232551 "BET FN Purchase Inv Hdr Funcs"
     var
         FashionConsigInvEntry_LT: Record "BET FN Consignment Invoice Ent";
     begin
-        // beterna KWE 15.08.2019
         // Übernommen aus TAB122 OnDelete().
-        // beterna USC 04.05.2017 (#901)
         if PurchInvHeader_PT."BET FN Purchase Type" = PurchInvHeader_PT."BET FN Purchase Type"::"Consigned Goods" then begin
             FashionConsigInvEntry_LT.Reset();
             FashionConsigInvEntry_LT.SetRange("Document Type", FashionConsigInvEntry_LT."Document Type"::Invoice);

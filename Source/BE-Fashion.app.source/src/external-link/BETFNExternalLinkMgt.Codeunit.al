@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5407859 "BET FN External Link Mgt"
 {
-    // beterna GVO 09.11.2018 - Anlage Objekt
 
 
     trigger OnRun()

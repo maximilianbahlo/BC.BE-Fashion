@@ -51,7 +51,6 @@ pageextension 5407893 "BET FN Sales Comment Sheet Ext" extends "Sales Comment Sh
 
     trigger OnOpenPage()
     begin
-        // beterna KWE 02.12.19 OnInit() Trigger not available
         ControlVisible_G := true;
     end;
 

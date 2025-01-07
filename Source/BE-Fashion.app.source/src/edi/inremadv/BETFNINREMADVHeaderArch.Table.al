@@ -4,11 +4,6 @@
 /// </summary>
 table 5232534 "BET FN IN REMADV Header Arch"
 {
-    // BEDAV FLB 29.03.11 Objekt angelegt
-    // BEDAV USC 27.05.13 in NAV 2013 eingebaut
-    // BEDAV FL 09.02.17 - Delete Trigger
-    // beterna BL 16.03.2017 : OnDelete (#891)
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN REMADV Header Archive';
     DrillDownPageId = "BET FN IN REMADV Archive List";
@@ -209,14 +204,12 @@ table 5232534 "BET FN IN REMADV Header Arch"
         INREMADVLineArchive_LT: Record "BET FN IN REMADV Line Archive";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV FL 09.02.17...
         INREMADVLineArchive_LT.Reset();
         INREMADVLineArchive_LT.SetRange("Document No.", "No.");
         INREMADVLineArchive_LT.SetRange("Version No.", "Version No.");
         if not INREMADVLineArchive_LT.IsEmpty() then
             INREMADVLineArchive_LT.DeleteAll(true);
-        // ...BEDAV OL FL 09.02.17
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN REMADV Header", "No.", 0); //beterna BL 16.03.2017
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN REMADV Header", "No.", 0);
     end;
 }

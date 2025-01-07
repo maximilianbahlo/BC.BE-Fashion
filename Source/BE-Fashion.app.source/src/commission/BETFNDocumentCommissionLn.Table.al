@@ -4,9 +4,6 @@
 /// </summary>
 table 5079336 "BET FN Document Commission Ln"
 {
-    // BEDAV USC 04.07.13 neuer clustered Key
-    // BEDAV SF 20.03.15 new field 20
-    // BEDAV SF 04.05.15 new fields 120..122
 
     Caption = 'Document Commission Line';
     DrillDownPageId = "BET FN Document Commission Lns";

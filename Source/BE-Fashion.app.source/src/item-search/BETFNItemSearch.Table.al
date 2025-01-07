@@ -4,8 +4,6 @@
 /// </summary>
 table 5407520 "BET FN Item Search"
 {
-    // BEDAV USC 17.07.14
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Item Search';
     DataClassification = CustomerContent;

@@ -4,8 +4,6 @@
 /// </summary>
 table 5079243 "BET FN Posted Gratification Ln"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
-    // beterna CLI 31.07.19 Code-Isolierung: TableRelation in Feld 25 "Voucher No." gelöscht (TableRelation auf Tabelle "Voucher" -> POS-Tabelle "Voucher" wurde gelöscht)
 
     Caption = 'Posted Gratification Line';
     DataCaptionFields = "Document No.";

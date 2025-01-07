@@ -4,7 +4,6 @@
 /// </summary>
 page 5079435 "BET FN Distribution Entry List"
 {
-    // BEDAV DAN #786 23.12.16 erstellt
 
     ApplicationArea = All;
     UsageCategory = Lists;

@@ -59,7 +59,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         // [quality-check] [advice]
         CheckQty2Quality(WarehouseReceiptHeader);
 
-        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then  // BEDAV TK 09.07.2015 Ticket 469
+        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then
             WarehouseReceiptHeader.TestField("Vendor Shipment No.");
 
         if CreateInvoice then
@@ -124,7 +124,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
         // [quality-check] Umlagerung QS für Bestellungen und Avise
         Transfer2Quality(PostedWhseRcptHeader."No.");
-        CreateQSDocument(PostedWhseRcptHeader."No.");//BEDAV SF 27.05.16
+        CreateQSDocument(PostedWhseRcptHeader."No.");
 
         // [intercompany]
         if WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then begin
@@ -419,7 +419,6 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         ItemTrackingManagement: Codeunit "Item Tracking Management";
         NextLineNo: Integer;
     begin
-        // beterna SKe 14.06.2019
         // Nachgelagerte Whse Buchung: Buffer füllen für WA-Buchung. Aufruf erfolgt in Purch-Post
         // Analog "Whse.-Post Receipt" PostWhseJnlLine()
         if IsHandled then
@@ -528,7 +527,6 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         ItemTrackingManagement: Codeunit "Item Tracking Management";
         WMSManagement: Codeunit "WMS Management";
     begin
-        // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertTempWhseJnlLine()
         WarehouseJournalLine.Init();
         WarehouseJournalLine."Entry Type" := WarehouseJournalLine."Entry Type"::"Positive Adjmt.";

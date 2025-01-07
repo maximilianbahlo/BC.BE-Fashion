@@ -1638,13 +1638,11 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure SetCreatedFromParameter(SourceParameter_P: Integer)
     begin
-        // BEDAV CZ 12.02.16
         SourceParameter_G := SourceParameter_P;
     end;
 
     procedure SetReductionDate(ReductionDate_P: Date)
     begin
-        // BEDAV CZ 12.02.16
         ReductionDate_G := ReductionDate_P;
     end;
 
@@ -1652,7 +1650,6 @@ codeunit 5079252 "BET FN Price Mgt"
     var
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
     begin
-        // BEDAV CZ 12.02.16
         BETFNPriceMgtLine.Reset();
         BETFNPriceMgtLine.SetRange("Document No.", PriceManagement_PT."No.");
         if BETFNPriceMgtLine.FindLast() then

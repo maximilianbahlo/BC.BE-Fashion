@@ -669,7 +669,7 @@ page 5232687 "BET FN Item View Matrix"
                                 end;
 
                                 if CreateReduction then begin
-                                    TempBETFNInSeasonCtrlgMtx2.SetFilter("Price Group Filter", BETFNInSeasonCtrlgMtxGlobal."Price Group Filter");  // beterna FD 04.09.18
+                                    TempBETFNInSeasonCtrlgMtx2.SetFilter("Price Group Filter", BETFNInSeasonCtrlgMtxGlobal."Price Group Filter");
                                     BETFNInSeasonCtrlgMgt.CallCreateReduction(TempBETFNInSeasonCtrlgMtx2, BETFNInSeasonCtrlgMtxGlobal."Compression Type", true);
                                 end else
                                     if UpdateReduction then begin

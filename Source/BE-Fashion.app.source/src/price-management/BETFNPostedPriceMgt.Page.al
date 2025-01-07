@@ -4,10 +4,6 @@
 /// </summary>
 page 5232622 "BET FN Posted Price Mgt"
 {
-    // BEDAV CZ Mai 2013 komplett überarbeitet
-    // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
-    // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    // BETERNA PhK 16.03.18 Action Errichte Druckauftrag
 
     Caption = 'Posted Price Management';
     DeleteAllowed = false;

@@ -6,10 +6,6 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
 {
     // [edi],[intercompany],[commission]
     // 
-    // BEDAV SF 18.02.16 new field 5407541
-    // BEDAV SF 19.02.16 new field 5079235
-    // BEDAV CZ 24.05.16 EDI Felder 5079440..5079445 gelöscht
-    // beterna KWE 10.12.2019 - OnDelete um IsDocumentDeletionAllowed erweitert
 
     fields
     {

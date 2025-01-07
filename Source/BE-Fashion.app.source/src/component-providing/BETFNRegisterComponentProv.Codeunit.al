@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5407732 "BET FN Register Component Prov"
 {
-    // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
-    // beterna MTH 09.10.18 Anp. UpdateComponentLines Rechnen mit Basismengen
 
     TableNo = "BET FN Component Providing Hdr";
 
@@ -199,7 +197,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         if IsHandled then
             exit;
 
-        QuantityRest_L := ComponentProvidingLine_PT."Quantity to Provide (Base)";   // beterna MTH 09.10.18
+        QuantityRest_L := ComponentProvidingLine_PT."Quantity to Provide (Base)";
 
         CompProvidingDetailLine_LT.Reset();
         CompProvidingDetailLine_LT.SetRange("Document No.", ComponentProvidingLine_PT."Document No.");
@@ -212,8 +210,6 @@ codeunit 5407732 "BET FN Register Component Prov"
                                               CompProvidingDetailLine_LT."Purch. Comp. Line No.");
                 PurchaseComponentLine_LT.TestField("Item No.", ComponentProvidingLine_PT."Item No.");
                 PurchaseComponentLine_LT.TestField("Variant Code", ComponentProvidingLine_PT."Variant Code");
-
-                // beterna MTH 09.10.18 mit Basismengen rechnen
                 if (ComponentProvidingLine_PT."Quantity to Provide (Base)" <> 0) or (QuantityRest_L > 0) then
                     if PurchaseComponentLine_LT."Outstanding Quantity (Base)" >= QuantityRest_L then begin
                         PurchaseComponentLine_LT.Validate("Quantity Provided", PurchaseComponentLine_LT."Quantity Provided" + (QuantityRest_L * PurchaseComponentLine_LT."Qty. per Unit of Measure"));
@@ -274,7 +270,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN Component Providing Hdr");
         TransferHeader_LT.SetRange("BET FN Source No", ComponentProvidingHeader_PT."No.");
         if TransferHeader_LT.FindSet(true) then
-            repeat // beterna CLI 21.02.19
+            repeat
                 if TransferHeader_LT.Status <> TransferHeader_LT.Status::Open then begin
                     Clear(ReleaseTransferDocument_LC);
                     ReleaseTransferDocument_LC.Reopen(TransferHeader_LT);
@@ -298,7 +294,7 @@ codeunit 5407732 "BET FN Register Component Prov"
                         WarehouseShipmentHeader_LT.Delete(true);
                     until WarehouseShipmentHeader_LT.Next() = 0;
                 TransferHeader_LT.Delete(true);
-            until TransferHeader_LT.Next() = 0;  // beterna CLI 21.02.19
+            until TransferHeader_LT.Next() = 0;
 
         //### bereitgestellte Menge löschen:
         CompProvidingDetailLine_LT.Reset();

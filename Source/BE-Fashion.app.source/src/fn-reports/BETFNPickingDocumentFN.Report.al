@@ -4,16 +4,7 @@
 /// </summary>
 report 5079409 "BET FN Picking Document FN"
 {
-    // FN TB 23.06.14 Bericht erstellt
-    // FN TB 16.07.14 Artikelbild eingebaut
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neue Fkt. SetPrinted
-    // BEDAV   BSF 18.12.2014 - Kommissionierhinweise aus VK-Auftrag drucken
-    // BEDAV   SF 20.05.16 Barcode + EAN aus ADDIN generieren
     // 
-    // BEDAV   HW 12.09.16 "Warehouse Shipment Header" - OnAfterGetRecord +CustAddr_G , +Picture auskommentiert
-    // beterna ROP 14.06.18 #1141, Anp. Warehouse Shipment Header - OnAfterGetRecord()
-    // beterna CLI 05.03.19 Code-Isolierung: Variable FormatAddress_LC in Trigger "Warehouse Shipment Header - OnAfterGetRecord" angepasst (COD365 -> COD5079419)
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -103,7 +94,7 @@ report 5079409 "BET FN Picking Document FN"
 
                 trigger OnPreDataItem()
                 begin
-                    GetWarehouseCommentLines_Header("Warehouse Shipment Header"); // ... BEDAV BSF 18.12.2014 ...
+                    GetWarehouseCommentLines_Header("Warehouse Shipment Header");
                     SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
                 end;
             }
@@ -173,7 +164,7 @@ report 5079409 "BET FN Picking Document FN"
 
                     trigger OnPreDataItem()
                     begin
-                        GetWarehouseCommentLines_Line("Warehouse Shipment Line"); // ... BEDAV BSF 18.12.2014 ...
+                        GetWarehouseCommentLines_Line("Warehouse Shipment Line");
                         SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
                     end;
                 }
@@ -205,15 +196,12 @@ report 5079409 "BET FN Picking Document FN"
                             EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
                         end;
                     end;
-
-                    // FN TB 12.08.14 ...
                     Clear(TempBlob_GC);
                     Item_GT.Get("Item No.");
                     if PrintItemPicture_G then begin
                         RecRef_LTR.GetTable(Item_GT);
                         if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then;
                     end;
-                    // ... FN TB 12.08.14
                 end;
 
                 trigger OnPreDataItem()
@@ -533,7 +521,7 @@ report 5079409 "BET FN Picking Document FN"
                         var
                             SizeLbl: Label 'Size';
                         begin
-                            GetWarehouseCommentLines_Line(WarehouseShipmentLine_GT);  // ... BEDAV BSF 18.12.2014 ...
+                            GetWarehouseCommentLines_Line(WarehouseShipmentLine_GT);
                             SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
                             SizeFromComment_G := CopyStr(StrSubstNo('%1 %2', SizeLbl, WarehouseShipmentLine_GT."BET FN Size"), 1, MaxStrLen(SizeFromComment_G));
                         end;
@@ -570,13 +558,11 @@ report 5079409 "BET FN Picking Document FN"
                     TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, '');
 
                     PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                     if not UnitofMeasure_GT.Get(TempPrintMatrixContainer_GTT."Unit of Measure") then
                         Clear(UnitofMeasure_GT);
-
-                    // FN TB 12.08.14 ...
                     Item_GT.Get(TempPrintMatrixContainer_GTT."No.");
                     Clear(TempBlob_GC);
                     TempTenantMedia_GTT.Reset();
@@ -589,7 +575,6 @@ report 5079409 "BET FN Picking Document FN"
                             CopyStream(OutStream_L, InStream_L);
                         end;
                     end;
-                    // ... FN TB 12.08.14
 
                 end;
 
@@ -610,7 +595,7 @@ report 5079409 "BET FN Picking Document FN"
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
             begin
-                FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
+                FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);
 
                 if not ShipmentMethod_GT.Get("Shipment Method Code") then
                     Clear(ShipmentMethod_GT);
@@ -636,7 +621,7 @@ report 5079409 "BET FN Picking Document FN"
                                                                               , TempPrintMatrixContainer_GTT
                                                                               , TempPrintMatrixContainerEntry_GTT
                                                                               , PrintAllSizes_G
-                                                                              , CompressSizes_G //FN ROP 14.06.18...
+                                                                              , CompressSizes_G
                                                                               );
                 end;
             end;
@@ -673,7 +658,7 @@ report 5079409 "BET FN Picking Document FN"
                         begin
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
-                                CompressSizes_G := false;//FN ROP 22.06.18
+                                CompressSizes_G := false;
                             end;
                         end;
                     }
@@ -686,10 +671,8 @@ report 5079409 "BET FN Picking Document FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 22.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 22.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -701,10 +684,8 @@ report 5079409 "BET FN Picking Document FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
@@ -748,8 +729,6 @@ report 5079409 "BET FN Picking Document FN"
 
     trigger OnPreReport()
     begin
-        //BEDAV HW 12.09.16 if PrintItemPicture_G then
-        //BEDAV HW 12.09.16   Item_GT.SetAutoCalcFields(Picture);
     end;
 
     var
@@ -800,7 +779,6 @@ report 5079409 "BET FN Picking Document FN"
         LineNo_L: Integer;
         SalesDocTypeFilter_L: Integer;
     begin
-        // BEDAV BSF 18.12.2014 ...
         TempWhseCommentLine_GTT.Reset();
         TempWhseCommentLine_GTT.DeleteAll();
         WarehouseCommentLine_LT.SetCurrentKey("Table Name", Type, "No.", "Line No.");
@@ -866,7 +844,6 @@ report 5079409 "BET FN Picking Document FN"
                 end;
             until WhseShipmentLine_LT.Next() = 0;
         TempWhseCommentLine_GTT.Reset();
-        // ... BEDAV BSF 18.12.2014
     end;
 
     local procedure GetWarehouseCommentLines_Line(WhseShipmentLine_PT: Record "Warehouse Shipment Line")
@@ -875,7 +852,6 @@ report 5079409 "BET FN Picking Document FN"
         LineNo_L: Integer;
         SalesDocTypeFilter_L: Integer;
     begin
-        // BEDAV BSF 18.12.2014 ...
         TempWhseCommentLine_GTT.Reset();
         TempWhseCommentLine_GTT.DeleteAll();
         case WhseShipmentLine_PT."Source Type" of
@@ -919,7 +895,6 @@ report 5079409 "BET FN Picking Document FN"
         // hier ggf. weitere Herkunftsbelegarten einbauen
         end;
         TempWhseCommentLine_GTT.Reset();
-        // ... BEDAV BSF 18.12.2014
     end;
 
 }

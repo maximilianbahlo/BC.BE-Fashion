@@ -14,7 +14,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         PurchPost: Codeunit "Purch.-Post";
     begin
-        // beterna CLI 13.05.19
         // Buchung CU 90 ohne COMMIT.
         // is done automatically by event subscriber of C90, no suppress commit here        
         PurchPost.Run(PurchaseHeader);
@@ -39,7 +38,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 06.05.2019
         // ausgelagert aus COD90
         // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
         //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
@@ -61,7 +59,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         PurchaseLine_LT: Record "Purchase Line";
     begin
-        // beterna SKe 06.05.2019
         // ausgelagert aus COD90
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
@@ -76,7 +73,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure CheckPurchaseType(PurchaseHeader_PT: Record "Purchase Header")
     begin
-        // beterna SKe 06.05.2019
         // Prüfung Einkaufsart
         if PurchaseHeader_PT.Invoice then
             if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
@@ -94,11 +90,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchSetup_LT: Record "Purchases & Payables Setup";
         ArchiveManagement_LC: Codeunit ArchiveManagement;
     begin
-        // beterna SKe 06.05.2019
         PurchSetup_LT.Get();
         if (PurchSetup_LT."Archive Orders") or (PurchSetup_LT."Archive Return Orders") and
           (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Order, PurchaseHeader_PT."Document Type"::"Return Order"])
-        // BEDAV THK 26.03.14
         then
             ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT, false);
 
@@ -112,7 +106,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                 ININVOICHeader_LT.Modify();
 
                 ININVOICHeader_LT.Delete(true);
-                // BEDAV CZ 09.03.16
             end;
         end;
 
@@ -131,7 +124,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchaseLine_LT: Record "Purchase Line";
         NextLineNo_L: Integer;
     begin
-        // beterna SKe 07.05.2019
         // Einkaufsgutschrift bei Buchung einer Einkaufsrechnung errichten, falls "Errichte Gutschrift" am Sachkonto definiert ist
         if PurchInvHeaderNo_P <> '' then
             PurchInvHeader_LT.Get(PurchInvHeaderNo_P)
@@ -194,7 +186,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
     begin
-        // beterna SKe 07.05.2019
         // Setzt "Received Not Invoiced" bei Insert/Faktura der Einkaufslieferzeile
         // Ersetzt das Konzept über temp. Tabelle "PurchRcptHeaderTemp_GTT" Fkt. ModifyPurchRcptHeaders_FN() in CU 90
         if PurchRcptLine_PT."Qty. Rcd. Not Invoiced" > 0 then begin // Zeile nicht vollständig geliefert & fakturiert
@@ -213,7 +204,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInInsertReceiptHeader(var PurchRcptHeader_PT: Record "Purch. Rcpt. Header"; PurchaseHeader_PT: Record "Purchase Header")
     begin
-        // beterna SKe 07.05.2019
         //Fill fashion fields inInsertReceiptHeader().
         PurchRcptHeader_PT."BET FN Vendor Invoice No" := PurchaseHeader_PT."Vendor Invoice No.";
         PurchRcptHeader_PT."BET FN Received Not Invoiced" := true;
@@ -229,7 +219,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchInvLine_LT: Record "Purch. Inv. Line";
         TempPurchRcptHeaderBuffer_LTT: Record "Purch. Rcpt. Header" temporary;
     begin
-        // beterna SKe 07.05.2019
         // "Received Not Invoiced" auf Einkaufslieferung setzen
         if PurchInvHeaderNo_P <> '' then
             PurchInvHeader_LT.Get(PurchInvHeaderNo_P)
@@ -256,7 +245,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
     begin
-        // beterna SKe 07.05.2019
         // "Received Not Invoiced" auf Einkaufslieferung setzen
         PurchRcptHeader_PTT.Reset();
         if PurchRcptHeader_PTT.FindSet() then
@@ -285,7 +273,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
     begin
-        // beterna SKe 08.05.2019
         // FN Felder füllen in Purchase Inv Line
         if PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Order then begin
             PurchRcptLine_LT.Reset();
@@ -312,7 +299,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         ReturnShptLine_LT: Record "Return Shipment Line";
     begin
-        // beterna SKe 08.05.2019
         // FN Felder füllen in Purchase Cr. Memo Line
         if PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Return Order" then begin
             ReturnShptLine_LT.Reset();
@@ -339,15 +325,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
-        // beterna SKe 08.05.2019
         if PurchInvLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
             EDIExportEntry_LT.LockTable();
             if EDIExportEntry_LT.Get(PurchInvLine_PT."BET FN Source Entry No") then begin
                 EDIExportEntry_LT.Invoiced := true;
-                // beterna CLI 12.05.2020 #1254...
                 // EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchInvLine_PT."Line Amount";
                 EDIExportEntry_LT."Cost Amount (Actual)" := PurchInvLine_PT."Line Amount";
-                // ...beterna CLI 12.05.2020
                 ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
                 EDIExportEntry_LT.Modify();
             end;
@@ -363,13 +346,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInInitAssocItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; PurchaseHeader_PT: Record "Purchase Header")
     begin
-        // beterna SKe 08.05.2019
         // FN Felder füllen in Assoc. Item Jnl Line (Direktlieferung/Drop Shipment)
-        //"Product Group Code" := SalesOrderLine."Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine_PT."Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
         ItemJournalLine_PT."BET FN Item No 2" := SalesLine_PT."BET FN No 2";
         // WHS PSB
-        // BEDAV USC 03.02.14: Direktlieferung Umlagerungsauftrag...
         if SalesHeader_PT."BET FN Transfer Customer" then begin
             SalesHeader_PT.TestField("BET FN Transfer Cust Loc Code");
             ItemJournalLine_PT."Order Type" := ItemJournalLine_PT."Order Type"::Transfer;
@@ -398,7 +378,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         SalesOrderHeader_LT: Record "Sales Header";
     begin
-        // beterna SKe 08.05.2019
         // Drop Shipment/Direktlieferung für Umlagerungsdebitor
         SalesOrderHeader_LT.Get(SalesOrderLine_PT."Document Type", SalesOrderLine_PT."Document No.");
         if SalesOrderHeader_LT."BET FN Transfer Customer" then begin
@@ -416,7 +395,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchaseLine_LT: Record "Purchase Line";
         SalesOrderLine_LT: Record "Sales Line";
     begin
-        // beterna SKe 09.05.2019
         // Löschen der (Drop Shipment) Verknüpfung zur Sales Line
         PurchaseLine_LT.CopyFilters(PurchaseLine_PT);
         if PurchaseLine_LT.FindSet() then
@@ -457,7 +435,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchaseLine_LT: Record "Purchase Line";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // beterna SKe 09.05.2019
         // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
         PurchRcptLine_PT."BET FN Warehouse Receipt No" := PostedWhseRcptLine."Whse. Receipt No.";
         PurchRcptLine_PT."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
@@ -472,8 +449,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptLine_PT."BET FN Vendor Shipment No" := PurchRcptHeader."Vendor Shipment No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt No" := PostedWhseRcptLine."No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
-
-        // FN IC
         if not PurchRcptHeader."BET FN IC Drop Shipping" then begin
             PurchRcptLine_PT."BET FN Shipment No" := PostedWhseRcptLine."BET FN Shipment No";
             PurchRcptLine_PT."BET FN Shipment Line No" := PostedWhseRcptLine."BET FN Shipment Line No";
@@ -496,7 +471,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         UnitPriceLCY_L: Decimal;
     begin
-        // Fashion BEDAV SF 22.02.16
         UnitPriceLCY_L := 0;
         if PurchaseLine_PT.Quantity <> 0 then
             UnitPriceLCY_L := PurchaseLine_PT."BET FN Amount LCY" / PurchaseLine_PT.Quantity;
@@ -514,7 +488,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         UnitPriceLCY_L: Decimal;
     begin
-        // Fashion BEDAV SF 22.02.16
         UnitPriceLCY_L := 0;
         if PurchaseLine_PT.Quantity <> 0 then
             UnitPriceLCY_L := PurchaseLine_PT.Amount / PurchaseLine_PT.Quantity;
@@ -529,7 +502,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="SalesOrderHeader_PT">Record "Sales Header".</param>
     procedure FillFNFieldsInInsertSalesShptHeader(var SalesShptHeader_PT: Record "Sales Shipment Header"; SalesOrderHeader_PT: Record "Sales Header")
     begin
-        // beterna SKe 09.05.2019
         // FN Felder füllen in Sales Shipment Header InsertSalesShptHeader()
         SalesShptHeader_PT."BET FN Invoice Discount Calcu" := SalesOrderHeader_PT."Invoice Discount Calculation";
         SalesShptHeader_PT."BET FN Invoice Discount Value" := SalesOrderHeader_PT."Invoice Discount Value";
@@ -547,7 +519,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     var
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
     begin
-        // beterna SKe 09.05.2019
         // FN Felder füllen in Sales Shipment Line InsertSalesShptLine()
         if SalesShptLine_PT.Quantity <> 0 then
             SalesShptLine_PT."Item Charge Base Amount" := Round(SalesLine_PT."Line Amount" / SalesLine_PT.Quantity * SalesShptLine_PT.Quantity);
@@ -591,7 +562,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         QtyToReceive_L: Decimal;
         SourceQty_L: Decimal;
     begin
-        // beterna SKe 10.05.2019 - aus COD90
         // Überlieferte Menge aktualisieren
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then begin
             IsHandled := false;
@@ -621,13 +591,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
                         SourceQty_L := PurchaseLine_LT.Quantity - PurchaseLine_LT."BET FN Quantity To Overship";
                         QtyToReceive_L := PurchaseLine_LT."Qty. to Receive";
-
-                        // beterna CLI 09.08.19...
                         // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
                         // PurchaseHeader_PT."Whse. Allow Change Qty." := true;
                         // PurchaseHeader_PT.Modify();
                         PurchaseLineFlags_LC.SetWhseAllowOvership(true);
-                        // ...beterna CLI 09.08.19
                         PurchaseLineFlags_LC.SetSupressQuantityValidationCheck(true);
                         if Abs(PurchaseLine_LT.Quantity) - Abs(QtyToCorrect_L) <= Abs(SourceQty_L) then
                             PurchaseLine_LT.Validate(Quantity, SourceQty_L)
@@ -659,7 +626,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchLine_LT: Record "Purchase Line";
         ItemLinesExistingWithoutReturnCodeErr: Label 'Item lines existing without return reason code.';
     begin
-        // beterna SKe 10.05.2019 - aus COD90
         // Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift
         if not (PurchHeader_PT."Document Type" in [PurchHeader_PT."Document Type"::"Return Order",
                                                    PurchHeader_PT."Document Type"::"Credit Memo"])
@@ -688,7 +654,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInInsertReturnShipmentHeader(var ReturnShptHeader_PT: Record "Return Shipment Header"; PurchHeader_PT: Record "Purchase Header")
     begin
-        // beterna CLI 15.10.2018 - aus C90
         ReturnShptHeader_PT."BET FN Buying Frm IC Ptnr Code" := PurchHeader_PT."Buy-from IC Partner Code";
         ReturnShptHeader_PT."BET FN Vendor Shipment No" := PurchHeader_PT."Vendor Shipment No.";
         ReturnShptHeader_PT."BET FN Vendor Invoice No" := PurchHeader_PT."Vendor Invoice No.";
@@ -707,8 +672,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         IsHandled: Boolean;
         SkipError: Boolean;
     begin
-        // beterna CLI 17.10.2018...
-        // Fashin BEDAV FL 23.02.16...
         // Rechnungen / Gutschriften dürfen nur Artikelzeilen haben bei denen eine Lieferung wurde
         if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
             exit;
@@ -724,7 +687,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         PurchaseLine_LT.SetFilter("No.", '<>%1', '');
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
-        PurchaseLine_LT.SetRange("BET FN Is Innercompany Posting", false);  //Fashion BEDAV TJ 13.02.17 wenn Innercompanybuchung Prüfung nicht notewendig, da Rechnung und Gutschrift ohne Lieferung erzeugt werden
+        PurchaseLine_LT.SetRange("BET FN Is Innercompany Posting", false);
         case true of
             PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice:
                 PurchaseLine_LT.SetRange("Receipt No.", '');
@@ -734,12 +697,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         if not PurchaseLine_LT.IsEmpty() then begin
             PurchaseLine_LT.FindSet(false);
             repeat
-                // Fashion BEDAV DAN 17.10.16 Beachten Service Artikel
                 Item_LT.Get(PurchaseLine_LT."No.");
                 if Item_LT.Type = Item_LT.Type::Inventory then begin
-                    // ..Fashion BEDAV DAN 17.10.16
                     Location_LT.Get(PurchaseLine_LT."Location Code");
-                    // Fashion BEDAV DAN 17.10.16 Korrektur passende Felder
                     //    if ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (not Location_LT."Allow Sales Inv. with ItemShip")) OR
                     //     ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") and (not Location_LT."Allow Sales CrM. with ItemShip"))
                     if ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (not Location_LT."BET FN Allow PurchInv ItemShpt")) or
@@ -750,11 +710,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                         if not SkipError then
                             Error(ItemsWithoutShipmentNotAllowedErr, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", PurchaseLine_LT."Location Code");
                     end;
-                end;                   // Fashion BEDAV DAN 17.10.16
+                end;
             until PurchaseLine_LT.Next() = 0;
         end;
-        // ...Fashion BEDAV FL 23.02.16
-        // ...beterna CLI 17.10.2018
     end;
 
     /// <summary>
@@ -764,7 +722,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <param name="ReturnShptHeader_PT">Record "Return Shipment Header".</param>
     procedure FillFNFieldsInInsertReturnShipmentLine(var ReturnShptLine_PT: Record "Return Shipment Line"; ReturnShptHeader_PT: Record "Return Shipment Header")
     begin
-        ReturnShptLine_PT."BET FN Currency Code Normal" := ReturnShptHeader_PT."Currency Code";  // beterna USC 02.02.2018
+        ReturnShptLine_PT."BET FN Currency Code Normal" := ReturnShptHeader_PT."Currency Code";
     end;
 
     /// <summary>

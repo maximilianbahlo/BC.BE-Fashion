@@ -58,7 +58,7 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure CloseDialog()
     begin
-        if not GuiAllowed() or ((Count_G = 0) and not MultiLineDialog_G) then //BEDAV AxS 07.11.11 MultiLineDialog_G
+        if not GuiAllowed() or ((Count_G = 0) and not MultiLineDialog_G) then
             exit;
 
         Window_G.Close();
@@ -71,7 +71,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
         PlaceHolderText_L: Text[100];
         DialogText_L: Text;
     begin
-        //BEDAV AxS 07.11.11
         if not GuiAllowed() then
             exit;
 
@@ -104,7 +103,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure UpdateDialogMultiLine(NoOfLine_P: Integer; Period_P: Integer)
     begin
-        //BEDAV AxS 07.11.11
         if not GuiAllowed() or (CountArray_G[NoOfLine_P] = 0) then
             exit;
 
@@ -122,7 +120,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
     var
         Index_L: Integer;
     begin
-        //BEDAV AxS 07.11.11
         if not GuiAllowed() then
             exit;
 
@@ -137,7 +134,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure UpdateCountArray(NoOfLine_P: Integer; Count_P: Integer; UpdateDialog_P: Boolean)
     begin
-        //BEDAV AxS 07.11.11
         if not GuiAllowed() then
             exit;
 
@@ -153,7 +149,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure OpenQueryDialog(Text_P: Text[100])
     begin
-        //BEDAV SF 22.04.15
         // Dialog für eine Query..
         if not GuiAllowed() then
             exit;
@@ -166,7 +161,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure UpdateQueryDialog(Period_P: Integer; UpdateText_P: Text)
     begin
-        //BEDAV SF 22.04.15
         // Period gibt die Anzahl in Millisekunden an
         if not GuiAllowed() then
             exit;
@@ -181,7 +175,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure UpdateQueryDialogAsDonut(PeriodInMilliSeconds_P: Integer)
     begin
-        //BEDAV SF 22.04.15
         // Period gibt die Anzahl in Millisekunden an
         if not GuiAllowed() then
             exit;

@@ -13,21 +13,11 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
 
     // Fashion WHS
     // 
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    // BEDAV TK 18.04.2016 Standard wieder hergestellt Ticket 554
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeCheckTemplateName_FN und OnBeforeCheckName_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
     //                                       - Fkt. "CheckTemplateName", "FindExistingBatch" und "IsWarehouseEmployeeLocationDirectPutAwayAndPick" aus zukünftigem Release eingefügt
-    // beterna CLI 31.07.19 Code-Isolierung: - FN-Funktionen in COD5079412 "Whse.-Jnl.-Line Functions" ausgelagert, Funktionsaufrufe angepasst:
     //                                             - VerifyFashionAttributes_FN
     //                                             - GetItemVariant_FN
     //                                       - FN-Funktion SetPhysInvtEntered_FN wegen Nichtverwendung gelöscht
-    // beterna KWE 26.08.2019 - "OnBeforeGetLocation_FN" angelegt
-    // beterna KWE 27.08.2019 - Whse. Document Type - OnValidate() in COD5407786 ausgelagert
-    // beterna KWE 07.01.2020 - Event aus bc15cu2 übernommen
 
     fields
     {
@@ -64,7 +54,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
                     Validate("Variant Code", '');
                     Validate("Item No.", '');
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232652; "BET FN Item Category Code"; Code[20])
@@ -95,7 +84,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
 
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
-                // ...Fashion WHS
             end;
 
             trigger OnValidate()
@@ -113,7 +101,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
                     else
                         Error(NoIsNotUniqueErr);
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232660; "BET FN Size Run"; Code[10])
@@ -128,7 +115,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             begin
                 // Fashion WHS...
                 WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size Run"));
-                // ...Fashion WHS
             end;
         }
         field(5232661; "BET FN Size"; Code[10])
@@ -143,7 +129,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             begin
                 // Fashion WHS...
                 WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size"));
-                // ...Fashion WHS
             end;
         }
         field(5232662; "BET FN Colour"; Code[35])
@@ -158,7 +143,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             begin
                 // Fashion WHS...
                 WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Colour"));
-                // ...Fashion WHS
             end;
         }
         field(5232670; "BET FN From Item Journal Line"; Boolean)

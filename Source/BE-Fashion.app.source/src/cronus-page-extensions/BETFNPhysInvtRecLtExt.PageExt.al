@@ -66,8 +66,6 @@ pageextension 5407724 "BET FN Phys Invt Rec Lt Ext" extends "Phys. Inventory Rec
     var
         PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin
-        // beterna CLI 01.08.19...
         PhysInvtRecordHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
-        // ...beterna CLI 01.08.19
     end;
 }

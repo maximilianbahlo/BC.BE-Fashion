@@ -4,7 +4,6 @@
 /// </summary>
 page 5079393 "BET FN Receipt Book Card"
 {
-    // BEDAV FD 17.12.15 Mängelliste + Feldeinblendung Herkunftsbeleg + WE errichten (SM)
 
     UsageCategory = None;
     Caption = 'Receipt Book Card';
@@ -130,7 +129,7 @@ page 5079393 "BET FN Receipt Book Card"
 
                     trigger OnAction()
                     begin
-                        Rec.CreateWhseReceipt(Rec); //BEDAV FD 17.12.15
+                        Rec.CreateWhseReceipt(Rec);
                     end;
                 }
                 action("Create &Deficiency List")

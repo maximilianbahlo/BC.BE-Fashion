@@ -4,7 +4,6 @@
 /// </summary>
 page 5079220 "BET FN EAN Card"
 {
-    // BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet
 
     Caption = 'EAN Card';
     DataCaptionFields = "Code", "Item No.";

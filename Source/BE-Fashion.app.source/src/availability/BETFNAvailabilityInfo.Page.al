@@ -4,11 +4,6 @@
 /// </summary>
 page 5079314 "BET FN Availability Info"
 {
-    // BEDAV   CLI 31.03.16 Breite für das Feld "Text" geändert (55 -> 25)
-    // beterna DAN 11.05.17 #811 Umstellung auf echte temporäre Page + Optimierung
-    // beterna THK 07.07.17 - #869: kein SaveRecord bei Update
-    // beterna ROP 11.06.18 - #1141: Anp. CreateAvailabilityInfo, UpdateSizeCaptions
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
     //                             - "Total QuantityVisible" -> TotalQuantityVisible_G
 
     AutoSplitKey = true;
@@ -28,7 +23,7 @@ page 5079314 "BET FN Availability Info"
             {
                 FreezeColumn = Text;
                 ShowCaption = false;
-                field(Date; Rec.Date)
+                field("Date"; Rec.Date)
                 {
                     Editable = false;
                 }
@@ -47,7 +42,7 @@ page 5079314 "BET FN Availability Info"
                     ToolTip = 'Specifies the CW.';
                     Caption = 'Week';
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Editable = false;
                     Width = 25;
@@ -336,8 +331,6 @@ page 5079314 "BET FN Availability Info"
         Field18_OnFormat(Format(Rec."Field 18"));
         Field19_OnFormat(Format(Rec."Field 19"));
         Field20_OnFormat(Format(Rec."Field 20"));
-
-        //FN ROP 12.06.18...
         Field21_OnFormat(Format(Rec."Field 21"));
         Field22_OnFormat(Format(Rec."Field 22"));
         Field23_OnFormat(Format(Rec."Field 23"));
@@ -358,7 +351,6 @@ page 5079314 "BET FN Availability Info"
         Field38_OnFormat(Format(Rec."Field 38"));
         Field39_OnFormat(Format(Rec."Field 39"));
         Field40_OnFormat(Format(Rec."Field 40"));
-        // ...FN ROP 12.06.18
 
         TotalQuantityOnFormat(Format(Rec."Total Quantity"));
     end;
@@ -384,8 +376,6 @@ page 5079314 "BET FN Availability Info"
         FieldVisible18_G := true;
         FieldVisible19_G := true;
         FieldVisible20_G := true;
-
-        //FN ROP 12.06.18...
         FieldVisible21_G := true;
         FieldVisible22_G := true;
         FieldVisible23_G := true;
@@ -406,14 +396,13 @@ page 5079314 "BET FN Availability Info"
         FieldVisible38_G := true;
         FieldVisible39_G := true;
         FieldVisible40_G := true;
-        // ...FN ROP 12.06.18
 
         TotalQuantityVisible_G := true;
     end;
 
     trigger OnOpenPage()
     begin
-        TempAvailMatrixLineShow_GTT.Copy(Rec, true);  //beterna DAN 11.05.17
+        TempAvailMatrixLineShow_GTT.Copy(Rec, true);
     end;
 
     var
@@ -496,17 +485,13 @@ page 5079314 "BET FN Availability Info"
             AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::Size);
             if AvailabilityMatrixLine_PT.Find('-') then begin
                 RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
-                //FN ROP 11.06.18...
                 for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 40") do begin
                     //statt:for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 20") do begin
-                    // ...FN ROP 11.06.18
                     FieldRef_LFR := RecRef_LTR.Field(Index_L);
                     if Format(FieldRef_LFR.Value()) = SizeCode_P then begin
                         SizeIndex_L := Index_L;
-                        //FN ROP 12.06.18...
                         Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 40");
                         //statt:Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 20");
-                        // ...FN ROP 12.06.18
                     end;
                 end;
 
@@ -607,11 +592,8 @@ page 5079314 "BET FN Availability Info"
                     if TempAvailabilityMatrixLine_GTT.Find('-') then
                         repeat
                             RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
-
-                            //FN ROP 11.06.18...
                             for Index_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40")
                             //for Index_L := FieldNo("Field 1") to FieldNo("Field 20")
-                            // ...FN ROP 11.06.18
                             do begin
                                 if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then
                                     DecimalBuffer_L := 0;
@@ -636,7 +618,7 @@ page 5079314 "BET FN Availability Info"
 
         if not CalledFromExtern_P then begin
             DisplaySizes();
-            CurrPage.Update(false);  // beterna THK 07.07.17 false - kein SaveRecord ausführen
+            CurrPage.Update(false);
         end;
     end;
 
@@ -716,11 +698,8 @@ page 5079314 "BET FN Availability Info"
         TempAvailabilityMatrixLine_GTT.Reset();
 
         IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(TempMatrixBuffer_LTT);
-
-        // beterna CLI 17.10.2018...
         //"Total QuantityVisible" := IntegerBuffer_L > 1;
         TotalQuantityVisible_G := IntegerBuffer_L > 1;
-        // ...beterna CLI 17.10.2018
         FieldVisible2_G := IntegerBuffer_L > 1;
         FieldVisible3_G := IntegerBuffer_L > 2;
         FieldVisible4_G := IntegerBuffer_L > 3;
@@ -740,8 +719,6 @@ page 5079314 "BET FN Availability Info"
         FieldVisible18_G := IntegerBuffer_L > 17;
         FieldVisible19_G := IntegerBuffer_L > 18;
         FieldVisible20_G := IntegerBuffer_L > 19;
-
-        //FN ROP 12.06.18...
         FieldVisible21_G := IntegerBuffer_L > 20;
         FieldVisible22_G := IntegerBuffer_L > 21;
         FieldVisible23_G := IntegerBuffer_L > 22;
@@ -762,7 +739,6 @@ page 5079314 "BET FN Availability Info"
         FieldVisible38_G := IntegerBuffer_L > 37;
         FieldVisible39_G := IntegerBuffer_L > 38;
         FieldVisible40_G := IntegerBuffer_L > 39;
-        // ...FN ROP 12.06.18
     end;
 
     procedure CreateAdditionalDateLines(var AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")
@@ -1135,7 +1111,6 @@ page 5079314 "BET FN Availability Info"
 
     local procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
-        // BEDAV USC 08.02.2013
         if SizeCaptions_G[FieldNo_P] = '' then
             exit(' ')
         else

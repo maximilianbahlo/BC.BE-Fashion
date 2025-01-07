@@ -4,15 +4,6 @@
 /// </summary>
 table 5079315 "BET FN Inventory Matrix"
 {
-    // BEDAV   USC 16.05.14 Field 1 ... Field 20: Property Numeric auf <No> gesetzt
-    // BEDAV   LT  19.01.15 Field Item Description von Text30 auf Text50
-    // BEDAV   LT  26.03.15 Filter Artikel Nr.2
-    // BEDAV   BSF 09.07.15 neues Feld "Company Filter"
-    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV   SF  22.02.16 new field 1017 + Line type erw. um Whse. Shipment
-    // beterna DAN 18.10.17 neue Felder 3001..3008 zum Steuern der zu erstellenden Zeilen
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna ROP 12.06.2018 - #1141 Field 50..69
 
     Caption = 'Inventory Matrix';
     DataCaptionFields = "Item No.";
@@ -534,7 +525,6 @@ table 5079315 "BET FN Inventory Matrix"
 
     procedure SetStyle(InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Text
     begin
-        // BEDAV LW 07.02.13
         case InventoryMatrix_PT."Line Type" of
             InventoryMatrix_PT."Line Type"::Size:
                 exit('Strong');

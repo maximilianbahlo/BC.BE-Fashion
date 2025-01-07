@@ -1231,7 +1231,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     local procedure CreateXMLRequest(LabelPrintJobNo_P: Code[20]): Text
     begin
-        // BE-terna THK - ersetzt den Aufruf der Requestpage für Report 5079340
+        // Ersetzt den Aufruf der Requestpage für Report 5079340
         exit('<?xml version="1.0" standalone="yes"?><ReportParameters name="Item Label" id="5079340"><DataItems><DataItem name="Label Print Job Line">VERSION(1) SORTING(Field1,Field2) WHERE(Field1=1(' +
              LabelPrintJobNo_P +
              '))</DataItem></DataItems></ReportParameters>');

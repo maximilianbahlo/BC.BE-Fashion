@@ -4,7 +4,6 @@
 /// </summary>
 page 5407841 "BET FN Collective Inv Lt Subp"
 {
-    // beterna MTH 24.10.2018 Objekt erstellt
 
     AutoSplitKey = true;
     Caption = 'Lines';

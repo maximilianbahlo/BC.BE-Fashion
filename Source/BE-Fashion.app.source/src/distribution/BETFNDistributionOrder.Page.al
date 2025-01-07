@@ -4,7 +4,6 @@
 /// </summary>
 page 5079293 "BET FN Distribution Order"
 {
-    // BEDAV DAN #790 13.12.2016 Optimierung Modul
 
     Caption = 'Distribution Order';
     DeleteAllowed = false;

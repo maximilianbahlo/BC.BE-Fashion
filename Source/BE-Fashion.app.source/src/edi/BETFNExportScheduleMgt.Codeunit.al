@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5407706 "BET FN Export Schedule Mgt"
 {
-    // beterna TSC 22.08.2017 Anp. OUT INVRPT mit Korrekturbuchung
 
 
     trigger OnRun()
@@ -200,7 +199,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         /*        
         CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTTransfer_Filter, true);
         CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTInventory_Filte, true);
-        CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTAdjustment_Filt, true); //beterna TSC 22.08.2017
+        CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTAdjustment_Filt, true); 
         */
         CalcEDIExportEntryList_LQ.SetRange(EDIExportDocumentCrea_Filter, false);
         CalcEDIExportEntryList_LQ.SetRange(OUTSLSRPTExported_Filter, false);
@@ -221,8 +220,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document Type", CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType);
                 TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document No.", CalcEDIExportEntryList_LQ.DocumentNo);
                 TempEDIExportHeader_LTT.SetRange("OUT INVRPT Type", CalcEDIExportEntryList_LQ.OUTINVRPTType);
-
-                //beterna TSC 22.08.2017...
                 case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                     EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
                         TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
@@ -243,7 +240,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                   TempEDIExportHeader_LTT.SetRange("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
                 end;
                 */
-                //...beterna TSC 22.08.2017
 
                 TempEDIExportHeader_LTT.SetRange("Posting Date From", CalcEDIExportEntryList_LQ.PostingDate);
                 TempEDIExportHeader_LTT.SetRange("Posting Date To", CalcEDIExportEntryList_LQ.PostingDate);
@@ -263,8 +259,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                     EDIExportHeader_LT."OUT INVRPT Document Type" := CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType;
                     EDIExportHeader_LT."OUT INVRPT Document No." := CalcEDIExportEntryList_LQ.DocumentNo;
                     EDIExportHeader_LT."OUT INVRPT Type" := CalcEDIExportEntryList_LQ.OUTINVRPTType;
-
-                    //beterna TSC 22.08.2017...
                     case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                         EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
                             begin
@@ -292,7 +286,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                       EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
                     end;
                     */
-                    //...beterna TSC 22.08.2017
 
                     EDIExportHeader_LT.Modify();
 
@@ -328,8 +321,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         CalcSLSRPTEntriyList_LQ.SetRange(EDIExportEntryType_Filter, EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         CalcSLSRPTEntriyList_LQ.SetRange(OUTINVRPTType_Filter, EDIExportHeader_PT."OUT INVRPT Type");
         CalcSLSRPTEntriyList_LQ.SetRange(DocumentNo_Filter, EDIExportHeader_PT."OUT INVRPT Document No.");
-
-        //beterna TSC 22.08.2017...
         case EDIExportHeader_PT."OUT INVRPT Type" of
             EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
                 CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter, EDIExportHeader_PT."Location Code");
@@ -350,7 +341,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
           CalcSLSRPTEntriyList_LQ.SetRange(TransfertoCode_Filter,EDIExportHeader_PT."Transfer To Location Code");
         end;
         */
-        //...beterna TSC 22.08.2017
 
         CalcSLSRPTEntriyList_LQ.SetFilter(VendorNo_Filter, EDIExportHeader_PT."Vendor No.");
         CalcSLSRPTEntriyList_LQ.SetFilter(EDIPartnerCode_Filter, EDIExportHeader_PT."EDI Partner Code");
@@ -385,8 +375,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT.Colour := EDIExportEntry_LT.Colour;
             EDIExportLine_LT."EDI Partner Code" := EDIExportEntry_LT."EDI Partner Code";
             EDIExportLine_LT.EAN := EDIExportEntry_LT.EAN;
-
-            //beterna TSC 22.08.2017...
             //EDIExportLine_LT.Quantity := Abs(EDIExportEntry_LT.Quantity);
 
             case EDIExportHeader_PT."OUT INVRPT Type" of
@@ -397,7 +385,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
                     EDIExportLine_LT.Quantity := EDIExportEntry_LT.Quantity;
             end;
-            //...beterna TSC 22.08.2017
 
             EDIExportLine_LT."Source Type" := Database::"BET FN EDI Export Entry";
             EDIExportLine_LT."Source Entry No." := EDIExportEntry_LT."Entry No.";

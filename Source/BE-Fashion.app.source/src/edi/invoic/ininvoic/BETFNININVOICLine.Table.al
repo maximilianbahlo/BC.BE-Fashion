@@ -4,7 +4,6 @@
 /// </summary>
 table 5079476 "BET FN IN INVOIC Line"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062
 
     Caption = 'IN INVOIC Line';
     DrillDownPageId = "BET FN IN INVOIC Lines";

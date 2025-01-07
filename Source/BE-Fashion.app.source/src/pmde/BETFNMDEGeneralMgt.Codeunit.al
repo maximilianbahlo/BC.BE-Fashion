@@ -597,7 +597,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 BETFNPickingType::"One Item Order":
                     WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"One Item Order");
             end;
-            // beterna SFI 06.05.20...
             //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
             TempWarehouseActivityHeader.Reset();
             TempWarehouseActivityHeader.DeleteAll();
@@ -669,7 +668,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
             BETFNPickingType::"One Item Order":
                 WarehouseActivityHeader.SetRange("BET FN Picking Type", WarehouseActivityHeader."BET FN Picking Type"::"One Item Order");
         end;
-        // beterna SFI 06.05.20...
         //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
         TempWarehouseActivityHeader.Reset();
         TempWarehouseActivityHeader.DeleteAll();
@@ -722,7 +720,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="NoOfDocumentsAllowed"></param>
     procedure CollectWhseActivityHeaders(var TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var DocsCounter: Integer; var EnoughDocs: Boolean; NoOfDocumentsAllowed: Integer)
     begin
-        // beterna SFI 06.05.20...
         //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
         if EnoughDocs then
             exit;
@@ -737,7 +734,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
                 EnoughDocs := DocsCounter = NoOfDocumentsAllowed;
             until (WarehouseActivityHeader.Next() = 0) or EnoughDocs;
-        // ... beterna SFI 06.05.20
     end;
 
     /// <summary>
@@ -985,7 +981,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BinContent.SetRange("Item No.", ItemNo);
         BinContent.SetRange("Variant Code", VariantCode);
         BinContent.SetFilter("Block Movement", '<>%1&<>%2', BinContent."Block Movement"::All, BinContent."Block Movement"::Outbound);
-        BinContent.SetFilter("Bin Code", '<>%1', Location."Shipment Bin Code");//Beterna SFI 22.06.20 BIN IS empty, Get Next Bin
+        BinContent.SetFilter("Bin Code", '<>%1', Location."Shipment Bin Code");
         if BinContent.FindSet(false) then
             repeat
                 TempBinContent.Init();
@@ -1047,7 +1043,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     //     PercentHeight_L: Decimal;
     //     Percent_L: Decimal;
     // begin
-    //     // beterna KWE 16.08.17
     //     FashionDocumentSourceTables_LT.Get(FashionDocument_PT."Source Table");
     //     if (not (UpperCase(FashionDocument_PT."File Extension") in ['BMP', 'JPG', 'PNG', 'TIFF', 'ICON'])) then begin
     //         Clear(BigText_P);
@@ -1085,7 +1080,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     //     Clear(BigText_P);
     //     if TempBlob_LTT.Blob.HasValue then begin
-    //         // beterna KWE 10.08.18 NavAddins ersetzt ...
     //         TempBlob_LTT.Blob.CreateInStream(InStream_L);
     //         DotNet_Image_LC.FromStream(InStream_L);
     //         DotNet_Image_LC.GetWidth(Width_L);
@@ -1122,7 +1116,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     //             Width_P := Width_L;
     //             Height_P := Height_L;
     //         end;
-    //         // ... beterna KWE 10.08.18 NavAddins ersetzt
 
     //         //  BeFashionEncoder_LDNET := BeFashionEncoder_LDNET.Encoder(); //Cons.
     //         //  MemoryStream_LDNET := MemoryStream_LDNET.MemoryStream(); //Cons.

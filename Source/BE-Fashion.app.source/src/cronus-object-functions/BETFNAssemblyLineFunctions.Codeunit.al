@@ -13,7 +13,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     /// <param name="AssemblyHeader_PT"></param>
     procedure CheckUnitCost_FN(var AssemblyHeader_PT: Record "Assembly Header")
     begin
-        // beterna CLI 26.02.19
         if AssemblyHeader_PT."Unit Cost" = 0 then
             AssemblyHeader_PT.UpdateUnitCost();
 
@@ -31,7 +30,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         AssemblyLine_LT: Record "Assembly Line";
         UnitCostDoNotExistErr: Label 'In the assembly order lines %1 does not exist Unit Cost (Item %2, %3 Variant).', Comment = '%1, %2, %3';
     begin
-        // beterna CLI 26.02.19
         AssemblyLine_LT.Reset();
         AssemblyLine_LT.SetRange("Document Type", AssemblyHeader."Document Type");
         AssemblyLine_LT.SetRange("Document No.", AssemblyHeader."No.");
@@ -53,7 +51,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         ProductionBOMLine_LT: Record "Production BOM Line";
     begin
-        // beterna CLI 09.05.19
         FashionSetup_LT.Get();
         if FashionSetup_LT."Assembly Order with Produc.Bom" then
             if SetLinkToProductionBOM(AsmHeader_PT, ProductionBOMLine_LT) then
@@ -71,7 +68,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         Item_LT: Record Item;
         ProductionBOMHeader_LT: Record "Production BOM Header";
     begin
-        // beterna CLI 09.05.19
         Item_LT.Get(AssemblyHeader_PT."Item No.");
 
         ProductionBOMHeader_LT.Reset();
@@ -91,7 +87,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         DueDateBeforeWorkDateMsgShown: Boolean;
         SkipVerificationsThatChangeDatabase: Boolean;
     begin
-        // beterna CLI 09.05.19
         SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
         AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
         AssemblyLine.Validate(Type, ProductionBOMLine_PT.Type);
@@ -135,7 +130,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     var
         AssemblyLineManagement_LC: Codeunit "Assembly Line Management";
     begin
-        // beterna CLI 09.05.19
         // kopiert aus COD905
         AssemblyLine_PT.Init();
         AssemblyLine_PT."Document Type" := AsmHeader_PT."Document Type";
@@ -215,7 +209,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     end;
 
     /// <summary>
-    /// beterna CLI 05.08.19 aus TAB901 Assembly Line
     /// </summary>
     /// <param name="AssemblyLine_PT"></param>
     /// <param name="CalledByFieldNo_P"></param>

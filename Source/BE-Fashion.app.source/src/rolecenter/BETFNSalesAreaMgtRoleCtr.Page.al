@@ -4,10 +4,7 @@
 /// </summary>
 page 5232728 "BET FN Sales Area Mgt Role Ctr"
 {
-    // BEDAV USC 13.07.16 Rollencenter angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)
-    // #347 BEDAV FL 01.12.16 - Kontrollzeilen
     // 
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
 
     Caption = 'Sales Area Management Role Center';
     PageType = RoleCenter;

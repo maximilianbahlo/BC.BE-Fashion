@@ -4,24 +4,9 @@
 /// </summary>
 report 5079403 "BET FN Sales Credit Memo FN"
 {
-    // FN TB 01.07.14 Bericht 207 kopiert und für Matrixdruck angepasst
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN TB 11.12.14 neuer Filter auf Kommentarzeilen "Credit Memo" = true
-    // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
-    // FN CLI 09.10.15 Ticket 547: RDLC-layout -> Absender einzeilig über Kundenadresse hinzugefügt
-    // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
     // 
-    // BEDAV 12.09.16 Pictue als MediaSet
     // 
-    // FN CLI 27.06.17 Ticket #923: Fehlende Gesamtmenge Matrix ergänzt
-    // FN CLI 15.03.18 Ticket #1066: Fieldcaptions durch Textkonstanten ersetzt
-    // FN CLI 17.04.18 Ticket #791: Textkonstanten in DataItem SendHeaderFields verschoben, RDLC-Layout angepasst
     // 
-    // beterna LS  07.06.2018 : Report Caption DE geändert zu Rechnungskorrektur, Andruck Referenznr. falls vorhanden
-    // beterna ROP 14.06.2018 #1141, Anp. Sales Cr.Memo Header - OnAfterGetRecord()
-    // beterna LS  20.06.2018 : Code-Kapselung, Footer, Layout-Anpassungen
-    // beterna ROP 03.07.2018 #1139, Ländergrößen
-    // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
     UsageCategory = None;
@@ -734,14 +719,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         TempVATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
                         TempVATAmountLine."VAT Clause Code" := "VAT Clause Code";
                         TempVATAmountLine.InsertLine();
-
-                        // FN TB 01.07.14 ...
                         if SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
                             if SizesAssigned_LT."Print Size" <> '' then
                                 "BET FN Size" := SizesAssigned_LT."Print Size";
-                        // ... FN TB 01.07.14
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -756,17 +736,14 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                         CopyStream(OutStream_L, InStream_L);
                                     end;
                                 end;
-                        // ... FN TB 12.08.14
 
-                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Cr.Memo Line"."No."); //BEDAV SF 28.03.15
+                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Cr.Memo Line"."No.");
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 01.07.14 ...
                         if PrintMatrix_G then
                             CurrReport.Break();
-                        // ... FN TB 01.07.14
 
                         TempVATAmountLine.DeleteAll();
                         TempSalesShipmentBuffer.Reset();
@@ -778,13 +755,10 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         if not MoreLines then
                             CurrReport.Break();
                         SetRange("Line No.", 0, "Line No.");
-
-                        // FN TB 03.07.14 ... aus OnAfterGetRecord vom CopyLoop verschoben
                         NNC_TotalLineAmount := 0;
                         NNC_TotalAmountInclVat := 0;
                         NNC_TotalInvDiscAmount := 0;
                         NNC_TotalAmount := 0;
-                        // ... FN TB 03.07.14
                     end;
                 }
                 dataitem("Print Matrix Loop"; "Integer")
@@ -1397,7 +1371,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         var
                             SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         begin
-                            // FN TB 01.07.14 ...
                             if Number = 1 then
                                 TempPrintMatrixContainerEntry_GTT.FindSet()
                             else
@@ -1412,16 +1385,13 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
                                 SalesCrMemoLine_GT."BET FN Size" := SizesAssigned_LT."Print Size";
-                            // ... FN TB 01.07.14
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // FN TB 01.07.14 ...
                             TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
                             SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
-                            // ... FN TB 01.07.14
                         end;
                     }
 
@@ -1433,7 +1403,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         InStream_L: InStream;
                         OutStream_L: OutStream;
                     begin
-                        // FN TB 01.07.14 ...
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
                             PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
@@ -1446,8 +1415,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         TempSalesShipmentBuffer.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Sum <> 0 then
                             PostedReceiptDate := FindPostedShipmentDateForMatrixLine(TempPrintMatrixContainer_GTT, TempPrintMatrixContainerEntry_GTT);
-
-                        // FN TB 12.08.14 ...
                         Clear(Item_GT);
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
@@ -1464,7 +1431,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                 end;
                         end else
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
-                        // ... FN TB 12.08.14
 
                         if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
                             TempPrintMatrixContainer_GTT."No." := '';
@@ -1472,20 +1438,18 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, "Sales Cr.Memo Header"."Language Code");
 
                         PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
-                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
                         // Summen werden in Funktion CalcTempVATAmountLines gebildet. Aufruf im Header
-                        // ... FN TB 01.07.14
 
-                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 28.03.15
+                        ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");
 
-                        TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum; //FN CLI 27.06.17
+                        TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum;
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        // FN TB 01.07.14 ...
                         if not PrintMatrix_G then
                             CurrReport.Break();
 
@@ -1495,7 +1459,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         TempSalesShipmentBuffer.DeleteAll();
                         TempPrintMatrixContainer_GTT.Reset();
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
-                        // ... FN TB 01.07.14
                     end;
                 }
                 dataitem(VATCounter; "Integer")
@@ -1689,7 +1652,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     if Number > 1 then
                         CopyText := CopyLbl;
 
-                    TotalQty_G := 0;  //FN CLI 27.06.17
+                    TotalQty_G := 0;
                 end;
 
                 trigger OnPostDataItem()
@@ -1701,10 +1664,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 trigger OnPreDataItem()
                 begin
                     NoOfLoops := Abs(NoOfCopies) + 1;
-                    //CopyText := ''; beterna LS 20.06.2018
                     SetRange(Number, 1, NoOfLoops);
-
-                    // FN TB 03.07.14: Betragssummen zurücksetzen in OnPreData von Sales Cr.Memo Lines verschoben
                 end;
             }
 
@@ -1718,11 +1678,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 "Language Code" := Customer_GT."Language Code";
 
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
-
-                //beterna LS 20.06.2018...
                 FormatAddressFields("Sales Cr.Memo Header");
                 FormatDocumentFields("Sales Cr.Memo Header");
-                //...beterna LS 20.06.2018 statt:
                 //CompanyInfo.Get();
                 //
                 // if RespCenter.Get("Responsibility Center") then begin
@@ -1733,15 +1690,13 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 //  FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
-
-                //beterna LS 20.06.2018
                 // if "Return Order No." = '' then
                 //  ReturnOrderNoText := ''
                 // else
-                //    //FN CLI 15.03.18 ...
+                //    
                 //  //statt:  ReturnOrderNoText := FIELDCAPTION("Return Order No.");
                 //  ReturnOrderNoText := Text5079223_G;
-                //  //... FN CLI 15.03.18
+                //  
                 // if "Salesperson Code" = '' then begin
                 //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
@@ -1752,37 +1707,34 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 // if "Your Reference" = '' then
                 //  ReferenceText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  ReferenceText := FIELDCAPTION("Your Reference");
                 //  ReferenceText := Text5079211_G;
-                //  //... FN CLI 15.03.18
+                //  
                 // if "VAT Registration No." = '' then
                 //  VATNoText := ''
                 // else
-                //  //FN CLI 15.03.18 ...
+                //  
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := Text5079215_G;
-                //  //... FN CLI 15.03.18
+                //  
                 // if "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
                 //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := StrSubstNo(Text007,GLSetup."LCY Code");
-                //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 01.07.14
+                //  CurrencyCode_G := GLSetup."LCY Code"; 
                 // end else begin
                 //  TotalText := StrSubstNo(Text001,"Currency Code");
                 //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
                 //  TotalExclVATText := StrSubstNo(Text007,"Currency Code");
-                //  CurrencyCode_G := "Currency Code"; // FN TB 01.07.14
+                //  CurrencyCode_G := "Currency Code"; 
                 // end;
                 // FormatAddr.SalesCrMemoBillTo(CustAddr,"Sales Cr.Memo Header");
                 // if "Applies-to Doc. No." = '' then
                 //  AppliedToText := ''
                 // else
                 //  AppliedToText := StrSubstNo(Text003,"Applies-to Doc. Type","Applies-to Doc. No.");
-
-
-                // FN TB 01.07.14 ... TODO: Matrix Container füllen, VAT Amount Lines füllen
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
@@ -1793,15 +1745,11 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                                                             , TempPrintMatrixContainerEntry_GTT
                                                                             , TempTariffNoContainer_GTT
                                                                             , PrintAllSizes_G
-                                                                            , CompressSizes_G      //FN ROP 14.06.18
-                                                                            , PrintReferenceSize_G //FN ROP 03.07.18
+                                                                            , CompressSizes_G
+                                                                            , PrintReferenceSize_G
                                                                             );
                     CalcTempVATAmountLines("Sales Cr.Memo Header", TempVATAmountLine);
                 end;
-                // ... FN TB 01.07.14
-
-                //beterna LS 20.06.2018
-                // FormatAddr.SalesCrMemoShipTo(ShipToAddr,CustAddr,"Sales Cr.Memo Header"); //BEDAV HW 12.09.16
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
                 // for i := 1 to ArrayLen(ShipToAddr) do
                 //  if ShipToAddr[i] <> CustAddr[i] then
@@ -1817,12 +1765,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
                             SegManagement.LogDocument(
                               6, "No.", 0, 0, Database::Customer, "Sell-to Customer No.", "Salesperson Code",
                               "Campaign No.", "Posting Description", '');
-
-                //FN ROP 03.07.18...
                 Clear(Customer_GT);
                 if Customer_GT.Get("Sell-to Customer No.") then;
-
-                // ...FN ROP 03.07.18
             end;
         }
     }
@@ -1867,7 +1811,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         begin
                             if not PrintMatrix_G then begin
                                 PrintAllSizes_G := false;
-                                CompressSizes_G := false;//FN ROP 21.06.18
+                                CompressSizes_G := false;
                             end;
                         end;
                     }
@@ -1880,10 +1824,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 21.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 21.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -1895,10 +1837,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
@@ -1942,7 +1882,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         begin
             LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Cr. Memo") <> '';
             LogInteractionEnable := LogInteraction;
-            PrintReferenceSize_G := true;//FN ROP 03.07.18
+            PrintReferenceSize_G := true;
         end;
     }
 
@@ -1955,24 +1895,17 @@ report 5079403 "BET FN Sales Credit Memo FN"
         GLSetup.Get();
         SalesSetup.Get();
         CompanyInfo.Get();
-
-        // FN TB 01.07.14 ...
         if SalesSetup."Logo Position on Documents" = SalesSetup."Logo Position on Documents"::"No Logo" then
             PrintLogo_G := false;
-        // ... FN TB 01.07.14
     end;
 
     trigger OnPreReport()
     begin
         if not CurrReport.UseRequestPage() then
             InitLogInteraction();
-
-        //beterna LS 20.06.2018...
         if PrintLogo_G then
             FashionLayoutMgt_GC.SetLogoPosition(SalesSetup."Logo Position on Documents",
                                                 CompanyInfo3, CompanyInfo1, CompanyInfo2);
-        //...beterna LS 20.06.2018 statt:
-        // FN TB 01.07.14 ...
         // if PrintLogo_G then
         //  case SalesSetup."Logo Position on Documents" of
         //    SalesSetup."Logo Position on Documents"::"No Logo":;
@@ -1992,7 +1925,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         //        CompanyInfo2.CalcFields(Picture);
         //      end;
         //  end;
-        // // ... FN TB 01.07.14
+        // 
 
         CurrReportNo := Report::"BET FN Sales Credit Memo FN";
     end;
@@ -2375,11 +2308,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
         FormatAddr.GetCompanyAddr(SalesCrMemoHeader."Responsibility Center", RespCenter, CompanyInfo, CompanyAddr);
         FormatAddr.SalesCrMemoBillTo(CustAddr, SalesCrMemoHeader);
         ShowShippingAddr := FormatAddr.SalesCrMemoShipTo(ShipToAddr, CustAddr, SalesCrMemoHeader);
-
-        //beterna LS 20.06.2018...
         if UseEpostLayout_G then
             CompressArray(CustAddr);
-        //...beterna LS 20.06.2018
     end;
 
     local procedure FormatDocumentFields(SalesCrMemoHeader: Record "Sales Cr.Memo Header")
@@ -2438,7 +2368,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
     var
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
     begin
-        // FN TB 01.07.14 ...
         TempVATAmountLine_PT.Reset();
         TempVATAmountLine_PT.DeleteAll();
 
@@ -2469,8 +2398,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 NNC_TotalAmount += SalesCrMemoLine_LT.Amount;
                 NNC_TotalAmountInclVat += SalesCrMemoLine_LT."Amount Including VAT";
             until SalesCrMemoLine_LT.Next() = 0;
-
-        // ... FN TB 01.07.14
     end;
 
     /// <summary>
@@ -2484,7 +2411,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
         ReturnReceiptHeader: Record "Return Receipt Header";
         TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
     begin
-        // FN TB 01.07.14 ...
         NextEntryNo := 1;
         if PrintMatrixContainer_PT."Return Receipt No." <> '' then
             if ReturnReceiptHeader.Get(PrintMatrixContainer_PT."Return Receipt No.") then
@@ -2526,7 +2452,6 @@ report 5079403 "BET FN Sales Credit Memo FN"
             exit("Sales Cr.Memo Header"."Posting Date");
 
         exit(0D);
-        // ... FN TB 01.07.14
     end;
 }
 

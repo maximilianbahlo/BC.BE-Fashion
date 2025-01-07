@@ -4,15 +4,10 @@
 /// </summary>
 tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
 {
-    // BEDAV SF 20.03.15 new fields 5079200..5079205, new fkt VerifyFashionAttributes_FN, GetItemVariant_FN, GetUnitPrice_FN
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 22.07.19 Fkt. IsInventoriableItem aus zukünftigem Release eingefügt
-    // beterna CLI 05.08.19 Code-Isolierung: - FN-Funktionen in COD5079418 "Assembly Line Functions" ausgelagert, Funktionsaufrufe angepasst:
     //                                                 - VerifyFashionAttributes_FN
     //                                                 - GetItemVariant_FN
     //                                                 - GetUnitPrice_FN
     //                                                 - GetEAN
-    // beterna KWE 22.08.2019 - CopyFromItem() FN-Code, Location Code - OnValidate(), Variant Code - OnValidate() in COD5232644 ausgelagert
     fields
     {
         field(5079200; "BET FN Colour"; Code[35])

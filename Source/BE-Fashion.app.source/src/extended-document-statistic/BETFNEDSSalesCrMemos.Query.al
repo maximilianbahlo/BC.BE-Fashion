@@ -2,8 +2,6 @@ query 5594140 "BET FN EDS Sales Cr. Memos"
 {
     // version FN,EDS
 
-    // beterna MM FD 16.09.2020  - Übernahme aus AS
-
     elements
     {
         dataitem(Sales_Line; "Sales Line")

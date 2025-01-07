@@ -4,7 +4,6 @@
 /// </summary>
 page 5407764 "BET FN Export Schedule List"
 {
-    // BEDAV AS FD 18.07.16 - Editierbarkeit in Übersicht OnAfterGetCurrRecord!
 
     ApplicationArea = All;
     Caption = 'Export Schedules';
@@ -120,12 +119,11 @@ page 5407764 "BET FN Export Schedule List"
 
     trigger OnAfterGetCurrRecord()
     begin
-        DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week); // BEDAV AS FD 18.07.16
+        DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week);
     end;
 
     trigger OnAfterGetRecord()
     begin
-        // DaysEditable_G := (Recurrence = Recurrence::Week); // BEDAV AS FD 18.07.16
     end;
 
     var

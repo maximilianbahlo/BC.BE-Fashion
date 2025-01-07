@@ -7,15 +7,6 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
     // 
     // [intercompany],KBS,[consignment],[commission]
     // 
-    // BEDAV SF 26.03.15 new fields 5079393..5079394
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // BEDAV DAN 28.02.17 5079267 Vendor Order No. von 20 --> 35
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna MTH 25.07.18 KBS - Felder 5407830..5407833
-    // beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna CLI 07.09.2019 #1310 Felder5407701..5407705 eingefügt
-    // beterna KWE 03.01.2020 - Vendor Item No. auf Code[20] zurückgesetzt
 
     fields
     {

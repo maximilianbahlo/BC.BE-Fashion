@@ -16,9 +16,7 @@ codeunit 5232549 "BET FN Payment Method Funcs"
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_LTR: RecordRef;
     begin
-        // beterna KWE 14.08.2019
         // Übernommen aus TAB289 - OnDelete().
-        // Fashion BEDAV THK 10.02.16
         RecRefToCheck_LTR.GetTable(PaymentMethod_PT);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
     end;

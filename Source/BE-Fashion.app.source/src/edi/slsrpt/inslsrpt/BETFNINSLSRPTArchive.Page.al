@@ -4,10 +4,6 @@
 /// </summary>
 page 5407777 "BET FN IN SLSRPT Archive"
 {
-    // BEDAV BL 22.12.2016 : SubPageLink ergänzt
-    // BEDAV BL 01.02.2017 : Layout angleichen
-    // BEDAV BL 02.02.2017 : Navigate Aktionen eingefügt, Seite nicht editierbar
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'IN SLSRPT Archive';
     DeleteAllowed = false;

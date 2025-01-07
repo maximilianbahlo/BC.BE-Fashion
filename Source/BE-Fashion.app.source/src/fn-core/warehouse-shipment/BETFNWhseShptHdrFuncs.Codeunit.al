@@ -14,8 +14,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
     begin
-        // [prepayment] beterna CLI 05.03.19
-        PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry_PT."Cust. Ledger Entry No.");  // Fashion BEDAV SF 16.03.16
+        PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry_PT."Cust. Ledger Entry No.");
     end;
 
     /// <summary>
@@ -29,7 +28,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         PaymentMethod_LT: Record "Payment Method";
         SalesHeader_LT: Record "Sales Header";
     begin
-        // beterna CLI 30.07.19
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
 
         WhseShpmtHeader_PT."BET FN Payment Terms Code" := SalesHeader_LT."Payment Terms Code";
@@ -37,8 +35,8 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WhseShpmtHeader_PT."BET FN Currency Code" := SalesHeader_LT."Currency Code";
         WhseShpmtHeader_PT."BET FN Ship To Code" := SalesHeader_LT."Ship-to Code";
 
-        WhseShpmtHeader_PT."Shipping Agent Code" := SalesHeader_LT."Shipping Agent Code";  //BEDAV LT 18.07.14 SalesHeader_LT statt SalesLine_PT
-        WhseShpmtHeader_PT."Shipping Agent Service Code" := SalesHeader_LT."Shipping Agent Service Code";  //BEDAV LT 18.07.14 SalesHeader_LT statt SalesLine_PT
+        WhseShpmtHeader_PT."Shipping Agent Code" := SalesHeader_LT."Shipping Agent Code";
+        WhseShpmtHeader_PT."Shipping Agent Service Code" := SalesHeader_LT."Shipping Agent Service Code";
         WhseShpmtHeader_PT."Shipment Date" := SalesLine_PT."Shipment Date";
         WhseShpmtHeader_PT."Shipment Method Code" := SalesHeader_LT."Shipment Method Code";
 
@@ -58,16 +56,13 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WhseShpmtHeader_PT."BET FN Ship To County" := SalesHeader_LT."Ship-to County";
         WhseShpmtHeader_PT."BET FN Ship To Cntry Rgn Code" := SalesHeader_LT."Ship-to Country/Region Code";
 
-        WhseShpmtHeader_PT."BET FN Per Order One Whse Shpt" := SalesHeader_LT."BET FN Per Order One Whse Shpt";  // BEDAV LT 27.04.15
-        WhseShpmtHeader_PT."BET FN Prepayment Necessary" := SalesHeader_LT."Prepayment %" > 0;  // BEDAV SF 15.03.16
-
-        // BEDAV FL 24.03.16...
+        WhseShpmtHeader_PT."BET FN Per Order One Whse Shpt" := SalesHeader_LT."BET FN Per Order One Whse Shpt";
+        WhseShpmtHeader_PT."BET FN Prepayment Necessary" := SalesHeader_LT."Prepayment %" > 0;
         if SalesHeader_LT."Payment Method Code" <> '' then begin
             PaymentMethod_LT.Reset();
             PaymentMethod_LT.Get(SalesHeader_LT."Payment Method Code");
             WhseShpmtHeader_PT."BET FN Charge Forward" := PaymentMethod_LT."BET FN Is COD";
         end;
-        // ...BEDAV FL 24.03.16
 
         if SalesHeader_LT."BET FN Sales Channel Code" <> '' then begin
             BETFNSalesChannel.Get(SalesHeader_LT."BET FN Sales Channel Code");
@@ -99,7 +94,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         PackageHeader_LT: Record "BET FN Package Header";
     begin
-        // beterna CLI 30.07.19
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetCurrentKey("Shipment No.");
         PackageHeader_LT.SetRange("Shipment No.", WhseShpmtHeader_PT."No.");
@@ -122,7 +116,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WhseShipmentLine_LT: Record "Warehouse Shipment Line";
         DeliveryAmountLCY_L: Decimal;
     begin
-        // beterna CLI 30.07.19
         DeliveryStatus_R := 0;
 
         // Total Outstanding Order Amount
@@ -181,7 +174,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         TransferHeader_LT: Record "Transfer Header";
     begin
-        // beterna CLI 30.07.19
         TransferHeader_LT.Get(TransferLine_PT."Document No.");
 
         WhseShpmtHeader_PT."Shipping Agent Code" := TransferLine_PT."Shipping Agent Code";
@@ -229,7 +221,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 end;
                 WarehouseShipmentLine_LT.Modify();
             until WarehouseShipmentLine_LT.Next() = 0;
-        // ...Fashion WHs
     end;
 
     /// <summary>
@@ -240,9 +231,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         WhseShipFreightCost_LT: Record "BET FN Warehouse Add Cst";
     begin
-        // beterna CLI 30.07.19
-
-        // BEDAV SF 26.02.16
         WhseShipFreightCost_LT.Reset();
         WhseShipFreightCost_LT.SetRange("Warehouse Shipment No.", WarehouseShipmentHeader_PT."No.");
         if not WhseShipFreightCost_LT.IsEmpty() then
@@ -257,7 +245,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         Zone_LT: Record Zone;
     begin
-        // beterna CLI 30.07.19
         // Fashion WHS 14.03.16...
         Zone_LT.Reset();
         Zone_LT.SetRange("Location Code", WarehouseShipmentHeader_PT."Location Code");
@@ -266,7 +253,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             WarehouseShipmentHeader_PT."BET FN Zone For Picking" := Zone_LT.Code
         else
             WarehouseShipmentHeader_PT."BET FN Zone For Picking" := '';
-        // ...Fashion WHS 14.03.16
     end;
 
     /// <summary>
@@ -279,11 +265,9 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         PackageHeader_LT: Record "BET FN Package Header";
     begin
-        // beterna KWE 26.08.2019
         // Übernommen aus TAB7320 "Warehouse Shipment Header" Shipping Agent Service Code - OnValidate().
 
         PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Service Code"));
-        // ... FASHION BEDAV FL 26.04.16
     end;
 
     /// <summary>
@@ -297,7 +281,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        // beterna SKe 29.01.2020
         // Fill FN fields in Warehouse Shipment Header
         if WarehouseRequest."Destination No." <> '' then begin
             WarehouseShipmentHeader."BET FN Destination Type" := WarehouseRequest."Destination Type";
@@ -322,7 +305,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
-        // beterna SFI 18.04.20
         // Beim Buchen WA wird per FN Einrichtung der WA gelöscht, aber offene Kommissionierbelege werden nicht gelöscht.
         // Daher über Zeilen gehen und löschen. Danach prüfen, ob Kopf keine Zeilen mehr hat.
         // Es können in einem Kommissionierbeleg mehrere WAs enthalten sein
@@ -369,7 +351,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         PickingDocumentAlreadyExistsErr: Label 'Value cannot be changed because picking document %1 already exists', Comment = '%1';
     begin
-        //beterna SFI 09.04.20
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");

@@ -6,19 +6,9 @@ table 5079216 "BET FN Colours Assigned"
 {
     // NOS
     // 
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV CLI 12.08.15 Prüfung Fashion Setup "Kreditor Farben als zugeordnete Farben benutzen" deaktiviert -> Prüfung erfolgt auf Kreditoren Kennzeichen "Einheitliche Kreditorenfarbtabelle"
-    // BEDAV CLI 21.09.15 Prüfung auf Kennzeichen "Use Vendor Colours"
-    // BEDAV USC 14.10.15 Feld Colour: Code Code10 => Code35, damit EDI-kompatibel; TableRelation Colour
     //                    Feld Colour: Description Text30 => Text50
     //                    Feld 21 House Colour entfernt
     //                    Feld 20 Statistic Colour Code angelegt
-    // beterna DAN 18.05.17 #896 Erweiterung für FN-Dokumentenverwaltung
-    // beterna DAN 17.11.17 Kreditorfarben
-    // beterna OST 12.01.18 [be-commerce]-Umstellung auf Events
-    // beterna MTH 15.02.17 Anp. Statistikfarbe
-    // beterna SFI 14.08.18 auskommentiert (analog Colours)
-    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Colours Assigned';
     DataCaptionFields = "Item No.", "Colour Code";
@@ -55,8 +45,6 @@ table 5079216 "BET FN Colours Assigned"
                 OnBeforeColourCodeOnValidate(Rec, IsHandled);
                 if IsHandled then
                     exit;
-
-                // beterna DAN 17.11.17 Kreditorfarben..
                 Item_LT.Get("Item No.");
                 FashionSetup_LT.Get();
                 if FashionSetup_LT."Use Vendor Colour as Internal" and Vendor_LT.Get(Item_LT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
@@ -89,14 +77,13 @@ table 5079216 "BET FN Colours Assigned"
                         VendorColoursAssigned_LT.Insert();
                     end;
                 end else begin
-                    // ..beterna DAN 17.11.17 Kreditorfarben
                     Colour_LT.Get("Colour Code");
                     "Colour Description" := Colour_LT.Description;
                     "Statistic Colour Code" := Colour_LT."Statistic Colour Code";
                     "RGB Value (Red)" := Colour_LT."RGB Value (Red)";
                     "RGB Value (Green)" := Colour_LT."RGB Value (Green)";
                     Validate("RGB Value (Blue)", Colour_LT."RGB Value (Blue)");
-                end;    // beterna DAN 17.11.17
+                end;
             end;
         }
         field(4; "Colour Description"; Text[50])
@@ -133,8 +120,6 @@ table 5079216 "BET FN Colours Assigned"
                 OnBeforeStatisticColourCodeOnValidate(Rec, IsHandled);
                 if IsHandled then
                     exit;
-
-                //beterna MTH 15.02.17...
                 Item_GT.Get("Item No.");
                 FashionSetup_LT.Get();
                 if "Statistic Colour Code" <> '' then
@@ -156,7 +141,6 @@ table 5079216 "BET FN Colours Assigned"
                 ItemVariant_LT.SetRange("Item No.", "Item No.");
                 ItemVariant_LT.SetRange("BET FN Colour", "Colour Code");
                 ItemVariant_LT.ModifyAll("BET FN Statistic Colour Code", "Statistic Colour Code");
-                //...beterna MTH 15.02.17
             end;
         }
         field(31; "Nos. Seasons"; Integer)
@@ -307,14 +291,11 @@ table 5079216 "BET FN Colours Assigned"
         SeasonColour_LT.SetRange(SeasonColour_LT."Item No.", "Item No.");
         SeasonColour_LT.SetRange(SeasonColour_LT."Colour Code", "Colour Code");
         SeasonColour_LT.DeleteAll();
-
-        // beterna DAN 17.11.17 Kreditorfarben
         VendorColoursAssigned_LT.Reset();
         VendorColoursAssigned_LT.SetRange("Item No.", "Item No.");
         VendorColoursAssigned_LT.SetRange("Colour Code", "Colour Code");
         if not VendorColoursAssigned_LT.IsEmpty() then
             VendorColoursAssigned_LT.DeleteAll();
-        // ..beterna DAN 17.11.17
     end;
 
     trigger OnInsert()
@@ -351,7 +332,6 @@ table 5079216 "BET FN Colours Assigned"
         NOS := Item_GT."BET FN NOS";
         "NOS Starting Date" := Item_GT."BET FN NOS Starting Date";
         "NOS Ending Date" := Item_GT."BET FN NOS Ending Date";
-        // ...Fashion NOS
     end;
 
     trigger OnRename()
@@ -365,7 +345,6 @@ table 5079216 "BET FN Colours Assigned"
         ColourCodeMustNotBeEmptyErr: Label 'Colour Code cannot be empty.';
         RenameNotAllowedErr: Label 'Rename not allowed.';
     begin
-        // beterna DAN 17.11.17 Kreditorfarben..
         FashionSetup_LT.Get();
         Item_LT.Get("Item No.");
         if FashionSetup_LT."Use Vendor Colour as Internal" and Vendor_LT.Get(Item_LT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
@@ -387,7 +366,6 @@ table 5079216 "BET FN Colours Assigned"
                 PurchaseLine_LT.ModifyAll("BET FN Colour", "Colour Code");
             end;
         end else
-            // ..beterna DAN 17.11.17
             Error(RenameNotAllowedErr);
     end;
 
@@ -407,13 +385,11 @@ table 5079216 "BET FN Colours Assigned"
     //     Width_L: Integer;
     //     Height_L: Integer;
     begin
-        // beterna KWE 12.10.21 disabled ...
         // Clear(Picture);
         // Picture.CreateOutStream(OutStream_L);
         // Width_L := 25;
         // Height_L := 25;
         // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
-        // ... beterna KWE 12.10.21 disabled
     end;
 
     [IntegrationEvent(false, false)]

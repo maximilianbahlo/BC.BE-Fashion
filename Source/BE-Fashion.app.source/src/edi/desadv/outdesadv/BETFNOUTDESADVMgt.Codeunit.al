@@ -4,14 +4,9 @@
 /// </summary>
 codeunit 5079460 "BET FN OUT DESADV Mgt"
 {
-    // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
     //                   GetFileName um Parameter erweitert
     //                   AddBom hinzugefügt
     //                   Use UTF-8 Files ergänzt
-    // BEDAV BL 27.05.2016 "EDI alternative Consignee" existiert nicht mehr in Ship-to Address
-    // BEDAV BL 02.01.2017 : Feld "EPC" in DESADV LINE eingefügt
-    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
-    // beterna BL 31.07.2018 : Packstücknummer VERPAC Korrekt füllen
     //                         Gewicht - Korrekte Variable verwenden
 
     Permissions = tabledata "Sales Shipment Header" = rm,
@@ -792,7 +787,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."GLN Branch" := '';
         OUTDESADVLine_LT."GLN Carrier" := '';
         OUTDESADVLine_LT."Purchasing Dept. Code" := '';
-        OUTDESADVLine_LT.EPC := ''; //BEDAV BL 02.01.2017
+        OUTDESADVLine_LT.EPC := '';
 
         OnCreateDESADVLineFromShipBeforeModify(OUTDESADVHeader_PT, OUTDESADVLine_LT, SalesShipmentLine_PT);
 
@@ -845,7 +840,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             exit;
         end;
 
-        NextVERPACLineNo_L := 1; // beterna BL 31.07.2018
+        NextVERPACLineNo_L := 1;
         repeat
 
             //VERPAC Satz schreiben
@@ -856,11 +851,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             VERPACLine_LT."Line No." := NextLineNo_L;
             VERPACLine_LT."Record Key" := 'VERPAC';
             VERPACLine_LT."Hierarchical ID No." := Format(NoOfVerpac_L);
-            VERPACLine_LT."No. of packages per hierarchy" := Format(NextVERPACLineNo_L); // beterna BL 31.07.2018 statt: Format(NoOfVerpac_L);
-            NextVERPACLineNo_L += 1; // beterna BL 31.07.2018
+            VERPACLine_LT."No. of packages per hierarchy" := Format(NextVERPACLineNo_L);
+            NextVERPACLineNo_L += 1;
             VERPACLine_LT."Packing Type" := 'PK';
-            VERPACLine_LT."Total Net Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Net Weight")); // beterna BL 31.07.2018 statt: PackageHeaderArchive_PT.Weight
-            VERPACLine_LT."Total Gross Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Gross Weight")); // beterna BL 31.07.2018 statt: PackageHeaderArchive_PT.Weight
+            VERPACLine_LT."Total Net Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Net Weight"));
+            VERPACLine_LT."Total Gross Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Gross Weight"));
             VERPACLine_LT."Measuring Unit Weight" := 'KGM';
             VERPACLine_LT.Length := '';
             VERPACLine_LT.Width := '';
@@ -1017,7 +1012,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."GLN Branch" := '';
         OUTDESADVLine_LT."GLN Carrier" := '';
         OUTDESADVLine_LT."Purchasing Dept. Code" := '';
-        OUTDESADVLine_LT.EPC := ''; //BEDAV BL 02.01.2017
+        OUTDESADVLine_LT.EPC := '';
         OnBeforeModifyOUTDESADVLineOnCreateDESADVLineFromRetShptLine(OUTDESADVLine_LT, OUTDESADVHeader_PT, NextLineNo_P, ReturnShipmentLine_PT, ReturnShipmentHeader_PT, ShippingQty_P, SourceType_P, SourceSubtype_P, SourceNo_P, SourceLineNo_P);
         OUTDESADVLine_LT.Modify();
     end;

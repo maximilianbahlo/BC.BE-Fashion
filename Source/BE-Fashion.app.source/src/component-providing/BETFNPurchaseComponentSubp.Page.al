@@ -4,7 +4,6 @@
 /// </summary>
 page 5407831 "BET FN Purchase Component Subp"
 {
-    // beterna MTH 25.07.18 KBS
 
     Caption = 'Component Line';
     PageType = ListPart;

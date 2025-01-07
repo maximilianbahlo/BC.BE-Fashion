@@ -4,9 +4,6 @@
 /// </summary>
 table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
 {
-    // BEDAV bg LT 06.11.14
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
-    // beterna FD 25.07.17  - DecimalPlaces bei Differenzfeldern 1:1 (von 2:2)
 
     Caption = 'Admeas. Prod. Development Line';
     DataClassification = CustomerContent;
@@ -565,7 +562,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         if tmp1 mod 1 = 0 then
             FieldRef.Value := Format(tmp1, 0, '<Precision,1:1><Standard Format,0>');
         RecordRef.Modify();
-        Get("Document No.", "Line Type", "Line No.");  // beterna FD 21.06.17
+        Get("Document No.", "Line Type", "Line No.");
     end;
 
     /// <summary>
@@ -586,10 +583,8 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         if Evaluate(Value, ValueParam) then
             FieldRef.Value := Round(BETFNAdmeasProdDvlpmtLn."Default Value" - Value, 0.00001)
         else begin
-            //BEDAV LT 06.11.14...
             //FieldRef_L.Value := '';
             FieldRef.Value := 0;
-            //...BEDAV bg LT 06.11.14
             RecordRef.SetTable(BETFNAdmeasProdDvlpmtLn);
         end;
     end;

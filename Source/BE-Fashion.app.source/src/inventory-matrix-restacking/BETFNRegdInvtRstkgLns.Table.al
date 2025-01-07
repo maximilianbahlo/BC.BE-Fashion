@@ -6,9 +6,6 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
 {
     // //### 090219 LINK: Gruppennummer (eine pro Umschichtungsdurchlauf)
     // //RM 27.03.2009 Löschen der Sollbestände erst beim Freigeben
-    // BEDAV LOS 090717 Field: 64300
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 05.10.2018 - #1205 Feld 63411 User ID: Code20 => Code50
 
     Caption = 'Reg. Inv. Restacking Lines';
     DrillDownPageId = "BET FN Regd Invt Rstkg Lns";

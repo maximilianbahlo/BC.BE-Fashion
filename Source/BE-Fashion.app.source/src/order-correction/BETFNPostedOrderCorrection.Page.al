@@ -112,11 +112,9 @@ page 5232570 "BET FN Posted Order Correction"
 
             //     trigger OnAction()
             //     begin
-            //         // beterna CLI 21.10.19...
             //         // SetRecFilter;
             //         // Report.Run(Report::Report5079262, true, true, Rec);
             //         // Reset();
-            //         // ...beterna CLI 21.10.19
             //     end;
             // }
         }

@@ -4,7 +4,6 @@
 /// </summary>
 table 5407647 "BET FN Param Chief Exectv Info"
 {
-    // FN CLI 22.02.16 Objekt angelegt
 
     Caption = 'Param. Chief Executive Info';
     DataClassification = CustomerContent;

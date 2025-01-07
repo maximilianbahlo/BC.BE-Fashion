@@ -4,7 +4,6 @@
 /// </summary>
 page 5232713 "BET FN Order Proposal"
 {
-    // beterna MTH 25.07.18 KBS
 
     Caption = 'Order Proposal';
     PageType = Document;

@@ -12,7 +12,6 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
     begin
         // Frachtkostenzeile Artikelzuschlag erstellen.
         // Aus Purchase Header
-        // ursprünglich BEDAV CZ 24.02.16
         if not (PurchaseHeader."Document Type" in [PurchaseHeader."Document Type"::Invoice]) then
             exit;
 
@@ -33,14 +32,11 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.SetRange("BET FN Freight Charge Line", true);
         PurchaseLine.DeleteAll(true);
-
-        // beterna CLI 08.11.2018 #1237...
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.FindLast();
         NextCounter := PurchaseLine."Line No." + 10000;
-        // ...beterna CLI 08.11.2018
 
         // neue Zeile anlegen.....
         PurchaseLine.Reset();

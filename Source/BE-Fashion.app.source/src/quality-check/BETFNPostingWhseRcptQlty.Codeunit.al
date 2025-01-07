@@ -103,7 +103,7 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
             TransferOrderWithoutTransfer_LC.Run(TransferHeader_PT)
         else begin
             Clear(BETFNTransOrdPostShptFct);
-            BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader_PT);  // beterna CLI 02.07.2019
+            BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader_PT);
         end;
     end;
 

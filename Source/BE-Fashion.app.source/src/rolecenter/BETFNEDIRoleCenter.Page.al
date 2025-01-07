@@ -4,13 +4,7 @@
 /// </summary>
 page 5232615 "BET FN EDI Role Center"
 {
-    // BEDAV BL 18.03.2016 : Aktionen GLN,GLN Partner und Exportplanung in Einrichtung verschoben, Liste Export Container eingfügt
-    // BEDAV BL 24.03.2016 : "EDI Teilnehmer" und "EDI spezielle Zuordnungen" ausgeblendet
-    // BEDAV BL 09.05.2016 : "EDI Zu-/Abschlagskennzeichen"
-    // BEDAV BL 27.05.2016 : EDI Spezielle Zuordnungen / alternative Adressen entfernt - Tabellen nicht mehr benutzt
-    // #347 BEDAV FL 01.12.16 - Kontrollzeilen
     // 
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
 
     Caption = 'EDI Role Center';
     PageType = RoleCenter;

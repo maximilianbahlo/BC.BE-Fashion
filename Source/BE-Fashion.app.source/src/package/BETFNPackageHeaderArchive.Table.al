@@ -4,11 +4,6 @@
 /// </summary>
 table 5079423 "BET FN Package Header Archive"
 {
-    // BEDAV LT 30.10.14 Feld "Posted Ship. No." TableRelation auf Geb. WA statt WA
-    // BEDAV USC 09.06.15 Feld "Quantity": CalcFormula korrigiert
-    // BEDAV SF 29.02.16 new field
-    // beterna USC 28.02.18 - #1079 Text30 => Text50 bei Shipping Agent Name und Shipping Agent Service Descr.
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 15 No. Series
 
     Caption = 'Package Header Archive';
     DrillDownPageId = "BET FN Package Archive List";
@@ -465,7 +460,7 @@ table 5079423 "BET FN Package Header Archive"
         OnArchivePackageBeforePackHeaderInsert(BETFNPackageHeaderArchive, BETFNPackageHeader);
         BETFNPackageHeaderArchive.Insert();
 
-        BETFNPackageHeaderArchive.CopyLinks(BETFNPackageHeader); // ... BEDAV FN SAL ...
+        BETFNPackageHeaderArchive.CopyLinks(BETFNPackageHeader);
 
         BETFNPackageHeader.Delete(true);
     end;

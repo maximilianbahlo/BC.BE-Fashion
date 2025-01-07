@@ -4,10 +4,6 @@
 /// </summary>
 table 5232532 "BET FN IN REMADV Header"
 {
-    // BEDAV FLB 29.03.11 Objekt angelegt
-    // BEDAV TSC 04.04.12 neue Felder 2009,2010,3005..3007
-    // BEDAV USC 27.05.13 in NAV 2013 eingebaut
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN REMADV Header';
     DrillDownPageId = "BET FN IN REMADV List";

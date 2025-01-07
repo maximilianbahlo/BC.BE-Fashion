@@ -120,7 +120,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
                     trigger OnAction()
                     begin
-                        if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Next Item No For Pick", TempMDEProcess_GTT."Next Variant For Pick") then     // beterna DS CW  18.06.18
+                        if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Next Item No For Pick", TempMDEProcess_GTT."Next Variant For Pick") then
                             MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
                     end;
                 }
@@ -393,7 +393,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         CancelQst: Label 'Picking Closed,Break,Cancel';
         ErrorMsg: Label 'Cancel by User.';
     begin
-        // beterna SFI 11.05.20
         //Wenn Kommissionierung beendet wird (und es noch Zeilen gibt dann Hinweise geben)
         //Bei Multi und Ein Aufträge muss auf dem Wagen "kommissionierung abgeschlossen" gesetzt werden
         //Was passiert mit den KOmmissionierzeilen? Die werden bei WA buchung, wenn WA gelöscht wird, auch gelöscht

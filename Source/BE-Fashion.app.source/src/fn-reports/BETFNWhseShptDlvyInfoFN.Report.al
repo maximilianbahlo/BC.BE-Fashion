@@ -4,7 +4,6 @@
 /// </summary>
 report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 {
-    // BEDAV HW 12.09.16 Anp. "Warehouse Shipment Header" - OnAfterGetRecord
 
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
@@ -362,7 +361,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                 if not Cust.Get(SalesHeader_GT."Bill-to Customer No.") then
                     Clear(Cust);
 
-                FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, SalesHeader_GT); //BEDAV HW 12.09.16 +CustAddr
+                FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, SalesHeader_GT);
                 for i := 1 to ArrayLen(ShipToAddr) do
                     if ShipToAddr[i] <> CustAddr[i] then
                         TempPrintMatrixContainer_GTT.Reset();

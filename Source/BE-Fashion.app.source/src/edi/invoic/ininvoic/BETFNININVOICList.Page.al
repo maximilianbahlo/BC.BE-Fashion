@@ -4,9 +4,6 @@
 /// </summary>
 page 5079491 "BET FN IN INVOIC List"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 2047, 3017, 3018
-    // BEDAV OL CZ 15.01.15 anpassung actions
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN INVOICs';

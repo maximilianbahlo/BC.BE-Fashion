@@ -4,7 +4,6 @@
 /// </summary>
 table 5079248 "BET FN Gratification Line"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
     Caption = 'Gratification Line';
     DataCaptionFields = "Document No.";

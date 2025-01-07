@@ -25,7 +25,6 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         EANUnkownTxt: Label 'EAN unknown.';
         EmptyScanTxt: Label 'Empty scan.';
     begin
-        // beterna THK 29.04.20 - Vorerst nur für EAN-Scan - Konzept für Scan von Serien- und Chargennr. muss zuerst noch erarbeitet werden
         MDEProcess_PT.TestField("Location Code");
         if Value_P = '' then begin
             ErrorMessage_P := EmptyScanTxt;
@@ -590,7 +589,6 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         DocumentNo_L: Code[20];
     begin
-        // beterna WO THK 17.05.19 - Verarbeitung aus Report 7390 kopiert
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."Phys. Invt. W. T. Name" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Phys. Invt. W. T. Name"));

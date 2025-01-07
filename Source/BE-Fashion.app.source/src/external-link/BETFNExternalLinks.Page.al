@@ -4,7 +4,6 @@
 /// </summary>
 page 5407861 "BET FN External Links"
 {
-    // beterna GVO 09.11.2018 - Anlage Objekt
 
     ApplicationArea = All;
     UsageCategory = Lists;

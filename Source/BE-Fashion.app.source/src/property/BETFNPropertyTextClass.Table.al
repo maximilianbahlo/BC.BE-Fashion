@@ -4,7 +4,6 @@
 /// </summary>
 table 5138682 "BET FN Property Text Class"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Property Text Class';
     DrillDownPageId = "BET FN Property Text Class";

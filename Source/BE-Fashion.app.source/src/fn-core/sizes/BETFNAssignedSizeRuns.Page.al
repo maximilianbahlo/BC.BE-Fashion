@@ -4,8 +4,6 @@
 /// </summary>
 page 5079206 "BET FN Assigned Size Runs"
 {
-    // beterna MTH 31.05.18 Setzen der Globalen Variablen
-    // beterna ROP 11.06.18 #1141, Anp.OnAfterGetRecord
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -30,7 +28,7 @@ page 5079206 "BET FN Assigned Size Runs"
                 {
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();    //beterna MTH 31.05.18
+                        CurrPage.Update();
                     end;
                 }
                 field(AllSizes_G; AllSizesText_G)
@@ -75,7 +73,7 @@ page 5079206 "BET FN Assigned Size Runs"
         if SizesAssigned_GT.Find('-') then
             repeat
                 Delimiter_L := '  ';
-                if (StrLen(SizesAssigned_GT.Size) + StrLen(AllSizesText_G) + StrLen(Delimiter_L)) <= MaxStrLen(AllSizesText_G) then //FN ROP 11.06.18
+                if (StrLen(SizesAssigned_GT.Size) + StrLen(AllSizesText_G) + StrLen(Delimiter_L)) <= MaxStrLen(AllSizesText_G) then
                     AllSizesText_G := CopyStr(AllSizesText_G + SizesAssigned_GT.Size + Delimiter_L, 1, MaxStrLen(AllSizesText_G));
             until SizesAssigned_GT.Next() = 0;
         AllSizesText_G := DelChr(AllSizesText_G, '>', ' ');
@@ -83,7 +81,7 @@ page 5079206 "BET FN Assigned Size Runs"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        AllSizesText_G := '';   //beterna MTH 31.05.18
+        AllSizesText_G := '';
     end;
 
     trigger OnOpenPage()

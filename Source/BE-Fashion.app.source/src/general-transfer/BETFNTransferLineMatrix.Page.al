@@ -5,8 +5,6 @@
 /// </summary>
 page 5079368 "BET FN Transfer Line Matrix"
 {
-    // BEDAV   SF  18.03.16 neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt
-    // beterna ROP 19.06.18 #1141, Anzeige 40 Größen
 
     Caption = 'Transfer Line Matrix';
     DeleteAllowed = false;
@@ -719,10 +717,8 @@ page 5079368 "BET FN Transfer Line Matrix"
 
                     trigger OnAction()
                     begin
-                        //BEDAV SF 18.03.16...
                         DisbandMatrix(false);
                         DisbandMatrixFromActionMenü_G := true;
-                        //...BEDAV SF 18.03.16
                         //STATT:
                         /*
                         MatrixMgt_LC.DisbandMatrixIntoTransferLine(MatrixBufferTemp_GTT,TransferLine_GT);
@@ -763,10 +759,8 @@ page 5079368 "BET FN Transfer Line Matrix"
 
     trigger OnClosePage()
     begin
-        //BEDAV SF 18.03.16...
         if not DisbandMatrixFromActionMenü_G then
             DisbandMatrix(true);
-        //...BEDAV SF 18.03.16
     end;
 
     trigger OnFindRecord(Which: Text): Boolean
@@ -801,8 +795,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldVisible18_G := true;
         FieldVisible19_G := true;
         FieldVisible20_G := true;
-
-        //FN ROP 19.06.18...
         FieldVisible21_G := true;
         FieldVisible22_G := true;
         FieldVisible23_G := true;
@@ -823,7 +815,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldVisible38_G := true;
         FieldVisible39_G := true;
         FieldVisible40_G := true;
-        // ...FN ROP 19.06.18
 
         FieldEditable1_G := true;
         FieldEditable2_G := true;
@@ -845,8 +836,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldEditable18_G := true;
         FieldEditable19_G := true;
         FieldEditable20_G := true;
-
-        //FN ROP 19.06.18...
         FieldEditable21_G := true;
         FieldEditable22_G := true;
         FieldEditable23_G := true;
@@ -867,7 +856,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldEditable38_G := true;
         FieldEditable39_G := true;
         FieldEditable40_G := true;
-        // ...FN ROP 19.06.18
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -891,7 +879,7 @@ page 5079368 "BET FN Transfer Line Matrix"
         MatrixMgt_GC.CreateMatrixFromTransferLine(TransferLine_GT, TempMatrixBuffer_GTT);
         SetupMatrixForm();
         DisplaySizes();
-        DisbandMatrixFromActionMenü_G := false;//BEDAV SF 18.03.16
+        DisbandMatrixFromActionMenü_G := false;
     end;
 
     var
@@ -1044,8 +1032,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldVisible18_G := IntegerBuffer_L > 17;
         FieldVisible19_G := IntegerBuffer_L > 18;
         FieldVisible20_G := IntegerBuffer_L > 19;
-
-        //FN ROP 19.06.18...
         FieldVisible21_G := IntegerBuffer_L > 20;
         FieldVisible22_G := IntegerBuffer_L > 21;
         FieldVisible23_G := IntegerBuffer_L > 22;
@@ -1066,7 +1052,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         FieldVisible38_G := IntegerBuffer_L > 37;
         FieldVisible39_G := IntegerBuffer_L > 38;
         FieldVisible40_G := IntegerBuffer_L > 39;
-        // ...FN ROP 19.06.18
     end;
 
     local procedure SetFieldsEditable()
@@ -1136,8 +1121,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         Editable_L := LineEditable_L and
           MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 20"));
         FieldEditable20_G := Editable_L;
-
-        //FN ROP 19.06.18...
         Editable_L := LineEditable_L and
           MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 21"));
         FieldEditable21_G := Editable_L;
@@ -1198,7 +1181,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         Editable_L := LineEditable_L and
           MatrixMgt_GC.CheckIfVariantExists(TempMatrixBuffer_GTT, Rec, Rec.FieldNo("Field 40"));
         FieldEditable40_G := Editable_L;
-        // ...FN ROP 19.06.18
     end;
 
     local procedure FieldsOnFormat()
@@ -1212,7 +1194,6 @@ page 5079368 "BET FN Transfer Line Matrix"
         ConfirmManagement: Codeunit "Confirm Management";
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
-        //BEDAV SF 18.03.16
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
                 exit;

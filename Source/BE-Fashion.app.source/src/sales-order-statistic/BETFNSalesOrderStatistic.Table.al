@@ -4,10 +4,6 @@
 /// </summary>
 table 5079411 "BET FN Sales Order Statistic"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV SF 10.12.14 Query von OL
-    // BEDAV USC 21.10.15 + 29.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Sales Order Statistic';
     DataClassification = CustomerContent;
@@ -538,7 +534,6 @@ table 5079411 "BET FN Sales Order Statistic"
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
-        // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetCurrentKey("Source No.", "Item No.", "BET FN Colour", "BET FN Size Run", "Location Code", "Source Type", "Source Subtype");
         WarehouseShipmentLine_LT.SetRange("Source Type", SourceType_P);

@@ -4,9 +4,6 @@
 /// </summary>
 page 5232557 "BET FN Advice"
 {
-    // BEDAV bf SF 09.03.16 neue Fkt.Wareneingang erstellen,Lagerbewegung erstellen
-    // BEDAV FD 18.03.16 Action zum Aufruf von Wareneingangszeilen
-    // BEDAV DAN 22.11.16 Parameter für FinishAdvice ergänzt
 
     Caption = 'Advice';
     DeleteAllowed = false;
@@ -316,10 +313,8 @@ page 5232557 "BET FN Advice"
                             exit;
 
                         Clear(AdviceMgt_LC);
-                        //BEDAV DAN 22.11.16..
                         AdviceMgt_LC.FinishAdvice(Rec, false);
                         //AdviceMgt_LC.FinishAdvice(Rec);
-                        //..BEDAV DAN 22.11.16
                         CurrPage.Close();
                     end;
                 }

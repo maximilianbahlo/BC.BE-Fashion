@@ -12,7 +12,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
     /// <param name="SalesShptLine_PT">VAR Record "Sales Shipment Line".</param>
     procedure SetSalesShpLineFilters_FN(var SalesShptLine_PT: Record "Sales Shipment Line")
     begin
-        // beterna SKe 09.04.2019
         // FN Filter & Key auf zu holenden Lieferzeilen setzen
         SalesShptLine_PT.SetRange("BET FN Complete In Invoice", false);
         SalesShptLine_PT.SetCurrentKey("Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Qty. Shipped Not Invoiced", "Authorized for Credit Card");
@@ -34,18 +33,14 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         OnBeforeProcessOnBeforeTransferLineToSalesDoc_FN(SalesShipmentHeader_PT, SalesShipmentLine_PT, SalesHeader_PT, TransferLine_P, IsHandled);
         if IsHandled then
             exit;
-
-        // beterna SKe 10.04.2019
         // FN-Funktionen vor Übernahme der Verkaufslieferzeilen in die Verkaufsrechnung. Ausgelagert aus CU 64.
         if IsEmptyInvoice_FN(SalesHeader_PT) then
-            FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader_PT, SalesShipmentHeader_PT)  // BEDAV SF 23.02.16 in Funktion ausgelagert
+            FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader_PT, SalesShipmentHeader_PT)
         else
-            // BEDAV SF 23.02.16...
             TransferLine_P := CheckSalesHeaderInFieldsWithSalesShpHeader_FN(1,
                                                                       SalesHeader_PT,
                                                                       SalesShipmentHeader_PT,
                                                                       TempSalesHeaderCreated_LTT);  // wird für Typ 1 nicht verwendet
-                                                                                                    // ...BEDAV SF 23.02.16
     end;
 
     local procedure IsEmptyInvoice_FN(SalesHeader_PT: Record "Sales Header"): Boolean
@@ -65,7 +60,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
     /// <param name="SalesShipmentHeader_PT">Record "Sales Shipment Header".</param>
     procedure FillSalesHeaderInvFieldsFromSaleShpHeader_FN(var SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header")
     begin
-        // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
         // Aufruf  C64
         //         C5763 --> Wurde auskommentiert, da in C5763 immer die C64 aufgerufen wird
         SalesHeader_PT.TestField("Document Type", SalesHeader_PT."Document Type"::Invoice);
@@ -155,7 +149,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         XOrYDifferentErr: Label '%1 or %2 different', Comment = '%1 %2';
         IsHandled: Boolean;
     begin
-        // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
         // Aufruf C 64 oder C 5763
         // TypOfCheck_P
         //          0  Filter  --> Analog C5763 (USE SalesShipmentHeader_PT and SalesHeader_PTT)
@@ -263,7 +256,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         GetShipmentsLbl: Label 'Get Shipments';
         GetShipmentsQst: Label 'Get %1 Shipments?', Comment = '%1';
     begin
-        // BEDAV SF 19.02.16
         // "Lieferscheine holen": Verkaufslieferungen auf Kopfebene in Verkaufsrechnung importieren.
         // nicht temporär da Filter etc. + markieren nicht immer zusammenspielt
         SalesHeader_PT.TestField("Document Type", SalesHeader_PT."Document Type"::Invoice);
@@ -272,7 +264,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         SalesGetShipment_LC.SetSalesHeader(SalesHeader_PT);
 
         SalesShipmentHeader_LT.Reset();
-        SalesShipmentHeader_LT.SetCurrentKey("Bill-to Customer No.", "Currency Code", "BET FN Shipped Not Invoiced"); // FN Key
+        SalesShipmentHeader_LT.SetCurrentKey("Bill-to Customer No.", "Currency Code", "BET FN Shipped Not Invoiced");
         SalesShipmentHeader_LT.SetRange("Bill-to Customer No.", SalesHeader_PT."Bill-to Customer No.");
         SalesShipmentHeader_LT.SetRange("Currency Code", SalesHeader_PT."Currency Code");
         SalesShipmentHeader_LT.SetRange("BET FN Shipped Not Invoiced", true);

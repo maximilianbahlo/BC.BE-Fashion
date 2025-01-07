@@ -19,8 +19,6 @@ codeunit 5138705 "BET FN Calculate Prod Ord Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna CLI 25.07.19 aus COD99000773 Fkt. TransferBOM
         if not Item.Get(ProdOrderLine."Item No.") then
             Item.Init();
         if Item."BET FN Item Type" = Item."BET FN Item Type"::Production then begin
@@ -44,8 +42,6 @@ codeunit 5138705 "BET FN Calculate Prod Ord Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-            
-        // beterna CLI 26.07.19 aus COD99000773 Fkt. TransferBOMProcessItem
         ProdOrderComponent."Variant Code" := ProductionBOMLine."Variant Code";
         ProdOrderComponent."BET FN Size Run" := ProductionBOMLine."BET FN Ingredient Size Run";
         ProdOrderComponent."BET FN Size" := ProductionBOMLine."BET FN Ingredient Size";

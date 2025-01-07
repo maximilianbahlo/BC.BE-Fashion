@@ -26,7 +26,6 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
     begin
-        // [pmde] beterna SFI 16.04.20
         RegWhseActReqFunctions_LC.OnBeforeCreateRegActivHeader(WhseActivityHeader, IsHandled, RegisteredWhseActivityHdr, RegisteredInvtMovementHdr);
     end;
 
@@ -35,7 +34,6 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
     begin
-        // [pmde] beterna SFI 16.04.20
         RegWhseActReqFunctions_LC.OnAfterInitRegActLine(WarehouseActivityLine, RegisteredWhseActivityLine);
     end;
 
@@ -44,7 +42,6 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
     begin
-        // [pmde] beterna SFI 16.04.20
         RegWhseActReqFunctions_LC.OnAfterInitRegInvtMovementLine(WarehouseActivityLine, RegisteredInvtMovementLine);
     end;
 
@@ -53,7 +50,6 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
     begin
-        // [pmde] beterna SFI 16.04.20
         RegWhseActReqFunctions_LC.OnBeforeCheckLines(WarehouseActivityHeader, WarehouseActivityLine);
     end;
 }

@@ -4,18 +4,6 @@
 /// </summary>
 report 5079413 "BET FN Warehouse Pstd Shpt FN"
 {
-    // FN TB 09.07.14 Bericht 7309 kopiert und komplett umgebaut
-    // FN TB 12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
-    // FN SF 28.03.15 Artikelnr. 2 anhand von Einrichtung
-    // BEDAV SF 18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)
-    // BEDAV HW 12.09.16 Picture umgestellt
-    // FN CLI 27.06.17 Ticket #923: Fehlende Gesamtmenge Matrix ergänzt
-    // FN CLI 15.03.18 Ticket #1066: Fieldcaptions durch Textkonstanten ersetzt
-    // beterna ROP 14.06.2018 Ticket #1141: Anp. Posted Whse. Shipment Header - OnAfterGetRecord()
-    // beterna LS  21.06.2018 : Footer, Code-Kapselung, Layout Anpassungen
-    // beterna ROP 29.06.2018 #1139
-    // beterna CLI 05.11.2018 #1087 PrintSize
-    // beterna CLI 05.03.19 Code-Isolierung: Anpassung globale Variable in Fkt. "FormatAddressFields" (COD365 -> COD5079419)
 
     ApplicationArea = Warehouse;
     UsageCategory = ReportsAndAnalysis;
@@ -305,7 +293,6 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                     InStream_L: InStream;
                     OutStream_L: OutStream;
                 begin
-                    // FN TB 12.08.14 ...
                     Clear(Item_GT);
                     Clear(TempBlob_GC);
                     TempTenantMedia_GTT.Reset();
@@ -319,7 +306,6 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                                 CopyStream(OutStream_L, InStream_L);
                             end;
                         end;
-                    // ... FN TB 12.08.14
 
                     if SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
                         if SizesAssigned_LT."Print Size" <> '' then
@@ -327,7 +313,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
                     TotalAmount_G += Round(Quantity * "BET FN Unit Price");
 
-                    ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Posted Whse. Shipment Line"."Item No."); //BEDAV SF 28.03.15
+                    ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Posted Whse. Shipment Line"."Item No.");
                 end;
 
                 trigger OnPreDataItem()
@@ -797,8 +783,6 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                         TempPrintMatrixContainer_GTT.Next();
 
                     TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, LanguageCode_G);
-
-                    // FN TB 12.08.14 ...
                     Clear(Item_GT);
                     Clear(TempBlob_GC);
                     TempTenantMedia_GTT.Reset();
@@ -812,17 +796,16 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                                 CopyStream(OutStream_L, InStream_L);
                             end;
                         end;
-                    // ... FN TB 12.08.14
 
                     TotalAmount_G += Round(TempPrintMatrixContainer_GTT.Sum * TempPrintMatrixContainer_GTT.Price);
 
                     PrintSecondMatrixLine_G := TempPrintMatrixContainer_GTT."Size 13" <> '';// 12 Größen pro Zeile
-                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
-                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
+                    PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');
+                    PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');
 
-                    ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 28.03.15
+                    ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No.");
 
-                    TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum; //FN CLI 27.06.17
+                    TotalQty_G := TotalQty_G + TempPrintMatrixContainer_GTT.Sum;
                 end;
 
                 trigger OnPreDataItem()
@@ -836,7 +819,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
                     TotalAmount_G := 0;
 
-                    TotalQty_G := 0;  //FN CLI 27.06.17
+                    TotalQty_G := 0;
                 end;
             }
 
@@ -860,7 +843,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                                 Clear(Customer_GT);
                             LanguageCode_G := Customer_GT."Language Code";
                             DestinationNoCaption_G := CustomerNoLbl;
-                            CountryCode_G := Customer_GT."Country/Region Code";//FN ROP 29.06.18
+                            CountryCode_G := Customer_GT."Country/Region Code";
                         end;
                     "BET FN Destination Type"::Vendor:
                         begin
@@ -868,22 +851,19 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                                 Clear(Vendor_GT);
                             LanguageCode_G := Vendor_GT."Language Code";
                             DestinationNoCaption_G := VendorNoLbl;
-                            CountryCode_G := Vendor_GT."Country/Region Code";//FN ROP 29.06.18
+                            CountryCode_G := Vendor_GT."Country/Region Code";
                         end;
                     "BET FN Destination Type"::Location:
                         begin
                             DestinationNoCaption_G := DestLocationLbl;
                             Clear(LanguageCode_G);
-                            Clear(CountryCode_G);//FN ROP 29.06.18
+                            Clear(CountryCode_G);
                         end;
                 end;
 
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault(LanguageCode_G);
-
-                //beterna LS 21.06.2018...
                 FormatAddressFields();
                 FormatDocumentFields("Posted Whse. Shipment Header");
-                //...beterna LS 21.06.2018 statt:
                 // FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");
                 //
                 // if ShipmentMethod_GT.Get("Shipment Method Code") then
@@ -912,8 +892,8 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                                                                             , TempPrintMatrixContainer_GTT
                                                                             , TempPrintMatrixContainerEntry_GTT
                                                                             , PrintAllSizes_G
-                                                                            , CompressSizes_G //FN ROP 14.06.18...
-                                                                            , PrintReferenceSize_G //FN ROP 29.06.18
+                                                                            , CompressSizes_G
+                                                                            , PrintReferenceSize_G
                                                                             );
                 end;
             end;
@@ -955,10 +935,8 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 22.06.18...
                             if PrintAllSizes_G then
                                 CompressSizes_G := false;
-                            // ...FN ROP 22.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
@@ -970,10 +948,8 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
                         trigger OnValidate()
                         begin
-                            //FN ROP 14.06.18...
                             if CompressSizes_G then
                                 PrintAllSizes_G := false;
-                            // ...FN ROP 14.06.18
                         end;
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
@@ -1018,7 +994,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
         trigger OnOpenPage()
         begin
-            PrintReferenceSize_G := true;//FN ROP 29.06.18
+            PrintReferenceSize_G := true;
         end;
     }
 
@@ -1040,8 +1016,6 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     begin
         if PrintLogo_G then
             CompanyInformation_GT.CalcFields(Picture);
-
-        //beterna LS 21.06.2018 verschoben nach FormatAddressFields
         //FormatAddress_GC.Company(CompAddr_G,CompanyInformation_GT);
 
         CurrReportNo := Report::"BET FN Warehouse Pstd Shpt FN";
@@ -1122,16 +1096,11 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
     local procedure FormatAddressFields()
     begin
-        // beterna CLI 05.03.19...
         // statt: FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");
         FormatAddressFunctions_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G, "Posted Whse. Shipment Header");
-        // ...beterna CLI 05.03.19
         FormatAddress_GC.Company(CompAddr_G, CompanyInformation_GT);
-
-        //beterna LS 11.06.2018...
         if UseEpostLayout_G then
             CompressArray(ShipToAddr_G);
-        //...beterna LS 11.06.2018
     end;
 
     local procedure FormatDocumentFields(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")

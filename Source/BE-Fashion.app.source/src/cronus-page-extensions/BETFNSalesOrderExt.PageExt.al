@@ -34,12 +34,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             var
                 CustomerSearch_LP: Page "BET FN Customer Search";
             begin
-                // BEDAV USC 24.07.14..
                 CustomerSearch_LP.LookupMode(true);
                 if CustomerSearch_LP.RunModal() = Action::LookupOK then
                     Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
                 CurrPage.Update(true);
-                // ..BEDAV USC 24.07.14
             end;
         }
 
@@ -544,10 +542,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // [fashion-documents] ...
+                    // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                    // ...[fashion-documents]
                 end;
             }
             action("BET FN Value Added Services")
@@ -800,8 +797,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // beterna THK 20.04.20
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
                 end;
             }
@@ -842,13 +837,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 begin
                     // [licensing]
                     CheckLicence();
-
-                    // Fashion BEDAV YB 29.11.2016 ...
                     if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
                     KeepInStockMgt_LC.CreateKeepInStockQtyFromSalesOrder(Rec, true);
-                    // ... Fashion BEDAV YB 29.11.2016
                 end;
             }
             group("BET FN Put Quantity")
@@ -1021,7 +1013,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
                         CalledBy: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post";
                     begin
-                        // BEDAV CZ 11.04.16
 
                         // [licensing]
                         CheckLicence();

@@ -4,7 +4,6 @@
 /// </summary>
 report 5407677 "BET FN Whse Shipments Crt Pick"
 {
-    // beterna SFI 22.04.20 initialisiert --> kopiert von 7318 Report, müssen für n WAs eine Kommissionierung erstellen
 
     Caption = 'Whse.-Shipment - Create Pick';
     ProcessingOnly = true;

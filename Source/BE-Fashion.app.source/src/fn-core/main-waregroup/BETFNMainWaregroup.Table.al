@@ -4,8 +4,6 @@
 /// </summary>
 table 5079281 "BET FN Main Waregroup"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5079312 Def. No. Series
 
     Caption = 'Main Waregroup';
     DrillDownPageId = "BET FN Main Waregroup";

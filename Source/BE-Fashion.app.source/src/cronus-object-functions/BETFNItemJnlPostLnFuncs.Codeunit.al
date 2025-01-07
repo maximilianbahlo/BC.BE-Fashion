@@ -17,7 +17,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="ItemJnlLine_PT">Record "Item Journal Line".</param>
     procedure FillFNFieldsInInsertCapValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 30.04.2019
         //Fill fashion fields inInsertCapValueEntry().
         ValueEntry_PT."Location Code" := ItemJnlLine_PT."Location Code";
 
@@ -36,7 +35,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="OldItemLedgerEntry_PT">VAR Record "Item Ledger Entry".</param>
     procedure FillFNFieldsInApplyItemLedgEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var OldItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
-        // beterna SKe 02.05.2019
         //Fill fashion fields inFillFNFieldsOnApplyItemLedgEntry().
         if not ItemLedgerEntry_PT.Positive then begin
             ItemLedgerEntry_PT."BET FN Source Purchaser Code" := OldItemLedgerEntry_PT."BET FN Source Purchaser Code";
@@ -44,10 +42,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             ItemLedgerEntry_PT."BET FN Season" := OldItemLedgerEntry_PT."BET FN Season";
             ItemLedgerEntry_PT."BET FN Campaign Code" := OldItemLedgerEntry_PT."BET FN Campaign Code";
         end else
-            //BET FN TK 13.10.21 #15346 Posten Renovierung ...
-            // if (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Single Ident") and
-            //   (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Group Ident")
-            //... #15346  
             if (ItemLedgerEntry_PT."Serial No." = '') and
                (ItemLedgerEntry_PT."Lot No." = '')
             then begin
@@ -70,7 +64,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ItemTrackingCode_LT: Record "Item Tracking Code";
         ItemTrackingSerialNoCannotBeAppliedErr: Label 'Item Tracking Serial No. %1 Lot No. %2 for Item No. %3 Variant %4 cannot be fully applied.', Comment = '%1 %2 %3 %4';
     begin
-        // beterna SKe 02.05.2019
         // Negative Bestandsprüfung für Artikel mit Item Tracking Code
         if ItemLedgerEntry_PT.Open then
             if not ((ItemJournalLine_PT."Document Type" in [ItemJournalLine_PT."Document Type"::"Purchase Return Shipment", ItemJournalLine_PT."Document Type"::"Purchase Receipt"]) and
@@ -97,15 +90,11 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
     procedure FillFNFieldsInInsertPhysInventoryEntry(var PhysInvtLedgEntry_PT: Record "Phys. Inventory Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 03.05.2019
         //Fill fashion fields inInsertPhysInventoryEntry().
         // EDI / [consignment]
         PhysInvtLedgEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // [consignment] BEDAV CZ 12.02.16
-        // BEDAV CZ 11.03.16 ...
         if ItemJournalLine_PT."BET FN Physical Invt Doc No" <> '' then
             PhysInvtLedgEntry_PT."Document No." := ItemJournalLine_PT."BET FN Physical Invt Doc No";
-        // ... BEDAV CZ 11.03.16
         // FN Datenmodell
         PhysInvtLedgEntry_PT."BET FN Colour" := ItemJournalLine_PT."BET FN Colour";
         PhysInvtLedgEntry_PT."BET FN Size Run" := ItemJournalLine_PT."BET FN Size Run";
@@ -120,13 +109,11 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 #pragma warning restore AL0432
         PhysInvtLedgEntry_PT."BET FN Vendor Item No 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
         PhysInvtLedgEntry_PT."BET FN Statistic Colour Code" := ItemJournalLine_PT."BET FN Statistic Colour Code";
-        // BEDAV USC 16.10.15
         PhysInvtLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
         PhysInvtLedgEntry_PT."Inventory Posting Group" := ItemJournalLine_PT."Inventory Posting Group";
         PhysInvtLedgEntry_PT."BET FN Gross Sales Price LCY" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
         PhysInvtLedgEntry_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type";
         PhysInvtLedgEntry_PT."BET FN Item Category Code" := ItemJournalLine_PT."Item Category Code";
-        //PhysInvtLedgEntry_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         PhysInvtLedgEntry_PT."Salespers./Purch. Code" := ItemJournalLine_PT."Salespers./Purch. Code";
         // FN Dimensionen
         PhysInvtLedgEntry_PT."BET FN FDim1" := ItemJournalLine_PT."BET FN FDim1";
@@ -154,7 +141,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="OldItemLedgEntry_PT">Record "Item Ledger Entry".</param>
     procedure FillFNFieldsInInsertApplEntry(var ItemApplnEntry_PT: Record "Item Application Entry"; ItemLedgEntry_PT: Record "Item Ledger Entry"; OldItemLedgEntry_PT: Record "Item Ledger Entry")
     begin
-        // beterna SKe 03.05.2019
         //Fill fashion fields inInsertApplEntry().
         // BruttoLagerwert bei Umlagerung
         if (ItemLedgEntry_PT."Entry Type" = ItemLedgEntry_PT."Entry Type"::Transfer) and
@@ -169,9 +155,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
     procedure FillFNFieldsInInitValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 03.05.2019
         //Fill fashion fields inInitValueEntry().
-        ValueEntry_PT."BET FN Contact No" := ItemJournalLine_PT."BET FN Contact No";  // beterna USC 10.11.17 #1012
+        ValueEntry_PT."BET FN Contact No" := ItemJournalLine_PT."BET FN Contact No";
     end;
 
     /// <summary>
@@ -183,7 +168,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="LotInfoRequired_P">Boolean.</param>
     procedure CheckItemTrackingInfo_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var TrackingSpecification_PT: Record "Tracking Specification"; SNInfoRequired_P: Boolean; LotInfoRequired_P: Boolean)
     begin
-        // beterna SKe 03.05.2019
         // zusätzliche FN-Prüfungen in CheckItemTrackingInfo().
         if SNInfoRequired_P then begin
             CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.", ItemJnlLine_PT."Variant Code", TrackingSpecification_PT."Serial No.", '', ItemJnlLine_PT.Description);
@@ -203,7 +187,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         LotNoInformation_LT: Record "Lot No. Information";
         SerialNoInformation_LT: Record "Serial No. Information";
     begin
-        // beterna SKe 03.05.2019
         // ausgelagert aus COD22.
         // Seriennr.-Information anlegen
         FashionSetup_LT.Get();
@@ -222,8 +205,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                 LotNoInformation_LT.Init();
                 LotNoInformation_LT."Item No." := ItemNo_P;
                 LotNoInformation_LT."Variant Code" := VariantCode_P;
-                LotNoInformation_LT."Lot No." := LotNo_P;  //beterna TSC 13.09.2017
-                                                           //beterna TSC 13.09.2017 LotNoInformation_LT."Lot No." := SerialNo_P;
+                LotNoInformation_LT."Lot No." := LotNo_P;
                 LotNoInformation_LT.Description := Description_P;
                 LotNoInformation_LT.Insert();
             end;
@@ -237,14 +219,12 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="ItemLedgerEntry_PT">VAR Record "Item Ledger Entry".</param>
     procedure FillFNFieldsInInsertValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line"; var ItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
-        // beterna SKe 03.05.2019
         //Fill fashion fields inFillFNFieldsOnInsertValueEntry().
         ValueEntry_PT."BET FN Colour" := ItemLedgerEntry_PT."BET FN Colour";
         ValueEntry_PT."BET FN Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         ValueEntry_PT."BET FN Size" := ItemLedgerEntry_PT."BET FN Size";
         ValueEntry_PT."BET FN Season" := ItemLedgerEntry_PT."BET FN Season";
         ValueEntry_PT."BET FN Order Season" := ItemJournalLine_PT."BET FN Order Season";
-        // BEDAV USC 16.10.15
 
         ValueEntry_PT."BET FN Ship-to Code" := ItemJournalLine_PT."BET FN Ship-to Code";
 
@@ -258,17 +238,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Purchase Type" := ItemLedgerEntry_PT."BET FN Purchase Type";
 
         ValueEntry_PT."BET FN Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
-        //ValueEntry_PT."Product Group Code" := ItemLedgerEntry_PT."Product Group Code";  // beterna CLI 09.12.2018
         ValueEntry_PT."Salespers./Purch. Code" := ItemLedgerEntry_PT."BET FN Salesperson Purchr Code";
         // EDI / [consignment]
         ValueEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // [consignment] BEDAV CZ 12.02.16
-        // [consignment] BEDAV CZ 26.05.16 ...
         if ValueEntry_PT."BET FN Retail Consignment Type" in [ValueEntry_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)", ValueEntry_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"] then begin
             ValueEntry_PT."BET FN VAT Bus Posting Gr Pr" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
             ValueEntry_PT."BET FN VAT Prod Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
         end;
-        // ... [consignment] BEDAV CZ 26.05.16
         if ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" <> 0 then
             ValueEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY"
         else
@@ -285,7 +261,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Valuation Price" := ItemJournalLine_PT."BET FN Valuation Price";
         ValueEntry_PT."BET FN Is Intercompany Sale" := ItemJournalLine_PT."BET FN Is Intercompany Sale";
         ValueEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting";
-        // FN BEDAV 08.02.17
         if ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type"::Sale then
             ValueEntry_PT."BET FN Discount Amount Gs LCY" := -ItemJournalLine_PT."BET FN Discount Amount Gs LCY"
         else
@@ -338,11 +313,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
         ValueEntry_PT."BET FN Cost Amount LCY" := ValueEntry_PT."Cost Amount (Expected)" + ValueEntry_PT."Cost Amount (Actual)";
         ValueEntry_PT."BET FN Physical Inventory" := ItemLedgerEntry_PT."BET FN Physical Inventory";
-
-        // BEDAV FL 20.04.16...
         // Prüfung dass es zu jedem Zugang einen Einstandspreis gibt. ToDo: Prüfen ob andere Stelle besser für Test
         CheckValueEntryWithoutCostAmount(ValueEntry_PT);
-        // ..BEDAV FL 20.04.16
         // Verkaufsprämienposten buchen
         InsertStockValueEntry(ValueEntry_PT, ItemJournalLine_PT);
 
@@ -354,7 +326,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         SalesBonusEntry_LT: Record "BET FN Sales Bonus Entry";
         NextEntryNo_L: Integer;
     begin
-        // beterna SKe 03.05.2019
         // Verkaufsprämienposten buchen
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Sale) and (ItemJournalLine_PT."BET FN Sales Bonus" <> '') and (ItemJournalLine_PT.Quantity <> 0) then begin
             SalesBonusEntry_LT.Reset();
@@ -374,9 +345,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             SalesBonusEntry_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             SalesBonusEntry_LT."External Document No." := CopyStr(ItemJournalLine_PT."External Document No.", 1, MaxStrLen(SalesBonusEntry_LT."External Document No."));
             SalesBonusEntry_LT."Serial No." := ValueEntry_PT."BET FN Serial No";
-            // beterna DAN 06.04.16 vom Wertposten
             SalesBonusEntry_LT."Lot No." := ValueEntry_PT."BET FN Lot No";
-            // beterna DAN 06.04.16 vom Wertposten
             SalesBonusEntry_LT."Bonus Code" := ItemJournalLine_PT."BET FN Sales Bonus";
             SalesBonusEntry_LT.Quantity := ItemJournalLine_PT.Quantity;
             if SalesBonus_LT.Get(SalesBonusEntry_LT."Bonus Code") then begin
@@ -406,7 +375,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         Item_LT: Record Item;
         VATPostingSetup_LT: Record "VAT Posting Setup";
     begin
-        // beterna SKe 03.05.2019
         // Für die Berechnung des Einkaufs-DB wird Netto-Verkaufswert benötigt
         ExpSalesAmountNet := 0;
         if Item_LT.Get(ItemJournalLine_PT."Item No.") then begin
@@ -425,9 +393,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     var
         Sign_L: Integer;
     begin
-        // beterna SKe 02.05.2019
         //Fill fashion fields inInsertCorrValueEntry().
-        // BEDAV DAN 10.10.16
         // Ermittlung von Sign, da Wert nicht übergeben wird..
         case true of
             OldValueEntry_PT."Valued Quantity" <> 0:
@@ -435,7 +401,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             (OldValueEntry_PT."Cost Amount (Actual)" + OldValueEntry_PT."Cost Amount (Expected)") <> 0:
                 Sign_L := (NewValueEntry_PT."Cost Amount (Actual)" + NewValueEntry_PT."Cost Amount (Expected)") / (OldValueEntry_PT."Cost Amount (Actual)" + OldValueEntry_PT."Cost Amount (Expected)")
         end;
-        // ..BEDAV DAN 10.10.16
 
         NewValueEntry_PT."BET FN Cost Amount LCY" := 0;
         NewValueEntry_PT."BET FN Fashion Quantity" := 0;
@@ -473,7 +438,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Size" := ItemJournalLine_PT."BET FN Size";
         NewItemLedgEntry_PT."BET FN Season" := ItemJournalLine_PT."BET FN Season";
         NewItemLedgEntry_PT."BET FN Order Season" := ItemJournalLine_PT."BET FN Order Season";
-        // BEDAV USC 16.10.15
         NewItemLedgEntry_PT."BET FN Campaign Code" := ItemJournalLine_PT."BET FN Campaign No";
         NewItemLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
 
@@ -500,7 +464,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Sales Zone" := ItemJournalLine_PT."BET FN Sales Zone";
 
         NewItemLedgEntry_PT."Item Category Code" := ItemJournalLine_PT."Item Category Code";
-        //NewItemLedgEntry_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         NewItemLedgEntry_PT."BET FN Salesperson Purchr Code" := ItemJournalLine_PT."Salespers./Purch. Code";
 
         NewItemLedgEntry_PT."BET FN Source Supplier Code" := ItemJournalLine_PT."BET FN Vendor No";
@@ -511,15 +474,12 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY";
 
         NewItemLedgEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // [consignment] BEDAV CZ 12.02.16        
-        // BEDAV SF 10.03.16 ... LDIFF Lieferdifferenzen
         NewItemLedgEntry_PT."BET FN Receipt Correction" := ItemJournalLine_PT."BET FN Receipt Correction";
         NewItemLedgEntry_PT."BET FN Origin Purchase Ord No" := ItemJournalLine_PT."BET FN Origin Purchase Ord No";
-        // ... BEDAV SF 10.03.16
         NewItemLedgEntry_PT."BET FN Valuation Price" := ItemJournalLine_PT."BET FN Valuation Price";
         NewItemLedgEntry_PT."BET FN Physical Inventory" := ItemJournalLine_PT."Phys. Inventory";
         NewItemLedgEntry_PT."BET FN Is Intercompany Sale" := ItemJournalLine_PT."BET FN Is Intercompany Sale";
-        NewItemLedgEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting"; //FN BEDAV 08.02.17
+        NewItemLedgEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting";
 
         NewItemLedgEntry_PT."BET FN Ship-to Code" := ItemJournalLine_PT."BET FN Ship-to Code";
 
@@ -551,20 +511,14 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
     begin
-        // beterna SKe 03.05.2019
         // Errichten von EDI Export Entries bei Buchung eines Artikelpostens
-        // BEDAV CZ 08.03.16 ...
         Clear(OUTSLSRPTMgt_LC);
         OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromItemLedgerEntry(ItemLedgerEntry_PT, ItemJournalLine_PT);
 
         Clear(OUTINVRPTMgt_LC);
         OUTINVRPTMgt_LC.CreateOutInvrptEntryTransferFromItemLedgerEntry(ItemLedgerEntry_PT);
-        // ... BEDAV CZ 08.03.16
-
-        //beterna TSC 21.08.2017...
         Clear(OUTINVRPTMgt_LC);
         OUTINVRPTMgt_LC.CreateOutInvrptEntryAdjustmentFromItemLedgerEntry(ItemLedgerEntry_PT);
-        //...beterna TSC 21.08.2017
     end;
 
     /// <summary>
@@ -611,9 +565,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ItemNo_L: Code[20];
         UnitCostZeroErr: Label 'Unit Cost for Item %1, Variant Code %2 ((%4 - %5 - %6 - %7) , Location Code %3 is Zero.', Comment = '%1 %2 %3 %4 %5 %6 %7';
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB14
-        // BEDAV FL 20.04.16.
         // Kennzeichen je Lagerort
         // nur für den Notfall im Rahmen z. Bsp. des Go-Live um auch einmal im Ausnahmefall eine Buchung ohne Einstandspreis buchen zu können
 
@@ -628,19 +580,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
         if Location_LT."BET FN No Check Unit Cost Nec" then
             exit;
-
-        // beterna USC 21.06.17 Prüfung Einstandspreis Umlagerung (#922)...
         if ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type"::Transfer then
             exit;
-        // ...beterna USC 21.06.17
 
         if not Item_LT.Get(ValueEntry_PT."Item No.") then
             Clear(Item_LT);
-
-        // Fashion beterna SFI 11.06.18...
         if Item_LT."BET FN No Check Unit Cost Nec" then
             exit;
-        // ... Fashion beterna SFI 11.06.18
 
         if not ItemVariant_LT.Get(ValueEntry_PT."Item No.", ValueEntry_PT."Variant Code") then
             Clear(ItemVariant_LT);
@@ -670,7 +616,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     var
         Location_LT: Record Location;
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB14
 
         if not Location_LT.Get(LocationCode_P) then
@@ -688,10 +633,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         Location_LT: Record Location;
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB14
         // Buchung nur für Lagerorte in dennen der gleiche Mandant wie der aktuell ausgewählte oder LEER (für IC Lagerorte) enhalten ist
-        // beterna THK 19.10.23 Exception for ic drop shipping
         if Location_P = '' then
             exit;
 

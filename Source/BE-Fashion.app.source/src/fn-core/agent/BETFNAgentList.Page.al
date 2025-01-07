@@ -5,10 +5,6 @@
 page 5079239 "BET FN Agent List"
 {
     // [commission]
-    // BEDAV SF 22.04.15 Stapel Prov für Vertreter
-    // BEDAV CLI 23.09.15 Fkt. GetSelectionFilter_FN
-    // BEDAV USC 13.07.16 Anzeige Belegzeilen (Ticket 724)
-    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
     Caption = 'Agents';
@@ -172,10 +168,8 @@ page 5079239 "BET FN Agent List"
         Agent: Record "BET FN Agent";
         SelectionFilterManagement: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        //BEDAV CLI 23.09.15 ..
         CurrPage.SetSelectionFilter(Agent);
         exit(SelectionFilterManagement.GetSelectionFilterForAgent_FN(Agent));
-        //.. BEDAV CLI 23.09.15
     end;
 
     /// <summary>

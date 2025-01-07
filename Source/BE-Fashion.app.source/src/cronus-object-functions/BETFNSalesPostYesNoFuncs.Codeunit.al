@@ -15,7 +15,6 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
     procedure SalesPostYesNo_FN(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     var
     begin
-        // beterna SKe 24.04.2019
         // FN Funktion zum Aufruf von Cod 80 Sales-Post. Ersetzt CU 81 Code().
         if IsHandled_P then
             exit;
@@ -40,7 +39,6 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
         FunctionalityNotSupportedErr: Label 'Posting without a COMMIT is currently not supported.';
     begin
-        // beterna SKe 24.04.2019
         // Buchung CU 80 ohne COMMIT.
         SalesSetup_LT.Get();
         if SalesSetup_LT."Post with Job Queue" then
@@ -65,8 +63,6 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
         OnBeforeConfirmPost(SalesHeader, Confirmed, IsHandled);
         if IsHandled then
             exit(Confirmed);
-
-        // beterna SKe 24.04.2019
         // analog CU 81 ConfirmPost().
 
         case SalesHeader."Document Type" of

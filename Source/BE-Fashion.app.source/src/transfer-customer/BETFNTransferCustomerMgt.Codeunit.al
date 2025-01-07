@@ -305,7 +305,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
             ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
 
         if DecimalBuffer_L > 0 then begin
-            //BEDAV HW nur im Falle einer Return Order kann der DecimalBuffer_L > 0 sein
             PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 1, SalesHeader);
             // Abgang
             PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 0, SalesHeader);
@@ -609,7 +608,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
             EntryType_P::NegAdj:
                 begin
                     ItemJnlLine_LT."Location Code" := SalesHeader."BET FN Transfer Cust Loc Code";
-                    //BEDAV HW 29.10.15...
                     Location_LT.Get(ItemJnlLine_LT."Location Code");
                     if (Location_LT."BET FN Global Dim 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
                       (Location_LT."BET FN Global Dim 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then
@@ -620,7 +618,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
                           Database::Item, ItemJnlLine_LT."Item No.",
                           Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
                           Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                    //...BEDAV HW 29.10.15
                 end;
             EntryType_P::PosAdj:
                 ItemJnlLine_LT."Location Code" := TransLine3."Location Code";
@@ -635,7 +632,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."Gen. Prod. Posting Group" := TransLine3."Gen. Prod. Posting Group";
         ItemJnlLine_LT."Inventory Posting Group" := TransLine3."Posting Group";
         ItemJnlLine_LT."Gen. Bus. Posting Group" := TransLine3."Gen. Bus. Posting Group";
-        // beterna USC 20.04.17 (#899)
         ItemJnlLine_LT."Unit of Measure Code" := TransLine3."Unit of Measure Code";
         ItemJnlLine_LT."Qty. per Unit of Measure" := TransLine3."Qty. per Unit of Measure";
         ItemJnlLine_LT."Bin Code" := TransLine3."Bin Code";
@@ -666,7 +662,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
         ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
         ItemJnlLine_LT."BET FN Statistic Colour Code" := TransLine3."BET FN Statistic Colour Code";
-        // BEDAV USC 16.10.15
         ItemJnlLine_LT."BET FN Brand" := TransLine3."BET FN Brand";
         ItemJnlLine_LT."BET FN Division" := FashionItem_LT."BET FN Division";
         ItemJnlLine_LT."BET FN Main Waregroup" := FashionItem_LT."BET FN Main Waregroup";

@@ -14,7 +14,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     var
         Variant_LT: Record "Item Variant";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB246
         if (ReqLine_PT."BET FN Identification Nos Type" <> ReqLine_PT."BET FN Identification Nos Type"::Default) then
             if ReqLine_PT."No." <> '' then
@@ -46,7 +45,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB246
         if (RequisitionLine_PT."Finished Quantity" <> 0) then
             if (RequisitionLine_PT."BET FN Colour" <> xRequisitionLine_PT."BET FN Colour") or (RequisitionLine_PT."BET FN Size Run" <> xRequisitionLine_PT."BET FN Size Run") or (RequisitionLine_PT."BET FN Size" <> xRequisitionLine_PT."BET FN Size") then
@@ -62,14 +60,12 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     var
         EANCard_LT: Record "BET FN EAN";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB246
         if EANCard_LT.Get(EANNo_P) then begin
             ReqLine_PT."No." := EANCard_LT."Item No.";
             ReqLine_PT.Validate(ReqLine_PT."No.");
             ReqLine_PT."BET FN EAN Code" := EANNo_P;
             ReqLine_PT."BET FN Colour" := EANCard_LT."Colour Code";
-            // BEDAV USC 15.10.15
             ReqLine_PT."BET FN Size Run" := EANCard_LT."Size Run";
             ReqLine_PT."BET FN Size" := EANCard_LT.Size;
             ReqLine_PT.Validate(ReqLine_PT."BET FN Size");
@@ -85,13 +81,12 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     var
         EAN_LT: Record "BET FN EAN";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB246
         EAN_LT.SetCurrentKey("Item No.");
         EAN_LT.SetRange("Item No.", RequisitionLine_PT."No.");
         EAN_LT.SetRange("Size Run", RequisitionLine_PT."BET FN Size Run");
         EAN_LT.SetRange(Size, RequisitionLine_PT."BET FN Size");
-        EAN_LT.SetRange("Colour Code", RequisitionLine_PT."BET FN Colour");  // BEDAV USC 15.10.15
+        EAN_LT.SetRange("Colour Code", RequisitionLine_PT."BET FN Colour");
         EAN_LT.SetRange("Vendor No.", RequisitionLine_PT."Vendor No.");
         if EAN_LT.FindFirst() then
             RequisitionLine_PT."BET FN EAN Code" := EAN_LT.Code;
@@ -107,9 +102,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
     begin
-        // beterna KWE 05.08.2019
         // Übernommen aus TAB246
-        // beterna CLI 22.05.19
         RequisitionLine_PT.Validate("BET FN Identification Nos Type", Item_PT."BET FN Identification Nos Type");
         RequisitionLine_PT."Item Category Code" := Item_PT."Item Category Code";
         SizeRunsAssigned_LT.Reset();
@@ -129,7 +122,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var RequisitionLine_PT: Record "Requisition Line")
     begin
-        // beterna KWE 08.08.2019
         // Übernommen aus TAB246 Vendor Item No. - OnValidate().
         RequisitionLine_PT."Vendor Item No." := UpperCase(RequisitionLine_PT."Vendor Item No.");
     end;
@@ -145,7 +137,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         ItemVariant_LT: Record "Item Variant";
         RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
     begin
-        // beterna KWE 22.08.2019
         // Übernommen aus TAB246 "Requisition Line" Variant Code - OnValidate().
         if RequisitionLine_PT."Variant Code" <> '' then begin
             ItemVariant_LT.Get(RequisitionLine_PT."No.", RequisitionLine_PT."Variant Code");

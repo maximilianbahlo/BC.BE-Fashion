@@ -4,7 +4,6 @@
 /// </summary>
 table 5407839 "BET FN Picking Prpsl Bat Setup"
 {
-    // beterna MTH 01.10.18 Objekt erstellt
 
     Caption = 'Picking Proposal Batch Setup';
     DrillDownPageId = "BET FN PickgPrpsl Bat Setup Lt";

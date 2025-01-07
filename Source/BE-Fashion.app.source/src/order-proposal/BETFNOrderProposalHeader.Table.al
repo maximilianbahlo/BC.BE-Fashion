@@ -92,7 +92,7 @@ table 5232710 "BET FN Order Proposal Header"
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Purch.-Orders until Rcpt.-Date"));
-                Validate("Purch.-Comp. until Provi.-Date", "Purch.-Orders until Rcpt.-Date");   // beterna MTH 25.07.18
+                Validate("Purch.-Comp. until Provi.-Date", "Purch.-Orders until Rcpt.-Date");
             end;
         }
         field(102; "Purch.-Comp. until Provi.-Date"; Date)

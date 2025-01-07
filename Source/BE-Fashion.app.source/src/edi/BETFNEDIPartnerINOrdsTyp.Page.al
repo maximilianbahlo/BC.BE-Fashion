@@ -4,7 +4,6 @@
 /// </summary>
 page 5407783 "BET FN EDI Partner IN Ords Typ"
 {
-    // BEDAV BL 05.04.2016 : erstellt
 
     ApplicationArea = All;
     UsageCategory = Lists;

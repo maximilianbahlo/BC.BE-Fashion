@@ -4,7 +4,6 @@
 /// </summary>
 page 5232639 "BET FN Advanced Text Mgt Lns"
 {
-    // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
 
     AutoSplitKey = true;
     Caption = 'Lines';

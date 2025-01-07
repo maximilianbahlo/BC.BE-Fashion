@@ -14,7 +14,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 09.09.2019
         // Übernommen aus TAB121 "Purch. Rcpt. Line" Vendor Item No. - OnValidate().
         PurchRcptLine_PT."Vendor Item No." := UpperCase(PurchRcptLine_PT."Vendor Item No.");
     end;
@@ -31,7 +30,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PurchaseLine_LT: Record "Purchase Line";
         LastDocNo_L: Code[20];
     begin
-        // beterna KWE 09.09.2019
         // Übernommen aus TAB121 "Purch. Rcpt. Line"
         PostedWhseRcptLine_LT.Reset();
         PostedWhseRcptLine_LT.SetRange("No.", PostedWhseRcptLine_PT."No.");
@@ -86,7 +84,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PurchRcptNoLbl: Label 'Purchase Receipt %1 (%2):', Comment = '%1 %2';
         IsHandled: Boolean;
     begin
-        // beterna SKe 02.01.2020
         // insert description line with order no. and warehouse receipt no.
         Handled := false;
 
@@ -152,7 +149,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PostedWhseRcptLine2_LT: Record "Posted Whse. Receipt Line";
         PurchReceiptLine_LT: Record "Purch. Rcpt. Line";
     begin
-        // beterna SKe 02.01.2020
         // use direct unit cost and line discount from pst. whse receipt instead of purch. order
         PurchReceiptLine_LT.Get(PurchRcptLine."Document No.", PurchRcptLine."Line No.");
         if PurchRcptLine."BET FN Warehouse Receipt No" <> '' then begin
@@ -178,7 +174,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     var
         PurchInvHeader: Record "Purchase Header";
     begin
-        // beterna SKe 02.01.2020
         // copy status from header to new line
         PurchInvHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
         PurchaseLine."BET FN Status" := PurchInvHeader.Status;
@@ -192,7 +187,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     /// <param name="IsHandled">VAR Boolean.</param>
     procedure SetPurchLineQty(PurchRecLine: Record "Purch. Rcpt. Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
-        // beterna SKe 03.01.2020
         // Validate only quantity that is not in another invoice
         if (Abs(PurchRecLine.Quantity) - Abs(PurchRecLine."BET FN Quantity In Invoice")) > 0 then begin
             PurchaseLine.Validate(Quantity, PurchRecLine.Quantity - PurchRecLine."BET FN Quantity In Invoice");
@@ -208,7 +202,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     /// <param name="IsHandled">VAR Boolean.</param>
     procedure CheckIfInsertPurchLine(PurchRecLine: Record "Purch. Rcpt. Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
-        // beterna SKe 03.01.2020
         // Check if purchase line has enough quantity to be relevant
         if (Abs(PurchRecLine.Quantity) - Abs(PurchRecLine."BET FN Quantity In Invoice")) > 0 then
             IsHandled := false

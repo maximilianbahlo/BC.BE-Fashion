@@ -4,10 +4,6 @@
 /// </summary>
 page 5232579 "BET FN Model Assgd Colrs FactB"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 17.03.16 Editable = No
-    // beterna YB 05.04.17  Farbenbild
-    // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
 
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
@@ -91,8 +87,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
     var
         Colour_LT: Record "BET FN Colour";
     begin
-        if not Rec.Picture.HasValue() then begin  //beterna DAN 23.11.17
-                                                  // beterna YB 05.04.17
+        if not Rec.Picture.HasValue() then begin
             Colour_LT.Reset();
             if Colour_LT.Get(Rec."Colour Code") then begin
                 Rec.Validate("RGB Value (Red)", Colour_LT."RGB Value (Red)");

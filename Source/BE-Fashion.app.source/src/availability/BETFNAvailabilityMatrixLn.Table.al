@@ -4,12 +4,6 @@
 /// </summary>
 table 5079313 "BET FN Availability Matrix Ln"
 {
-    // BEDAV   LT  20.04.15 Feld 8 Änderung von Lagerortfilter auf Lagerort
-    // BEDAV   LT  20.04.15 Field 29
-    // BEDAV   USC 22.07.15 Item Description: Text30 => Text50
-    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna ROP 11.06.2018 - #1141 Field 220..239, CalculateSum
 
     Caption = 'Availability Matrix Line';
     DataCaptionFields = "Item No.";
@@ -42,7 +36,7 @@ table 5079313 "BET FN Availability Matrix Ln"
             OptionCaption = 'Size,Order,Inventory,Available,To ship,Remaining,Price,Spacer';
             OptionMembers = Size,"Order",Inventory,Available,"To ship",Remaining,Price,Spacer;
         }
-        field(5; Date; Date)
+        field(5; "Date"; Date)
         {
             Caption = 'Date';
             ToolTip = 'Specifies the Date.';
@@ -68,7 +62,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         {
             Caption = 'Item Description';
         }
-        field(10; Text; Text[50])
+        field(10; "Text"; Text[50])
         {
             Caption = 'Text';
             ToolTip = 'Specifies the Text.';
@@ -628,8 +622,6 @@ table 5079313 "BET FN Availability Matrix Ln"
 
         if DecimalBuffer_L <> 0 then
             AvailabilityMatrixLine_PT."No Values" := false;
-
-        //FN ROP 12.06.18...
         if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLine_PT."Field 21") then
             DecimalBuffer_L := 0;
 
@@ -786,7 +778,6 @@ table 5079313 "BET FN Availability Matrix Ln"
 
         if DecimalBuffer_L <> 0 then
             AvailabilityMatrixLine_PT."No Values" := false;
-        // ...FN ROP 12.06.18
 
         exit(DecimalBufferTotal_L);
     end;

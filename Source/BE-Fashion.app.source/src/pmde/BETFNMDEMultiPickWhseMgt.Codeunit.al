@@ -663,7 +663,6 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         MUltiplePickDocCreatedErr: Label 'More than one Picking Documents was created.';
         PickDocNotCreatedErr: Label 'Didn''t create a Picking Document.';
     begin
-        // beterna SFI 22.04.20
         //gesammelte WA's in den Standard Komm Vorschlag übernehmen
         //von dort aus die Multi Kommissionierung erstellen
         //Status Multi und Sortierung wird alles bereits mit gegeben

@@ -6,12 +6,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
 {
     // Fashion not (Benachrichtigung)
     // 
-    // BEDAV FL 24.04.15 RunJobQueueManually
-    // BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
-    // BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
-    // beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
-    // beterna CLI 17.05.19 Code-Isolierung: Fkt. "RunJobQueueManually_FN" gelöscht da diese nicht verwendet wird
-    // beterna KWE 15.08.2019 - FN-Code aus "InsertLogEntry" in COD5407643 ausgelagert
 
     fields
     {
@@ -52,7 +46,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
                     Validate("No. of Minutes between Runs", 0);
                     "Recurring Job" := true;
                 end;
-                // ...Fashion NOT
             end;
         }
         field(5079303; "BET FN No of Sec betw Runs"; Integer)

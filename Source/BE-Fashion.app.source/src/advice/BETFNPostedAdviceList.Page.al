@@ -4,7 +4,6 @@
 /// </summary>
 page 5232562 "BET FN Posted Advice List"
 {
-    // BEDAV LT 14.08.15 Menge
 
     ApplicationArea = All;
     Caption = 'Posted Advices';

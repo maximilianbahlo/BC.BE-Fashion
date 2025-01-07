@@ -82,12 +82,10 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
                 Clear(DialogMgt_L);
                 DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileLbl);
             end;
-            // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
@@ -240,18 +238,13 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
                     end;
                 end;
-                // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
                     DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
-            // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN DESADV");
-
-            // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
-            // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN DESADV");
 
@@ -319,7 +312,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         INDESADVLine_LT.Reset();
         INDESADVLine_LT.SetRange("Document No.", INDESADVHeader_PT."No.");
-        INDESADVLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INDESADVLine_LT.SetRange("Ignore Line", false);
         if INDESADVLine_LT.FindSet(true) then begin
 
             //Prüfen, ob DESADV im akt. Mandant verarbeitet werden darf
@@ -445,10 +438,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         NoRemainingQtyForWhseRcptErr: Label 'There is no remaining quantity for a whse. receipt in order no. %1 and line no. %2.', Comment = '%1 order no., %2 order line no.';
         ErrorText_L: Text;
     begin
-        // beterna BL 30.07.2018 ...
         if INDESADVLine_PT."Ignore Line" then
             exit(true);
-        // ... beterna BL 30.07.2018
 
         //Neue Funktion zur Überprüfung der DESADV
         INDESADVLine_PT."Has Error" := false;
@@ -699,7 +690,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_LT.Reset();
         INDESADVLine_LT.SetCurrentKey("Delivery Receipt No. (int.)", "Vendor Order No.", "Customer Order No.", "GLN Consignee", "Purchase Order No. (int.)", "Purchase Order Line No. (int.)", "EAN (internal)");
         INDESADVLine_LT.SetRange("Document No.", INDESADVHeader_PT."No.");
-        INDESADVLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INDESADVLine_LT.SetRange("Ignore Line", false);
         if INDESADVLine_LT.FindSet() then
             repeat
 
@@ -803,7 +794,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT.Reset();
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
         INDESADVLine_PT.SetRange("Check Purchase Order", true);
-        INDESADVLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INDESADVLine_PT.SetRange("Ignore Line", false);
         if not INDESADVLine_PT.IsEmpty() then
             if not EDIPartner_LT."IN DESADV Cr. Purch. Order" and
                FromProcessInDESADV_P
@@ -826,7 +817,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         INDESADVLine_PT.Reset();
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
-        INDESADVLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INDESADVLine_PT.SetRange("Ignore Line", false);
         if INDESADVLine_PT.FindSet() then
             repeat
                 //Prüfe, ob EK-Bestellzeile existiert
@@ -1139,7 +1130,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT.Reset();
         INDESADVLine_PT.SetCurrentKey("Delivery Receipt No. (int.)", "Location Code (internal)");
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
-        INDESADVLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
+        INDESADVLine_PT.SetRange("Ignore Line", false);
         if INDESADVLine_PT.FindSet() then begin
             repeat
                 //Ein WE-Kopf pro Lagerort + Lieferschein anlegen
@@ -1232,11 +1223,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         WarehouseReceiptLine_LT.FindLast();
 
         //Damit notfalls auch eine Überlieferung möglich ist...
-        // beterna CLI 09.08.19...
         // WarehouseReceiptLine_LT.AllowingOverShip_FN(true);
         WarehouseReceiptHeader_PT."BET FN Allowance Overship" := true;
         WarehouseReceiptHeader_PT.Modify();
-        // ...beterna CLI 09.08.19
         WarehouseReceiptLine_LT."BET FN IN DESADV Quantity" := INDESADVLine_PT."Delivery Qty (internal)";
 
         // Wenn die Menge der DESADV Zeile größer ist als die EK-Bestellmenge, dann muss zunächst die Bestellmenge angepasst werden...
@@ -1303,7 +1292,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
     begin
-        //beterna BL 10.05.2017
         if INDESADVLine_PT.FindSet(true) then begin
             if INDESADVHeader_LT."No." <> INDESADVLine_PT."Document No." then begin
                 INDESADVHeader_LT.Get(INDESADVLine_PT."Document No.");
@@ -1322,7 +1310,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EAN_LT: Record "BET FN EAN";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
     begin
-        //beterna BL 10.05.2017
         INDESADVHeader_LT.Get(INDESADVLine_PT."Document No.");
         INDESADVHeader_LT.TestField("Document created", false);
         INDESADVLine_PT.TestField("Ignore Line", false);
@@ -1360,7 +1347,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
     begin
-        // beterna KWE 27.08.2019
         // Übernommen aus TAB7316 "Warehouse Receipt Header" OnDelete().
         if WarehouseReceiptHeader_PT."BET FN Source Type" = Database::"BET FN IN DESADV Header" then
             if INDESADVHeader_LT.Get(WarehouseReceiptHeader_PT."BET FN Source No") then begin

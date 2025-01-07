@@ -4,7 +4,6 @@
 /// </summary>
 page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
 {
-    // BEDAV BL 10.03.2016 : erstellt
 
     ApplicationArea = All;
     UsageCategory = Lists;

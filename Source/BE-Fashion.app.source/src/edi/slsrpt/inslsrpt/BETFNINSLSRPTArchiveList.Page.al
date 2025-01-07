@@ -4,8 +4,6 @@
 /// </summary>
 page 5407779 "BET FN IN SLSRPT Archive List"
 {
-    // BEDAV BL 27.05.2016 : Anpassung an gelöschte Felder in SlsCrMemo & SlsInvoice
-    // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
     Caption = 'IN SLSRPT Archives';
@@ -172,10 +170,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     SalesInvoiceHeader_LT: Record "Sales Invoice Header";
                     NoDocExistsMsg: Label 'No Documents Existing.';
                 begin
-                    // BEDAV OL CZ 14.11.14
                     SalesInvoiceHeader_LT.Reset();
-
-                    // BEDAV BL 27.05.2016 ...
                     SalesInvoiceHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN SLSRPT Header");
                     SalesInvoiceHeader_LT.SetRange("BET FN Source No", Rec."No.");
                     SalesInvoiceHeader_LT.SetRange("BET FN Source Subtype", 0);
@@ -183,7 +178,6 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     //Statt:
                     // SalesInvoiceHeader_LT.SetRange("Created from IN SLSRPT",true);
                     // SalesInvoiceHeader_LT.SetRange("IN SLSRPT No.","No.");
-                    // ... BEDAV BL 27.05.2016
 
                     if SalesInvoiceHeader_LT.FindSet() then
                         Page.Run(0, SalesInvoiceHeader_LT)
@@ -202,10 +196,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
                     NoDocExistsMsg: Label 'No Documents Existing.';
                 begin
-                    // BEDAV OL CZ 27.11.14
                     SalesCrMemoHeader_LT.Reset();
-
-                    // BEDAV BL 27.05.2016 ...
                     SalesCrMemoHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN SLSRPT Header");
                     SalesCrMemoHeader_LT.SetRange("BET FN Source No", Rec."No.");
                     SalesCrMemoHeader_LT.SetRange("BET FN Source Subtype", 0);
@@ -213,7 +204,6 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     //statt:
                     // SalesCrMemoHeader_LT.SetRange("Created from IN SLSRPT",true);
                     // SalesCrMemoHeader_LT.SetRange("IN SLSRPT No.","No.");
-                    // ... BEDAV BL 27.05.2016
 
                     if SalesCrMemoHeader_LT.FindSet() then
                         Page.Run(0, SalesCrMemoHeader_LT)

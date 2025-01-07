@@ -4,7 +4,6 @@
 /// </summary>
 table 5079367 "BET FN Fashion Dimensions"
 {
-    // BEDAV USC 24.06.14 Fkt. GetFashDimCaption
 
     Caption = 'Fashion Dimensions';
     DrillDownPageId = "BET FN Fashion Dimensions";

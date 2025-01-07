@@ -8,17 +8,6 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
     // FN [sales-bonus][intercompany], [consignment], LDIFF
     // 
     // 
-    // BEDAV USC 14.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 10.03.16 new fields 5232680..5232681 LiefDiff
-    // BEDAV DAN 21.10.16 #731 Flowfield 5079316 Realized Gross Sales Amount angepasst Verweis auf Wertposten statt VK-Lagerwertposten
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // BEDAV TJ 08.02.17 new field 5232682
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna NL 24.08.2018 Erweiterung um Felder von BE-POS
-    // beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    // beterna TK 19.06.2019 #Performance #7318 SQL Index "Order Type,Order No.,Order Line No.,Entry Type,Prod. Order Comp. Line No.Quantity" aktiviert
-    // beterna KWE 20.08.2019 - VerifyOnInventory() FN-Code in COD5407845 ausgelagert
 
     fields
     {

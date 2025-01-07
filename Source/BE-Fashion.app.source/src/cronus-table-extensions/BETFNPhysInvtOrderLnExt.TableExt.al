@@ -6,30 +6,17 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
 {
     // Fashion [consignment]
     // 
-    // BEDAV FL 26.09.14 DIM vom Lagerort
-    // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
     // 
-    // BEDAV USC 09.10.14 in Fkt. GetEANValues_FN Colour-Feld korrigiert
-    // BEDAV SF 29.03.15 Merge
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
     // Fashion CZ 31.05.16 Testfield auskommentiert
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    // beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (TAB5005351) ³bernommen
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 01.08.19 Code-Isolierung: FN-Funktionen in COD5138723 "Phys. Invt. Order Line Funct." ausgelagert, Funktionsaufrufe angepasst:
     //                                                 - GetVariant_FN
     //                                                 - CheckChangeOK_FN
     //                                                 - GetEANValues_FN
     //                                                 - CalcCostAmount_FN
     //                                                 - GetEAN_FN
-    // beterna CLI 19.08.19 Code-Isolierung: FN-Code in COD5138723 "Phys. Invt. Order Line Funct." ausgelagert:
     //                                                 - Item No. - OnValidate
     //                                                 - Variant Code - OnValidate
     //                                                 - Location Code - OnValidate
     //                                                 - Unit Cost - OnValidate
-    // beterna KWE 05.09.2019 - "CreateDim" FN-Code in COD5232613 ausgelagert
-    // beterna KWE 06.09.2019 - Location Code - OnValidate() in COD5232613 ausgelagert
 
     fields
     {

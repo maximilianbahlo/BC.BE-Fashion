@@ -20,10 +20,7 @@ codeunit 5138710 "BET FN BOM Component Functions"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB90
-        // Original BEDAV USC 27.07.15
         case true of
             // Component Item
             CalledByFieldNo_P in [BOMComponent_PT.FieldNo("Variant Code")]:
@@ -109,10 +106,7 @@ codeunit 5138710 "BET FN BOM Component Functions"
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %56 %7 %8';
     begin
-        // beterna KWE 26.07.2019
         // Übernommen aus TAB90
-        // Original BEDAV USC 27.07.15...
-        // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -145,10 +139,7 @@ codeunit 5138710 "BET FN BOM Component Functions"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-
-        // beterna KWE 08.08.2019
         // Übernommen aus TAB90 CopyFromItem().
-        // Fashion BEDAV USC 27.07.15
         BOMComponent_PT."BET FN No 2" := Item_PT."No. 2";
     end;
 }

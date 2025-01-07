@@ -4,10 +4,7 @@
 /// </summary>
 page 5407550 "BET FN IT Role Center"
 {
-    // BEDAV OL BSF 28.07.2014 - aus EB übernommen, MDM+Intercompany hinzugefügt
-    // BEDAV LT 26.03.15 Benutzer: Lagermitarbeiter, Verkäufer/Einkäufer, Mitarbeiter; Druckauswahl komplett
     // 
-    // BEDAV HW 08.09.16 Aktion entfernt, direkt über Aktion Kategorien für Aufgabenwarteschlangen in Gruppe NAS
     //                   ExpandedType  SubTypeName      CaptionML
     //                   0        Action      <Page 670>DEU=Aufgabenwarteschlangen;ENU=Job Queues
     // 
@@ -15,11 +12,7 @@ page 5407550 "BET FN IT Role Center"
     //                   ExpandedTypeSubTypeSourceExprNameCaption
     //                   0PartPage<Page5407554><Page5407554>
     // 
-    // #347 BEDAV FL 01.12.16 - Kontrollzeilen + Setup
     // 
-    // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" erweitern um "Kontrollzeilen Mandanteneinrichtung"
-    // beterna USC 22.01.18 #1077 - Page für die Verwaltung der zentralen Schnittstellenpfade eingefügt
-    // beterna KWE 10.07.19 - Actions Benutzer & AD Benutzer entfernt
 
     Caption = 'IT Role Center';
     PageType = RoleCenter;

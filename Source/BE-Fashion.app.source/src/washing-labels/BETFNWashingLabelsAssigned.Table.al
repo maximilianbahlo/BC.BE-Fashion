@@ -5,8 +5,6 @@
 /// </summary>
 table 5138714 "BET FN Washing Labels Assigned"
 {
-    // BEDAV USC 07.06.13 ValidateTableRelation und TestTableRelation auf wieder auf Default-Wert gesetzt
-    // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
 
     Caption = 'Assigned Washing Labels';
     DrillDownPageId = "BET FN Assigned Washing Labels";
@@ -32,10 +30,8 @@ table 5138714 "BET FN Washing Labels Assigned"
             var
                 WashingLabels_LT: Record "BET FN Washing Labels";
             begin
-                //beterna FD 09.03.17...
                 if WashingLabels_LT.Get("Washing Label Code") then
                     Sequence := WashingLabels_LT.Sequence;
-                //...beterna FD 09.03.17
             end;
         }
         field(5; "Washing Label Type"; Enum "BET FN Washing Type")

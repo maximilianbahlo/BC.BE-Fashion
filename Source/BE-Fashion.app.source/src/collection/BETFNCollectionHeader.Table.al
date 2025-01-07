@@ -4,8 +4,6 @@
 /// </summary>
 table 5138708 "BET FN Collection Header"
 {
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 9 No. Series
 
     Caption = 'Collection Header';
     DrillDownPageId = "BET FN Collections List";

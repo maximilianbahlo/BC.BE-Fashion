@@ -18,7 +18,6 @@ codeunit 5138670 "BET FN User Setup Mgt Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         UserSetup_LT: Record "User Setup";
     begin
-        // beterna LCI 20.05.19
         if not FashionSetup_LT.Get() then
             exit;
 

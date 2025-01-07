@@ -4,11 +4,8 @@
 /// </summary>
 tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
 {
-
-    // BEDAV USC 27.07.15 (aus BrandsFashion übernommen)
     //                    - neue Felder 5079230 No. 2, 5079231 Parent Item No. 2
     //                    - neue Funktionen VerifyFashionAttributes_FN, GetItemVariant_FN
-    // BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell
 
     fields
     {
@@ -22,7 +19,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Variant Code"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Variant Code"));
             end;
         }
         field(5079201; "BET FN Parent Colour"; Code[35])
@@ -35,7 +32,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Colour"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Colour"));
             end;
         }
         field(5079202; "BET FN Parent Size Run"; Code[10])
@@ -48,7 +45,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Size Run"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Size Run"));
             end;
         }
         field(5079203; "BET FN Parent Size"; Code[10])
@@ -61,7 +58,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Size"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Parent Size"));
             end;
         }
         field(5079220; "BET FN Component Colour"; Code[35])
@@ -74,7 +71,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Component Colour"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Component Colour"));
             end;
         }
         field(5079221; "BET FN Component Size Run"; Code[10])
@@ -87,7 +84,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Component Size Run"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Component Size Run"));
             end;
         }
         field(5079222; "BET FN Component Size"; Code[10])
@@ -100,7 +97,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
             begin
-                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Component Size"));  // Fashion BEDAV USC 27.07.15
+                BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Component Size"));
             end;
         }
         field(5079230; "BET FN No 2"; Code[20])
@@ -112,13 +109,11 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 Item_LT: Record Item;
             begin
-                // Fashion BEDAV USC 27.07.15...
                 Item_LT.Reset();
                 if ("No." <> '') then
                     Item_LT.Get("No.");
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN No 2", Item_LT."No. 2");
-                // ...Fashion BEDAV USC 27.07.15
             end;
 
             trigger OnValidate()
@@ -126,7 +121,6 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                 Item_LT: Record Item;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
-                // Fashion BEDAV USC 27.07.15...
                 if "BET FN No 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -136,7 +130,6 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                     else
                         Error(NoIsNotUniqueErr);
                 end;
-                // ...Fashion BEDAV USC 27.07.15
             end;
         }
         field(5079231; "BET FN Parent Item No 2"; Code[20])
@@ -151,13 +144,11 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             var
                 Item_LT: Record Item;
             begin
-                // Fashion BEDAV USC 27.07.15...
                 Item_LT.Reset();
                 if ("Parent Item No." <> '') then
                     Item_LT.Get("No.");
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Parent Item No 2", Item_LT."No. 2");
-                // ...Fashion BEDAV USC 27.07.15
             end;
 
             trigger OnValidate()
@@ -165,7 +156,6 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                 Item_LT: Record Item;
                 ParentItemNoIsNotUniqueErr: Label 'Parent Item No. 2 is not unique.';
             begin
-                // Fashion BEDAV USC 27.07.15..
                 if "BET FN Parent Item No 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -175,7 +165,6 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                     else
                         Error(ParentItemNoIsNotUniqueErr);
                 end;
-                // ...Fashion BEDAV USC 27.07.15
             end;
         }
     }

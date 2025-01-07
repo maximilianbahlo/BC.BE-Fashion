@@ -4,8 +4,6 @@
 /// </summary>
 page 5079232 "BET FN Material Picture Part"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV USC 14.09.16 Vereinheitlichung und Anpassung Bildanzeige an NAV 2017
 
     Caption = 'Picture';
     DeleteAllowed = false;
@@ -38,7 +36,6 @@ page 5079232 "BET FN Material Picture Part"
         InStream_L: InStream;
         OutStream_L: OutStream;
     begin
-        // BEDAV USC 14.09.16..
         if not UserHideAttachment_G then begin
             Clear(TempBlob_GC);
             TempTenantMedia_GTT.Reset();
@@ -53,17 +50,14 @@ page 5079232 "BET FN Material Picture Part"
                 UserHideAttachment_G := true;
             end;
         end;
-        // ..BEDAV USC 14.09.16
     end;
 
     trigger OnOpenPage()
     var
         UserSetup_LT: Record "User Setup";
     begin
-        // BEDAV USC 14.09.16..
         if UserSetup_LT.Get(UserId()) and UserSetup_LT."BET FN Hide Fashion Documents" then
             UserHideAttachment_G := true;
-        // BEDAV USC 14.09.16
     end;
 
     var

@@ -4,11 +4,8 @@
 /// </summary>
 table 5138690 "BET FN Admeasurement Scale Ln"
 {
-    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
     //                      - Berechnung auch bei Sprung 0
-    // beterna FD 23.06.17  - Umstellung Berechnung auf gespeicherte/tatsächliche Größen des Artikels
     //                      - beliebige Erweiterung der Sprungpunkte unabhängig von der Vorlage
-    // beterna FD 21.08.17  - Formatierung
 
     Caption = 'Admeasurement Scale Line';
     DataClassification = CustomerContent;
@@ -297,13 +294,11 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     var
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
     begin
-        // beterna FD 23.06.17...
         BETFNAdmeasurementScale.LockTable();
         if BETFNAdmeasurementScale.Get("Document No.") then begin
             "Item No." := BETFNAdmeasurementScale."Item No.";
             "Size Run" := BETFNAdmeasurementScale."Size Run";
         end;
-        // ...beterna FD 23.06.17
     end;
 
     var
@@ -333,12 +328,12 @@ table 5138690 "BET FN Admeasurement Scale Ln"
             exit;
 
         if (Tmp1 mod 1 = 0)
-          and ("Line Type" = "Line Type"::Admeasurement)  // beterna FD 21.08.17
+          and ("Line Type" = "Line Type"::Admeasurement)
         then
             Fieldref.Value := Format(Tmp1, 0, '<Precision,1:1><Standard Format,0>');
         RecordRef.Modify();
 
-        Get("Document No.", "Line Type", "Line No.");  // beterna FD 21.06.17
+        Get("Document No.", "Line Type", "Line No.");
     end;
 
     /// <summary>
@@ -363,13 +358,13 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         xSizeValue: Decimal;
         i: Integer;
     begin
-        BETFNAdmeasurementScale.Get(BETFNAdmeasurementScaleLnParam."Document No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScale.Get(BETFNAdmeasurementScaleLnParam."Document No.");
         BETFNAdmeasurementScale.CalcFields("Gradin Reference Size");
         if BETFNAdmeasurementScale."Gradin Reference Size" = '' then
             exit;
         if not Evaluate(RefValue, Value) then
             RefValue := 0;
-        BETFNAdmeasurementScaleLnSize.Get(BETFNAdmeasurementScaleLnParam."Document No.", BETFNAdmeasurementScaleLnParam."Line Type"::Size, 10000);  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLnSize.Get(BETFNAdmeasurementScaleLnParam."Document No.", BETFNAdmeasurementScaleLnParam."Line Type"::Size, 10000);
         BETFNAdmeasurementScaleLnSize.SetRecFilter();
         Clear(RecordRef);
         RecordRef.GetTable(BETFNAdmeasurementScaleLnSize);
@@ -378,8 +373,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
 
         if UpperCase(ValueL) <> UpperCase(BETFNAdmeasurementScale."Gradin Reference Size") then
             exit;
-
-        // beterna FD 23.06.17...
         if not Evaluate(xRefValue, xValue) then
             xRefValue := 0;
 
@@ -396,7 +389,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
             end;
         end;
         RecordRef2.Modify();
-        // ...beterna FD 23.06.17
 
         BETFNAdmeasurementScaleLnParam.Get(BETFNAdmeasurementScaleLnParam."Document No.", BETFNAdmeasurementScaleLnParam."Line Type", BETFNAdmeasurementScaleLnParam."Line No.");
     end;

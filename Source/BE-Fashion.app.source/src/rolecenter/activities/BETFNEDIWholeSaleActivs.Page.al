@@ -4,9 +4,6 @@
 /// </summary>
 page 5232617 "BET FN EDI Whole Sale Activs"
 {
-    // BEDAV USC 19.07.13 OnOpenPage-Trigger
-    // BEDAV BL 18.03.2016 : Layout angepasst
-    // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
 
     Caption = 'EDI Whole Sale Activities';
     PageType = CardPart;

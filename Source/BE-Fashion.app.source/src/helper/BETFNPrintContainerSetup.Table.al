@@ -4,7 +4,6 @@
 /// </summary>
 table 5079400 "BET FN Print Container Setup"
 {
-    // BEDAV NKD LOS 11.09.12 INS Field: 106
 
     Caption = 'Print Container Setup';
     DataClassification = CustomerContent;

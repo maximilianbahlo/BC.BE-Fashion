@@ -4,14 +4,8 @@
 /// </summary>
 table 5407531 "BET FN Physical Inventory Mgt"
 {
-    // BEDAV USC 19.03.15  Feld 3 Location Name
-    // BEDAV SF 29.03.15 Merge
-    // BEDAV SF 22.04.15 new field 26
     // Fashion CLI 07.04.16 Prüfung Lagermitarbeiter
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
     //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 16 No. Series, Feld 21 Document No. Series
 
     Caption = 'Phys. Inventory Management';
     Description = 'FN,INV';
@@ -494,11 +488,8 @@ table 5407531 "BET FN Physical Inventory Mgt"
         InventoryControl_LT.SetRange("Phys. Inventory Date Precision", "Phys. Inventory Date Precision");
         InventoryControl_LT.SetRange("Phys. Inventory Type", "Phys. Inventory Type");
         InventoryControl_LT.DeleteAll();
-
-        //BEDAV SF 29.03.15 ...
         Clear(PhysInventoryMgt_LC);
         PhysInventoryMgt_LC.DeletePhysInvtOrderByInvtMgt(Rec);
-        //... BEDAV SF 29.03.15
     end;
 
     trigger OnModify()
@@ -525,7 +516,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
         WMSManagement: Codeunit "WMS Management";
     begin
-        //BEDAV bg LT 04.03.15 copy from Whse. Shipment HEader
         if Find(Which) then begin
             PhysInventoryManagement_LT := Rec;
             while true do begin
@@ -555,7 +545,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         NextSteps: Integer;
         RealSteps: Integer;
     begin
-        //BEDAV bg LT 04.03.15 copy from Whse. Shipment HEader
         RealSteps := 0;
         if Steps <> 0 then begin
             PhysInventoryManagement_LT := Rec;

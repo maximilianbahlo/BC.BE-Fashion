@@ -19,7 +19,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure FillFNFieldsOnAfterInitSalesLine(var SalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLI 18.07.19 aus COD6620 Fkt. InitSalesLineFields
         SalesLine_PT."Prepmt. Amt. Incl. VAT" := 0;
     end;
 
@@ -29,7 +28,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
     procedure ValidateAgentNoOnSalesLine(var ToSalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculateSalesLine
         // [commission]
         ToSalesLine_PT.Validate("BET FN Agent No");
     end;
@@ -40,7 +38,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="ToPurchLine_PT">VAR Record "Purchase Line".</param>
     procedure ValidateAgentNoOnPurchLine(var ToPurchLine_PT: Record "Purchase Line")
     begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculatePurchLine
         // [commission]
         ToPurchLine_PT.Validate("BET FN Agent No");
     end;
@@ -55,7 +52,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
         // [commission]
         if not RecalculateLines_P then
             CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
@@ -73,7 +69,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
         // [commission] 
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
             if not RecalculateLines_P then begin
@@ -92,7 +87,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
     procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
         // [commission] 
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
             CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
@@ -110,7 +104,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesCrMemoLinesToDoc
         // [commission]
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
             if not RecalculateLines_P then begin
@@ -144,7 +137,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 23.07.19 aus COD6620 Fkt. CopySalesReturnRcptLinesToDoc
         // [commission]
         if CopyItemTrkg_P then
             if not RecalculateLines_P then begin
@@ -164,7 +156,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure CopySalesLineCommentForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
     begin
         if CopyItemTrkg_P then
-            CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+            CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
     end;
 
     /// <summary>
@@ -178,7 +170,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchRcptLinesToDoc
         // [commission]
         if CopyItemTrkg_P then
             if not RecalculateLines_P then
@@ -197,7 +188,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchInvLinesToDoc
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
               PurchaseDocCanReceiveTracking_FN(ToPurchHeader)
@@ -219,7 +209,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchCrMemoLinesToDoc
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
             if not RecalculateLines then
@@ -237,7 +226,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchReturnShptLinesToDoc
         // [commission]
         if CopyItemTrkg_P then
             if not RecalculateLines then
@@ -250,7 +238,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="CopyOnlyHeader_P">Boolean.</param>
     procedure SetCopyOnlyHeader_FN(CopyOnlyHeader_P: Boolean)
     begin
-        // beterna CLI 18.07.19 aus COD6620
         //CopyOnlyHeader_G := CopyOnlyHeader_P;
     end;
 
@@ -262,7 +249,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // beterna CLI 18.07.19 aus COD6620
         if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
             PurchLine_PT."Over-Receipt Code" := '';
             PurchLine_PT."Over-Receipt Quantity" := 0;
@@ -325,7 +311,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="PurchHeader_PT">VAR Record "Purchase Header".</param>
     procedure ClearPurchHeadFashionFields_FN(var PurchHeader_PT: Record "Purchase Header")
     begin
-        // beterna CLI 18.07.19 aus COD6620
         PurchHeader_PT."BET FN Warehouse Receipt No" := '';
         PurchHeader_PT."BET FN Attached To Order" := '';
         PurchHeader_PT."BET FN Replenishment No" := '';
@@ -341,7 +326,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN Intercompany Transac No" := 0;
 
         // [commission]
-        PurchHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
+        PurchHeader_PT."BET FN Component Prov Doc No" := '';
         PurchHeader_PT."BET FN Created From Commission" := false;
 
         PurchHeader_PT."BET FN IC Drop Shipping" := false;
@@ -353,7 +338,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure ClearSalesHeadFashionFields_FN(var SalesHeader_PT: Record "Sales Header")
     begin
-        // beterna CLI 18.07.19 aus COD6620
         SalesHeader_PT."BET FN Allocation Document No" := '';
 
         // [distribution]
@@ -376,7 +360,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesHeader_PT."BET FN Intercompany Transac No" := 0;
 
         // [commission]
-        SalesHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
+        SalesHeader_PT."BET FN Component Prov Doc No" := '';
         SalesHeader_PT."BET FN Created From Commission" := false;
     end;
 
@@ -386,21 +370,14 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure ClearSalesLineFashionFields_FN(var SalesLine_PT: Record "Sales Line")
     begin
-        // beterna CLI 18.07.19 aus COD6620
         SalesLine_PT."BET FN Amount LCY" := 0;
-        //"Order Season" := ''; // beterna BL 16.05.2017
-        //"Order Type (variable)" := ''; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Attached To Item Line" := 0;
         //"Agent No." := '';     // [commission]
         SalesLine_PT."BET FN Option Order" := false;
         SalesLine_PT."BET FN Option Order End Date" := 0D;
-        //"Customer Type" := 0; // beterna BL 16.05.2017
-        //"Commission Code" := '';     // [commission] // beterna BL 16.05.2017
-        //"Order Date" := 0D; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Canceled" := false;
         SalesLine_PT."BET FN Cancel Date" := 0D;
         SalesLine_PT."BET FN Canceled Quantity" := 0;
-        //"Due Date" := 0D; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Quantity To Package" := 0;
         SalesLine_PT."BET FN Quantity To Pkg Base" := 0;
 
@@ -420,21 +397,15 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine_PT."BET FN Net Outstanding Amount" := 0;
         SalesLine_PT."BET FN Net Outstanding Amt LCY" := 0;
         SalesLine_PT."BET FN Latest Shipment Date" := 0D;
-        //"Block Order" := false; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Invoice Disc Amt LCY" := 0;
-
-
-        // beterna MTH 25.07.18...
         SalesLine_PT."BET FN Component Prov Doc No" := '';
         SalesLine_PT."BET FN Component Prov Line No" := 0;
-        // ...beterna MTH 25.07.18
 
-        // [intercompany]...
+        // [intercompany]
         SalesLine_PT."BET FN Intercompany Source Co" := '';
         SalesLine_PT."BET FN Intercompany Src Subt" := 0;
         SalesLine_PT."BET FN Intercompany Source No" := '';
         SalesLine_PT."BET FN Intercompany Src Ln No" := 0;
-        // ...[intercompany]
 
         SalesLine_PT."BET FN ICDS Company Name" := '';
         SalesLine_PT."BET FN ICDS Sales Doc. No." := '';
@@ -456,7 +427,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         FromTransferShptHeader_LT: Record "Transfer Shipment Header";
         ConfirmManagement: Codeunit "Confirm Management";
     begin
-        // beterna CLI 18.07.19 aus COD6620
         if not CreateToHeader then begin
             ToTransferHeader_PT.TestField(ToTransferHeader_PT.Status, ToTransferHeader_PT.Status::Open);
             if FromDocNo = '' then
@@ -536,8 +506,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         ToSalesCommentLine_LT: Record "Sales Comment Line";
         NextLineNo_L: Integer;
     begin
-        // beterna CLI 18.07.19 aus COD6620
-        // Fashion BEDAV SF 18.02.16...
         FromSalesCommentLine_LT.Reset();
         FromSalesCommentLine_LT.SetRange("Document Type", FromDocType_P);
         /*
@@ -598,8 +566,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         ToSalesCommentLine_LT: Record "Sales Comment Line";
         NextLineNo_L: Integer;
     begin
-        // beterna CLI 18.07.19 aus COD6620
-        // Fashion BEDAV SF 18.02.16...
         FromSalesCommentLine_LT.Reset();
 
         // Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Posted Invoice,Posted Credit Memo,Posted Return Receipt -->Comment Line
@@ -649,7 +615,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         CopyTransferOrderTxt: Label 'Kopiere Umlagerungsauftrag';
     begin
-        // beterna CLI 18.07.19 aus COD6620
         case DocType_P of
             DocType_P::"Transfer Order":
                 begin
@@ -744,7 +709,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
     local procedure SalesDocCanReceiveTracking_FN(SalesHeader_PT: Record "Sales Header"): Boolean
     begin
-        // beterna CLI 22.07.19 aus COD6620
         exit(
           (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Quote) and
           (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::"Blanket Order"));
@@ -752,7 +716,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
     local procedure PurchaseDocCanReceiveTracking_FN(PurchaseHeader_PT: Record "Purchase Header"): Boolean
     begin
-        // beterna CLI 23.07.19 aus COD6620
         exit(
           (PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::Quote) and
           (PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::"Blanket Order"));

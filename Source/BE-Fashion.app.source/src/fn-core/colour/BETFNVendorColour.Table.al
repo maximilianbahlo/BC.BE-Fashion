@@ -6,11 +6,6 @@ table 5079214 "BET FN Vendor Colour"
 {
     // Fashion [edi]
     // 
-    // BEDAV USC 14.10.15 Redesign im Rahmen des Umbaus des Farbdatenmodells
-    // BEDAV USC 07.01.16 Nacharbeiten Farbdatenmodell
-    // BEDAV CZ 11.02.16 Für automatische Anlage der Kreditorenfarbcodes aus IN PRICAT, wenn Farbcodes nicht aus PRICAT übernommen werden sollen
-    // beterna DAN 09.11.17 Neues Felder 8,9 (Editierbare Statistikfarbe) zur Verwendung bei Kreditorfarbe = interne Farbe + Validate-Anpassungen
-    // beterna USC 14.06.18 TabelRelation auf Feld "Entry No." entfernt, unklar wann und wo diese reinkam (in NAV 2016 nicht vorhanden)
 
     Caption = 'Vendor Colours';
     DrillDownPageId = "BET FN Vendor Colours";
@@ -35,7 +30,6 @@ table 5079214 "BET FN Vendor Colour"
                 Colour_LT: Record "BET FN Colour";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
             begin
-                // beterna DAN 09.11.17..
                 FashionSetup_LT.Get();
                 if FashionSetup_LT."Use Vendor Colour as Internal" then
                     if "Vendor Colour Code" <> '' then begin
@@ -46,7 +40,6 @@ table 5079214 "BET FN Vendor Colour"
                         end;
                         Validate("Colour Code", "Vendor Colour Code");
                     end;
-                // ..beterna DAN 09.11.17
             end;
         }
         field(3; "Vendor Colour Description"; Text[30])
@@ -71,13 +64,11 @@ table 5079214 "BET FN Vendor Colour"
             var
                 Colour_LT: Record "BET FN Colour";
             begin
-                // BEDAV USC 07.01.16..
                 if "Colour Code" <> xRec."Colour Code" then
                     if Colour_LT.Get("Colour Code") then
                         "Statistic Colour Code" := Colour_LT."Statistic Colour Code"
                     else
                         "Statistic Colour Code" := '';
-                // ...BEDAV USC 07.01.16
             end;
         }
         field(7; "Statistic Colour Code"; Code[10])
@@ -145,7 +136,6 @@ table 5079214 "BET FN Vendor Colour"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         VendorColour_LT: Record "BET FN Vendor Colour";
     begin
-        // beterna DAN 09.11.17..
         FashionSetup_LT.Get();
         if FashionSetup_LT."Use Vendor Colour as Internal" and ("Colour Code" <> '') then begin
             VendorColour_LT.Reset();
@@ -161,7 +151,6 @@ table 5079214 "BET FN Vendor Colour"
                 end;
             end;
         end;
-        // ..beterna DAN 09.11.17
     end;
 
     trigger OnInsert()

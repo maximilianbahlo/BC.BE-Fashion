@@ -102,7 +102,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchHeader_PT.SetRange("Buy-from Vendor No.", OrderProposalLine_PT."Vendor No.");
         PurchHeader_PT.SetRange("BET FN Order Proposal No", OrderProposalLine_PT."Order Proposal No.");
         PurchHeader_PT.SetRange(Status, PurchHeader_PT.Status::Open);
-        // beterna MTH 17.08.18...
         PurchHeader_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
         if OrderProposalLine_PT."Component Line" then begin
             ProvidingSetup_LT.Get();
@@ -111,7 +110,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
             PurchHeader_PT.SetRange("BET FN Order Type Variable", ProvidingSetup_LT."Purch. Component Order Type");
         end;
-        // ...beterna MTH 17.08.18
         if not PurchHeader_PT.FindFirst() then begin
             CreatePurchOrderHeader(OrderProposalLine_PT, PurchHeader_PT, ReplenDate_P);
             LineNo_P := 0;
@@ -138,7 +136,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchHeader_PT.Validate("Expected Receipt Date", ReplenDate_P);
         PurchHeader_PT.Validate("Buy-from Vendor No.", OrderProposalLine_PT."Vendor No.");
         PurchHeader_PT."BET FN Order Proposal No" := OrderProposalLine_PT."Order Proposal No.";
-        // beterna MTH 17.08.18...
         PurchHeader_PT.Validate("Location Code", OrderProposalLine_PT."Location Code");
         if OrderProposalLine_PT."Component Line" then begin
             ProvidingSetup_LT.Get();
@@ -147,7 +144,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
             PurchHeader_PT.Validate("BET FN Order Type Variable", ProvidingSetup_LT."Purch. Component Order Type");
         end;
-        // ...beterna MTH 17.08.18
         OnBeforeModifyPurchaseHeader(PurchHeader_PT, OrderProposalLine_PT);
         PurchHeader_PT.Modify(true);
     end;
@@ -229,29 +225,21 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 IsHandled := false;
                 OnBeforeCalcBalance(TempOrderProposalLine_LTT, OrderProposalHeader_PT, IsHandled);
                 if not IsHandled then begin
-
-                    // beterna MTH 17.08.18
                     TempOrderProposalLine_LTT."Balance (Base)" := TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)"
                                                      - TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)"
                                                      - TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)";
                     if TempOrderProposalLine_LTT."Inventory Quantity" > 0 then
                         TempOrderProposalLine_LTT."Balance (Base)" -= TempOrderProposalLine_LTT."Inventory Quantity";
-                    // beterna MTH 17.08.18...
                     if TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" > 0 then
                         TempOrderProposalLine_LTT."Balance (Base)" += TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)";
                     //Addieren!
-                    // ...beterna MTH 17.08.18
                     if TempOrderProposalLine_LTT."Balance (Base)" < 0 then
                         TempOrderProposalLine_LTT."Balance (Base)" := 0;
-                    // beterna MTH 10.09.18...
                     TempOrderProposalLine_LTT.TestField("Qty. per Unit of Measure");
                     TempOrderProposalLine_LTT.Balance := Round(TempOrderProposalLine_LTT."Balance (Base)" / TempOrderProposalLine_LTT."Qty. per Unit of Measure", 0.00001);
-                    // ...beterna MTH 10.09.18
                 end;
 
                 OnAfterCalcBalance(TempOrderProposalLine_LTT);      // e.g. optional surcharge and rounding
-
-                // beterna MTH 17.08.18
                 if (TempOrderProposalLine_LTT."Inventory Quantity" <> 0) or
                    (TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)" <> 0) or
                    (TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" <> 0) or
@@ -269,12 +257,10 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                         OrderProposalLine_LT.Indention := 1;
                         OrderProposalLine_LT."Sum Line No." := SumLineNo_L;
                     end;
-                    // beterna MTH 10.09.18...
                     if OrderProposalLine_LT.Balance > 0 then begin
                         OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT.Balance;
                         // if OrderProposalLine_LT."Balance (Base)" > 0 then begin
                         //   OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT."Balance (Base)";
-                        // ...beterna MTH 10.09.18
                         if OrderProposalLine_LT."Vendor No." <> '' then
                             OrderProposalLine_LT."Create Replenishment" := true;
                     end;
@@ -312,16 +298,12 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             OrderProposalLine_LT."Vendor Name" := OrderProposalLine_PT."Vendor Name";
             OrderProposalLine_LT."Item No." := OrderProposalLine_PT."Item No.";
             OrderProposalLine_LT."Item No. 2" := OrderProposalLine_PT."Item No. 2";
-            // beterna MTH 10.09.18...
             OrderProposalLine_LT."Purch. Unit of Measure" := OrderProposalLine_PT."Purch. Unit of Measure";
             OrderProposalLine_LT."Qty. per Unit of Measure" := OrderProposalLine_PT."Qty. per Unit of Measure";
-            // ...beterna MTH 10.09.18
             OrderProposalLine_LT.Description := OrderProposalLine_PT.Description;
             OrderProposalLine_LT."Description 2" := OrderProposalLine_PT."Description 2";
             OrderProposalLine_LT."Item Category Code" := OrderProposalLine_PT."Item Category Code";
             OrderProposalLine_LT.Sum := true;
-
-            //beterna MTH 17.08.18...
             OrderProposalLine_LT."Component Line" := OrderProposalLine_PT."Component Line";
             OrderProposalLine_LT."Inventory Quantity" := OrderProposalLine_PT."Inventory Quantity";
             OrderProposalLine_LT."Outs. Qty. Sales Order (Base)" := OrderProposalLine_PT."Outs. Qty. Sales Order (Base)";
@@ -329,10 +311,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             OrderProposalLine_LT."Outs. Qty. Advice (Base)" := OrderProposalLine_PT."Outs. Qty. Advice (Base)";
             OrderProposalLine_LT."Outs. Qty. To Provide (Base)" := OrderProposalLine_PT."Outs. Qty. To Provide (Base)";
             OrderProposalLine_LT."Balance (Base)" := OrderProposalLine_PT."Balance (Base)";
-            OrderProposalLine_LT.Balance := OrderProposalLine_PT.Balance;   // beterna MTH 10.09.18
+            OrderProposalLine_LT.Balance := OrderProposalLine_PT.Balance;
             if OrderProposalLine_PT.Balance > 0 then
                 OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_PT.Balance;
-            //...beterna MTH 17.08.18
             OrderProposalLine_LT.Insert();
 
             SumItem_PTT.Init();
@@ -344,8 +325,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         end else begin
             SumItem_PTT.FindFirst();
             Return := SumItem_PTT."Maximum Inventory"; // Zeilennr. der Summenzeile
-
-            //beterna MTH 17.08.18...
             OrderProposalLine_LT.Get(OrderProposalLine_PT."Order Proposal No.", SumItem_PTT."Maximum Inventory");
             OrderProposalLine_LT."Inventory Quantity" += OrderProposalLine_PT."Inventory Quantity";
             OrderProposalLine_LT."Outs. Qty. Sales Order (Base)" += OrderProposalLine_PT."Outs. Qty. Sales Order (Base)";
@@ -353,11 +332,10 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             OrderProposalLine_LT."Outs. Qty. Advice (Base)" += OrderProposalLine_PT."Outs. Qty. Advice (Base)";
             OrderProposalLine_LT."Outs. Qty. To Provide (Base)" += OrderProposalLine_PT."Outs. Qty. To Provide (Base)";
             OrderProposalLine_LT."Balance (Base)" += OrderProposalLine_PT."Balance (Base)";
-            OrderProposalLine_LT.Balance += OrderProposalLine_PT.Balance;   // beterna MTH 10.09.18
+            OrderProposalLine_LT.Balance += OrderProposalLine_PT.Balance;
             if OrderProposalLine_PT.Balance > 0 then
                 OrderProposalLine_LT."Replenishment Qty." += OrderProposalLine_PT.Balance;
             OrderProposalLine_LT.Modify();
-            //...beterna MTH 17.08.18
         end;
     end;
 
@@ -374,7 +352,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         LineNo_L: Integer;
     begin
         if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Model, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin
-            // beterna MTH 17.08.18
             if OrderProposalHeader_PT."Sales Orders until Ship.-Date" <> 0D then
                 SalesLineOrdProp_LQ.SetFilter(ShipmenDateFilter, '..%1', OrderProposalHeader_PT."Sales Orders until Ship.-Date");
             //if OrderProposalHeader_PT."Location Filter" <> '' then
@@ -393,10 +370,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
             SalesLineOrdProp_LQ.Open();
             while SalesLineOrdProp_LQ.Read() do begin
-                // beterna MTH 10.09.18...
                 Item_LT.Get(SalesLineOrdProp_LQ.No);
                 Item_LT.TestField("Purch. Unit of Measure");
-                // ...beterna MTH 10.09.18
                 LineNo_L += 10000;
                 OrderProposalLine_PTT.Init();
                 OrderProposalLine_PTT."Order Proposal No." := OrderProposalHeader_PT."No.";
@@ -432,7 +407,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 OrderProposalLine_PTT.Insert();
             end;
             SalesLineOrdProp_LQ.Close();
-            // beterna MTH 17.08.18...
         end;
         if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Component, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin
             OrderProposalHeader_PT.TestField("Purch.-Comp. until Provi.-Date");
@@ -486,15 +460,12 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                         Item_LT.CalcFields("BET FN Vendor Name");
                         OrderProposalLine_PTT."Vendor Name" := Item_LT."BET FN Vendor Name";
                         OrderProposalLine_PTT."Item Category Code" := Item_LT."Item Category Code";
-                        // beterna MTH 10.09.18...
                         OrderProposalLine_PTT."Purch. Unit of Measure" := Item_LT."Purch. Unit of Measure";
                         OrderProposalLine_PTT."Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, OrderProposalLine_PTT."Purch. Unit of Measure");
-                        // ...beterna MTH 10.09.18
                         OrderProposalLine_PTT."Outs. Qty. Sales Order (Base)" := 0;
                         OrderProposalLine_PTT."Component Line" := true;
 
                         Clear(InventoryPerLocation_LQ);
-                        // beterna CLI 20.05.2020 #1238...
                         // statt:
                         // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
                         // InventoryPerLocation_LQ.SetRange(Variant_Filter,OrderProposalLine_PTT."Variant Code");
@@ -503,7 +474,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                         InventoryPerLocation_LQ.SetRange(VariantCode, OrderProposalLine_PTT."Variant Code");
                         InventoryPerLocation_LQ.SetRange(LocationCode, OrderProposalLine_PTT."Location Code");
                         InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-                        // ...beterna CLI 20.05.2020
                         InventoryPerLocation_LQ.Open();
                         if InventoryPerLocation_LQ.Read() then
                             OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
@@ -539,8 +509,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             exit(AdviceQty);
 
         SetFilter5079407(AdviceLine_LT, OrderProposalLine_PT, ToDate_P);
-        AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");    // beterna MTH 10.09.18 Basismenge
-        exit(AdviceLine_LT."Outstanding Quantity (Base)");        // beterna MTH 10.09.18 Basismenge
+        AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");
+        exit(AdviceLine_LT."Outstanding Quantity (Base)");
     end;
 
     procedure GetPurchCompQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
@@ -552,8 +522,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         OnBeforeGetPurchCompQty(OrderProposalLine_PT, ToDate_P, PurchCompQty, IsHandled);
         if IsHandled then
             exit(PurchCompQty);
-
-        // beterna MTH 17.08.18
         PurchaseComponentLine_LT.Reset();
         PurchaseComponentLine_LT.SetCurrentKey("Item No.", "Variant Code", "Providing Date");
         PurchaseComponentLine_LT.SetRange("Document Type", PurchaseComponentLine_LT."Document Type"::Order);

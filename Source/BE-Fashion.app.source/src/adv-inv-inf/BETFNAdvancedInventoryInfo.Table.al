@@ -4,7 +4,6 @@
 /// </summary>
 table 5079282 "BET FN Advanced Inventory Info"
 {
-    // beterna ROP 13.06.18 Field 121..140,221..240
 
     Caption = 'Advanced Inventory Information';
     DrillDownPageId = "BET FN Advanced Invt Info";

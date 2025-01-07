@@ -4,8 +4,6 @@
 /// </summary>
 page 5079436 "BET FN IN INVOIC Archive Subp"
 {
-    // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062
-    // beterna BL 30.07.2018 : Layout
 
     Caption = 'Lines';
     DeleteAllowed = false;

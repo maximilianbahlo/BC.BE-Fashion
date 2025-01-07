@@ -4,7 +4,6 @@
 /// </summary>
 table 5407706 "BET FN EDI Error Codes  Arch"
 {
-    // BEDAV FL 09.02.17 - Felder 10001ff
     //                      - Key:  "Date Archived"
 
     Caption = 'EDI Error Codes Assigned Archive';

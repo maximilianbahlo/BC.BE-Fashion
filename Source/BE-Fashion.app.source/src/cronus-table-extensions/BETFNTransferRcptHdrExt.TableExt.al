@@ -6,8 +6,6 @@ tableextension 5232576 "BET FN Transfer Rcpt Hdr Ext" extends "Transfer Receipt 
 {
     // Fashion WHS
     // 
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna KWE 09.12.2019 - OnDelete um IsTransRcptDeletionAllowed erweitert
 
     fields
     {

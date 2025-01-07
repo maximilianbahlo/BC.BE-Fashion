@@ -4,14 +4,9 @@
 /// </summary>
 codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 {
-    // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
     //                   GetFileName um Parameter erweitert
     //                   AddBom hinzugefügt
     //                   Use UTF-8 Files ergänzt
-    // BEDAV BL 27.05.2016 "EDI alternative Consignee" exisitert nicht mehr in Ship-to Address
-    // BEDAV BL 30.05.2016 seperater Funktionsaufruf CheckEDIInfoInSalesHeader und CheckEDIInfoInSalesLine in CheckEDIInfoInSalesOrder
-    // beterna DAN 05.09.17 Fehlerhebung bei Export mehrere ORDRSP an einen Empfänger ohne Zusammenfassen.
-    // beterna BL 30.07.2018 : An. Fehlermeldung CheckEDIInfoInSalesOrder
 
 
     trigger OnRun()
@@ -347,7 +342,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         SalesLine_LT: Record "Sales Line";
         NextLineNo_L: Integer;
     begin
-        // BEDAV CZ 07.04.16
         SalesHeader_PT.TestField("Document Type", SalesHeader_PT."Document Type"::Order);
 
         SalesLine_LT.Reset();

@@ -4,9 +4,6 @@
 /// </summary>
 table 5138661 "BET FN PDM Setup"
 {
-    // BEDAV DAN 22.11.2016 div. Felder für Bild-Pfade entfernt, da durch [fashion-documents] abgelöst
-    // beterna FD 25.07.17  - Feld 27 - Toleranzfaktor bei Maßtabellen
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'PDM Setup';
     DataClassification = CustomerContent;

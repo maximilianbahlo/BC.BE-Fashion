@@ -4,7 +4,6 @@
 /// </summary>
 table 5079495 "BET FN IN INVOIC Header Ext"
 {
-    // BEDAV SK 26.03.12 BTEINV V.15, Zusätzl. Kopfsatz,
     //                   wegen Größenlimit ausgelagert aus IN INVOIC Header
 
     Caption = 'IN INVOIC Header Extension';

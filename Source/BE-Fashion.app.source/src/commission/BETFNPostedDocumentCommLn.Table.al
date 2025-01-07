@@ -4,7 +4,6 @@
 /// </summary>
 table 5079338 "BET FN Posted Document Comm Ln"
 {
-    // BEDAV SF 20.03.15 new field 20
 
     Caption = 'Posted Document Commission Line';
     DrillDownPageId = "BET FN Posted Doc Comm Lns";

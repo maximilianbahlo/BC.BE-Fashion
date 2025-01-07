@@ -72,12 +72,9 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             QualityCheckHeader_LT."Whse. Receipt No." := PostedWhseReceiptLine_PT."Whse. Receipt No.";
             QualityCheckHeader_LT."Posted Whse. Receipt No." := PostedWhseReceiptLine_PT."No.";
             QualityCheckHeader_LT.Validate("Target Location");
-
-            //beterna FD 09.03.17...
             PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, PostedWhseReceiptLine_PT."BET FN Order No");
-            QualityCheckHeader_LT."Agency No." := PurchHeader_LT."BET FN Agency No";  // beterna FD 23.05.17
+            QualityCheckHeader_LT."Agency No." := PurchHeader_LT."BET FN Agency No";
             QualityCheckHeader_LT."Factory No." := PurchHeader_LT."BET FN Factory No";
-            //...beterna FD 09.03.17
 
             QualityCheckHeader_LT.Insert(true);
         end;

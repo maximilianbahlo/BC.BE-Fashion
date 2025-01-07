@@ -4,7 +4,6 @@
 /// </summary>
 page 5079296 "BET FN Distrn Assgd Sales Ords"
 {
-    // beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
 
     Caption = 'Distrib. Assigned Sales Orders';
     DataCaptionFields = "No.", "Sell-to Customer No.";

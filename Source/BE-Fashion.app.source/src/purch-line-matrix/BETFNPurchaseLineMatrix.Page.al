@@ -4,13 +4,8 @@
 /// </summary>
 page 5079330 "BET FN Purchase Line Matrix"
 {
-    // BEDAV   CLI 06.08.15 - PageAction AddNewColour hinzugefügt
     //                    - Eigenschaft Enabled für Felder "Field 1" .. "Field 20" geändert
     //                    - Fkt. AddNewColourLine hinzugefügt
-    // BEDAV   USC 16.10.15 + 06.11.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV   FD 29.04.16  - micht mehr benötigte lokale Variablen aus Funktion "&Neue Farbzeile hinzufügen" entfernt
-    // beterna ROP 13.06.18 - #1141, "Field 21".."Field 40"
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
     //                             - "Item No.Visible" -> ItemNoVisible_G
     //                             - "Vendor Item No.Visible" -> VendorItemNoVisible_G
     //                             - "Lot CodeVisible" -> LotCodeVisible_G
@@ -826,10 +821,8 @@ page 5079330 "BET FN Purchase Line Matrix"
                     var
                         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                     begin
-                        // BEDAV USC 06.11.15 ..
                         BETFNPurchLnMatrixMgt.AddNewColourLine(xRec);
                         SetFieldsEditable();
-                        //.. BEDAV USC 06.11.15
                     end;
                 }
             }
@@ -919,8 +912,6 @@ page 5079330 "BET FN Purchase Line Matrix"
         FieldEditable18_G := true;
         FieldEditable19_G := true;
         FieldEditable20_G := true;
-
-        //FN ROP 11.06.18...
         FieldEditable21_G := true;
         FieldEditable22_G := true;
         FieldEditable23_G := true;
@@ -941,9 +932,8 @@ page 5079330 "BET FN Purchase Line Matrix"
         FieldEditable38_G := true;
         FieldEditable39_G := true;
         FieldEditable40_G := true;
-        // ...FN ROP 11.06.18
 
-        StatisticColourEditable := true;  // BEDAV USC 16.10.15
+        StatisticColourEditable := true;
         ColourTextEditable_G := true;
         ColourEditable := true;
         LotQuantityEditable_G := true;
@@ -1090,8 +1080,6 @@ page 5079330 "BET FN Purchase Line Matrix"
         SizeCaption_G[18] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '18' + ',' + SizeRunLine_PT."Field 18";
         SizeCaption_G[19] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '19' + ',' + SizeRunLine_PT."Field 19";
         SizeCaption_G[20] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '20' + ',' + SizeRunLine_PT."Field 20";
-
-        //FN ROP 11.06.18...
         SizeCaption_G[21] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '21' + ',' + SizeRunLine_PT."Field 21";
         SizeCaption_G[22] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '22' + ',' + SizeRunLine_PT."Field 22";
         SizeCaption_G[23] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '23' + ',' + SizeRunLine_PT."Field 23";
@@ -1112,7 +1100,6 @@ page 5079330 "BET FN Purchase Line Matrix"
         SizeCaption_G[38] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '38' + ',' + SizeRunLine_PT."Field 38";
         SizeCaption_G[39] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '39' + ',' + SizeRunLine_PT."Field 39";
         SizeCaption_G[40] := '11,' + ConvertStr(SizeRunLine_PT."Size Run", ',', '.') + ',' + '40' + ',' + SizeRunLine_PT."Field 40";
-        // ...FN ROP 11.06.18
     end;
 
     procedure DefPrefacing(OrderLine_PT: Record "Purchase Line"; Prefacing_P: Boolean)
@@ -1131,12 +1118,10 @@ page 5079330 "BET FN Purchase Line Matrix"
         LotSizeLineFieldRef_L: FieldRef;
         SizeCode_L: Code[10];
     begin
-        // BEDAV USC 08.11.15..
         PurchaseHeader_LT.Get(LotLine_PT."Document Type", LotLine_PT."Document No.");
         Vendor_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.");
-        // ...BEDAV USC 08.11.15
 
-        if (not Vendor_LT."BET FN Purch Only Allowd Vrnts") then  // BEDAV USC 08.11.15
+        if (not Vendor_LT."BET FN Purch Only Allowd Vrnts") then
             exit(true)
         else
             if LotLine_PT."Line Type" = LotLine_PT."Line Type"::"Qty." then begin
@@ -1199,7 +1184,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         Editable_L := Rec."Line Type" = Rec."Line Type"::"Qty.";
         ColourEditable := Editable_L;
         ColourTextEditable_G := Editable_L;
-        StatisticColourEditable := Editable_L;  // BEDAV USC 16.10.15
+        StatisticColourEditable := Editable_L;
 
         if (Rec."Lot Code" <> '') or
            (Rec."Line Type" in [Rec."Line Type"::Size, Rec."Line Type"::"Size Run", Rec."Line Type"::"Print Size", Rec."Line Type"::Total,
@@ -1226,8 +1211,6 @@ page 5079330 "BET FN Purchase Line Matrix"
             FieldEditable18_G := Editable_L;
             FieldEditable19_G := Editable_L;
             FieldEditable20_G := Editable_L;
-
-            //FN ROP 11.06.18...
             FieldEditable21_G := Editable_L;
             FieldEditable22_G := Editable_L;
             FieldEditable23_G := Editable_L;
@@ -1248,7 +1231,6 @@ page 5079330 "BET FN Purchase Line Matrix"
             FieldEditable38_G := Editable_L;
             FieldEditable39_G := Editable_L;
             FieldEditable40_G := Editable_L;
-            // ...FN ROP 11.06.18
         end else begin
             Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 1"));
             FieldEditable1_G := Editable_L;
@@ -1290,8 +1272,6 @@ page 5079330 "BET FN Purchase Line Matrix"
             FieldEditable19_G := Editable_L;
             Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 20"));
             FieldEditable20_G := Editable_L;
-
-            //FN ROP 11.06.18...
             FieldEditable21_G := CheckVariantExists(Rec, Rec.FieldNo("Field 21"));
             FieldEditable22_G := CheckVariantExists(Rec, Rec.FieldNo("Field 22"));
             FieldEditable23_G := CheckVariantExists(Rec, Rec.FieldNo("Field 23"));
@@ -1312,7 +1292,6 @@ page 5079330 "BET FN Purchase Line Matrix"
             FieldEditable38_G := CheckVariantExists(Rec, Rec.FieldNo("Field 38"));
             FieldEditable39_G := CheckVariantExists(Rec, Rec.FieldNo("Field 39"));
             FieldEditable40_G := CheckVariantExists(Rec, Rec.FieldNo("Field 40"));
-            // ...FN ROP 11.06.18
 
         end;
     end;
