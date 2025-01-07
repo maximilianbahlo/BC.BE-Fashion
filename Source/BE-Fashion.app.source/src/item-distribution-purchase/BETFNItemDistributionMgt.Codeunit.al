@@ -1118,7 +1118,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     local procedure CreateLine(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"; LineType_P: Integer; var LineNo_P: Integer; BelongsTo_P: Integer)
     var
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+
+        OnBeforeCreateLine(DistributionHeader_PT, LineType_P, LineNo_P, BelongsTo_P, IsHandled);
+
+        if IsHandled then
+            exit;
 
         LineNo_P += 100;
         DistributionLine_LT.Init();
@@ -2688,6 +2695,11 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeaderPurchase_LT.SetRange("Source Document No.", PurchHeader_PT."No.");
         if not DistributionHeaderPurchase_LT.IsEmpty() then
             Error(PurchaseOrderCannotBeReopenedErr, PurchHeader_PT."No.", DistributionHeaderPurchase_LT.TableCaption());
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; LineType: Integer; var LineNo: Integer; BelongsTo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
