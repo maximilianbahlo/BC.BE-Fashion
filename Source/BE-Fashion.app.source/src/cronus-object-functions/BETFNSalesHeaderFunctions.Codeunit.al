@@ -653,6 +653,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         if DueDateCalcStartingDate_L <> 0D then
             SalesHeader_PT."Due Date" := CalcDate(PaymentTerms_LT."Due Date Calculation", DueDateCalcStartingDate_L);
 
+        if SalesHeader_PT."Prepmt. Payment Terms Code" <> '' then begin
+            PaymentTerms_LT.Get(SalesHeader_PT."Prepmt. Payment Terms Code");
+            if DueDateCalcStartingDate_L <> 0D then
+                SalesHeader_PT."Prepayment Due Date" := CalcDate(PaymentTerms_LT."Due Date Calculation", DueDateCalcStartingDate_L);
+        end;
 
         IsHandled_P := true;
     end;
@@ -680,6 +685,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         if DueDateCalcStartingDate_L <> 0D then
             SalesHeader_PT."Pmt. Discount Date" := CalcDate(PaymentTerms_LT."Discount Date Calculation", DueDateCalcStartingDate_L);
 
+        if SalesHeader_PT."Prepmt. Payment Terms Code" <> '' then begin
+            PaymentTerms_LT.Get(SalesHeader_PT."Prepmt. Payment Terms Code");
+            if DueDateCalcStartingDate_L <> 0D then
+                SalesHeader_PT."Prepmt. Pmt. Discount Date" := CalcDate(PaymentTerms_LT."Discount Date Calculation", DueDateCalcStartingDate_L);
+        end;
 
         IsHandled_P := true;
     end;
