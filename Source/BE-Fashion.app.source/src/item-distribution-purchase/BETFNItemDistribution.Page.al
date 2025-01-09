@@ -36,11 +36,6 @@ page 5079310 "BET FN Item Distribution"
                     field("Item No."; Rec."Item No.")
                     {
                         Editable = Editable_G;
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field("Item Description"; Rec."Item Description")
                     {
@@ -48,11 +43,6 @@ page 5079310 "BET FN Item Distribution"
                     field(Colour; Rec.Colour)
                     {
                         Editable = Editable_G;
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update(false);
-                        end;
                     }
                     field("Colour Description"; Rec."Colour Description")
                     {
