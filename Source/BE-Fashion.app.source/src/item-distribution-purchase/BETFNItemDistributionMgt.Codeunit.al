@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079320 "BET FN Item Distribution Mgt"
 {
-
-
     /// <summary>
     /// CreateDistribHeaderFromPurchOrder.
     /// </summary>
@@ -1130,7 +1128,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
         i: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+
+        OnBeforeCreateProposalLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, IsHandled);
+
+        if IsHandled then
+            exit;
 
         // Blank Line
         CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Blank, LineNo_P, BelongsTo_P);
@@ -1157,8 +1162,16 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         InvFieldRef_LFR: FieldRef;
         SizeFieldRef_LFR: FieldRef;
         Size_L: Text;
+        IsHandled: Boolean;
     begin
         // Größen
+        IsHandled := false;
+
+        OnBeforeCreateSizeInvLine(DistributionHeader_PT, SizesAssigned_PT, LineNo_P, BelongsTo_P, IsHandled);
+
+        if IsHandled then
+            exit;
+
         CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Size, LineNo_P, BelongsTo_P);
         DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Size, LineNo_P);
         SizeRecordRef_LRR.GetTable(DistributionLine_LT);
@@ -1289,7 +1302,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         TEMPShopClass_LTT: Record "BET FN Shop Classification" temporary;
         Item_LT: Record Item;
         Location_LT: Record Location;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateBranchLines(DistributionHeader_PT, LineNo_P, BelongsTo_P, TEMPLocation_PTT, IsHandled);
+
+        if IsHandled then
+            exit;
 
         // Blank Line
         CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Blank, LineNo_P, BelongsTo_P);
@@ -1327,13 +1346,19 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     TEMPShopClass_LTT.Reset();
                     TEMPShopClass_LTT.SetCurrentKey(Sequence);
                     TEMPShopClass_LTT.FindSet(false);
+
                     repeat
                         // Filialklasse Vorschlag
-                        CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::"Shop Class Proposal", LineNo_P, BelongsTo_P);
+                        IsHandled := false;
+                        OnCreateBranchLines_BeforeCreateShopClassProposalLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, TEMPShopClass_LTT, IsHandled);
 
-                        DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::"Shop Class Proposal", LineNo_P);
-                        DistributionLine_LT."Shop Class Code" := TEMPShopClass_LTT.Code;
-                        DistributionLine_LT.Modify();
+                        if not IsHandled then begin
+                            CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::"Shop Class Proposal", LineNo_P, BelongsTo_P);
+
+                            DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::"Shop Class Proposal", LineNo_P);
+                            DistributionLine_LT."Shop Class Code" := TEMPShopClass_LTT.Code;
+                            DistributionLine_LT.Modify();
+                        end;
                     until TEMPShopClass_LTT.Next() = 0;
 
                     // Blank Line
@@ -1355,14 +1380,19 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                     end;
                                 end else begin
                                     // Filiale
-                                    CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+                                    IsHandled := false;
+                                    OnCreateBranchLines_BeforeCreateShopClassLocationLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, ShopClassesAssigned_LT, Location_LT, IsHandled);
 
-                                    DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
-                                    DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and Location_LT."BET FN Direct Shipment";
-                                    DistributionLine_LT."Location Code" := Location_LT.Code;
-                                    DistributionLine_LT."Shop Class Code" := ShopClassesAssigned_LT."Shop Class Code";
-                                    DistributionLine_LT.Ranking := 1;
-                                    DistributionLine_LT.Modify();
+                                    if not IsHandled then begin
+                                        CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+
+                                        DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
+                                        DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and Location_LT."BET FN Direct Shipment";
+                                        DistributionLine_LT."Location Code" := Location_LT.Code;
+                                        DistributionLine_LT."Shop Class Code" := ShopClassesAssigned_LT."Shop Class Code";
+                                        DistributionLine_LT.Ranking := 1;
+                                        DistributionLine_LT.Modify();
+                                    end;
                                 end;
                             until ShopClassesAssigned_LT.Next() = 0;
                     until TEMPShopClass_LTT.Next() = 0;
@@ -1384,14 +1414,19 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                 end;
                             end else begin
                                 // Filiale
-                                CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+                                IsHandled := false;
+                                OnCreateBranchLines_BeforeCreateBranchRankingLocationLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, BranchRankLine_LT, Location_LT, IsHandled);
 
-                                DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
-                                DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and BranchRankLine_LT."Direct Shipment";
-                                DistributionLine_LT."Location Code" := BranchRankLine_LT."Location Code";
-                                DistributionLine_LT.Ranking := BranchRankLine_LT.Ranking;
-                                DistributionLine_LT.Category := BranchRankLine_LT.Category;
-                                DistributionLine_LT.Modify();
+                                if not IsHandled then begin
+                                    CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+
+                                    DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
+                                    DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and BranchRankLine_LT."Direct Shipment";
+                                    DistributionLine_LT."Location Code" := BranchRankLine_LT."Location Code";
+                                    DistributionLine_LT.Ranking := BranchRankLine_LT.Ranking;
+                                    DistributionLine_LT.Category := BranchRankLine_LT.Category;
+                                    DistributionLine_LT.Modify();
+                                end;
                             end;
                         until BranchRankLine_LT.Next() = 0;
                 end else begin
@@ -1405,13 +1440,18 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     if Location_LT.Find('-') then
                         repeat
                             // Filiale
-                            CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+                            IsHandled := false;
+                            OnCreateBranchLines_BeforeCreateLocationRankingLocationLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, Location_LT, IsHandled);
 
-                            DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
-                            DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and Location_LT."BET FN Direct Shipment";
-                            DistributionLine_LT."Location Code" := Location_LT.Code;
-                            DistributionLine_LT.Ranking := Location_LT."BET FN Ranking";
-                            DistributionLine_LT.Modify();
+                            if not IsHandled then begin
+                                CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
+
+                                DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Branch, LineNo_P);
+                                DistributionLine_LT."Direct Shipment" := (DistributionHeader_PT."Allocation Type" = DistributionHeader_PT."Allocation Type"::Purchase) and Location_LT."BET FN Direct Shipment";
+                                DistributionLine_LT."Location Code" := Location_LT.Code;
+                                DistributionLine_LT.Ranking := Location_LT."BET FN Ranking";
+                                DistributionLine_LT.Modify();
+                            end;
                         until Location_LT.Next() = 0;
                 end;
         end;
@@ -1440,6 +1480,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         QtyTxt_L: Text;
         Size_L: Text;
         SizeLot_L: Text;
+        IsHandled: Boolean;
     begin
 
         if LotCode_P = '' then
@@ -1452,6 +1493,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         LotQtyLine_LT.SetRange("Attached to", BelongsTo_P);
         LotQtyLine_LT.SetRange("Lot Code", LotCode_P);
         if not LotQtyLine_LT.IsEmpty() then
+            exit;
+
+        IsHandled := false;
+        OnCreateLotQtyLine_BeforeCreateLine(DistributionHeader_PT, LotCode_P, LineNo_P, BelongsTo_P, IsHandled);
+
+        if IsHandled then
             exit;
 
         CreateLine(DistributionHeader_PT, LotQtyLine_LT."Line Type"::"Lot Qty", LineNo_P, BelongsTo_P);
@@ -2654,6 +2701,46 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; LineType: Integer; var LineNo: Integer; BelongsTo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateProposalLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSizeInvLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var BETFNSizesAssigned: Record "BET FN Sizes Assigned"; var LineNo: Integer; BelongsTo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateBranchLines_BeforeCreateShopClassProposalLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; BETFNShopClassification: Record "BET FN Shop Classification"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateBranchLines_BeforeCreateShopClassLocationLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; BETFNShopClassAssgd: Record "BET FN Shop Class Assgd"; Location: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateBranchLines_BeforeCreateBranchRankingLocationLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines"; Location: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateBranchLines_BeforeCreateLocationRankingLocationLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; Location: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateBranchLines(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; var TempLocation: Record Location temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateLotQtyLine_BeforeCreateLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; LotCode: Code[10]; var LineNo: Integer; BelongsTo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
