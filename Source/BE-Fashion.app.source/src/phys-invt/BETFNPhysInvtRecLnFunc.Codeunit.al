@@ -9,12 +9,15 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     procedure GetVariant_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
         if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) then
             if (PhysInvRecLine_PT."Item No." <> '') then
                 if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then begin
-                    if PhysInvRecLine_PT."Variant Code" <> '' then
-                        PhysInvRecLine_PT."Variant Code" := ''
+                    OnBeforeCheckVariantCode(PhysInvRecLine_PT, IsHandled);
+                    if not IsHandled then
+                        if PhysInvRecLine_PT."Variant Code" <> '' then
+                            PhysInvRecLine_PT."Variant Code" := ''
                 end else
                     if PhysInvRecLine_PT."Variant Code" <> '' then begin
                         ItemVariant_LT.Get(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code");
@@ -56,6 +59,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
             PhysInvRecLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             PhysInvRecLine_PT."BET FN Size" := EAN_LT.Size;
             PhysInvRecLine_PT."BET FN Identification Nos Type" := PhysInvRecLine_PT."BET FN Identification Nos Type"::EAN;
+            OnAfterSetEANValues(PhysInvRecLine_PT, EAN_LT);
 
             PhysInvRecLine_PT.Validate("BET FN Size");
         end;
@@ -113,6 +117,16 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
             end;
             GetEAN_FN(PhysInvtRecordLine_PT);
         end
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckVariantCode(PhysInvRecLine: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetEANValues(var PhysInvRecLine: Record "Phys. Invt. Record Line"; EAN_LT: Record "BET FN EAN")
+    begin
     end;
 }
 

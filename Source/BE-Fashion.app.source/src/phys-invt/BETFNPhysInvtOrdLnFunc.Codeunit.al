@@ -217,7 +217,11 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     procedure VerifyFashionAttributes(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; CalledByFieldNo: Integer)
     var
         ItemVariant: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        OnBeforeVerifyFashionAttributes(PhysInvtOrderLine, IsHandled);
+        if IsHandled then
+            exit;
         // Get() Size Run, Size, Colour, Item Variant for given attributes
         if PhysInvtOrderLine."Item No." = '' then
             exit;
@@ -273,6 +277,11 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 exit(true)
             else
                 exit(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeVerifyFashionAttributes(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
