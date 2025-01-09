@@ -1409,7 +1409,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
         SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::Item);
         IsHandled := false;
+#pragma warning disable AL0432
         OnGetResourcesFromSalesInvoiceBeforeGetResourceFromLines(TempEDIChargeSign_LTT, SalesInvoiceLine_LT, ErrorText_P, IsHandled);
+#pragma warning restore AL0432
+        OnGetResFromSalesInvBeforeGetResFromLines(TempEDIChargeSign_LTT, SalesInvoiceLine_LT, ErrorText_P, IsHandled);
         if IsHandled and (ErrorText_P <> '') then
             exit;
         if not IsHandled then
@@ -1884,7 +1887,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
         SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::Item);
         IsHandled := false;
+#pragma warning disable AL0432
         OnGetResourcesFromSalesCrMemoBeforeGetResourceFromLines(TempEDIChargeSign_LTT, SalesCrMemoLine_LT, ErrorText_P, IsHandled);
+#pragma warning restore AL0432
+        OnGetResFromSalesCrMemoBeforeGetResFromLines(TempEDIChargeSign_LTT, SalesCrMemoLine_LT, ErrorText_P, IsHandled);
         if IsHandled and (ErrorText_P <> '') then
             exit;
         if not IsHandled then
@@ -2288,12 +2294,24 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#35609 - Pending Removal - Use OnGetResFromSalesInvBeforeGetResFromLines instead', '25.2')]
     local procedure OnGetResourcesFromSalesInvoiceBeforeGetResourceFromLines(var TempEDIChargeSign: Record "BET FN EDI Charge Sign" temporary; SalesInvoiceLine: Record "Sales Invoice Line"; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnGetResFromSalesInvBeforeGetResFromLines(var TempEDIChargeSign: Record "BET FN EDI Charge Sign" temporary; var SalesInvoiceLine: Record "Sales Invoice Line"; var ErrorText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    [Obsolete('#35609 - Pending Removal - Use OnGetResFromSalesCrMemoBeforeGetResFromLines instead', '25.2')]
     local procedure OnGetResourcesFromSalesCrMemoBeforeGetResourceFromLines(var TempEDIChargeSign: Record "BET FN EDI Charge Sign" temporary; SalesCrMemoLine: Record "Sales Cr.Memo Line"; var ErrorText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetResFromSalesCrMemoBeforeGetResFromLines(var TempEDIChargeSign: Record "BET FN EDI Charge Sign" temporary; var SalesCrMemoLine: Record "Sales Cr.Memo Line"; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 
