@@ -7,8 +7,8 @@ table 5079243 "BET FN Posted Gratification Ln"
 
     Caption = 'Posted Gratification Line';
     DataCaptionFields = "Document No.";
-    DrillDownPageId = "BET FN Gratification Lns Subp";
-    LookupPageId = "BET FN Gratification Lns Subp";
+    DrillDownPageId = "BET FN Posted Grat Lns Subp";
+    LookupPageId = "BET FN Posted Grat Lns Subp";
     DataClassification = CustomerContent;
 
     fields

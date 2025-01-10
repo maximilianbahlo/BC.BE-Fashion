@@ -7,8 +7,6 @@ table 5138699 "BET FN Model Status Mtx Items"
 
     Caption = 'Item';
     DataCaptionFields = "No.", Description;
-    DrillDownPageId = "Item List";
-    LookupPageId = "Item List";
     Permissions =;
     DataClassification = CustomerContent;
 

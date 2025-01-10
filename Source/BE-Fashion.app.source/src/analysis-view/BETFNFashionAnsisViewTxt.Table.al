@@ -32,7 +32,9 @@ table 5079341 "BET FN Fashion Ansis View Txt"
                 Field_GT.SetRange(TableNo, 5802);
                 Field_GT.SetRange(Class, Field_GT.Class::Normal);
                 Field_GT.SetRange(Type, Field_GT.Type::Decimal);
+#pragma warning disable LC0039
                 if Page.RunModal(Page::"BET FN Assigned Washing Labels", Field_GT) = Action::LookupOK then
+#pragma warning restore LC0039
                     "Value Entry Fieldnumber" := Field_GT."No.";
             end;
 

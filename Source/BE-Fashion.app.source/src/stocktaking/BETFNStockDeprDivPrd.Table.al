@@ -7,8 +7,8 @@ table 5079354 "BET FN Stock Depr Div Prd"
 {
     Caption = 'Stockt. Depr.% Division/Period';
     DataCaptionFields = "No.";
-    DrillDownPageId = "BET FN Stocktaking Depr Div Lt";
-    LookupPageId = "BET FN Stocktaking Depr Div Lt";
+    DrillDownPageId = "BET FN Stock Depr Div Prd";
+    LookupPageId = "BET FN Stock Depr Div Prd";
     DataClassification = CustomerContent;
 
     fields

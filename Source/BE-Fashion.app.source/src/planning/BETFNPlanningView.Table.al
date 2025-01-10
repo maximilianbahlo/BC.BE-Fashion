@@ -5,7 +5,7 @@
 #pragma warning disable AL0432
 table 5138649 "BET FN Planning View"
 {
-    DrillDownPageId = "BET FN Model Card";
+    DrillDownPageId = "BET FN Planning View";
     DataClassification = CustomerContent;
 
     fields
@@ -28,7 +28,7 @@ table 5138649 "BET FN Planning View"
         field(6; "Index 6"; Code[20])
         {
         }
-        field(11; Date; Date)
+        field(11; "Date"; Date)
         {
             Caption = 'Date';
             ToolTip = 'Specifies the Date.';
@@ -56,7 +56,7 @@ table 5138649 "BET FN Planning View"
             Caption = 'Line Type';
             OptionMembers = Plan,Ist;
         }
-        field(302; "Fixed"; Boolean)
+        field(302; Fixed; Boolean)
         {
             Caption = 'Fixed';
             ToolTip = 'Specifies the Fixed.';

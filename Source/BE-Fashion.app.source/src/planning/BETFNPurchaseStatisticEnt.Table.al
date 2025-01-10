@@ -6,8 +6,8 @@ table 5138633 "BET FN Purchase Statistic Ent"
 {
 
     Caption = 'Purchase Statistic Entries';
-    DrillDownPageId = "BET FN Fashion Statistic Entrs";
-    LookupPageId = "BET FN Fashion Statistic Entrs";
+    DrillDownPageId = "BET FN Purchase Stats Entrs";
+    LookupPageId = "BET FN Purchase Stats Entrs";
     DataClassification = CustomerContent;
 
     fields

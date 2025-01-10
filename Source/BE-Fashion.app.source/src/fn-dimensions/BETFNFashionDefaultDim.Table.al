@@ -108,7 +108,7 @@ table 5079368 "BET FN Fashion Default Dim"
                     FashionSetup_LT.FDim4:
                         begin
                             FashDim4_LT.Reset();
-                            if Page.RunModal(Page::"BET FN Fashion Dimension 4", FashDim1_LT) = Action::LookupOK then
+                            if Page.RunModal(Page::"BET FN Fashion Dimension 4", FashDim4_LT) = Action::LookupOK then
                                 Validate("Dimension Value Code", FashDim4_LT.Code);
                         end;
                     FashionSetup_LT.FDim5:

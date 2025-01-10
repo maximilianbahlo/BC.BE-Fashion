@@ -332,7 +332,9 @@ page 5138644 "BET FN Planning Document Lvls"
         LevelBuffer_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
         LevelBuffer_LT.SetRange("Planning Document Level", Rec."Planning Document Level Index");
         LevelBuffer_LT.FilterGroup(0);
+#pragma warning disable LC0039
         Page.RunModal(Page::"BET FN Planning Type", LevelBuffer_LT);
+#pragma warning restore LC0039
     end;
 
     /// <summary>

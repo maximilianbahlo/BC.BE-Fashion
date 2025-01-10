@@ -9,8 +9,8 @@ table 5079329 "BET FN Colour Entry Buffer"
 
     Caption = 'Colours Assigned';
     DataCaptionFields = "Item No.", "Colour Code";
-    DrillDownPageId = "BET FN Assigned Colours";
-    LookupPageId = "BET FN Statistic Colours";
+    DrillDownPageId = "BET FN Colour Entry Buffer Lt";
+    LookupPageId = "BET FN Colour Entry Buffer Lt";
     DataClassification = CustomerContent;
 
     fields

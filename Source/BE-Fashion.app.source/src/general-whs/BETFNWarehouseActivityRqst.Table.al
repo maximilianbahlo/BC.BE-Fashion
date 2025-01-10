@@ -5,8 +5,8 @@
 table 5407674 "BET FN Warehouse Activity Rqst"
 {
     Caption = 'Warehouse Activity Request';
-    DrillDownPageId = "BET FN MDE Bin Content PI";
-    LookupPageId = "BET FN MDE Bin Content PI";
+    DrillDownPageId = "BET FN Warehouse Activ Rqsts";
+    LookupPageId = "BET FN Warehouse Activ Rqsts";
     PasteIsValid = false;
     DataClassification = CustomerContent;
 
