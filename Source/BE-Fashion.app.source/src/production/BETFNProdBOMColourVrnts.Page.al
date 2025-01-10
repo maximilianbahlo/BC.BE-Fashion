@@ -182,7 +182,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
 
     trigger OnAfterGetRecord()
     begin
-        CurrPage.SubPage.Page.SetBomNo(CopyStr(Rec."No.", 1, 10));
+        CurrPage.SubPage.Page.SetBomNo(Rec."No.");
     end;
 }
 

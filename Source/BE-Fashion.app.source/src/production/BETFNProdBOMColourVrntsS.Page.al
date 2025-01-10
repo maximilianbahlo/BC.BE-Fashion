@@ -119,14 +119,14 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
     end;
 
     var
-        BomNo_G: Code[10];
+        BomNo_G: Code[20];
 
     local procedure I39OnFormat()
     begin
         if Rec."RGB Value" <> 0 then;
     end;
 
-    procedure SetBomNo(BomNo_P: Code[10])
+    procedure SetBomNo(BomNo_P: Code[20])
     begin
         BomNo_G := BomNo_P;
     end;
