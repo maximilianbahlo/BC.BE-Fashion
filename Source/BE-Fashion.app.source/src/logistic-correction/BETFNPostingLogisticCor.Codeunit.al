@@ -151,11 +151,12 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         end;
 
         BETFNBEWarehouseSetup.Get();
+#pragma warning disable AL0432
         if BETFNBEWarehouseSetup."Item Jnl. Batch Name" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Batch Name"));
         if BETFNBEWarehouseSetup."Item Jnl. Template Name" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Template Name"));
-
+#pragma warning restore AL0432
         ItemJournalLine.Validate("Posting Date", BETFNLogisticCorrectionLine."Posting Date");
         ItemJournalLine."Document Date" := BETFNLogisticCorrectionHeader."Document Date";
         ItemJournalLine.Validate("Document No.", PostingNo);

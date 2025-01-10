@@ -37,7 +37,9 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Fashion Ansis View Txt" = RIMD,
                 tabledata "BET FN Availability Date Buf" = RIMD,
                 tabledata "BET FN Availability Matrix Ln" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN Transport Medium" = RIMD,
+#pragma warning restore AL0432
                 tabledata "BET FN Calcu BOM" = RIMD,
                 tabledata "BET FN Calculation Header" = RIMD,
                 tabledata "BET FN Calculation Line" = RIMD,

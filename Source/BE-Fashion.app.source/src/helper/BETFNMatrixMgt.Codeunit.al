@@ -5195,7 +5195,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         TempSalesLine_LTT: Record "Sales Line" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         SalesPost_LC: Codeunit "Sales-Post";
         RecRef_LTR: RecordRef;
         CreateNewLine_L: Boolean;
@@ -5339,7 +5341,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         TempSalesLine_LTT: Record "Sales Line" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         SalesPost_LC: Codeunit "Sales-Post";
         CreateNewLine_L: Boolean;
         MoreLines_L: Boolean;
@@ -6403,7 +6407,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         PurchPost_LC: Codeunit "Purch.-Post";
         RecRef_LTR: RecordRef;
         CreateNewLine_L: Boolean;
@@ -6667,7 +6673,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         PurchPost_LC: Codeunit "Purch.-Post";
         CreateNewLine_L: Boolean;
         QuantityBuffer_L: Decimal;

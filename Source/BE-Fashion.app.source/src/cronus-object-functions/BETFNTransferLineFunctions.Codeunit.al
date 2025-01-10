@@ -368,11 +368,14 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     /// ReservationIsDisabled_FN.
     /// </summary>
     /// <returns>Return value of type Boolean.</returns>
-    procedure ReservationIsDisabled_FN(): Boolean
+   [Obsolete('#18447 FashionSetup."Disable Reservation --> removed', '25.1')]
+   procedure ReservationIsDisabled_FN(): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
+#pragma warning disable AL0432
         exit(FashionSetup_LT.CheckIfReservationIsDisabled());
+#pragma warning restore AL0432
     end;
 
     /// <summary>
