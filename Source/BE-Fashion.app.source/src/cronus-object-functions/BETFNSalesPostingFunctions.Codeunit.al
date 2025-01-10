@@ -826,8 +826,8 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// <summary>
     /// ShowNoSuppressCommitError.
     /// </summary>
-    /// <param name="SuppressCommit">Boolean.</param>
-    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
+    /// <param name="SuppressCommit_P">Boolean.</param>
+    procedure ShowNoSuppressCommitError(SuppressCommit_P: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSuppressCommitErr: Label 'The sales posting codeunit must be called with SuppressCommit set to true.';
@@ -836,15 +836,15 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if not BETFNFashionSetup."Suppress Commit" then
             exit;
         // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
-        if not SuppressCommit then
+        if not SuppressCommit_P then
             Error(NoSuppressCommitErr);
     end;
 
     /// <summary>
     /// suppress commit if set up so in the be-fashion setup
     /// </summary>
-    /// <param name="SuppressCommit">gets the value true if the commit should be suppressed, otherwise the value won't be changed</param>
-    procedure SuppressCommit(var SuppressCommit: Boolean)
+    /// <param name="SuppressCommit_P">gets the value true if the commit should be suppressed, otherwise the value won't be changed</param>
+    procedure SuppressCommit(var SuppressCommit_P: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -854,7 +854,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if not BETFNFashionSetup."Suppress Commit" then
             exit;   // use default value
 
-        SuppressCommit := true;
+        SuppressCommit_P := true;
     end;
 
     [IntegrationEvent(false, false)]

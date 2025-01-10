@@ -1450,10 +1450,10 @@ page 5138689 "BET FN Model List"
     /// <summary>
     /// SetSelection.
     /// </summary>
-    /// <param name="Item">VAR Record Item.</param>
-    procedure SetSelection(var Item: Record Item)
+    /// <param name="Item_P">VAR Record Item.</param>
+    procedure SetSelection(var Item_P: Record Item)
     begin
-        CurrPage.SetSelectionFilter(Item);
+        CurrPage.SetSelectionFilter(Item_P);
     end;
 
     /// <summary>
@@ -1560,17 +1560,17 @@ page 5138689 "BET FN Model List"
     /// <summary>
     /// FashionGetSelectionFilter.
     /// </summary>
-    /// <param name="Item">VAR Record Item.</param>
-    procedure FashionGetSelectionFilter(var Item: Record Item)
+    /// <param name="Item_P">VAR Record Item.</param>
+    procedure FashionGetSelectionFilter(var Item_P: Record Item)
     begin
-        CurrPage.SetSelectionFilter(Item);
+        CurrPage.SetSelectionFilter(Item_P);
     end;
 
     /// <summary>
     /// SetActionsVisible.
     /// </summary>
-    /// <param name="Item">Record Item.</param>
-    procedure SetActionsVisible(Item: Record Item)
+    /// <param name="Item_P">Record Item.</param>
+    procedure SetActionsVisible(Item_P: Record Item)
     var
         BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
@@ -1606,7 +1606,7 @@ page 5138689 "BET FN Model List"
 
         BETFNModelProperty.Reset();
         BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");
-        BETFNModelProperty.SetRange("Item No.", Item."No.");
+        BETFNModelProperty.SetRange("Item No.", Item_P."No.");
         if BETFNModelProperty.IsEmpty() then begin
             PropertiesNewVisible_G := true;
             PropertiesVisible_G := false;
@@ -1615,7 +1615,7 @@ page 5138689 "BET FN Model List"
             PropertiesVisible_G := true;
         end;
 
-        if Item."BET FN Main Material" = '' then begin
+        if Item_P."BET FN Main Material" = '' then begin
             MaterialNewVisible_G := true;
             MaterialVisible_G := false;
         end else begin
@@ -1625,7 +1625,7 @@ page 5138689 "BET FN Model List"
 
         BETFNColourPosition.Reset();
         BETFNColourPosition.SetCurrentKey("Item No.", "Colour Position");
-        BETFNColourPosition.SetRange("Item No.", Item."No.");
+        BETFNColourPosition.SetRange("Item No.", Item_P."No.");
         if BETFNColourPosition.IsEmpty() then begin
             ColourPosNewVisible_G := true;
             ColourPosVisible_G := false;
@@ -1636,7 +1636,7 @@ page 5138689 "BET FN Model List"
 
         BETFNColourPositionMatrix.Reset();
         BETFNColourPositionMatrix.SetCurrentKey("Item No.", Colour, "Line No.");
-        BETFNColourPositionMatrix.SetRange("Item No.", Item."No.");
+        BETFNColourPositionMatrix.SetRange("Item No.", Item_P."No.");
         if BETFNColourPositionMatrix.IsEmpty() then begin
             ColourMatrixNewVisible_G := true;
             ColourMatrixVisible_G := false;
@@ -1646,7 +1646,7 @@ page 5138689 "BET FN Model List"
         end;
 
         BETFNAdmeasurementScale.Reset();
-        BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
+        BETFNAdmeasurementScale.SetRange("Item No.", Item_P."No.");
         if BETFNAdmeasurementScale.IsEmpty() then begin
             AdmScaleDesignNewVisible_G := true;
             AdmScaleDesignVisible_G := false;
@@ -1656,7 +1656,7 @@ page 5138689 "BET FN Model List"
         end;
 
         BETFNAdmeasProdDvlpmt.Reset();
-        BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item."No.");
+        BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item_P."No.");
         if BETFNAdmeasProdDvlpmt.IsEmpty() then begin
             AdmScaleMonitoringNewVisible_G := true;
             AdmScaleMonitoringVisible_G := false;
@@ -1666,7 +1666,7 @@ page 5138689 "BET FN Model List"
         end;
 
         BETFNCalculationHeader.Reset();
-        BETFNCalculationHeader.SetRange("Item No.", Item."No.");
+        BETFNCalculationHeader.SetRange("Item No.", Item_P."No.");
         if BETFNCalculationHeader.IsEmpty() then begin
             CalcNewVisible_G := true;
             CalcVisible_G := false;
