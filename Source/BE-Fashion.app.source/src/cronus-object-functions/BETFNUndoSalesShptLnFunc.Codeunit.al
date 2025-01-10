@@ -13,7 +13,9 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
     /// </summary>
     /// <param name="SalesShipmentLine_PT">VAR Record "Sales Shipment Line".</param>
     /// <param name="IsHandled_P">Boolean.</param>
+#pragma warning disable AA0150
     procedure CancelGLAndResourceLines(var SalesShipmentLine_PT: Record "Sales Shipment Line"; var IsHandled_P: Boolean)
+#pragma warning restore AA0150
     begin
         // Stornofunktion von Resourcen- und Sachkontozeilen in der VK-Lieferung. Funktionalität in Fashion bisher nicht funktionsfähig
     end;

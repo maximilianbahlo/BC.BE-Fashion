@@ -153,7 +153,9 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     procedure HandleScanFieldValidatePickingWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
                                                         ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
                                                         ; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"
+#pragma warning disable AA0150
                                                         ; var Value: Text[50]
+#pragma warning restore AA0150
                                                         ; var ErrorText: Text): Boolean
     var
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";

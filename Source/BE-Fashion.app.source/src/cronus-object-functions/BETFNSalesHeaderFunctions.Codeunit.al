@@ -221,7 +221,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     /// <param name="OpenMatrix_P">Boolean.</param>
     /// <param name="ItemNo_P">Code[20].</param>
+#pragma warning disable AA0150
     procedure InsertSalesLineFromItemNo2_FN(var ItemNo2_P: Code[20]; SalesHeader_PT: Record "Sales Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
+#pragma warning restore AA0150
     var
         Item_LT: Record Item;
         SalesLine_LT: Record "Sales Line";

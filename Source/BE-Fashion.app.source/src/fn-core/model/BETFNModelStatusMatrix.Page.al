@@ -1179,7 +1179,9 @@ page 5138690 "BET FN Model Status Matrix"
     /// </summary>
     /// <param name="ColumnID_P">VAR Integer.</param>
     /// <param name="Status_P">Option "Not used",Open,Finished,Delayed,Canceled.</param>
+#pragma warning disable AA0150
     procedure CopyStatusColour(var ColumnID_P: Integer; Status_P: Option "Not used",Open,Finished,Delayed,Canceled)
+#pragma warning restore AA0150
     var
         StatusColours_LT: Record "BET FN Status Colours";
         RecordRef1: RecordRef;

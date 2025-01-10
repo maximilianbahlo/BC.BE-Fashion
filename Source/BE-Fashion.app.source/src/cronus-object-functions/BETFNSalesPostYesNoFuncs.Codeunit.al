@@ -33,7 +33,9 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
     /// </summary>
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     /// <param name="HideDialog_P">Boolean.</param>
+#pragma warning disable AA0150
     procedure CallSalesPostWithSupressedCommit(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean)
+#pragma warning restore AA0150
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";

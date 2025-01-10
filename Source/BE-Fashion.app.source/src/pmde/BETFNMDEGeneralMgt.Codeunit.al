@@ -743,7 +743,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="Bin"></param>
     /// <param name="InputBarcode"></param>
     /// <returns></returns>
+#pragma warning disable AA0150
     procedure LookUpBin(var LocationCode: Code[10]; var Bin: Record Bin; InputBarcode: Text): Boolean
+#pragma warning restore AA0150
     begin
         if InputBarcode <> '' then begin
             if LocationCode <> '' then begin

@@ -12,7 +12,9 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     /// <param name="HideDialog_P">Boolean.</param>
     /// <param name="IsHandled_P">VAR Boolean.</param>
+#pragma warning disable AA0150
     procedure PurchPostYesNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
+#pragma warning restore AA0150
     var
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin

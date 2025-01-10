@@ -882,7 +882,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     procedure HandleScanFieldValidatePickMultiOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
                                                     ; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"
                                                     ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
+#pragma warning disable AA0150
                                                     ; var Value: Text[50]
+#pragma warning restore AA0150
                                                     ; var ErrorText: Text): Boolean
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";

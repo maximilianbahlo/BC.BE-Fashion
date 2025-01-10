@@ -84,7 +84,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// </summary>
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     /// <param name="SkipDelete_P">Boolean.</param>
+#pragma warning disable AA0150
     procedure ArchivePurchaseDocumentOnDelete(PurchaseHeader_PT: Record "Purchase Header"; var SkipDelete_P: Boolean)
+#pragma warning restore AA0150
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         PurchSetup_LT: Record "Purchases & Payables Setup";

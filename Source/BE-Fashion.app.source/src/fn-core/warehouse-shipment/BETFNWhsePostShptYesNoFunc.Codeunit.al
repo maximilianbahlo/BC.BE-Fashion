@@ -13,7 +13,9 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
     /// <param name="HideDialog_P">VAR Boolean.</param>
     /// <param name="Invoice_P">VAR Boolean.</param>
     /// <param name="IsPosted_P">VAR Boolean.</param>
+#pragma warning disable AA0150
     procedure WhsePostShipmentYesNo_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean)
+#pragma warning restore AA0150
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";

@@ -370,7 +370,9 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
     /// <param name="OpenMatrix_P">Boolean.</param>
     /// <param name="ItemNo_P">Code[20].</param>
+#pragma warning disable AA0150
     procedure InsertTransferLineFromItemNo2_FN(var ItemNo2_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
+#pragma warning restore AA0150
     var
         Item_LT: Record Item;
         TransferLine_LT: Record "Transfer Line";

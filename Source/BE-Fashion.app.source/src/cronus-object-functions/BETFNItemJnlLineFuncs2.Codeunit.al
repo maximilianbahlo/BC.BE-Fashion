@@ -28,7 +28,9 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="ItemNetChange">Decimal.</param>
     /// <param name="IsHandled">VAR Boolean.</param>
+#pragma warning disable AA0150
     procedure CheckAvailabilityAfterItemNetChange(var ItemJournalLine: Record "Item Journal Line"; var ItemNetChange: Decimal; var IsHandled: Boolean)
+#pragma warning restore AA0150
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         ItemJournalBatch: Record "Item Journal Batch";

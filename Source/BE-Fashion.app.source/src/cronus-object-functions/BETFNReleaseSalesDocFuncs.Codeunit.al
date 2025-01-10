@@ -220,7 +220,9 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     /// <param name="PreviewMode">Boolean.</param>
     /// <param name="ShouldSetStatusPrepayment">Boolean.</param>
+#pragma warning disable AA0150
     procedure OnCodeOnAfterCalcShouldSetStatusPrepayment(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
+#pragma warning restore AA0150
     var
         SalesLineDummy: Record "Sales Line";
         ReleaseSalesDocument: Codeunit "Release Sales Document";

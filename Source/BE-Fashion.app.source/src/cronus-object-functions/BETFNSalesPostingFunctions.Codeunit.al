@@ -430,7 +430,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     /// <param name="SkipDelete">Boolean.</param>
+#pragma warning disable AA0150
     procedure ArchiveSalesDocumentOnDelete(var SalesHeader: Record "Sales Header"; var SkipDelete: Boolean)
+#pragma warning restore AA0150
     var
         SalesSetup: Record "Sales & Receivables Setup";
         ArchiveManagement: Codeunit ArchiveManagement;
