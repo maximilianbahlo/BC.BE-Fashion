@@ -135,9 +135,9 @@ page 5407534 "BET FN Physical Inventory Devs"
                         ItemCategory_LT.Reset();
                         if Page.RunModal(0, ItemCategory_LT) = Action::LookupOK then
                             if StrLen(TempTempPhysInventoryDeviance_GTT."Item Category Filter") > 0 then
-                                TempTempPhysInventoryDeviance_GTT."Item Category Filter" := CopyStr(TempTempPhysInventoryDeviance_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code, 1, 250)
+                                TempTempPhysInventoryDeviance_GTT.SetFilter("Item Category Filter", CopyStr(TempTempPhysInventoryDeviance_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code, 1, 250))
                             else
-                                TempTempPhysInventoryDeviance_GTT."Item Category Filter" := ItemCategory_LT.Code;
+                                TempTempPhysInventoryDeviance_GTT.SetRange("Item Category Filter", ItemCategory_LT.Code);
 
                         SetFlowFilters(Rec.FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
                     end;
@@ -158,9 +158,9 @@ page 5407534 "BET FN Physical Inventory Devs"
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             if StrLen(TempTempPhysInventoryDeviance_GTT."Item No. Filter") > 0 then
-                                TempTempPhysInventoryDeviance_GTT."Item No. Filter" := CopyStr(TempTempPhysInventoryDeviance_GTT."Item No. Filter" + '|' + Item_LT."No.", 1, 250)
+                                TempTempPhysInventoryDeviance_GTT.SetFilter("Item No. Filter", CopyStr(TempTempPhysInventoryDeviance_GTT."Item No. Filter" + '|' + Item_LT."No.", 1, 250))
                             else
-                                TempTempPhysInventoryDeviance_GTT."Item No. Filter" := Item_LT."No.";
+                                TempTempPhysInventoryDeviance_GTT.SetRange("Item No. Filter", Item_LT."No.");
 
                         SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
                     end;
@@ -181,9 +181,9 @@ page 5407534 "BET FN Physical Inventory Devs"
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             if StrLen(TempTempPhysInventoryDeviance_GTT."Item No.2 Filter") > 0 then
-                                TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := CopyStr(TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2", 1, 250)
+                                TempTempPhysInventoryDeviance_GTT.SetFilter("Item No.2 Filter", CopyStr(TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2", 1, 250))
                             else
-                                TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := Item_LT."No. 2";
+                                TempTempPhysInventoryDeviance_GTT.SetRange("Item No.2 Filter", Item_LT."No. 2");
 
                         SetFlowFilters(Rec.FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
                     end;

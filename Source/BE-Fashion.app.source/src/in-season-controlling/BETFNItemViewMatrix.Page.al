@@ -44,7 +44,7 @@ page 5232687 "BET FN Item View Matrix"
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         if Page.RunModal(0, CompanyGlobal) = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Company Filter" := CompanyGlobal.Name;
+                            BETFNInSeasonCtrlgMtxGlobal.Setrange("Company Filter", CompanyGlobal.Name);
                             GOnAfterValidate(VarTypeGlobal::Company);
                         end;
                     end;
@@ -66,7 +66,7 @@ page 5232687 "BET FN Item View Matrix"
                     begin
                         ItemCategories.LookupMode(true);
                         if ItemCategories.RunModal() = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Item Category Filter" := CopyStr(ItemCategories.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Item Category Filter"));
+                            BETFNInSeasonCtrlgMtxGlobal.SetFilter("Item Category Filter", CopyStr(ItemCategories.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Item Category Filter")));
                             GOnAfterValidate(VarTypeGlobal::ItemCategory);
                         end;
                     end;
@@ -93,7 +93,7 @@ page 5232687 "BET FN Item View Matrix"
                         ItemList.LookupMode(true);
                         ItemList.SetTableView(ItemGlobal);
                         if ItemList.RunModal() = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Item No. Filter" := CopyStr(ItemList.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Item No. Filter"));
+                            BETFNInSeasonCtrlgMtxGlobal.SetFilter("Item No. Filter", CopyStr(ItemList.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Item No. Filter")));
                             GOnAfterValidate(VarTypeGlobal::ItemNo);
                         end;
                     end;
@@ -115,8 +115,7 @@ page 5232687 "BET FN Item View Matrix"
                     begin
                         BETFNColours.LookupMode(true);
                         if BETFNColours.RunModal() = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Colour Filter" := CopyStr(BETFNColours.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Colour Filter"));
-                            ;
+                            BETFNInSeasonCtrlgMtxGlobal.SetFilter("Colour Filter", CopyStr(BETFNColours.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Colour Filter")));
                             GOnAfterValidate(VarTypeGlobal::Colour);
                         end;
                     end;
@@ -137,7 +136,7 @@ page 5232687 "BET FN Item View Matrix"
                     begin
                         BETFNSeason.LookupMode(true);
                         if BETFNSeason.RunModal() = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Season Filter" := CopyStr(BETFNSeason.GetSelectionFilter_FN(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Season Filter"));
+                            BETFNInSeasonCtrlgMtxGlobal.SetFilter("Season Filter", CopyStr(BETFNSeason.GetSelectionFilter_FN(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Season Filter")));
                             GOnAfterValidate(VarTypeGlobal::Season);
                         end;
                     end;
@@ -158,7 +157,7 @@ page 5232687 "BET FN Item View Matrix"
                     begin
                         VendorList.LookupMode(true);
                         if VendorList.RunModal() = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Vendor Filter" := CopyStr(VendorList.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Vendor Filter"));
+                            BETFNInSeasonCtrlgMtxGlobal.SetFilter("Vendor Filter", CopyStr(VendorList.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Vendor Filter")));
                             GOnAfterValidate(VarTypeGlobal::Vendor);
                         end;
                     end;
@@ -179,7 +178,7 @@ page 5232687 "BET FN Item View Matrix"
                     begin
                         LocationList.LookupMode(true);
                         if LocationList.RunModal() = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal."Location Filter" := CopyStr(LocationList.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Location Filter"));
+                            BETFNInSeasonCtrlgMtxGlobal.SetFilter("Location Filter", CopyStr(LocationList.GetSelectionFilter(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Location Filter")));
                             GOnAfterValidate(VarTypeGlobal::Location);
                         end;
                     end;
@@ -1068,10 +1067,10 @@ page 5232687 "BET FN Item View Matrix"
         Rec."Reduction Sum" := BETFNInSeasonCtrlgMtxGlobal."Reduction Sum";
         Rec."Gross Sales Profit Cumulative" := BETFNInSeasonCtrlgMtxGlobal."Gross Sales Profit Cumulative";
         Rec.Summary := BETFNInSeasonCtrlgMtxGlobal.Summary;
-        Rec."Company Filter" := BETFNInSeasonCtrlgMtxGlobal."Company Filter";
-        Rec."Date Filter" := BETFNInSeasonCtrlgMtxGlobal."Date Filter";
-        Rec."Location Filter" := BETFNInSeasonCtrlgMtxGlobal."Location Filter";
-        Rec."Price Group Filter" := BETFNInSeasonCtrlgMtxGlobal."Price Group Filter";
+        Rec.SetFilter("Company Filter", BETFNInSeasonCtrlgMtxGlobal."Company Filter");
+        Rec.SetFilter("Date Filter", Format(BETFNInSeasonCtrlgMtxGlobal."Date Filter"));
+        Rec.SetFilter("Location Filter", BETFNInSeasonCtrlgMtxGlobal."Location Filter");
+        Rec.SetFilter("Price Group Filter", BETFNInSeasonCtrlgMtxGlobal."Price Group Filter");
         Rec."Sales Rate To Filter" := BETFNInSeasonCtrlgMtxGlobal."Sales Rate To Filter";
     end;
 
@@ -1093,9 +1092,9 @@ page 5232687 "BET FN Item View Matrix"
         BETFNFashionSetup.Get();
         Clear(BETFNInSeasonCtrlgMgtGlobal);
         BETFNInSeasonCtrlgMtxGlobal."Compression Type" := BETFNInSeasonCtrlgMtxGlobal."Compression Type"::"Item Colour";
-        BETFNInSeasonCtrlgMtxGlobal."Company Filter" := CopyStr(CompanyName(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Company Filter"));
-        BETFNInSeasonCtrlgMtxGlobal."Season Filter" := BETFNInSeasonCtrlgMgtGlobal.GetCurrentSeason();
-        BETFNInSeasonCtrlgMtxGlobal."Price Group Filter" := BETFNFashionSetup."Retail Price Group";
+        BETFNInSeasonCtrlgMtxGlobal.SetFilter("Company Filter", CopyStr(CompanyName(), 1, MaxStrLen(BETFNInSeasonCtrlgMtxGlobal."Company Filter")));
+        BETFNInSeasonCtrlgMtxGlobal.SetRange("Season Filter", BETFNInSeasonCtrlgMgtGlobal.GetCurrentSeason());
+        BETFNInSeasonCtrlgMtxGlobal.SetRange("Price Group Filter", BETFNFashionSetup."Retail Price Group");
 
         EntriesModified := false;
     end;
@@ -1111,9 +1110,9 @@ page 5232687 "BET FN Item View Matrix"
     begin
         TempBETFNInSeasonLocContMtx.Reset();
         BETFNInSeasonCtrlgMtx := Rec;
-        BETFNInSeasonCtrlgMtx."Location Filter" := BETFNInSeasonCtrlgMtxGlobal."Location Filter";
+        BETFNInSeasonCtrlgMtx.SetFilter("Location Filter", BETFNInSeasonCtrlgMtxGlobal."Location Filter");
         BETFNInSeasonCtrlgMtx."Price Group Filter" := BETFNInSeasonCtrlgMtxGlobal."Price Group Filter";
-        BETFNInSeasonCtrlgMtx."Company Filter" := BETFNInSeasonCtrlgMtxGlobal."Company Filter";
+        BETFNInSeasonCtrlgMtx.SetRange("Company Filter", BETFNInSeasonCtrlgMtxGlobal."Company Filter");
 
         BETFNInSeasonCtrlgMgt.FillInSeasonLocationContMatrix(TempBETFNInSeasonLocContMtx, BETFNInSeasonCtrlgMtx);
         Page.RunModal(Page::"BET FN In Season Loc Ctrlg Mtx", TempBETFNInSeasonLocContMtx);

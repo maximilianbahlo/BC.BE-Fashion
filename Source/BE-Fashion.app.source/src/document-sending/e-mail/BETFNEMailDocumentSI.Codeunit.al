@@ -7,7 +7,7 @@ codeunit 5079480 "BET FN EMail Document SI"
 
     procedure SetBodyMode(Mode: Boolean);
     begin
-        BodyMode := mode;
+        BodyMode := Mode;
     end;
 
     procedure GetBodyMode(var Mode: Boolean);

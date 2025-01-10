@@ -205,7 +205,7 @@ table 5079284 "BET FN Item Request Line"
 
                 if Rec."Transfer-from Code" <> '' then begin
                     Item.Get(Rec."Item No.");
-                    Item."Location Filter" := Rec."Transfer-from Code";
+                    Item.SetRange("Location Filter", Rec."Transfer-from Code");
                 end;
                 UpdateUnitPrice(FieldNo(Quantity));
 

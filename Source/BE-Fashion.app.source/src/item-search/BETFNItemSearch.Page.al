@@ -134,7 +134,7 @@ page 5407520 "BET FN Item Search"
                         begin
                             BETFNCustomerSearch.LookupMode(true);
                             if BETFNCustomerSearch.RunModal() = Action::LookupOK then
-                                ItemSearch_GT."Customer No. Filter" := BETFNCustomerSearch.GetSelectedCustomerNo();
+                                ItemSearch_GT.SetRange("Customer No. Filter", BETFNCustomerSearch.GetSelectedCustomerNo());
                             CurrPage.Update(false);
                         end;
 
@@ -626,7 +626,7 @@ page 5407520 "BET FN Item Search"
     /// <param name="ItemFilter">Text[1024].</param>
     procedure SetItemFilter(ItemFilter: Text[1024])
     begin
-        ItemSearch_GT."Item No. Filter" := CopyStr(ItemFilter, 1, MaxStrLen(ItemSearch_GT."Item No. Filter"));
+        ItemSearch_GT.SetFilter("Item No. Filter", CopyStr(ItemFilter, 1, MaxStrLen(ItemSearch_GT."Item No. Filter")));
     end;
 
     /// <summary>
@@ -635,7 +635,7 @@ page 5407520 "BET FN Item Search"
     /// <param name="ColourFilter">Text[1024].</param>
     procedure SetColourFilter(ColourFilter: Text[1024])
     begin
-        ItemSearch_GT."Colour Filter" := CopyStr(ColourFilter, 1, MaxStrLen(ItemSearch_GT."Colour Filter"));
+        ItemSearch_GT.SetFilter("Colour Filter", CopyStr(ColourFilter, 1, MaxStrLen(ItemSearch_GT."Colour Filter")));
     end;
 
     /// <summary>
@@ -644,7 +644,7 @@ page 5407520 "BET FN Item Search"
     /// <param name="CustFilter">Text[1024].</param>
     procedure SetCustFilter(CustFilter: Text[1024])
     begin
-        ItemSearch_GT."Customer No. Filter" := CopyStr(CustFilter, 1, MaxStrLen(ItemSearch_GT."Customer No. Filter"));
+        ItemSearch_GT.SetFilter("Customer No. Filter", CopyStr(CustFilter, 1, MaxStrLen(ItemSearch_GT."Customer No. Filter")));
     end;
 
     /// <summary>
@@ -653,7 +653,7 @@ page 5407520 "BET FN Item Search"
     /// <param name="VendFilter">Text[1024].</param>
     procedure SetVendFilter(VendFilter: Text[1024])
     begin
-        ItemSearch_GT."Vendor No. Filter" := CopyStr(VendFilter, 1, MaxStrLen(ItemSearch_GT."Vendor No. Filter"));
+        ItemSearch_GT.SetFilter("Vendor No. Filter", CopyStr(VendFilter, 1, MaxStrLen(ItemSearch_GT."Vendor No. Filter")));
     end;
 
     /// <summary>
@@ -662,7 +662,7 @@ page 5407520 "BET FN Item Search"
     /// <param name="ThemeFilter">Text[1024].</param>
     procedure SetThemeFilter(ThemeFilter: Text[1024])
     begin
-        ItemSearch_GT."Main Collection Filter" := CopyStr(ThemeFilter, 1, MaxStrLen(ItemSearch_GT."Main Collection Filter"));
+        ItemSearch_GT.SetFilter("Main Collection Filter", CopyStr(ThemeFilter, 1, MaxStrLen(ItemSearch_GT."Main Collection Filter")));
     end;
 
     /// <summary>

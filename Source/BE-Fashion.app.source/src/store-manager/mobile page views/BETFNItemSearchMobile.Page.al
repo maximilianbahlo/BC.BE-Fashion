@@ -227,7 +227,7 @@ page 5407555 "BET FN Item Search Mobile"
                     begin
                         BETFNCustomerSearch.LookupMode(true);
                         if BETFNCustomerSearch.RunModal() = Action::LookupOK then
-                            BETFNItemSearchGlobal."Customer No. Filter" := BETFNCustomerSearch.GetSelectedCustomerNo();
+                            BETFNItemSearchGlobal.SetRange("Customer No. Filter", BETFNCustomerSearch.GetSelectedCustomerNo());
                         CurrPage.Update(false);
                     end;
 
@@ -875,42 +875,42 @@ page 5407555 "BET FN Item Search Mobile"
 
     procedure SetItemFilter(ItemFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Item No. Filter" := CopyStr(ItemFilter, 1, 50);
+        BETFNItemSearchGlobal.SetFilter("Item No. Filter", CopyStr(ItemFilter, 1, 50));
     end;
 
     procedure SetItemNo2Filter(ItemNo2Filter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Item No. 2 Filter" := CopyStr(ItemNo2Filter, 1, 50);
+        BETFNItemSearchGlobal.SetFilter("Item No. 2 Filter", CopyStr(ItemNo2Filter, 1, 50));
     end;
 
     procedure SetColourFilter(ColourFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Colour Filter" := CopyStr(ColourFilter, 1, 50);
+        BETFNItemSearchGlobal.SetFilter("Colour Filter", CopyStr(ColourFilter, 1, 50));
     end;
 
     procedure SetCustFilter(CustomerNoFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Customer No. Filter" := CopyStr(CustomerNoFilter, 1, 50);
+        BETFNItemSearchGlobal.SetFilter("Customer No. Filter", CopyStr(CustomerNoFilter, 1, 50));
     end;
 
     procedure SetVendFilter(VendorNoFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Vendor No. Filter" := CopyStr(VendorNoFilter, 1, 50);
+        BETFNItemSearchGlobal.SetFilter("Vendor No. Filter", CopyStr(VendorNoFilter, 1, 50));
     end;
 
     procedure SetSeasonFilter(SeasonFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Season Code Filter" := CopyStr(SeasonFilter, 1, 10);
+        BETFNItemSearchGlobal.SetRange("Season Code Filter", CopyStr(SeasonFilter, 1, 10));
     end;
 
     procedure SetCollectionFilter(CollectionFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Collection No. Filter" := CopyStr(CollectionFilter, 1, 10);
+        BETFNItemSearchGlobal.SetRange("Collection No. Filter", CopyStr(CollectionFilter, 1, 10));
     end;
 
     procedure SetThemeFilter(ThemeFilter: Text[1024])
     begin
-        BETFNItemSearchGlobal."Main Collection Filter" := CopyStr(ThemeFilter, 1, 50);
+        BETFNItemSearchGlobal.SetFilter("Main Collection Filter", CopyStr(ThemeFilter, 1, 50));
     end;
 
     procedure SetOnlyWithInventory(OnlyWithInventory: Boolean)

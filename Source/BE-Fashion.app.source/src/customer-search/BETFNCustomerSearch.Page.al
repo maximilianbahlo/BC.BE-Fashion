@@ -122,7 +122,7 @@ page 5407526 "BET FN Customer Search"
                     begin
                         ItemSearch_LP.LookupMode(true);
                         if ItemSearch_LP.RunModal() = Action::LookupOK then
-                            CustomerSearch_GT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
+                            CustomerSearch_GT.SetRange("Item No. Filter", ItemSearch_LP.GetSelectedItemNo());
                         CurrPage.Update(false);
                     end;
 

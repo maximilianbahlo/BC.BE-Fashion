@@ -8,7 +8,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNEmailDocumentSI: Codeunit "BET FN Email Document SI";
+        BETFNEmailDocumentSI: Codeunit "BET FN EMail Document SI";
         GotFashionSetup: Boolean;
         EMailBodyMode: Boolean;
         CancelledByUserErr: Label 'Cancelled by user.';

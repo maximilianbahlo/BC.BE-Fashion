@@ -63,7 +63,7 @@ page 5407525 "BET FN Document Search Fashion"
                         begin
                             Clear(ItemSearch_LP);
                             ItemSearch_LP.RunModal();
-                            TempDocumentSearch_GTT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
+                            TempDocumentSearch_GTT.SetRange("Item No. Filter", ItemSearch_LP.GetSelectedItemNo());
                             SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
                         end;
 
@@ -132,7 +132,7 @@ page 5407525 "BET FN Document Search Fashion"
                         begin
                             Clear(CustomerSearch_LP);
                             CustomerSearch_LP.RunModal();
-                            TempDocumentSearch_GTT."Customer No. Filter" := CustomerSearch_LP.GetSelectedCustomerNo();
+                            TempDocumentSearch_GTT.SetRange("Customer No. Filter", CustomerSearch_LP.GetSelectedCustomerNo());
                             CurrPage.Update(false);
                         end;
 
