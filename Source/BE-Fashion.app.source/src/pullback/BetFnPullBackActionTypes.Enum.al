@@ -7,7 +7,7 @@ enum 5079255 "BET FN Pull Back Action Types"
     Extensible = true;
     value(0; "")
     {
-        Caption = '';
+        Caption = '', Locked = true;
     }
     value(1; "Create Transfer")
     {

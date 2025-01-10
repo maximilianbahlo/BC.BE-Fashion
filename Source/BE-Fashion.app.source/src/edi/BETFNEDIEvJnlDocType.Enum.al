@@ -7,7 +7,7 @@ enum 5079270 "BET FN EDI Ev. Jnl. Doc. Type"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; "IN PRICAT")
     {

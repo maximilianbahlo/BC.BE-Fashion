@@ -9,7 +9,7 @@ enum 5079263 "BET FN Calc Method Fixed Price"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; "Purchase Price on Purchase Date")
     {

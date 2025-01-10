@@ -7,7 +7,7 @@ enum 5079269 "BET FN Scan Check Process Type"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; Shipment)
     {
