@@ -3,8 +3,6 @@
 /// Modules: 
 /// </summary>
 /// <summary>
-/// Codeunit contains functions that are called from: - codeunit 80 "Sales-Post" 
-///                                                   - codeunit 81 "Sales-Post (Yes/No)".
 /// Module: [intercompany]
 /// </summary>
 codeunit 5079225 "BET FN Sales Post IC Post Func"
@@ -74,7 +72,9 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
         CannotBeInvoicedIcErr: Label 'Only shipped Items and not shipped G/L Accounts can be invoiced intercompany.';
         OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1, %2, or %3 can be transferred intercompany.', Comment = '%1 %2 %3';
     begin
-        ICSetup_LT.Get();
+        if not ICSetup_LT.Get() then
+            exit;
+
         if not ICSetup_LT."Use Fashion IC" then
             exit;
 
