@@ -2423,6 +2423,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     SalesLine_LT.Validate("BET FN Suggested Retail Price", MatrixBuffer_PT."Price 2");
                 SalesLine_LT.Validate("Shipment Date", MatrixBuffer_PT."Delivery Date");
                 SalesLine_LT."BET FN Latest Shipment Date" := MatrixBuffer_PT."Delivery Date 2";
+
+                CreateOrModifySalesLineOnBeforeSalesLineInsert(SalesLine_LT, MatrixBuffer_PT);
+
                 SalesLine_LT.Insert(true);
             end;
     end;
@@ -8395,6 +8398,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnFillPrintContainerFromT112BeforeFillQtyBuffer(SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesInvoiceLine: Record "Sales Invoice Line"; var QuantityBuffer: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure CreateOrModifySalesLineOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; MatrixBuffer: Record "BET FN Matrix Buffer")
     begin
     end;
 
