@@ -13,4 +13,10 @@
   "editor.codeLens": false,
   "git.ignoreLimitWarning": true,
   "al.ruleSetPath": "./.vscode/beterna.ruleset.json",
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "file": ".github\\copilot\\CopilotCommitMessageInstructions.yml"
+    }
+  ]
 }

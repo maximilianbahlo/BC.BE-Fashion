@@ -1,0 +1,20 @@
+changelog:
+  exclude:
+    labels:
+      - internal
+      - events
+  categories:
+    - title: 🚀 New Features
+      labels: 
+        - feature
+    - title: 🌟 Improvements 
+      labels:
+        - refactor
+        - docu
+        - test
+    - title: 🗑️ Deprecations
+      labels: 
+        - obsolete
+    - title: 🐛 Bug Fixes
+      labels:
+        - bug

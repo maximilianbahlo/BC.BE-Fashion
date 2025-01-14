@@ -1,0 +1,12 @@
+instructions:
+  - determine what type of commit this is and add the appropriate tag(s) to the beginning of the commit message.
+  - if multiple tags fit, add more tags to a commit message.
+  - Use at least one but try to use more!
+tags:
+  "feature:": "new feature, new functionality"
+  "refactor:": "refactoring production code, performance improvements, warnings removal"
+  "fix:": "bug fix, hotfix, patch"
+  "docu": "documentation changes, *.md files ONLY"
+  "internal": "internal changes, CI/CD pipeline, GitHub Actions, new tests, refactor tests, maintenance tasks, revert commits, *.yml, .yaml, .github"
+  "events": "new events, event subscribers, event publishers, function attributes regex: [.*event.*]"
+  "obsolete": "obsolete code, removal of code, files, functions, variables"

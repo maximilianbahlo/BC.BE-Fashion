@@ -17,5 +17,11 @@
     "${AppSourceCop}",
     "${analyzerFolder}BusinessCentral.LinterCop.dll"
   ],
-  "al.ruleSetPath": "rulesets\\LinterCop.ruleset.json"
+  "al.ruleSetPath": "rulesets\\LinterCop.ruleset.json",
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "file": ".github\\copilot\\CopilotCommitMessageInstructions.yml"
+    }
+  ]
 }

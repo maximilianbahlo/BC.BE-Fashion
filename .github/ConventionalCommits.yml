@@ -1,0 +1,23 @@
+# https://www.conventionalcommits.org/en/v1.0.0/
+conventional-commits: 
+  - type: 'fix'
+    nouns: ['FIX', 'Fix', 'fix', 'FIXED', 'Fixed', 'fixed']
+    labels: ['bug']
+  - type: 'feature'
+    nouns: ['FEATURE', 'Feature', 'feature', 'FEAT', 'Feat', 'feat']
+    labels: ['feature']
+  - type: 'refactor'
+    nouns: ['REFACTOR', 'Refactor', 'refactor', 'REFAC', 'Refac', 'refac']
+    labels: ['refactor']
+  - type: 'docu'
+    nouns: ['doc','docu','document','documentation']
+    labels: ['docu']
+  - type: 'internal'
+    nouns: ['config', 'conf', 'configuration', 'configure', build, rebuild, 'CI/CD', 'event', 'internal']
+    labels: ['internal']
+  - type: 'test'
+    nouns: ['test', 'unit test', 'tests', 'auto test']
+    labels: ['test']
+  - type: 'obsolete'
+    nouns: ['obsolete', 'remove', 'replace', 'obs']
+    labels: ['obsolete']

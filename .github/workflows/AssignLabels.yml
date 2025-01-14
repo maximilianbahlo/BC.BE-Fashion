@@ -1,0 +1,31 @@
+name: Assign Labels
+
+on:
+  pull_request:
+    branches: [main]
+    types:
+      [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+  contents: write
+
+jobs:
+  assign-labels:
+    runs-on: ubuntu-latest
+    name: Assign labels on pull request
+
+    if: github.event.pull_request.merged == false
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Assign labels
+        id: action-assign-labels  
+        uses: mauroalderete/action-assign-labels@v1
+        with:
+          pull-request-number: ${{ github.event.pull_request.number }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          conventional-commits: .github/ConventionalCommits.yml
+          maintain-labels-not-matched: false
+          apply-changes: true
