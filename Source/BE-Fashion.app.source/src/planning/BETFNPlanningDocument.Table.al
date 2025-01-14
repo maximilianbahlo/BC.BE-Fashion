@@ -185,7 +185,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Last Alteration';
         }
-        field(24; "Starting Level"; Code[10])
+        field(24; "Starting Level"; Code[20])
         {
             Caption = 'Starting Level';
             Description = 'Ebene beim Öffnen des Belegs (nicht bei autom. Filterung bei Ebenenwechsel!)';

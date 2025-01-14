@@ -12,7 +12,7 @@ table 5079371 "BET FN Plan. Dim. Assign."
             Caption = 'Entry No.';
             ToolTip = 'Specifies the value of the Entry No. field.';
         }
-        field(9; "Purchaser Code"; Code[10])
+        field(9; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser".Code where("BET FN Purchaser Yes No" = const(true));

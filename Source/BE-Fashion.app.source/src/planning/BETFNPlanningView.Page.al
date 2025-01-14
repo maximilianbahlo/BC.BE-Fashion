@@ -7,7 +7,7 @@
 page 5138653 "BET FN Planning View"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'Planning View';
     DeleteAllowed = false;
     InsertAllowed = false;

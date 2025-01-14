@@ -465,9 +465,9 @@ page 5138640 "BET FN Planning Document"
         }
         area(Promoted)
         {
-            group(Category_New)
+            group(PreparePlanning)
             {
-                Caption = 'New';
+                Caption = 'Prepare Planning';
 
                 actionref(DefineLevels_Promoted; DefineLevels)
                 {
@@ -489,16 +489,9 @@ page 5138640 "BET FN Planning Document"
                     ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
 #pragma warning restore AL0432
-                actionref(UpdateDescriptionsAction_Promoted; UpdateDescriptionsAction)
-                {
-                }
-                actionref(ReleaseDoc_Promoted; ReleaseDoc)
-                {
-                }
-                actionref(ResetStatus_Promoted; ResetStatus)
-                {
-                }
             }
+
+
             group(Category_Process)
             {
                 Caption = 'Process';
@@ -507,6 +500,20 @@ page 5138640 "BET FN Planning Document"
                 {
                 }
                 actionref(PrintDocument_Promoted; PrintDocument)
+                {
+                }
+                actionref(UpdateDescriptionsAction_Promoted; UpdateDescriptionsAction)
+                {
+                }
+            }
+            group(Release_Promoted)
+            {
+                Caption = 'Release';
+
+                actionref(ReleaseDoc_Promoted; ReleaseDoc)
+                {
+                }
+                actionref(ResetStatus_Promoted; ResetStatus)
                 {
                 }
             }
