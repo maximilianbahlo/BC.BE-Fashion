@@ -346,25 +346,7 @@ page 5138640 "BET FN Planning Document"
                         CopyPlanningDocument();
                     end;
                 }
-                action(CreateControlDoc)
-                {
-                    Caption = 'Create Control Document';
-                    ToolTip = 'Create Control Document';
-                    Image = CalculatePlanChange;
-                    ShortcutKey = 'Ctrl+K';
 
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-
-                    trigger OnAction()
-                    begin
-#pragma warning disable AL0432
-                        CreateControlDocument();
-#pragma warning restore AL0432
-                    end;
-                }
                 action(UpdateDescriptionsAction)
                 {
                     Caption = 'Update Descriptions';
@@ -481,14 +463,6 @@ page 5138640 "BET FN Planning Document"
                 actionref(ResetDoc_Promoted; ResetDoc)
                 {
                 }
-#pragma warning disable AL0432
-                actionref(CreateControlDoc_Promoted; CreateControlDoc)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-                }
-#pragma warning restore AL0432
             }
 
 
@@ -504,6 +478,7 @@ page 5138640 "BET FN Planning Document"
                 }
                 actionref(UpdateDescriptionsAction_Promoted; UpdateDescriptionsAction)
                 {
+                    Visible = false;
                 }
             }
             group(Release_Promoted)
@@ -564,18 +539,7 @@ page 5138640 "BET FN Planning Document"
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-#pragma warning disable AL0432
-        PlanDocMgmt_LC.CopyPlanningDocument(Rec, true);
-#pragma warning restore AL0432
-    end;
-
-    /// <summary>
-    /// CreateControlDocument.
-    /// </summary>
-    [Obsolete('Pending removal', '22.3')]
-    procedure CreateControlDocument()
-    var
-    begin
+        PlanDocMgmt_LC.CopyPlanningDocument(Rec, true, false);
     end;
 
     /// <summary>

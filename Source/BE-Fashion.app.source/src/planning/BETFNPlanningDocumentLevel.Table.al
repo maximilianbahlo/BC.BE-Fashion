@@ -1343,96 +1343,24 @@ table 5138643 "BET FN Planning Document Level"
         BETFNPlanningDocumentMgt.CheckPathEnd(Rec);
     end;
 
-
-    /// <summary>
-    /// CheckPathEnd.
-    /// </summary>
-    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure CheckPathEnd(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
-    var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-    begin
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDocLevel_RT."Planning Document No.");
-        PlanDocLevel_LT.SetRange("Planning Document Level Index", PlanDocLevel_RT."Planning Document Level Index" + 1);
-        if PlanDocLevel_LT.IsEmpty() then
-            PlanDocLevel_RT."Path End" := true
-        else
-            PlanDocLevel_RT."Path End" := false;
-    end;
-
     /// <summary>
     /// SetLevelLayoutToGlobal.
     /// </summary>
     /// <param name="DocNo_P">Code[20].</param>
-    procedure SetLevelLayoutToGlobal(DocNo_P: Code[20])
-    var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-    begin
-        PlanSetup_LT.Get();
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
 
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
-        if PlanDocLevel_LT.FindFirst() then
-            repeat
-                PlanDocLevel_LT.TransferFields(PlanSetup_LT, false);
-                PlanDocLevel_LT.Modify();
-            until PlanDocLevel_LT.Next() = 0;
+    procedure SetLevelLayoutToGlobal(DocNo_P: Code[20])
+    begin
     end;
 
     /// <summary>
     /// UpdateNoOfRecords.
     /// </summary>
     /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
+
     procedure UpdateNoOfRecords(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
-    var
-        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDoc_LT: Record "BET FN Planning Document";
-        ParentPlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
-        i_L: Integer;
     begin
-        //### Gesamtebene:
-        if PlanDocLevel_LT.Get(PlanDocLevel_RT."Planning Document No.", PlanDocLevel_RT."Planning Document Level Index") and
-          (PlanDocLevel_LT."Planning Document Level Index" = 0) and
-          PlanDoc_LT.Get(PlanDocLevel_RT."Planning Document No.") then begin
-            if PlanDocLevel_LT."Activate Date Level" then begin
-                PlanDocLevel_LT."No. of Records" := 1;
-                PlanDocLevel_LT."No. of Records on Date Level" := PlanDocLevel_LT."No. of Records" *
-                                                                  PlanDoc_LT."No. of Date-Records";
-            end;
-            PlanDocLevel_LT.Modify();
-        end;
-
-        //### alle anderen Ebenen:
-        //### Anzahl der Datensätze immer für alle Ebenen berechnen! (oder rekursiv für die geänderten)
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDocLevel_RT."Planning Document No.");
-        for i_L := 1 to PlanFunctions_LC.GetMaxNoOfLevels() do begin
-            PlanDocLevel_LT.SetRange("Planning Document Level Index", i_L);
-            if PlanDocLevel_LT.Find('-') then
-                repeat
-
-                    PlanDocLevelBuffer_LT.Reset();
-                    PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
-                    PlanDocLevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-                    PlanDocLevelBuffer_LT.SetRange(Active, true);    //### alle aktiven
-                    PlanDocLevel_LT."No. of Source-Records" := PlanDocLevelBuffer_LT.Count();
-                    PlanDocLevel_LT."No. of Records" := PlanDocLevelBuffer_LT.Count();
-
-                    ParentPlanDocLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index" - 1);
-                    PlanDocLevel_LT."No. of Records" := ParentPlanDocLevel_LT."No. of Records" * PlanDocLevel_LT."No. of Records";
-                    if PlanDocLevel_LT."Activate Date Level" then begin
-                        PlanDoc_LT.Get(PlanDocLevel_LT."Planning Document No.");
-                        PlanDocLevel_LT."No. of Records on Date Level" := PlanDocLevel_LT."No. of Records" * PlanDoc_LT."No. of Date-Records";
-                    end;
-                    PlanDocLevel_LT.Modify();
-
-                until PlanDocLevel_LT.Next() = 0;
-        end;
     end;
 }
 

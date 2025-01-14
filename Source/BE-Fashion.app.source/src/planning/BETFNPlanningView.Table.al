@@ -1423,8 +1423,8 @@ table 5138649 "BET FN Planning View"
                     PlanView_LT."Plan Qty. Init. Inv." := Plan_Menge_AB_L;
                     PlanView_LT."Plan Cost Init. Inv." := Plan_EK_AB_L;
 
-                    //CalcPlanValues_LC.EnterFromViewTable(PlanView_LT, 22222222, 0, xRec);
-                    CalcPlanValues_GC.CalcClosingInventory(PlanView_LT);
+                    // TODO ASH 250114:
+                    //CalcPlanValues_GC.CalcClosingInventory(PlanView_LT);
 
                     Plan_VK_AB_L := PlanView_LT."Plan Sales Closing Inv.";
                     Plan_Menge_AB_L := PlanView_LT."Plan Qty. Closing Inv.";

@@ -797,215 +797,6 @@ codeunit 5138647 "BET FN Planning Functions"
     end;
 
     /// <summary>
-    /// CreateStructureTemplate.
-    /// </summary>
-    /// <param name="PlanDoc_RT">VAR Record "BET FN Planning Document".</param>
-    /// <param name="PlanType_P">Code[20].</param>
-    /// <param name="ShowDialog_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
-    var
-        TotalDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevelInsert_LT: Record "BET FN Planning Level";
-        PlanType_LT: Record "BET FN Planning Type";
-        Window: Dialog;
-        CouldNotCreateReceiptLevelErr: Label 'Document levels could not be created.';
-        CreateLevelTxt: Label 'Create level #1#######', Comment = '%1';
-    begin
-        //### Funktion zum automatischen Anlegen der Ebenen (laut Einstellung im Planungstyp)
-
-        if PlanType_LT.Get(PlanType_P) then begin
-            if ShowDialog_P then
-                Window.Open(CreateLevelTxt);
-
-            PlanDoc_RT."Auto Filter On Level Changing" := PlanType_LT."Auto Filter On Level Changing";    //### autom. Filterung bei Ebenenwechsel
-
-            //### Datum optional auch auf Gesamtebene übertragen!
-            TotalDocLevel_LT.Reset();
-            TotalDocLevel_LT.SetRange("Planning Document No.", PlanDoc_RT."No.");
-            TotalDocLevel_LT.SetRange("Planning Document Level Index", 0);
-            if TotalDocLevel_LT.FindFirst() then begin
-                TotalDocLevel_LT."Activate Date Level" := PlanType_LT."Use Date Level";
-                TotalDocLevel_LT.Modify();
-            end;
-
-            if PlanLevelInsert_LT.Get(PlanType_LT.Level1) then begin
-                if ShowDialog_P then
-                    Window.Update(1, PlanLevelInsert_LT."Index Description");
-
-                CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
-                            PlanLevelInsert_LT."Index Code",
-                            PlanLevelInsert_LT."Index Table No.",
-                            PlanLevelInsert_LT."Index Description",
-                            PlanDoc_RT."No.",
-                            1,   //### Ebene vert.
-                            PlanType_LT."Use Date Level");
-            end;
-
-
-            if PlanLevelInsert_LT.Get(PlanType_LT.Level2) then begin
-                if ShowDialog_P then
-                    Window.Update(1, PlanLevelInsert_LT."Index Description");
-
-                CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
-                            PlanLevelInsert_LT."Index Code",
-                            PlanLevelInsert_LT."Index Table No.",
-                            PlanLevelInsert_LT."Index Description",
-                            PlanDoc_RT."No.",
-                            2,   //### Ebene vert.
-                            PlanType_LT."Use Date Level");
-            end;
-
-
-            if PlanLevelInsert_LT.Get(PlanType_LT.Level3) then begin
-                if ShowDialog_P then
-                    Window.Update(1, PlanLevelInsert_LT."Index Description");
-
-                CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
-                            PlanLevelInsert_LT."Index Code",
-                            PlanLevelInsert_LT."Index Table No.",
-                            PlanLevelInsert_LT."Index Description",
-                            PlanDoc_RT."No.",
-                            3,   //### Ebene vert.
-                            PlanType_LT."Use Date Level");
-            end;
-
-
-            if PlanLevelInsert_LT.Get(PlanType_LT.Level4) then begin
-                if ShowDialog_P then
-                    Window.Update(1, PlanLevelInsert_LT."Index Description");
-
-                CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
-                            PlanLevelInsert_LT."Index Code",
-                            PlanLevelInsert_LT."Index Table No.",
-                            PlanLevelInsert_LT."Index Description",
-                            PlanDoc_RT."No.",
-                            4,   //### Ebene vert.
-                            PlanType_LT."Use Date Level");
-            end;
-
-            if PlanLevelInsert_LT.Get(PlanType_LT.Level5) then begin
-                if ShowDialog_P then
-                    Window.Update(1, PlanLevelInsert_LT."Index Description");
-
-                CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
-                            PlanLevelInsert_LT."Index Code",
-                            PlanLevelInsert_LT."Index Table No.",
-                            PlanLevelInsert_LT."Index Description",
-                            PlanDoc_RT."No.",
-                            5,   //### Ebene vert.
-                            PlanType_LT."Use Date Level");
-            end;
-
-            if PlanLevelInsert_LT.Get(PlanType_LT.Level6) then begin
-                if ShowDialog_P then
-                    Window.Update(1, PlanLevelInsert_LT."Index Description");
-
-                CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
-                            PlanLevelInsert_LT."Index Code",
-                            PlanLevelInsert_LT."Index Table No.",
-                            PlanLevelInsert_LT."Index Description",
-                            PlanDoc_RT."No.",
-                            6,   //### Ebene vert.
-                            PlanType_LT."Use Date Level");
-            end;
-
-            if ShowDialog_P then
-                Window.Close();
-        end else
-            Error(CouldNotCreateReceiptLevelErr);
-    end;
-
-    /// <summary>
-    /// CreateLevelFromTemplate.
-    /// </summary>
-    /// <param name="DateTime_P">DateTime.</param>
-    /// <param name="IndexCode_P">Code[20].</param>
-    /// <param name="IndexTableNo_P">Integer.</param>
-    /// <param name="IndexDescription_P">Text[100].</param>
-    /// <param name="DocNo_P">Code[20].</param>
-    /// <param name="LevelVert_P">Integer.</param>
-    /// <param name="UseDateLevel_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure CreateLevelFromTemplate(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[100]; DocNo_P: Code[20]; LevelVert_P: Integer; UseDateLevel_P: Boolean)
-    var
-        ParentPlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
-        RR1_LRR: RecordRef;
-        RR2_LRR: RecordRef;
-        FR1_LFR: FieldRef;
-        FR2_LFR: FieldRef;
-        FieldNoVar_L: Integer;
-        ParentLevelNotFoundErr: Label 'Parent level not found.';
-    begin
-        if not PlanDocLevel_LT.Get(DocNo_P, LevelVert_P) then begin
-            if not ParentPlanDocLevel_LT.Get(DocNo_P, LevelVert_P - 1) then
-                Error(ParentLevelNotFoundErr);
-            PlanDocLevel_LT.Init();
-            PlanDocLevel_LT := ParentPlanDocLevel_LT;
-
-            PlanDocLevel_LT."Planning Document Level Index" := LevelVert_P;
-            PlanDocLevel_LT."Index Code" := IndexCode_P;
-            PlanDocLevel_LT."Index Description" := CopyStr(IndexDescription_P, 1, MaxStrLen(PlanDocLevel_LT."Index Description"));
-            PlanDocLevel_LT."Timestamp Planning Values" := DateTime_P;
-            PlanDocLevel_LT."Timestamp Reference Values" := DateTime_P;
-            PlanDocLevel_LT."Index Table No." := IndexTableNo_P;
-            PlanDocLevel_LT."Document Level Buffer Created" := false;
-            PlanDocLevel_LT."Activate Date Level" := UseDateLevel_P;      //### Datumsebene optional
-            PlanDocLevel_LT.Insert();
-            RR1_LRR.Open(Database::"BET FN Planning Document Level");
-            RR1_LRR.GetTable(PlanDocLevel_LT);
-            RR2_LRR.Open(Database::"BET FN Planning Document Level");
-            RR2_LRR.GetTable(ParentPlanDocLevel_LT);
-            FieldNoVar_L := 1010;
-            FR1_LFR := RR1_LRR.Field(FieldNoVar_L);
-            FR2_LFR := RR2_LRR.Field(FieldNoVar_L);
-            while Format(FR2_LFR.Value()) <> '' do begin
-                FR1_LFR.Value := FR2_LFR.Value();
-                FR1_LFR := RR1_LRR.Field(FieldNoVar_L + 1);
-                FR2_LFR := RR2_LRR.Field(FieldNoVar_L + 1);
-                FR1_LFR.Value := FR2_LFR.Value();
-                FR1_LFR := RR1_LRR.Field(FieldNoVar_L + 2);
-                FR2_LFR := RR2_LRR.Field(FieldNoVar_L + 2);
-                FR1_LFR.Value := FR2_LFR.Value();
-                FR1_LFR := RR1_LRR.Field(FieldNoVar_L + 3);
-                FR2_LFR := RR2_LRR.Field(FieldNoVar_L + 3);
-                FR1_LFR.Value := FR2_LFR.Value();
-                FieldNoVar_L := FieldNoVar_L + 10;
-                FR1_LFR := RR1_LRR.Field(FieldNoVar_L);
-                FR2_LFR := RR2_LRR.Field(FieldNoVar_L);
-            end;
-            FR1_LFR := RR1_LRR.Field(FieldNoVar_L);
-            FR1_LFR.Value := IndexCode_P;
-            FR1_LFR := RR1_LRR.Field(FieldNoVar_L + 1);
-            FR1_LFR.Value := IndexDescription_P;
-            FR1_LFR := RR1_LRR.Field(FieldNoVar_L + 2);
-            FR1_LFR.Value := IndexTableNo_P;
-            FR1_LFR := RR1_LRR.Field(FieldNoVar_L + 3);
-            FR1_LFR.Value := LevelVert_P;
-            RR1_LRR.Modify();
-            RR1_LRR.Close();
-            RR2_LRR.Close();
-        end;
-
-        PlanDocLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index");
-        PlanDocLevel_LT.CheckPathEnd(PlanDocLevel_LT);
-        PlanDocLevel_LT.Modify();
-        ParentPlanDocLevel_LT.CheckPathEnd(ParentPlanDocLevel_LT);
-        ParentPlanDocLevel_LT.Modify();
-        PlanDocLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index");
-
-        PlanDocLevel_LT.Modify();
-        PlanDocMgmt_LC.CreateBuffer(DocNo_P, false);
-        PlanDocLevel_LT."Document Level Buffer Created" := true;
-        PlanDocLevel_LT.Modify();
-        PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);      //### Anzahl Elemente neu ermitteln
-
-        //### ...091208
-    end;
-
-    /// <summary>
     /// InitCaptionArrayRefValues.
     /// </summary>
     /// <param name="CaptionArray_R">VAR array[100] of Text[50].</param>
@@ -1145,7 +936,6 @@ codeunit 5138647 "BET FN Planning Functions"
         //### Direction_P:
         //### -1 : Ebene runter
         //###  1 : Ebene hoch
-
 
         CurrentView_PT.FilterGroup(2);
 
@@ -2143,6 +1933,123 @@ codeunit 5138647 "BET FN Planning Functions"
             PlanDocMgmt_LC.CheckViewDataValidity(DestView_LT);
             PlanDocMgmt_LC.UpdateViewData(DestView_LT);
         end;
+    end;
+
+    internal procedure InsertPlanDoc(var BETFNPlanningDocument: Record "BET FN Planning Document")
+    var
+        BETFNPlanningSetup: Record "BET FN Planning Setup";
+        BETFNPlanningDocumentLevel: Record "BET FN Planning Document Level";
+        NoSeries: Codeunit "No. Series";
+        IsHandled: Boolean;
+        TotalCodeLbl: Label 'TOTAL';
+        TotalDescLbl: Label 'Total';
+    begin
+        OnBeforeInsertPlanDoc(BETFNPlanningDocument, IsHandled);
+
+        if not IsHandled then begin
+            // Nummer aus Nummernserie vergeben
+            BETFNPlanningSetup.Get();
+            BETFNPlanningSetup.TestField("No. Series");
+            BETFNPlanningDocument."No." := NoSeries.GetNextNo(BETFNPlanningSetup."No. Series", 0D, true);
+            BETFNPlanningDocument."Use Global Layout" := true;
+            BETFNPlanningDocument."Layout Template" := BETFNPlanningSetup."Default Layout Template";
+            BETFNPlanningDocument."Auto Filter On Level Changing" := BETFNPlanningSetup."Auto Filter On Level Changing";    // autom. Filterung bei Ebenenwechsel
+
+            // Gesamtebene einf gen
+            BETFNPlanningDocumentLevel.Init();
+            BETFNPlanningDocumentLevel."Planning Document No." := BETFNPlanningDocument."No.";
+            BETFNPlanningDocumentLevel."Planning Document Level Index" := 0;
+            BETFNPlanningDocumentLevel."Index Code" := TotalCodeLbl;
+            BETFNPlanningDocumentLevel."Index Description" := TotalDescLbl;
+            BETFNPlanningDocumentLevel."Index Table No." := 0;
+            BETFNPlanningDocumentLevel."Path End" := true;
+            BETFNPlanningDocumentLevel."No. of Source-Records" := 0;
+            BETFNPlanningDocumentLevel."No. of Records" := 1;
+            BETFNPlanningDocumentLevel."Activate Date Level" := true;
+            BETFNPlanningDocumentLevel."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time);
+            BETFNPlanningDocumentLevel."Timestamp Reference Values" := BETFNPlanningDocumentLevel."Timestamp Planning Values";
+            BETFNPlanningDocumentLevel."Layout Template" := BETFNPlanningSetup."Default Layout Template";
+            BETFNPlanningDocumentLevel.Insert();
+        END;
+
+        OnAfterInsertPlanDoc(BETFNPlanningDocument);
+    end;
+
+    internal procedure DeletePlanDoc(var BETFNPlanningDocument: Record "BET FN Planning Document")
+    var
+        BETFNPlanningDocumentLevel: Record "BET FN Planning Document Level";
+        BETFNPlanningView: Record "BET FN Planning View";
+        BETFNPlanningDocLvlBuf: Record "BET FN Planning Doc Lvl Buf";
+        BETFNPlanningValueCube: Record "BET FN Planning Value Cube";
+        BETFNPlanDocDateRef: Record "BET FN Planning Document D Ref";
+        BETFNReferenceValueCube: Record "BET FN Reference Value Cube";
+        BETFNPlanningEntryDWH: Record "BET FN Planning Entry (DWH)";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        IsHandled: Boolean;
+        total: Integer;
+        DeletePlanDocLbl: Label 'Delete Planning Document %1', Comment = '%1 = PlanDocNo';
+    begin
+        OnBeforeDeletePlanDoc(BETFNPlanningDocument, IsHandled);
+
+        if not IsHandled then begin
+            total := 7;
+            BETFNDialogMgt.OpenDialog(total, StrSubstNo(DeletePlanDocLbl, BETFNPlanningDocument."No."));
+
+            BETFNPlanningDocumentLevel.Reset();
+            BETFNPlanningDocumentLevel.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNPlanningDocumentLevel.DeleteAll();
+            BETFNDialogMgt.UpdateDialog(0);
+
+            BETFNPlanningView.Reset();
+            BETFNPlanningView.SetCurrentKey("Planning Document No.");
+            BETFNPlanningView.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNPlanningView.DeleteAll();
+            BETFNDialogMgt.UpdateDialog(0);
+
+            BETFNPlanningDocLvlBuf.Reset();
+            BETFNPlanningDocLvlBuf.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNPlanningDocLvlBuf.DeleteAll();
+            BETFNDialogMgt.UpdateDialog(0);
+
+            BETFNPlanningValueCube.Reset();
+            BETFNPlanningValueCube.SetCurrentKey("Planning Document No.");
+            BETFNPlanningValueCube.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNPlanningValueCube.DeleteAll();
+            BETFNDialogMgt.UpdateDialog(0);
+
+            BETFNPlanDocDateRef.Reset();
+            BETFNPlanDocDateRef.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNPlanDocDateRef.DeleteAll();
+            BETFNDialogMgt.UpdateDialog(0);
+
+            BETFNReferenceValueCube.Reset();
+            BETFNReferenceValueCube.SetCurrentKey("Planning Document No.");
+            BETFNReferenceValueCube.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNReferenceValueCube.DeleteAll();
+            BETFNDialogMgt.UpdateDialog(0);
+
+            BETFNPlanningEntryDWH.Reset();
+            BETFNPlanningEntryDWH.SetRange("Planning Document No.", BETFNPlanningDocument."No.");
+            BETFNPlanningEntryDWH.DeleteAll();
+
+            BETFNDialogMgt.CloseDialog();
+        END;
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPlanDoc(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertPlanDoc(BETFNPlanningDocument: Record "BET FN Planning Document")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeletePlanDoc(var BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean)
+    begin
     end;
 }
 

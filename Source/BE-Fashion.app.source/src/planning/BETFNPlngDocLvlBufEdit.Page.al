@@ -130,18 +130,15 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
+        BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
     begin
         Rec.Percentage := 0;
         Rec.Modify();
 
         PlanFunctions_LC.SetRelatedBufferLines(Rec, Rec.Active);
 
-        Rec.CheckPercentage(Rec.Active);
-
-        //PlanFunctions_LC.CountBufferRecords("Planning Document No.");
-
         if PlanDocLevel_LT.Get(Rec."Planning Document No.", 0) then
-            PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);
+            BETFNPlanningDocumentMgt.UpdateNoOfRecords(PlanDocLevel_LT);
 
         CurrPage.Update();
     end;

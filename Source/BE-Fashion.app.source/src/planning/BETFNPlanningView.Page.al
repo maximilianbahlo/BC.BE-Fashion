@@ -823,23 +823,10 @@ page 5138653 "BET FN Planning View"
             group(PlanMenu)
             {
                 Caption = 'Planning';
-                action(ShowCard)
-                {
-                    Caption = 'Card';
-                    ToolTip = 'Card';
-                    Image = EditLines;
-                    ShortcutKey = 'Shift+F7';
 
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - action will be removed in future updates';
-
-                    trigger OnAction()
-                    begin
-                        Page.Run(Page::"BET FN Planning View Card", Rec);
-                    end;
-                }
+                ObsoleteState = Pending;
+                ObsoleteTag = '25.2';
+                ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
             }
         }
         area(Processing)

@@ -879,7 +879,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevel_LT.Modify();
 
         CreateBufferNew(DocNo_P, Level_P);
-        PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);
+        UpdateNoOfRecords(PlanDocLevel_LT);
     end;
 
     /// <summary>
@@ -932,208 +932,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             end;
             if PlanDocLevel_LT.Get(PlanDocLevel_PT."Planning Document No.", PlanDocLevel_PT."Planning Document Level Index" - 1) then begin
                 //### Parenttabelle aktualisieren:
-                PlanDocLevel_LT.CheckPathEnd(PlanDocLevel_LT);
+                CheckPathEnd(PlanDocLevel_LT);
                 PlanDocLevel_LT.Modify();
             end;
         end
         else
             Error(LevelChangeNotAllowedErr);
-    end;
-
-    /// <summary>
-    /// CreatePlanningDocumentLevels.
-    /// </summary>
-    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure CreatePlanningDocumentLevels(PlanDoc_PT: Record "BET FN Planning Document")
-    var
-        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        ParentLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanView_LT: Record "BET FN Planning View";
-        Date_LT: Record Date;
-        CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
-        RR_Doc_L: RecordRef;
-        RR_Template_L: RecordRef;
-        FR_Doc_L: FieldRef;
-        FR_Template_L: FieldRef;
-        firstmonth_L: Boolean;
-        LastDatePlan_L: Date;
-        LastDateRef_L: Date;
-        Window_L: Dialog;
-        Counter_L: Integer;
-        CounterProgress1_L: Integer;
-        CounterProgress2_L: Integer;
-        i_L: Integer;
-        PlanCubeEntryNo_L: Integer;
-        Total2_L: Integer;
-        TotalLevels_L: Integer;
-        CreatingPlanningDocumentLbl: Label 'Creating planning document';
-        LevelHasNoActiveElementsErr: Label 'Level %1 has no active elements.', Comment = '%1';
-        LevelLbl: Label 'Level %1', Comment = '%1';
-        ProgressTxt: Label '#1####################\#2####################\@3@@@@@@@@@@@@@@@@@@@@\@4@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
-    begin
-        //### Datumstabelle anlegen
-        CreateRefDateTab(PlanDoc_PT);
-
-        //### Endedatum für PlanCube und RefCube ermitteln:
-        PlanDocDateRef_LT.Reset();
-        PlanDocDateRef_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        Clear(LastDatePlan_L);
-        Clear(LastDateRef_L);
-        if PlanDocDateRef_LT.FindLast() then begin
-            LastDatePlan_L := PlanDocDateRef_LT.Date;
-            LastDateRef_L := PlanDocDateRef_LT."Reference Date";
-        end;
-
-        Window_L.Open(ProgressTxt);
-
-        PlanDoc_PT.TestField("Start Date");
-        PlanDoc_PT.TestField("End Date");
-        PlanDoc_PT."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time());
-        PlanDoc_PT."Planning Document Created" := CreateDateTime(WorkDate(), Time());
-        PlanDoc_PT.Modify();
-        PlanDoc_PT.Validate("Layout Template", PlanDoc_PT."Layout Template");
-
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanDocLevel_LT.Find('-') then begin
-            PlanDocLevel_LT.ModifyAll("Timestamp Planning Values", PlanDoc_PT."Timestamp Planning Values");
-            PlanDocLevel_LT.ModifyAll("Timestamp Reference Values", PlanDoc_PT."Timestamp Reference Values");
-        end;
-
-        Window_L.Update(1, CreatingPlanningDocumentLbl);
-
-        //### Planungsebenen für Cube und Views ermitteln
-        PlanSetup_LT.Get();
-
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        PlanDocLevelBuffer_LT.Reset();
-        PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        PlanView_LT.Reset();
-        PlanView_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        CounterProgress1_L := 0;
-        TotalLevels_L := PlanDocLevel_LT.Count();
-        for Counter_L := 0 to TotalLevels_L do begin
-            Window_L.Update(2, StrSubstNo(LevelLbl, Counter_L));
-            PlanDocLevel_LT.SetRange("Planning Document Level Index", Counter_L);
-            PlanDocLevelBuffer_LT.SetRange("Planning Document Level", Counter_L);
-            PlanDocLevelBuffer_LT.SetRange(Active, true);
-            PlanView_LT.SetRange("Planning Document Level", Counter_L - 1);
-            if PlanDocLevel_LT.FindSet() then
-                repeat
-                    CounterProgress1_L := CounterProgress1_L + 1;
-                    //### filtere Attributtabelle
-                    if Counter_L > 0 then begin
-                        //### hole Elternelemente um Views aufzubauen
-                        ParentLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index" - 1);
-                        Total2_L := PlanView_LT.Count();
-                        CounterProgress2_L := 0;
-                        Window_L.Update(4, 0);
-                        if PlanView_LT.Find('-') then
-                            repeat
-                                CounterProgress2_L := CounterProgress2_L + 1;
-                                Window_L.Update(4, Round(CounterProgress2_L / Total2_L * 9999, 1));
-                                if PlanDocLevelBuffer_LT.Find('-') then
-                                    repeat
-
-                                        //### 070810
-                                        //### für jeden Puffereintrag prüfen, ob eine gültige Kombination mit den anderen
-                                        //### Buffer-Ebenen erfolgt; wenn nicht: Bufferelement überspringen
-                                        //### (z.B.: Abt. 1 - HWG 110: OK,   Abt. 1 - HWG 900: ungültige Kombination)
-                                        if BufferIsValid(PlanDocLevelBuffer_LT, PlanView_LT) then begin
-
-                                            //### View einfügen
-                                            InsertAdditionalView(PlanView_LT, PlanDocLevelBuffer_LT, 0D, true, LastDatePlan_L);
-                                            if PlanDocLevel_LT."Activate Date Level" then begin
-                                                Date_LT.Reset();
-                                                Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
-                                                Date_LT.SetRange("Period Start", PlanDoc_PT."Start Date", PlanDoc_PT."End Date");
-                                                firstmonth_L := true;
-                                                if Date_LT.FindSet() then
-                                                    repeat
-                                                        InsertAdditionalView(PlanView_LT, PlanDocLevelBuffer_LT, Date_LT."Period Start", firstmonth_L, LastDatePlan_L);
-                                                        firstmonth_L := false;
-                                                    until Date_LT.Next() = 0;
-                                            end;
-                                            //### Wenn Pfadende erreicht, dann Cube-Tabelle aufbauen
-                                            //if (PlanDocLevel_LT."Path End") or ((not PlanDocLevel_LT."Path End") and PlanDocLevel_LT."Activate Date Level") then
-                                            if (PlanDocLevel_LT."Path End") then
-                                                if PlanDocLevel_LT."Activate Date Level" then begin
-                                                    Date_LT.Reset();
-                                                    Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
-                                                    Date_LT.SetRange("Period Start", PlanDoc_PT."Start Date", PlanDoc_PT."End Date");
-                                                    firstmonth_L := true;
-                                                    if Date_LT.FindSet() then
-                                                        repeat
-                                                            InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, Date_LT."Period Start", firstmonth_L,
-                                                                                        LastDatePlan_L, PlanCubeEntryNo_L);
-                                                            PlanDocDateRef_LT.Get(PlanDoc_PT."No.", Date_LT."Period Start");
-                                                            InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, PlanDocDateRef_LT."Reference Date",
-                                                                                         firstmonth_L, false, LastDateRef_L, PlanCubeEntryNo_L);
-                                                            firstmonth_L := false;
-                                                        until Date_LT.Next() = 0;
-                                                end else begin
-                                                    InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, 0D, true, 0D, PlanCubeEntryNo_L);
-                                                    InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, 0D, true, false, 0D, PlanCubeEntryNo_L);
-                                                end;
-                                        end;
-                                    until PlanDocLevelBuffer_LT.Next() = 0
-                                else
-                                    Error(LevelHasNoActiveElementsErr, PlanDocLevel_LT."Index Description");
-
-                            until PlanView_LT.Next() = 0;
-                    end else begin
-
-                        //### View einfügen
-                        InsertFirstView(PlanDocLevel_LT, 0D, true, LastDatePlan_L);
-                        if PlanDocLevel_LT."Activate Date Level" then begin
-
-                            Date_LT.Reset();
-                            Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
-                            Date_LT.SetRange("Period Start", PlanDoc_PT."Start Date", PlanDoc_PT."End Date");
-                            firstmonth_L := true;
-                            if Date_LT.FindSet() then
-                                repeat
-                                    InsertFirstView(PlanDocLevel_LT, Date_LT."Period Start", firstmonth_L, LastDatePlan_L);
-                                    //### Datumsebene 'Gesamt' in Cubes einfügen, wenn keine anderen Datumsebenen vorhanden
-                                    PlanView_LT."Planning Document No." := PlanDoc_PT."No.";
-                                    PlanView_LT."Line Type" := PlanView_LT."Line Type"::Plan;
-                                    PlanView_LT."Timestamp Planning Values" := PlanDoc_PT."Timestamp Planning Values";
-                                    PlanDocLevelBuffer_LT."Planning Document Level" := 0;
-
-                                    //### Cubezeilen für Gesamt nur anlegen, wenn keine weiteren Ebenen vorhanden:
-                                    if TotalLevels_L = 1 then begin
-                                        InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, Date_LT."Period Start", firstmonth_L, LastDatePlan_L, PlanCubeEntryNo_L);
-                                        PlanDocDateRef_LT.Get(PlanDoc_PT."No.", Date_LT."Period Start");
-                                        InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, PlanDocDateRef_LT."Reference Date",
-                                                                     firstmonth_L, false, LastDateRef_L, PlanCubeEntryNo_L);
-
-                                    end;
-                                    firstmonth_L := false;
-                                until Date_LT.Next() = 0;
-                        end;
-
-                    end;
-                    Window_L.Update(3, Round(CounterProgress1_L / TotalLevels_L * 9999, 1));
-                until PlanDocLevel_LT.Next() = 0;
-        end;
-
-        Window_L.Close();
-
-        //### 070814 : nach dem Erstellen nochmal die Zeilen aller Ebenen (außer der untersten) prüfen,
-        //###          ob auch eine entsprechende Zeile in der untersten Ebene (zum Speichern) existiert:
-        //###          Bsp.: Ebenen HWG-WG;  HWG 15 sind keine WG zugeordnet --> HWG 15 _muß_ gelöscht werden!
-        DeleteInvalidCombinations(PlanDoc_PT);
-
-        //### 070814 : korrekte Anzahl Zeilen/Datumszeilen für jede Ebene berechnen:
-        CountLinesPerLevel(PlanDoc_PT);
-
-        PlanDoc_PT.Modify();
     end;
 
     /// <summary>
@@ -1879,9 +1683,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     PlanView2_LT."Plan Cost Closing Inv." := PlanView2_LT."Plan Cost Init. Inv." + PlanStat_LT."Plan EK Endbestand";
                 end;
 
+
+
                 //### Endbestand des ersten Monats berechnen, damit bestandsberechnung in weiteren Monaten stattfinden kann:
-                if (PlanView2_LT.Date = PlanDoc_LT."Start Date") then
-                    CalcPlanValues_LC.CalcClosingInventory(PlanView2_LT);
+                //if (PlanView2_LT.Date = PlanDoc_LT."Start Date") then
+                //    CalcPlanValues_LC.CalcClosingInventory(PlanView2_LT);
+
+
 
                 //### Zeitstempel aktualisieren und Markierung entfernen
                 PlanView2_LT."Timestamp Planning Values" := PlanDoc_LT."Timestamp Planning Values";
@@ -1907,210 +1715,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 repeat
                     PlanView2_LT.CalcInventoryFollowingMonths(PlanView2_LT);
                 until PlanView2_LT.Next() = 0;
-
-            //### noch den Zeitstempel in die Ebene eintragen
-            if PlanDocLevel_LT.Get(PlanView1_LT."Planning Document No.", PlanView1_LT."Planning Document Level") then begin
-                PlanDocLevel_LT."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time());
-                PlanDocLevel_LT.Modify();
-            end;
-        end;
-    end;
-
-    /// <summary>
-    /// UpdateViewDataControlDoc.
-    /// </summary>
-    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure UpdateViewDataControlDoc(var PlanView_RT: Record "BET FN Planning View")
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        PlanView1_LT: Record "BET FN Planning View";
-        PlanView2_LT: Record "BET FN Planning View";
-        CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
-        updatefromdatelevel_L: Boolean;
-        DateFilterInv_L: Date;
-        Window_L: Dialog;
-        i_L: Integer;
-        Total_L: Integer;
-        UpdateValuesLbl: Label 'Update values\@1@@@@@@@@@@@@@@';
-    begin
-        PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No."));
-
-        //### Aktualisierung der View-Planwerte ("To Update (Plan)")
-        PlanView1_LT.Reset();
-        PlanView1_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "To Update (Plan)", "Timestamp Planning Values");
-        PlanView1_LT.CopyFilters(PlanView_RT);
-        PlanView1_LT.SetRange("To Update (Plan)", true);
-
-        //### alle Elemente der aktuellen Ebene filtern, welche aktualisiert werden sollen
-        if PlanView1_LT.FindSet() then begin
-            Window_L.Open(UpdateValuesLbl);
-
-            PlanDocLevel_LT.Reset();
-            PlanDocLevel_LT.SetRange("Planning Document No.", PlanView1_LT."Planning Document No.");
-            PlanDocLevel_LT.SetRange("Planning Document Level Index", PlanView1_LT."Planning Document Level");
-            if PlanDocLevel_LT.FindFirst() then
-                updatefromdatelevel_L := PlanDocLevel_LT."Activate Date Level";
-
-            PlanStat_LT.Get();
-
-            repeat
-                PlanStat_LT.Reset();
-                PlanStat_LT.SetRange("Planning Document No.", PlanView1_LT."Planning Document No.");
-                //### hier auch wieder ermitteln, aus welchem Index aktualisiert werden soll
-                if PlanView1_LT."Index 1" <> '' then
-                    PlanStat_LT.SetRange("Index 1", PlanView1_LT."Index 1");
-                if PlanView1_LT."Index 2" <> '' then
-                    PlanStat_LT.SetRange("Index 2", PlanView1_LT."Index 2");
-                if PlanView1_LT."Index 3" <> '' then
-                    PlanStat_LT.SetRange("Index 3", PlanView1_LT."Index 3");
-                if PlanView1_LT."Index 4" <> '' then
-                    PlanStat_LT.SetRange("Index 4", PlanView1_LT."Index 4");
-                if PlanView1_LT."Index 5" <> '' then
-                    PlanStat_LT.SetRange("Index 5", PlanView1_LT."Index 5");
-                if PlanView1_LT."Index 6" <> '' then
-                    PlanStat_LT.SetRange("Index 6", PlanView1_LT."Index 6");
-
-                //### Datumsebene oder nicht
-                if updatefromdatelevel_L then
-                    if PlanView1_LT.Date <> 0D then
-                        PlanStat_LT.SetRange(DateFilter, PlanView1_LT.Date)
-                    else begin
-                        PlanStat_LT.SetFilter(DateFilter, '<>%1', 0D);
-                        DateFilterInv_L := CalcDate('<-CM>', PlanDoc_LT."End Date");    // für Bestand: letzter Monat
-                    end
-                else
-                    PlanStat_LT.SetRange(DateFilter, 0D);
-
-                //### Werte ermitteln:
-                PlanView2_LT.LockTable();
-                PlanView2_LT.Get(PlanView1_LT."View Entry No.");
-                PlanStat_LT.CalcFields("Plan EK Umsatz"
-                                      , "Plan EK WE (Limit)"
-                                      , "Plan EK Freies Limit"
-                                      , "Plan VK Umsatz"
-                                      , "Plan VK Rabatt"
-                                      , "Plan VK Abschrift"
-                                      , "Plan VK WE (Limit)"
-                                      , "Plan Menge Umsatz"
-                                      , "Plan Menge WE (Limit)"
-                                      );
-
-                PlanView2_LT."Plan Cost of Sales" := PlanStat_LT."Plan EK Umsatz";
-                PlanView2_LT."Plan Cost Am. Purchase" := PlanStat_LT."Plan EK WE (Limit)";
-                PlanView2_LT."Free Purchase Limit" := PlanStat_LT."Plan EK Freies Limit";
-
-                PlanView2_LT."Plan Qty. Sale" := PlanStat_LT."Plan Menge Umsatz";
-                PlanView2_LT."Plan Qty. Purchase" := PlanStat_LT."Plan Menge WE (Limit)";
-
-                PlanView2_LT."Plan Sales Amount" := PlanStat_LT."Plan VK Umsatz";
-                PlanView2_LT."Plan Sales Discount" := PlanStat_LT."Plan VK Rabatt";
-                PlanView2_LT."Plan Sal. Am. incl. Discount" := PlanView2_LT."Plan Sales Amount" + PlanView2_LT."Plan Sales Discount";
-                PlanView2_LT."Plan Gross Sales Pr. Reduction" := PlanStat_LT."Plan VK Abschrift";
-                PlanView2_LT."Plan Sales Am. Purchase" := PlanStat_LT."Plan VK WE (Limit)";
-
-
-                //### Plan-Vorgaben aktualisieren:
-                PlanStat_LT.CalcFields("Plan Target Cost of Sales"
-                                      , "Plan Target Cost Am. Purch."
-                                      , "Plan Target Sales Amount"
-                                      , "Plan Target Sales Am. Net"
-                                      , "Plan Target Discount"
-                                      , "Plan Target Discount Net"
-                                      , "Plan Target G.S.P. Reduction"
-                                      , "Plan Target Sal. Am. Purch."
-                                      , "Plan Target Qty. Sale"
-                                      , "Plan Target Qty. Purchase"
-                                      , "Plan Target Sales Am. Net"
-                                      , "Plan Target Discount Net"
-                                      );
-                PlanView2_LT."Plan Target Cost of Sales" := PlanStat_LT."Plan Target Cost of Sales";
-                PlanView2_LT."Plan Target Cost Am. Purch." := PlanStat_LT."Plan Target Cost Am. Purch.";
-                PlanView2_LT."Plan Target Sales Amount" := PlanStat_LT."Plan Target Sales Amount";
-                PlanView2_LT."Plan Target Sales Am. Net" := PlanStat_LT."Plan Target Sales Am. Net";
-                PlanView2_LT."Plan Target Discount" := PlanStat_LT."Plan Target Discount";
-                PlanView2_LT."Plan Target Discount Net" := PlanStat_LT."Plan Target Discount Net";
-                PlanView2_LT."Plan Target G.S.P. Reduction" := PlanStat_LT."Plan Target G.S.P. Reduction";
-                PlanView2_LT."Plan Target Sal. Am. Purch." := PlanStat_LT."Plan Target Sal. Am. Purch.";
-                PlanView2_LT."Plan Target Qty. Sale" := PlanStat_LT."Plan Target Qty. Sale";
-                PlanView2_LT."Plan Target Qty. Purchase" := PlanStat_LT."Plan Target Qty. Purchase";
-
-                //### Bestände separat, da auf Monatsebene nur letzter Monat:
-                //### Endbestand:
-                if updatefromdatelevel_L and (PlanView2_LT.Date = 0D) then
-                    //PlanStat_LT.SetRange(DateFilter, DateFilterInv_L);
-                    PlanStat_LT.SetFilter(DateFilter, '<=%1', DateFilterInv_L)
-                else
-                    PlanStat_LT.SetFilter(DateFilter, '<=%1', PlanView2_LT.Date);
-
-                PlanStat_LT.CalcFields("Plan EK Endbestand"
-                                      , "Plan VK Endbestand"
-                                      , "Plan Menge Endbestand"
-                                      , "Plan Target Cost Closing Inv."
-                                      , "Plan Target Sales Closing Inv."
-                                      , "Plan Target Qty. Closing Inv."
-                                      );
-                PlanView2_LT."Plan Cost Closing Inv." := PlanStat_LT."Plan EK Endbestand";
-                PlanView2_LT."Plan Sales Closing Inv." := PlanStat_LT."Plan VK Endbestand";
-                PlanView2_LT."Plan Qty. Closing Inv." := PlanStat_LT."Plan Menge Endbestand";
-                //### Endbestand Planvorgabe:
-                PlanView2_LT."Plan Target Cost Closing Inv." := PlanStat_LT."Plan Target Cost Closing Inv.";
-                PlanView2_LT."Plan Target Sales Closing Inv." := PlanStat_LT."Plan Target Sales Closing Inv.";
-                PlanView2_LT."Plan Target Qty. Closing Inv." := PlanStat_LT."Plan Target Qty. Closing Inv.";
-
-                //### Anfangsbestand:
-                if updatefromdatelevel_L and (PlanView2_LT.Date = 0D) then
-                    PlanStat_LT.SetRange(DateFilter, PlanDoc_LT."Start Date");
-                PlanStat_LT.CalcFields("Plan EK Anfangsbestand"
-                                      , "Plan VK Anfangsbestand"
-                                      , "Plan Menge Anfangsbestand"
-                                      , "Plan Target Cost Init. Inv."
-                                      , "Plan Target Sales Init. Inv."
-                                      , "Plan Target Qty. Init. Inv."
-                                      );
-                PlanView2_LT."Plan Cost Init. Inv." := PlanView2_LT."Plan Cost Closing Inv."
-                                                       + PlanView2_LT."Plan Cost of Sales"
-                                                       - PlanView2_LT."Plan Cost Am. Purchase";
-
-                PlanView2_LT."Plan Sales Init. Inv." := PlanView2_LT."Plan Sales Closing Inv."
-                                                        + PlanView2_LT."Plan Sales Amount"
-                                                        + PlanView2_LT."Plan Sales Discount"
-                                                        + PlanView2_LT."Plan Gross Sales Pr. Reduction"
-                                                        - PlanView2_LT."Plan Sales Am. Purchase";
-
-                PlanView2_LT."Plan Qty. Init. Inv." := PlanView2_LT."Plan Qty. Closing Inv."
-                                                       + PlanView2_LT."Plan Qty. Sale"
-                                                       - PlanView2_LT."Plan Qty. Purchase";
-
-                //### geht so nicht, Rückwärtsrechnung notwendig:
-                PlanView2_LT."Plan Target Cost Init. Inv." := PlanView2_LT."Plan Target Cost Closing Inv."
-                                                              + PlanView2_LT."Plan Target Cost of Sales"
-                                                              - PlanView2_LT."Plan Target Cost Am. Purch.";
-
-                PlanView2_LT."Plan Target Sales Init. Inv." := PlanView2_LT."Plan Target Sales Closing Inv."
-                                                               + PlanView2_LT."Plan Target Sales Amount"
-                                                               + PlanView2_LT."Plan Target Discount"
-                                                               + PlanView2_LT."Plan Target G.S.P. Reduction"
-                                                               - PlanView2_LT."Plan Target Sal. Am. Purch.";
-
-                PlanView2_LT."Plan Target Qty. Init. Inv." := PlanView2_LT."Plan Target Qty. Closing Inv."
-                                                              + PlanView2_LT."Plan Target Qty. Sale"
-                                                              - PlanView2_LT."Plan Target Qty. Purchase";
-
-                //### nochmal Preise, Spannen und sonstige Werte berechnen:
-                CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, 11111111, 0, PlanView2_LT);
-
-                //### Zeitstempel aktualisieren und Markierung entfernen
-                PlanDoc_LT.Get(PlanView1_LT."Planning Document No.");
-                PlanView2_LT."Timestamp Planning Values" := PlanDoc_LT."Timestamp Planning Values";
-                PlanView2_LT."To Update (Plan)" := false;
-                PlanView2_LT.Changed := false;
-                PlanView2_LT.Modify();
-
-            until PlanView1_LT.Next() = 0;
-            Window_L.Close();
 
             //### noch den Zeitstempel in die Ebene eintragen
             if PlanDocLevel_LT.Get(PlanView1_LT."Planning Document No.", PlanView1_LT."Planning Document Level") then begin
@@ -2205,48 +1809,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     Page.Run(Page::"BET FN Planning View OTB", PlanView_LT);
             end;
         end;
-    end;
-
-    /// <summary>
-    /// UpdateAllOldLines.
-    /// </summary>
-    /// <param name="DocNo_P">Code[20].</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure UpdateAllOldLines(DocNo_P: Code[20])
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanView_LT: Record "BET FN Planning View";
-        PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
-    begin
-        //### alle Ebenen durchgehen und jede Ebene mit alten Zeilen aktualisieren
-        PlanDoc_LT.Get(DocNo_P);
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_LT."No.");
-        if PlanDocLevel_LT.FindSet() then
-            repeat
-                PlanView_LT.Reset();
-                PlanView_LT.SetRange("Planning Document No.", PlanDoc_LT."No.");
-                PlanView_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-                if PlanView_LT.FindFirst() then begin
-                    PlanDocMgmt_LC.CheckViewDataValidity(PlanView_LT);
-                    PlanDocMgmt_LC.UpdateViewData(PlanView_LT);
-                end;
-            until PlanDocLevel_LT.Next() = 0;
-    end;
-
-    /// <summary>
-    /// ViewIsPathEnd.
-    /// </summary>
-    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.4')]
-    procedure ViewIsPathEnd(PlanView_PT: Record "BET FN Planning View"): Boolean
-    var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-    begin
-        PlanDocLevel_LT.Get(PlanView_PT."Planning Document No.", PlanView_PT."Planning Document Level");
-        exit(PlanDocLevel_LT."Path End");
     end;
 
     /// <summary>
@@ -2469,14 +2031,14 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     PlanDocLevelNew_LT.TransferFields(PlanDocLevel_LT);
                     PlanDocLevelNew_LT."Planning Document No." := PlanDoc_PT."No.";
                     PlanDocLevelNew_LT.Insert();
-                    PlanDocLevelNew_LT.CheckPathEnd(PlanDocLevelNew_LT);
+                    CheckPathEnd(PlanDocLevelNew_LT);
                     PlanDocLevelNew_LT.Modify();
 
                     PlanDocLevel2_LT.Reset();
                     PlanDocLevel2_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
                     PlanDocLevel2_LT.SetRange("Planning Document Level Index", PlanDocLevel_LT."Planning Document Level Index" - 1);
                     if PlanDocLevel2_LT.FindSet(true) then begin
-                        PlanDocLevel2_LT.CheckPathEnd(PlanDocLevel2_LT);
+                        CheckPathEnd(PlanDocLevel2_LT);
                         PlanDocLevel2_LT.Modify();
                     end;
 
@@ -2508,206 +2070,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
             if PlanDocLevel_LT.FindSet(true) then
                 repeat
-                    PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);
+                    UpdateNoOfRecords(PlanDocLevel_LT);
                 until PlanDocLevel_LT.Next() = 0;
         end;
-    end;
-
-    /// <summary>
-    /// CopyPlanningDocument.
-    /// </summary>
-    /// <param name="PlanDocSrc_PT">Record "BET FN Planning Document".</param>
-    /// <param name="UseConfirm_P">Boolean.</param>
-    /// <returns>Return value of type Code[20].</returns>
-    [Obsolete('Pending removal', '22.4')]
-    procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean): Code[20]
-    var
-        LevelBufferDest_LT: Record "BET FN Planning Doc Lvl Buf";
-        LevelBufferSrc_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDocDest_LT: Record "BET FN Planning Document";
-        PlanDocDateRefDest_LT: Record "BET FN Planning Document D Ref";
-        PlanDocDateRefSrc_LT: Record "BET FN Planning Document D Ref";
-        PlanDocLevelDest_LT: Record "BET FN Planning Document Level";
-        PlanDocLevelSrc_LT: Record "BET FN Planning Document Level";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanCubeDest_LT: Record "BET FN Planning Value Cube";
-        PlanCubeSrc_LT: Record "BET FN Planning Value Cube";
-        PlanViewDest_LT: Record "BET FN Planning View";
-        PlanViewSrc_LT: Record "BET FN Planning View";
-        RefCubeDest_LT: Record "BET FN Reference Value Cube";
-        RefCubeSrc_LT: Record "BET FN Reference Value Cube";
-        ConfirmManagement: Codeunit "Confirm Management";
-        NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        PlanDocNoNew_L: Code[20];
-        Window_L: Dialog;
-        LastNo_L: Integer;
-        lines_L: Integer;
-        TotalLines_L: Integer;
-        windowcounter_L: Integer;
-        CountLinesToCopyLbl: Label 'Count lines to copy...';
-        CreateCopyOfPlanningDocumentQst: Label 'Create copy of this planning document?';
-        ProgressLbl: Label 'Progress:  \@1@@@@@@@@@@@@@@@@@@@@@@@';
-    begin
-        //### Kopieren eines kompletten Belegs
-
-        if UseConfirm_P then
-            if not ConfirmManagement.GetResponse(CreateCopyOfPlanningDocumentQst, false) then
-                exit;
-
-        //### Anzahl der Datensätze für Fortschrittsbalken ermitteln:
-        Window_L.Open(CountLinesToCopyLbl);
-        TotalLines_L := 1;
-
-        PlanDocLevelSrc_LT.Reset();
-        PlanDocLevelSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        lines_L := PlanDocLevelSrc_LT.Count();
-        TotalLines_L += lines_L;
-
-        LevelBufferSrc_LT.Reset();
-        LevelBufferSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        lines_L := LevelBufferSrc_LT.Count();
-        TotalLines_L += lines_L;
-
-        PlanViewSrc_LT.Reset();
-        PlanViewSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        lines_L := PlanViewSrc_LT.Count();
-        TotalLines_L += lines_L;
-
-        PlanCubeSrc_LT.Reset();
-        PlanCubeSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        lines_L := PlanCubeSrc_LT.Count();
-        TotalLines_L += lines_L;
-
-        RefCubeSrc_LT.Reset();
-        RefCubeSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        lines_L := RefCubeSrc_LT.Count();
-        TotalLines_L += lines_L;
-
-        PlanDocDateRefSrc_LT.Reset();
-        PlanDocDateRefSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        lines_L := PlanDocDateRefSrc_LT.Count();
-        TotalLines_L += lines_L;
-
-        Window_L.Open(ProgressLbl);
-        windowcounter_L := 1;
-
-        //### Nummer aus Nummernserie vergeben
-        PlanSetup_LT.Get();
-        if PlanSetup_LT."No. Series" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        PlanDocNoNew_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
-
-        //### Beleg selber erstellen:
-        Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-        PlanDocDest_LT.Init();
-        PlanDocDest_LT.TransferFields(PlanDocSrc_PT);
-        PlanDocDest_LT."No." := PlanDocNoNew_L;
-        PlanDocDest_LT.Description := '';  // 'Kopie von Beleg ' + PlanDocSrc_PT."No.";
-        PlanDocDest_LT."Is Copy" := true;
-        PlanDocDest_LT."Copy From Document No." := PlanDocSrc_PT."No.";
-        PlanDocDest_LT.Status := PlanDocDest_LT.Status::Open;
-        PlanDocDest_LT."Planning Values Exported" := 0DT;
-
-        PlanDocDest_LT.Insert();
-
-        //### Planungsebenen:
-        PlanDocLevelSrc_LT.Reset();
-        PlanDocLevelSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        if PlanDocLevelSrc_LT.FindSet() then
-            repeat
-                windowcounter_L += 1;
-                Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-                PlanDocLevelDest_LT.Init();
-                PlanDocLevelDest_LT.TransferFields(PlanDocLevelSrc_LT);
-                PlanDocLevelDest_LT."Planning Document No." := PlanDocNoNew_L;
-                PlanDocLevelDest_LT.Insert();
-            until PlanDocLevelSrc_LT.Next() = 0;
-
-        //### Puffertabelle:
-        LevelBufferSrc_LT.Reset();
-        LevelBufferSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        if LevelBufferSrc_LT.FindSet() then
-            repeat
-                windowcounter_L += 1;
-                Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-                LevelBufferDest_LT.Init();
-                LevelBufferDest_LT.TransferFields(LevelBufferSrc_LT);
-                LevelBufferDest_LT."Planning Document No." := PlanDocNoNew_L;
-                LevelBufferDest_LT.Insert();
-            until LevelBufferSrc_LT.Next() = 0;
-
-        //### View:
-        LastNo_L := 0;
-        PlanViewSrc_LT.Reset();
-        if PlanViewSrc_LT.FindLast() then
-            LastNo_L := PlanViewSrc_LT."View Entry No.";
-        PlanViewSrc_LT.Reset();
-        PlanViewSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        if PlanViewSrc_LT.FindSet() then
-            repeat
-                windowcounter_L += 1;
-                Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-                LastNo_L += 1;
-                PlanViewDest_LT.Init();
-                PlanViewDest_LT.TransferFields(PlanViewSrc_LT);
-                PlanViewDest_LT."View Entry No." := LastNo_L;
-                PlanViewDest_LT."Planning Document No." := PlanDocNoNew_L;
-                PlanViewDest_LT.Insert();
-            until PlanViewSrc_LT.Next() = 0;
-
-        //### PlanCube:
-        LastNo_L := 0;
-        PlanCubeSrc_LT.Reset();
-        if PlanCubeSrc_LT.FindLast() then
-            LastNo_L := PlanCubeSrc_LT."Entry No.";
-        PlanCubeSrc_LT.Reset();
-        PlanCubeSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        if PlanCubeSrc_LT.FindSet() then
-            repeat
-                windowcounter_L += 1;
-                Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-                LastNo_L += 1;
-                PlanCubeDest_LT.Init();
-                PlanCubeDest_LT.TransferFields(PlanCubeSrc_LT);
-                PlanCubeDest_LT."Entry No." := LastNo_L;
-                PlanCubeDest_LT."Planning Document No." := PlanDocNoNew_L;
-                PlanCubeDest_LT.Insert();
-            until PlanCubeSrc_LT.Next() = 0;
-
-        //### RefCube:
-        LastNo_L := 0;
-        RefCubeSrc_LT.Reset();
-        if RefCubeSrc_LT.FindLast() then
-            LastNo_L := RefCubeSrc_LT."Entry No.";
-        RefCubeSrc_LT.Reset();
-        RefCubeSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        if RefCubeSrc_LT.FindSet() then
-            repeat
-                windowcounter_L += 1;
-                Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-                LastNo_L += 1;
-                RefCubeDest_LT.Init();
-                RefCubeDest_LT.TransferFields(RefCubeSrc_LT);
-                RefCubeDest_LT."Entry No." := LastNo_L;
-                RefCubeDest_LT."Planning Document No." := PlanDocNoNew_L;
-                RefCubeDest_LT.Insert();
-            until RefCubeSrc_LT.Next() = 0;
-
-        //### Date Ref.:
-        PlanDocDateRefSrc_LT.Reset();
-        PlanDocDateRefSrc_LT.SetRange("Planning Document No.", PlanDocSrc_PT."No.");
-        if PlanDocDateRefSrc_LT.FindSet() then
-            repeat
-                windowcounter_L += 1;
-                Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
-                PlanDocDateRefDest_LT.Init();
-                PlanDocDateRefDest_LT.TransferFields(PlanDocDateRefSrc_LT);
-                PlanDocDateRefDest_LT."Planning Document No." := PlanDocNoNew_L;
-                PlanDocDateRefDest_LT.Insert();
-            until PlanDocDateRefSrc_LT.Next() = 0;
-
-        exit(PlanDocNoNew_L);
     end;
 
     /// <summary>
@@ -3305,6 +2670,71 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         OnBeforeImportPlanningValues(PlanDoc_PT, IsHandled);
         if IsHandled then
             exit;
+    end;
+
+    internal procedure SetLevelLayoutToGlobal(DocNo_P: Code[20])
+    var
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+    begin
+        PlanSetup_LT.Get();
+
+        PlanDocLevel_LT.Reset();
+        PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
+        if PlanDocLevel_LT.FindFirst() then
+            repeat
+                PlanDocLevel_LT.TransferFields(PlanSetup_LT, false);
+                PlanDocLevel_LT.Modify();
+            until PlanDocLevel_LT.Next() = 0;
+    end;
+
+    internal procedure UpdateNoOfRecords(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
+    var
+        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDoc_LT: Record "BET FN Planning Document";
+        ParentPlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
+        i_L: Integer;
+    begin
+        // Gesamtebene:
+        if PlanDocLevel_LT.Get(PlanDocLevel_RT."Planning Document No.", PlanDocLevel_RT."Planning Document Level Index") and
+          (PlanDocLevel_LT."Planning Document Level Index" = 0) and
+          PlanDoc_LT.Get(PlanDocLevel_RT."Planning Document No.") then begin
+            if PlanDocLevel_LT."Activate Date Level" then begin
+                PlanDocLevel_LT."No. of Records" := 1;
+                PlanDocLevel_LT."No. of Records on Date Level" := PlanDocLevel_LT."No. of Records" *
+                                                                  PlanDoc_LT."No. of Date-Records";
+            end;
+            PlanDocLevel_LT.Modify();
+        end;
+
+        // alle anderen Ebenen:
+        // Anzahl der Datensätze immer für alle Ebenen berechnen! (oder rekursiv für die geänderten)
+        PlanDocLevel_LT.Reset();
+        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDocLevel_RT."Planning Document No.");
+        for i_L := 1 to PlanFunctions_LC.GetMaxNoOfLevels() do begin
+            PlanDocLevel_LT.SetRange("Planning Document Level Index", i_L);
+            if PlanDocLevel_LT.Find('-') then
+                repeat
+
+                    PlanDocLevelBuffer_LT.Reset();
+                    PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
+                    PlanDocLevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
+                    PlanDocLevelBuffer_LT.SetRange(Active, true);    // alle aktiven
+                    PlanDocLevel_LT."No. of Source-Records" := PlanDocLevelBuffer_LT.Count();
+                    PlanDocLevel_LT."No. of Records" := PlanDocLevelBuffer_LT.Count();
+
+                    ParentPlanDocLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index" - 1);
+                    PlanDocLevel_LT."No. of Records" := ParentPlanDocLevel_LT."No. of Records" * PlanDocLevel_LT."No. of Records";
+                    if PlanDocLevel_LT."Activate Date Level" then begin
+                        PlanDoc_LT.Get(PlanDocLevel_LT."Planning Document No.");
+                        PlanDocLevel_LT."No. of Records on Date Level" := PlanDocLevel_LT."No. of Records" * PlanDoc_LT."No. of Date-Records";
+                    end;
+                    PlanDocLevel_LT.Modify();
+
+                until PlanDocLevel_LT.Next() = 0;
+        end;
     end;
 
     // PUBLISHERS //

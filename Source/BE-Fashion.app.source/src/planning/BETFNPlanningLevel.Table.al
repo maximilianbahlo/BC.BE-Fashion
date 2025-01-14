@@ -15,12 +15,6 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Index Code';
             ToolTip = 'Specifies the Index Code.';
-            trigger OnValidate()
-            begin
-                if xRec."Index Code" <> Rec."Index Code" then
-                    if CheckUsed(xRec) then
-                        Error(RenameNotAllowedErr);
-            end;
         }
         field(2; "Index Description"; Text[30])
         {
@@ -36,9 +30,6 @@ table 5138641 "BET FN Planning Level"
             var
                 Object_LT: Record AllObjWithCaption;
             begin
-                if xRec."Index Table No." <> Rec."Index Table No." then
-                    if CheckUsed(xRec) then
-                        Error(IndexAlreadyInUseErr);
                 if not Object_LT.Get(Object_LT."Object Type"::Table, "Index Table No.") then
                     Error(IndexTableNotFoundErr);
                 "Index Description" := CopyStr(Object_LT."Object Caption", 1, MaxStrLen("Index Description"));
@@ -51,9 +42,6 @@ table 5138641 "BET FN Planning Level"
             ToolTip = 'Specifies the Assigned to Index.';
             trigger OnValidate()
             begin
-                if xRec."Assigned to Index" <> Rec."Assigned to Index" then
-                    if CheckUsed(xRec) then
-                        Error(IndexAlreadyInUseErr);
                 if "Assigned to Index" = "Index Code" then
                     "Assigned to Index" := '';
             end;
@@ -206,18 +194,12 @@ table 5138641 "BET FN Planning Level"
     {
     }
 
-    trigger OnDelete()
-    begin
-        CheckUsed(Rec);
-    end;
-
     trigger OnRename()
     begin
         Error(RenameNotAllowedErr);
     end;
 
     var
-        IndexAlreadyInUseErr: Label 'Index allready in use.';
         IndexTableNotFoundErr: Label 'Index table not found.';
         RenameNotAllowedErr: Label 'Rename not possible. Please delete and create new.';
 
@@ -226,18 +208,10 @@ table 5138641 "BET FN Planning Level"
     /// </summary>
     /// <param name="PlanLevel_P">Record "BET FN Planning Level".</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure CheckUsed(PlanLevel_P: Record "BET FN Planning Level"): Boolean
-    // var
-    //     PlanDocLevel_LT: Record "Planning Document Level";
-    begin
-        exit(false);
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
 
-        // PlanDocLevel_LT.Reset();
-        // PlanDocLevel_LT.SetRange("Index Code", PlanLevel_P."Index Code");
-        // if PlanDocLevel_LT.Find('-') then
-        //     exit(true)
-        // else
-        //     exit(false);
+    procedure CheckUsed(PlanLevel_P: Record "BET FN Planning Level"): Boolean
+    begin
     end;
 }
 

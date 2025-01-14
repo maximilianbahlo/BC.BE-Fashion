@@ -6,10 +6,14 @@
 #pragma warning disable AL0432
 page 5138669 "BET FN Planning View OTB"
 {
+    ObsoleteState = Pending;
+    ObsoleteTag = '25.2';
+    ObsoleteReason = '#35131 Pending removal - page will be removed in future updates';
+
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Planning View OTB';
-    CardPageId = "BET FN Planning View Card";
+    //CardPageId = "BET FN Planning View Card";
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
@@ -2130,138 +2134,17 @@ page 5138669 "BET FN Planning View OTB"
     /// <summary>
     /// SetFixed.
     /// </summary>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
     procedure SetFixed()
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-        //### Controls:
-        SetQuantityEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetUnitPriceEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetSalesPriceEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetSalesValueEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetCostValueEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetMarginEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-
-        Rec.FilterGroup(2);
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
-        Rec.FilterGroup(0);
-
-        case FixedBlock_G of
-            0: //FixedBlock::"Menge und VK" :
-                begin
-                    SetQuantityEditable(false);
-                    SetSalesValueEditable(false);
-                    SetSalesPriceEditable(false);
-                    SetUnitPriceEditable(false);
-                    PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Cost Value";
-                    PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::"Unit Price";
-                    PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::"Cost Value";
-                    PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::Margin;
-                end;
-            1: // FixedBlock::"Menge und EK" :
-                begin
-                    SetQuantityEditable(false);
-                    SetSalesValueEditable(false);
-                    SetSalesPriceEditable(false);
-                    SetUnitPriceEditable(false);
-                    PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Sales Value";
-                    PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
-                    PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
-                    PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::Margin;
-                end;
-            2: // FixedBlock::"Menge und Spanne" :
-                begin
-                    SetQuantityEditable(false);
-                    SetMarginEditable(false);
-                    SetUnitPriceEditable(false);
-                    SetSalesPriceEditable(false);
-                    PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
-                    PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::"Unit Price";
-                    PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::"Cost Value";
-                    PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
-                    PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::"Sales Value";
-                    PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::"Cost Value";
-                end;
-            3: // FixedBlock::"Werte und Spanne" :
-                begin
-                    SetSalesValueEditable(false);
-                    SetCostValueEditable(false);
-                    SetMarginEditable(false);
-                    // ### Matrix setzen:
-                    PlanDoc_LT.Quantity := PlanDoc_LT.Quantity::Prices;
-                    PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::Quantity;
-                    PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::Quantity;
-                end;
-            4: // FixedBlock::"Preise und Spanne" :
-                begin
-                    SetUnitPriceEditable(false);
-                    SetSalesPriceEditable(false);
-                    SetMarginEditable(false);
-                    PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::"Cost Value";
-                    PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::"Sales Value";
-                    PlanDoc_LT.Quantity := PlanDoc_LT.Quantity::Values;
-                    PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::Quantity;
-                    PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::Quantity;
-                end;
-        end;
-        PlanDoc_LT.Modify();
     end;
 
     /// <summary>
     /// GetFixed.
     /// </summary>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
     procedure GetFixed()
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-        SetSalesValueEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetSalesPriceEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetQuantityEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetCostValueEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetUnitPriceEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-        SetMarginEditable(true and (not PlanFunctions_LC.CheckActualLine(PlanDoc_GT, Rec.Date)));
-
-        Rec.FilterGroup(2);
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
-        Rec.FilterGroup(0);
-
-        begin
-            if PlanDoc_LT.QuantityAndSalesValueFixed() then begin
-                FixedBlock_G := 0; //FixedBlock::"Menge und VK";
-                SetSalesValueEditable(false);
-                SetSalesPriceEditable(false);
-                SetQuantityEditable(false);
-                SetUnitPriceEditable(false);
-            end;
-            if PlanDoc_LT.QuantityAndSalesValueCostFixed() then begin
-                FixedBlock_G := 1; //FixedBlock::"Menge und EK";
-                SetCostValueEditable(false);
-                SetUnitPriceEditable(false);
-                SetQuantityEditable(false);
-                SetSalesPriceEditable(false);
-            end;
-            if PlanDoc_LT.QuantityAndMarginFixed() then begin
-                FixedBlock_G := 2; //FixedBlock::"Menge und Spanne";
-                SetMarginEditable(false);
-                SetQuantityEditable(false);
-                SetUnitPriceEditable(false);
-                SetSalesPriceEditable(false);
-            end;
-            if PlanDoc_LT.ValuesFixed() then begin
-                FixedBlock_G := 3; //FixedBlock::"Werte und Spanne";
-                SetSalesValueEditable(false);
-                SetCostValueEditable(false);
-                SetMarginEditable(false);
-            end;
-            if PlanDoc_LT.PricesFixed() then begin
-                FixedBlock_G := 4; //FixedBlock::"Preise und Spanne";
-                SetUnitPriceEditable(false);
-                SetSalesPriceEditable(false);
-                SetMarginEditable(false);
-            end;
-        end;
     end;
 
     /// <summary>

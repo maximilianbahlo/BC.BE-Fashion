@@ -47,7 +47,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanningType_LT."Layout Template" := 'UMSATZ';
         PlanningType_LT.Level1 := 'FILIALE';
         PlanningType_LT."Use Date Level" := true;
-        PlanningType_LT."Type of Calculation" := PlanningType_LT."Type of Calculation"::SalesPlan;
+        PlanningType_LT."Planning Process Type" := PlanningType_LT."Planning Process Type"::SalesPlan;
         PlanningType_LT."Auto Filter On Level Changing" := true;
         PlanningType_LT.Insert();
 
@@ -61,18 +61,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanningType_LT.Level2 := 'HWG';
         PlanningType_LT."Use Date Level" := true;
         PlanningType_LT."Check Dim. Assign. Table" := true;
-        PlanningType_LT."Type of Calculation" := PlanningType_LT."Type of Calculation"::PurchasePlan;
-        PlanningType_LT.Insert();
-
-        // Mengenplanung auf Ebene Filiale + WG (ohne Monate für Verwendung von Saison): 
-        PlanningType_LT.Init();
-        PlanningType_LT.Code := 'MENGE';
-        PlanningType_LT.Description := 'Mengenplanung (Filiale+WG)';
-        PlanningType_LT."Write Planning Entries" := true;
-        PlanningType_LT."Layout Template" := 'MENGE';
-        PlanningType_LT.Level1 := 'FILIALE';
-        PlanningType_LT.Level2 := 'WG';
-        PlanningType_LT."Type of Calculation" := PlanningType_LT."Type of Calculation"::Quantity;
+        PlanningType_LT."Planning Process Type" := PlanningType_LT."Planning Process Type"::PurchasePlan;
         PlanningType_LT.Insert();
 
         // Auftragseingangsplanung auf Ebene Vertreter + Kunde:
@@ -84,7 +73,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanningType_LT.Level1 := 'VERTRETER';
         PlanningType_LT.Level2 := 'DEBITOR';
         PlanningType_LT."Use Date Level" := true;
-        PlanningType_LT."Type of Calculation" := PlanningType_LT."Type of Calculation"::SalesOrderPlan;
+        PlanningType_LT."Planning Process Type" := PlanningType_LT."Planning Process Type"::SalesOrderPlan;
         PlanningType_LT.Insert();
     end;
 

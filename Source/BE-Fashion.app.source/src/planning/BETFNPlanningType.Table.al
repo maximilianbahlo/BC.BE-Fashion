@@ -189,11 +189,20 @@ table 5138648 "BET FN Planning Type"
         }
         field(125; "Type of Calculation"; Option)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Type of Calculation';
             Description = 'which calculation model is used';
             OptionMembers = " ",SalesPlan,PurchasePlan,SalesOrderPlan,Quantity;
             OptionCaption = ' ,SalesPlan,PurchasePlan,SalesOrderPlan,Quantity';
             ToolTip = 'Specifies the Calculation Type.';
+        }
+        field(126; "Planning Process Type"; Enum "BET FN Planning Process Type")
+        {
+            Caption = 'Planning Process Type';
+            ToolTip = 'Specifies the Planning Process Type. Defines the type of calculation.';
         }
     }
 

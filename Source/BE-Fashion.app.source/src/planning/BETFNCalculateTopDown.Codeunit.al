@@ -108,7 +108,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         //### Umsatzanteile aller Viewzeilen  neu berechnen
         if BETFNPlanningType.Get(PlanDoc_LT."Planning Type") and
-            (BETFNPlanningType."Type of Calculation" = BETFNPlanningType."Type of Calculation"::SalesPlan) then begin
+            (BETFNPlanningType."Planning Process Type" = BETFNPlanningType."Planning Process Type"::SalesPlan) then begin
             PlanView_RT.SetRange(Changed);
             if PlanView_RT.FindSet(true) then
                 repeat

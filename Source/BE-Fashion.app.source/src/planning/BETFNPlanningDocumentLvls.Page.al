@@ -124,9 +124,11 @@ page 5138644 "BET FN Planning Document Lvls"
                     ShortcutKey = 'Ctrl+T';
 
                     trigger OnAction()
+                    var
+                        BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
                     begin
                         CopyLevelsFromPlanningDocument();
-                        Rec.UpdateNoOfRecords(Rec);
+                        BETFNPlanningDocumentMgt.UpdateNoOfRecords(Rec);
                         CurrPage.Update();
                     end;
                 }

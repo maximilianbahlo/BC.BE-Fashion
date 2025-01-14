@@ -1634,110 +1634,16 @@ table 5138642 "BET FN Planning Document"
 
     trigger OnDelete()
     var
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
-        PlanCube_LT: Record "BET FN Planning Value Cube";
-        PlanView_LT: Record "BET FN Planning View";
-        RefCube_LT: Record "BET FN Reference Value Cube";
-        Window_L: Dialog;
-        i_L: Integer;
-        total_L: Integer;
-        DeletePlanningDocumentLbl: Label 'Delete Planning Document %2\@1@@@@@@@@@@@@@@@@@@@@@', Comment = '%2';
+        BETFNPlanningFunctions: Codeunit "BET FN Planning Functions";
     begin
-        total_L := 7;
-        i_L := 1;
-        Window_L.Open(DeletePlanningDocumentLbl, "No.");
-
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", "No.");
-        PlanDocLevel_LT.DeleteAll();
-        Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-        i_L += 1;
-
-        PlanView_LT.Reset();
-        PlanView_LT.SetCurrentKey("Planning Document No.");
-        PlanView_LT.SetRange("Planning Document No.", "No.");
-        PlanView_LT.DeleteAll();
-        Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-        i_L += 1;
-
-        LevelBuffer_LT.Reset();
-        LevelBuffer_LT.SetRange("Planning Document No.", "No.");
-        LevelBuffer_LT.DeleteAll();
-        Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-        i_L += 1;
-
-        PlanCube_LT.Reset();
-        PlanCube_LT.SetCurrentKey("Planning Document No.");
-        PlanCube_LT.SetRange("Planning Document No.", "No.");
-        PlanCube_LT.DeleteAll();
-        Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-        i_L += 1;
-
-        PlanDocDateRef_LT.Reset();
-        PlanDocDateRef_LT.SetRange("Planning Document No.", "No.");
-        PlanDocDateRef_LT.DeleteAll();
-        Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-        i_L += 1;
-
-        RefCube_LT.Reset();
-        RefCube_LT.SetCurrentKey("Planning Document No.");
-        RefCube_LT.SetRange("Planning Document No.", "No.");
-        RefCube_LT.DeleteAll();
-        Window_L.Update(1, Round(i_L / total_L * 9999, 1));
-        i_L += 1;
-
-        PlanningEntry_LT.Reset();
-        PlanningEntry_LT.SetRange("Planning Document No.", "No.");
-        PlanningEntry_LT.DeleteAll();
-
-        Window_L.Close();
+        BETFNPlanningFunctions.DeletePlanDoc(Rec);
     end;
 
     trigger OnInsert()
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNPlanningFunctions: Codeunit "BET FN Planning Functions";
     begin
-        //### Nummer aus Nummernserie vergeben
-        PlanSetup_LT.FindFirst();
-        if PlanSetup_LT."No. Series" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        "No." := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
-        "Use Global Layout" := true;
-        "Layout Template" := PlanSetup_LT."Default Layout Template";
-        "Owner ID" := BETFNHelpersGeneral.ReturnUserId();
-
-        //### Gesamtebene einfügen
-        PlanDocLevel_LT.Init();
-        PlanDocLevel_LT."Planning Document No." := "No.";
-        PlanDocLevel_LT."Planning Document Level Index" := 0;
-        PlanDocLevel_LT."Index Code" := 'GESAMT';
-        PlanDocLevel_LT."Index Description" := 'Gesamt';
-        PlanDocLevel_LT."Index Table No." := 0;
-        PlanDocLevel_LT."Path End" := true;
-        PlanDocLevel_LT."No. of Source-Records" := 0;
-        PlanDocLevel_LT."No. of Records" := 1;
-
-        PlanDocLevel_LT."Activate Date Level" := true;
-        PlanDocLevel_LT."Timestamp Planning Values" := CreateDateTime(WorkDate(), Time());
-        PlanDocLevel_LT."Timestamp Reference Values" := CreateDateTime(WorkDate(), Time());
-        PlanDocLevel_LT.Insert();
-        if not PlanStat_LT.FindFirst() then begin
-            PlanStat_LT.Init();
-            PlanStat_LT.Insert();
-        end;
-
-#pragma warning disable AL0432
-        CopyLayoutFromTemplate(PlanDocLevel_LT, "Layout Template");
-#pragma warning restore AL0432
-
-        "Auto Filter On Level Changing" := PlanSetup_LT."Auto Filter On Level Changing";    //### autom. Filterung bei Ebenenwechsel
+        BETFNPlanningFunctions.InsertPlanDoc(Rec);
     end;
 
     /// <summary>
@@ -1799,6 +1705,7 @@ table 5138642 "BET FN Planning Document"
     /// <param name="PlanDocNo_P">Code[20].</param>
     /// <param name="IndexCode_P">Code[20].</param>
     /// <returns>Return value of type Integer.</returns>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
     procedure GetIndexField(PlanDocNo_P: Code[20]; IndexCode_P: Code[20]): Integer
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1823,73 +1730,12 @@ table 5138642 "BET FN Planning Document"
     end;
 
     /// <summary>
-    /// QuantityAndSalesValueFixed.
-    /// </summary>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.3')]
-    procedure QuantityAndSalesValueFixed(): Boolean
-    begin
-        exit(false);
-    end;
-
-    /// <summary>
-    /// QuantityAndSalesValueCostFixed.
-    /// </summary>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.3')]
-    procedure QuantityAndSalesValueCostFixed(): Boolean
-    begin
-        exit(false);
-    end;
-
-    /// <summary>
-    /// QuantityAndMarginFixed.
-    /// </summary>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.3')]
-    procedure QuantityAndMarginFixed(): Boolean
-    begin
-        exit(false);
-    end;
-
-    /// <summary>
-    /// PricesFixed.
-    /// </summary>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.3')]
-    procedure PricesFixed(): Boolean
-    begin
-        exit(false);
-    end;
-
-    /// <summary>
-    /// ValuesFixed.
-    /// </summary>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.3')]
-    procedure ValuesFixed(): Boolean
-    begin
-        exit(false);
-    end;
-
-    /// <summary>
     /// SetChanged.
     /// </summary>
     procedure SetChanged()
     begin
         "User ID" := BETFNHelpersGeneral.ReturnUserId();
         "Last Alteration" := CurrentDateTime();
-    end;
-
-    /// <summary>
-    /// CopyLayoutFromTemplate.
-    /// </summary>
-    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
-    /// <param name="Layout_P">Code[20].</param>
-    [Obsolete('Pending removal', '22.3')]
-    procedure CopyLayoutFromTemplate(var PlanDocLevel_RT: Record "BET FN Planning Document Level"; Layout_P: Code[20])
-    var
-    begin
     end;
 
     /// <summary>
