@@ -1490,6 +1490,15 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         Item: Record Item;
     begin
+        if not GuiAllowed() then
+            exit;
+
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
+            exit;
+
+        if PurchaseLine."No." <> '' then
+            exit;
+
         if (xPurchaseLine."Vendor Item No." = PurchaseLine."Vendor Item No.") then
             exit;
 
@@ -1498,7 +1507,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
         Item.Reset();
         Item.SetRange("Vendor Item No.", PurchaseLine."Vendor Item No.");
-        if Item.FindFirst() then begin
+        if Item.FindSet() and (Item.Next() = 0) then begin
             PurchaseLine."No." := Item."No.";
             PurchaseLine."BET FN Season Type" := Item."BET FN Season Type";
             PurchaseLine."Vendor Item No." := Item."Vendor Item No.";
