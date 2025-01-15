@@ -265,7 +265,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         case TempBETFNMDEProcess."Scan State" of
             0:
                 begin
+#pragma warning disable AL0432
                     OnProcessInputFreeTakeOnBeforeProcessScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreeTakeOnBeforeProcScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
                     //1. Ziel
@@ -282,7 +285,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     TempBETFNMDEProcess."Scan State" := 1;
                     ClearMDEProcessFieldsAfterBinScan(TempBETFNMDEProcess);
 
+#pragma warning disable AL0432
                     OnProcessInputFreeTakeOnAfterProcessScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreeTakeOnAfterProcScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -290,7 +296,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 end;
             1:
                 begin
+#pragma warning disable AL0432
                     OnProcessInputFreeTakeOnBeforeProcessScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreeTakeOnBeforeProcScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
                     //2. Quelle oder EAN
@@ -307,14 +316,20 @@ codeunit 5407671 "BET FN MDE Post Documents"
                             Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
                     end;
 
+#pragma warning disable AL0432
                     OnProcessInputFreeTakeOnAfterProcessScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreeTakeOnAfterProcScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
                 end;
             2:
                 begin
+#pragma warning disable AL0432
                     OnProcessInputFreeTakeOnBeforeProcessScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreeTakeOnBeforeProcScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -331,7 +346,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                             Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
                     end;
 
+#pragma warning disable AL0432
                     OnProcessInputFreeTakeOnAfterProcessScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreeTakeOnAfterProcScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -466,14 +484,20 @@ codeunit 5407671 "BET FN MDE Post Documents"
             //Quellstellplatz
             0:
                 begin
+#pragma warning disable AL0432
                     OnProcessInputFreePutAwayOnBeforeProcessScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreePutAwayOnBeforeProcScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
                     ProcessSourceBinScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue);
                     TempBETFNMDEProcess."Scan State" := 1;
 
+#pragma warning disable AL0432
                     OnProcessInputFreePutAwayOnAfterProcessScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreePutAwayOnAfterProcScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -482,14 +506,20 @@ codeunit 5407671 "BET FN MDE Post Documents"
             //EAN
             1:
                 begin
+#pragma warning disable AL0432
                     OnProcessInputFreePutAwayOnBeforeProcessScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreePutAwayOnBeforeProcScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
                     ProcessEANScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue);
                     TempBETFNMDEProcess."Scan State" := 2;
 
+#pragma warning disable AL0432
                     OnProcessInputFreePutAwayOnAfterProcessScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreePutAwayOnAfterProcScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -498,7 +528,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
             //Zielstellplatz
             2:
                 begin
+#pragma warning disable AL0432
                     OnProcessInputFreePutAwayOnBeforeProcessScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreePutAwayOnBeforeProcScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -518,7 +551,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                             Error(BETFNMDEGeneralMgt.GetMissingTargetBinErr());
                     end;
 
+#pragma warning disable AL0432
                     OnProcessInputFreePutAwayOnAfterProcessScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+#pragma warning restore AL0432
+                    OnProcessInputFreePutAwayOnAfterProcScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
                 end;
@@ -1730,33 +1766,69 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
     end;
 
+    [Obsolete('35713 - Replaced by OnProcessInputFreeTakeOnBeforeProcScanState0 - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreeTakeOnBeforeProcessScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreeTakeOnBeforeProcScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreeTakeOnAfterProcScanState0 - Parameter var is missing', '25.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreeTakeOnAfterProcessScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreeTakeOnAfterProcScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreeTakeOnBeforeProcScanState1 - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreeTakeOnBeforeProcessScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreeTakeOnBeforeProcScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreeTakeOnAfterProcScanState1 - Parameter var is missing', '25.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreeTakeOnAfterProcessScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreeTakeOnAfterProcScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreeTakeOnBeforeProcScanState2 - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreeTakeOnBeforeProcessScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreeTakeOnBeforeProcScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreeTakeOnAfterProcScanState2 - Parameter var is missing', '25.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreeTakeOnAfterProcessScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreeTakeOnAfterProcScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -1765,33 +1837,69 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
     end;
 
+    [Obsolete('35713 - Replaced by OnProcessInputFreePutAwayOnBeforeProcScanState0 - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreePutAwayOnBeforeProcessScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreePutAwayOnBeforeProcScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreePutAwayOnAfterProcScanState0 - Parameter var is missing', '25.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreePutAwayOnAfterProcessScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreePutAwayOnAfterProcScanState0(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreePutAwayOnBeforeProcScanState1 - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreePutAwayOnBeforeProcessScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreePutAwayOnBeforeProcScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreePutAwayOnAfterProcScanState1 - Parameter var is missing', '25.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreePutAwayOnAfterProcessScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreePutAwayOnAfterProcScanState1(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreePutAwayOnBeforeProcScanState2 - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreePutAwayOnBeforeProcessScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreePutAwayOnBeforeProcScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('35713 - Replaced by OnProcessInputFreePutAwayOnAfterProcScanState2 - Parameter var is missing', '25.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnProcessInputFreePutAwayOnAfterProcessScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputFreePutAwayOnAfterProcScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; var IsHandled: Boolean)
     begin
     end;
 

@@ -103,7 +103,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostWhseFromPackage_L := BETFNPackageLine.PackageLinesExistingForWhseDoc(WarehouseShipmentHeader."No.");
 
         if PostWhseFromPackage_L then begin
+#pragma warning disable AL0432
             OnPreparePostingFNOnBeforeSetQtyToShipFromPackageToWhseShip(WarehouseShipmentLine, Location, IsHandled);
+#pragma warning restore AL0432
+            OnPreparePostingFNOnBeforeSetQtyToShipFromPkgToWhseShip(WarehouseShipmentLine, Location, IsHandled);
             if IsHandled then
                 exit;
 
@@ -774,8 +777,14 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     begin
     end;
 
+    [Obsolete('35713 - Replaced by OnPreparePostingFNOnBeforeSetQtyToShipFromPkgToWhseShip - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnPreparePostingFNOnBeforeSetQtyToShipFromPackageToWhseShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Location: Record Location; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPreparePostingFNOnBeforeSetQtyToShipFromPkgToWhseShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Location: Record Location; var IsHandled: Boolean)
     begin
     end;
 

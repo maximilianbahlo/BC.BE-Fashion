@@ -2047,7 +2047,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
         IsHandled: Boolean;
     begin
+#pragma warning disable AL0432
         OnBeforeSendICSalesOrder(SalesHeader, IsDelete, IsHandled);
+#pragma warning restore AL0432
+        OnBeforeSendICSlsOrder(SalesHeader, IsDelete, IsHandled);
         if IsHandled then
             exit;
 
@@ -3332,8 +3335,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     end;
 
     #region EventPublisher
+    [Obsolete('35713 - Replaced by OnBeforeSendICSlsOrder - Parameter var is missing', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSendICSalesOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSendICSlsOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean; var IsHandled: Boolean)
     begin
     end;
 
