@@ -10,7 +10,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNEmailDocumentSI: Codeunit "BET FN EMail Document SI";
         GotFashionSetup: Boolean;
-        EMailBodyMode: Boolean;
         CancelledByUserErr: Label 'Cancelled by user.';
         FileTypeHtmlTxt: Label 'html', Locked = true;
         TypeIsNotDefinedErr: Label 'Type %1 is not defined.', Comment = '%1: type';

@@ -456,11 +456,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetFilter("No.", '<>%1', WarehouseActivityHeader_PT."No.");
         WarehouseActivityLine_LT.SetRange("BET FN Picking Container No", CurrContainerNo_P);
-        if not WarehouseActivityLine_LT.IsEmpty() then begin
+        if not WarehouseActivityLine_LT.IsEmpty() then
             Error(PickContAlreadyUsedErr, WarehouseActivityLine_LT.FieldCaption("BET FN Picking Container No"), CurrContainerNo_P);
-            exit(true);
-        end;
-
         exit(false);
     end;
 

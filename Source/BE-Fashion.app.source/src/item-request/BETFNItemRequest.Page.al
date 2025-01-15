@@ -295,7 +295,9 @@ page 5232591 "BET FN Item Request"
 
                         BETFNItemRequestMgt.GetLastScanInformation(Rec, Barcode,
                                                   Rec."Item No.",
+#pragma warning disable AA0139
                                                   Rec."Item Description",
+#pragma warning restore AA0139,
                                                   Rec.Size,
                                                   Rec."Size Run",
                                                   Rec.Colour,

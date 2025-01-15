@@ -16,13 +16,13 @@ codeunit 5407799 "BET FN P344NavigateEH"
         NavigateFunctions_LC.FindStockValueEntries(DocumentEntry, DocNoFilter, PostingDateFilter);
     end;
 
-    [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterNavigateShowRecords, '', false, false)]
-    local procedure OnAfterNavigateShowRecords_FN(TableID: Integer; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean)
+    [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterShowRecords, '', false, false)]
+    local procedure OnAfterNavigateShowRecords_FN(var DocumentEntry: Record "Document Entry" temporary; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean)
     var
         NavigateFunctions_LC: Codeunit "BET FN Navigate Functions";
     begin
         // [cronus-object-functions] Show posted logistic correction entries, stock value entries.
-        NavigateFunctions_LC.ShowFNRecords(TableID, DocNoFilter, PostingDateFilter, ItemTrackingSearch);
+        NavigateFunctions_LC.ShowFNRecords(DocumentEntry."Table ID", DocNoFilter, PostingDateFilter, ItemTrackingSearch);
     end;
 }
 

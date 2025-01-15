@@ -489,7 +489,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         DimMgt_LC: Codeunit DimensionManagement;
     begin
         TransferLine_PT."BET FN Transit Dim Set ID" :=
-          DimMgt_LC.EditDimensionSet(TransferLine_PT."BET FN Transit Dim Set ID", StrSubstNo('%1 %2 %3', TransferLine_PT.TableCaption(), TransferLine_PT."Document No.", TransferLine_PT."Line No."));
+          DimMgt_LC.EditDimensionSet(TransferLine_PT."BET FN Transit Dim Set ID", CopyStr(StrSubstNo('%1 %2 %3', TransferLine_PT.TableCaption(), TransferLine_PT."Document No.", TransferLine_PT."Line No."), 1, 250));
         VerifyItemLineDim_FN(TransferLine_PT, xTransferLine_PT);
         DimMgt_LC.UpdateGlobalDimFromDimSetID(TransferLine_PT."BET FN Transit Dim Set ID", TransferLine_PT."BET FN Transit Shc Dim 1 Code", TransferLine_PT."BET FN Transit Shc Dim 2 Code");
     end;

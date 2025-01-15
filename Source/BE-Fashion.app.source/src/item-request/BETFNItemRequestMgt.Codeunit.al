@@ -242,7 +242,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 begin
                     EAN.Get(EANCode);
                     LastScanItemNo := EAN."Item No.";
-                    LastScanItemDescription := EAN.Description;
+                    LastScanItemDescription := CopyStr(EAN.Description, 1, MaxStrLen(LastScanItemDescription));
                     LastScanSizeRun := EAN."Size Run";
                     LastScanSize := EAN.Size;
                     LastScanColour := EAN."Colour Code";
@@ -253,7 +253,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 begin
                     BETFNIdentCard.Get(EANCode);
                     LastScanItemNo := BETFNIdentCard."Item No.";
-                    LastScanItemDescription := BETFNIdentCard.Description;
+                    LastScanItemDescription := CopyStr(BETFNIdentCard.Description, 1, MaxStrLen(LastScanItemDescription));
                     LastScanSize := BETFNIdentCard.Size;
                     LastScanColour := BETFNIdentCard.Colour;
                     LastEAN := BETFNIdentCard."No.";

@@ -397,11 +397,11 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         CancelNotImplementedErr: Label 'Cancel not implemented yet. Use "MDE Free Take" or "MDE Free Putaway" instead.';
     begin
         Error(CancelNotImplementedErr);
-        TempBETFNMDEProcess."Is Cancel" := not TempBETFNMDEProcess."Is Cancel";
-        BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
-        FillLines();
-        ClearPutBox();
-        UpdateXpansionControls();
+        // TempBETFNMDEProcess."Is Cancel" := not TempBETFNMDEProcess."Is Cancel";
+        // BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
+        // FillLines();
+        // ClearPutBox();
+        // UpdateXpansionControls();
     end;
 
     local procedure ClearPutBox()

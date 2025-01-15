@@ -58,7 +58,9 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                         Rec.Modify(true);
                         Barcode_L := CopyStr(Barcode_G, 1, MaxStrLen(Barcode_L));
 
+#pragma warning disable AA0139
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
+#pragma warning restore AA0139
 
                         SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
                                                   LastScanItemNo_G,

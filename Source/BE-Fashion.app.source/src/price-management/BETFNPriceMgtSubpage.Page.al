@@ -252,7 +252,6 @@ page 5079253 "BET FN Price Mgt Subpage"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        UseColour: Boolean;
 
     local procedure ValueOnAfterValidate()
     begin

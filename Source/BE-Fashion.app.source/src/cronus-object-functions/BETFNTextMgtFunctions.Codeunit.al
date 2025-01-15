@@ -13,7 +13,9 @@ codeunit 5079428 "BET FN Text Mgt Functions"
         Item_LT: Record Item;
         FilterTokens_LC: Codeunit "Filter Tokens";
     begin
+#pragma warning disable AA0139
         FilterTokens_LC.MakeDateFilter(DateFilterText_P);
+#pragma warning restore AA0139
         Item_LT.SetFilter("Date Filter", DateFilterText_P);
         DateFilterText_P := CopyStr(Item_LT.GetFilter("Date Filter"), 1, MaxStrLen(DateFilterText_P));
     end;

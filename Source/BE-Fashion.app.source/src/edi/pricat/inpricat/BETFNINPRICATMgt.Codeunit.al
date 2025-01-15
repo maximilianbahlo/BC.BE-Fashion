@@ -265,25 +265,25 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        HideDialog: Boolean;
+        HideDialog_L: Boolean;
         CheckTxt: Label 'Check: ';
     begin
         //Stapelverarbeitung für mehrere PRICAT-Köpfe
 
         if INPRICATHeader_PT.FindSet(true) then begin
-            if not HideDialog then
+            if not HideDialog_L then
                 BETFNDialogMgt.OpenDialog(INPRICATHeader_PT.Count(), CheckTxt);
 
-            HideDialog := HideDialog;
+            HideDialog_L := HideDialog_L;
             repeat
-                if not HideDialog then
+                if not HideDialog_L then
                     BETFNDialogMgt.UpdateDialog(0);
                 this.SetHideDialog(true);
 
                 BETFNINPRICATHeader.Get(INPRICATHeader_PT."No.");
                 this.CheckINPRICAT(BETFNINPRICATHeader);
 
-                this.SetHideDialog(HideDialog);
+                this.SetHideDialog(HideDialog_L);
             until INPRICATHeader_PT.Next() = 0;
             BETFNDialogMgt.CloseDialog();
         end;

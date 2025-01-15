@@ -86,7 +86,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
             EAN_LT.Get(EAN_P);
 
         LastScanItemNo_P := EAN_LT."Item No.";
-        LastScanItemDescription_P := EAN_LT.Description;
+        LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
         LastScanSize_P := EAN_LT.Size;
         LastScanColour_P := EAN_LT."Colour Code";
         LastEAN_P := EAN_LT.Code;

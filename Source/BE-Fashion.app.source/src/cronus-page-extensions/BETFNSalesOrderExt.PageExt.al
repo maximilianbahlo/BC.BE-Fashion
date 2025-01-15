@@ -686,7 +686,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Image = View;
                     RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(36),
-                                  "Source Subtype" = field("Document Type"),
+#pragma warning disable AL0603
+                    "Source Subtype" = field("Document Type"),
+#pragma warning restore AL0603,
                                   "Source No." = field("No."),
                                   "EDI Document Type" = const("OUT ORDRSP");
                 }

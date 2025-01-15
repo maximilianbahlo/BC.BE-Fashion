@@ -20,9 +20,9 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
         // Umlagerung innerhalb eines Lagerorts
         if (not PostItemJnlLine_L) and not (IsNotInternalWhseMovementBETFN(Rec)) then begin
-            Error('Internal whse posting via item jnl line is depreciated.');
-            PostOnlyInternalWarehouse_FN(Rec, 0);
-            PostOnlyInternalWarehouse_FN(Rec, 1);
+            Error('Internal whse posting via item jnl line is deprecated.');
+            //PostOnlyInternalWarehouse_FN(Rec, 0);
+            //PostOnlyInternalWarehouse_FN(Rec, 1);
         end;
 
         // Warehouse Journal Lines erstellen und buffern/buchen

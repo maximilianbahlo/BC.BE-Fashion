@@ -1021,8 +1021,8 @@ page 5138690 "BET FN Model Status Matrix"
         MATRIX_CellData: array[32] of Option;
         MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
         Status_G: Option "Not used",Open,Finished,Delayed,Canceled;
-        MATRIX_CaptionRange: Text[100];
-        MATRIX_PKFirstRecInCurrSet: Text[100];
+        MATRIX_CaptionRange: Text[1024];
+        MATRIX_PKFirstRecInCurrSet: Text[1024];
         MATRIX_ColumnCaption: array[32] of Text[250];
 
     /// <summary>

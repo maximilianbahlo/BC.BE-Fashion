@@ -44,7 +44,7 @@ page 5232687 "BET FN Item View Matrix"
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         if Page.RunModal(0, CompanyGlobal) = Action::LookupOK then begin
-                            BETFNInSeasonCtrlgMtxGlobal.Setrange("Company Filter", CompanyGlobal.Name);
+                            BETFNInSeasonCtrlgMtxGlobal.SetRange("Company Filter", CompanyGlobal.Name);
                             GOnAfterValidate(VarTypeGlobal::Company);
                         end;
                     end;

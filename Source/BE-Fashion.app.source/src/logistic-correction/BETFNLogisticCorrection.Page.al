@@ -105,7 +105,9 @@ page 5407658 "BET FN Logistic Correction"
                             Rec,
                             Barcode_L,
                             LastScanItemNo_G,
+#pragma warning disable AA0139
                             LastScanItemDescription_G,
+#pragma warning restore AA0139
                             LastScanSize_G,
                             LastScanColour_G,
                             LastScanColourText_G,
