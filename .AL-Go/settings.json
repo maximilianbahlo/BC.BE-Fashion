@@ -19,6 +19,6 @@
     "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
   "rulesetFile": "Source\\BE-Fashion.app.source\\rulesets\\LinterCop.ruleset.json",
-  "repoVersion": "25.2",
-  "artifact": "bcartifacts/sandbox/25.2/de/latest"
+  "repoVersion": "latest",
+  "artifact": "//*//latest"
 }
