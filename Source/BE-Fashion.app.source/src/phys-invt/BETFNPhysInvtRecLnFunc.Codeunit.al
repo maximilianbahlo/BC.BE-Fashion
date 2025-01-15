@@ -107,13 +107,17 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     procedure OnAfterValidateVariantCode_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
         if PhysInvtRecordLine_PT."BET FN Identification Nos Type" <> PhysInvtRecordLine_PT."BET FN Identification Nos Type"::Default then begin
             if PhysInvtRecordLine_PT."Variant Code" <> '' then begin
                 ItemVariant_LT.Get(PhysInvtRecordLine_PT."Item No.", PhysInvtRecordLine_PT."Variant Code");
-                PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
-                PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-                PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+                OnBeforeValidateFashionAttributes(PhysInvtRecordLine_PT, ItemVariant_LT, IsHandled);
+                if not IsHandled then begin
+                    PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
+                    PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+                    PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+                end;
             end;
             GetEAN_FN(PhysInvtRecordLine_PT);
         end
@@ -126,6 +130,11 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetEANValues(var PhysInvRecLine: Record "Phys. Invt. Record Line"; EAN_LT: Record "BET FN EAN")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateFashionAttributes(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; ItemVariant_LT: Record "Item Variant"; var IsHandled: Boolean)
     begin
     end;
 }

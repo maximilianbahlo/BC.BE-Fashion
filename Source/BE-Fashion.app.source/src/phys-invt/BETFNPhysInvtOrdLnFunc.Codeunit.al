@@ -219,9 +219,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         ItemVariant: Record "Item Variant";
         IsHandled: Boolean;
     begin
-        OnBeforeVerifyFashionAttributes(PhysInvtOrderLine, IsHandled);
-        if IsHandled then
-            exit;
         // Get() Size Run, Size, Colour, Item Variant for given attributes
         if PhysInvtOrderLine."Item No." = '' then
             exit;
@@ -234,10 +231,13 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                     PhysInvtOrderLine."BET FN Colour" := '';
                 end
                 else begin
-                    ItemVariant.Get(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code");
-                    PhysInvtOrderLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
-                    PhysInvtOrderLine."BET FN Size" := ItemVariant."BET FN Size";
-                    PhysInvtOrderLine."BET FN Colour" := ItemVariant."BET FN Colour";
+                    OnBeforeVerifyFashionAttributes(PhysInvtOrderLine, IsHandled);
+                    if not IsHandled then begin
+                        ItemVariant.Get(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code");
+                        PhysInvtOrderLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
+                        PhysInvtOrderLine."BET FN Size" := ItemVariant."BET FN Size";
+                        PhysInvtOrderLine."BET FN Colour" := ItemVariant."BET FN Colour";
+                    end;
                 end;
             (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size Run")) or
             (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size")) or
