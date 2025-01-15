@@ -221,6 +221,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     var
         Location: Record Location;
         TempSalesPlanningLine: Record "Sales Planning Line" temporary;
+        TrackingSpecification: Record "Tracking Specification";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         LeadTimeMgt: Codeunit "Lead-Time Management";
         SalesLineReserve: Codeunit "Sales Line-Reserve";
@@ -295,9 +296,21 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
                 if SalesLine."Document Type" = SalesLine."Document Type"::Order then begin // Not simulated
                     ProdOrderLine.CalcFields("Reserved Quantity", "Reserved Qty. (Base)");
-                    SalesLineReserve.BindToProdOrder(SalesLine, ProdOrderLine,
-                      ProdOrderLine."Remaining Quantity" - ProdOrderLine."Reserved Quantity",
-                      ProdOrderLine."Remaining Qty. (Base)" - ProdOrderLine."Reserved Qty. (Base)");
+                    TrackingSpecification.InitTrackingSpecification(Database::"Prod. Order Line",
+                                                                    ProdOrderLine.Status.AsInteger(),
+                                                                    ProdOrderLine."Prod. Order No.",
+                                                                    '',
+                                                                    ProdOrderLine."Line No.",
+                                                                    0,
+                                                                    ProdOrderLine."Variant Code",
+                                                                    ProdOrderLine."Location Code",
+                                                                    ProdOrderLine."Qty. per Unit of Measure");
+                    SalesLineReserve.BindToTracking(SalesLine,
+                                                    TrackingSpecification,
+                                                    ProdOrderLine.Description,
+                                                    ProdOrderLine."Ending Date",
+                                                    ProdOrderLine."Remaining Quantity" - ProdOrderLine."Reserved Quantity",
+                                                    ProdOrderLine."Remaining Qty. (Base)" - ProdOrderLine."Reserved Qty. (Base)");
                 end;
                 CopyDimFromSalesLine(SalesLine, ProdOrderLine);
                 OnCopyFromSalesOrderOnBeforeProdOrderLineModify(ProdOrderLine, SalesLine, TempSalesPlanningLine, NextProdOrderLineNo);
@@ -576,6 +589,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     var
         ProdOrderComp3: Record "Prod. Order Component";
         ProdOrderLine3: Record "Prod. Order Line";
+        TrackingSpecification: Record "Tracking Specification";
         ProdOrderCompReserve: Codeunit "Prod. Order Comp.-Reserve";
         IsHandled: Boolean;
     begin
@@ -591,9 +605,21 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                          ProdOrderComp3.Status, ProdOrderComp3."Prod. Order No.", ProdOrderComp3."Supplied-by Line No.")
                     then begin
                         ProdOrderComp3.CalcFields("Reserved Quantity", "Reserved Qty. (Base)");
-                        ProdOrderCompReserve.BindToProdOrder(ProdOrderComp3, ProdOrderLine3,
-                          ProdOrderComp3."Remaining Quantity" - ProdOrderComp3."Reserved Quantity",
-                          ProdOrderComp3."Remaining Qty. (Base)" - ProdOrderComp3."Reserved Qty. (Base)");
+                        TrackingSpecification.InitTrackingSpecification(Database::"Prod. Order Line",
+                                                                    ProdOrderLine3.Status.AsInteger(),
+                                                                    ProdOrderLine3."Prod. Order No.",
+                                                                    '',
+                                                                    ProdOrderLine3."Line No.",
+                                                                    0,
+                                                                    ProdOrderLine3."Variant Code",
+                                                                    ProdOrderLine3."Location Code",
+                                                                    ProdOrderLine3."Qty. per Unit of Measure");
+                        ProdOrderCompReserve.BindToTracking(ProdOrderComp3,
+                                                        TrackingSpecification,
+                                                        ProdOrderLine3.Description,
+                                                        ProdOrderLine3."Ending Date",
+                                                        ProdOrderComp3."Remaining Quantity" - ProdOrderComp3."Reserved Quantity",
+                                                        ProdOrderComp3."Remaining Qty. (Base)" - ProdOrderComp3."Reserved Qty. (Base)");
                     end;
                 OnAfterReserveMultiLevelStructureComp(ProdOrderLine3, ProdOrderComp3);
             until ProdOrderComp3.Next(-1) = 0;
