@@ -3884,7 +3884,7 @@ table 5079292 "BET FN Distribution Line Sale"
         LotLineSizeRun_LT.SetRecFilter();
         RecRef_LTR.GetTable(LotLineSizeRun_LT);
         if RecRef_LTR.Find('-') then
-            for i_L := 1 to 20 do begin
+            for i_L := 1 to 30 do begin
                 FieldRef_L := RecRef_LTR.Field(i_L + 29);
                 SizeFromLotLine_L[i_L] := FieldRef_L.Value();
             end;
@@ -3898,7 +3898,7 @@ table 5079292 "BET FN Distribution Line Sale"
         DistribLine_LT.SetRecFilter();
         RecRef_LTR.GetTable(DistribLine_LT);
         if RecRef_LTR.Find('-') then
-            for i_L := 1 to 20 do begin
+            for i_L := 1 to 30 do begin
                 FieldRef_L := RecRef_LTR.Field(i_L + 199);
                 SizeFromDistribLine_L[i_L] := FieldRef_L.Value();
             end;
@@ -3917,21 +3917,21 @@ table 5079292 "BET FN Distribution Line Sale"
         RecRef2_LTR.GetTable(DistribLine1_LT);
 
         if RecRef1_LTR.Find('-') and RecRef2_LTR.Find('-') then
-            for i_L := 1 to 20 do begin
+            for i_L := 1 to 30 do begin
                 FieldRef1_L := RecRef1_LTR.Field(i_L + 29);
                 Tmp_L := FieldRef1_L.Value();
                 if not Evaluate(Tmp1_L, Tmp_L) then
                     Tmp1_L := 0;
                 Tmp1_L := Tmp1_L * DistributionLine_PT."Lot Quantity";
 
-                for j_L := 1 to 20 do
+                for j_L := 1 to 30 do
                     if SizeFromLotLine_L[i_L] = SizeFromDistribLine_L[j_L] then begin
                         FieldRef2_L := RecRef2_LTR.Field(j_L + 199);
                         if Tmp1_L <> 0 then
                             FieldRef2_L.Validate(Format(Tmp1_L))
                         else
                             FieldRef2_L.Validate('');
-                        j_L := 20;
+                        j_L := 30;
                     end;
             end;
 

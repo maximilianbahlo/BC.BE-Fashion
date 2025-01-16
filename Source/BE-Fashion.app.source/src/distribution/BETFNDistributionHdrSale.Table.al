@@ -924,7 +924,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             repeat
                 TempSize_GT := SizeAss_LT;
                 TempSize_GT.Insert();
-                if i_L < 30 then
+                if i_L <= 30 then
                     SizeCode_G[i_L] := SizeAss_LT.Size;
                 i_L += 1;
             until SizeAss_LT.Next() = 0;
