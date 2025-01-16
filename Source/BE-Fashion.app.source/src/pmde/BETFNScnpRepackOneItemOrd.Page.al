@@ -85,8 +85,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             grid(Container)
             {
                 Caption = 'Container';
+#pragma warning disable AW0009
                 field("PickingCarriageLine_GT.Picture"; PickingCarriageLine_GT.Picture)
                 {
+#pragma warning restore AW0009
                     Caption = 'Containter Colour';
                     Editable = false;
                     ToolTip = 'Specifies current container colour.';

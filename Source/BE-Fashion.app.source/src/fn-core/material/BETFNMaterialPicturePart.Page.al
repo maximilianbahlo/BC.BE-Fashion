@@ -18,7 +18,10 @@ page 5079232 "BET FN Material Picture Part"
     {
         area(Content)
         {
+
+#pragma warning disable AW0009
             field(Picture; TempTenantMedia_GTT.Content)
+#pragma warning restore AW0009
             {
                 ToolTip = 'Specifies the Picture.';
             }

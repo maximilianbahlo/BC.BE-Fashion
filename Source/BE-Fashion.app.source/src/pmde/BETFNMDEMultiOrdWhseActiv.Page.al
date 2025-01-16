@@ -78,7 +78,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Caption = 'Item Description';
                 Editable = false;
             }
+#pragma warning disable AW0009
             field(ColourContainerNo; TempBETFNMDEProcess."Next Container Pic. For Pick")
+#pragma warning restore AW0009
             {
                 Caption = 'Colour Container No.';
                 Editable = false;

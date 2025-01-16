@@ -144,4 +144,3 @@ table 5407683 "BET FN Picking Carriage Line"
         ColorFunctions_GC.CreateColourImage(Rec."RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", PictureOutStream);
     end;
 }
-

@@ -28,8 +28,10 @@ page 5407702 "BET FN MDE Packages"
                 {
                     ToolTip = 'Specifies the Quantity in Package.';
                 }
+#pragma warning disable AW0009
                 field("Picking Container Picture"; Rec."Picking Container Picture")
                 {
+#pragma warning restore AW0009
                     Editable = false;
                 }
             }

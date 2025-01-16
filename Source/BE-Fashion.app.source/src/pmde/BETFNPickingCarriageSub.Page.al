@@ -33,8 +33,10 @@ page 5407700 "BET FN Picking Carriage Sub"
                 {
                     ApplicationArea = All;
                 }
+#pragma warning disable AW0009
                 field(Picture; Rec.Picture)
                 {
+#pragma warning restore AW0009
                     ApplicationArea = All;
                 }
                 field("RGB Value"; Rec."RGB Value")

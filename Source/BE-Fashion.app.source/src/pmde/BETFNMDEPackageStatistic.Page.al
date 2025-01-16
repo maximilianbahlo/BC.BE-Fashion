@@ -30,8 +30,10 @@ page 5407694 "BET FN MDE Package Statistic"
                     Editable = false;
                     ToolTip = 'Specifies the Packagenumber.';
                 }
+#pragma warning disable AW0009
                 field(PictureForContainer; PackageHeader_GT."Picking Container Picture")
                 {
+#pragma warning restore AW0009
                     Caption = 'Picture';
                     Editable = false;
                     ToolTip = 'Specifies the picture for container. Only for Multi Orders or One Item Orders.';

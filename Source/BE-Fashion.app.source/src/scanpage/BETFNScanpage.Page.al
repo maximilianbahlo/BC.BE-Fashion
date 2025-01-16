@@ -76,7 +76,9 @@ page 5407507 "BET FN Scanpage"
                 group(Control5079202)
                 {
                     ShowCaption = false;
+#pragma warning disable AW0009
                     field(Picture; Rec.Picture)
+#pragma warning restore AW0009
                     {
                         ToolTip = 'Specifies the Picture.';
                         Editable = false;

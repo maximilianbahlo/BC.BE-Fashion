@@ -78,8 +78,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 Caption = 'Item Description';
                 Editable = false;
             }
+#pragma warning disable AW0009
             field(ColourContainerNo; TempMDEProcess_GTT."Next Container Pic. For Pick")
             {
+#pragma warning restore AW0009
                 Caption = 'Colour Container No.';
                 Editable = false;
             }
