@@ -34,7 +34,6 @@ page 5138655 "BET FN Scenario Dimension"
                 }
                 field(Lines; Rec.Lines)
                 {
-                    DrillDown = false;
                     Editable = false;
                 }
             }
