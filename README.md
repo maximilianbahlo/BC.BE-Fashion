@@ -1,4 +1,8 @@
 # BE-terna Fashion
+[![CI/CD](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/CICD.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/CICD.yaml)
+[![Publish To Environment](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment.yaml)
+[![Test Next Major](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/NextMajor.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/NextMajor.yaml)
+[![Test Next Minor](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/NextMinor.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/NextMinor.yaml)
 
 ## Project Overview
 BE-terna Fashion providing solutions for the fashion industry using Business Central (BC). The primary language is AL.
@@ -12,6 +16,7 @@ BE-terna Fashion providing solutions for the fashion industry using Business Cen
 - [Wiki](https://dev.azure.com/BE-terna-Development/BC%20DACH/_wiki/wikis/BC.OneBC.wiki/6518/BC-Overview)
     - [How to Contribute](https://dev.azure.com/BE-terna-Development/BC%20DACH/_wiki/wikis/BC.OneBC.wiki/7510/Workflow-Contribute-Code-to-one-product-app)
     - [Commit Message Guidelines](https://github.com/BE-terna-OneBC/BC.BE-Fashion/blob/22ba0ff35973978a767ac19f77d9c325fa475773/.github/copilot/CopilotCommitMessageInstructions.yml)
+ 
 ## Testing
 - [BE-Fashion Cloud Environemnt](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/BE-Fashion)
 - [QA](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/BE-Fashion-QA)
