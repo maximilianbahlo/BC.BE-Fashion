@@ -60,6 +60,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// </summary>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     procedure InitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     var
         BrandsAssi_LT: Record "BET FN Brands Assigned";
@@ -101,7 +102,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 PurchaseLine_PT."BET FN Season Type" := Season_LT."Season Type";
         end;
 
+#pragma warning disable AL0432
         OnAfterInitRecord_FN(PurchaseLine_PT, PurchHeader_PT);
+#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -872,20 +875,32 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// </summary>
     /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
-    procedure InitHeaderDefaults_FN(var PurchLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
+    procedure InitHeaderDefaults_FN(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
+        BETFNSeason: Record "BET FN Season";
     begin
-        // Copy fields from header to line and perform fn checks
-        PurchLine_PT."BET FN Purchaser Code" := PurchHeader_PT."Purchaser Code";
-        PurchLine_PT."BET FN Due Date" := PurchHeader_PT."Due Date";
-        PurchLine_PT."BET FN Season" := PurchHeader_PT."BET FN Order Season";
-        PurchLine_PT."BET FN Order Season" := PurchHeader_PT."BET FN Order Season";
-        PurchLine_PT."BET FN Campaign No" := PurchHeader_PT."Campaign No.";
-        PurchLine_PT."BET FN Order Type Variable" := PurchHeader_PT."BET FN Order Type Variable";
-        PurchLine_PT."BET FN Agent No" := PurchHeader_PT."BET FN Agent No";
-        PurchLine_PT."BET FN Status" := PurchHeader_PT.Status;
-        PurchLine_PT."BET FN Component Providing D" := PurchHeader_PT."BET FN Component Providing D";
+        PurchaseLine."BET FN Purchaser Code" := PurchaseHeader."Purchaser Code";
+        PurchaseLine."BET FN Due Date" := PurchaseHeader."Due Date";
+        PurchaseLine."BET FN Season" := PurchaseHeader."BET FN Order Season";
+        PurchaseLine."BET FN Order Season" := PurchaseHeader."BET FN Order Season";
+        PurchaseLine."BET FN Campaign No" := PurchaseHeader."Campaign No.";
+        PurchaseLine."BET FN Order Type Variable" := PurchaseHeader."BET FN Order Type Variable";
+        PurchaseLine."BET FN Agent No" := PurchaseHeader."BET FN Agent No";
+        PurchaseLine."BET FN Status" := PurchaseHeader.Status;
+        PurchaseLine."BET FN Component Providing D" := PurchaseHeader."BET FN Component Providing D";
 
-        OnAfterInitHeaderDefaults_FN(PurchLine_PT, PurchHeader_PT);
+        PurchaseLine."BET FN Purchase Type" := PurchaseHeader."BET FN Purchase Type";
+        if PurchaseLine.Type = PurchaseLine.Type::Item then begin
+            BETFNBrandsAssigned.Reset();
+            BETFNBrandsAssigned.SetRange("Vendor No.", PurchaseLine."Buy-from Vendor No.");
+            if BETFNBrandsAssigned.Find('-') and (BETFNBrandsAssigned.Next() = 0) then
+                PurchaseLine."BET FN Brand" := BETFNBrandsAssigned."Brand Code";
+            if BETFNSeason.Get(PurchaseHeader."BET FN Order Season") then
+                PurchaseLine."BET FN Season Type" := BETFNSeason."Season Type";
+        end;
+
+        OnAfterInitHeaderDefaults_FN(PurchaseLine, PurchaseHeader);
     end;
 
     /// <summary>
@@ -1489,6 +1504,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     internal procedure OnAfterValidateVendorItemNo(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
     var
         Item: Record Item;
+        PurchaseHeader: Record "Purchase Header";
     begin
         if not GuiAllowed() then
             exit;
@@ -1504,6 +1520,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
         if (PurchaseLine."Vendor Item No." = '') then
             exit;
+
+        PurchaseHeader := PurchaseLine.GetPurchHeader();
+        PurchaseLine.InitHeaderDefaults(PurchaseHeader, PurchaseLine);
 
         Item.Reset();
         Item.SetRange("Vendor Item No.", PurchaseLine."Vendor Item No.");
@@ -1540,9 +1559,21 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 Item.TestField("BET FN Purchase Type", PurchaseLine."BET FN Purchase Type");
                 PurchaseLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
             end;
-        end
+        end;
     end;
 
+    procedure CheckShouldErrorForFindDescription(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var ShouldErrorForFindDescription: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if not BETFNFashionSetup.Get() then
+            exit;
+
+        if BETFNFashionSetup."Create Item f. Vendor Item No." and (PurchaseLine."No." = '') then
+            ShouldErrorForFindDescription := false;
+    end;
+
+    [Obsolete('#34214 Pending removal - Combined InitRecord_FN + InitHeaderDefaults_FN')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin

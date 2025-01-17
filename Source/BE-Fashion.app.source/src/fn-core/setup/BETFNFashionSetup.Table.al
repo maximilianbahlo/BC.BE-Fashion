@@ -1290,6 +1290,12 @@ table 5079200 "BET FN Fashion Setup"
         }
         #endregion
 
+        field(151; "Create Item f. Vendor Item No."; Boolean)
+        {
+            Caption = 'Create Item from Vendor Item No.';
+            ToolTip = 'If set, you can create a new item from the purchase line after specifying the Vendor Item No. ';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

@@ -4,38 +4,6 @@
 /// </summary>
 tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 {
-    // 
-    // Fashion [edi],[intercompany],KBS,[consignment],[commission],TB
-    // 
-    //                                       5079396      Vendor colour Description    Kred. Farbe Beschreibung      Text
-    //                    - Feld 5079215 "Colour" -> ValidateTableRelation=No, TestTableRelation=No
-    //                    - Feld 5079395 "Vendor Colour" -> ValidateTableRelation=No, TestTableRelation=No
-    //                   #745 "Amount (LCY)" leeren bei Menge 0
-    //                                    "Document No.,Type,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %,Lot Code"
-    //                        ergänzt
-    //                      - Berechnung Artikelpreise auch wenn Nr. noch nicht vorhanden - Anlegen von Artikeln auf Bestellzeile
-    //                      - div. Anpassungen Kreditorenfarben
-    //                                           - nicht verwendete FN-Funktionen gelöscht:
-    //                                                     - CheckChangeOK_FN
-    //                                                     - RoundedPrice_FN
-    //                                                     - UpdateDirectOrders_FN
-    //                                                     - GetAttachedItemLine_FN
-    //                                                     - SetSkipIdentNoCorrection_FN
-    //                                                     - SetChgIdentNoAnyway_FN
-    //                                                     - GetUnitCostSK_FN
-    //                                                     - UpdateDirectOrderNot_FN
-    //                                           - nicht verwendete FN-Funktionen gelöscht:
-    //                                                     - SetIsCalledByICUpdate_FN
-    //                                                     - StopCreateVariants_FN
-    //                                                     - NonPriceActualization_FN
-    //                                                     - WareHouseAllowOvership_FN
-    //                                           - nicht verwendete FN-Funktionen gelöscht:
-    //                                                     - WareHouseAllowChangeQty_FN
-    //                                                     - SetCallFromWhsReceipt_FN
-    //                                                     - SetNoCommCreation_FN
-    //                                                     - DontOpenItemChargePage_FN
-    //                                                     - SetCalledFromDelete_FN
-
     fields
     {
         field(5079202; "BET FN Amount LCY"; Decimal)
@@ -54,19 +22,17 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Ident Numbers Type.';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                ItemCat_LT: Record "Item Category";
+                Item: Record Item;
+                ItemCategory: Record "Item Category";
             begin
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
-                        // GetItem();
-                        // TestField("Ident Numbers Type",Item."Ident Numbers Type");
-                        GetItem_BETFN(Item_LT, "No.");
-                        TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+                        GetItem_BETFN(Item, "No.");
+                        TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
                     end else
                         if "Item Category Code" <> '' then begin
-                            ItemCat_LT.Get("Item Category Code");
-                            TestField("BET FN Identification Nos Type", ItemCat_LT."BET FN Def Ident No Type");
+                            ItemCategory.Get("Item Category Code");
+                            TestField("BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
                         end;
             end;
         }
@@ -79,10 +45,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
-                PurchaseHeader_LT: Record "Purchase Header";
+                PurchaseHeader: Record "Purchase Header";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-                xVarCode_L: Code[10];
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                xVarCode: Code[10];
             begin
                 if (xRec."BET FN Size Run" <> "BET FN Size Run") and ("BET FN Size Run" <> '') then
                     TestField("BET FN Size", '');
@@ -91,12 +57,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN Size Run"));
 
                 // Set size run, size and colour or variant code
-                xVarCode_L := "Variant Code";
-                GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
-                PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo("BET FN Size Run"));
+                xVarCode := "Variant Code";
+                GetPurchHeader_BETFN(PurchaseHeader, Rec);
+                BETFNPurchaseLineFunctions.VerifyFashionAttributes_FN(Rec, PurchaseHeader, FieldNo("BET FN Size Run"));
 
                 // run price calculation
-                if xVarCode_L <> "Variant Code" then
+                if xVarCode <> "Variant Code" then
                     UpdateDirectUnitCost(FieldNo("BET FN Size Run"));
             end;
         }
@@ -108,48 +74,48 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Size.';
             trigger OnLookup()
             var
-                SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                ItemVariant_LT: Record "Item Variant";
-                Vendor_LT: Record Vendor;
+                BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+                ItemVariant: Record "Item Variant";
+                Vendor: Record Vendor;
             begin
-                Vendor_LT.Get("Buy-from Vendor No.");
-                if Vendor_LT."BET FN Purch Only Allowd Vrnts" then begin
-                    ItemVariant_LT.Reset();
-                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-                    ItemVariant_LT.SetRange("Item No.", "No.");
-                    ItemVariant_LT.SetRange("BET FN Size Run", "BET FN Size Run");
-                    ItemVariant_LT.SetRange("BET FN Colour", "BET FN Colour");
+                Vendor.Get("Buy-from Vendor No.");
+                if Vendor."BET FN Purch Only Allowd Vrnts" then begin
+                    ItemVariant.Reset();
+                    ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                    ItemVariant.SetRange("Item No.", "No.");
+                    ItemVariant.SetRange("BET FN Size Run", "BET FN Size Run");
+                    ItemVariant.SetRange("BET FN Colour", "BET FN Colour");
 
                     if Type = Type::Item then
-                        if Page.RunModal(Page::"Item Variants", ItemVariant_LT) = Action::LookupOK then
-                            Validate("BET FN Size", ItemVariant_LT."BET FN Size");
+                        if Page.RunModal(Page::"Item Variants", ItemVariant) = Action::LookupOK then
+                            Validate("BET FN Size", ItemVariant."BET FN Size");
                 end else
                     if "BET FN Size Run" <> '' then begin
-                        SizesAssigned_LT.Reset();
-                        SizesAssigned_LT.SetRange("Size Run", "BET FN Size Run");
+                        BETFNSizesAssigned.Reset();
+                        BETFNSizesAssigned.SetRange("Size Run", "BET FN Size Run");
 
-                        if Page.RunModal(Page::"BET FN Sizes Assigned", SizesAssigned_LT) = Action::LookupOK then
-                            Validate("BET FN Size", SizesAssigned_LT.Size);
+                        if Page.RunModal(Page::"BET FN Sizes Assigned", BETFNSizesAssigned) = Action::LookupOK then
+                            Validate("BET FN Size", BETFNSizesAssigned.Size);
                     end;
             end;
 
             trigger OnValidate()
             var
-                PurchaseHeader_LT: Record "Purchase Header";
+                PurchaseHeader: Record "Purchase Header";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-                xVarCode_L: Code[10];
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                xVarCode: Code[10];
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN Size"));
 
                 // Set size run, size and colour or variant code
-                GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
-                xVarCode_L := "Variant Code";
-                PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo("BET FN Size"));
+                GetPurchHeader_BETFN(PurchaseHeader, Rec);
+                xVarCode := "Variant Code";
+                BETFNPurchaseLineFunctions.VerifyFashionAttributes_FN(Rec, PurchaseHeader, FieldNo("BET FN Size"));
 
                 // run price calculation
-                if xVarCode_L <> "Variant Code" then
+                if xVarCode <> "Variant Code" then
                     UpdateDirectUnitCost(FieldNo("BET FN Size"));
             end;
         }
@@ -161,14 +127,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Statistic Colour Code.';
             trigger OnValidate()
             var
-                FashSetup_LT: Record "BET FN Fashion Setup";
-                StatisticColour_LT: Record "BET FN Statistic Colour";
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
+                BETFNStatisticColour: Record "BET FN Statistic Colour";
             begin
-                FashSetup_LT.Get();
-                if FashSetup_LT."Source for Colour Description" = FashSetup_LT."Source for Colour Description"::"Statistic Colour" then
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Source for Colour Description" = BETFNFashionSetup."Source for Colour Description"::"Statistic Colour" then
                     if "BET FN Statistic Colour Code" <> '' then begin
-                        StatisticColour_LT.Get("BET FN Statistic Colour Code");
-                        "BET FN Colour Description" := StatisticColour_LT.Description;
+                        BETFNStatisticColour.Get("BET FN Statistic Colour Code");
+                        "BET FN Colour Description" := BETFNStatisticColour.Description;
                     end else
                         "BET FN Colour Description" := '';
             end;
@@ -184,24 +150,24 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
-                PurchaseHeader_LT: Record "Purchase Header";
+                PurchaseHeader: Record "Purchase Header";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-                xVarCode_L: Code[10];
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                xVarCode: Code[10];
             begin
                 if (CurrFieldNo = FieldNo("BET FN Colour")) and ("BET FN Colour" <> xRec."BET FN Colour") then
-                    PurchaseLineFunctions_LC.ColourMgmt_FN(Rec);
+                    BETFNPurchaseLineFunctions.ColourMgmt_FN(Rec);
 
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN Colour"));
 
                 // Set size run, size and colour or variant code
-                xVarCode_L := "Variant Code";
-                GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
-                PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo("BET FN Colour"));
+                xVarCode := "Variant Code";
+                GetPurchHeader_BETFN(PurchaseHeader, Rec);
+                BETFNPurchaseLineFunctions.VerifyFashionAttributes_FN(Rec, PurchaseHeader, FieldNo("BET FN Colour"));
 
                 // run price calculation
-                if xVarCode_L <> "Variant Code" then
+                if xVarCode <> "Variant Code" then
                     UpdateDirectUnitCost(FieldNo("BET FN Colour"));
             end;
         }
@@ -213,7 +179,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Lot Code.';
             trigger OnValidate()
             var
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                 LotCodeChangeNotAllowedErr: Label 'Changing Lot Code is not allowed.';
             begin
                 if "BET FN Lot Code" <> '' then begin
@@ -223,12 +189,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 if (xRec."BET FN Lot Code" <> '') and ("BET FN Lot Code" = '') then begin
                     "BET FN Lot Quantity" := 0;
                     "BET FN Lot Quantity Base" := 0;
-                    PurchaseLineFunctions_LC.RemoveLotCode_FN(Rec);
+                    BETFNPurchaseLineFunctions.RemoveLotCode_FN(Rec);
                 end;
 
                 if "BET FN Lot Code" <> '' then
                     if "BET FN Size" = '' then
-                        PurchaseLineFunctions_LC.ExplodeLot_FN(Rec)
+                        BETFNPurchaseLineFunctions.ExplodeLot_FN(Rec)
                     else
                         Error(LotCodeChangeNotAllowedErr);
             end;
@@ -243,9 +209,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Lot Quantity.';
             trigger OnValidate()
             var
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
             begin
-                PurchaseLineFunctions_LC.UpdateLotQuantity_FN(Rec);
+                BETFNPurchaseLineFunctions.UpdateLotQuantity_FN(Rec);
             end;
         }
         field(5079219; "BET FN Colour Description"; Text[50])
@@ -256,19 +222,19 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Colour Description.';
             trigger OnValidate()
             var
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
             begin
                 if ("Document Type" <> "Document Type"::Order)
                   or (Type <> Type::Item)
-                  or (not PurchaseLineFunctions_LC.CheckItemExists_FN(Rec))
+                  or (not BETFNPurchaseLineFunctions.CheckItemExists_FN(Rec))
                 then
                     exit;
 
                 if "BET FN Colour Description" <> xRec."BET FN Colour Description" then
-                    if ColoursAssigned_LT.Get("No.", "BET FN Colour") then begin
-                        ColoursAssigned_LT."Colour Description" := "BET FN Colour Description";
-                        ColoursAssigned_LT.Modify();
+                    if BETFNColoursAssigned.Get("No.", "BET FN Colour") then begin
+                        BETFNColoursAssigned."Colour Description" := "BET FN Colour Description";
+                        BETFNColoursAssigned.Modify();
                     end;
             end;
         }
@@ -285,9 +251,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
-                EAN_LT: Record "BET FN EAN";
-                PurchaseLineBuffer_LT: Record "Purchase Line";
-                FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
+                BETFNEAN: Record "BET FN EAN";
+                PurchaseLineBuffer: Record "Purchase Line";
+                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
@@ -295,22 +261,22 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
                 TestField(Type, Type::Item);
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-                    FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
-                    EAN_LT.Get("BET FN EAN Code");
-                    case EAN_LT."EAN Type" of
-                        EAN_LT."EAN Type"::"Item Variant":
+                    BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
+                    BETFNEAN.Get("BET FN EAN Code");
+                    case BETFNEAN."EAN Type" of
+                        BETFNEAN."EAN Type"::"Item Variant":
                             begin
-                                PurchaseLineBuffer_LT := Rec;
-                                Validate("No.", EAN_LT."Item No.");
-                                Validate("Variant Code", EAN_LT."Variant Code");
+                                PurchaseLineBuffer := Rec;
+                                Validate("No.", BETFNEAN."Item No.");
+                                Validate("Variant Code", BETFNEAN."Variant Code");
                                 UpdateDirectUnitCost(FieldNo("BET FN EAN Code"));
-                                "BET FN EAN Code" := PurchaseLineBuffer_LT."BET FN EAN Code";
+                                "BET FN EAN Code" := PurchaseLineBuffer."BET FN EAN Code";
 
                             end;
-                        EAN_LT."EAN Type"::Lot:
+                        BETFNEAN."EAN Type"::Lot:
                             begin
-                                Validate("No.", EAN_LT."Item No.");
-                                Validate("BET FN Lot Code", EAN_LT."Lot Code");
+                                Validate("No.", BETFNEAN."Item No.");
+                                Validate("BET FN Lot Code", BETFNEAN."Lot Code");
                             end;
                     end;
                 end;
@@ -348,16 +314,16 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Qty. to overship.';
             trigger OnValidate()
             var
-                Diff_L: Decimal;
+                Diff: Decimal;
             begin
                 if CurrFieldNo = FieldNo("BET FN Quantity To Overship") then begin
-                    Diff_L := "BET FN Quantity To Overship" - xRec."BET FN Quantity To Overship";
-                    if Diff_L <> 0 then
-                        if (Quantity + Diff_L) < "Quantity Received" then begin
+                    Diff := "BET FN Quantity To Overship" - xRec."BET FN Quantity To Overship";
+                    if Diff <> 0 then
+                        if (Quantity + Diff) < "Quantity Received" then begin
                             "BET FN Quantity To Overship" := 0;
                             Validate(Quantity, "Outstanding Quantity" + "Quantity Received");
                         end else
-                            Validate(Quantity, Quantity + Diff_L);
+                            Validate(Quantity, Quantity + Diff);
                 end;
             end;
         }
@@ -445,19 +411,19 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the canceled quantity.';
             trigger OnValidate()
             var
-                PurchaseLineCopy_LT: Record "Purchase Line";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-                DecimalBuffer_L: Decimal;
+                PurchaseLineCopy: Record "Purchase Line";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                DecimalBuffer: Decimal;
                 InvalidErr: Label 'Invalid %1.', Comment = '%1';
             begin
                 if ("BET FN Canceled Quantity" >= 0) and ("BET FN Canceled Quantity" <= ("Outstanding Quantity" + xRec."BET FN Canceled Quantity")) then begin
-                    DecimalBuffer_L := "BET FN Canceled Quantity" - xRec."BET FN Canceled Quantity";
+                    DecimalBuffer := "BET FN Canceled Quantity" - xRec."BET FN Canceled Quantity";
 
-                    PurchaseLineCopy_LT := Rec;
-                    Validate(Quantity, Quantity - DecimalBuffer_L);
+                    PurchaseLineCopy := Rec;
+                    Validate(Quantity, Quantity - DecimalBuffer);
 
-                    Validate("Direct Unit Cost", PurchaseLineCopy_LT."Direct Unit Cost");
-                    Validate("Line Discount %", PurchaseLineCopy_LT."Line Discount %");
+                    Validate("Direct Unit Cost", PurchaseLineCopy."Direct Unit Cost");
+                    Validate("Line Discount %", PurchaseLineCopy."Line Discount %");
 
                     if "BET FN Canceled Quantity" = 0 then begin
                         "BET FN Cancel Date" := 0D;
@@ -469,7 +435,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                         "BET FN Cancel Date" := WorkDate();
                         "BET FN Cancel User" := BETFNHelpersGeneral.ReturnUserId();
                         "BET FN Canceled" := true;
-                        "BET FN Canceled Amount LCY" := PurchaseLineFunctions_LC.CalcCanceledAmountLCY_FN(PurchaseLineCopy_LT);
+                        "BET FN Canceled Amount LCY" := BETFNPurchaseLineFunctions.CalcCanceledAmountLCY_FN(PurchaseLineCopy);
                     end;
                 end else
                     Error(InvalidErr, FieldCaption("BET FN Canceled Quantity"));
@@ -570,25 +536,24 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Gross Sales Price (LCY).';
             trigger OnValidate()
             var
-                VATPostingSetup_LT: Record "VAT Posting Setup";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                VATPostingSetup: Record "VAT Posting Setup";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                 CanNotBeNegativeErr: Label '%1 can not be negative.', Comment = '%1';
             begin
                 if "BET FN Gross Sales Price LCY" < 0 then
                     Error(CanNotBeNegativeErr, FieldCaption("BET FN Gross Sales Price LCY"));
-                if (Type = Type::Item)
-                then
-                    if VATPostingSetup_LT.Get("VAT Bus. Posting Group", "VAT Prod. Posting Group") then begin
-                        if VATPostingSetup_LT."VAT Calculation Type" = VATPostingSetup_LT."VAT Calculation Type"::"Normal VAT" then
-                            "Unit Price (LCY)" := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
+                if (Type = Type::Item) then
+                    if VATPostingSetup.Get("VAT Bus. Posting Group", "VAT Prod. Posting Group") then begin
+                        if VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Normal VAT" then
+                            "Unit Price (LCY)" := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup."VAT %" / 100), 0.00001);
                         UpdateAmounts();
                         if Type = Type::Item then
-                            PurchaseLineFunctions_LC.CalculateProfit_FN(Rec);
+                            BETFNPurchaseLineFunctions.CalculateProfit_FN(Rec);
                         "BET FN Label Price LCY" := "BET FN Gross Sales Price LCY";
                     end;
 
                 if CurrFieldNo <> Rec.FieldNo("Direct Unit Cost") then
-                    PurchaseLineFunctions_LC.CalcUnitCostConsignment(Rec);
+                    BETFNPurchaseLineFunctions.CalcUnitCostConsignment(Rec);
             end;
         }
         field(5079351; "BET FN FDim1"; Code[20])
@@ -670,10 +635,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
             begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
+                Clear(BETFNCommissionMgt);
+                BETFNCommissionMgt.CreatePurchaseCommissionLines(Rec);
             end;
         }
         field(5079362; "BET FN Commission Code"; Code[20])
@@ -684,10 +649,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
             begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.UpdatePurchaseCommissionLines(CopyStr(FieldCaption("BET FN Commission Code"), 1, 100), Rec);  // [commission]
+                Clear(BETFNCommissionMgt);
+                BETFNCommissionMgt.UpdatePurchaseCommissionLines(CopyStr(FieldCaption("BET FN Commission Code"), 1, 100), Rec);  // [commission]
             end;
         }
         field(5079363; "BET FN No Of Commission Lines"; Integer)
@@ -736,17 +701,17 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 Currency2: Record Currency;
-                CurrExchRate_LT: Record "Currency Exchange Rate";
-                PurchaseHeader_LT: Record "Purchase Header";
+                CurrExchRate: Record "Currency Exchange Rate";
+                PurchaseHeader: Record "Purchase Header";
             begin
-                GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
+                GetPurchHeader_BETFN(PurchaseHeader, Rec);
                 Currency2.InitRoundingPrecision();
-                if PurchaseHeader_LT."Currency Code" <> '' then
+                if PurchaseHeader."Currency Code" <> '' then
                     "BET FN Net Outstanding Amt LCY" :=
                       Round(
-                        CurrExchRate_LT.ExchangeAmtFCYToLCY(
+                        CurrExchRate.ExchangeAmtFCYToLCY(
                           GetDate(), "Currency Code",
-                          "BET FN Net Outstanding Amount", PurchaseHeader_LT."Currency Factor"),
+                          "BET FN Net Outstanding Amount", PurchaseHeader."Currency Factor"),
                         Currency2."Amount Rounding Precision")
                 else
                     "BET FN Net Outstanding Amt LCY" :=
@@ -836,36 +801,31 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
             begin
-                Item_LT.Reset();
+                Item.Reset();
                 if (Type = Type::Item) and ("No." <> '') then
-                    Item_LT.Get("No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
-                    Validate("BET FN No 2", Item_LT."No. 2");
+                    Item.Get("No.");
+                if Page.RunModal(0, Item) = Action::LookupOK then begin
+                    Validate("BET FN No 2", Item."No. 2");
                     UpdateDirectUnitCost(FieldNo("BET FN No 2"));
                 end;
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                Item: Record Item;
+                PurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
             begin
-                if "BET FN No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN No 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
-                        Validate("No.", Item_LT."No.");
-                        UpdateDirectUnitCost(FieldNo("BET FN No 2"));
+                Item.Reset();
+                Item.SetCurrentKey("No. 2");
+                Item.SetRange("No. 2", "BET FN No 2");
+                if Item.FindFirst() and ("No." <> Item."No.") then begin
+                    Validate("No.", Item."No.");
+                    UpdateDirectUnitCost(FieldNo("BET FN No 2"));
 
-                        if CurrFieldNo = FieldNo("BET FN No 2") then
-                            PurchaseLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
-
-                    end else
-                        Error(NoIsNotUniqueErr);
+                    if CurrFieldNo = FieldNo("BET FN No 2") then
+                        PurchaseLineFunctions.GetSingleFashionAttributes_FN(Rec);
                 end;
             end;
         }
@@ -888,11 +848,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                ReservePurchLine_LC: Codeunit "Purch. Line-Reserve";
+                PurchLineReserve: Codeunit "Purch. Line-Reserve";
                 PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
             begin
                 if (xRec."Sales Order No." <> "Sales Order No.") and (Quantity <> 0) then begin
-                    ReservePurchLine_LC.VerifyChange(Rec, xRec);
+                    PurchLineReserve.VerifyChange(Rec, xRec);
                     PurchasesWarehouseMgt.PurchaseLineVerifyChange(Rec, xRec);
                 end;
             end;
@@ -907,11 +867,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                ReservePurchLine_LC: Codeunit "Purch. Line-Reserve";
+                PurchLineReserve: Codeunit "Purch. Line-Reserve";
                 PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
             begin
                 if (xRec."Sales Order Line No." <> "Sales Order Line No.") and (Quantity <> 0) then begin
-                    ReservePurchLine_LC.VerifyChange(Rec, xRec);
+                    PurchLineReserve.VerifyChange(Rec, xRec);
                     PurchasesWarehouseMgt.PurchaseLineVerifyChange(Rec, xRec);
                 end;
             end;
@@ -949,10 +909,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Vendor Colour Code.';
             trigger OnValidate()
             var
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
             begin
                 if (CurrFieldNo = FieldNo("BET FN Vendor Colour Code")) and ("BET FN Vendor Colour Code" <> xRec."BET FN Vendor Colour Code") then
-                    PurchaseLineFunctions_LC.VendorColourMgmt_FN(Rec, CurrFieldNo);
+                    BETFNPurchaseLineFunctions.VendorColourMgmt_FN(Rec, CurrFieldNo);
             end;
         }
         field(5079396; "BET FN Vendor Colour Desc"; Text[50])
@@ -962,27 +922,27 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Vendor Colour Description.';
             trigger OnValidate()
             var
-                VendorColour_LT: Record "BET FN Vendor Colour";
-                VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-                Vendor_LT: Record Vendor;
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNVendorColour: Record "BET FN Vendor Colour";
+                BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
+                Vendor: Record Vendor;
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
             begin
                 if ("Document Type" <> "Document Type"::Order)
                   or (Type <> Type::Item)
-                  or (not PurchaseLineFunctions_LC.CheckItemExists_FN(Rec))
+                  or (not BETFNPurchaseLineFunctions.CheckItemExists_FN(Rec))
                 then
                     exit;
 
                 if "BET FN Vendor Colour Desc" <> xRec."BET FN Vendor Colour Desc" then begin
-                    Vendor_LT.Get("Buy-from Vendor No.");
-                    if Vendor_LT."BET FN Unified Vend Colour Lt" then
-                        if VendorColour_LT.Get("Buy-from Vendor No.", "BET FN Vendor Colour Code") then begin
-                            VendorColour_LT."Vendor Colour Description 2" := "BET FN Vendor Colour Desc";
-                            VendorColour_LT.Modify();
+                    Vendor.Get("Buy-from Vendor No.");
+                    if Vendor."BET FN Unified Vend Colour Lt" then
+                        if BETFNVendorColour.Get("Buy-from Vendor No.", "BET FN Vendor Colour Code") then begin
+                            BETFNVendorColour."Vendor Colour Description 2" := "BET FN Vendor Colour Desc";
+                            BETFNVendorColour.Modify();
                         end;
-                    if VendorColoursAssigned_LT.Get("No.", "BET FN Colour", "Buy-from Vendor No.", "BET FN Vendor Colour Code") then begin
-                        VendorColoursAssigned_LT."Vendor Colour Description" := "BET FN Vendor Colour Desc";
-                        VendorColoursAssigned_LT.Modify();
+                    if BETFNVendorColoursAssigned.Get("No.", "BET FN Colour", "Buy-from Vendor No.", "BET FN Vendor Colour Code") then begin
+                        BETFNVendorColoursAssigned."Vendor Colour Description" := "BET FN Vendor Colour Desc";
+                        BETFNVendorColoursAssigned.Modify();
                     end;
                 end;
             end;
@@ -1180,15 +1140,15 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Currency_LT: Record Currency;
+                Currency: Record Currency;
             begin
                 TestStatusOpen();
                 GetPurchHeader();
                 "Line Discount Amount" :=
                   Round(
-                    Round(Quantity * "Direct Unit Cost", Currency_LT."Amount Rounding Precision") *
+                    Round(Quantity * "Direct Unit Cost", Currency."Amount Rounding Precision") *
                     "Line Discount %" / 100,
-                    Currency_LT."Amount Rounding Precision");
+                    Currency."Amount Rounding Precision");
                 "Inv. Discount Amount" := 0;
                 "Inv. Disc. Amount to Invoice" := 0;
                 UpdateAmounts();
@@ -1212,15 +1172,15 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Component Providing Date.';
             trigger OnValidate()
             var
-                PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+                BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
             begin
 
-                PurchaseComponentLine_LT.Reset();
-                PurchaseComponentLine_LT.SetRange("Document Type", "Document Type");
-                PurchaseComponentLine_LT.SetRange("Document No.", "Document No.");
-                PurchaseComponentLine_LT.SetRange("Document Line No.", "Line No.");
-                if not PurchaseComponentLine_LT.IsEmpty() then
-                    PurchaseComponentLine_LT.ModifyAll("Providing Date", "BET FN Component Providing D");
+                BETFNPurchaseComponentLine.Reset();
+                BETFNPurchaseComponentLine.SetRange("Document Type", "Document Type");
+                BETFNPurchaseComponentLine.SetRange("Document No.", "Document No.");
+                BETFNPurchaseComponentLine.SetRange("Document Line No.", "Line No.");
+                if not BETFNPurchaseComponentLine.IsEmpty() then
+                    BETFNPurchaseComponentLine.ModifyAll("Providing Date", "BET FN Component Providing D");
             end;
         }
         field(5407831; "BET FN Component Price LCY"; Decimal)
@@ -1233,13 +1193,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Component Price (LCY).';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
             begin
                 TestField(Type, Type::Item);
                 TestField("No.");
 
-                Item_LT.Get("No.");
-                Validate("Overhead Rate", Item_LT."Overhead Rate" + "BET FN Component Price LCY");
+                Item.Get("No.");
+                Validate("Overhead Rate", Item."Overhead Rate" + "BET FN Component Price LCY");
             end;
         }
         field(5407832; "BET FN Component Prov Doc No"; Code[20])

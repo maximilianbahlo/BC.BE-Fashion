@@ -301,6 +301,10 @@ page 5079200 "BET FN Fashion Setup"
                 field("Img Attachment Type (Purchase)"; Rec."Img Attachment Type (Purchase)")
                 {
                 }
+                field("Create Item f. Vendor Item No."; Rec."Create Item f. Vendor Item No.")
+                {
+
+                }
                 group(Control5079318)
                 {
                     Caption = 'Mandatory Fields';

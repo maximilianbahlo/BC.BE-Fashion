@@ -505,5 +505,13 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if PurchaseLine.GetSuspendedStatusCheck() then
             PurchaseLine2.SuspendStatusCheck(true);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateDescriptionOnAfterCalcShouldErrorForFindDescription, '', false, false)]
+    local procedure OnValidateDescriptionOnAfterCalcShouldErrorForFindDescription(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var ShouldErrorForFindDescription: Boolean)
+    var
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+    begin
+        BETFNPurchaseLineFunctions.CheckShouldErrorForFindDescription(PurchaseLine, xPurchaseLine, ShouldErrorForFindDescription);
+    end;
 }
 

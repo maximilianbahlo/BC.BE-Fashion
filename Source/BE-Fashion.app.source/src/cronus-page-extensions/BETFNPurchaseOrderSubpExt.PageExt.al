@@ -524,6 +524,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 Caption = 'Create Item';
                 ToolTip = 'Create Item';
+                ShortcutKey = 'Alt+I';
                 Image = NewItemNonStock;
                 trigger OnAction()
                 begin
