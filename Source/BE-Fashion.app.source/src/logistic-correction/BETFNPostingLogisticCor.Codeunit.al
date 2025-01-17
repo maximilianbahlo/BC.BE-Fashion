@@ -83,6 +83,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                     LogisticCorrectionLine."Entry Type"::"Negative Adjmt.":
                         begin
                             LogisticCorrectionLine.TestField("Reason Code");
+                            OnBeforeCreateItemJnlLine(LogisticCorrectionLine);
                             CreateItemJnlLine(
                                 LogisticCorrectionHeader,
                                 LogisticCorrectionLine,
@@ -165,6 +166,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         ItemJournalLine.Validate("Location Code", BETFNLogisticCorrectionLine."Location Code");
         ItemJournalLine.Validate("Variant Code", BETFNLogisticCorrectionLine."Variant Code");
         ItemJournalLine.Validate("Unit of Measure Code", BETFNLogisticCorrectionLine."Unit of Measure Code");
+        OnBeforeValidateItemJnlLineQty(BETFNLogisticCorrectionLine, ItemJournalLine);
 
         ItemJournalLine.Validate(Quantity, BETFNLogisticCorrectionLine.Quantity);
         ItemJournalLine."Gen. Bus. Posting Group" := BETFNLogisticCorrectionLine."Gen. Bus. Posting Group";
@@ -266,6 +268,16 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
         if not LogisticCorrectionLine_LT.IsEmpty() then
             LogisticCorrectionLine_LT.DeleteAll();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateItemJnlLine(var LogisticCorrectionLine: Record "BET FN Logistic Correction Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateItemJnlLineQty(BETFNLogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; var ItemJournalLine: Record "Item Journal Line")
+    begin
     end;
 }
 

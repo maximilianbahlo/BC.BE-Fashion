@@ -41,6 +41,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             trigger OnValidate()
             var
                 Item_LT: Record Item;
+                IsHandled: Boolean;
             begin
                 if "Item No." <> xRec."Item No." then begin
                     Validate("Variant Code", '');
@@ -62,7 +63,9 @@ table 5407654 "BET FN Logistic Correction Ln"
                     CreateDim(Database::Item, "Item No.",
                               Database::Location, "Location Code");
 
-                    CalcCosts(Rec);
+                    OnBeforeCalcCosts(Rec, CurrFieldNo, IsHandled);
+                    if not IsHandled then
+                        CalcCosts(Rec);
                 end;
             end;
         }
@@ -72,10 +75,14 @@ table 5407654 "BET FN Logistic Correction Ln"
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
                 GetEAN(Rec);
-                CalcCosts(Rec);
+                OnBeforeCalcCosts(Rec, CurrFieldNo, IsHandled);
+                if not IsHandled then
+                    CalcCosts(Rec);
             end;
         }
         field(7; "Location Code"; Code[10])
@@ -86,11 +93,14 @@ table 5407654 "BET FN Logistic Correction Ln"
             trigger OnValidate()
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
+                IsHandled: Boolean;
             begin
                 BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec, xRec, Rec.FieldNo("Location Code"));
                 CreateDim(Database::Item, "Item No.",
                           Database::Location, "Location Code");
-                CalcCosts(Rec);
+                OnBeforeCalcCosts(Rec, CurrFieldNo, IsHandled);
+                if not IsHandled then
+                    CalcCosts(Rec);
             end;
         }
         field(8; Quantity; Decimal)
@@ -573,6 +583,11 @@ table 5407654 "BET FN Logistic Correction Ln"
         ItemJnlLine.Validate("Location Code", LogisticCorrectionLine_PT."Location Code");
 
         LogisticCorrectionLine_PT.Validate("Unit Cost (LCY)", ItemJnlLine."Unit Cost");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcCosts(var Rec: Record "BET FN Logistic Correction Ln"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 

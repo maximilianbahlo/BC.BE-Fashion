@@ -117,6 +117,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         FinishedTxt: Label 'Finished.';
         LinesAlreadyExistErr: Label 'There are already lines existing.';
         PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? Continue.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         LogisticCorrectionHeader_PT.TestField("Location Code");
         LogisticCorrectionHeader_PT.TestField("Gen. Bus. Posting Group");
@@ -133,36 +134,40 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         if Confirm_P then
             if not ConfirmManagement.GetResponse(StrSubstNo(PasteToTransferOrderQst, LogisticCorrectionHeader_PT."Location Code"), true) then
                 Error(CancelledByUserErr);
-        // statt:
-        // InventoryPerLocation_LQ.SetRange(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
-        InventoryPerLocation_LQ.SetRange(LocationCode, LogisticCorrectionHeader_PT."Location Code");
-        InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-        InventoryPerLocation_LQ.Open();
-        NextLineNo_L := 10000;
 
-        if GuiAllowed() then
-            Window_L.Open(CalculateInventoryTxt);
+        OnBeforeOpenInventoryPerLocationQuery(LogisticCorrectionHeader_PT, LogisticCorrectionLine_LT, Confirm_P, IsHandled);
+        if not IsHandled then begin
+            // statt:
+            // InventoryPerLocation_LQ.SetRange(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
+            InventoryPerLocation_LQ.SetRange(LocationCode, LogisticCorrectionHeader_PT."Location Code");
+            InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
+            InventoryPerLocation_LQ.Open();
+            NextLineNo_L := 10000;
 
-        while InventoryPerLocation_LQ.Read() do begin
-            if InventoryPerLocation_LQ.InventoryQty_Sum > 0 then begin
-                LogisticCorrectionLine_LT.Init();
-                LogisticCorrectionLine_LT."Document No." := LogisticCorrectionHeader_PT."No.";
-                LogisticCorrectionLine_LT."Line No." := NextLineNo_L;
-                LogisticCorrectionLine_LT.Validate("Item No.", InventoryPerLocation_LQ.ItemNo);
-                LogisticCorrectionLine_LT.Validate("Variant Code", InventoryPerLocation_LQ.VariantCode);
-                LogisticCorrectionLine_LT.Validate(Quantity, InventoryPerLocation_LQ.InventoryQty_Sum);
-                LogisticCorrectionLine_LT.Insert(true);
+            if GuiAllowed() then
+                Window_L.Open(CalculateInventoryTxt);
+
+            while InventoryPerLocation_LQ.Read() do begin
+                if InventoryPerLocation_LQ.InventoryQty_Sum > 0 then begin
+                    LogisticCorrectionLine_LT.Init();
+                    LogisticCorrectionLine_LT."Document No." := LogisticCorrectionHeader_PT."No.";
+                    LogisticCorrectionLine_LT."Line No." := NextLineNo_L;
+                    LogisticCorrectionLine_LT.Validate("Item No.", InventoryPerLocation_LQ.ItemNo);
+                    LogisticCorrectionLine_LT.Validate("Variant Code", InventoryPerLocation_LQ.VariantCode);
+                    LogisticCorrectionLine_LT.Validate(Quantity, InventoryPerLocation_LQ.InventoryQty_Sum);
+                    LogisticCorrectionLine_LT.Insert(true);
+                end;
+
+                NextLineNo_L += 10000;
             end;
 
-            NextLineNo_L += 10000;
+
+            if GuiAllowed() then
+                Window_L.Close();
+
+            if Confirm_P then
+                Message(FinishedTxt);
         end;
-
-
-        if GuiAllowed() then
-            Window_L.Close();
-
-        if Confirm_P then
-            Message(FinishedTxt);
     end;
 
     #region [pmde]
@@ -321,6 +326,11 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnGetLastScanInfo(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; EAN: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOpenInventoryPerLocationQuery(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var LogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; Confirm: Boolean; var IsHandled: Boolean)
     begin
     end;
     #endregion
