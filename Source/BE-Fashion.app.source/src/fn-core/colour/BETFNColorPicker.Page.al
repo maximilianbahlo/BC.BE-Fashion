@@ -21,11 +21,22 @@ page 5079337 "BET FN Color Picker"
                 end;
 
                 trigger OnValidate(Red: Integer; Green: Integer; Blue: Integer)
+                var
+                    BETFNColour: Record "BET FN Colour";
+                    Update: Boolean;
                 begin
-                    Rec.Validate("RGB Value (Red)", Red);
-                    Rec.Validate("RGB Value (Green)", Green);
-                    Rec.Validate("RGB Value (Blue)", Blue);
-                    Rec.Modify(true);
+                    Update := false;
+                    if BETFNColour.Get(Rec.Code) then begin
+                        Update := (BETFNColour."RGB Value (Red)" <> Red) or
+                       (BETFNColour."RGB Value (Green)" <> Green) or
+                       (BETFNColour."RGB Value (Blue)" <> Blue);
+                        if Update then begin
+                            Rec.Validate("RGB Value (Red)", Red);
+                            Rec.Validate("RGB Value (Green)", Green);
+                            Rec.Validate("RGB Value (Blue)", Blue);
+                            Rec.Modify(true);
+                        end;
+                    end;
                 end;
             }
         }
