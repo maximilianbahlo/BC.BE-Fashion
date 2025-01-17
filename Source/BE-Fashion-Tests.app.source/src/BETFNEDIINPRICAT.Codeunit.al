@@ -574,7 +574,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListHeader: Record "Price List Header";
         PriceListHeader2: Record "Price List Header";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         VendorItemNo: Text[20];
         VendorColourCode: Text[35];
         VendorColourText: Text[35];
@@ -852,7 +851,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListHeader: Record "Price List Header";
         PriceListHeader2: Record "Price List Header";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         VendorItemNo: Text[20];
         VendorColourCode: Text[35];
         VendorColourText: Text[35];
@@ -1131,7 +1129,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListHeader2: Record "Price List Header";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         VendorItemNo: Text[20];
         VendorColourCode: Text[35];
         VendorColourText: Text[35];
@@ -1458,7 +1455,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListHeader2: Record "Price List Header";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         VendorItemNo: Text[20];
         VendorColourCode: Text[35];
         VendorColourText: Text[35];
@@ -1783,7 +1779,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Item: Record Item;
         PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         VendorItemNo: Text[20];
         VendorColourCode: Text[35];
         VendorColourText: Text[35];
@@ -2172,7 +2167,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Item: Record Item;
         PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         VendorItemNo: Text[20];
         VendorColourCode: Text[35];
         VendorColourText: Text[35];

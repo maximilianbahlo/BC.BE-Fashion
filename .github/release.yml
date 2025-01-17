@@ -1,8 +1,9 @@
 changelog:
   exclude:
     labels:
-      - internal
+      - devops
       - events
+      - internal
   categories:
     - title: 🚀 New Features
       labels: 
@@ -17,4 +18,4 @@ changelog:
         - obsolete
     - title: 🐛 Bug Fixes
       labels:
-        - bug
+        - fix

@@ -1,0 +1,33 @@
+{
+    "name": "FashionCodeCopRuleSets",
+    "description": "BE-terna Fashion Rules",
+    "generalAction": "Hidden",
+    "includedRuleSets": [
+        {
+            "action": "Default",
+            "path": "./LinterCop.ruleset.json"
+        }
+    ],
+    "rules": [
+        {
+            "id": "AA0214",
+            "action": "Hidden",
+            "justification": "[modified] The local record should be modified before saving to the database."
+        },
+        {
+            "id": "AA0210",
+            "action": "Hidden",
+            "justification": "[modified]"
+        },
+        {
+            "id": "AL0432",
+            "action": "Hidden",
+            "justification": "[modified]"
+        },
+        {
+            "id": "AL0603",
+            "action": "Hidden",
+            "justification": "[modified] An implicit conversion is being performed from a value of type '{0}' to a value of type '{1}'. This conversion can lead to unexpected runtime issues."
+        }
+    ]
+}

@@ -100,7 +100,7 @@ page 5079457 "BET FN Availability Editing"
             }
             repeater(TableBox)
             {
-                field(Date; Rec.Date)
+                field("Date"; Rec.Date)
                 {
                     Editable = false;
                     Style = Strong;
@@ -124,7 +124,7 @@ page 5079457 "BET FN Availability Editing"
                     Style = Strong;
                     StyleExpr = CWTextEmphasize;
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Editable = false;
                 }

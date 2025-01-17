@@ -6,6 +6,7 @@
 codeunit 92047 "BET FN Library MDE"
 {
     var
+        BinMandatoryMDELocation: Record Location;
         LibraryWarehouse: Codeunit "Library - Warehouse";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         LibraryRandom: Codeunit "Library - Random";
@@ -15,7 +16,6 @@ codeunit 92047 "BET FN Library MDE"
         CreatedZones: Dictionary of [Code[10], Code[10]];
         ErrorText: Text;
         BinMandatoryMDELocationInitialized: Boolean;
-        BinMandatoryMDELocation: Record Location;
 
     #region Setup Test Data 
 

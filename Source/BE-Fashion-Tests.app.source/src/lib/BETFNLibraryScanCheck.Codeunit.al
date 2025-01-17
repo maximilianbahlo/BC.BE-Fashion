@@ -97,27 +97,28 @@ codeunit 92044 "BET FN Library Scan Check"
                                 QtyToScan_L -= QtyCurrentScan_L;
                             until ((ItemLedgerEntry.Next() = 0) or (QtyToScan_L = 0));
 
-                    end else if ItemTrackingCode."Lot Pos. Adjmt. Inb. Tracking" then begin
-                        ItemLedgerEntry.Reset();
-                        ItemLedgerEntry.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Lot No.", "Serial No.", "Package No.");
-                        ItemLedgerEntry.SetRange("Item No.", ScanCheckLine."Item No.");
-                        ItemLedgerEntry.SetRange("Variant Code", ScanCheckLine."Variant Code");
-                        ItemLedgerEntry.SetRange(Open, true);
-                        ItemLedgerEntry.SetFilter(Quantity, '>0');
-                        ItemLedgerEntry.SetRange("Location Code", ScanCheckLine."Location Code");
-                        IF ItemLedgerEntry.Find('-') then
-                            repeat
-                                if QtyToScan_L >= ItemLedgerEntry.Quantity then
-                                    QtyCurrentScan_L := ItemLedgerEntry.Quantity
+                    end else
+                        if ItemTrackingCode."Lot Pos. Adjmt. Inb. Tracking" then begin
+                            ItemLedgerEntry.Reset();
+                            ItemLedgerEntry.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Lot No.", "Serial No.", "Package No.");
+                            ItemLedgerEntry.SetRange("Item No.", ScanCheckLine."Item No.");
+                            ItemLedgerEntry.SetRange("Variant Code", ScanCheckLine."Variant Code");
+                            ItemLedgerEntry.SetRange(Open, true);
+                            ItemLedgerEntry.SetFilter(Quantity, '>0');
+                            ItemLedgerEntry.SetRange("Location Code", ScanCheckLine."Location Code");
+                            IF ItemLedgerEntry.Find('-') then
+                                repeat
+                                    if QtyToScan_L >= ItemLedgerEntry.Quantity then
+                                        QtyCurrentScan_L := ItemLedgerEntry.Quantity
 
-                                else
-                                    QtyCurrentScan_L := QtyToScan_L;
-                                for LineLoop := 1 to QtyCurrentScan_L do
-                                    ScanLine(ScanCheckHeader, false, ItemLedgerEntry."Lot No.", CreatedLineNo);
-                                QtyToScan_L -= QtyCurrentScan_L;
-                            until ((ItemLedgerEntry.Next() = 0) or (QtyToScan_L = 0));
+                                    else
+                                        QtyCurrentScan_L := QtyToScan_L;
+                                    for LineLoop := 1 to QtyCurrentScan_L do
+                                        ScanLine(ScanCheckHeader, false, ItemLedgerEntry."Lot No.", CreatedLineNo);
+                                    QtyToScan_L -= QtyCurrentScan_L;
+                                until ((ItemLedgerEntry.Next() = 0) or (QtyToScan_L = 0));
 
-                    end;
+                        end;
                 end;
             until ScanCheckLine.Next() = 0;
     end;

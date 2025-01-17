@@ -1,23 +1,123 @@
 # https://www.conventionalcommits.org/en/v1.0.0/
-conventional-commits: 
-  - type: 'fix'
-    nouns: ['FIX', 'Fix', 'fix', 'FIXED', 'Fixed', 'fixed']
-    labels: ['bug']
-  - type: 'feature'
-    nouns: ['FEATURE', 'Feature', 'feature', 'FEAT', 'Feat', 'feat']
-    labels: ['feature']
-  - type: 'refactor'
-    nouns: ['REFACTOR', 'Refactor', 'refactor', 'REFAC', 'Refac', 'refac']
-    labels: ['refactor']
-  - type: 'docu'
-    nouns: ['doc','docu','document','documentation']
-    labels: ['docu']
-  - type: 'internal'
-    nouns: ['config', 'conf', 'configuration', 'configure', build, rebuild, 'CI/CD', 'event', 'internal']
-    labels: ['internal']
-  - type: 'test'
-    nouns: ['test', 'unit test', 'tests', 'auto test']
-    labels: ['test']
-  - type: 'obsolete'
-    nouns: ['obsolete', 'remove', 'replace', 'obs']
-    labels: ['obsolete']
+conventional-commits:
+  - type: "fix"
+    nouns:
+      [
+        "FIX",
+        "Fix",
+        "fix",
+        "FIXED",
+        "Fixed",
+        "fixed",
+        "BUG",
+        "Bug",
+        "bug",
+        "BUGFIX",
+        "Bugfix",
+        "bugfix",
+      ]
+    labels: ["fix"]
+  - type: "feature"
+    nouns:
+      [
+        "FEATURE",
+        "Feature",
+        "feature",
+        "FEAT",
+        "Feat",
+        "feat",
+        "NEW",
+        "New",
+        "new",
+      ]
+    labels: ["feature"]
+  - type: "refactor"
+    nouns:
+      [
+        "REFACTOR",
+        "Refactor",
+        "refactor",
+        "REFAC",
+        "Refac",
+        "refac",
+        "PERF",
+        "perf",
+        "Perf",
+      ]
+    labels: ["refactor"]
+  - type: "docu"
+    nouns:
+      [
+        "DOCU",
+        "Docu",
+        "docu",
+        "DOC",
+        "Doc",
+        "doc",
+        "DOCUM",
+        "Docum",
+        "docum",
+        "DOCUMENTATION",
+        "Documentation",
+        "documentation",
+      ]
+    labels: ["docu"]
+  - type: "devops"
+    nouns:
+      [
+        "DEVOPS",
+        "DevOps",
+        "devops",
+        "CI/CD",
+        "ci/cd",
+        "CONFIG",
+        "Config",
+        "config",
+        build,
+      ]
+    labels: ["devops"]
+  - type: "test"
+    nouns:
+      [
+        "TEST",
+        "Test",
+        "test",
+        "UNITTEST",
+        "UnitTest",
+        "unittest",
+        "AUTOTEST",
+        "AutoTest",
+        "autotest",
+      ]
+    labels: ["test"]
+  - type: "obsolete"
+    nouns:
+      [
+        "OBSOLETE",
+        "Obsolete",
+        "obsolete",
+        "OBS",
+        "Obs",
+        "obs",
+        "REMOVE",
+        "Remove",
+        "remove",
+      ]
+    labels: ["obsolete"]
+  - type: "event"
+    nouns: ["EVENTS", "Events", "events", "EVENT", "Event", "event"]
+    labels: ["event"]
+  - type: "internal"
+    nouns:
+      [
+        "INTERNAL",
+        "Internal",
+        "internal",
+        "INT",
+        "Int",
+        "int",
+        "MISC",
+        "Misc",
+        "misc",
+      ]
+    labels: ["internal"]

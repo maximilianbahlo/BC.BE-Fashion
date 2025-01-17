@@ -14,4 +14,9 @@ codeunit 92069 "BET FN Over Receipt Helper"
     begin
         Enabled := CronusOverReceiptEnabled;
     end;
+
+    internal procedure ClearBuffer()
+    begin
+        CronusOverReceiptEnabled := false;
+    end;
 }

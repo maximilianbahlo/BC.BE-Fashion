@@ -497,18 +497,6 @@ codeunit 92030 "BET FN Item Journal Line"
         PriceListLine.FindFirst();
     end;
 
-    local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
-    var
-        ItemJournalLine: Record "Item Journal Line";
-    begin
-        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemNo, LocationCode, Bin, Quantity);
-        ItemJournalLine.Validate("Entry Type", EntryType);
-        ItemJournalLine.Validate("Variant Code", VariantCode);
-        ItemJournalLine.Validate("Bin Code", Bin);
-        ItemJournalLine.Modify();
-        Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
-    end;
-
     #endregion helper
 
     local procedure Initialize()

@@ -1,21 +1,123 @@
 {
+	"settings": {
+		//#region AL
+		"al.enableCodeAnalysis": true,
+		"al.enableCodeActions": true,
+		"al.incrementalBuild": true,
+		"al.assemblyProbingPaths": [
+			".netpackages"
+		],
+		"al.compilationOptions": {
+			"generateReportLayout": true,
+			"parallel": true,
+			"maxDegreeOfParallelism": 4
+		},
+		"al.packageCachePath": ".alpackages",
+		"git.ignoreLimitWarning": true,
+		"al.codeAnalyzers": [
+			"${CodeCop}",
+			"${UICop}",
+			"${AppSourceCop}",
+			"${analyzerFolder}BusinessCentral.LinterCop.dll"
+		],
+		"al.ruleSetPath": "rulesets\\BE-Fashion.ruleset.json",
+		"[al]": {
+			"editor.formatOnSave": true,
+			"editor.defaultFormatter": "ms-dynamics-smb.al"
+		},
+		//endregion
+		//#region Editor
+		"editor.codeLens": true,
+		"[json][jsonc]": {
+			"editor.formatOnSave": true,
+			"editor.defaultFormatter": "vscode.json-language-features"
+		},
+		//#endregion
+		//#region Copilot
+		"github.copilot.chat.codeGeneration.useInstructionFiles": true,
+		"github.copilot.chat.commitMessageGeneration.instructions": [
+			{
+				"file": "copilot/CopilotCommitMessageInstructions.yml"
+			},
+			{
+				"text": "Use conventional commit message format."
+			}
+		]
+		//#endregion
+	},
 	"folders": [
 		{
+			"name": "BE-Fashion",
 			"path": "Source\\BE-Fashion.app.source"
 		},
 		{
+			"name": "BE-Fashion-Tests",
 			"path": "Source\\BE-Fashion-Tests.app.source"
 		},
 		{
+			"name": ".AL-Go",
 			"path": ".AL-Go"
+		},
+		{
+			"name": ".github",
+			"path": ".github"
 		}
 	],
-	"settings": {
-		"git.ignoreLimitWarning": true,
-		"github.copilot.chat.commitMessageGeneration.instructions": [
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
 			{
-				"file": ".github\\copilot\\CopilotCommitMessageInstructions.yml"
+				"label": "New-MultiCherryPick",
+				"detail": "Uses the Powershell Module BC.DevTool to call the function 'New-MultiCherryPick'",
+				"type": "shell",
+				"command": "powershell",
+				"args": [
+					"-Command",
+					"New-MultiCherryPick"
+				],
+				"group": {
+					"kind": "none",
+					"isDefault": false
+				},
+				"icon": {
+					"color": "terminal.ansiMagenta",
+					"id": "type-hierarchy-super"
+				},
+				"isBackground": false,
+				"problemMatcher": [],
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": false,
+					"panel": "shared",
+					"showReuseMessage": true,
+					"clear": false
+				},
+				"runOptions": {
+					"runOn": "default",
+					"instanceLimit": 1
+				}
 			}
 		]
+	},
+	"extensions": {
+		"recommendations": [
+			// AL Extension
+			"ms-dynamics-smb.al",
+			// CodeCop
+			"stefanmaron.businesscentral-lintercop",
+			// Object Ninja
+			"vjeko.vjeko-al-objid",
+			// Docker
+			"ms-azuretools.vscode-docker",
+			// PRs in VS Code
+			"github.vscode-pull-request-github",
+			// todo tree
+			"gruntfuggly.todo-tree",
+			// auto file names for object name
+			"waldo.crs-al-language-extension",
+			// sync translation files
+			"rvanbekkum.xliff-sync"
+		]
 	}
-} 
+}

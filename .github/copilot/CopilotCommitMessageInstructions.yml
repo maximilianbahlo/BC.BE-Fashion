@@ -1,12 +1,13 @@
 instructions:
   - determine what type of commit this is and add the appropriate tag(s) to the beginning of the commit message.
-  - if multiple tags fit, add more tags to a commit message.
-  - Use at least one but try to use more!
+  - read the following tags and their descriptions to determine which one(s) to use.
 tags:
-  "feature:": "new feature, new functionality"
-  "refactor:": "refactoring production code, performance improvements, warnings removal"
   "fix:": "bug fix, hotfix, patch"
-  "docu": "documentation changes, *.md files ONLY"
-  "internal": "internal changes, CI/CD pipeline, GitHub Actions, new tests, refactor tests, maintenance tasks, revert commits, *.yml, .yaml, .github"
-  "events": "new events, event subscribers, event publishers, function attributes regex: [.*event.*]"
-  "obsolete": "obsolete code, removal of code, files, functions, variables"
+  "docu:": "documentation changes, commenting, *.md files ONLY"
+  "devops:": "CI/CD pipeline, GitHub Actions, new tests, refactor tests, maintenance tasks, revert commits, always if filetype == [.yml, .yaml, .json] or path ==  [*/.github/*, */.AL-GO/*]"
+  "event:": "new events, event subscribers, event publishers, function attributes regex == [.*event.*]"
+  "obsolete:": "obsolete code, removal of code, files, functions, variables"
+  "refactor:": "refactoring, performance improvements, warnings removal"
+  "feature:": "new feature, new functionality"
+  "test:": "new tests, refactor tests, test improvements, always if folder == [*/BE-Fashion-Tests/*]"
+  "internal": "if you do not know what to use, use this tag"
