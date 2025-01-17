@@ -92,7 +92,9 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Visible = false;
                     Width = 5;
                 }
+#pragma warning disable AW0009
                 field(Picture; Rec.Picture)
+#pragma warning restore AW0009
                 {
                     Editable = false;
                 }

@@ -22,7 +22,9 @@ page 5138731 "BET FN Status Colours"
                 field(Status; Rec.Status)
                 {
                 }
+#pragma warning disable AW0009
                 field(Picture; Rec.Picture)
+#pragma warning restore AW0009
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#20573 - Pending removal - field will be replaced with field Picture (Media).';
