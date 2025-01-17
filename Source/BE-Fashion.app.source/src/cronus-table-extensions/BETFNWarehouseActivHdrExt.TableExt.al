@@ -245,7 +245,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                                                            "No." = field("BET FN Whse Document No"));
             ToolTip = 'Specifies the Warehouse Document No.';
         }
-        field(5407533; "BET FN Picking Carriage No"; Code[10])
+        field(5407533; "BET FN Picking Carriage No"; Code[20])
         {
             Caption = 'Picking Carriage No.';
             DataClassification = CustomerContent;

@@ -29,7 +29,7 @@ table 5079295 "BET FN Generic Matrix"
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item';
-            TableRelation = Item.Description;
+            TableRelation = Item."No.";
             ToolTip = 'Specifies the value of the Item No. field.';
         }
         field(5; "Item Description"; Text[100])

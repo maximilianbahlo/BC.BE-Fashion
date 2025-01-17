@@ -1163,11 +1163,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     GetSourceDocuments_LR.SetHideDialog(true);
                     GetSourceDocuments_LR.SetSuppressCommit(true);
 
-                    Clear(BETFNSkipWhseRcptLineCr);
                     BETFNSkipWhseRcptLineCr.SetSkipLineCreation(true); // skip warehouse receipt line creation via single instance codeunit
                     GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
                     BETFNSkipWhseRcptLineCr.SetSkipLineCreation(false);
-                    Clear(BETFNSkipWhseRcptLineCr);
 
                     GetSourceDocuments_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
 

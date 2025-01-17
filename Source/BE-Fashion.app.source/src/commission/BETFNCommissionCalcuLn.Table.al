@@ -395,7 +395,7 @@ table 5079328 "BET FN Commission Calcu Ln"
                 end;
             end;
         }
-        field(103; "Agent No."; Code[10])
+        field(103; "Agent No."; Code[20])
         {
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent".Code;

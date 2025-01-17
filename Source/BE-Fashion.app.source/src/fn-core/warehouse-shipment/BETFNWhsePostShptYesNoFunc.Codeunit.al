@@ -19,8 +19,6 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
-        WhsePostShipment: Codeunit "Whse.-Post Shipment";
-        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         CreateInvoice_L: Boolean;
         Invoice_L: Boolean;

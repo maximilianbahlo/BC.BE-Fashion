@@ -39,7 +39,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         TransHeader: Record "Transfer Header";
         TransShptHeader: Record "Transfer Shipment Header";
         WhseRqst: Record "Warehouse Request";
-        WhseShptHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLineGlobal: Record "Warehouse Shipment Line";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         NoSeries: Codeunit "No. Series";
@@ -71,7 +71,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         WarehouseShipmentLineGlobal.SetCurrentKey(WarehouseShipmentLineGlobal."No.");
         WarehouseShipmentLineGlobal.SetRange(WarehouseShipmentLineGlobal."No.", WarehouseShipmentLineGlobal."No.");
-        OnBeforeCheckWhseShptLines(WarehouseShipmentLineGlobal, WhseShptHeader, Invoice, SuppressCommit);
+        OnBeforeCheckWhseShptLines(WarehouseShipmentLineGlobal, WarehouseShipmentHeader, Invoice, SuppressCommit);
         WarehouseShipmentLineGlobal.SetFilter(WarehouseShipmentLineGlobal."Qty. to Ship", '>0');
         if WarehouseShipmentLineGlobal.Find('-') then
             repeat
@@ -98,23 +98,23 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         CounterSourceDocTotal := 0;
 
         GetLocation(WarehouseShipmentLineGlobal."Location Code");
-        WhseShptHeader.Get(WarehouseShipmentLineGlobal."No.");
-        OnCodeOnAfterGetWhseShptHeader(WhseShptHeader);
-        WhseShptHeader.TestField("Posting Date");
-        OnAfterCheckWhseShptLines(WhseShptHeader, WarehouseShipmentLineGlobal, Invoice, SuppressCommit);
-        if WhseShptHeader."Shipping No." = '' then begin
-            WhseShptHeader.TestField("Shipping No. Series");
-            WhseShptHeader."Shipping No." :=
+        WarehouseShipmentHeader.Get(WarehouseShipmentLineGlobal."No.");
+        OnCodeOnAfterGetWhseShptHeader(WarehouseShipmentHeader);
+        WarehouseShipmentHeader.TestField("Posting Date");
+        OnAfterCheckWhseShptLines(WarehouseShipmentHeader, WarehouseShipmentLineGlobal, Invoice, SuppressCommit);
+        if WarehouseShipmentHeader."Shipping No." = '' then begin
+            WarehouseShipmentHeader.TestField("Shipping No. Series");
+            WarehouseShipmentHeader."Shipping No." :=
               NoSeries.GetNextNo(
-                WhseShptHeader."Shipping No. Series", WhseShptHeader."Posting Date", true);
+                WarehouseShipmentHeader."Shipping No. Series", WarehouseShipmentHeader."Posting Date", true);
         end;
         // commented out:
         // if not SuppressCommit then
         //     Commit();
 
-        WhseShptHeader."Create Posted Header" := true;
-        WhseShptHeader.Modify();
-        OnCodeOnAfterWhseShptHeaderModify(WhseShptHeader, Print);
+        WarehouseShipmentHeader."Create Posted Header" := true;
+        WarehouseShipmentHeader.Modify();
+        OnCodeOnAfterWhseShptHeaderModify(WarehouseShipmentHeader, Print);
         // commented out:
         // ClearRecordsToPrint(); not needed, we use our own logic for printing
 
@@ -152,18 +152,18 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         if PreviewMode then
             GenJnlPostPreview.ThrowError();
-        BETFNCreatePostedWhseAdditionalCosts(WhseShptHeader); // done -> OnAfterPostWhseShipment
-        BETFNCreateAndPostSalesInvoice(WhseShptHeader."Shipping No."); // done -> OnAfterPostWhseShipment
+        BETFNCreatePostedWhseAdditionalCosts(WarehouseShipmentHeader); // done -> OnAfterPostWhseShipment
+        BETFNCreateAndPostSalesInvoice(WarehouseShipmentHeader."Shipping No."); // done -> OnAfterPostWhseShipment
 
-        OnAfterPostWhseShipment(WhseShptHeader);
+        OnAfterPostWhseShipment(WarehouseShipmentHeader);
         // commented out:
         // Commit();
         // PrintDocuments(); // done -> IsHandled
-        BETFNOnAfterPostWhseShipment(WhseShptHeader); // done -> OnAfterPostWhseShipment
+        BETFNOnAfterPostWhseShipment(WarehouseShipmentHeader); // done -> OnAfterPostWhseShipment
         // Warehouse Journal Bin Posting
         BETFNRegisterWhseJnlLines(); // done -> OnAfterPostWhseShipment
         // Print Posted Warehouse Shipment
-        BETFNPrintDocuments(WhseShptHeader."Shipping No."); // done -> OnAfterPostWhseShipment()
+        BETFNPrintDocuments(WarehouseShipmentHeader."Shipping No."); // done -> OnAfterPostWhseShipment()
         // Post Sales Invoice
         BETFNPostSalesInvoice(TempSalesInvoicesToPost_GTT); // done -> OnAfterPostWhseShipment()
 
@@ -226,8 +226,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     var
         GenJnlCheckLine: Codeunit "Gen. Jnl.-Check Line";
     begin
-        if GenJnlCheckLine.DateNotAllowed(WhseShptHeader."Posting Date") then
-            WhseShptHeader.FieldError(WhseShptHeader."Posting Date", NotWithinRangeErr);
+        if GenJnlCheckLine.DateNotAllowed(WarehouseShipmentHeader."Posting Date") then
+            WarehouseShipmentHeader.FieldError(WarehouseShipmentHeader."Posting Date", NotWithinRangeErr);
     end;
 
     local procedure InitSourceDocumentHeader()
@@ -252,7 +252,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, IsHandled, ModifyHeader);
                     if not IsHandled then
                         if (SalesHeader."Posting Date" = 0D) or
-                        (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date") or ValidatePostingDate
+                        (SalesHeader."Posting Date" <> WarehouseShipmentHeader."Posting Date") or ValidatePostingDate
                         then begin
                             OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader, Invoice);
                             SalesRelease.SetSkipWhseRequestOperations(true);
@@ -260,8 +260,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             SalesRelease.SetSkipCheckReleaseRestrictions();
                             SalesHeader.SetHideValidationDialog(true);
                             SalesHeader.SetCalledFromWhseDoc(true);
-                            SalesHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                            OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WhseShptHeader, WarehouseShipmentLineGlobal);
+                            SalesHeader.Validate("Posting Date", WarehouseShipmentHeader."Posting Date");
+                            OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WarehouseShipmentHeader, WarehouseShipmentLineGlobal);
                             // instead of: 
                             // SalesRelease.Run(SalesHeader);
                             ReRelease_L := true;
@@ -276,34 +276,34 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     // end;
                     BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
                     if BETFNFashionSetup."Overwrite ExtDocNo on SlsHdr" then
-                        if (WhseShptHeader."External Document No." <> '') and
-                            (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
+                        if (WarehouseShipmentHeader."External Document No." <> '') and
+                            (WarehouseShipmentHeader."External Document No." <> SalesHeader."External Document No.")
                         then begin
-                            SalesHeader."External Document No." := WhseShptHeader."External Document No.";
+                            SalesHeader."External Document No." := WarehouseShipmentHeader."External Document No.";
                             ModifyHeader := true;
                         end;
-                    if (WhseShptHeader."Shipping Agent Code" <> '') and
-                        (WhseShptHeader."Shipping Agent Code" <> SalesHeader."Shipping Agent Code")
+                    if (WarehouseShipmentHeader."Shipping Agent Code" <> '') and
+                        (WarehouseShipmentHeader."Shipping Agent Code" <> SalesHeader."Shipping Agent Code")
                     then begin
-                        SalesHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-                        SalesHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        SalesHeader."Shipping Agent Code" := WarehouseShipmentHeader."Shipping Agent Code";
+                        SalesHeader."Shipping Agent Service Code" := WarehouseShipmentHeader."Shipping Agent Service Code";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipping Agent Service Code" <> '') and
-                        (WhseShptHeader."Shipping Agent Service Code" <>
+                    if (WarehouseShipmentHeader."Shipping Agent Service Code" <> '') and
+                        (WarehouseShipmentHeader."Shipping Agent Service Code" <>
                         SalesHeader."Shipping Agent Service Code")
                     then begin
                         SalesHeader."Shipping Agent Service Code" :=
-                            WhseShptHeader."Shipping Agent Service Code";
+                            WarehouseShipmentHeader."Shipping Agent Service Code";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipment Method Code" <> '') and
-                        (WhseShptHeader."Shipment Method Code" <> SalesHeader."Shipment Method Code")
+                    if (WarehouseShipmentHeader."Shipment Method Code" <> '') and
+                        (WarehouseShipmentHeader."Shipment Method Code" <> SalesHeader."Shipment Method Code")
                     then begin
-                        SalesHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        SalesHeader."Shipment Method Code" := WarehouseShipmentHeader."Shipment Method Code";
                         ModifyHeader := true;
                     end;
-                    OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice, WarehouseShipmentLineGlobal);
+                    OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WarehouseShipmentHeader, ModifyHeader, Invoice, WarehouseShipmentLineGlobal);
                     if ModifyHeader then begin
                         SalesHeader.Modify();
                         if ReRelease_L then
@@ -313,124 +313,124 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             Database::"Purchase Line": // Return Order
                 begin
                     IsHandled := false;
-                    OnInitSourceDocumentHeaderOnBeforePurchaseHeaderUpdatePostingDate(PurchHeader, WhseShptHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
+                    OnInitSourceDocumentHeaderOnBeforePurchaseHeaderUpdatePostingDate(PurchHeader, WarehouseShipmentHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
                     if not IsHandled then
                         if (PurchHeader."Posting Date" = 0D) or
-                            (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
+                            (PurchHeader."Posting Date" <> WarehouseShipmentHeader."Posting Date")
                         then begin
                             OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WarehouseShipmentLineGlobal, PurchHeader);
                             PurchRelease.Reopen(PurchHeader);
                             PurchRelease.SetSkipCheckReleaseRestrictions();
                             PurchHeader.SetHideValidationDialog(true);
                             PurchHeader.SetCalledFromWhseDoc(true);
-                            PurchHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                            PurchHeader.Validate("Posting Date", WarehouseShipmentHeader."Posting Date");
                             PurchRelease.Run(PurchHeader);
                             ModifyHeader := true;
                         end;
-                    if (WhseShptHeader."Shipment Date" <> 0D) and
-                        (WhseShptHeader."Shipment Date" <> PurchHeader."Expected Receipt Date")
+                    if (WarehouseShipmentHeader."Shipment Date" <> 0D) and
+                        (WarehouseShipmentHeader."Shipment Date" <> PurchHeader."Expected Receipt Date")
                     then begin
-                        PurchHeader."Expected Receipt Date" := WhseShptHeader."Shipment Date";
+                        PurchHeader."Expected Receipt Date" := WarehouseShipmentHeader."Shipment Date";
                         ModifyHeader := true;
                     end;
-                    if WhseShptHeader."External Document No." <> '' then begin
-                        PurchHeader."Vendor Authorization No." := WhseShptHeader."External Document No.";
+                    if WarehouseShipmentHeader."External Document No." <> '' then begin
+                        PurchHeader."Vendor Authorization No." := WarehouseShipmentHeader."External Document No.";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipment Method Code" <> '') and
-                        (WhseShptHeader."Shipment Method Code" <> PurchHeader."Shipment Method Code")
+                    if (WarehouseShipmentHeader."Shipment Method Code" <> '') and
+                        (WarehouseShipmentHeader."Shipment Method Code" <> PurchHeader."Shipment Method Code")
                     then begin
-                        PurchHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        PurchHeader."Shipment Method Code" := WarehouseShipmentHeader."Shipment Method Code";
                         ModifyHeader := true;
                     end;
-                    OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WhseShptHeader, ModifyHeader);
+                    OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WarehouseShipmentHeader, ModifyHeader);
                     if ModifyHeader then
                         PurchHeader.Modify();
                 end;
             Database::"Transfer Line":
                 begin
                     IsHandled := false;
-                    OnInitSourceDocumentHeaderOnBeforeTransferHeaderUpdatePostingDate(TransHeader, WhseShptHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
+                    OnInitSourceDocumentHeaderOnBeforeTransferHeaderUpdatePostingDate(TransHeader, WarehouseShipmentHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
                     if not IsHandled then
                         if (TransHeader."Posting Date" = 0D) or
-                            (TransHeader."Posting Date" <> WhseShptHeader."Posting Date")
+                            (TransHeader."Posting Date" <> WarehouseShipmentHeader."Posting Date")
                         then begin
                             TransHeader.CalledFromWarehouse(true);
-                            TransHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                            TransHeader.Validate("Posting Date", WarehouseShipmentHeader."Posting Date");
                             ModifyHeader := true;
                         end;
-                    if (WhseShptHeader."Shipment Date" <> 0D) and
-                        (TransHeader."Shipment Date" <> WhseShptHeader."Shipment Date")
+                    if (WarehouseShipmentHeader."Shipment Date" <> 0D) and
+                        (TransHeader."Shipment Date" <> WarehouseShipmentHeader."Shipment Date")
                     then begin
-                        TransHeader."Shipment Date" := WhseShptHeader."Shipment Date";
+                        TransHeader."Shipment Date" := WarehouseShipmentHeader."Shipment Date";
                         ModifyHeader := true;
                     end;
-                    if WhseShptHeader."External Document No." <> '' then begin
-                        TransHeader."External Document No." := WhseShptHeader."External Document No.";
+                    if WarehouseShipmentHeader."External Document No." <> '' then begin
+                        TransHeader."External Document No." := WarehouseShipmentHeader."External Document No.";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipping Agent Code" <> '') and
-                        (WhseShptHeader."Shipping Agent Code" <> TransHeader."Shipping Agent Code")
+                    if (WarehouseShipmentHeader."Shipping Agent Code" <> '') and
+                        (WarehouseShipmentHeader."Shipping Agent Code" <> TransHeader."Shipping Agent Code")
                     then begin
-                        TransHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-                        TransHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        TransHeader."Shipping Agent Code" := WarehouseShipmentHeader."Shipping Agent Code";
+                        TransHeader."Shipping Agent Service Code" := WarehouseShipmentHeader."Shipping Agent Service Code";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipping Agent Service Code" <> '') and
-                        (WhseShptHeader."Shipping Agent Service Code" <>
+                    if (WarehouseShipmentHeader."Shipping Agent Service Code" <> '') and
+                        (WarehouseShipmentHeader."Shipping Agent Service Code" <>
                         TransHeader."Shipping Agent Service Code")
                     then begin
                         TransHeader."Shipping Agent Service Code" :=
-                            WhseShptHeader."Shipping Agent Service Code";
+                            WarehouseShipmentHeader."Shipping Agent Service Code";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipment Method Code" <> '') and
-                        (WhseShptHeader."Shipment Method Code" <> TransHeader."Shipment Method Code")
+                    if (WarehouseShipmentHeader."Shipment Method Code" <> '') and
+                        (WarehouseShipmentHeader."Shipment Method Code" <> TransHeader."Shipment Method Code")
                     then begin
-                        TransHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        TransHeader."Shipment Method Code" := WarehouseShipmentHeader."Shipment Method Code";
                         ModifyHeader := true;
                     end;
-                    OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(TransHeader, WhseShptHeader, ModifyHeader);
+                    OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(TransHeader, WarehouseShipmentHeader, ModifyHeader);
                     if ModifyHeader then
                         TransHeader.Modify();
                 end;
             Database::"Service Line":
                 begin
                     IsHandled := false;
-                    OnInitSourceDocumentHeaderOnBeforeServiceHeaderUpdatePostingDate(ServiceHeader, WhseShptHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
+                    OnInitSourceDocumentHeaderOnBeforeServiceHeaderUpdatePostingDate(ServiceHeader, WarehouseShipmentHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
                     if not IsHandled then
-                        if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WhseShptHeader."Posting Date") then begin
+                        if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WarehouseShipmentHeader."Posting Date") then begin
                             ReleaseServiceDocument.Reopen(ServiceHeader);
                             ServiceHeader.SetHideValidationDialog(true);
-                            ServiceHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                            ServiceHeader.Validate("Posting Date", WarehouseShipmentHeader."Posting Date");
                             ReleaseServiceDocument.Run(ServiceHeader);
                             ServiceHeader.Modify();
                         end;
-                    if (WhseShptHeader."Shipping Agent Code" <> '') and
-                        (WhseShptHeader."Shipping Agent Code" <> ServiceHeader."Shipping Agent Code")
+                    if (WarehouseShipmentHeader."Shipping Agent Code" <> '') and
+                        (WarehouseShipmentHeader."Shipping Agent Code" <> ServiceHeader."Shipping Agent Code")
                     then begin
-                        ServiceHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-                        ServiceHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        ServiceHeader."Shipping Agent Code" := WarehouseShipmentHeader."Shipping Agent Code";
+                        ServiceHeader."Shipping Agent Service Code" := WarehouseShipmentHeader."Shipping Agent Service Code";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipping Agent Service Code" <> '') and
-                        (WhseShptHeader."Shipping Agent Service Code" <> ServiceHeader."Shipping Agent Service Code")
+                    if (WarehouseShipmentHeader."Shipping Agent Service Code" <> '') and
+                        (WarehouseShipmentHeader."Shipping Agent Service Code" <> ServiceHeader."Shipping Agent Service Code")
                     then begin
-                        ServiceHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
+                        ServiceHeader."Shipping Agent Service Code" := WarehouseShipmentHeader."Shipping Agent Service Code";
                         ModifyHeader := true;
                     end;
-                    if (WhseShptHeader."Shipment Method Code" <> '') and
-                        (WhseShptHeader."Shipment Method Code" <> ServiceHeader."Shipment Method Code")
+                    if (WarehouseShipmentHeader."Shipment Method Code" <> '') and
+                        (WarehouseShipmentHeader."Shipment Method Code" <> ServiceHeader."Shipment Method Code")
                     then begin
-                        ServiceHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
+                        ServiceHeader."Shipment Method Code" := WarehouseShipmentHeader."Shipment Method Code";
                         ModifyHeader := true;
                     end;
-                    OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify(ServiceHeader, WhseShptHeader, ModifyHeader);
+                    OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify(ServiceHeader, WarehouseShipmentHeader, ModifyHeader);
                     if ModifyHeader then
                         ServiceHeader.Modify();
                 end;
             else
-                OnInitSourceDocumentHeader(WhseShptHeader, WarehouseShipmentLineGlobal);
+                OnInitSourceDocumentHeader(WarehouseShipmentHeader, WarehouseShipmentLineGlobal);
         end;
 
         OnAfterInitSourceDocumentHeader(WarehouseShipmentLineGlobal);
@@ -861,7 +861,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         // replace whole function by using OnBeforeHandleSalesLine
         IsHandled := false;
-        OnBeforeHandleSalesLine(WarehouseShipmentLine, SalesLine, SalesHeader, WhseShptHeader, ModifyLine, IsHandled);
+        OnBeforeHandleSalesLine(WarehouseShipmentLine, SalesLine, SalesHeader, WarehouseShipmentHeader, ModifyLine, IsHandled);
         if IsHandled then
             exit;
 
@@ -915,14 +915,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                     -WarehouseShipmentLine."Qty. to Ship" + SalesLine."Return Qty. Received" - SalesLine."Quantity Invoiced");
                         end;
                     end;
-                    ShouldModifyShipmentDate := (WhseShptHeader."Shipment Date" <> 0D) and (SalesLine."Shipment Date" <> WhseShptHeader."Shipment Date") and (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding");
-                    OnHandleSalesLineOnAfterCalcShouldModifyShipmentDate(WhseShptHeader, WarehouseShipmentLine, SalesLine, ShouldModifyShipmentDate);
+                    ShouldModifyShipmentDate := (WarehouseShipmentHeader."Shipment Date" <> 0D) and (SalesLine."Shipment Date" <> WarehouseShipmentHeader."Shipment Date") and (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding");
+                    OnHandleSalesLineOnAfterCalcShouldModifyShipmentDate(WarehouseShipmentHeader, WarehouseShipmentLine, SalesLine, ShouldModifyShipmentDate);
                     if ShouldModifyShipmentDate then begin
-                        SalesLine."Shipment Date" := WhseShptHeader."Shipment Date";
+                        SalesLine."Shipment Date" := WarehouseShipmentHeader."Shipment Date";
                         ModifyLine := true;
                         if ATOLineFound then
                             if AsmHeader.Get(ATOLink."Assembly Document Type", ATOLink."Assembly Document No.") then begin
-                                AsmHeader."Due Date" := WhseShptHeader."Shipment Date";
+                                AsmHeader."Due Date" := WarehouseShipmentHeader."Shipment Date";
                                 AsmHeader.Modify(true);
                             end;
                     end;
@@ -980,7 +980,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         ModifyLine: Boolean;
     begin
         IsHandled := false;
-        OnBeforeHandlePurchaseLine(WarehouseShipmentLine, PurchLine, WhseShptHeader, ModifyLine, IsHandled);
+        OnBeforeHandlePurchaseLine(WarehouseShipmentLine, PurchLine, WarehouseShipmentHeader, ModifyLine, IsHandled);
         if IsHandled then
             exit;
 
@@ -1013,11 +1013,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                   WarehouseShipmentLine."Qty. to Ship" + PurchLine."Return Qty. Shipped" - PurchLine."Quantity Invoiced");
                         end;
                     end;
-                    if (WhseShptHeader."Shipment Date" <> 0D) and
-                       (PurchLine."Expected Receipt Date" <> WhseShptHeader."Shipment Date") and
+                    if (WarehouseShipmentHeader."Shipment Date" <> 0D) and
+                       (PurchLine."Expected Receipt Date" <> WarehouseShipmentHeader."Shipment Date") and
                        (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding")
                     then begin
-                        PurchLine."Expected Receipt Date" := WhseShptHeader."Shipment Date";
+                        PurchLine."Expected Receipt Date" := WarehouseShipmentHeader."Shipment Date";
                         ModifyLine := true;
                     end;
                     if PurchLine."Bin Code" <> WarehouseShipmentLine."Bin Code" then begin
@@ -1053,7 +1053,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         ModifyLine: Boolean;
     begin
         IsHandled := false;
-        OnBeforeHandleTransferLine(WarehouseShipmentLine, TransLine, WhseShptHeader, ModifyLine, IsHandled);
+        OnBeforeHandleTransferLine(WarehouseShipmentLine, TransLine, WarehouseShipmentHeader, ModifyLine, IsHandled);
         if IsHandled then
             exit;
 
@@ -1068,11 +1068,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     ModifyLine := TransLine."Qty. to Ship" <> WarehouseShipmentLine."Qty. to Ship";
                     if ModifyLine then
                         ValidateTransferLineQtyToShip(TransLine, WarehouseShipmentLine);
-                    if (WhseShptHeader."Shipment Date" <> 0D) and
-                       (TransLine."Shipment Date" <> WhseShptHeader."Shipment Date") and
+                    if (WarehouseShipmentHeader."Shipment Date" <> 0D) and
+                       (TransLine."Shipment Date" <> WarehouseShipmentHeader."Shipment Date") and
                        (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding")
                     then begin
-                        TransLine."Shipment Date" := WhseShptHeader."Shipment Date";
+                        TransLine."Shipment Date" := WarehouseShipmentHeader."Shipment Date";
                         ModifyLine := true;
                     end;
                     if TransLine."Transfer-from Bin Code" <> WarehouseShipmentLine."Bin Code" then begin
@@ -1633,27 +1633,27 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         WhsePostShipmentFunctions_LC.PreparePosting_FN(WarehouseShipmentLine);         //called in OnBeforeRun_FN()
     end;
 
-    local procedure BETFNOnAfterPostWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure BETFNOnAfterPostWhseShipment(var WarehouseShipmentHeader_P: Record "Warehouse Shipment Header")
     var
         WhsePostShipmentFunctions_LC: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
         // [cronus-object-functions] fashion functionality after warehouse shipment posting.
-        WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
+        WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader_P);
     end;
 
 
     // [Obsolete('replaced by cronus whse ship post codeunit 5760', '23.1.')]
-    local procedure BETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure BETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader_P: Record "Warehouse Shipment Header")
     var
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(WarehouseShipmentHeader, IsHandled);
+        OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(WarehouseShipmentHeader_P, IsHandled);
         if IsHandled then
             exit;
         // [freight-costs] posted warehouse shipment handle additional costs.
-        WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Shipping No.");
+        WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader_P."No.", WarehouseShipmentHeader_P."Shipping No.");
     end;
 
     #region BE-terna Fashion
@@ -1899,7 +1899,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [Obsolete('Missing IntegrationEvent Tag', '22.3')]
-    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
+    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader_P: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     begin
 
     end;

@@ -190,7 +190,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Next Bin Description For Pick';
         }
-        field(309; "Next Container No. For Pick"; Code[10])
+        field(309; "Next Container No. For Pick"; Code[20])
         {
             Caption = 'Next Container No. For Pick';
         }
@@ -295,7 +295,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Transfer Bin Scanned Descr.';
         }
-        field(700; "Picking Carriage No."; Code[10])
+        field(700; "Picking Carriage No."; Code[20])
         {
             Caption = 'Picking Carriage No.';
         }

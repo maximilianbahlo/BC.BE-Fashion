@@ -1654,9 +1654,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         this.OnAfterCreateVariant(BETFNINPRICATLine);
         //Funktion zur Anlage von VK-Preisen zu implementieren
-        this.
-        //Funktion zur Anlage von VK-Preisen zu implementieren
-        UpdatePriceTables(BETFNINPRICATLine);
+        this.UpdatePriceTables(BETFNINPRICATLine);
     end;
 
     procedure UpdateItemColourAssignedSeason(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
@@ -2435,6 +2433,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Event obsoleted, not used', '25.1')]
     local procedure OnAfterFillAssocTablesCreateNewVariant(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; ItemNo: Code[20]; VariantCode: Code[10])
     begin
     end;

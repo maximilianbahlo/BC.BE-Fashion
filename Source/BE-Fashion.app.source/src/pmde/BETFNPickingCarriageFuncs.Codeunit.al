@@ -44,7 +44,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     /// </summary>
     /// <param name="DocumentNo_P">Code[10].</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure CheckDocumentIsOpen(DocumentNo_P: Code[10]): Boolean
+    procedure CheckDocumentIsOpen(DocumentNo_P: Code[20]): Boolean
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
     begin

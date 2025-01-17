@@ -142,14 +142,6 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInitValueEntry(ValueEntry, ItemJournalLine);
     end;
 
-    local procedure OnAfterCheckItemTrackingInfo_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var TrackingSpecification_PT: Record "Tracking Specification"; SNInfoRequired_P: Boolean; LotInfoRequired_P: Boolean)
-    var
-        ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
-    begin
-        // [cronus-object-functions] additional FN tests in CheckItemTrackingInfo().
-        ItemJnlPostLineFunctions_LC.CheckItemTrackingInfo_FN(ItemJnlLine_PT, TrackingSpecification_PT, SNInfoRequired_P, LotInfoRequired_P);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeItemApplnEntryInsert, '', false, false)]
     local procedure OnBeforeItemApplnEntryInsert_FN(var ItemApplicationEntry: Record "Item Application Entry"; GlobalItemLedgerEntry: Record "Item Ledger Entry"; OldItemLedgerEntry: Record "Item Ledger Entry")
     var

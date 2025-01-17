@@ -1970,7 +1970,7 @@ codeunit 5138647 "BET FN Planning Functions"
             BETFNPlanningDocumentLevel."Timestamp Reference Values" := BETFNPlanningDocumentLevel."Timestamp Planning Values";
             BETFNPlanningDocumentLevel."Layout Template" := BETFNPlanningSetup."Default Layout Template";
             BETFNPlanningDocumentLevel.Insert();
-        END;
+        end;
 
         OnAfterInsertPlanDoc(BETFNPlanningDocument);
     end;
@@ -2033,7 +2033,7 @@ codeunit 5138647 "BET FN Planning Functions"
             BETFNPlanningEntryDWH.DeleteAll();
 
             BETFNDialogMgt.CloseDialog();
-        END;
+        end;
 
     end;
 

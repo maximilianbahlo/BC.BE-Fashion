@@ -291,7 +291,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         FindFreeContainer_L: Boolean;
-        CurrContainerNo_L: Code[10];
+        CurrContainerNo_L: Code[20];
         FreeContNotFoundErr: Label 'Es wasn''t found a %1.', Comment = '%1';
         InternalErr: Label 'internal Error!';
         MultipleContAssignedErr: Label 'One Whse.Shipment was assigned more than one %1.', Comment = '%1';
@@ -431,7 +431,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         exit(false);
     end;
 
-    local procedure IsContainerNoFreeForCurrDocument(CurrContainerNo_P: Code[10]; var PickingCarriageHeader_PTT: Record "BET FN Picking Carriage Header" temporary): Boolean
+    local procedure IsContainerNoFreeForCurrDocument(CurrContainerNo_P: Code[20]; var PickingCarriageHeader_PTT: Record "BET FN Picking Carriage Header" temporary): Boolean
     begin
         if not PickingCarriageHeader_PTT.Get(CurrContainerNo_P) then begin
             PickingCarriageHeader_PTT.Init();
@@ -442,7 +442,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         exit(false);
     end;
 
-    local procedure IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; CurrContainerNo_P: Code[10]): Boolean
+    local procedure IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; CurrContainerNo_P: Code[20]): Boolean
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         PickContAlreadyUsedErr: Label '%1 %2 used in an other picking document.', Comment = '%1 %2';
@@ -502,7 +502,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     /// <param name="WarehouseActivityNo_P">Code[20].</param>
     /// <param name="PickingCarriageNo_P">Code[10].</param>
     /// <param name="PickingContainerNo_P">Code[10].</param>
-    procedure FindOrCreatePackageForContainer(var PackageHeader_PT: Record "BET FN Package Header"; WarehouseShipmentNo_P: Code[20]; WarehouseActivityNo_P: Code[20]; PickingCarriageNo_P: Code[10]; PickingContainerNo_P: Code[10])
+    procedure FindOrCreatePackageForContainer(var PackageHeader_PT: Record "BET FN Package Header"; WarehouseShipmentNo_P: Code[20]; WarehouseActivityNo_P: Code[20]; PickingCarriageNo_P: Code[20]; PickingContainerNo_P: Code[20])
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";

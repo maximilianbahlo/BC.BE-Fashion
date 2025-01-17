@@ -309,6 +309,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     begin
 
         NextLineNo_L := 0;
+        xItemNo_L := '';
 
         CompanyFilter_L := ControllingMatrix_PT.GetFilter("Company Filter");
         DateFilter_L := ControllingMatrix_PT.GetFilter("Date Filter");
@@ -437,6 +438,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         VendorFilter_L: Text[250];
     begin
         NextLineNo_L := 0;
+        xItemNo_L := '';
+        xColourCode_L := '';
 
         CompanyFilter_L := ControllingMatrix_PT.GetFilter("Company Filter");
         DateFilter_L := ControllingMatrix_PT.GetFilter("Date Filter");
@@ -586,6 +589,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         VendorFilter_L: Text[250];
     begin
         NextLineNo_L := 0;
+        xItemCategory_L := '';
 
         CompanyFilter_L := ControllingMatrix_PT.GetFilter("Company Filter");
         DateFilter_L := ControllingMatrix_PT.GetFilter("Date Filter");

@@ -299,7 +299,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
 
         if BETFNPlanningType.Get(BETFNPlanningDocument."Planning Type") and
-            (BETFNPlanningType."Type of Calculation" = BETFNPlanningType."Type of Calculation"::SalesPlan) then begin
+#pragma warning disable AL0432
+        (BETFNPlanningType."Type of Calculation" = BETFNPlanningType."Type of Calculation"::SalesPlan)
+#pragma warning restore AL0432
+            then begin
             BETFNPlanningValueCube.CalcSums("Plan Sales Amount");
 
             //### optional gleich ins Rec zurückschreiben:

@@ -28,7 +28,7 @@ report 5079370 "BET FN Item Information List"
             column(CompName_G; CompName_G)
             {
             }
-            column(STRSUBSTNO__erster_Verkaufszeitraum__1__zweiter_Verkaufszeitraum__2__Period1_G_Period2_G_; StrSubstNo('erster Verkaufszeitraum %1, zweiter Verkaufszeitraum %2', Period1_G, Period2_G))
+            column(STRSUBSTNO__erster_Verkaufszeitraum__1__zweiter_Verkaufszeitraum__2__Period1_G_Period2_G_; StrSubstNo(firstSecondSalesPeriodLbl, Period1_G, Period2_G))
             {
             }
             column("GETFILTERS"; GetFilters())
@@ -1441,6 +1441,7 @@ report 5079370 "BET FN Item Information List"
         VendorCaption_Control1117300015Lbl: Label 'Vendor';
         VendorCaptionLbl: Label 'Vendor';
         with_Inventory_an_Sales_in_the_BranchesCaptionLbl: Label 'with Inventory an Sales in the Branches';
+        firstSecondSalesPeriodLbl: Label 'erster Verkaufszeitraum %1, zweiter Verkaufszeitraum %2', Comment = '%1 first sales period, %2 second sales period';
         FirstPeriod_G: Text[30];
         Period1_G: Text[30];
         Period2_G: Text[30];

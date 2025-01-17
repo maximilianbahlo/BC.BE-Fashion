@@ -20,7 +20,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
-        Receive_L, IsHandled : Boolean;
+        IsHandled: Boolean;
         Selection_L: Integer;
         LostVendorInvNoQst: Label 'Vendor Invoice No. will be lost if you post the Warehouse Receipt without creating an invoice. Do you want to continue anyway?';
         PostReceiptQst: Label 'Do you want to post the receipt?';

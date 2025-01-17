@@ -121,7 +121,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             if ("BET FN Whse Document Type" = const(Assembly)) "Assembly Header"."No." where("Document Type" = const(Order),
                                                                                                            "No." = field("BET FN Whse Document No"));
         }
-        field(5407533; "BET FN Picking Carriage No"; Code[10])
+        field(5407533; "BET FN Picking Carriage No"; Code[20])
         {
             Caption = 'Picking Carriage No.';
             DataClassification = CustomerContent;

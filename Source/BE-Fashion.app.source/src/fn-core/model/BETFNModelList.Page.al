@@ -1402,7 +1402,7 @@ page 5138689 "BET FN Model List"
     /// <returns>Return value of type Code[80].</returns>
     procedure GetSelectionFilter(): Code[80]
     var
-        Item: Record Item;
+        Item_L: Record Item;
         More: Boolean;
         FirstItem: Code[30];
         LastItem: Code[30];
@@ -1410,24 +1410,24 @@ page 5138689 "BET FN Model List"
         ItemCount: Integer;
     begin
         SelectionFilter := '';
-        CurrPage.SetSelectionFilter(Item);
-        ItemCount := Item.Count();
+        CurrPage.SetSelectionFilter(Item_L);
+        ItemCount := Item_L.Count();
         if ItemCount > 0 then begin
-            Item.Find('-');
+            Item_L.Find('-');
             while ItemCount > 0 do begin
                 ItemCount := ItemCount - 1;
-                Item.MarkedOnly(false);
-                FirstItem := Item."No.";
+                Item_L.MarkedOnly(false);
+                FirstItem := Item_L."No.";
                 LastItem := FirstItem;
                 More := (ItemCount > 0);
                 while More do
-                    if Item.Next() = 0 then
+                    if Item_L.Next() = 0 then
                         More := false
                     else
-                        if not Item.Mark() then
+                        if not Item_L.Mark() then
                             More := false
                         else begin
-                            LastItem := Item."No.";
+                            LastItem := Item_L."No.";
                             ItemCount := ItemCount - 1;
                             if ItemCount = 0 then
                                 More := false;
@@ -1439,8 +1439,8 @@ page 5138689 "BET FN Model List"
                 else
                     SelectionFilter := CopyStr(SelectionFilter + FirstItem + '..' + LastItem, 1, MaxStrLen(SelectionFilter));
                 if ItemCount > 0 then begin
-                    Item.MarkedOnly(true);
-                    Item.Next();
+                    Item_L.MarkedOnly(true);
+                    Item_L.Next();
                 end;
             end;
         end;

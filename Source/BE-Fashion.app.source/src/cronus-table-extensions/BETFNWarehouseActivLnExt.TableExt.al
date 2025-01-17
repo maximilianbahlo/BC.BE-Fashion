@@ -163,14 +163,14 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             Caption = 'Container No.';
         }
         #region [pmde]
-        field(5232661; "BET FN Picking Carriage No"; Code[10])
+        field(5232661; "BET FN Picking Carriage No"; Code[20])
         {
             Caption = 'Picking Carriage Code';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
             ToolTip = 'Specifies the Picking Carriage No.';
         }
-        field(5232662; "BET FN Picking Container No"; Code[10])
+        field(5232662; "BET FN Picking Container No"; Code[20])
         {
             Caption = 'Picking Container No.';
             DataClassification = CustomerContent;
