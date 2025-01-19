@@ -529,7 +529,7 @@ page 5138689 "BET FN Model List"
                         Image = Warehouse;
                         RunObject = page "Warehouse Entries";
                         RunPageLink = "Item No." = field("No.");
-                        RunPageView = sorting("Item No.", "Location Code", "Variant Code", "Bin Type Code", "Unit of Measure Code", "Lot No.", "Serial No.", Dedicated);
+                        RunPageView = sorting("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated, "Package No.", "SIFT Bucket No.");
                     }
                     action("Stock Value Entry")
                     {
