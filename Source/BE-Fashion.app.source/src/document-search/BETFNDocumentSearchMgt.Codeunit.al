@@ -4593,7 +4593,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             if DocumentSearch_PT.GetFilter("Document No. Filter") <> '' then begin
                 PostedWhseShptHeader_LT.SetFilter("Whse. Shipment No.", GetFilterString(DocumentSearch_PT.GetFilter("Document No. Filter")));
                 if PostedWhseShptHeader_LT.IsEmpty() then begin
-                    PostedWhseShptHeader_LT.Setrange("Whse. Shipment No.");
+                    PostedWhseShptHeader_LT.SetRange("Whse. Shipment No.");
                     PostedWhseShptHeader_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Document No. Filter")));
                 end
             end;

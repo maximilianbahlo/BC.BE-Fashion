@@ -1979,7 +1979,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     begin
         FashionLayoutMgt_GC.SetTotalLabels(PurchCrMemoHdr_PT."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchCrMemoHdr_PT."Purchaser Code", CurrPurchPersText);
-        PurchaserText := CopyStr(CurrPurchPersText, 1, maxstrlen(PurchaserText));
+        PurchaserText := CopyStr(CurrPurchPersText, 1, MaxStrLen(PurchaserText));
 
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, PurchCrMemoHdr_PT."Language Code", PurchCrMemoHdr_PT."Buy-from Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 

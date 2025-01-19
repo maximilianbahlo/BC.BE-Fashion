@@ -1697,7 +1697,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
         CurrSalesPersText: Text[50];
     begin
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesShipmentHeader_PT."Salesperson Code", CurrSalesPersText);
-        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, MaxStrLen(SalesPersonText));
 
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesShipmentHeader_PT."Language Code", SalesShipmentHeader_PT."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
