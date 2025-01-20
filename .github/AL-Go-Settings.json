@@ -18,7 +18,7 @@
   },
   "deployToBE-Fashion-QA": {
     "EnvironmentName": "BE-Fashion-QA",
-    "DependencyInstallMode": "forceUpgrade",
+    "DependencyInstallMode": "ignore",
     "ContinuousDeployment": false,
     "Scope": "Dev",
     "SyncMode": "ForceSync",
