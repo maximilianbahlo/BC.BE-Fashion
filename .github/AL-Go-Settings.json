@@ -23,7 +23,8 @@
     "Scope": "Dev",
     "SyncMode": "ForceSync",
     "Branches": [
-      "main"
+      "main",
+      "feature/*"
     ]
   },
   "deliverToAppSource": {
