@@ -437,6 +437,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         OrderItemLocationLbl: Label 'Order %1, Item %2, Location %3', Comment = '%1 %2 %3';
         StatusMustBePresetErr: Label 'Status must be "Preselection created" or "Allocated".';
         WindowText_L: Text[80];
+        IsHandled: Boolean;
     begin
         if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
                                                     PickingProposalHeader_PT.Status::Allocated])
@@ -487,12 +488,15 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                 // Prüfen, ob unterdessen mehr zuteilbar ist wegen Umlagerungen...
                 if PickingProposalLine_LT."Qty. not allocated" > 0 then begin
-                    DecimalBuffer_L := GetQuantityToAllocate(SalesLine_LT);
+                    OnBeforeReQtyToAllocate(SalesLine_LT, QuantityToShip_L, DecimalBuffer_L, IsHandled);
+                    if not IsHandled then begin
+                        DecimalBuffer_L := GetQuantityToAllocate(SalesLine_LT);
 
-                    if DecimalBuffer_L > PickingProposalLine_LT."Qty. not allocated" then
-                        QuantityToShip_L := QuantityToShip_L + PickingProposalLine_LT."Qty. not allocated"
-                    else
-                        QuantityToShip_L := QuantityToShip_L + DecimalBuffer_L;
+                        if DecimalBuffer_L > PickingProposalLine_LT."Qty. not allocated" then
+                            QuantityToShip_L := QuantityToShip_L + PickingProposalLine_LT."Qty. not allocated"
+                        else
+                            QuantityToShip_L := QuantityToShip_L + DecimalBuffer_L;
+                    end;
                 end;
 
                 SalesLineCorrQty_L := PickingProposalLine_LT."Source Quantity" - SalesLine_LT."Outstanding Quantity";
@@ -2345,6 +2349,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterStartCreateWhsShpWithPresel(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var TempWhsShipHeaderCreated: Record "Warehouse Shipment Header" temporary; var TempCustomerCreated: Record Customer temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReQtyToAllocate(var SalesLine: Record "Sales Line"; var QuantityToShip: Decimal; var DecimalBuffer: Decimal; var IsHandled: Boolean)
     begin
     end;
 }
