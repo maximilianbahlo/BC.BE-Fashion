@@ -868,12 +868,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     procedure ShowSessionInformation()
     var
-        Session: Record Session;
         BETFNMDESessionInformation: Page "BET FN MDE Session Information";
     begin
-        Clear(Session);
-        Session.SetRange("My Session", true);
-        Session.FindFirst();
         Clear(BETFNMDESessionInformation);
         BETFNMDESessionInformation.RunModal();
     end;

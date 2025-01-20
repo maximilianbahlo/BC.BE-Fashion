@@ -1065,13 +1065,26 @@ page 5407563 "BET FN Mobile Contact List"
 
                 actionref(PriceLists_Promoted; PriceLists)
                 {
+                    ObsoleteReason = '#32289 Pending removal - Action not used';
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    Visible = false;
                 }
                 actionref(PriceLines_Promoted; PriceLines)
                 {
+                    ObsoleteReason = '#32289 Pending removal - Action not used';
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    Visible = false;
                 }
                 actionref(DiscountLines_Promoted; DiscountLines)
                 {
+                    ObsoleteReason = '#32289 Pending removal - Action not used';
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    Visible = false;
                 }
+
             }
             group(Category_Category5)
             {
@@ -1150,41 +1163,6 @@ page 5407563 "BET FN Mobile Contact List"
         StyleIsStrong := Rec.Type = Rec.Type::Company;
     end;
 
-    trigger OnOpenPage()
-    var
-        CRMIntegrationManagement: Codeunit "CRM Integration Management";
-    begin
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled();
-        CDSIntegrationEnabled := CRMIntegrationManagement.IsCDSIntegrationEnabled();
-
-        UpdateContactBusinessRelationOnContacts();
-    end;
-
-    local procedure UpdateContactBusinessRelationOnContacts()
-    var
-        [SecurityFiltering(SecurityFilter::Filtered)]
-        ContactRec: Record Contact;
-        ContactToUpdate: Record Contact;
-        IsHandled: Boolean;
-        ContactBusinessRelation: Enum "Contact Business Relation";
-    begin
-        IsHandled := false;
-        OnBeforeUpdateContactBusinessRelationOnContacts(Rec, IsHandled);
-        if IsHandled then
-            exit;
-
-        ContactRec.SetRange("Contact Business Relation", ContactBusinessRelation::" ");
-        if ContactRec.IsEmpty() then
-            exit;
-
-        ContactRec.FindSet();
-        repeat
-            ContactToUpdate.Get(ContactRec."No.");
-            if (ContactToUpdate.UpdateBusinessRelation()) then
-                ContactToUpdate.Modify();
-        until ContactRec.Next() = 0;
-    end;
-
     var
         CRMCouplingManagement: Codeunit "CRM Coupling Management";
         CanSendEmail: Boolean;
@@ -1235,6 +1213,7 @@ page 5407563 "BET FN Mobile Contact List"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#36025 Pending removal. Use Event on standard contact list.', '25.2')]
     local procedure OnBeforeUpdateContactBusinessRelationOnContacts(Contact: Record Contact; var IsHandled: Boolean)
     begin
     end;

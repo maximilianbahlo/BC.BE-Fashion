@@ -233,17 +233,8 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         {
             Caption = 'Ignore Item';
             ToolTip = 'Specifies if the item will be ignored.';
-            trigger OnValidate()
-            var
-                Item_LT: Record Item;
-            begin
-                if "Item No." <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.Get("Item No.");
-                    Item_LT.Modify();
-                end;
-            end;
         }
+
         field(30; "First Receipt Date"; Date)
         {
             Caption = 'First Receipt Date';
