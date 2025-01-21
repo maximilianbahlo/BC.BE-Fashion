@@ -20,7 +20,6 @@ BE-terna Fashion providing solutions for the fashion industry using Business Cen
 ## Testing
 - [BE-Fashion Cloud Environemnt](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/BE-Fashion)
 - [QA](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/BE-Fashion-QA)
-    - Will always Update on CI/CD to ensure the latest version is available and working for testing
 
 ## Delivery
 - Feed: https://nuget.pkg.github.com/be-terna-onebc/index.json
