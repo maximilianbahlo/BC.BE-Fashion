@@ -38,9 +38,6 @@
 		"github.copilot.chat.commitMessageGeneration.instructions": [
 			{
 				"file": "copilot/CopilotCommitMessageInstructions.yml"
-			},
-			{
-				"text": "Use conventional commit message format."
 			}
 		]
 		//#endregion
