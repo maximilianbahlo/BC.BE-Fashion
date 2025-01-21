@@ -138,11 +138,14 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
 
             CalcFormula = sum("Purch. Rcpt. Line"."Qty. Rcd. Not Invoiced" where("Document No." = field("No."),
                                                                                   Type = const(Item)));
-            Caption = 'Qty. Rcd. Not Invoiced';
+            Caption = 'Return Qty. Shipped Not Invd.';
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Quantity that is received but not invoiced.';
+            ObsoleteReason = '#35122 Field will be replaced by 5079200; "BET FN Quantity Rcd Not Inv"';
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
         }
         field(5079485; "BET FN Quantity In Invoice"; Decimal)
         {
@@ -154,6 +157,9 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
+            ObsoleteReason = '#35122 Field will be replaced by 5079201; "BET FN Quantity In Inv"';
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
         }
         field(5079490; "BET FN Vendor Shipment No"; Code[35])
         {
@@ -178,6 +184,26 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             Caption = 'Source No.';
             DataClassification = CustomerContent;
             Editable = false;
+        }
+        field(5079200; "BET FN Quantity Rcd Not Inv"; Decimal)
+        {
+            Caption = 'Quantity Rcd Not Inv';
+            CalcFormula = sum("Return Shipment Line"."Return Qty. Shipped Not Invd." where("Document No." = field("No."),
+                                                                                  Type = const(Item)));
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity that is shipped but not invoiced.';
+        }
+        field(5079201; "BET FN Quantity In Inv"; Decimal)
+        {
+            Caption = 'Quantity In Inv';
+            CalcFormula = sum("Return Shipment Line"."BET FN Quantity In Cr Memo" where("Document No." = field("No."),
+                                                                  Type = const(Item)));
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity in cr. memo';
         }
         #region [intercompany]
         field(5232600; "BET FN Intercompany Dest Co"; Text[30])
