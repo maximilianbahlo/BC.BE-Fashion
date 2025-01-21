@@ -60,6 +60,10 @@ page 5079216 "BET FN Assigned Colours"
                 {
                     Visible = false;
                 }
+                field("RGB Hex Value"; Rec."RGB Hex Value")
+                {
+                    ToolTip = 'Specifies the RGB Hex Value.';
+                }
             }
         }
         area(FactBoxes)
@@ -134,6 +138,45 @@ page 5079216 "BET FN Assigned Colours"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        area(Processing)
+        {
+            group("Correct RGB Values")
+            {
+                Caption = 'Correct RGB Values';
+                action("Run Correct Single RGB Values")
+                {
+                    Caption = 'Run Correct Single RGB Values';
+                    Image = UpdateDescription;
+                    ToolTip = 'Recalculate single RGB Values from "RGB Value" field for selected colours';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        ColoursAssigned: Record "BET FN Colours Assigned";
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                    begin
+                        CurrPage.SetSelectionFilter(ColoursAssigned);
+                        BETFNColourFunctionsFN.CorrectRGBValueOnColourAssigned(ColoursAssigned);
+                    end;
+                }
+                action("Run Correct RGB Values")
+                {
+                    Caption = 'Run Correct RGB Value';
+                    Image = UpdateDescription;
+                    ToolTip = 'Recalculate RGB Value from Single RGB Values for selected colours';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        ColoursAssigned: Record "BET FN Colours Assigned";
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                    begin
+                        CurrPage.SetSelectionFilter(ColoursAssigned);
+                        BETFNColourFunctionsFN.CorrectSingleRGBValueOnColourAssigned(ColoursAssigned);
+                    end;
+                }
             }
         }
         area(Promoted)

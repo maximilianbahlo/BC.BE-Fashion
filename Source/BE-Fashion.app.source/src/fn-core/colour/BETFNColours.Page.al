@@ -41,6 +41,10 @@ page 5079215 "BET FN Colours"
                 field("RGB Value"; Rec."RGB Value")
                 {
                 }
+                field("RGB HEX Value"; Rec."RGB Hex Value")
+                {
+                    ToolTip = 'Specifies the RGB Hex Value.';
+                }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
                 }
@@ -106,6 +110,43 @@ page 5079215 "BET FN Colours"
                         BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
                     begin
                         BETFNColourFunctionsFN.ValidateColourPictureInColourList()
+                    end;
+                }
+            }
+
+            group("Correct RGB Values")
+            {
+                Caption = 'Correct RGB Values';
+                action("Run Correct Single RGB Values")
+                {
+                    Caption = 'Run Correct Single RGB Values';
+                    Image = UpdateDescription;
+                    ToolTip = 'Recalculate single RGB Values from "RGB Value" field for selected colours';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        Colour: Record "BET FN Colour";
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                    begin
+                        CurrPage.SetSelectionFilter(Colour);
+                        BETFNColourFunctionsFN.CorrectRGBValueOnColour(Colour);
+                    end;
+                }
+                action("Run Correct RGB Values")
+                {
+                    Caption = 'Run Correct RGB Value';
+                    Image = UpdateDescription;
+                    ToolTip = 'Recalculate RGB Value from Single RGB Values for selected colours';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        Colour: Record "BET FN Colour";
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                    begin
+                        CurrPage.SetSelectionFilter(Colour);
+                        BETFNColourFunctionsFN.CorrectSingleRGBValueOnColour(Colour);
                     end;
                 }
             }

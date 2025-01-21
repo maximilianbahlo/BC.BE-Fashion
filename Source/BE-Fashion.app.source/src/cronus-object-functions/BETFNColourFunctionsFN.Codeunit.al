@@ -9,51 +9,55 @@ codeunit 5407590 "BET FN Colour Functions FN"
     /// <summary>
     /// RgbFromNavColorValue.
     /// </summary>
-    /// <param name="NavColor_P">Integer.</param>
-    /// <param name="Red_P">VAR Integer.</param>
-    /// <param name="Green_P">VAR Integer.</param>
-    /// <param name="Blue_P">VAR Integer.</param>
-    procedure RgbFromNavColorValue(NavColor_P: Integer; var Red_P: Integer; var Green_P: Integer; var Blue_P: Integer)
+    /// <param name="NavColor">Integer.</param>
+    /// <param name="Red">VAR Integer.</param>
+    /// <param name="Green">VAR Integer.</param>
+    /// <param name="Blue">VAR Integer.</param>
+    var
+        NoHexValueErr: Label 'No valid hex value';
+
+    procedure RgbFromNavColorValue(NavColor: Integer; var Red: Integer; var Green: Integer; var Blue: Integer)
     var
         IsHandled: Boolean;
     begin
-        OnBeforeRgbFromNavColorValue(NavColor_P, Red_P, Green_P, Blue_P, IsHandled);
+        OnBeforeRgbFromNavColorValue(NavColor, Red, Green, Blue, IsHandled);
         if IsHandled then
             exit;
 
-        Red_P := 0;
-        Green_P := 0;
-        Blue_P := 0;
+        Red := 0;
+        Green := 0;
+        Blue := 0;
 
-        if NavColor_P >= 256 * 256 then begin
-            Blue_P := NavColor_P div (256 * 256);
-            NavColor_P := NavColor_P mod (256 * 256);
+        if NavColor >= 256 * 256 then begin
+            Red := NavColor div (256 * 256);
+            NavColor := NavColor mod (256 * 256);
         end;
-        if NavColor_P >= 256 then begin
-            Green_P := NavColor_P div 256;
-            Red_P := NavColor_P mod 256;
+        if NavColor >= 256 then begin
+            Green := NavColor div 256;
+            Blue := NavColor mod 256;
         end else
-            Red_P := NavColor_P;
+            Blue := NavColor;
     end;
 
     /// <summary>
     /// RgbToNavColorValue.
     /// </summary>
-    /// <param name="Red_P">Integer.</param>
-    /// <param name="Green_P">Integer.</param>
-    /// <param name="Blue_P">Integer.</param>
+    /// <param name="Red">Integer.</param>
+    /// <param name="Green">Integer.</param>
+    /// <param name="Blue">Integer.</param>
     /// <returns>Return value of type Integer.</returns>
-    procedure RgbToNavColorValue(Red_P: Integer; Green_P: Integer; Blue_P: Integer): Integer
+    procedure RgbToNavColorValue(Red: Integer; Green: Integer; Blue: Integer): Integer
     var
         IsHandled: Boolean;
         RGBValue: Integer;
     begin
-        OnBeforeRgbToNavColorValue(Red_P, Green_P, Blue_P, RGBValue, IsHandled);
+        OnBeforeRgbToNavColorValue(Red, Green, Blue, RGBValue, IsHandled);
         if IsHandled then
             exit(RGBValue);
 
-        exit(Red_P + Green_P * 256 + Blue_P * 256 * 256);
+        exit(Blue + Green * 256 + Red * 256 * 256);
     end;
+
 
     /// <summary>
     /// Saves a new image from the given RGB values to the specified stream.
@@ -160,6 +164,107 @@ codeunit 5407590 "BET FN Colour Functions FN"
         BETFNStatusColours."Picture (Media)".ImportStream(InStream, 'Colour Image');
     end;
 
+    #region Convert Functions
+
+    procedure HexToInt(HexValue: Text): Integer;
+    var
+        Math: Codeunit Math;
+        IntBuffer: Integer;
+        i: Integer;
+        HexLenght: Integer;
+        IntResult: Integer;
+    begin
+        IntBuffer := 0;
+        IntResult := 0;
+        HexLenght := StrLen(HexValue);
+
+        for i := 1 to HexLenght Do begin
+            case HexValue[i] of
+                '0' .. '9':
+                    Evaluate(IntBuffer, HexValue[i]);
+                'A' .. 'F':
+                    IntBuffer := GetIntFromHex(HexValue[i]);
+                else
+                    Error(NoHexValueErr);
+
+            end;
+
+            IntResult += IntBuffer * Math.Pow(16, HexLenght - i);
+
+        end;
+        exit(IntResult);
+    end;
+
+    local procedure GetIntFromHex(HexValue: Text[1]): Integer
+    begin
+        case HexValue of
+            'A':
+                exit(10);
+            'B':
+                exit(11);
+            'C':
+                exit(12);
+            'D':
+                exit(13);
+            'E':
+                exit(14);
+            'F':
+                exit(15);
+            else
+                Error(NoHexValueErr);
+
+        end;
+    end;
+
+    #endregion COnvert Functions
+
+    #region Page Functions
+    procedure CorrectRGBValueOnColour(var BETFNColour: Record "BET FN Colour")
+    begin
+        if BETFNColour.FindSet(true) then
+            repeat
+                RgbFromNavColorValue(BETFNColour."RGB Value", BETFNColour."RGB Value (Red)", BETFNColour."RGB Value (Green)", BETFNColour."RGB Value (Blue)");
+
+                BETFNColour.Modify();
+            until BETFNColour.Next() = 0;
+    end;
+
+    procedure CorrectSingleRGBValueOnColour(var BETFNColour: Record "BET FN Colour")
+    var
+        TypeHelper: Codeunit "Type Helper";
+    begin
+        if BETFNColour.FindSet(true) then
+            repeat
+                BETFNColour."RGB Value" := RgbToNavColorValue(BETFNColour."RGB Value (Red)", BETFNColour."RGB Value (Green)", BETFNColour."RGB Value (Blue)");
+                BETFNColour."RGB Hex Value" := CopyStr(TypeHelper.IntToHex(BETFNColour."RGB Value"), 1, MaxStrLen(BETFNColour."RGB Hex Value"));
+                BETFNColour.Modify();
+            until BETFNColour.Next() = 0;
+    end;
+
+    procedure CorrectRGBValueOnColourAssigned(var BETFNColoursAssigned: Record "BET FN Colours Assigned")
+    begin
+        if BETFNColoursAssigned.FindSet(true) then
+            repeat
+                RgbFromNavColorValue(BETFNColoursAssigned."RGB Value", BETFNColoursAssigned."RGB Value (Red)", BETFNColoursAssigned."RGB Value (Green)", BETFNColoursAssigned."RGB Value (Blue)");
+                BETFNColoursAssigned.Modify();
+            until BETFNColoursAssigned.Next() = 0;
+
+
+    end;
+
+    procedure CorrectSingleRGBValueOnColourAssigned(var BETFNColoursAssigned: Record "BET FN Colours Assigned")
+    var
+        TypeHelper: Codeunit "Type Helper";
+    begin
+        if BETFNColoursAssigned.FindSet(true) then
+            repeat
+                BETFNColoursAssigned."RGB Value" := RgbToNavColorValue(BETFNColoursAssigned."RGB Value (Red)", BETFNColoursAssigned."RGB Value (Green)", BETFNColoursAssigned."RGB Value (Blue)");
+                BETFNColoursAssigned."RGB Hex Value" := CopyStr(TypeHelper.IntToHex(BETFNColoursAssigned."RGB Value"), 1, MaxStrLen(BETFNColoursAssigned."RGB Hex Value"));
+                BETFNColoursAssigned.Modify();
+            until BETFNColoursAssigned.Next() = 0;
+    end;
+    #endregion Page Functions
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeRgbFromNavColorValue(NavColor_P: Integer; var Red_P: Integer; var Green_P: Integer; var Blue_P: Integer; var IsHandled: Boolean)
     begin
@@ -169,4 +274,7 @@ codeunit 5407590 "BET FN Colour Functions FN"
     local procedure OnBeforeRgbToNavColorValue(Red_P: Integer; Green_P: Integer; Blue_P: Integer; var RGBValue: Integer; var IsHandled: Boolean)
     begin
     end;
+
+
+
 }

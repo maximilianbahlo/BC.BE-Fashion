@@ -62,6 +62,8 @@ table 5079215 "BET FN Colour"
             begin
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
+                "RGB Hex Value" := TypeHelper.IntToHex("RGB Value");
+
 
                 ColorFunctions_GC.ImportColourImageToList("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec)
             end;
@@ -101,6 +103,22 @@ table 5079215 "BET FN Colour"
             Caption = 'Picture';
             ToolTip = 'Specifies the Picture.';
         }
+        field(5138675; "RGB Hex Value"; Text[6])
+        {
+            Caption = 'RGB Hex Value';
+            DataClassification = SystemMetadata;
+            ToolTip = 'Specifies the RGB HEX-Value.';
+
+            trigger OnValidate()
+            begin
+
+                if CurrFieldNo = FieldNo("RGB Hex Value") then begin
+                    "RGB Value" := ColorFunctions_GC.HexToInt("RGB Hex Value");
+                    ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
+                end;
+            end;
+        }
+
     }
 
     keys
@@ -146,6 +164,7 @@ table 5079215 "BET FN Colour"
 
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
+        TypeHelper: Codeunit "Type Helper";
 
 }
 

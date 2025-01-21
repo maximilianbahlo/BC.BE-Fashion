@@ -256,9 +256,27 @@ table 5079216 "BET FN Colours Assigned"
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
 
+                "RGB Hex Value" := CopyStr(TypeHelper.IntToHex("RGB Value"), 1, MaxStrLen("RGB Hex Value"));
+
                 ColorFunctions_GC.ImportColourImageToColourAssigned("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec);
             end;
         }
+
+        field(5138671; "RGB Hex Value"; Text[6])
+        {
+            Caption = 'RGB Hex Value';
+            DataClassification = SystemMetadata;
+            ToolTip = 'Specifies the RGB HEX-Value.';
+
+            trigger OnValidate()
+            begin
+                if CurrFieldNo = FieldNo("RGB Hex Value") then begin
+                    "RGB Value" := ColorFunctions_GC.HexToInt("RGB Hex Value");
+                    ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
+                end;
+            end;
+        }
+
     }
 
     keys
@@ -373,6 +391,7 @@ table 5079216 "BET FN Colours Assigned"
         Item_GT: Record Item;
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
         FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
+        TypeHelper: Codeunit "Type Helper";
         RecRefToCheck_GTR: RecordRef;
 
     /// <summary>
