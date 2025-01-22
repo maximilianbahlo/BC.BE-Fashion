@@ -69,7 +69,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         BETFNGetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";
     begin
         // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from transfer line.
-        BETFNGetSourceDocsMgt.FillFNFieldsForTransferLineOnRcptHeader_FN2(WarehouseRequest, WarehouseReceiptHeader, WhseHeaderCreated, true);
+        BETFNGetSourceDocsMgt.FillFNFieldsForTransferLineOnRcptHeader_FN2(WarehouseRequest, WarehouseReceiptHeader, WhseHeaderCreated, OneHeaderCreated);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnTransferLineOnAfterCreateRcptHeader, '', false, false)]
