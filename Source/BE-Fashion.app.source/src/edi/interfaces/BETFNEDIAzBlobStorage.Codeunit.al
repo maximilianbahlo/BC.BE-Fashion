@@ -29,17 +29,17 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         TimeStamp: Text;
     begin
         TimeStamp := BETFNEDIMgt.GetTimeStamp();
-        ArchiveFileName := TimeStamp + GetFileName(FullFileName);
+        ArchiveFileName := TimeStamp + this.GetFileName(FullFileName);
         ArchiveFileName := FileManagement.GetSafeFileName(ArchiveFileName);
-        ABSBlobClient := GetImportArchiveStorageContainerClient();
-        OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
+        ABSBlobClient := this.GetImportArchiveStorageContainerClient();
+        this.OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
         ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileName);
 
         if not ABSOperationResponse.IsSuccessful() then
             Error(ABSOperationResponse.GetError());
         // delete import file
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        ABSBlobClient2 := GetImportStorageContainerClient();
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        ABSBlobClient2 := this.GetImportStorageContainerClient();
         ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
         if not ABSOperationResponse2.IsSuccessful() then
             Error(ABSOperationResponse2.GetError());
@@ -67,19 +67,19 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         TimeStamp: Text;
     begin
         TimeStamp := BETFNEDIMgt.GetTimeStamp();
-        ArchiveFileName := TimeStamp + GetFileName(FullFileName);
+        ArchiveFileName := TimeStamp + this.GetFileName(FullFileName);
         ArchiveFileName := FileManagement.GetSafeFileName(ArchiveFileName);
         ArchivedFileName := ArchiveFileName;
 
-        ABSBlobClient := GetImportArchiveStorageContainerClient();
-        OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
+        ABSBlobClient := this.GetImportArchiveStorageContainerClient();
+        this.OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
         ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileName);
 
         if not ABSOperationResponse.IsSuccessful() then
             Error(ABSOperationResponse.GetError());
         // delete import file
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        ABSBlobClient2 := GetImportStorageContainerClient();
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        ABSBlobClient2 := this.GetImportStorageContainerClient();
         ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
         ImportedFileName := Blob;
     end;
@@ -90,7 +90,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <returns>true when connection works.</returns>
     procedure CheckStorageConnection(): Boolean
     begin
-        CheckDefaultAzContainersAccessable();
+        this.CheckDefaultAzContainersAccessable();
     end;
 
     /// <summary>
@@ -106,7 +106,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <summary>
     /// Downloads the specified export file.
     /// </summary>
-    /// <param name="FilePath">The uri of the export file.</param>
+    /// <param name="FullFileName">The uri of the export file.</param>
     procedure DownloadExportFile(FullFileName: Text[2048])
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
@@ -117,12 +117,12 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
     begin
-        ABSBlobClient := GetExportStorageContainerClient();
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        ABSBlobClient := this.GetExportStorageContainerClient();
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
         // download from archive if file does not exist
         if not ABSOperationResponse.IsSuccessful() then begin
-            ABSBlobClient2 := GetExportArchiveStorageContainerClient();
+            ABSBlobClient2 := this.GetExportArchiveStorageContainerClient();
             ABSOperationResponse2 := ABSBlobClient2.GetBlobAsFile(Blob);
             if not ABSOperationResponse2.IsSuccessful() then
                 Error(ABSOperationResponse2.GetError());
@@ -132,7 +132,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <summary>
     /// Downloads the specified export file.
     /// </summary>
-    /// <param name="FilePath">The uri of the export file.</param>
+    /// <param name="FullFileName">The uri of the export file.</param>
+    /// <param name="ILNReceiver">The ILN of the EDI receiver.</param>
     procedure DownloadExportFile(FullFileName: Text[2048]; ILNReceiver: Code[13])
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
@@ -144,19 +145,19 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
     begin
         // get blob name
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
 
         // get az client
         if ILNReceiver <> '' then begin
-            GetExportStorageContainerForILN(ILNReceiver, StorageAccount, StorageContainer);
-            ABSBlobClient := GetStorageContainerClient(StorageAccount, StorageContainer);
+            this.GetExportStorageContainerForILN(ILNReceiver, StorageAccount, StorageContainer);
+            ABSBlobClient := this.GetStorageContainerClient(StorageAccount, StorageContainer);
         end else
-            ABSBlobClient := GetExportStorageContainerClient();
+            ABSBlobClient := this.GetExportStorageContainerClient();
 
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
         // download from archive if file does not exist
         if not ABSOperationResponse.IsSuccessful() then begin
-            ABSBlobClient2 := GetExportArchiveStorageContainerClient();
+            ABSBlobClient2 := this.GetExportArchiveStorageContainerClient();
             ABSOperationResponse2 := ABSBlobClient2.GetBlobAsFile(Blob);
             if not ABSOperationResponse2.IsSuccessful() then
                 Error(ABSOperationResponse2.GetError());
@@ -166,7 +167,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <summary>
     /// Downloads the given file.
     /// </summary>
-    /// <param name="FilePath">The uri of the file.</param>
+    /// <param name="FullFileName">The uri of the file.</param>
     /// <returns>true if successful, false otherwise.</returns>
     procedure DownloadFile(FullFileName: Text[2048]): Boolean
     var
@@ -176,8 +177,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
     begin
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        ABSBlobClient := GetStorageContainerClient(StorageAccount, StorageContainer);
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        ABSBlobClient := this.GetStorageContainerClient(StorageAccount, StorageContainer);
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
         if ABSOperationResponse.IsSuccessful() then
             exit(true);
@@ -198,16 +199,16 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
     begin
-        ABSBlobClient := GetImportStorageContainerClient();
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        ABSBlobClient := this.GetImportStorageContainerClient();
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
         // download from archive if file does not exist
         if not ABSOperationResponse.IsSuccessful() then begin
-            ABSBlobClient := GetImportArchiveStorageContainerClient();
+            ABSBlobClient := this.GetImportArchiveStorageContainerClient();
             ABSOperationResponse := ABSBlobClient.ListBlobs(ABSContainerContent);
             if not ABSOperationResponse.IsSuccessful() then
                 Error(ABSOperationResponse.GetError());
-            DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+            this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
             ABSContainerContent.Reset();
             ABSContainerContent.SetFilter("Full Name", '*' + '_' + Blob);
             if ABSContainerContent.FindFirst() then
@@ -220,7 +221,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <summary>
     /// Checks if a given file path exists.
     /// </summary>
-    /// <param name="FilePath">The path to the file.</param>
+    /// <param name="FullFileName">The path to the file.</param>
     /// <returns>true if exists, false otherwise.</returns>
     procedure FileExists(FullFileName: Text[2048]): Boolean
     begin
@@ -238,7 +239,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
     begin
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         exit(CopyStr(Blob, 1, 255));
     end;
 
@@ -254,16 +255,16 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageBaseURL: Text;
         StorageContainer: Text;
     begin
-        DeconstructURI(Path, StorageAccount, StorageContainer);
-        ABSBlobClient := GetStorageContainerClient(StorageAccount, StorageContainer);
-        StorageBaseURL := CreateURI(StorageAccount, StorageContainer, '');
-        ListBlobs(ABSBlobClient, StorageBaseURL, NameValueBuffer);
+        this.DeconstructURI(Path, StorageAccount, StorageContainer);
+        ABSBlobClient := this.GetStorageContainerClient(StorageAccount, StorageContainer);
+        StorageBaseURL := this.CreateURI(StorageAccount, StorageContainer, '');
+        this.ListBlobs(ABSBlobClient, StorageBaseURL, NameValueBuffer);
     end;
 
     /// <summary>
     /// Reads a file from a specified uri.
     /// </summary>
-    /// <param name="FilePath">The uri of the file.</param>
+    /// <param name="FullFileName">The uri of the file.</param>
     /// <returns>The file content</returns>
     procedure ReadFile(FullFileName: Text[2048]): List of [Text]
     var
@@ -279,8 +280,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
     begin
-        DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        Authorization := GetAuth();
+        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        Authorization := this.GetAuth();
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, Authorization);
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(Blob, FileInstream);
         if not ABSOperationResponse.IsSuccessful() then
@@ -291,14 +292,14 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         CopyStream(TempBlobOutStream, FileInstream);
         Clear(FileInstream);
 
-        case BETFNEDISetup."Import File Encoding" of
-            BETFNEDISetup."Import File Encoding"::"MS-DOS":
+        case this.BETFNEDISetup."Import File Encoding" of
+            this.BETFNEDISetup."Import File Encoding"::"MS-DOS":
                 TempBlob.CreateInStream(FileInstream, TextEncoding::MSDos);
-            BETFNEDISetup."Import File Encoding"::"UTF-8":
+            this.BETFNEDISetup."Import File Encoding"::"UTF-8":
                 TempBlob.CreateInStream(FileInstream, TextEncoding::UTF8);
-            BETFNEDISetup."Import File Encoding"::"UTF-16":
+            this.BETFNEDISetup."Import File Encoding"::"UTF-16":
                 TempBlob.CreateInStream(FileInstream, TextEncoding::UTF16);
-            BETFNEDISetup."Import File Encoding"::WINDOWS:
+            this.BETFNEDISetup."Import File Encoding"::WINDOWS:
                 TempBlob.CreateInStream(FileInstream, TextEncoding::Windows);
         end;
 
@@ -321,10 +322,10 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageBaseURL: Text;
         StorageContainer: Text;
     begin
-        ABSBlobClient := GetImportStorageContainerClient();
-        GetImportStorageContainer(StorageAccount, StorageContainer);
-        StorageBaseURL := CreateURI(StorageAccount, StorageContainer, '');
-        ListBlobs(ABSBlobClient, StorageBaseURL, NameValueBuffer);
+        ABSBlobClient := this.GetImportStorageContainerClient();
+        this.GetImportStorageContainer(StorageAccount, StorageContainer);
+        StorageBaseURL := this.CreateURI(StorageAccount, StorageContainer, '');
+        this.ListBlobs(ABSBlobClient, StorageBaseURL, NameValueBuffer);
     end;
 
     /// <summary>
@@ -334,12 +335,14 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <param name="FileName">The path to the file.</param>
     /// <param name="IDReceiver">The ID of the EDI receiver.</param>
     /// <param name="ErrorResponse">The error codes.</param>
+    /// <param name="FullFileName">The full name of the file.</param>
     /// <returns>true if file write was successful, false otherwise.</returns>
     procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]; var FullFileName: Text[2048]): Boolean
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         TempBlob: Codeunit "Temp Blob";
+        TypeHelper: Codeunit "Type Helper";
         FileInStream: InStream;
         LineCount: Integer;
         StorageServiceAuthorization: Interface "Storage Service Authorization";
@@ -350,7 +353,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
         CRLF: Text[2];
     begin
-        GetExportStorageContainerForILN(CopyStr(IDReceiver, 1, 13), StorageAccount, StorageContainer);
+        this.GetExportStorageContainerForILN(CopyStr(IDReceiver, 1, 13), StorageAccount, StorageContainer);
 
         LineCount := FileContent.Count();
         if LineCount = 0 then begin
@@ -358,27 +361,24 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
             exit(false);
         end;
 
-        case BETFNEDISetup."Export File Encoding" of
-            BETFNEDISetup."Export File Encoding"::"MS-DOS":
+        case this.BETFNEDISetup."Export File Encoding" of
+            this.BETFNEDISetup."Export File Encoding"::"MS-DOS":
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::MSDos);
-            BETFNEDISetup."Export File Encoding"::"UTF-8":
+            this.BETFNEDISetup."Export File Encoding"::"UTF-8":
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
-            BETFNEDISetup."Export File Encoding"::"UTF-16":
+            this.BETFNEDISetup."Export File Encoding"::"UTF-16":
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF16);
-            BETFNEDISetup."Export File Encoding"::WINDOWS:
+            this.BETFNEDISetup."Export File Encoding"::WINDOWS:
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::Windows);
         end;
 
         // add line break
         CRLF := '';
-        case BETFNEDISetup."Export File Line Break" of
-            BETFNEDISetup."Export File Line Break"::Windows:
-                begin
-                    CRLF[1] := 13;
-                    CRLF[2] := 10;
-                end;
-            BETFNEDISetup."Export File Line Break"::Unix:
-                CRLF[1] := 10;
+        case this.BETFNEDISetup."Export File Line Break" of
+            this.BETFNEDISetup."Export File Line Break"::Windows:
+                CRLF := TypeHelper.CRLFSeparator();
+            this.BETFNEDISetup."Export File Line Break"::Unix:
+                CRLF := TypeHelper.LFSeparator();
         end;
 
         foreach Line in FileContent do begin
@@ -388,11 +388,11 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         TempBlob.CreateInStream(FileInStream);
 
         // upload to az
-        StorageServiceAuthorization := GetAuth();
+        StorageServiceAuthorization := this.GetAuth();
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FileName, FileInStream);
         if ABSOperationResponse.IsSuccessful() then begin
-            FullFileName := CopyStr(CreateURI(StorageAccount, StorageContainer, FileName), 1, 2048);
+            FullFileName := CopyStr(this.CreateURI(StorageAccount, StorageContainer, FileName), 1, 2048);
             exit(true)
         end else
             exit(false);
@@ -407,30 +407,30 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ImportCntLbl: Label 'Import';
     begin
         // ABS Storage Container Import
-        ABSBlobClient := GetImportStorageContainerClient();
-        CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ImportCntLbl);
+        ABSBlobClient := this.GetImportStorageContainerClient();
+        this.CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ImportCntLbl);
 
         // ABS Storage Container Import Archive
-        ABSBlobClient := GetImportArchiveStorageContainerClient();
-        CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ImportArchiveCntLbl);
+        ABSBlobClient := this.GetImportArchiveStorageContainerClient();
+        this.CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ImportArchiveCntLbl);
 
         // ABS Storage Container Export
-        ABSBlobClient := GetExportStorageContainerClient();
-        CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ExportCntLbl);
+        ABSBlobClient := this.GetExportStorageContainerClient();
+        this.CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ExportCntLbl);
 
         // ABS Storage Container Export Archive
-        ABSBlobClient := GetExportArchiveStorageContainerClient();
-        CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ExportArchiveCntLbl);
+        ABSBlobClient := this.GetExportArchiveStorageContainerClient();
+        this.CheckStorageContainerAccessableThrowNotification(ABSBlobClient, ExportArchiveCntLbl);
     end;
 
     local procedure CheckStorageContainerAccessableThrowNotification(ABSBlobClient: Codeunit "ABS Blob Client"; StorageContainerName: Text)
     var
         ErrorMessage: Text;
     begin
-        if CheckStorageContainerIsAccessable(ABSBlobClient, ErrorMessage) then
+        if this.CheckStorageContainerIsAccessable(ABSBlobClient, ErrorMessage) then
             CreateConnectionSuccesfullNotification(StorageContainerName)
         else
-            CreateConnectionErrorNotification(StorageContainerName, ErrorMessage);
+            this.CreateConnectionErrorNotification(StorageContainerName, ErrorMessage);
     end;
 
     local procedure CheckStorageContainerIsAccessable(var ABSBlobClient: Codeunit "ABS Blob Client"; var ErrorMessage: Text): Boolean
@@ -445,8 +445,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ConnectionTestLbl: Label 'connection_test_%1.txt', Comment = '%1: timestamp';
     begin
         Clear(TempBlob);
-        TempFileName := FileManagement.GetSafeFileName(StrSubstNo(ConnectionTestLbl, Format(CurrentDateTime)));
-        FileContent := Format(CurrentDateTime);
+        TempFileName := FileManagement.GetSafeFileName(StrSubstNo(ConnectionTestLbl, Format(CurrentDateTime())));
+        FileContent := Format(CurrentDateTime());
         TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
         FileOutStream.WriteText(FileContent);
         TempBlob.CreateInStream(FileInStream);
@@ -465,7 +465,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         SPNotification: Notification;
         ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText);
+        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' ');
         SPNotification.Send();
     end;
 
@@ -483,7 +483,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         URI: Text;
     begin
         // https://myaccount.blob.core.windows.net/mycontainer/myblob
-        URI := StrSubstNo(BlobStorageBaseUrlLbl, StorageAccount);
+        URI := StrSubstNo(this.BlobStorageBaseUrlLbl, StorageAccount);
         if StorageContainer <> '' then
             URI := URI + '/' + StorageContainer;
         if Blob <> '' then
@@ -495,7 +495,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     var
         Blob: Text;
     begin
-        DeconstructURI(URI, StorageAccount, StorageContainer, Blob);
+        this.DeconstructURI(URI, StorageAccount, StorageContainer, Blob);
     end;
 
     local procedure DeconstructURI(URI: Text; var StorageAccount: Text; var StorageContainer: Text; var Blob: Text)
@@ -532,8 +532,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ListOfResources: List of [Enum "SAS Resource Type"];
         ListOfPermissions: List of [Enum "SAS Permission"];
     begin
-        GetEDISetup();
-        GetFashionSetup();
+        this.GetEDISetup();
+        this.GetFashionSetup();
 
         ListOfServices.Add(Enum::"SAS Service Type"::Blob);
         ListOfResources.Add(Enum::"SAS Resource Type"::Object);
@@ -544,39 +544,37 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ListOfPermissions.Add(Enum::"SAS Permission"::Delete);
         ListOfPermissions.Add(Enum::"SAS Permission"::List);
 
-        if BETFNFashionSetup."Test Database" then begin
-            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
-            if BETFNEDISetup.GetABSSAStokenTest() = '' then
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportTestSecretText())
+        if this.BETFNFashionSetup."Test Database" then begin
+            if this.BETFNEDISetup.GetABSSAStokenTestSecret().IsEmpty() then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(this.BETFNEDISetup.GetABSSharedKeyImportTestSecretText())
             else
-                Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStokenTest(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date Test");
+                Authorization := StorageServiceAuthorization.UseReadySAS(this.BETFNEDISetup.GetABSSAStokenTestSecret());
         end else
-            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
-            if BETFNEDISetup.GetABSSAStoken() = '' then
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportSecretText())
+            if this.BETFNEDISetup.GetABSSAStokenSecret().IsEmpty() then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(this.BETFNEDISetup.GetABSSharedKeyImportSecretText())
             else
-                Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStoken(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date");
+                Authorization := StorageServiceAuthorization.UseReadySAS(this.BETFNEDISetup.GetABSSAStokenSecret());
         exit(Authorization);
     end;
 
     local procedure GetEDISetup()
     begin
-        if not GotEDISetup then begin
-            BETFNEDISetup.Get();
-            GotEDISetup := true;
+        if not this.GotEDISetup then begin
+            this.BETFNEDISetup.Get();
+            this.GotEDISetup := true;
         end;
     end;
 
     local procedure GetExportArchiveStorageContainer(var StorageAccount: Text; var StorageContainer: Text)
     begin
-        GetEDISetup();
-        GetFashionSetup();
-        if BETFNFashionSetup."Test Database" then begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc. Test";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Exp. Archive Test";
+        this.GetEDISetup();
+        this.GetFashionSetup();
+        if this.BETFNFashionSetup."Test Database" then begin
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc. Test";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Exp. Archive Test";
         end else begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc.";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Export Archive";
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc.";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Export Archive";
         end;
     end;
 
@@ -588,22 +586,22 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
     begin
         // ABS Storage Container Export Archive
-        StorageServiceAuthorization := GetAuth();
-        GetExportArchiveStorageContainer(StorageAccount, StorageContainer);
+        StorageServiceAuthorization := this.GetAuth();
+        this.GetExportArchiveStorageContainer(StorageAccount, StorageContainer);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
 
     local procedure GetExportStorageContainer(var StorageAccount: Text; var StorageContainer: Text)
     begin
-        GetEDISetup();
-        GetFashionSetup();
-        if BETFNFashionSetup."Test Database" then begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc. Test";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Export Test";
+        this.GetEDISetup();
+        this.GetFashionSetup();
+        if this.BETFNFashionSetup."Test Database" then begin
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc. Test";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Export Test";
         end else begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc.";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Export";
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc.";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Export";
         end;
     end;
 
@@ -615,8 +613,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
     begin
         // ABS Storage Container Export
-        StorageServiceAuthorization := GetAuth();
-        GetExportStorageContainer(StorageAccount, StorageContainer);
+        StorageServiceAuthorization := this.GetAuth();
+        this.GetExportStorageContainer(StorageAccount, StorageContainer);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
@@ -625,13 +623,14 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// Gets the export path.
     /// </summary>
     /// <param name="ILNReceiver">The ILN receiver code.</param>
-    /// <returns>The export path.</returns>
+    /// <param name="StorageAccount">The storage account.</param>
+    /// <param name="StorageContainer">The storage container.</param>
     local procedure GetExportStorageContainerForILN(ILNReceiver: Code[13]; var StorageAccount: Text; var StorageContainer: Text)
     var
         BETFNGLN: Record "BET FN GLN";
     begin
-        GetFashionSetup();
-        GetExportStorageContainer(StorageAccount, StorageContainer);
+        this.GetFashionSetup();
+        this.GetExportStorageContainer(StorageAccount, StorageContainer);
         if ILNReceiver <> '' then
             if BETFNGLN.Get(ILNReceiver) then
                 if BETFNGLN."Alt. Export Az Strg. Container" <> '' then
@@ -642,22 +641,22 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        if not GotFashionSetup then begin
-            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-            GotFashionSetup := true;
+        if not this.GotFashionSetup then begin
+            BETFNHelpersSetup.GetFashionSetup(this.BETFNFashionSetup);
+            this.GotFashionSetup := true;
         end;
     end;
 
     local procedure GetImportArchiveStorageContainer(var StorageAccount: Text; var StorageContainer: Text)
     begin
-        GetEDISetup();
-        GetFashionSetup();
-        if BETFNFashionSetup."Test Database" then begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc. Test";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Imp. Archive Test";
+        this.GetEDISetup();
+        this.GetFashionSetup();
+        if this.BETFNFashionSetup."Test Database" then begin
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc. Test";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Imp. Archive Test";
         end else begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc.";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Import Archive";
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc.";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Import Archive";
         end;
     end;
 
@@ -669,22 +668,22 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
     begin
         // ABS Storage Container Import Archive
-        StorageServiceAuthorization := GetAuth();
-        GetImportArchiveStorageContainer(StorageAccount, StorageContainer);
+        StorageServiceAuthorization := this.GetAuth();
+        this.GetImportArchiveStorageContainer(StorageAccount, StorageContainer);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
 
     local procedure GetImportStorageContainer(var StorageAccount: Text; var StorageContainer: Text)
     begin
-        GetEDISetup();
-        GetFashionSetup();
-        if BETFNFashionSetup."Test Database" then begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc. Test";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Import Test";
+        this.GetEDISetup();
+        this.GetFashionSetup();
+        if this.BETFNFashionSetup."Test Database" then begin
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc. Test";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Import Test";
         end else begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc.";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Import";
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc.";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Import";
         end;
     end;
 
@@ -696,8 +695,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
     begin
         // ABS Storage Container Import
-        StorageServiceAuthorization := GetAuth();
-        GetImportStorageContainer(StorageAccount, StorageContainer);
+        StorageServiceAuthorization := this.GetAuth();
+        this.GetImportStorageContainer(StorageAccount, StorageContainer);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
@@ -708,8 +707,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageServiceAuthorization: Interface "Storage Service Authorization";
     begin
         // ABS Storage Container Export Archive
-        StorageServiceAuthorization := GetAuth();
-        GetExportArchiveStorageContainer(StorageAccount, StorageContainer);
+        StorageServiceAuthorization := this.GetAuth();
+        this.GetExportArchiveStorageContainer(StorageAccount, StorageContainer);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
@@ -743,7 +742,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// </summary>
     /// <param name="URL">The URL to connect a ABS via SAS</param>
     /// <returns>An account SAS authorization.</returns>
-    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"')]
+    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"', '25.1')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
     // StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";

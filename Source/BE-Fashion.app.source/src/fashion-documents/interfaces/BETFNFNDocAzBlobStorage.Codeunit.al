@@ -128,7 +128,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
             if ThrowError then
                 Error(ABSOperationResponse.GetError())
             else begin
-                MyNotification.Message := ABSOperationResponse.GetError();
+                MyNotification.Message := ABSOperationResponse.GetError().Replace('\\', ' ');
                 MyNotification.Scope := NotificationScope::LocalScope;
                 MyNotification.Send();
             end;
@@ -158,12 +158,12 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
 
         if (BETFNFashionDocTypAssgd."Az Shared Access Signature" <> '') and (BETFNFashionDocTypAssgd."Az Shared Key" <> '') then
             Error(DoubleKeysErr);
-#pragma warning disable AL0432
-        if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key")
+
+        if BETFNFashionDocTypAssgd.GetAzSharedAccessSignatureSecret().IsEmpty() then
+            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd.GetAzSharedKeySecretText())
         else
-            Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd."Az Shared Access Signature");
-#pragma warning restore AL0432
+            Authorization := StorageServiceAuthorization.UseReadySAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignatureSecret());
+
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);
     end;
 
@@ -252,7 +252,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         SPNotification: Notification;
         ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText);
+        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' ');
         SPNotification.Send();
     end;
 
@@ -297,6 +297,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     /// </summary>
     /// <param name="URL">The URL to connect a ABS via SAS</param>
     /// <returns>An account SAS authorization.</returns>
+    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"', '25.1')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
         StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";

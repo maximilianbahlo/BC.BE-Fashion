@@ -47,28 +47,12 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 field("Delete Storage File"; Rec."Delete Storage File")
                 {
                 }
-                field(Timeout; Rec.Timeout)
-                {
-                    ToolTip = 'Sets the duration in milliseconds to wait before the request times out.';
-                }
                 field("Shared Key"; Rec."Az Shared Key")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
                     ObsoleteTag = '22.0';
                     Visible = false;
-                }
-                field("Shared Key IS"; AzSharedKey)
-                {
-                    Caption = 'Az Shared Key';
-                    ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
-                    Editable = PageEdit;
-                    ExtendedDatatype = Masked;
-
-                    trigger OnValidate()
-                    begin
-                        Rec.SetAzSharedKey(AzSharedKey);
-                    end;
                 }
                 field("Storage Account"; Rec."Az Storage Account")
                 {
@@ -86,17 +70,33 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                     ObsoleteTag = '22.0';
                     Visible = false;
                 }
-                field("Az Shared Access Signature IS"; AzSharedAccessSignature)
+                field("Shared Key IS"; this.AzSharedKey)
                 {
-                    Caption = 'Az Shared Access Signature';
-                    ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
+                    Caption = 'Az Shared Key';
+                    ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
                     Editable = PageEdit;
                     ExtendedDatatype = Masked;
 
                     trigger OnValidate()
                     begin
-                        Rec.SetAzSharedAccessSignature(AzSharedAccessSignature);
+                        Rec.SetAzSharedKey(this.AzSharedKey);
                     end;
+                }
+                field("Az Shared Access Signature IS"; this.AzSharedAccessSignature)
+                {
+                    Caption = 'Az Shared Access Signature';
+                    ToolTip = 'Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.';
+                    Editable = PageEdit;
+                    ExtendedDatatype = Masked;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetAzSharedAccessSignature(this.AzSharedAccessSignature);
+                    end;
+                }
+                field(Timeout; Rec.Timeout)
+                {
+                    ToolTip = 'Sets the duration in milliseconds to wait before the request times out. Timeout is used with Attachment Type "URL".';
                 }
             }
         }
@@ -124,14 +124,12 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
 
     trigger OnAfterGetRecord()
     begin
-        PageEdit := CurrPage.Editable();
-        AzSharedKey := Rec.GetAzSharedKey();
-        AzSharedAccessSignature := Rec.GetAzSharedAccessSignature();
+        this.PageEdit := CurrPage.Editable();
     end;
 
     trigger OnOpenPage()
     begin
-        PageEdit := CurrPage.Editable();
+        this.PageEdit := CurrPage.Editable();
     end;
 
     var

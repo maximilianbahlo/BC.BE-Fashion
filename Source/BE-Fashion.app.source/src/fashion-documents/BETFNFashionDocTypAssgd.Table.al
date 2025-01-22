@@ -81,7 +81,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'Timeout';
             MinValue = 0;
-            ToolTip = 'Specifies the duration in milliseconds to wait before the request times out.';
+            ToolTip = 'Specifies the duration in milliseconds to wait before the request times out. Timeout is used for fetching files with Attachment Type "URL".';
         }
         field(14; "Az Shared Key"; Text[100])
         {
@@ -147,10 +147,14 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             Caption = 'Shrink Image';
             ToolTip = 'Specifies if an image will be shrunk for the thumbnail.';
         }
+
         field(21; "SAS Expiry Date"; DateTime)
         {
             Caption = 'SAS-token Expiry Date';
             ToolTip = 'Specifies the SAS-token Expiry Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
+            ObsoleteTag = '25.2';
         }
     }
 
@@ -162,41 +166,63 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
     }
 
+    var
+        FNDocAzSharedKeyTok: Label 'FNDoc-AzSharedKey', Locked = true;
+        FNDocAzSharedAccessSignatureTok: Label 'FNDoc-AzSharedAccessSignature', Locked = true;
+
+    [NonDebuggable]
     internal procedure SetAzSharedKey(AzSharedKey: Text)
     var
         AzSharedKeySecretText: SecretText;
     begin
-        IsolatedStorage.Set('FNDoc-AzSharedKey', AzSharedKey, DataScope::Module);
         AzSharedKeySecretText := Format(AzSharedKey);
-        IsolatedStorage.Set('FNDoc-AzSharedKeySecretText', AzSharedKeySecretText, DataScope::Module);
+        IsolatedStorage.Set(FNDocAzSharedKeyTok, AzSharedKeySecretText, DataScope::Module);
     end;
 
+    [NonDebuggable]
     internal procedure SetAzSharedAccessSignature(AzSharedAccessSignature: Text)
+    var
+        AzSharedAccessSignatureSecret: SecretText;
     begin
-        IsolatedStorage.Set('FNDoc-AzSharedAccessSignature', AzSharedAccessSignature, DataScope::Module);
+        AzSharedAccessSignatureSecret := Format(AzSharedAccessSignature);
+        IsolatedStorage.Set(FNDocAzSharedAccessSignatureTok, AzSharedAccessSignatureSecret, DataScope::Module);
     end;
 
+    [Obsolete('#35642 Pending removal - use GetAzSharedKeySecretText()', '25.2')]
+    [NonDebuggable]
     procedure GetAzSharedKey(): Text
     var
         AzSharedKey: Text;
     begin
-        if IsolatedStorage.Get('FNDoc-AzSharedKey', DataScope::Module, AzSharedKey) then
+        if IsolatedStorage.Get(FNDocAzSharedKeyTok, DataScope::Module, AzSharedKey) then
             exit(AzSharedKey);
     end;
 
+    [Obsolete('#35642 Pending removal - use GetAzSharedAccessSignatureSecret()', '25.2')]
+    [NonDebuggable]
     procedure GetAzSharedAccessSignature(): Text
     var
         AzSharedAccessSignature: Text;
     begin
-        if IsolatedStorage.Get('FNDoc-AzSharedAccessSignature', DataScope::Module, AzSharedAccessSignature) then
+        if IsolatedStorage.Get(FNDocAzSharedAccessSignatureTok, DataScope::Module, AzSharedAccessSignature) then
             exit(AzSharedAccessSignature);
     end;
 
+    [NonDebuggable]
+    internal procedure GetAzSharedAccessSignatureSecret(): SecretText
+    var
+        AzSharedAccessSignature: SecretText;
+    begin
+        if IsolatedStorage.Get(FNDocAzSharedAccessSignatureTok, DataScope::Module, AzSharedAccessSignature) then
+            exit(AzSharedAccessSignature);
+    end;
+
+    [NonDebuggable]
     procedure GetAzSharedKeySecretText(): SecretText
     var
         AzSharedKey: SecretText;
     begin
-        if IsolatedStorage.Get('FNDoc-AzSharedKey', DataScope::Module, AzSharedKey) then
+        if IsolatedStorage.Get(FNDocAzSharedKeyTok, DataScope::Module, AzSharedKey) then
             exit(AzSharedKey);
     end;
 }

@@ -4,8 +4,6 @@
 /// </summary>
 page 5079440 "BET FN EDI Setup"
 {
-    // 
-
     ApplicationArea = All;
     Caption = 'BE-terna Fashion EDI Setup';
     PageType = Card;
@@ -117,7 +115,7 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS Shared Key IS"; ABSSharedKeyImport)
                     {
-                        Caption = 'ABS Shared Key Import IS';
+                        Caption = 'Az Shared Key Test live system';
                         ToolTip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
                         Editable = PageEdit;
                         ExtendedDatatype = Masked;
@@ -129,8 +127,8 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("Az Shared Access Signature IS"; ABSSAStoken)
                     {
-                        Caption = 'ABS SAS-token IS';
-                        ToolTip = 'Specifies the SAS-Token (account level).';
+                        Caption = 'Az Shared Access Signature live system';
+                        ToolTip = 'Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.';
                         Editable = PageEdit;
                         ExtendedDatatype = Masked;
 
@@ -141,6 +139,10 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS SAS Expiry Date"; Rec."ABS SAS Expiry Date")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
+                        ObsoleteTag = '25.2';
+                        Visible = false;
                     }
                     field("ABS StgAcc."; Rec."ABS StgAcc.")
                     {
@@ -177,7 +179,7 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS Shared Key Test IS"; ABSSharedKeyImportTest)
                     {
-                        Caption = 'ABS Shared Key Import Test IS';
+                        Caption = 'Az Shared Key Test';
                         ToolTip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
                         Editable = PageEdit;
                         ExtendedDatatype = Masked;
@@ -189,8 +191,8 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS Shared Access Sign. Test IS"; ABSSAStokenTest)
                     {
-                        Caption = 'ABS SAS-token Test IS';
-                        ToolTip = 'Specifies the SAS-Token (account level) for the test system.';
+                        Caption = 'Az Shared Access Signature Test';
+                        ToolTip = 'Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.';
                         Editable = PageEdit;
                         ExtendedDatatype = Masked;
 
@@ -201,6 +203,10 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS SAS Expiry Date Test"; Rec."ABS SAS Expiry Date Test")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
+                        ObsoleteTag = '25.2';
+                        Visible = false;
                     }
                     field("ABS StgAcc. Test"; Rec."ABS StgAcc. Test")
                     {
@@ -661,10 +667,6 @@ page 5079440 "BET FN EDI Setup"
     trigger OnAfterGetRecord()
     begin
         PageEdit := CurrPage.Editable;
-        ABSSharedKeyImport := Rec.GetABSSharedKeyImport();
-        ABSSAStoken := Rec.GetABSSAStoken();
-        ABSSharedKeyImportTest := Rec.GetABSSharedKeyImportTest();
-        ABSSAStokenTest := Rec.GetABSSAStokenTest();
     end;
 
     var

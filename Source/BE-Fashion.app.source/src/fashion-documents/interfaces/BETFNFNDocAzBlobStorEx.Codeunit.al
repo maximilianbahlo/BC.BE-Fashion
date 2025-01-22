@@ -7,6 +7,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
 {
     var
         BlobStorageBaseUrlLbl: Label 'https://%1.blob.core.windows.net', Comment = '%1 = Storage Account Name', Locked = true;
+        BETFNFashionDocTypAssgdNotFoundErr: Label 'Fashion document type assignment not found for source table %1 and attachment type %2.', Comment = '%1: Source Table, %2: Attachment Type';
 
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
@@ -17,9 +18,15 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         FileInStream: InStream;
         DialogTitleTxt: Label 'Download file';
         FileName: Text;
+        ErrorInfo: ErrorInfo;
     begin
-        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
-        InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
+        if not BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type") then begin
+            ErrorInfo.ErrorType(ErrorType::Client);
+            ErrorInfo.Verbosity(Verbosity::Error);
+            ErrorInfo.Message(StrSubstNo(this.BETFNFashionDocTypAssgdNotFoundErr, BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type"));
+            Error(ErrorInfo);
+        end;
+        this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
 
         TempBlob.CreateInStream(FileInStream);
 
@@ -39,9 +46,15 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSOperationResponse: Codeunit "ABS Operation Response";
         FileInStream: InStream;
         FileOutStream: OutStream;
+        ErrorInfo: ErrorInfo;
     begin
-        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
-        InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
+        if not BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type") then begin
+            ErrorInfo.ErrorType(ErrorType::Client);
+            ErrorInfo.Verbosity(Verbosity::Error);
+            ErrorInfo.Message(StrSubstNo(this.BETFNFashionDocTypAssgdNotFoundErr, BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type"));
+            Error(ErrorInfo);
+        end;
+        this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
 
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(BETFNFashionDocument."File Name", FileInStream);
         if (ABSOperationResponse.IsSuccessful()) then begin
@@ -61,15 +74,21 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         SelectPictureTxt: Label 'Select a file to upload';
         FileName: Text;
         FullBlobName: Text;
+        ErrorInfo: ErrorInfo;
     begin
-        ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
-        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
-        InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
+        this.ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
+        if not BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type") then begin
+            ErrorInfo.ErrorType(ErrorType::Client);
+            ErrorInfo.Verbosity(Verbosity::Error);
+            ErrorInfo.Message(StrSubstNo(this.BETFNFashionDocTypAssgdNotFoundErr, BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type"));
+            Error(ErrorInfo);
+        end;
+        this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
 
         if UploadIntoStream(SelectPictureTxt, '', '', FileName, SourceInStream) then begin
-            FullBlobName := GetSubDirectoryForBlob(BETFNFashionDocTypAssgd) + GetFullPrimaryKeyFriendlyName(BETFNFashionDocument) + '/' + FileName;
+            FullBlobName := this.GetSubDirectoryForBlob(BETFNFashionDocTypAssgd) + this.GetFullPrimaryKeyFriendlyName(BETFNFashionDocument) + '/' + FileName;
             ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FullBlobName, SourceInStream, ABSOptionalParameters);
-            UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
+            this.UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
             if (ABSOperationResponse.IsSuccessful()) then
                 BETFNFashionDocument.Modify(true)
             else
@@ -89,7 +108,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         Base64Convert.FromBase64(Data, FileOutStream);
         TempBlob.CreateInStream(FileInStream);
 
-        UploadFromStream(BETFNFashionDocument, FileInStream, FileName);
+        this.UploadFromStream(BETFNFashionDocument, FileInStream, FileName);
     end;
 
     procedure UploadFromStream(var BETFNFashionDocument: Record "BET FN Fashion Document"; DataInStream: InStream; FileName: Text)
@@ -98,16 +117,22 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         FullBlobName: Text;
+        ErrorInfo: ErrorInfo;
     begin
-        ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
-        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
-        InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
+        this.ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
+        if not BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type") then begin
+            ErrorInfo.ErrorType(ErrorType::Client);
+            ErrorInfo.Verbosity(Verbosity::Error);
+            ErrorInfo.Message(StrSubstNo(this.BETFNFashionDocTypAssgdNotFoundErr, BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type"));
+            Error(ErrorInfo);
+        end;
+        this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
 
-        FullBlobName := GetSubDirectoryForBlob(BETFNFashionDocTypAssgd) + GetFullPrimaryKeyFriendlyName(BETFNFashionDocument) + '/' + FileName;
+        FullBlobName := this.GetSubDirectoryForBlob(BETFNFashionDocTypAssgd) + this.GetFullPrimaryKeyFriendlyName(BETFNFashionDocument) + '/' + FileName;
 
         ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FullBlobName, DataInStream);
         if (ABSOperationResponse.IsSuccessful()) then begin
-            UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
+            this.UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
             BETFNFashionDocument.Modify(true);
         end else
             Error(ABSOperationResponse.GetError());
@@ -119,18 +144,24 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         MyNotification: Notification;
+        ErrorInfo: ErrorInfo;
     begin
-        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
+        if not BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type") then begin
+            ErrorInfo.ErrorType(ErrorType::Client);
+            ErrorInfo.Verbosity(Verbosity::Error);
+            ErrorInfo.Message(StrSubstNo(this.BETFNFashionDocTypAssgdNotFoundErr, BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type"));
+            Error(ErrorInfo);
+        end;
         if not BETFNFashionDocTypAssgd."Delete Storage File" then
             exit;
 
-        InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
+        this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
         ABSOperationResponse := ABSBlobClient.DeleteBlob(BETFNFashionDocument."File Name");
         if not ABSOperationResponse.IsSuccessful() then
             if ThrowError then
                 Error(ABSOperationResponse.GetError())
             else begin
-                MyNotification.Message := ABSOperationResponse.GetError();
+                MyNotification.Message := ABSOperationResponse.GetError().Replace('\\', ' ');
                 MyNotification.Scope := NotificationScope::LocalScope;
                 MyNotification.Send();
             end;
@@ -140,8 +171,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
     begin
-        InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
-        CheckStorageContainerAccessableThrowNotification(ABSBlobClient, BETFNFashionDocTypAssgd."Az Storage Container");
+        this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
+        this.CheckStorageContainerAccessableThrowNotification(ABSBlobClient, BETFNFashionDocTypAssgd."Az Storage Container");
     end;
 
     [NonDebuggable]
@@ -154,6 +185,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ListOfPermissions: List of [Enum "SAS Permission"];
         DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
         MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
+        AzSharedAccessSignatureTok: Label 'Az Shared Access Signature', Locked = true;
+        AzSharedKeyTok: Label 'Az Shared Key', Locked = true;
     begin
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
@@ -167,16 +200,16 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ListOfPermissions.Add(Enum::"SAS Permission"::Delete);
         ListOfPermissions.Add(Enum::"SAS Permission"::List);
 
-        if (BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '') and (BETFNFashionDocTypAssgd.GetAzSharedKey() = '') then
-            Error(MissingKeysErr, 'Az Shared Access Signature', 'Az Shared Key');
+        if (BETFNFashionDocTypAssgd.GetAzSharedAccessSignatureSecret().IsEmpty()) and (BETFNFashionDocTypAssgd.GetAzSharedKeySecretText().IsEmpty()) then
+            Error(MissingKeysErr, AzSharedAccessSignatureTok, AzSharedKeyTok);
 
-        if (BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() <> '') and (BETFNFashionDocTypAssgd.GetAzSharedKey() <> '') then
-            Error(DoubleKeysErr);
+        if (not BETFNFashionDocTypAssgd.GetAzSharedAccessSignatureSecret().IsEmpty()) and (not BETFNFashionDocTypAssgd.GetAzSharedKeySecretText().IsEmpty()) then
+            Error(DoubleKeysErr, AzSharedAccessSignatureTok, AzSharedKeyTok);
 
-        if BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '' then
+        if BETFNFashionDocTypAssgd.GetAzSharedAccessSignatureSecret().IsEmpty() then
             Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd.GetAzSharedKeySecretText())
         else
-            Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignature(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNFashionDocTypAssgd."SAS Expiry Date");
+            Authorization := StorageServiceAuthorization.UseReadySAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignatureSecret());
 
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);
     end;
@@ -189,7 +222,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         BETFNFashionDocument."Original File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."Original File Name"));
         if BETFNFashionDocument.Description = '' then
             BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
-        BETFNFashionDocument."Storage Pointer" := CopyStr(CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName), 1, MaxStrLen(BETFNFashionDocument."Storage Pointer"));
+        BETFNFashionDocument."Storage Pointer" := CopyStr(this.CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName), 1, MaxStrLen(BETFNFashionDocument."Storage Pointer"));
     end;
 
     local procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
@@ -224,7 +257,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         URI: Text;
     begin
         // https://myaccount.blob.core.windows.net/mycontainer/myblob
-        URI := StrSubstNo(BlobStorageBaseUrlLbl, StorageAccount);
+        URI := StrSubstNo(this.BlobStorageBaseUrlLbl, StorageAccount);
         if StorageContainer <> '' then
             URI := URI + '/' + StorageContainer;
         if Blob <> '' then
@@ -255,10 +288,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         ErrorMessage: Text;
     begin
-        if CheckStorageContainerIsAccessable(ABSBlobClient, ErrorMessage) then
+        if this.CheckStorageContainerIsAccessable(ABSBlobClient, ErrorMessage) then
             CreateConnectionSuccesfullNotification(StorageContainerName)
         else
-            CreateConnectionErrorNotification(StorageContainerName, ErrorMessage);
+            this.CreateConnectionErrorNotification(StorageContainerName, ErrorMessage);
     end;
 
     local procedure CreateConnectionErrorNotification(FieldCaption: Text; ErrorText: Text)
@@ -266,7 +299,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         SPNotification: Notification;
         ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText);
+        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' ');
         SPNotification.Send();
     end;
 
@@ -304,25 +337,5 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
             ErrorMessage := ABSOperationResponse.GetError();
             exit(false);
         end;
-    end;
-
-    /// <summary>
-    /// Creates an account SAS (Shared Access Signature) for authorizing HTTP request to Azure Storage Services.
-    /// </summary>
-    /// <param name="URL">The URL to connect a ABS via SAS</param>
-    /// <returns>An account SAS authorization.</returns>
-    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"')]
-    procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
-    var
-    // BETFNStorServAuthSASURL: Codeunit "BET FN Stor Serv Auth SAS URL";
-    // List: List of [Text];
-    // Query: Text;
-    begin
-        // Get Query
-        // List := URL.Split('?');
-        // Query := List.Get(2);
-
-        // BETFNStorServAuthSASURL.SetQuery(Query);
-        // exit(BETFNStorServAuthSASURL);
     end;
 }

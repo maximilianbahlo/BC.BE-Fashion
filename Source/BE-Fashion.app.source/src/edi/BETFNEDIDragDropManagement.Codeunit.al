@@ -27,7 +27,7 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         TempBlob.CreateInStream(FileInStream);
 
         // upload to az
-        ABSBlobClient := GetImportStorageContainerClient();
+        ABSBlobClient := this.GetImportStorageContainerClient();
         ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FileName, FileInStream);
         if not ABSOperationResponse.IsSuccessful() then
             Error(ABSOperationResponse.GetError());
@@ -41,30 +41,38 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         StorageContainer: Text;
     begin
         // ABS Storage Container Import
-        StorageServiceAuthorization := GetAuth();
-        GetImportStorageContainer(StorageAccount, StorageContainer);
+        StorageServiceAuthorization := this.GetAuth();
+        this.GetImportStorageContainer(StorageAccount, StorageContainer);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
 
     local procedure GetImportStorageContainer(var StorageAccount: Text; var StorageContainer: Text)
     begin
-        GetEDISetup();
-        GetFashionSetup();
-        if BETFNFashionSetup."Test Database" then begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc. Test";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Import Test";
+        this.GetEDISetup();
+        this.GetFashionSetup();
+        if this.BETFNFashionSetup."Test Database" then begin
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc. Test";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Import Test";
         end else begin
-            StorageAccount := BETFNEDISetup."ABS StgAcc.";
-            StorageContainer := BETFNEDISetup."ABS StgCnt. Import";
+            StorageAccount := this.BETFNEDISetup."ABS StgAcc.";
+            StorageContainer := this.BETFNEDISetup."ABS StgCnt. Import";
         end;
     end;
 
     local procedure GetEDISetup()
+    var
+        ErrorInfo: ErrorInfo;
+        BETFNEDISetupNotFoundErr: Label 'EDI Setup not found.';
     begin
-        if not GotEDISetup then begin
-            BETFNEDISetup.Get();
-            GotEDISetup := true;
+        if not this.GotEDISetup then begin
+            if not this.BETFNEDISetup.Get() then begin
+                ErrorInfo.ErrorType(ErrorType::Client);
+                ErrorInfo.Verbosity(Verbosity::Error);
+                ErrorInfo.Message(BETFNEDISetupNotFoundErr);
+                Error(ErrorInfo);
+            end;
+            this.GotEDISetup := true;
         end;
     end;
 
@@ -72,9 +80,9 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        if not GotFashionSetup then begin
-            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-            GotFashionSetup := true;
+        if not this.GotFashionSetup then begin
+            BETFNHelpersSetup.GetFashionSetup(this.BETFNFashionSetup);
+            this.GotFashionSetup := true;
         end;
     end;
 
@@ -87,8 +95,8 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         ListOfResources: List of [Enum "SAS Resource Type"];
         ListOfPermissions: List of [Enum "SAS Permission"];
     begin
-        GetEDISetup();
-        GetFashionSetup();
+        this.GetEDISetup();
+        this.GetFashionSetup();
 
         ListOfServices.Add(Enum::"SAS Service Type"::Blob);
         ListOfResources.Add(Enum::"SAS Resource Type"::Object);
@@ -99,18 +107,17 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         ListOfPermissions.Add(Enum::"SAS Permission"::Delete);
         ListOfPermissions.Add(Enum::"SAS Permission"::List);
 
-        if BETFNFashionSetup."Test Database" then begin
-            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
-            if BETFNEDISetup.GetABSSAStokenTest() = '' then
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportTestSecretText())
+        if this.BETFNFashionSetup."Test Database" then begin
+            if this.BETFNEDISetup.GetABSSAStokenTestSecret().IsEmpty() then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(this.BETFNEDISetup.GetABSSharedKeyImportTestSecretText())
             else
-                Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStokenTest(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date Test");
+                Authorization := StorageServiceAuthorization.UseReadySAS(this.BETFNEDISetup.GetABSSAStokenTestSecret());
         end else
-            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
-            if BETFNEDISetup.GetABSSAStoken() = '' then
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportSecretText())
+            if this.BETFNEDISetup.GetABSSAStokenSecret().IsEmpty() then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(this.BETFNEDISetup.GetABSSharedKeyImportSecretText())
             else
-                Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStoken(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date");
+                Authorization := StorageServiceAuthorization.UseReadySAS(this.BETFNEDISetup.GetABSSAStokenSecret());
+
         exit(Authorization);
     end;
 }

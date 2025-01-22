@@ -46,9 +46,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 field("Shrink Image"; Rec."Shrink Image")
                 {
                 }
-                field(Timeout; Rec.Timeout)
-                {
-                }
                 field("Shared Key"; Rec."Az Shared Key")
                 {
                     ObsoleteState = Pending;
@@ -96,8 +93,15 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                         Rec.SetAzSharedAccessSignature(AzSharedAccessSignature);
                     end;
                 }
+                field(Timeout; Rec.Timeout)
+                {
+                }
                 field("SAS Expiry Date"; Rec."SAS Expiry Date")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
+                    ObsoleteTag = '25.2';
+                    Visible = false;
                 }
             }
         }
@@ -116,8 +120,7 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
     trigger OnAfterGetRecord()
     begin
         PageEdit := CurrPage.Editable;
-        AzSharedKey := Rec.GetAzSharedKey();
-        AzSharedAccessSignature := Rec.GetAzSharedAccessSignature();
+
     end;
 
     trigger OnOpenPage()

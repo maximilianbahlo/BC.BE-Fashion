@@ -4,8 +4,6 @@
 /// </summary>
 table 5079440 "BET FN EDI Setup"
 {
-    // 
-
     Caption = 'EDI Setup';
     DataClassification = CustomerContent;
 
@@ -150,6 +148,9 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS SAS Expiry Date';
             ToolTip = 'Specifies the azure blob storage sas-token expiry date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
+            ObsoleteTag = '25.2';
         }
         #endregion
         #region ABS test
@@ -205,6 +206,9 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS SAS Expiry Date Test';
             ToolTip = 'Specifies the azure blob storage sas-token expiry date for the test system.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
+            ObsoleteTag = '25.2';
         }
         #endregion
         field(74; "Days Tolerance Delivery"; Integer)
@@ -746,9 +750,15 @@ table 5079440 "BET FN EDI Setup"
     {
     }
 
+    var
+        EDIABSSAStokenTestTok: Label 'EDI-ABSSAStokenTest', Locked = true;
+        EDIABSSharedKeyImportTestSecretTextTok: Label 'EDI-ABSSharedKeyImportTestSecretText', Locked = true;
+        EDIABSSAStokenTok: Label 'EDI-ABSSAStoken', Locked = true;
+        EDIABSSharedKeyImportSecretTextTok: Label 'EDI-ABSSharedKeyImportSecretText', Locked = true;
+
     procedure CalcDateArchiv_EDIErrorCodes(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. Error C. Arch.", Today()));
@@ -756,7 +766,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INPRICAT(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN PRICAT Arch.", Today()));
@@ -764,7 +774,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INORDRSP(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN ORDRSP Arch.", Today()));
@@ -772,7 +782,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INDESADV(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN DESADV Arch.", Today()));
@@ -780,7 +790,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INREMADV(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN REMADV Arch.", Today()));
@@ -788,7 +798,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INSLSRPT(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN SLSRPT Arch.", Today()));
@@ -796,7 +806,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_ININVOICE(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN INVOICE Arch", Today()));
@@ -804,7 +814,7 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INSINVRPT(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN INVRPT Arch.", Today()));
@@ -812,40 +822,50 @@ table 5079440 "BET FN EDI Setup"
 
     procedure CalcDateArchiv_INORDERS(): Date
     begin
-        if not Get() then
+        if not this.Get() then
             exit(0D);
 
         exit(CalcDate("Del. Date For. IN ORDERS Arch.", Today()));
     end;
 
+    [NonDebuggable]
     internal procedure SetABSSharedKeyImport(ABSSharedKeyImport: Text)
     var
         ABSSharedKeyImportSecretText: SecretText;
     begin
-        IsolatedStorage.Set('EDI-ABSSharedKeyImport', ABSSharedKeyImport, DataScope::Module);
         ABSSharedKeyImportSecretText := Format(ABSSharedKeyImport);
-        IsolatedStorage.Set('EDI-ABSSharedKeyImportSecretText', ABSSharedKeyImportSecretText, DataScope::Module);
+        IsolatedStorage.Set(this.EDIABSSharedKeyImportSecretTextTok, ABSSharedKeyImportSecretText, DataScope::Module);
     end;
 
+    [NonDebuggable]
     internal procedure SetABSSAStoken(ABSSAStoken: Text)
+    var
+        ABSSAStokenSecretText: SecretText;
     begin
-        IsolatedStorage.Set('EDI-ABSSAStoken', ABSSAStoken, DataScope::Module);
+        ABSSAStokenSecretText := Format(ABSSAStoken);
+        IsolatedStorage.Set(this.EDIABSSAStokenTok, ABSSAStokenSecretText, DataScope::Module);
     end;
 
+    [NonDebuggable]
     internal procedure SetABSSharedKeyImportTest(ABSSharedKeyImportTest: Text)
     var
         ABSSharedKeyImportTestSecretText: SecretText;
     begin
-        IsolatedStorage.Set('EDI-ABSSharedKeyImportTest', ABSSharedKeyImportTest, DataScope::Module);
         ABSSharedKeyImportTestSecretText := Format(ABSSharedKeyImportTest);
-        IsolatedStorage.Set('EDI-ABSSharedKeyImportTestSecretText', ABSSharedKeyImportTestSecretText, DataScope::Module);
+        IsolatedStorage.Set(this.EDIABSSharedKeyImportTestSecretTextTok, ABSSharedKeyImportTestSecretText, DataScope::Module);
     end;
 
+    [NonDebuggable]
     internal procedure SetABSSAStokenTest(ABSSAStokenTest: Text)
+    var
+        ABSSAStokenTestSecretText: SecretText;
     begin
-        IsolatedStorage.Set('EDI-ABSSAStokenTest', ABSSAStokenTest, DataScope::Module);
+        ABSSAStokenTestSecretText := Format(ABSSAStokenTest);
+        IsolatedStorage.Set(this.EDIABSSAStokenTestTok, ABSSAStokenTestSecretText, DataScope::Module);
     end;
 
+    [Obsolete('#35642 Pending removal - use GetABSSharedKeyImportSecret()', '25.2')]
+    [NonDebuggable]
     procedure GetABSSharedKeyImport(): Text
     var
         ABSSharedKeyImport: Text;
@@ -854,14 +874,36 @@ table 5079440 "BET FN EDI Setup"
             exit(ABSSharedKeyImport);
     end;
 
+    [NonDebuggable]
+    procedure GetABSSharedKeyImportSecret(): SecretText
+    var
+        ABSSharedKeyImport: SecretText;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSharedKeyImport', DataScope::Module, ABSSharedKeyImport) then
+            exit(ABSSharedKeyImport);
+    end;
+
+    [Obsolete('#35642 Pending removal - use GetABSTokenSecret()', '25.2')]
+    [NonDebuggable]
     procedure GetABSSAStoken(): Text
     var
         ABSSAStoken: Text;
     begin
-        if IsolatedStorage.Get('EDI-ABSSAStoken', DataScope::Module, ABSSAStoken) then
+        if IsolatedStorage.Get(this.EDIABSSAStokenTok, DataScope::Module, ABSSAStoken) then
             exit(ABSSAStoken);
     end;
 
+    [NonDebuggable]
+    procedure GetABSSAStokenSecret(): SecretText
+    var
+        ABSSAStoken: SecretText;
+    begin
+        if IsolatedStorage.Get(this.EDIABSSAStokenTok, DataScope::Module, ABSSAStoken) then
+            exit(ABSSAStoken);
+    end;
+
+    [Obsolete('#35642 Pending removal - use GetABSSharedKeyImportTestSecret()', '25.2')]
+    [NonDebuggable]
     procedure GetABSSharedKeyImportTest(): Text
     var
         ABSSharedKeyImportTest: Text;
@@ -870,27 +912,49 @@ table 5079440 "BET FN EDI Setup"
             exit(ABSSharedKeyImportTest);
     end;
 
+    [NonDebuggable]
+    procedure GetABSSharedKeyImportTestSecret(): SecretText
+    var
+        ABSSharedKeyImportTest: SecretText;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSharedKeyImportTest', DataScope::Module, ABSSharedKeyImportTest) then
+            exit(ABSSharedKeyImportTest);
+    end;
+
+    [Obsolete('#35642 Pending removal - use GetABSSAStokenTestSecret()', '25.2')]
+    [NonDebuggable]
     procedure GetABSSAStokenTest(): Text
     var
         ABSSAStokenTest: Text;
     begin
-        if IsolatedStorage.Get('EDI-ABSSAStokenTest', DataScope::Module, ABSSAStokenTest) then
+        if IsolatedStorage.Get(this.EDIABSSAStokenTestTok, DataScope::Module, ABSSAStokenTest) then
             exit(ABSSAStokenTest);
     end;
 
+    [NonDebuggable]
+    procedure GetABSSAStokenTestSecret(): SecretText
+    var
+        ABSSAStokenTest: SecretText;
+    begin
+        if IsolatedStorage.Get(this.EDIABSSAStokenTestTok, DataScope::Module, ABSSAStokenTest) then
+            exit(ABSSAStokenTest);
+    end;
+
+    [NonDebuggable]
     procedure GetABSSharedKeyImportSecretText(): SecretText
     var
         ABSSharedKeyImport: SecretText;
     begin
-        if IsolatedStorage.Get('EDI-ABSSharedKeyImportSecretText', DataScope::Module, ABSSharedKeyImport) then
+        if IsolatedStorage.Get(this.EDIABSSharedKeyImportSecretTextTok, DataScope::Module, ABSSharedKeyImport) then
             exit(ABSSharedKeyImport);
     end;
 
+    [NonDebuggable]
     procedure GetABSSharedKeyImportTestSecretText(): SecretText
     var
         ABSSharedKeyImportTest: SecretText;
     begin
-        if IsolatedStorage.Get('EDI-ABSSharedKeyImportTestSecretText', DataScope::Module, ABSSharedKeyImportTest) then
+        if IsolatedStorage.Get(this.EDIABSSharedKeyImportTestSecretTextTok, DataScope::Module, ABSSharedKeyImportTest) then
             exit(ABSSharedKeyImportTest);
     end;
 }
