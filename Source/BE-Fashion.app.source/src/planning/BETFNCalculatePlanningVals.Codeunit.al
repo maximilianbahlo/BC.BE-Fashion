@@ -56,6 +56,99 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
+    internal procedure CalcSalesAmountPurchaseFromValues(var BETFNPlanningView: Record "BET FN Planning View")
+    begin
+        // Limit VK := Endbestand - Anfangsbestand + Umsatz + Rabatt + Abschrift
+        BETFNPlanningView."Plan Sales Am. Purchase" :=
+            BETFNPlanningView."Plan Sales Closing Inv." -
+            BETFNPlanningView."Plan Sales Init. Inv." +
+            BETFNPlanningView."Plan Sales Amount" +
+            BETFNPlanningView."Plan Sales Discount" +
+            BETFNPlanningView."Plan Gross Sales Pr. Reduction";
+    end;
+
+    internal procedure CalcPurchValueFromWhsRcptMargin(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document")
+    begin
+        case BETFNPlanningDocument."Calculation Type" of
+            // EK aus WE-Spanne (Abschlag):
+            BETFNPlanningDocument."Calculation Type"::Margin:
+                BETFNPlanningView."Plan Cost Am. Purchase" :=
+                    BETFNPlanningView."Plan Sales Am. Purchase" -
+                        (BETFNPlanningView."Plan Calc. Purchase %" / 100 * BETFNPlanningView."Plan Sales Am. Purchase");
+            // EK aus WE-Kalkulation (Aufschlag):
+            BETFNPlanningDocument."Calculation Type"::Calculation:
+                if (BETFNPlanningView."Plan Calc. Purchase %" + 100) <> 0 then
+                    BETFNPlanningView."Plan Cost Am. Purchase" :=
+                    100 * BETFNPlanningView."Plan Sales Am. Purchase" / (BETFNPlanningView."Plan Calc. Purchase %" + 100);
+        end;
+    end;
+
+    internal procedure CalcPurchValueFromRealizedMargin(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document")
+    begin
+        case BETFNPlanningDocument."Calculation Type" of
+            // EK aus WE-Spanne (Abschlag):
+            BETFNPlanningDocument."Calculation Type"::Margin:
+                BETFNPlanningView."Plan Cost Am. Purchase" :=
+                    BETFNPlanningView."Plan Sales Amount" -
+                        (BETFNPlanningView."Plan Calc. Sales %" / 100 * BETFNPlanningView."Plan Sales Amount");
+            // EK aus WE-Kalkulation (Aufschlag):
+            BETFNPlanningDocument."Calculation Type"::Calculation:
+                if (BETFNPlanningView."Plan Calc. Sales %" + 100) <> 0 then
+                    BETFNPlanningView."Plan Cost Am. Purchase" :=
+                    100 * BETFNPlanningView."Plan Sales Amount" / (BETFNPlanningView."Plan Calc. Sales %" + 100);
+        end;
+    end;
+
+    internal procedure CalcWhsRcptMargin(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document")
+    begin
+        case BETFNPlanningDocument."Calculation Type" of
+            // WE-Spanne (Abschlag) aus VK und EK:
+            BETFNPlanningDocument."Calculation Type"::Margin:
+                if BETFNPlanningView."Plan Sales Am. Purchase" <> 0 then
+                    BETFNPlanningView."Plan Calc. Purchase %" :=
+                        (BETFNPlanningView."Plan Sales Am. Purchase" - BETFNPlanningView."Plan Cost Am. Purchase") / BETFNPlanningView."Plan Sales Am. Purchase" * 100
+                else
+                    BETFNPlanningView."Plan Calc. Purchase %" := 0;
+
+            // WE-Kalkulation (Aufschlag) aus VK und EK:
+            BETFNPlanningDocument."Calculation Type"::Calculation:
+                if BETFNPlanningView."Plan Cost Am. Purchase" <> 0 then
+                    BETFNPlanningView."Plan Calc. Purchase %" :=
+                       (BETFNPlanningView."Plan Sales Am. Purchase" - BETFNPlanningView."Plan Cost Am. Purchase") / BETFNPlanningView."Plan Cost Am. Purchase" * 100
+                else
+                    BETFNPlanningView."Plan Calc. Purchase %" := 0;
+        end;
+    end;
+
+    internal procedure CalcRealizedMargin(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document")
+    begin
+        case BETFNPlanningDocument."Calculation Type" of
+            // erz. Spanne (Abschlag) aus VK und EK:
+            BETFNPlanningDocument."Calculation Type"::Margin:
+                if BETFNPlanningView."Plan Sales Amount" <> 0 then
+                    BETFNPlanningView."Plan Calc. Sales %" :=
+                        (BETFNPlanningView."Plan Sales Amount" - BETFNPlanningView."Plan Cost Am. Purchase") / BETFNPlanningView."Plan Sales Amount" * 100
+                else
+                    BETFNPlanningView."Plan Calc. Sales %" := 0;
+
+            // erz. Kalkulation (Aufschlag) aus VK und EK:
+            BETFNPlanningDocument."Calculation Type"::Calculation:
+                if BETFNPlanningView."Plan Cost Am. Purchase" <> 0 then
+                    BETFNPlanningView."Plan Calc. Sales %" :=
+                       (BETFNPlanningView."Plan Sales Amount" - BETFNPlanningView."Plan Cost Am. Purchase") / BETFNPlanningView."Plan Cost Am. Purchase" * 100
+                else
+                    BETFNPlanningView."Plan Calc. Sales %" := 0;
+        end;
+    end;
+
+    internal procedure CalcSalesAmountDiffToRef(var BETFNPlanningView: Record "BET FN Planning View")
+    begin
+        if Round(BETFNPlanningView."Ref. Sales Amount", 0.01) <> 0 then
+            BETFNPlanningView."Plan Sal. Am. Difference %" := (BETFNPlanningView."Plan Sales Amount" - BETFNPlanningView."Ref. Sales Amount") / BETFNPlanningView."Ref. Sales Amount" * 100
+        else
+            BETFNPlanningView."Plan Sal. Am. Difference %" := 0;
+    end;
+
     /// <summary>
     /// StartCalculationPurchasePlan.
     /// </summary>
@@ -67,6 +160,9 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
     var
         BETFNPlanningViewTotal: Record "BET FN Planning View";
     begin
+
+
+
         // Berechnungen für Limitplanung (Umsatz, Abschriften, WE, Spannen, EK-Limit)
         case CurrFieldNo of
             // Eingabe VK-Umsatz: %-Anteil und Abschriftenbetrag aktualisieren
@@ -115,7 +211,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             // Eingabe WE-Spanne: EK-Limit neu berechnen
             BETFNPlanningView.FieldNo("Plan Calc. Purchase %"):
-                BETFNPlanningView."Plan Cost Am. Purchase" := BETFNPlanningView."Plan Sales Am. Purchase" * ((100 - BETFNPlanningView."Plan Calc. Purchase %") / 100);
+                CalcPurchValueFromWhsRcptMargin(BETFNPlanningView, BETFNPlanningDocument);
+            //BETFNPlanningView."Plan Cost Am. Purchase" := BETFNPlanningView."Plan Sales Am. Purchase" * ((100 - BETFNPlanningView."Plan Calc. Purchase %") / 100);
+
+            BETFNPlanningView.FieldNo("Plan Calc. Sales %"):
+                CalcPurchValueFromRealizedMargin(BETFNPlanningView, BETFNPlanningDocument);
         end;
 
         // Abweichung VJ/Plan in %:
@@ -130,23 +230,31 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         else
             BETFNPlanningView."Plan Gross Sales Pr. Red. %" := 0;
 
-        // Limit VK := EB - AB + Umsatz + Abschrift
-        BETFNPlanningView."Plan Sales Am. Purchase" := BETFNPlanningView."Plan Sales Closing Inv." - BETFNPlanningView."Plan Sales Init. Inv." + BETFNPlanningView."Plan Sales Discount" + BETFNPlanningView."Plan Sales Amount";
+        // Limit VK:
+        CalcSalesAmountPurchaseFromValues(BETFNPlanningView);
 
         //EK-Limit aus WE-Spanne:
-        BETFNPlanningView."Plan Cost Am. Purchase" := (100 - BETFNPlanningView."Plan Calc. Purchase %") / 100 * BETFNPlanningView."Plan Sales Am. Purchase";
+        //CalcPurchValueFromWhsRcptMargin(BETFNPlanningView, BETFNPlanningDocument);
 
-        // WE-Spanne:
-        if Round(BETFNPlanningView."Plan Sales Am. Purchase", 1) <> 0 then
-            BETFNPlanningView."Plan Calc. Purchase %" := 100 - (BETFNPlanningView."Plan Cost Am. Purchase" / BETFNPlanningView."Plan Sales Am. Purchase" * 100)
-        else
-            BETFNPlanningView."Plan Calc. Purchase %" := 0;
 
-        // erz. Spanne:
-        if Round(BETFNPlanningView."Plan Sales Amount", 1) <> 0 then
-            BETFNPlanningView."Plan Calc. Sales %" := 100 - (BETFNPlanningView."Plan Cost Am. Purchase" / BETFNPlanningView."Plan Sales Amount" * 100)
-        else
-            BETFNPlanningView."Plan Calc. Sales %" := 0;
+        CalcWhsRcptMargin(BETFNPlanningView, BETFNPlanningDocument);
+
+        CalcRealizedMargin(BETFNPlanningView, BETFNPlanningDocument);
+
+
+        /*
+                // WE-Spanne:
+                if Round(BETFNPlanningView."Plan Sales Am. Purchase", 1) <> 0 then
+                    BETFNPlanningView."Plan Calc. Purchase %" := 100 - (BETFNPlanningView."Plan Cost Am. Purchase" / BETFNPlanningView."Plan Sales Am. Purchase" * 100)
+                else
+                    BETFNPlanningView."Plan Calc. Purchase %" := 0;
+
+                // erz. Spanne:
+                if Round(BETFNPlanningView."Plan Sales Amount", 1) <> 0 then
+                    BETFNPlanningView."Plan Calc. Sales %" := 100 - (BETFNPlanningView."Plan Cost Am. Purchase" / BETFNPlanningView."Plan Sales Amount" * 100)
+                else
+                    BETFNPlanningView."Plan Calc. Sales %" := 0;
+        */
 
         // Teil-Limite (NOS/Reserve/etc.) :
         CalcSingleLimitValues(BETFNPlanningView);
@@ -211,7 +319,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                     CalcTotalAmounts(BETFNPlanningView, BETFNPlanningViewTotal, BETFNPlanningView.FieldNo("Plan Sales Amount"));
                     BETFNPlanningView."Plan Sales Amount" := BETFNPlanningViewTotal."Plan Sales Amount" * BETFNPlanningView."Plan Sales Percentage" / 100;
                 end;
+
+            BETFNPlanningView.FieldNo("Plan Sal. Am. Difference %"):
+                if BETFNPlanningView."Ref. Sales Amount" <> 0 then
+                    BETFNPlanningView."Plan Sales Amount" := (BETFNPlanningView."Plan Sal. Am. Difference %" + 100) * BETFNPlanningView."Ref. Sales Amount" / 100;
         end;
+
+        CalcSalesAmountDiffToRef(BETFNPlanningView);        // %-Abw. Planumsatz/VJ-Umsatz
     end;
 
     /// <summary>
@@ -299,10 +413,8 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
 
         if BETFNPlanningType.Get(BETFNPlanningDocument."Planning Type") and
-#pragma warning disable AL0432
-        (BETFNPlanningType."Type of Calculation" = BETFNPlanningType."Type of Calculation"::SalesPlan)
-#pragma warning restore AL0432
-            then begin
+            (BETFNPlanningType."Planning Process Type" = BETFNPlanningType."Planning Process Type"::SalesPlan) then begin
+            
             BETFNPlanningValueCube.CalcSums("Plan Sales Amount");
 
             //### optional gleich ins Rec zurückschreiben:
@@ -315,6 +427,24 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
         // optional weitere Werte berechnen: 
         OnAfterCalcLinePercentage(BETFNPlanningView, BETFNPlanningValueCube, BETFNPlanningType);
+    end;
+
+    internal procedure UpdatePercentages(var BETFNPlanningViewPar: Record "BET FN Planning View"; PlanDoc_LT: Record "BET FN Planning Document")
+    var
+        BETFNPlanningView: Record "BET FN Planning View";
+        BETFNCalculatePlanningVals: Codeunit "BET FN Calculate Planning Vals";
+    begin
+        // some checks?
+        // ...
+
+        BETFNPlanningView.Reset();
+        BETFNPlanningView.CopyFilters(BETFNPlanningViewPar);
+        BETFNPlanningView.SetRange("To Update (Plan)");
+        if BETFNPlanningView.FindSet(true) then
+            repeat
+                BETFNCalculatePlanningVals.CalcLinePercentage(BETFNPlanningView, PlanDoc_LT, true);
+                BETFNPlanningView.Modify();
+            until BETFNPlanningView.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]

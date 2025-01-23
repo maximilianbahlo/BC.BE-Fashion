@@ -132,9 +132,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
     begin
-        Rec.Percentage := 0;
-        Rec.Modify();
-
         PlanFunctions_LC.SetRelatedBufferLines(Rec, Rec.Active);
 
         if PlanDocLevel_LT.Get(Rec."Planning Document No.", 0) then
@@ -151,7 +148,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
-        Weight_L: Decimal;
     begin
         //### wenn nicht alle aktiv sind: setze nur inaktive aktiv und bearbeite nur diese Zeilen
         //### wenn alle aktiv sind: bearbeite alle Zeilen
@@ -176,28 +172,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
             repeat
                 PlanFunctions_LC.SetRelatedBufferLines(LevelBuffer_LT, not AllActive_G);
             until LevelBuffer_LT.Next() = 0;
-
-        //### wenn alle deaktiviert werden: Prozentwerte auf 0 setzen
-        if AllActive_G then
-            LevelBuffer_LT.ModifyAll(Percentage, 0)
-        else begin
-            //### beim Aktivieren aller Zeilen: Prozente für alle Zeilen berechnen!
-            LevelBuffer_LT.Reset();
-            LevelBuffer_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
-            LevelBuffer_LT.SetRange("Planning Document Level", Rec."Planning Document Level");
-            LevelBuffer_LT.CalcSums(Weight);
-            Weight_L := LevelBuffer_LT.Weight;
-            if LevelBuffer_LT.Find('-') then
-                repeat
-                    if Weight_L <> 0 then
-                        LevelBuffer_LT.Percentage := LevelBuffer_LT.Weight / Weight_L * 100
-                    else
-                        LevelBuffer_LT.Percentage := 0;
-                    LevelBuffer_LT.Modify();
-                until LevelBuffer_LT.Next() = 0;
-        end;
-
-        PlanFunctions_LC.CountBufferRecords_obsolete(Rec."Planning Document No.");
     end;
 }
 

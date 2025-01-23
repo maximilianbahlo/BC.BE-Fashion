@@ -381,9 +381,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Picking Prop Qty Buf" = RIMD,
                 tabledata "BET FN Picking Prpsl Ln Arch" = RIMD,
                 tabledata "BET FN Picking Prpsl Pres Fltr" = RIMD,
-#pragma warning disable AL0432
-                tabledata "BET FN Dependency Matrix Tmplt" = RIMD,
-#pragma warning restore AL0432
                 tabledata "BET FN Financial Year" = RIMD,
                 tabledata "BET FN OTB Statistic Line" = RIMD,
                 tabledata "BET FN Planning Doc Lvl Buf" = RIMD,

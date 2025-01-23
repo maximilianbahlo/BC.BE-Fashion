@@ -35,13 +35,7 @@ page 5138640 "BET FN Planning Document"
                 field(Description; Rec.Description)
                 {
                 }
-#pragma warning disable AL0432
-                field("Document Type"; Rec."Document Type")
-                {
-                    Visible = false;
-                    Editable = false;
-                }
-#pragma warning restore AL0432
+
                 field("Planning Type"; Rec."Planning Type")
                 {
                     Editable = DocNotCreated_G;
@@ -50,6 +44,27 @@ page 5138640 "BET FN Planning Document"
                     begin
                         CurrPage.Update();
                     end;
+                }
+
+                field("Document Type"; Rec."Document Type")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
+
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
+                }
+                field("Last Update Control Doc."; Rec."Last Update Control Doc.")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
+
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
             }
             group(Periods)
@@ -181,13 +196,6 @@ page 5138640 "BET FN Planning Document"
                     {
                         Editable = false;
                     }
-#pragma warning disable AL0432
-                    field("Last Update Control Doc."; Rec."Last Update Control Doc.")
-                    {
-                        Editable = false;
-                        Visible = false;
-                    }
-#pragma warning restore AL0432
                 }
             }
             group(Extra)
@@ -228,13 +236,10 @@ page 5138640 "BET FN Planning Document"
                 {
                     ToolTip = 'Specifies the Use Global Layout.';
                 }
-#pragma warning disable AL0432
                 field("Calculation Type"; Rec."Calculation Type")
                 {
-                    Visible = false;
-                    Editable = false;
+                    Importance = Additional;
                 }
-#pragma warning restore AL0432
                 field("Distribution Type"; Rec."Distribution Type")
                 {
                 }

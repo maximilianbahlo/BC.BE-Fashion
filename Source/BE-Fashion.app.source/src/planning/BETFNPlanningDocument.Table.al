@@ -310,6 +310,10 @@ table 5138642 "BET FN Planning Document"
                 end;
             end;
         }
+
+        //field(109; State; Enum "Planning Status")
+
+
         field(110; "Last Update Control Doc."; DateTime)
         {
             Caption = 'Last Update Control Doc.';
@@ -334,13 +338,9 @@ table 5138642 "BET FN Planning Document"
         field(121; "Calculation Type"; Option)
         {
             Caption = 'Calculation Type';
-            Description = 'BEDAV LINK 120326: Umschaltung zwischen Aufschlags- und Abschlagskalkulation';
+            Description = 'Umschaltung zwischen Aufschlags- und Abschlagskalkulation';
             OptionCaption = 'Calculation,Margin';
             OptionMembers = Calculation,Margin;
-
-            ObsoleteState = Pending;
-            ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Calculation Type.';
         }
         field(122; "Show Date Description"; Boolean)
@@ -369,11 +369,10 @@ table 5138642 "BET FN Planning Document"
         field(210; "Fixed Value"; Option)
         {
             Caption = 'Fixed Value';
-            Description = '';
             OptionCaption = 'Sales,Purchase,Inventory';
             OptionMembers = Umsatz,WE,Bestand;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -435,23 +434,6 @@ table 5138642 "BET FN Planning Document"
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Document Type.';
-            trigger OnValidate()
-            var
-                Season_LT: Record "BET FN Season";
-            begin
-                case "Document Type" of
-                    "Document Type"::"Planning Document":
-                        if Season_LT.Get("Comparing Season") then begin
-                            "Start Date Ref. Period" := Season_LT."Starting Date";
-                            "End Date Ref. Period" := Season_LT."End Date";
-                        end;
-                    "Document Type"::"Control Document":
-                        begin
-                            "Start Date Ref. Period" := "Start Date";
-                            "End Date Ref. Period" := "End Date";
-                        end;
-                end;
-            end;
         }
         field(503; "Distribution Type"; Option)
         {
@@ -506,186 +488,132 @@ table 5138642 "BET FN Planning Document"
         field(508; "Default Dependency Template"; Code[20])
         {
             Caption = 'Default Dependency Template';
-            Description = '';
             TableRelation = "BET FN Dependency Matrix Tmplt";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-
-            trigger OnValidate()
-            var
-                MatrixTemplate_LT: Record "BET FN Dependency Matrix Tmplt";
-            begin
-                if MatrixTemplate_LT.Get("Default Dependency Template") then begin
-                    "Sales Value" := MatrixTemplate_LT."Sales Value";
-                    "Cost Value" := MatrixTemplate_LT."Cost Value";
-                    Quantity := MatrixTemplate_LT.Quantity;
-                    "Sales Price" := MatrixTemplate_LT."Sales Price";
-                    "Unit Price" := MatrixTemplate_LT."Unit Price";
-                    Margin := MatrixTemplate_LT.Margin;
-                    "CiP Sales Value" := MatrixTemplate_LT."CiP Sales Value";
-                    "CiP Change in Prices" := MatrixTemplate_LT."CiP Change in Prices";
-                    "CiP Sales Value incl. CiP" := MatrixTemplate_LT."CiP Sales Value incl. CiP";
-                    "Sales Value (Margin)" := MatrixTemplate_LT."Sales Value (Margin)";
-                    "Cost Value (Margin)" := MatrixTemplate_LT."Cost Value (Margin)";
-                end;
-            end;
         }
         field(509; "Layout Template"; Code[20])
         {
             Caption = 'Layout Template';
             TableRelation = "BET FN Planning Layout Tmplt";
             ToolTip = 'Specifies the GlobalLayout.';
-            trigger OnValidate()
-            var
-                LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
-                RRDoc_L: RecordRef;
-                RRTemplate_L: RecordRef;
-                FRDoc_L: FieldRef;
-                FRTemplate_L: FieldRef;
-                i_L: Integer;
-            begin
-                if LayoutTemplate_LT.Get("Layout Template") then begin
-                    RRTemplate_L.GetTable(LayoutTemplate_LT);
-                    RRDoc_L.GetTable(Rec);
-                    for i_L := 12010 to 15000 do
-                        if RRTemplate_L.FieldExist(i_L) and RRDoc_L.FieldExist(i_L) then begin
-                            FRTemplate_L := RRTemplate_L.Field(i_L);
-                            FRDoc_L := RRDoc_L.Field(i_L);
-                            FRDoc_L.Value := FRTemplate_L.Value();
-                        end;
-                    RRDoc_L.SetTable(Rec);
-                end;
-            end;
         }
         field(660; "Correct Inventory"; Boolean)
         {
             Caption = 'Correct Inventory';
-            Description = 'OBSOLET in PL6 (belegabh. Neuberechnung d. Limits bei neg. Beständen)';
-
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1000; "Sales Value"; Option)
         {
             Caption = 'Sales Value';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Quantity,Sales Price';
             OptionMembers = Quantity,"Sales Price";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1001; "Cost Value"; Option)
         {
             Caption = 'Cost Value';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Quantity,Unit Price';
             OptionMembers = Quantity,"Unit Price";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1002; Quantity; Option)
         {
             Caption = 'Quantity';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Prices,Values';
             OptionMembers = Prices,Values;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1003; "Sales Price"; Option)
         {
             Caption = 'Sales Price';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Quantity';
             OptionMembers = "Sales Value",Quantity;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1004; "Unit Price"; Option)
         {
             Caption = 'Unit Price';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Cost Value,Quantity';
             OptionMembers = "Cost Value",Quantity;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1005; Margin; Option)
         {
             Caption = 'Margin';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Cost Value';
             OptionMembers = "Sales Value","Cost Value";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1006; "CiP Sales Value"; Option)
         {
             Caption = 'Sales Value';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Change in Prices,Sales Value incl. CiP';
             OptionMembers = "Change in Prices","Sales Value incl. CiP";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1007; "CiP Change in Prices"; Option)
         {
             Caption = 'CiP Change in Prices Value';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Sales Value incl. CiP';
             OptionMembers = "Sales Value","Sales Value incl. CiP";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1008; "CiP Sales Value incl. CiP"; Option)
         {
             Caption = 'Sales Value incl. CiP';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Change in Prices';
             OptionMembers = "Sales Value","Change in Prices";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1009; "Sales Value (Margin)"; Option)
         {
             Caption = 'Sales Value (Margin)';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Cost Value,Margin';
             OptionMembers = "Cost Value",Margin;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1010; "Cost Value (Margin)"; Option)
         {
             Caption = 'Cost Value (Margin)';
-            Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Margin';
             OptionMembers = "Sales Value",Margin;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -694,7 +622,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Amount';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -703,7 +631,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sal. Am. Difference %';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -712,7 +640,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sal. Am. incl. Discount';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -721,7 +649,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Percentage';
             Description = 'Planwerte, BEDAV ASH 160107';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -730,7 +658,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Discount';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -739,7 +667,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Discount %';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -748,7 +676,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Init. Inv.';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -757,7 +685,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Closing Inv.';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -766,7 +694,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Plan Sales Inv. Change';
             Description = 'Planwerte Layout';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -774,7 +702,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Gross Sales Pr. Reduction';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -782,7 +710,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Gross Sales Pr. Red. %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -790,7 +718,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Sales Am. Purchase';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -798,7 +726,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Sales Avg. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -806,7 +734,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Sale';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -814,7 +742,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Sale Diff. %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -822,7 +750,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Init. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -830,7 +758,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Closing Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -838,7 +766,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Inv. Change';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -846,7 +774,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Closing Inv. %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -854,7 +782,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Purchase';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -862,7 +790,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Qty. Avg. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -870,7 +798,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost of Sales';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -878,7 +806,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost of Sales %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -886,7 +814,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost Init. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -894,7 +822,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost Closing Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -902,7 +830,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost Inv. Change';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -910,7 +838,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost Val. Purchase';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -918,7 +846,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost Am. Purch. 1-5';
             Description = 'Planwerte Layout - 5 separate Spalten für Limitaufteilung';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -926,7 +854,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Cost Avg. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -934,7 +862,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan S.Price Sales';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -942,7 +870,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan S.Price incl. Discount';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -950,7 +878,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan S.Price Purchase';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -958,7 +886,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan S.Price Init. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -966,7 +894,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan S.Price Closing Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -974,7 +902,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan P.Price Sales';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -982,7 +910,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan P.Price Purchase';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -990,7 +918,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan P.Price Init. Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -998,7 +926,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan P.Price Closing Inv.';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1006,7 +934,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Inv. Turnover';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1014,7 +942,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Calc. Sales %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1022,7 +950,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Calc. Sales incl. Disc. %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1030,7 +958,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Calc. Purchase %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1038,7 +966,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Calc. Init. Inv. %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1046,7 +974,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Calc. Closing Inv. %';
             Description = 'Planwerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1054,7 +982,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Amount';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1062,7 +990,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sal. Am. incl. Discount';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1070,7 +998,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Percentage';
             Description = 'Vergleichswerte, BEDAV ASH 160107';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1078,7 +1006,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sal. Am. Discount';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1086,7 +1014,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sal. Am. Discount %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1094,7 +1022,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Init. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1102,7 +1030,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Closing Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1110,7 +1038,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Inv. Change';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1118,7 +1046,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Gross Sales Pr. Reduction';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1126,7 +1054,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Gross Sales Pr. Red. %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1134,7 +1062,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Am. Purchase';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1142,7 +1070,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Sales Avg. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1150,7 +1078,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Sale';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1158,7 +1086,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Init. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1166,7 +1094,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Closing Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1174,7 +1102,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Inv. Change';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1182,7 +1110,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Closing Inv. %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1190,7 +1118,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Purchase';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1198,7 +1126,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Qty. Avg. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1206,7 +1134,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Cost of Sales';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1214,7 +1142,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Cost Init. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1222,7 +1150,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Cost Closing Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1230,7 +1158,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Cost Inv. Change';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1238,7 +1166,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Cost Val. Purchase';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1246,7 +1174,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Cost Avg. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1254,7 +1182,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. S.Price Sales';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1262,7 +1190,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. S.Price incl. Discount';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1270,7 +1198,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. S.Price Purchase';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1278,7 +1206,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. S.Price Init. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1286,7 +1214,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. S.Price Closing Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1294,7 +1222,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. P.Price Sales';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1302,7 +1230,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. P.Price Purchase';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1310,7 +1238,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. P.Price Init. Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1318,7 +1246,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. P.Price Closing Inv.';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1326,7 +1254,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Inv. Turnover';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1334,7 +1262,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Calc. Sales %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1342,7 +1270,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Calc. Sales incl. Disc. %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1350,7 +1278,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Calc. Purchase %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1358,7 +1286,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Calc. Init. Inv. %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1366,140 +1294,140 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Ref. Calc. Closing Inv. %';
             Description = 'Vergleichswerte Layout';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13900; "Actual Sales Amount"; Boolean)
         {
             Caption = 'Actual Sales Amount';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13901; "Actual Sal. Am. Discount"; Boolean)
         {
             Caption = 'Actual Sal. Am. Discount';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13902; "Actual Sales Init. Inv."; Boolean)
         {
             Caption = 'Actual Sales Init. Inv.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13903; "Actual Sales Closing Inv."; Boolean)
         {
             Caption = 'Actual Sales Closing Inv.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13904; "Actual Gross Sales Pr. Red."; Boolean)
         {
             Caption = 'Actual Gross Sales Pr. Red.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13905; "Actual Sales Am. Purchase"; Boolean)
         {
             Caption = 'Actual Sales Am. Purchase';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13906; "Actual Qty. Sale"; Boolean)
         {
             Caption = 'Actual Qty. Sale';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13907; "Actual Qty. Init. Inv."; Boolean)
         {
             Caption = 'Actual Qty. Init. Inv.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13908; "Actual Qty. Closing Inv."; Boolean)
         {
             Caption = 'Actual Qty. Closing Inv.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13909; "Actual Qty. Purchase"; Boolean)
         {
             Caption = 'Actual Qty. Purchase';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13910; "Actual Cost of Sales"; Boolean)
         {
             Caption = 'Actual Cost of Sales';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13911; "Actual Cost Init. Inv."; Boolean)
         {
             Caption = 'Actual Cost Init. Inv.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13912; "Actual Cost Closing Inv."; Boolean)
         {
             Caption = 'Actual Cost Closing Inv.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13913; "Actual Cost Am. Purchase"; Boolean)
         {
             Caption = 'Actual Cost Am. Purchase';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13914; "Actual Sales Amount Net."; Boolean)
         {
             Caption = 'Actual Sales Amount';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14000; "Free Purchase Limit"; Boolean)
         {
             Caption = 'Free Purchase Limit';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14001; "Purch. Order Outst. Qty."; Boolean)
         {
             Caption = 'Purch. Order Outst. Qty.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14002; "Purch. Order Outst. Amt."; Boolean)
         {
             Caption = 'Purch. Order Outst. Amt.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14003; "Purch. Order Outst. Amt. Net."; Boolean)
         {
             Caption = 'Purch. Order Outst. Amt. Net.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1507,7 +1435,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Sales Amount';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1515,7 +1443,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Discount';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1523,7 +1451,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Sales Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1531,7 +1459,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Sales Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1539,7 +1467,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target G.S.P. Reduction';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1547,7 +1475,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Sal. Am. Purch.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1555,7 +1483,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Qty. Turnover';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1563,7 +1491,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Qty. Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1571,7 +1499,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Qty. Closing Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1579,7 +1507,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Qty. Purchase';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1587,7 +1515,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Cost of Sales';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1595,7 +1523,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Cost Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1603,7 +1531,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Cost Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -1611,7 +1539,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Plan Target Cost Val. Purch.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }

@@ -28,6 +28,7 @@ page 5138632 "BET FN Fashion Statistic Entrs"
                 }
                 field(Company; Rec.Company)
                 {
+                    Visible = false;
                 }
                 field("Entry Source Type"; Rec."Entry Source Type")
                 {

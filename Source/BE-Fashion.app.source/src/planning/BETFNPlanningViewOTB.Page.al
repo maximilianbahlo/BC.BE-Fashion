@@ -55,11 +55,17 @@ page 5138669 "BET FN Planning View OTB"
                         SetFixed();
                     end;
                 }
-                field(LastUpdateControlDoc; PlanDoc_GT."Last Update Control Doc.")
+                field(LastUpdateControlDoc; 'obsolet')
                 {
-                    ToolTip = 'Specifies the LastUpdateControlDoc.';
-                    Caption = 'Last Update Control Doc';
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    ObsoleteReason = '#35131 Pending removal - will be removed in future updates';
+
+                    ToolTip = 'obsolet';
+                    Caption = 'obsolet';
+                    Visible = false;
                     Editable = false;
+                    Enabled = false;
                 }
             }
             repeater(Control1117300000)
@@ -1252,9 +1258,6 @@ page 5138669 "BET FN Planning View OTB"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
-        ConfirmManagement: Codeunit "Confirm Management";
-        // msg_L: Text[250];
-        UpdateDocumentQst: Label 'Document still not updated.\Update document now?';
     begin
 
         PlanFunctions_LC.InitPlanningStatistic();
@@ -1268,9 +1271,6 @@ page 5138669 "BET FN Planning View OTB"
 
         //### temp. Datumstabelle aufbauen mit Datum und Monatsbeschreibungen (für optionale Angabe der Monatsnamen):
         PlanFunctions_LC.CreateDateDescriptions(TempDate_GTT, PlanDoc_LT);
-
-        //### Caption anpassen:
-        CurrPage.Caption(PlanDoc_LT."No." + ' - ' + Format(PlanDoc_LT."Document Type"));
 
         //### Caption des Fensters um Belegbeschreibung erweitern
         if PlanDoc_LT.Description <> '' then
@@ -1294,21 +1294,6 @@ page 5138669 "BET FN Planning View OTB"
         //###   - Kopiere Vgl. nach Plan/IST für vergangene Monate
         //###   - berechne offene Bestellungen
         //###   - aktualisiere freies Limit
-
-        /*
-        if PlanDoc_LT."Last Update Control Doc." = 0DT then
-          msg_L := Text001_L
-        else
-          msg_L := StrSubstNo(Text002_L, Format(PlanDoc_LT."Last Update Control Doc."));
-        if ConfirmManagement.GetResponse(StrSubstNo(msg_L, PlanDoc_LT."Last Update Control Doc."), false) then begin
-          UpdateOTB();
-        end;
-        */
-        if PlanDoc_LT."Last Update Control Doc." = 0DT then
-            if ConfirmManagement.GetResponse(UpdateDocumentQst, false) then
-                UpdateOTB();
-
-        //Message('Dauer Aktualisierung Kontrollbeleg: %1', time2_L - time1_L);    // TEST
 
         ChangeLevel(0);
 
@@ -1524,327 +1509,9 @@ page 5138669 "BET FN Planning View OTB"
     /// </summary>
     /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
     procedure UpdateLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level")
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
+
     begin
-        Rec.FilterGroup(2);
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
-        Rec.FilterGroup(0);
 
-        I1Visible_G := PlanDocLevel_PT."Index Code 1" <> '';
-        I2Visible_G := PlanDocLevel_PT."Index Code 2" <> '';
-        I3Visible_G := PlanDocLevel_PT."Index Code 3" <> '';
-        I4Visible_G := PlanDocLevel_PT."Index Code 4" <> '';
-        I5Visible_G := PlanDocLevel_PT."Index Code 5" <> '';
-        I6Visible_G := PlanDocLevel_PT."Index Code 6" <> '';
-
-        if not PlanDoc_LT."Use Global Layout" then begin
-            //### VORJAHR:
-            Visible001_G := PlanDocLevel_PT."Ref. Sales Amount";
-            Visible002_G := PlanDocLevel_PT."Ref. Sal. Am. incl. Discount";
-            Visible003_G := PlanDocLevel_PT."Ref. Cost of Sales";
-            Visible004_G := PlanDocLevel_PT."Ref. Sales Discount";
-            Visible005_G := PlanDocLevel_PT."Ref. Sales Discount %";
-
-            Visible006_G := PlanDocLevel_PT."Ref. Sales Init. Inv.";
-            Visible007_G := PlanDocLevel_PT."Ref. Sales Closing Inv.";
-            Visible008_G := PlanDocLevel_PT."Ref. Sales Inv. Change";
-            Visible009_G := PlanDocLevel_PT."Ref. Gross Sales Pr. Reduction";
-            Visible010_G := PlanDocLevel_PT."Ref. Sales Am. Purchase";
-
-            Visible011_G := PlanDocLevel_PT."Ref. Sales Avg. Inv.";
-            Visible012_G := PlanDocLevel_PT."Ref. Qty. Sale";
-            Visible013_G := PlanDocLevel_PT."Ref. Qty. Init. Inv.";
-            Visible014_G := PlanDocLevel_PT."Ref. Qty. Closing Inv.";
-            Visible015_G := PlanDocLevel_PT."Ref. Qty. Inv. Change";
-
-            Visible016_G := PlanDocLevel_PT."Ref. Qty. Closing Inv. %";
-            Visible017_G := PlanDocLevel_PT."Ref. Qty. Purchase";
-            Visible018_G := PlanDocLevel_PT."Ref. Qty. Avg. Inv.";
-            Visible019_G := PlanDocLevel_PT."Ref. Cost Init. Inv.";
-            Visible020_G := PlanDocLevel_PT."Ref. Cost Closing Inv.";
-
-            Visible021_G := PlanDocLevel_PT."Ref. Cost Inv. Change";
-            Visible022_G := PlanDocLevel_PT."Ref. Cost Avg. Inv.";
-            Visible023_G := PlanDocLevel_PT."Ref. Cost Val. Purchase";
-            Visible024_G := PlanDocLevel_PT."Ref. S.Price Sales";
-            Visible025_G := PlanDocLevel_PT."Ref. S.Price incl. Discount";
-
-            Visible026_G := PlanDocLevel_PT."Ref. S.Price Purchase";
-            Visible027_G := PlanDocLevel_PT."Ref. S.Price Init. Inv.";
-            Visible028_G := PlanDocLevel_PT."Ref. S.Price Closing Inv.";
-            Visible029_G := PlanDocLevel_PT."Ref. P.Price Sales";
-            Visible030_G := PlanDocLevel_PT."Ref. P.Price Purchase";
-
-            Visible031_G := PlanDocLevel_PT."Ref. P.Price Init. Inv.";
-            Visible032_G := PlanDocLevel_PT."Ref. P.Price Closing Inv.";
-            Visible033_G := PlanDocLevel_PT."Ref. Inv. Turnover";
-            Visible034_G := PlanDocLevel_PT."Ref. Calc. Sales %";
-            Visible035_G := PlanDocLevel_PT."Ref. Calc. Sales incl. Disc. %";
-
-            Visible036_G := PlanDocLevel_PT."Ref. Calc. Purchase %";
-            Visible037_G := PlanDocLevel_PT."Ref. Calc. Init. Inv. %";
-            Visible038_G := PlanDocLevel_PT."Ref. Calc. Closing Inv. %";
-            //Visible039_G := PlanDocLevel_PT."";
-            //Visible040_G := PlanDocLevel_PT."";
-
-
-            //### PLANVORGABEN:
-            Visible101_G := PlanDocLevel_PT."Plan Target Sales Amount";
-            Visible102_G := PlanDocLevel_PT."Plan Target Sales Discount";
-            Visible103_G := PlanDocLevel_PT."Plan Target G.S.P. Reduction";
-            Visible104_G := PlanDocLevel_PT."Plan Target Sal. Am. Purch.";
-            Visible105_G := PlanDocLevel_PT."Plan Target Sales Init. Inv.";
-
-            Visible106_G := PlanDocLevel_PT."Plan Target Sales Closing Inv.";
-            Visible107_G := PlanDocLevel_PT."Plan Target Qty. Sale";
-            Visible108_G := PlanDocLevel_PT."Plan Target Qty. Purchase";
-            Visible109_G := PlanDocLevel_PT."Plan Target Qty. Init. Inv.";
-            Visible110_G := PlanDocLevel_PT."Plan Target Qty. Closing Inv.";
-
-            Visible111_G := PlanDocLevel_PT."Plan Target Cost of Sales";
-            Visible112_G := PlanDocLevel_PT."Plan Target Cost Am. Purch.";
-            Visible113_G := PlanDocLevel_PT."Plan Target Cost Init. Inv.";
-            Visible114_G := PlanDocLevel_PT."Plan Target Cost Closing Inv.";
-            //Visible115_G := PlanDocLevel_PT."";
-
-
-            //### PLANWERTE:
-            Visible201_G := PlanDocLevel_PT."Plan Sales Amount";
-            Visible202_G := PlanDocLevel_PT."Plan Sal. Am. Difference %";
-            Visible203_G := PlanDocLevel_PT."Plan Sales Discount";
-            Visible204_G := PlanDocLevel_PT."Plan Sales Discount %";
-            Visible205_G := PlanDocLevel_PT."Plan Sales Init. Inv.";
-
-            Visible206_G := PlanDocLevel_PT."Plan Sal. Am. incl. Discount";
-            Visible207_G := PlanDocLevel_PT."Plan Sales Closing Inv.";
-            Visible208_G := PlanDocLevel_PT."Plan Sales Inv. Change";
-            Visible209_G := PlanDocLevel_PT."Plan Gross Sales Pr. Reduction";
-            Visible210_G := PlanDocLevel_PT."Plan Sales Am. Purchase";
-
-            Visible211_G := PlanDocLevel_PT."Plan Sales Avg. Inv.";
-            Visible212_G := PlanDocLevel_PT."Plan Qty. Sale";
-            Visible213_G := PlanDocLevel_PT."Plan Qty. Sale Diff. %";
-            Visible214_G := PlanDocLevel_PT."Plan Qty. Init. Inv.";
-            Visible215_G := PlanDocLevel_PT."Plan Qty. Closing Inv.";
-
-            Visible216_G := PlanDocLevel_PT."Plan Qty. Inv. Change";
-            Visible217_G := PlanDocLevel_PT."Plan Qty. Closing Inv. %";
-            Visible218_G := PlanDocLevel_PT."Plan Qty. Purchase";
-            Visible219_G := PlanDocLevel_PT."Plan Qty. Avg. Inv.";
-            Visible220_G := PlanDocLevel_PT."Plan Cost of Sales";
-
-            Visible221_G := PlanDocLevel_PT."Plan Cost of Sales %";
-            Visible222_G := PlanDocLevel_PT."Plan Cost Init. Inv.";
-            Visible223_G := PlanDocLevel_PT."Plan Cost Closing Inv.";
-            Visible224_G := PlanDocLevel_PT."Plan Cost Inv. Change";
-            Visible225_G := PlanDocLevel_PT."Plan Cost Avg. Inv.";
-
-            Visible226_G := PlanDocLevel_PT."Plan Cost Am. Purchase";
-            Visible227_G := PlanDocLevel_PT."Plan S.Price Sales";
-            Visible228_G := PlanDocLevel_PT."Plan S.Price incl. Discount";
-            Visible229_G := PlanDocLevel_PT."Plan S.Price Purchase";
-            Visible230_G := PlanDocLevel_PT."Plan S.Price Init. Inv.";
-
-            Visible231_G := PlanDocLevel_PT."Plan S.Price Closing Inv.";
-            Visible232_G := PlanDocLevel_PT."Plan P.Price Sales";
-            Visible233_G := PlanDocLevel_PT."Plan P.Price Purchase";
-            Visible234_G := PlanDocLevel_PT."Plan P.Price Init. Inv.";
-            Visible235_G := PlanDocLevel_PT."Plan P.Price Closing Inv.";
-
-            Visible236_G := PlanDocLevel_PT."Plan Inv. Turnover";
-            Visible237_G := PlanDocLevel_PT."Plan Calc. Sales %";
-            Visible238_G := PlanDocLevel_PT."Plan Calc. Sales incl. Disc. %";
-            Visible239_G := PlanDocLevel_PT."Plan Calc. Purchase %";
-            Visible240_G := PlanDocLevel_PT."Plan Calc. Init. Inv. %";
-
-            Visible241_G := PlanDocLevel_PT."Plan Calc. Closing Inv. %";
-            Visible242_G := PlanDocLevel_PT."Plan Cost Am. Purch. 1-5";
-            //Visible243_G := PlanDocLevel_PT."";
-            //Visible244_G := PlanDocLevel_PT."";
-            //Visible245_G := PlanDocLevel_PT."";
-
-
-            //### ISTWERTE:
-            Visible301_G := PlanDocLevel_PT."Purch. Order Outst. Amt.";
-            Visible302_G := PlanDocLevel_PT."Purch. Order Outst. Amt. Net.";
-            Visible303_G := PlanDocLevel_PT."Purch. Order Outst. Qty.";
-            Visible304_G := PlanDocLevel_PT."Actual Sales Amount";
-            Visible305_G := PlanDocLevel_PT."Actual Sales Discount";
-
-            Visible306_G := PlanDocLevel_PT."Actual Gross Sales Pr. Red.";
-            Visible307_G := PlanDocLevel_PT."Actual Sales Am. Purchase";
-            Visible308_G := PlanDocLevel_PT."Actual Sales Init. Inv.";
-            Visible309_G := PlanDocLevel_PT."Actual Sales Closing Inv.";
-            Visible310_G := PlanDocLevel_PT."Actual Sales Amount Net.";
-
-            Visible311_G := PlanDocLevel_PT."Actual Cost of Sales";
-            Visible312_G := PlanDocLevel_PT."Actual Cost Am. Purchase";
-            Visible313_G := PlanDocLevel_PT."Actual Cost Init. Inv.";
-            Visible314_G := PlanDocLevel_PT."Actual Cost Closing Inv.";
-            Visible315_G := PlanDocLevel_PT."Actual Qty. Sale";
-
-            Visible316_G := PlanDocLevel_PT."Actual Qty. Purchase";
-            Visible317_G := PlanDocLevel_PT."Actual Qty. Init. Inv.";
-            Visible318_G := PlanDocLevel_PT."Actual Qty. Closing Inv.";
-            Visible319_G := PlanDocLevel_PT."Free Purchase Limit";
-            //Visible320_G := PlanDocLevel_PT."";
-        end else begin
-            //### Layout für kompletten Beleg auf jeder Ebene gleich:
-
-            //### VORJAHR:
-            Visible001_G := PlanDoc_LT."Ref. Sales Amount";
-            Visible002_G := PlanDoc_LT."Ref. Sal. Am. incl. Discount";
-            Visible003_G := PlanDoc_LT."Ref. Cost of Sales";
-            Visible004_G := PlanDoc_LT."Ref. Sal. Am. Discount";
-            Visible005_G := PlanDoc_LT."Ref. Sal. Am. Discount %";
-
-            Visible006_G := PlanDoc_LT."Ref. Sales Init. Inv.";
-            Visible007_G := PlanDoc_LT."Ref. Sales Closing Inv.";
-            Visible008_G := PlanDoc_LT."Ref. Sales Inv. Change";
-            Visible009_G := PlanDoc_LT."Ref. Gross Sales Pr. Reduction";
-            Visible010_G := PlanDoc_LT."Ref. Sales Am. Purchase";
-
-            Visible011_G := PlanDoc_LT."Ref. Sales Avg. Inv.";
-            Visible012_G := PlanDoc_LT."Ref. Qty. Sale";
-            Visible013_G := PlanDoc_LT."Ref. Qty. Init. Inv.";
-            Visible014_G := PlanDoc_LT."Ref. Qty. Closing Inv.";
-            Visible015_G := PlanDoc_LT."Ref. Qty. Inv. Change";
-
-            Visible016_G := PlanDoc_LT."Ref. Qty. Closing Inv. %";
-            Visible017_G := PlanDoc_LT."Ref. Qty. Purchase";
-            Visible018_G := PlanDoc_LT."Ref. Qty. Avg. Inv.";
-            Visible019_G := PlanDoc_LT."Ref. Cost Init. Inv.";
-            Visible020_G := PlanDoc_LT."Ref. Cost Closing Inv.";
-
-            Visible021_G := PlanDoc_LT."Ref. Cost Inv. Change";
-            Visible022_G := PlanDoc_LT."Ref. Cost Avg. Inv.";
-            Visible023_G := PlanDoc_LT."Ref. Cost Am. Purchase";
-            Visible024_G := PlanDoc_LT."Ref. S.Price Sales";
-            Visible025_G := PlanDoc_LT."Ref. S.Price incl. Discount";
-
-            Visible026_G := PlanDoc_LT."Ref. S.Price Purchase";
-            Visible027_G := PlanDoc_LT."Ref. S.Price Init. Inv.";
-            Visible028_G := PlanDoc_LT."Ref. S.Price Closing Inv.";
-            Visible029_G := PlanDoc_LT."Ref. P.Price Sales";
-            Visible030_G := PlanDoc_LT."Ref. P.Price Purchase";
-
-            Visible031_G := PlanDoc_LT."Ref. P.Price Init. Inv.";
-            Visible032_G := PlanDoc_LT."Ref. P.Price Closing Inv.";
-            Visible033_G := PlanDoc_LT."Ref. Inv. Turnover";
-            Visible034_G := PlanDoc_LT."Ref. Calc. Sales %";
-            Visible035_G := PlanDoc_LT."Ref. Calc. Sales incl. Disc. %";
-
-            Visible031_G := PlanDoc_LT."Ref. Calc. Purchase %";
-            Visible032_G := PlanDoc_LT."Ref. Calc. Init. Inv. %";
-            Visible033_G := PlanDoc_LT."Ref. Calc. Init. Inv. %";
-            Visible034_G := PlanDoc_LT."Ref. Calc. Closing Inv. %";
-
-
-            //### PLANVORGABEN:
-            Visible101_G := PlanDoc_LT."Plan Target Sales Amount";
-            Visible102_G := PlanDoc_LT."Plan Target Discount";
-            Visible103_G := PlanDoc_LT."Plan Target G.S.P. Reduction";
-            Visible104_G := PlanDoc_LT."Plan Target Sal. Am. Purch.";
-            Visible105_G := PlanDoc_LT."Plan Target Sales Init. Inv.";
-
-            Visible106_G := PlanDoc_LT."Plan Target Sales Inv.";
-            Visible107_G := PlanDoc_LT."Plan Target Qty. Sale";
-            Visible108_G := PlanDoc_LT."Plan Target Qty. Purchase";
-            Visible109_G := PlanDoc_LT."Plan Target Qty. Init. Inv.";
-            Visible110_G := PlanDoc_LT."Plan Target Qty. Closing Inv.";
-
-            Visible111_G := PlanDoc_LT."Plan Target Cost of Sales";
-            Visible112_G := PlanDoc_LT."Plan Target Cost Am. Purch.";
-            Visible113_G := PlanDoc_LT."Plan Target Cost Init. Inv.";
-            Visible114_G := PlanDoc_LT."Plan Target Cost Inv.";
-            //Visible115_G := PlanDoc_LT."";
-
-
-            //### PLANWERTE:
-            Visible201_G := PlanDoc_LT."Plan Sales Amount";
-            Visible202_G := PlanDoc_LT."Plan Sal. Am. Difference %";
-            Visible203_G := PlanDoc_LT."Plan Sales Discount";
-            Visible204_G := PlanDoc_LT."Plan Sales Discount %";
-            Visible205_G := PlanDoc_LT."Plan Sales Init. Inv.";
-
-            Visible206_G := PlanDoc_LT."Plan Sal. Am. incl. Discount";
-            Visible207_G := PlanDoc_LT."Plan Sales Closing Inv.";
-            Visible208_G := PlanDoc_LT."Plan Sales Inv. Change";
-            Visible209_G := PlanDoc_LT."Plan Gross Sales Pr. Reduction";
-            Visible210_G := PlanDoc_LT."Plan Sales Am. Purchase";
-
-            Visible211_G := PlanDoc_LT."Plan Sales Avg. Inv.";
-            Visible212_G := PlanDoc_LT."Plan Qty. Sale";
-            Visible213_G := PlanDoc_LT."Plan Qty. Sale Diff. %";
-            Visible214_G := PlanDoc_LT."Plan Qty. Init. Inv.";
-            Visible215_G := PlanDoc_LT."Plan Qty. Closing Inv.";
-
-            Visible216_G := PlanDoc_LT."Plan Qty. Inv. Change";
-            Visible217_G := PlanDoc_LT."Plan Qty. Closing Inv. %";
-            Visible218_G := PlanDoc_LT."Plan Qty. Purchase";
-            Visible219_G := PlanDoc_LT."Plan Qty. Avg. Inv.";
-            Visible220_G := PlanDoc_LT."Plan Cost of Sales";
-
-            Visible221_G := PlanDoc_LT."Plan Cost of Sales %";
-            Visible222_G := PlanDoc_LT."Plan Cost Init. Inv.";
-            Visible223_G := PlanDoc_LT."Plan Cost Closing Inv.";
-            Visible224_G := PlanDoc_LT."Plan Cost Inv. Change";
-            Visible225_G := PlanDoc_LT."Plan Cost Avg. Inv.";
-
-            Visible226_G := PlanDoc_LT."Plan Cost Am. Purchase";
-            Visible227_G := PlanDoc_LT."Plan S.Price Sales";
-            Visible228_G := PlanDoc_LT."Plan S.Price incl. Discount";
-            Visible229_G := PlanDoc_LT."Plan S.Price Purchase";
-            Visible230_G := PlanDoc_LT."Plan S.Price Init. Inv.";
-
-            Visible231_G := PlanDoc_LT."Plan S.Price Closing Inv.";
-            Visible232_G := PlanDoc_LT."Plan P.Price Sales";
-            Visible233_G := PlanDoc_LT."Plan P.Price Purchase";
-            Visible234_G := PlanDoc_LT."Plan P.Price Init. Inv.";
-            Visible235_G := PlanDoc_LT."Plan P.Price Closing Inv.";
-
-            Visible236_G := PlanDoc_LT."Plan Inv. Turnover";
-            Visible237_G := PlanDoc_LT."Plan Calc. Sales %";
-            Visible238_G := PlanDoc_LT."Plan Calc. Sales incl. Disc. %";
-            Visible239_G := PlanDoc_LT."Plan Calc. Purchase %";
-            Visible240_G := PlanDoc_LT."Plan Calc. Init. Inv. %";
-
-            Visible241_G := PlanDoc_LT."Plan Calc. Closing Inv. %";
-            Visible242_G := PlanDoc_LT."Plan Cost Am. Purch. 1-5";
-            //Visible243_G := PlanDoc_LT."";
-            //Visible244_G := PlanDoc_LT."";
-            //Visible245_G := PlanDoc_LT."";
-
-
-            //### ISTWERTE:
-            Visible301_G := PlanDoc_LT."Purch. Order Outst. Amt.";
-            Visible302_G := PlanDoc_LT."Purch. Order Outst. Amt. Net.";
-            Visible303_G := PlanDoc_LT."Purch. Order Outst. Qty.";
-            Visible304_G := PlanDoc_LT."Actual Sales Amount";
-            Visible305_G := PlanDoc_LT."Actual Sal. Am. Discount";
-
-            Visible306_G := PlanDoc_LT."Actual Gross Sales Pr. Red.";
-            Visible307_G := PlanDoc_LT."Actual Sales Am. Purchase";
-            Visible308_G := PlanDoc_LT."Actual Sales Init. Inv.";
-            Visible309_G := PlanDoc_LT."Actual Sales Closing Inv.";
-            Visible310_G := PlanDoc_LT."Actual Sales Amount Net.";
-
-            Visible311_G := PlanDoc_LT."Actual Cost of Sales";
-            Visible312_G := PlanDoc_LT."Actual Cost Am. Purchase";
-            Visible313_G := PlanDoc_LT."Actual Cost Init. Inv.";
-            Visible314_G := PlanDoc_LT."Actual Cost Closing Inv.";
-            Visible315_G := PlanDoc_LT."Actual Qty. Sale";
-
-            Visible316_G := PlanDoc_LT."Actual Qty. Purchase";
-            Visible317_G := PlanDoc_LT."Actual Qty. Init. Inv.";
-            Visible318_G := PlanDoc_LT."Actual Qty. Closing Inv.";
-            Visible319_G := PlanDoc_LT."Free Purchase Limit";
-            //Visible320_G := PlanDoc_LT."";
-        end;
-
-        //### Layout auf Summen-Subpage übertragen:
-        CurrPage.TotalSubform.Page.SetLayout(PlanDocLevel_PT, PlanDoc_LT);
     end;
 
     /// <summary>
@@ -2452,45 +2119,16 @@ page 5138669 "BET FN Planning View OTB"
     /// UpdateOTB.
     /// </summary>
     procedure UpdateOTB()
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        ControlDocMgt_LC: Codeunit "BET FN Control Document Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
-        UpdateQst: Label 'Update %1?', Comment = '%1';
     begin
-        //### komplette Aktualisierung des Kontrollbelegs
-        if not ConfirmManagement.GetResponse(StrSubstNo(UpdateQst, ControlDocMgt_LC.GetDescriptionOTB()), false) then
-            exit;
 
-
-        PlanDoc_LT.Get(PlanDoc_GT."No.");
-        ControlDocMgt_LC.UpdateControlDocComplete(PlanDoc_LT);
-        UpdateLines();
-        CurrPage.Update();
     end;
 
     /// <summary>
     /// CalcPlanningValues.
     /// </summary>
     procedure CalcPlanningValues()
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        ControlDocMgt_LC: Codeunit "BET FN Control Document Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
-        UpdatePlanningValuesQst: Label 'Update planning values from planning entries?';
     begin
-        //### Laden der Planwerte aus den Planungsposten
-        if not ConfirmManagement.GetResponse(UpdatePlanningValuesQst, false) then
-            exit;
 
-        PlanDoc_LT.Get(PlanDoc_GT."No.");
-        ControlDocMgt_LC.ImportFromPlanningEntries(PlanDoc_LT, false);
-
-        //### danach automatisch Kontrollbeleg komplett durchrechnen (wg. Hochrechnung etc.)
-        PlanDoc_LT.Get(PlanDoc_GT."No.");
-        ControlDocMgt_LC.UpdateControlDocComplete(PlanDoc_LT);
-        UpdateLines();
-        CurrPage.Update();
     end;
 }
 

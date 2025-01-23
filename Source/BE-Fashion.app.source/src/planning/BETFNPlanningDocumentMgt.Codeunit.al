@@ -1696,12 +1696,15 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 PlanView2_LT."To Update (Plan)" := false;
                 PlanView2_LT.Changed := false;
 
-                CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, 11111111, 0, PlanView2_LT);
-
                 CalcPlanValues_LC.CalcLinePercentage(PlanView2_LT, PlanDoc_LT, true);
+
+                CalcPlanValues_LC.CalcSalesAmountDiffToRef(PlanView2_LT);
 
                 PlanView2_LT.Modify();
             until PlanView1_LT.Next() = 0;
+
+            CalcPlanValues_LC.UpdatePercentages(PlanView1_LT, PlanDoc_LT);          // %-Anteile neu berechnen
+
             Window_L.Close();
 
             //### auf Datumsebene nochmal die Bestände aktualisieren:
@@ -1802,11 +1805,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
                 PlanView_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
                 PlanView_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-
-                if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
-                    Page.Run(Page::"BET FN Planning View", PlanView_LT);
-                if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document" then
-                    Page.Run(Page::"BET FN Planning View OTB", PlanView_LT);
+                Page.Run(Page::"BET FN Planning View", PlanView_LT);
             end;
         end;
     end;

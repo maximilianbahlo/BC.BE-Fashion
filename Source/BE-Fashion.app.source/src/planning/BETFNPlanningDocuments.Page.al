@@ -25,13 +25,7 @@ page 5138643 "BET FN Planning Documents"
                 field("No."; Rec."No.")
                 {
                 }
-#pragma warning disable AL0432
-                field("Document Type"; Rec."Document Type")
-                {
-                    Visible = false;
-                    Editable = false;
-                }
-#pragma warning restore AL0432
+
                 field(Description; Rec.Description)
                 {
                 }
@@ -49,6 +43,16 @@ page 5138643 "BET FN Planning Documents"
                 }
                 field("Copy From Document No."; Rec."Copy From Document No.")
                 {
+                }
+                field("Document Type"; Rec."Document Type")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    ObsoleteReason = '#19247 Pending removal - will be removed in future updates';
+
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
             }
         }

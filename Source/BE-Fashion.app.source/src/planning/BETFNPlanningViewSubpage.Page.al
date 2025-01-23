@@ -226,6 +226,7 @@ page 5138659 "BET FN Planning View Subpage"
         SalesInclDiscountVisible_G: Boolean;
         SalesInitClosingVisible_G: Boolean;
         SalesInitInvVisible_G: Boolean;
+        SalesOrderAmountVisible_G, SalesOrderQtyVisible_G : Boolean;
         ColourStyle_G: Text;
 
     /// <summary>
@@ -253,59 +254,59 @@ page 5138659 "BET FN Planning View Subpage"
     /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
     /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure SetLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDoc_PT: Record "BET FN Planning Document")
+
+    var
+        BETFNPlanningLayoutTmplt: Record "BET FN Planning Layout Tmplt";
+        LayoutTemplateCode: Code[20];
     begin
         //### Layout von Ebene oder von Beleg übernehmen:
 
-        if PlanDoc_PT."Use Global Layout" then begin
+        if PlanDoc_PT."Use Global Layout" then
+            LayoutTemplateCode := PlanDoc_PT."Layout Template"
+        else
+            LayoutTemplateCode := PlanDocLevel_PT."Layout Template";
+
+
+        if BETFNPlanningLayoutTmplt.Get(LayoutTemplateCode) then begin
             //### VK-Werte:
-            GrossSalesAmountVisible_G := PlanDoc_PT."Plan Sales Amount";          //### Bruttoumsatz
-            DiscountVisible_G := PlanDoc_PT."Plan Sales Discount";                //### Rabatt
-            SalesInclDiscountVisible_G := PlanDoc_PT."Plan Sal. Am. incl. Discount";   //### Umsatz inkl. Rabatt
-                                                                                       //SalesInitInvVisible_G := PlanDoc_PT."Plan Sales Init. Inv.";          //### VK Anfangsbestand
-                                                                                       //SalesInitClosingVisible_G := PlanDoc_PT."Plan Sales Closing Inv.";    //### VK Endbestand
-            ReductionVisible_G := PlanDoc_PT."Plan Gross Sales Pr. Reduction";    //### Abschrift (Brutto-Preisabschrift)
-            SalesAmtPurchVisible_G := PlanDoc_PT."Plan Sales Am. Purchase";       //### VK Einkaufswert (Wareneingang)
+            GrossSalesAmountVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Amount";          //### Bruttoumsatz
+            DiscountVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Discount";                //### Rabatt + Rabatt%
+            SalesInclDiscountVisible_G := BETFNPlanningLayoutTmplt."Plan Sal. Am. incl. Discount";   //### Umsatz inkl. Rabatt
+            SalesInitInvVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Init. Inv.";          //### VK Anfangsbestand
+            SalesInitClosingVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Closing Inv.";    //### VK Endbestand
+            ReductionVisible_G := BETFNPlanningLayoutTmplt."Plan Gross Sales Pr. Reduction";    //### Abschrift (Brutto-Preisabschrift)
+            SalesAmtPurchVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Am. Purchase";       //### VK Einkaufswert (Wareneingang)
 
             //### EK-Werte:
-            CostOfSalesVisible_G := PlanDoc_PT."Plan Cost of Sales";          //### EK Umsatz (=Wareneinsatz EK)
-            CostAmtPurchVisible_G := PlanDoc_PT."Plan Cost Am. Purchase";     //### EK WE (Limit)
-                                                                              //CostInitInvVisible_G := PlanDoc_PT."Plan Cost Init. Inv.";        //### EK Anfangsbestand
-                                                                              //CostClosingInvVisible_G := PlanDoc_PT."Plan Cost Closing Inv.";   //### EK Anfangsbestand
+            CostOfSalesVisible_G := BETFNPlanningLayoutTmplt."Plan Cost of Sales";          //### EK Umsatz (=Wareneinsatz EK)
+            CostAmtPurchVisible_G := BETFNPlanningLayoutTmplt."Plan Cost Am. Purchase";     //### EK WE (Limit)
+            CostInitInvVisible_G := BETFNPlanningLayoutTmplt."Plan Cost Init. Inv.";        //### EK Anfangsbestand
+            CostClosingInvVisible_G := BETFNPlanningLayoutTmplt."Plan Cost Closing Inv.";   //### EK Anfangsbestand
 
             //### Mengen:
-            QtySalesVisible_G := PlanDoc_PT."Plan Qty. Sale";                 //### Menge Verkauf
-                                                                              //QtyInitInvVisible_G := PlanDoc_PT."Plan Qty. Init. Inv.";         //### Menge Anfangsbestand
-                                                                              //QtyClosingInvVisible_G := PlanDoc_PT."Plan Qty. Closing Inv.";    //### Menge Endbestand
-            QtyPurchVisible_G := PlanDoc_PT."Plan Qty. Purchase";             //### Menge Einkauf
+            QtySalesVisible_G := BETFNPlanningLayoutTmplt."Plan Qty. Sale";                 //### Menge Verkauf
+            QtyInitInvVisible_G := BETFNPlanningLayoutTmplt."Plan Qty. Init. Inv.";         //### Menge Anfangsbestand
+            QtyClosingInvVisible_G := BETFNPlanningLayoutTmplt."Plan Qty. Closing Inv.";    //### Menge Endbestand
+            QtyPurchVisible_G := BETFNPlanningLayoutTmplt."Plan Qty. Purchase";             //### Menge Einkauf
 
-            PercentageVisible_G := PlanDoc_PT."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";
+            PercentageVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";
 
-        end else begin
-            //### VK-Werte:
-            GrossSalesAmountVisible_G := PlanDocLevel_PT."Plan Sales Amount";       //### Bruttoumsatz
-            DiscountVisible_G := PlanDocLevel_PT."Plan Sales Discount";             //### Rabatt
-            SalesInclDiscountVisible_G := PlanDocLevel_PT."Plan Sal. Am. incl. Discount";   //### Umsatz inkl. Rabatt
-                                                                                            //SalesInitInvVisible_G := PlanDocLevel_PT."Plan Sales Init. Inv.";       //### VK Anfangsbestand
-                                                                                            //SalesInitClosingVisible_G := PlanDocLevel_PT."Plan Sales Closing Inv."; //### VK Endbestand
-            ReductionVisible_G := PlanDocLevel_PT."Plan Gross Sales Pr. Reduction"; //### Abschrift (Brutto-Preisabschrift)
-            SalesAmtPurchVisible_G := PlanDocLevel_PT."Plan Sales Am. Purchase";    //### VK Einkaufswert (Wareneingang)
-
-            //### EK-Werte:
-            CostOfSalesVisible_G := PlanDocLevel_PT."Plan Cost of Sales";           //### Wareneinsatz EK
-            CostAmtPurchVisible_G := PlanDocLevel_PT."Plan Cost Am. Purchase";      //### EK WE (Limit)
-                                                                                    //CostInitInvVisible_G := PlanDocLevel_PT."Plan Cost Init. Inv.";         //### EK Anfangsbestand
-                                                                                    //CostClosingInvVisible_G := PlanDocLevel_PT."Plan Cost Closing Inv.";    //### EK Anfangsbestand
-
-            //### Mengen:
-            QtySalesVisible_G := PlanDocLevel_PT."Plan Qty. Sale";                 //### Menge Verkauf
-                                                                                   //QtyInitInvVisible_G := PlanDocLevel_PT."Plan Qty. Init. Inv.";         //### Menge Anfangsbestand
-                                                                                   //QtyClosingInvVisible_G := PlanDocLevel_PT."Plan Qty. Closing Inv.";    //### Menge Endbestand
-            QtyPurchVisible_G := PlanDocLevel_PT."Plan Qty. Purchase";             //### Menge Einkauf
-
-            PercentageVisible_G := PlanDocLevel_PT."Plan Sales Percentage" and PlanDoc_PT."Auto Filter On Level Changing";
+            SalesOrderAmountVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Order Amount";
+            SalesOrderQtyVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Order Qty.";
         end;
 
+
+
+
+
+
+
+
+
+
+
         CurrPage.Update(false);
+
     end;
 }
 

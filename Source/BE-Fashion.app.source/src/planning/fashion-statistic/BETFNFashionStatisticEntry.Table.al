@@ -60,7 +60,6 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(9; "Season Type"; Option)
         {
             Caption = 'Season Type';
-            Description = 'BEDAV ASH 130722';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
         }
@@ -93,7 +92,6 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(51; "Entry Source Type"; Option)
         {
             Caption = 'Posten Herkunft';
-            Description = 'BEDAV ASH 151230';
             OptionCaption = ' ,Historical,Value Entry,Stock Value Entry';
             OptionMembers = " ",historical,valueentry,stockvalue;
             ToolTip = 'Specifies the Entry Source Type.';
@@ -101,7 +99,6 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(52; Company; Text[30])
         {
             Caption = 'Company';
-            Description = 'BEDAV ASH 151230';
             ToolTip = 'Specifies the Company.';
         }
         field(101; Division; Code[10])

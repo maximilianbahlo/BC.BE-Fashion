@@ -254,9 +254,8 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                 if Date_LT.FindFirst() then begin
                     FieldRef_L := RecRef_L.Field(2);
                     //### wenn noch keine Vorjahreswerte existieren, dann VVJ-Werte nehmen
-                    //### nicht bei Kontrollbeleg!!! (09.05.07)
-                    if PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::"Planning Document" then
-                        GetPeriodWithValues(Date_LT, PlanDoc_RT);
+
+                    GetPeriodWithValues(Date_LT, PlanDoc_RT);
 
                     Filtertext_L := Filtertext_L + FieldRef_L.Caption() +
                                   '=FILTER(' + Format(Date_LT."Period Start") + '..' + Format(NormalDate(Date_LT."Period End")) + ')';
@@ -347,31 +346,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                     DecVar_L := 0;
                 RefCube_LT."Ref. Sal. Am. Discount" := RefCube_LT."Ref. Sal. Am. Discount" + DecVar_L;
 
-
-                //### nur Kontrollbeleg:
-                if PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::"Control Document" then begin
-                    //CalcOutstandingOrders(RefCube_LT, PlanDocLevel_LT, PlanDoc_RT);     //### Orderrückstand ermitteln
-                    //### alle künftigen Monate haben keinen Ist-Bestand (0):
-                    if (RefCube_LT.Date <> 0D) and (not PlanFunctions_LC.CheckActualLine(PlanDoc_RT, RefCube_LT.Date)) then begin
-                        RefCube_LT."Ref. Sales Init. Inv." := 0;
-                        RefCube_LT."Ref. Qty. Init. Inv." := 0;
-                        RefCube_LT."Ref. Cost Init. Inv." := 0;
-                        RefCube_LT."Ref. Sales Closing Inv." := 0;
-                        RefCube_LT."Ref. Qty. Closing Inv." := 0;
-                        RefCube_LT."Ref. Cost Closing Inv." := 0;
-                    end;
-
-                    //### Bestände der Nicht-Datumszeilen ebenfalls 0, wenn erster d. akt. Monats vor Periodenstart liegt
-                    if (RefCube_LT.Date = 0D) and (CalcDate('<-CM>', WorkDate()) <= PlanDoc_RT."Start Date") then begin
-                        RefCube_LT."Ref. Sales Init. Inv." := 0;
-                        RefCube_LT."Ref. Qty. Init. Inv." := 0;
-                        RefCube_LT."Ref. Cost Init. Inv." := 0;
-                        RefCube_LT."Ref. Sales Closing Inv." := 0;
-                        RefCube_LT."Ref. Qty. Closing Inv." := 0;
-                        RefCube_LT."Ref. Cost Closing Inv." := 0;
-                    end;
-                end;
-
                 //### neg. VJ-Werte unterbinden
                 if RefCube_LT."Ref. Sales Amount" < 0 then
                     RefCube_LT."Ref. Sales Amount" := 0;
@@ -409,8 +383,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             PlanDoc_RT."Timestamp Reference Values" := datetime_L;
             PlanDoc_RT.Modify();
 
-            if PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::"Planning Document" then
-                Window_L.Close();
+            Window_L.Close();
         end;
 
         //### jetzt noch die Vgl.-Werte in die View-Tabelle übernehmen
@@ -656,9 +629,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, 33333333, 0, PlanView2_LT);
 
         //### Preise und Spannen vom Vorjahr übernehmen (nicht bei Kontrollbeleg!!)
-        if PlanSetup_LT.FindFirst() and
-           PlanSetup_LT."Assume Reference Values" and
-           (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document") then
+        if PlanSetup_LT.FindFirst() and PlanSetup_LT."Assume Reference Values" then
             GetRefPricesAndMargins(PlanView2_LT);
 
         PlanView2_LT.Modify();
@@ -1107,7 +1078,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanStat_LT: Record "BET FN Planning Statistic";
         PlanView_LT: Record "BET FN Planning View";
         LineNo_L: Integer;
-        ActualLbl: Label 'Actual';
         PlanValuesLbl: Label 'Plan values';
         RefValuesLbl: Label 'Ref. Values';
         SavedPlanValuesLbl: Label 'Plan values (saved)';
@@ -1190,64 +1160,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         //
 
         PlanView_RTT.Modify();
-
-
-
-        //###########################
-        //### optional: Ist-Werte ###
-        //###########################
-        if PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document" then begin
-            PlanView_RTT.Init();
-            PlanView_RTT."Planning Document No." := PlanDoc_PT."No.";
-            LineNo_L += 1;
-            PlanView_RTT."View Entry No." := LineNo_L;
-            PlanView_RTT."Description 1" := ActualLbl;
-            PlanView_RTT.Insert();
-
-            PlanStat_LT.Reset();
-            PlanStat_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-
-            if DateFilterActivated_P and (DateFilter_P <> '') then
-                PlanStat_LT.SetFilter(DateFilter, DateFilter_P)
-            else
-                PlanStat_LT.SetRange(DateFilter);
-
-            PlanStat_LT.SetFilter("Index 1", IndexFilter1_P);
-            PlanStat_LT.SetFilter("Index 2", IndexFilter2_P);
-            PlanStat_LT.SetFilter("Index 3", IndexFilter3_P);
-            PlanStat_LT.SetFilter("Index 4", IndexFilter4_P);
-            PlanStat_LT.SetFilter("Index 5", IndexFilter5_P);
-            PlanStat_LT.SetFilter("Index 6", IndexFilter6_P);
-
-            PlanStat_LT.CalcFields("Actual Sales Amount"
-                                  , "Actual Sal. Am. Discount"
-                                  , "Actual Gross Sales Pr. Red."
-                                  , "Actual Sales Am. Purchase"
-                                  , "Actual Cost of Sales"
-                                  , "Actual Cost Am. Purchase"
-                                  , "Actual Qty. Sale"
-                                  , "Actual Qty. Purchase"
-                                  );
-
-            PlanView_RTT."Plan Sales Amount" := PlanStat_LT."Actual Sales Amount";
-            PlanView_RTT."Plan Sales Discount" := PlanStat_LT."Actual Sal. Am. Discount";
-            PlanView_RTT."Plan Sal. Am. incl. Discount" := PlanStat_LT."Actual Sales Amount" + PlanStat_LT."Actual Sal. Am. Discount";
-            PlanView_RTT."Plan Gross Sales Pr. Reduction" := PlanStat_LT."Actual Gross Sales Pr. Red.";
-            PlanView_RTT."Plan Sales Am. Purchase" := PlanStat_LT."Actual Sales Am. Purchase";
-
-            PlanView_RTT."Plan Cost of Sales" := PlanStat_LT."Actual Cost of Sales";
-            PlanView_RTT."Plan Cost Am. Purchase" := PlanStat_LT."Actual Cost Am. Purchase";
-
-            PlanView_RTT."Plan Qty. Sale" := PlanStat_LT."Actual Qty. Sale";
-            PlanView_RTT."Plan Qty. Purchase" := PlanStat_LT."Actual Qty. Purchase";
-
-
-            //### hier bei Bedarf noch die anderen Werte berechnen:
-            //
-
-            PlanView_RTT.Modify();
-        end;
-
 
 
         //###########################

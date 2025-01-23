@@ -46,11 +46,6 @@ page 5138653 "BET FN Planning View"
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.3';
                     ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-
-                    trigger OnValidate()
-                    begin
-                        SetFixed();
-                    end;
                 }
                 field("Distribution Type"; DistributionType_G)
                 {
@@ -585,6 +580,20 @@ page 5138653 "BET FN Planning View"
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible024_G;
                 }
+                field("Ref. Calc. Purchase %"; Rec."Ref. Calc. Purchase %")
+                {
+                    CaptionClass = CaptionArray_G[40];
+                    DecimalPlaces = 1 : 1;
+                    Editable = false;
+                    Visible = Visible077_G;
+                }
+                field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
+                {
+                    DecimalPlaces = 0 : 2;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible039_G;
+                }
                 field("Ref. Cost Am. Purchase"; Rec."Ref. Cost Am. Purchase")
                 {
                     CaptionClass = CaptionArray_G[26];
@@ -751,20 +760,6 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible038_G;
-                }
-                field("Ref. Calc. Purchase %"; Rec."Ref. Calc. Purchase %")
-                {
-                    CaptionClass = CaptionArray_G[40];
-                    DecimalPlaces = 1 : 1;
-                    Editable = false;
-                    Visible = Visible077_G;
-                }
-                field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
-                {
-                    DecimalPlaces = 0 : 2;
-                    Editable = Editable_G;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = Visible039_G;
                 }
                 field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
                 {

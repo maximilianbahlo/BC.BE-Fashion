@@ -120,9 +120,8 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Default Dependency Template';
             Description = 'OBSOLETE in PL6';
-            TableRelation = "BET FN Dependency Matrix Tmplt";
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }

@@ -377,7 +377,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
     /// <param name="NoOfDateRecords_P">Integer.</param>
     procedure DistributePreviousYear(var PlanCube_RT: Record "BET FN Planning Value Cube"; var RefCube_RT: Record "BET FN Reference Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
-        PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanViewSum_LT: Record "BET FN Planning View";
         DefaultValue_L: Decimal;
@@ -385,7 +384,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
     begin
 #pragma warning disable AL0432
         PlanViewSum_LT.Init();
-        //### Datum (View) --> kein Datum (Cube)
+
 
         PlanViewSum_LT := PlanView_PT;
 
@@ -405,87 +404,11 @@ codeunit 5138639 "BET FN Calculate Top Down"
            (PlanDocDateRef_LT."Reference Date" <> 0D) then
             RefCube_RT.SetRange(Date, PlanDocDateRef_LT."Reference Date")
         else
-            //RefCube.SetRange(Date,0D);
             RefCube_RT.SetRange(Date);
 
         if not RefCube_RT.Find('-') then
             Error(RefRecNotFoundErr)
         else begin
-
-            //### 070921
-
-            //### bei Berechnung ohne Beständen: Nur VK Umsatz, PÄ verteilen, Kalk. aus Plan übernehmen und
-            //### dann WE explizit berechnen
-            PlanDoc_LT.Get(PlanCube_RT."Planning Document No.");
-            if PlanDoc_LT."Fixed Value" = PlanDoc_LT."Fixed Value"::Bestand then begin
-
-
-                //### 071217
-                //### VK Umsatz verteilen:
-                if Sum_Array_P[4] = 0 then                     //### "Plan N VK Umsatz" :
-                    PlanCube_RT."Plan Sales Amount" := PlanViewSum_LT."Plan Sales Amount" / lines_P
-                else
-                    PlanCube_RT."Plan Sales Amount" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4] * PlanViewSum_LT."Plan Sales Amount";
-
-                //### Rabatt verteilen:
-                if Sum_Array_P[4] = 0 then                     //### "Plan N VK Umsatz PÄ" :
-                    PlanCube_RT."Plan Sal. Am. Discount" := PlanViewSum_LT."Plan Sales Discount" / lines_P
-                else
-                    PlanCube_RT."Plan Sal. Am. Discount" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4] * PlanViewSum_LT."Plan Sales Discount";
-
-                //### Menge Umsatz verteilen:
-                if Sum_Array_P[4] = 0 then                     //### "Plan N Menge Umsatz"
-                    PlanCube_RT."Plan Qty. Sale" := PlanViewSum_LT."Plan Qty. Sale" / lines_P
-                else
-                    PlanCube_RT."Plan Qty. Sale" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4]
-                                                         * PlanViewSum_LT."Plan Qty. Sale";
-
-                //### EK-Umsatz aus Kalkulation (PlanView_P)
-                if Sum_Array_P[4] = 0 then                     //### "Plan N EK Umsatz" :
-                    PlanCube_RT."Plan Cost of Sales" := PlanViewSum_LT."Plan Cost of Sales" / lines_P
-                else
-                    PlanCube_RT."Plan Cost of Sales" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4] * PlanViewSum_LT."Plan Cost of Sales";
-
-                //### VK Limit:
-                //### Limit entsprechend dem Umsatz verteilen, so daß Kalk. erhalten bleibt
-                if Sum_Array_P[4] = 0 then
-                    PlanCube_RT."Plan Sales Am. Purchase" := PlanViewSum_LT."Plan Sales Am. Purchase" / lines_P
-                else
-                    PlanCube_RT."Plan Sales Am. Purchase" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4]
-                                                            * PlanViewSum_LT."Plan Sales Am. Purchase";
-
-                //### EK Limit:
-                if Sum_Array_P[4] = 0 then
-                    PlanCube_RT."Plan Cost Am. Purchase" := PlanViewSum_LT."Plan Cost Am. Purchase" / lines_P
-                else
-                    PlanCube_RT."Plan Cost Am. Purchase" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4]
-                                                            * PlanViewSum_LT."Plan Cost Am. Purchase";
-                //### ...071217
-                //### Menge Limit:
-                if Sum_Array_P[4] = 0 then
-                    PlanCube_RT."Plan Qty. Purchase" := PlanViewSum_LT."Plan Qty. Purchase" / lines_P
-                else
-                    PlanCube_RT."Plan Qty. Purchase" := RefCube_RT."Ref. Sales Amount" / Sum_Array_P[4]
-                                                            * PlanViewSum_LT."Plan Qty. Purchase";
-
-
-                //### alle restlichen (bestandsabhängige) Cube-Felder auf 0 setzen!
-                PlanCube_RT."Plan Qty. Init. Inv." := 0;
-                PlanCube_RT."Plan Sales Init. Inv." := 0;
-                PlanCube_RT."Plan Cost Init. Inv." := 0;
-
-                PlanCube_RT."Plan Gross Sales Pr. Reduction" := 0;
-
-                PlanCube_RT."Time-Stamp" := datetime_P;
-                PlanCube_RT.Modify();
-                if RefCube_RT.Next() = 0 then;
-
-                exit;
-            end;
-
-            //### ...070921
-
-
 
             //#################################
             //### Bestand für View mit Datum:
@@ -1183,134 +1106,122 @@ codeunit 5138639 "BET FN Calculate Top Down"
     /// <param name="NoOfDateRecords_P">Integer.</param>
     procedure DistributePlan(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanCubePrev_LT: Record "BET FN Planning Value Cube";
         PlanViewSum_LT: Record "BET FN Planning View";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
 #pragma warning disable AL0432
-        //### Ist-Zeilen bei Einkaufsplanungen nicht neu berechnen:
-        if PlanDoc_LT.Get(PlanCube_RT."Planning Document No.") and
-           (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") and
-           //PlanView_P.CheckActualLine(PlanDoc_LT) then
-           PlanFunctions_LC.CheckActualLine(PlanDoc_LT, PlanView_PT.Date) then
-            exit;
-
-
         PlanViewSum_LT.Init();
         PlanViewSum_LT := PlanView_PT;
 
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
-            if PlanView_PT.Date <> 0D then begin
+        if PlanView_PT.Date <> 0D then begin
 
-                if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
+                if Sum_Array_P[1] = 0 then
+                    PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P
+                else
+                    PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
+                                                            * PlanViewSum_LT."Plan Sales Init. Inv."
+            end else
+                if PlanCube_RT."First Month" then begin
                     if Sum_Array_P[1] = 0 then
-                        PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P
+                        PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P // * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
-                                                                * PlanViewSum_LT."Plan Sales Init. Inv."
+                                                               * PlanViewSum_LT."Plan Sales Init. Inv."
                 end else
-                    if PlanCube_RT."First Month" then begin
-                        if Sum_Array_P[1] = 0 then
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P // * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
-                                                                   * PlanViewSum_LT."Plan Sales Init. Inv."
-                    end else
-                        PlanCube_RT."Plan Sales Init. Inv." := 0;
+                    PlanCube_RT."Plan Sales Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
+                if Sum_Array_P[2] = 0 then
+                    PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P
+                else
+                    PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / Sum_Array_P[2]
+                                                              * PlanViewSum_LT."Plan Qty. Init. Inv.";
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if Sum_Array_P[2] = 0 then
-                        PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P
+                        PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P //* NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / Sum_Array_P[2]
                                                                   * PlanViewSum_LT."Plan Qty. Init. Inv.";
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if Sum_Array_P[2] = 0 then
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P //* NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / Sum_Array_P[2]
-                                                                      * PlanViewSum_LT."Plan Qty. Init. Inv.";
-                    end
-                    else
-                        PlanCube_RT."Plan Qty. Init. Inv." := 0;
+                    PlanCube_RT."Plan Qty. Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N EK Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N EK Anfangsbestand"
+                if Sum_Array_P[3] = 0 then
+                    PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P
+                else
+                    PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / Sum_Array_P[3]
+                                                           * PlanViewSum_LT."Plan Cost Init. Inv.";
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if Sum_Array_P[3] = 0 then
-                        PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P
+                        PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P //* NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / Sum_Array_P[3]
                                                                * PlanViewSum_LT."Plan Cost Init. Inv.";
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if Sum_Array_P[3] = 0 then
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P //* NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / Sum_Array_P[3]
-                                                                   * PlanViewSum_LT."Plan Cost Init. Inv.";
-                    end
-                    else
-                        PlanCube_RT."Plan Cost Init. Inv." := 0;
+                    PlanCube_RT."Plan Cost Init. Inv." := 0;
 
 
-            end else begin
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N VK Anfangsbestand"
+        end else begin
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N VK Anfangsbestand"
+                if Sum_Array_P[1] = 0 then
+                    PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P
+                else
+                    PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
+                                                            * PlanViewSum_LT."Plan Sales Init. Inv.";
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if Sum_Array_P[1] = 0 then
-                        PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P
+                        PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
-                                                                * PlanViewSum_LT."Plan Sales Init. Inv.";
+                                                               * PlanViewSum_LT."Plan Sales Init. Inv.";
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if Sum_Array_P[1] = 0 then
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanViewSum_LT."Plan Sales Init. Inv." / lines_P * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / Sum_Array_P[1]
-                                                                   * PlanViewSum_LT."Plan Sales Init. Inv.";
-                    end
-                    else
-                        PlanCube_RT."Plan Sales Init. Inv." := 0;
+                    PlanCube_RT."Plan Sales Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
+                if Sum_Array_P[2] = 0 then
+                    PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P
+                else
+                    PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / Sum_Array_P[2]
+                                                              * PlanViewSum_LT."Plan Qty. Init. Inv.";
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if Sum_Array_P[2] = 0 then
-                        PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P
+                        PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / Sum_Array_P[2]
                                                                   * PlanViewSum_LT."Plan Qty. Init. Inv.";
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if Sum_Array_P[2] = 0 then
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanViewSum_LT."Plan Qty. Init. Inv." / lines_P * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / Sum_Array_P[2]
-                                                                      * PlanViewSum_LT."Plan Qty. Init. Inv.";
-                    end
-                    else
-                        PlanCube_RT."Plan Qty. Init. Inv." := 0;
+                    PlanCube_RT."Plan Qty. Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N EK Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N EK Anfangsbestand"
+                if Sum_Array_P[3] = 0 then
+                    PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P
+                else
+                    PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / Sum_Array_P[3]
+                                                           * PlanViewSum_LT."Plan Cost Init. Inv.";
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if Sum_Array_P[3] = 0 then
-                        PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P
+                        PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / Sum_Array_P[3]
                                                                * PlanViewSum_LT."Plan Cost Init. Inv.";
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if Sum_Array_P[3] = 0 then
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanViewSum_LT."Plan Cost Init. Inv." / lines_P * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / Sum_Array_P[3]
-                                                                   * PlanViewSum_LT."Plan Cost Init. Inv.";
-                    end
-                    else
-                        PlanCube_RT."Plan Cost Init. Inv." := 0;
-            end;
+                    PlanCube_RT."Plan Cost Init. Inv." := 0;
+        end;
 
         if Sum_Array_P[4] = 0 then                       //### "Plan VK Umsatz" :
             PlanCube_RT."Plan Sales Amount" := PlanViewSum_LT."Plan Sales Amount" / lines_P
@@ -1401,46 +1312,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
         else
             PlanCube_RT."Plan Purch. Limit 5" := PlanCube_RT."Plan Purch. Limit 5" / Sum_Array_P[25] * PlanViewSum_LT."Plan Purch. Limit 5";
 
-
-        //### Sonderbehandlung in Kontrollbeleg:
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document" then begin
-
-            //### 090626 : Bestände mit speichern:
-            if not PlanCube_RT."First Month" then begin
-                //### AB berechnen aus Vormonat:
-                PlanCubePrev_LT.Reset();
-                PlanCubePrev_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-                PlanCubePrev_LT.SetRange("Planning Document No.", PlanCube_RT."Planning Document No.");
-                PlanCubePrev_LT.SetRange("Index 1", PlanCube_RT."Index 1");
-                PlanCubePrev_LT.SetRange("Index 2", PlanCube_RT."Index 2");
-                PlanCubePrev_LT.SetRange("Index 3", PlanCube_RT."Index 3");
-                PlanCubePrev_LT.SetRange("Index 4", PlanCube_RT."Index 4");
-                PlanCubePrev_LT.SetRange("Index 5", PlanCube_RT."Index 5");
-                PlanCubePrev_LT.SetRange("Index 6", PlanCube_RT."Index 6");
-                PlanCubePrev_LT.SetFilter(Date, '<%1', PlanCube_RT.Date);
-                if PlanCubePrev_LT.FindLast() then begin
-                    PlanCube_RT."Plan Sales Init. Inv." := PlanCubePrev_LT."Plan Sales Closing Inv.";
-                    PlanCube_RT."Plan Qty. Init. Inv." := PlanCubePrev_LT."Plan Qty. Closing Inv.";
-                    PlanCube_RT."Plan Cost Init. Inv." := PlanCubePrev_LT."Plan Cost Closing Inv.";
-                end;
-            end;
-
-            PlanCube_RT."Plan Cost Closing Inv." := PlanCube_RT."Plan Cost Init. Inv." -
-                                                PlanCube_RT."Plan Cost of Sales" +
-                                                PlanCube_RT."Plan Cost Am. Purchase";
-
-            PlanCube_RT."Plan Qty. Closing Inv." := PlanCube_RT."Plan Qty. Init. Inv." -
-                                                   PlanCube_RT."Plan Qty. Sale" +
-                                                   PlanCube_RT."Plan Qty. Purchase";
-
-            PlanCube_RT."Plan Sales Closing Inv." := PlanCube_RT."Plan Sales Init. Inv." -
-                                                PlanCube_RT."Plan Sales Amount" -
-                                                PlanCube_RT."Plan Sal. Am. Discount" -
-                                                PlanCube_RT."Plan Gross Sales Pr. Reduction" +
-                                                PlanCube_RT."Plan Sales Am. Purchase";
-            //### ...090626
-        end;
-
         PlanCube_RT."Time-Stamp" := datetime_P;
         PlanCube_RT.Modify();
 #pragma warning restore AL0432
@@ -1458,116 +1329,107 @@ codeunit 5138639 "BET FN Calculate Top Down"
     /// <param name="SumArrayDistr_P">array[30] of Decimal.</param>
     procedure DistributePlanFixed(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer; SumArrayDelta_P: array[30] of Decimal; SumArrayDistr_P: array[30] of Decimal)
     var
-        PlanDoc_LT: Record "BET FN Planning Document";
         PlanViewSum_LT: Record "BET FN Planning View";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
 #pragma warning disable AL0432
-
-        //### Ist-Zeilen bei Einkaufsplanungen nicht neu berechnen:
-        if PlanDoc_LT.Get(PlanCube_RT."Planning Document No.") and
-           (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") and
-           PlanFunctions_LC.CheckActualLine(PlanDoc_LT, PlanView_PT.Date) then
-            exit;
 
         PlanViewSum_LT.Init();
         PlanViewSum_LT := PlanView_PT;
 
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
-            if PlanView_PT.Date <> 0D then begin
+        if PlanView_PT.Date <> 0D then begin
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N VK Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N VK Anfangsbestand"
+                if SumArrayDelta_P[1] = 0 then
+                    PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P
+                else
+                    PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if SumArrayDelta_P[1] = 0 then
-                        PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P
+                        PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P // * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if SumArrayDelta_P[1] = 0 then
-                            PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P // * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
-                    end
-                    else
-                        PlanCube_RT."Plan Sales Init. Inv." := 0;
+                    PlanCube_RT."Plan Sales Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N Menge Anfangsbestand"
+                if SumArrayDelta_P[2] = 0 then
+                    PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P
+                else
+                    PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if SumArrayDelta_P[2] = 0 then
-                        PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P
+                        PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P //* NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if SumArrayDelta_P[2] = 0 then
-                            PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P //* NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
-                    end
-                    else
-                        PlanCube_RT."Plan Qty. Init. Inv." := 0;
+                    PlanCube_RT."Plan Qty. Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin               //### "Plan N EK Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin               //### "Plan N EK Anfangsbestand"
+                if SumArrayDelta_P[3] = 0 then
+                    PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P
+                else
+                    PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3];
+            end
+            else
+                if PlanCube_RT."First Month" then begin
                     if SumArrayDelta_P[3] = 0 then
-                        PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P
+                        PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P //* NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3];
                 end
                 else
-                    if PlanCube_RT."First Month" then begin
-                        if SumArrayDelta_P[3] = 0 then
-                            PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P //* NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3];
-                    end
-                    else
-                        PlanCube_RT."Plan Cost Init. Inv." := 0;
+                    PlanCube_RT."Plan Cost Init. Inv." := 0;
 
 
-            end else begin
-                if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
+        end else begin
+            if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
+                if SumArrayDelta_P[1] = 0 then
+                    PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P
+                else
+                    PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
+            end else
+                if PlanCube_RT."First Month" then begin
                     if SumArrayDelta_P[1] = 0 then
-                        PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P
+                        PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
                 end else
-                    if PlanCube_RT."First Month" then begin
-                        if SumArrayDelta_P[1] = 0 then
-                            PlanCube_RT."Plan Sales Init. Inv." := SumArrayDistr_P[1] / lines_P * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Sales Init. Inv." := PlanCube_RT."Plan Sales Init. Inv." / SumArrayDelta_P[1] * SumArrayDistr_P[1];
-                    end else
-                        PlanCube_RT."Plan Sales Init. Inv." := 0;
+                    PlanCube_RT."Plan Sales Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin              //### "Plan N Menge Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin              //### "Plan N Menge Anfangsbestand"
+                if SumArrayDelta_P[2] = 0 then
+                    PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P
+                else
+                    PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
+            end else
+                if PlanCube_RT."First Month" then begin
                     if SumArrayDelta_P[2] = 0 then
-                        PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P
+                        PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P * NoOfDateRecords_P
                     else
                         PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
                 end else
-                    if PlanCube_RT."First Month" then begin
-                        if SumArrayDelta_P[2] = 0 then
-                            PlanCube_RT."Plan Qty. Init. Inv." := SumArrayDistr_P[2] / lines_P * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Qty. Init. Inv." := PlanCube_RT."Plan Qty. Init. Inv." / SumArrayDelta_P[2] * SumArrayDistr_P[2];
-                    end else
-                        PlanCube_RT."Plan Qty. Init. Inv." := 0;
+                    PlanCube_RT."Plan Qty. Init. Inv." := 0;
 
-                if PlanCube_RT.Date = 0D then begin              //### "Plan N EK Anfangsbestand"
+            if PlanCube_RT.Date = 0D then begin              //### "Plan N EK Anfangsbestand"
+                if SumArrayDelta_P[3] = 0 then
+                    PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P
+                else
+                    PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3]
+            end else
+                if PlanCube_RT."First Month" then begin
                     if SumArrayDelta_P[3] = 0 then
-                        PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P
+                        PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P * NoOfDateRecords_P
                     else
-                        PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3]
+                        PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3];
                 end else
-                    if PlanCube_RT."First Month" then begin
-                        if SumArrayDelta_P[3] = 0 then
-                            PlanCube_RT."Plan Cost Init. Inv." := SumArrayDistr_P[3] / lines_P * NoOfDateRecords_P
-                        else
-                            PlanCube_RT."Plan Cost Init. Inv." := PlanCube_RT."Plan Cost Init. Inv." / SumArrayDelta_P[3] * SumArrayDistr_P[3];
-                    end else
-                        PlanCube_RT."Plan Cost Init. Inv." := 0;
-            end;
+                    PlanCube_RT."Plan Cost Init. Inv." := 0;
+        end;
 
 
         //### Umsatz VK:

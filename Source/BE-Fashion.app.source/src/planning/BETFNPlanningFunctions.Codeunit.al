@@ -183,57 +183,10 @@ codeunit 5138647 "BET FN Planning Functions"
     /// FillTablesWithPercentage.
     /// </summary>
     /// <param name="DocNo_P">Code[20].</param>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
     procedure FillTablesWithPercentage(DocNo_P: Code[20])
-    var
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        ConfirmManagement: Codeunit "Confirm Management";
-        Window_L: Dialog;
-        i_L: Integer;
-        ProgressLbl: Label 'Progress: #1## of #2##', Comment = '%1 %2';
-        ValueRedistributionQst: Label 'Existing values will be deleted. New values will be distributed equally. \Continue?';
     begin
-        //### löscht alle Prozentwerte für die Verteilung in der Puffertabelle
-        //### und in der Datumstabelle (Date Ref.) und Verteilt für alle Ebenen
-        //### die 100% gleichmäßig auf alle (nicht sonstige) Elemente
 
-        if ConfirmManagement.GetResponse(ValueRedistributionQst, false) then begin
-            Window_L.Open(ProgressLbl);
-            PlanDoc_LT.Reset();
-            LevelBuffer_LT.Reset();
-            PlanDocLevel_LT.Reset();
-            if DocNo_P <> '' then begin       //### nur für einen speziellen Beleg
-                PlanDoc_LT.SetRange("No.", DocNo_P);
-                LevelBuffer_LT.SetRange("Planning Document No.", DocNo_P);
-                PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
-            end;
-            Window_L.Update(2, PlanDocLevel_LT.Count() + PlanDoc_LT.Count());
-            LevelBuffer_LT.ModifyAll(Percentage, 0);
-
-            i_L := 0;
-
-            //### Puffertabelle
-            if PlanDocLevel_LT.FindSet() then
-                repeat
-                    i_L += 1;
-                    Window_L.Update(1, i_L);
-                    LevelBuffer_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
-                    LevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-                    if LevelBuffer_LT.FindFirst() then
-                        LevelBuffer_LT.Validate(Percentage, 0);
-                until PlanDocLevel_LT.Next() = 0;
-
-            //### Datumstabelle
-            if PlanDoc_LT.FindSet() then
-                repeat
-                    PlanDocDateRef_LT.Reset();
-                    PlanDocDateRef_LT.SetRange("Planning Document No.", PlanDoc_LT."No.");
-                    if PlanDocDateRef_LT.FindFirst() then
-                        PlanDocDateRef_LT.Validate(Percentage, 0);
-                until PlanDoc_LT.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -253,254 +206,18 @@ codeunit 5138647 "BET FN Planning Functions"
     /// CalcInvStockRotation.
     /// </summary>
     /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
     procedure CalcInvStockRotation(var PlanView_RT: Record "BET FN Planning View")
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        FirstMonth_L: Boolean;
-        ClosingInv_L: Decimal;
-        StartInv_L: Decimal;
-        TotalClosingInv_L: Decimal;
-        TotalSales_L: Decimal;
     begin
-        PlanSetup_LT.Get();
-
-        //### einfacher Fall: Datumszeile
-        //### Berechnung: Umsatz / ((AB+EB) / 2)
-        if PlanView_RT.Date <> 0D then begin
-            case PlanSetup_LT."Calculation RIT" of
-                //### VK
-                PlanSetup_LT."Calculation RIT"::Sale:
-                    if ((PlanView_RT."Plan Sales Init. Inv." + PlanView_RT."Plan Sales Closing Inv.") / 2) <> 0 then
-                        PlanView_RT."Plan Inv. Turnover" := PlanView_RT."Plan Sales Amount" * 12 /
-                                                    ((PlanView_RT."Plan Sales Init. Inv." + PlanView_RT."Plan Sales Closing Inv.") / 2);
-
-                //### EK
-                PlanSetup_LT."Calculation RIT"::Purchase:
-                    if ((PlanView_RT."Plan Cost Init. Inv." + PlanView_RT."Plan Cost Closing Inv.") / 2) <> 0 then
-                        PlanView_RT."Plan Inv. Turnover" := PlanView_RT."Plan Cost of Sales" * 12 /
-                                                    ((PlanView_RT."Plan Cost Init. Inv." + PlanView_RT."Plan Cost Closing Inv.") / 2);
-            end;
-            //PlanView_RT.Modify();
-            exit;
-        end;
-
-        //### Beleg holen wegen Anzahl Monate für Durchschnittsbestand
-        if not PlanDoc_LT.Get(PlanView_RT."Planning Document No.") then
-            Error(PlanningDocumentNotFoundErr);
-
-        //### alle Monate durchlaufen und für jeden Umsatz und d. EB berechnen
-        TotalSales_L := 0;
-        TotalClosingInv_L := 0;
-        PlanDocDateRef_LT.Reset();
-        PlanDocDateRef_LT.SetRange("Planning Document No.", PlanView_RT."Planning Document No.");
-
-        PlanStat_LT.Reset();
-        PlanStat_LT.SetRange("Planning Document No.", PlanView_RT."Planning Document No.");
-
-        if PlanView_RT."Index 1" <> '' then
-            PlanStat_LT.SetRange("Index 1", PlanView_RT."Index 1");
-        if PlanView_RT."Index 2" <> '' then
-            PlanStat_LT.SetRange("Index 2", PlanView_RT."Index 2");
-        if PlanView_RT."Index 3" <> '' then
-            PlanStat_LT.SetRange("Index 3", PlanView_RT."Index 3");
-        if PlanView_RT."Index 4" <> '' then
-            PlanStat_LT.SetRange("Index 4", PlanView_RT."Index 4");
-        if PlanView_RT."Index 5" <> '' then
-            PlanStat_LT.SetRange("Index 5", PlanView_RT."Index 5");
-        if PlanView_RT."Index 6" <> '' then
-            PlanStat_LT.SetRange("Index 6", PlanView_RT."Index 6");
-
-        ClosingInv_L := 0;
-        FirstMonth_L := true;
-        if PlanDocDateRef_LT.FindSet() then
-            repeat
-                PlanStat_LT.SetRange(DateFilter, PlanDocDateRef_LT.Date);
-                case PlanSetup_LT."Calculation RIT" of
-                    PlanSetup_LT."Calculation RIT"::Sale:
-                        begin
-                            PlanStat_LT.CalcFields("Plan VK Umsatz"
-                                                   , "Plan VK Rabatt"
-                                                   , "Plan VK Abschrift"
-                                                   , "Plan VK Anfangsbestand"
-                                                   , "Plan VK WE (Limit)"
-                                                  );
-                            TotalSales_L += PlanStat_LT."Plan VK Umsatz";
-
-                            if FirstMonth_L then begin
-                                ClosingInv_L := (PlanStat_LT."Plan VK Anfangsbestand" - PlanStat_LT."Plan VK Umsatz" -
-                                      PlanStat_LT."Plan VK Rabatt" - PlanStat_LT."Plan VK Abschrift" + PlanStat_LT."Plan VK WE (Limit)");
-                                StartInv_L := PlanStat_LT."Plan VK Anfangsbestand";
-                            end else
-                                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Plan VK Umsatz" -
-                                      PlanStat_LT."Plan VK Rabatt" - PlanStat_LT."Plan VK Abschrift" + PlanStat_LT."Plan VK WE (Limit)");
-
-                            TotalClosingInv_L += ClosingInv_L;
-                            FirstMonth_L := false;
-                        end;
-
-                    PlanSetup_LT."Calculation RIT"::Purchase:
-                        begin
-                            PlanStat_LT.CalcFields("Plan EK Umsatz"
-                                                   , "Plan EK Anfangsbestand"
-                                                   , "Plan EK WE (Limit)"
-                                                  );
-                            TotalSales_L += PlanStat_LT."Plan EK Umsatz";
-
-                            if FirstMonth_L then begin
-                                ClosingInv_L := (PlanStat_LT."Plan EK Anfangsbestand" - PlanStat_LT."Plan EK Umsatz" +
-                                       PlanStat_LT."Plan EK WE (Limit)");
-                                StartInv_L := PlanStat_LT."Plan VK Anfangsbestand";
-                            end else
-                                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Plan EK Umsatz" +
-                                       PlanStat_LT."Plan EK WE (Limit)");
-
-                            TotalClosingInv_L += ClosingInv_L;
-                            FirstMonth_L := false;
-                        end;
-                end;
-            until PlanDocDateRef_LT.Next() = 0;
-
-        //### SumEB ist Summe der Endbestände für die n Plan-Monate, daher nochmal: / n * 12
-        //if (TotalClosingInv_L / PlanDocDateRef_LT.Count()) <> 0 then
-        //  PlanView_PT."Plan Inv. Turnover" := (TotalSales_L / PlanDocDateRef_LT.Count() * 12)  / (TotalClosingInv_L / PlanDocDateRef_LT.Count());
-
-        //### AB + 12 mal EB für Berechnung des Durchschnittsbestandes:
-        TotalClosingInv_L += StartInv_L;
-        if (TotalClosingInv_L / (PlanDocDateRef_LT.Count() + 1)) <> 0 then
-            PlanView_RT."Plan Inv. Turnover" := TotalSales_L / (TotalClosingInv_L / (PlanDocDateRef_LT.Count() + 1))
-        else
-            PlanView_RT."Plan Inv. Turnover" := 0;
-
-        //PlanView_RT.Modify();
     end;
 
     /// <summary>
     /// CalcInvStockRotationVJ.
     /// </summary>
     /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
     procedure CalcInvStockRotationVJ(var PlanView_RT: Record "BET FN Planning View")
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        FirstMonth_L: Boolean;
-        ClosingInv_L: Decimal;
-        StartInv_L: Decimal;
-        TotalClosingInv_L: Decimal;
-        TotalSales_L: Decimal;
     begin
-        PlanSetup_LT.Get();
-
-        //### einfacher Fall: Datumszeile
-        //### Berechnung: Umsatz / ((AB+EB) / 2)
-        if PlanView_RT.Date <> 0D then begin
-            case PlanSetup_LT."Calculation RIT" of
-                //### VK
-                PlanSetup_LT."Calculation RIT"::Sale:
-                    if ((PlanView_RT."Ref. Sales Init. Inv." + PlanView_RT."Ref. Sales Closing Inv.") / 2) <> 0 then
-                        PlanView_RT."Ref. Inv. Turnover" := PlanView_RT."Ref. Sales Amount" * 12 /
-                                                    ((PlanView_RT."Ref. Sales Init. Inv." + PlanView_RT."Ref. Sales Closing Inv.") / 2);
-
-                //### EK
-                PlanSetup_LT."Calculation RIT"::Purchase:
-                    if ((PlanView_RT."Ref. Cost Init. Inv." + PlanView_RT."Ref. Cost Closing Inv.") / 2) <> 0 then
-                        PlanView_RT."Ref. Inv. Turnover" := PlanView_RT."Ref. Cost of Sales" * 12 /
-                                                    ((PlanView_RT."Ref. Cost Init. Inv." + PlanView_RT."Ref. Cost Closing Inv.") / 2);
-            end;
-            //PlanView_PT.Modify();
-            exit;
-        end;
-
-        //### Beleg holen wegen Anzahl Monate für Durchschnittsbestand
-        if not PlanDoc_LT.Get(PlanView_RT."Planning Document No.") then
-            Error(PlanningDocumentNotFoundErr);
-
-        //### alle Monate durchlaufen und für jeden Umsatz und d. EB berechnen
-        TotalSales_L := 0;
-        TotalClosingInv_L := 0;
-        PlanDocDateRef_LT.Reset();
-        PlanDocDateRef_LT.SetRange("Planning Document No.", PlanView_RT."Planning Document No.");
-
-        PlanStat_LT.Reset();
-        PlanStat_LT.SetRange("Planning Document No.", PlanView_RT."Planning Document No.");
-
-        if PlanView_RT."Index 1" <> '' then
-            PlanStat_LT.SetRange("Index 1", PlanView_RT."Index 1");
-        if PlanView_RT."Index 2" <> '' then
-            PlanStat_LT.SetRange("Index 2", PlanView_RT."Index 2");
-        if PlanView_RT."Index 3" <> '' then
-            PlanStat_LT.SetRange("Index 3", PlanView_RT."Index 3");
-        if PlanView_RT."Index 4" <> '' then
-            PlanStat_LT.SetRange("Index 4", PlanView_RT."Index 4");
-        if PlanView_RT."Index 5" <> '' then
-            PlanStat_LT.SetRange("Index 5", PlanView_RT."Index 5");
-        if PlanView_RT."Index 6" <> '' then
-            PlanStat_LT.SetRange("Index 6", PlanView_RT."Index 6");
-
-        ClosingInv_L := 0;
-        FirstMonth_L := true;
-        if PlanDocDateRef_LT.FindSet() then
-            repeat
-                PlanStat_LT.SetRange(DateFilter, PlanDocDateRef_LT."Reference Date");
-                case PlanSetup_LT."Calculation RIT" of
-                    //### VK
-                    PlanSetup_LT."Calculation RIT"::Sale:
-                        begin
-                            PlanStat_LT.CalcFields("Vgl. VK Umsatz"
-                                                   , "Vgl. VK Rabatt"
-                                                   , "Vgl. VK Abschrift"
-                                                   , "Vgl. VK Anfangsbestand"
-                                                   , "Vgl. VK WE (Limit)"
-                                                  );
-                            TotalSales_L += PlanStat_LT."Vgl. VK Umsatz";
-
-                            if FirstMonth_L then begin
-                                ClosingInv_L := (PlanStat_LT."Vgl. VK Anfangsbestand" - PlanStat_LT."Vgl. VK Umsatz" -
-                                      PlanStat_LT."Vgl. VK Rabatt" - PlanStat_LT."Vgl. VK Abschrift" + PlanStat_LT."Vgl. VK WE (Limit)");
-                                StartInv_L := PlanStat_LT."Vgl. VK Anfangsbestand";
-                            end else
-                                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Vgl. VK Umsatz" -
-                                      PlanStat_LT."Vgl. VK Rabatt" - PlanStat_LT."Vgl. VK Abschrift" + PlanStat_LT."Vgl. VK WE (Limit)");
-
-                            TotalClosingInv_L += ClosingInv_L;
-                            FirstMonth_L := false;
-                        end;
-
-                    //### VK
-                    PlanSetup_LT."Calculation RIT"::Purchase:
-                        begin
-                            PlanStat_LT.CalcFields("Vgl. EK Umsatz", "Vgl. EK Anfangsbestand", "Vgl. EK WE (Limit)");
-                            TotalSales_L += PlanStat_LT."Vgl. EK Umsatz";
-
-                            if FirstMonth_L then begin
-                                ClosingInv_L := (PlanStat_LT."Vgl. EK Anfangsbestand" - PlanStat_LT."Vgl. EK Umsatz" + PlanStat_LT."Vgl. EK WE (Limit)");
-                                StartInv_L := PlanStat_LT."Vgl. VK Anfangsbestand";
-                            end else
-                                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Vgl. EK Umsatz" + PlanStat_LT."Vgl. EK WE (Limit)");
-
-                            TotalClosingInv_L += ClosingInv_L;
-                            FirstMonth_L := false;
-                        end;
-
-                end;
-            until PlanDocDateRef_LT.Next() = 0;
-
-
-        //### SumEB ist Summe der Endbestände für die n Plan-Monate, daher nochmal: / n * 12
-
-        //if (TotalClosingInv_L / PlanDocDateRef_LT.Count()) <> 0 then
-        //  PlanView_PT."Ref. Inv. Turnover" := (TotalSales_L / PlanDocDateRef_LT.Count() * 12)  / (TotalClosingInv_L / PlanDocDateRef_LT.Count());
-
-        //### AB + 12 mal EB für Berechnung des Durchschnittsbestandes:
-        TotalClosingInv_L += StartInv_L;
-        if (TotalClosingInv_L / (PlanDocDateRef_LT.Count() + 1)) <> 0 then
-            PlanView_RT."Ref. Inv. Turnover" := TotalSales_L / (TotalClosingInv_L / (PlanDocDateRef_LT.Count() + 1))
-        else
-            PlanView_RT."Ref. Inv. Turnover" := 0;
     end;
 
     /// <summary>
@@ -789,11 +506,10 @@ codeunit 5138647 "BET FN Planning Functions"
     /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     /// <param name="Date_P">Date.</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#35131 Pending removal - procedure will be removed in future', '25.2')]
+
     procedure CheckActualLine(PlanDoc_PT: Record "BET FN Planning Document"; Date_P: Date): Boolean
     begin
-        //### Fkt. liefert für Kontrollbeleg für vergangene Monate true, sonst false
-        exit((PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document") and
-              (Date_P < CalcDate('<CM +1D>', WorkDate())));
     end;
 
     /// <summary>
@@ -805,109 +521,57 @@ codeunit 5138647 "BET FN Planning Functions"
     begin
         Clear(CaptionArray_R);
 
-        case PlanDoc_PT."Document Type" of
-            PlanDoc_PT."Document Type"::"Planning Document":
-                begin
-                    CaptionArray_R[1] := '1,5,,' + 'Vorjahr VK Umsatz';
-                    //CaptionArray_R[2] := '1,5,,' + 'Vorjahr VK Teuerung %';
-                    CaptionArray_R[3] := '1,5,,' + 'Vorjahr VK Umsatz mit Rabatt';
-                    CaptionArray_R[4] := '1,5,,' + 'Vorjahr VK Umsatz Rabatt';
-                    CaptionArray_R[5] := '1,5,,' + 'Vorjahr VK Umsatz Rabatt %';
-                    CaptionArray_R[6] := '1,5,,' + 'Vorjahr VK Anfangsbestand';
-                    CaptionArray_R[7] := '1,5,,' + 'Vorjahr VK Endbestand';
-                    CaptionArray_R[8] := '1,5,,' + 'Vorjahr VK Lageränderung';
-                    CaptionArray_R[9] := '1,5,,' + 'Vorjahr VK BPA';
-                    CaptionArray_R[10] := '1,5,,' + 'Vorjahr VK BPA %';
-                    CaptionArray_R[11] := '1,5,,' + 'Vorjahr VK WE (Limit)';
-                    CaptionArray_R[12] := '1,5,,' + 'Vorjahr VK DS-Bestand';
-                    CaptionArray_R[13] := '1,5,,' + 'Vorjahr Menge Umsatz';
-                    CaptionArray_R[14] := '1,5,,' + 'Vorjahr Menge Umsatz Entw. %';
-                    CaptionArray_R[15] := '1,5,,' + 'Vorjahr Menge Anfangsbestand';
-                    CaptionArray_R[16] := '1,5,,' + 'Vorjahr Menge Endbestand';
-                    CaptionArray_R[17] := '1,5,,' + 'Vorjahr Menge Lageränderung';
-                    CaptionArray_R[18] := '1,5,,' + 'Vorjahr Menge Endbestand %';
-                    CaptionArray_R[19] := '1,5,,' + 'Vorjahr Menge WE (Limit)';
-                    CaptionArray_R[20] := '1,5,,' + 'Vorjahr Menge DS-Bestand';
-                    CaptionArray_R[21] := '1,5,,' + 'Vorjahr EK Umsatz';
-                    //CaptionArray_R[22] := '1,5,,' + 'Vorjahr EK Teuerung %';
-                    CaptionArray_R[23] := '1,5,,' + 'Vorjahr EK Anfangsbestand';
-                    CaptionArray_R[24] := '1,5,,' + 'Vorjahr EK Endbestand';
-                    CaptionArray_R[25] := '1,5,,' + 'Vorjahr EK Lageränderung';
-                    CaptionArray_R[26] := '1,5,,' + 'Vorjahr EK WE (Limit)';
-                    CaptionArray_R[27] := '1,5,,' + 'Vorjahr EK DS-Bestand';
-                    CaptionArray_R[28] := '1,5,,' + 'Vorjahr d.VKP Umsatz';
-                    CaptionArray_R[29] := '1,5,,' + 'Vorjahr d.VKP Umsatz mit PÄ';
-                    CaptionArray_R[30] := '1,5,,' + 'Vorjahr d.VKP WE (Limit)';
-                    CaptionArray_R[31] := '1,5,,' + 'Vorjahr d.VKP Anfangsbestand';
-                    CaptionArray_R[32] := '1,5,,' + 'Vorjahr d.VKP Endbestand';
-                    CaptionArray_R[33] := '1,5,,' + 'Vorjahr d.EKP Umsatz';
-                    CaptionArray_R[34] := '1,5,,' + 'Vorjahr d.EKP WE (Limit)';
-                    CaptionArray_R[35] := '1,5,,' + 'Vorjahr d.EKP Anfangsbestand';
-                    CaptionArray_R[36] := '1,5,,' + 'Vorjahr d.EKP Endbestand';
-                    CaptionArray_R[37] := '1,5,,' + 'Vorjahr LUG';
-                    CaptionArray_R[38] := '1,5,,' + 'Vorjahr Sp% Umsatz';
-                    CaptionArray_R[39] := '1,5,,' + 'Vorjahr Sp% Umsatz mit PÄ';
-                    CaptionArray_R[40] := '1,5,,' + 'Vorjahr Sp% WE (Limit)';
-                    CaptionArray_R[41] := '1,5,,' + 'Vorjahr Sp% Anfangsbestand';
-                    CaptionArray_R[42] := '1,5,,' + 'Vorjahr Sp% Endbestand';
-                    CaptionArray_R[43] := '1,5,,' + 'Vorjahr Menge off. Best.';
-                    CaptionArray_R[44] := '1,5,,' + 'Vorjahr VK off. Best.';
-                    CaptionArray_R[45] := '1,5,,' + 'Vorjahr EK off. Best.';
-                    CaptionArray_R[46] := '1,5,,';
-                    CaptionArray_R[47] := '1,5,,';
-                end;
-
-            PlanDoc_PT."Document Type"::"Control Document":
-                begin
-                    CaptionArray_R[1] := '1,5,,' + 'IST VK Umsatz';
-                    //CaptionArray_R[2] := '1,5,,' + 'IST VK Teuerung %';
-                    CaptionArray_R[3] := '1,5,,' + 'IST VK Umsatz mit PÄ';
-                    CaptionArray_R[4] := '1,5,,' + 'IST VK Umsatz PÄ';
-                    CaptionArray_R[5] := '1,5,,' + 'IST VK Umsatz PÄ %';
-                    CaptionArray_R[6] := '1,5,,' + 'IST VK Anfangsbestand';
-                    CaptionArray_R[7] := '1,5,,' + 'IST VK Endbestand';
-                    CaptionArray_R[8] := '1,5,,' + 'IST VK Lageränderung';
-                    CaptionArray_R[9] := '1,5,,' + 'IST VK BPA';
-                    CaptionArray_R[10] := '1,5,,' + 'IST VK BPA %';
-                    CaptionArray_R[11] := '1,5,,' + 'IST VK WE (Limit)';
-                    CaptionArray_R[12] := '1,5,,' + 'IST VK DS-Bestand';
-                    CaptionArray_R[13] := '1,5,,' + 'IST Menge Umsatz';
-                    CaptionArray_R[14] := '1,5,,' + 'IST Menge Umsatz Entw. %';
-                    CaptionArray_R[15] := '1,5,,' + 'IST Menge Anfangsbestand';
-                    CaptionArray_R[16] := '1,5,,' + 'IST Menge Endbestand';
-                    CaptionArray_R[17] := '1,5,,' + 'IST Menge Lageränderung';
-                    CaptionArray_R[18] := '1,5,,' + 'IST Menge Endbestand %';
-                    CaptionArray_R[19] := '1,5,,' + 'IST Menge WE (Limit)';
-                    CaptionArray_R[20] := '1,5,,' + 'IST Menge DS-Bestand';
-                    CaptionArray_R[21] := '1,5,,' + 'IST EK Umsatz';
-                    //CaptionArray_R[22] := '1,5,,' + 'IST EK Teuerung %';
-                    CaptionArray_R[23] := '1,5,,' + 'IST EK Anfangsbestand';
-                    CaptionArray_R[24] := '1,5,,' + 'IST EK Endbestand';
-                    CaptionArray_R[25] := '1,5,,' + 'IST EK Lageränderung';
-                    CaptionArray_R[26] := '1,5,,' + 'IST EK WE (Limit)';
-                    CaptionArray_R[27] := '1,5,,' + 'IST EK DS-Bestand';
-                    CaptionArray_R[28] := '1,5,,' + 'IST d.VKP Umsatz';
-                    CaptionArray_R[29] := '1,5,,' + 'IST d.VKP Umsatz mit PÄ';
-                    CaptionArray_R[30] := '1,5,,' + 'IST d.VKP WE (Limit)';
-                    CaptionArray_R[31] := '1,5,,' + 'IST d.VKP Anfangsbestand';
-                    CaptionArray_R[32] := '1,5,,' + 'IST d.VKP Endbestand';
-                    CaptionArray_R[33] := '1,5,,' + 'IST d.EKP Umsatz';
-                    CaptionArray_R[34] := '1,5,,' + 'IST d.EKP WE (Limit)';
-                    CaptionArray_R[35] := '1,5,,' + 'IST d.EKP Anfangsbestand';
-                    CaptionArray_R[36] := '1,5,,' + 'IST d.EKP Endbestand';
-                    CaptionArray_R[37] := '1,5,,' + 'IST LUG';
-                    CaptionArray_R[38] := '1,5,,' + 'IST Sp% Umsatz';
-                    CaptionArray_R[39] := '1,5,,' + 'IST Sp% Umsatz mit PÄ';
-                    CaptionArray_R[40] := '1,5,,' + 'IST Sp% WE (Limit)';
-                    CaptionArray_R[41] := '1,5,,' + 'IST Sp% Anfangsbestand';
-                    CaptionArray_R[42] := '1,5,,' + 'IST Sp% Endbestand';
-                    CaptionArray_R[43] := '1,5,,' + 'IST Menge off. Best.';
-                    CaptionArray_R[44] := '1,5,,' + 'IST VK off. Best.';
-                    //CaptionArray_R[45] := '1,5,,' + 'IST EK off. Best.';
-                    CaptionArray_R[45] := '1,5,,' + 'Rückstand IST EK';
-                end;
+        begin
+            CaptionArray_R[1] := '1,5,,' + 'Vorjahr VK Umsatz';
+            //CaptionArray_R[2] := '1,5,,' + 'Vorjahr VK Teuerung %';
+            CaptionArray_R[3] := '1,5,,' + 'Vorjahr VK Umsatz mit Rabatt';
+            CaptionArray_R[4] := '1,5,,' + 'Vorjahr VK Umsatz Rabatt';
+            CaptionArray_R[5] := '1,5,,' + 'Vorjahr VK Umsatz Rabatt %';
+            CaptionArray_R[6] := '1,5,,' + 'Vorjahr VK Anfangsbestand';
+            CaptionArray_R[7] := '1,5,,' + 'Vorjahr VK Endbestand';
+            CaptionArray_R[8] := '1,5,,' + 'Vorjahr VK Lageränderung';
+            CaptionArray_R[9] := '1,5,,' + 'Vorjahr VK BPA';
+            CaptionArray_R[10] := '1,5,,' + 'Vorjahr VK BPA %';
+            CaptionArray_R[11] := '1,5,,' + 'Vorjahr VK WE (Limit)';
+            CaptionArray_R[12] := '1,5,,' + 'Vorjahr VK DS-Bestand';
+            CaptionArray_R[13] := '1,5,,' + 'Vorjahr Menge Umsatz';
+            CaptionArray_R[14] := '1,5,,' + 'Vorjahr Menge Umsatz Entw. %';
+            CaptionArray_R[15] := '1,5,,' + 'Vorjahr Menge Anfangsbestand';
+            CaptionArray_R[16] := '1,5,,' + 'Vorjahr Menge Endbestand';
+            CaptionArray_R[17] := '1,5,,' + 'Vorjahr Menge Lageränderung';
+            CaptionArray_R[18] := '1,5,,' + 'Vorjahr Menge Endbestand %';
+            CaptionArray_R[19] := '1,5,,' + 'Vorjahr Menge WE (Limit)';
+            CaptionArray_R[20] := '1,5,,' + 'Vorjahr Menge DS-Bestand';
+            CaptionArray_R[21] := '1,5,,' + 'Vorjahr EK Umsatz';
+            //CaptionArray_R[22] := '1,5,,' + 'Vorjahr EK Teuerung %';
+            CaptionArray_R[23] := '1,5,,' + 'Vorjahr EK Anfangsbestand';
+            CaptionArray_R[24] := '1,5,,' + 'Vorjahr EK Endbestand';
+            CaptionArray_R[25] := '1,5,,' + 'Vorjahr EK Lageränderung';
+            CaptionArray_R[26] := '1,5,,' + 'Vorjahr EK WE (Limit)';
+            CaptionArray_R[27] := '1,5,,' + 'Vorjahr EK DS-Bestand';
+            CaptionArray_R[28] := '1,5,,' + 'Vorjahr d.VKP Umsatz';
+            CaptionArray_R[29] := '1,5,,' + 'Vorjahr d.VKP Umsatz mit PÄ';
+            CaptionArray_R[30] := '1,5,,' + 'Vorjahr d.VKP WE (Limit)';
+            CaptionArray_R[31] := '1,5,,' + 'Vorjahr d.VKP Anfangsbestand';
+            CaptionArray_R[32] := '1,5,,' + 'Vorjahr d.VKP Endbestand';
+            CaptionArray_R[33] := '1,5,,' + 'Vorjahr d.EKP Umsatz';
+            CaptionArray_R[34] := '1,5,,' + 'Vorjahr d.EKP WE (Limit)';
+            CaptionArray_R[35] := '1,5,,' + 'Vorjahr d.EKP Anfangsbestand';
+            CaptionArray_R[36] := '1,5,,' + 'Vorjahr d.EKP Endbestand';
+            CaptionArray_R[37] := '1,5,,' + 'Vorjahr LUG';
+            CaptionArray_R[38] := '1,5,,' + 'Vorjahr Sp% Umsatz';
+            CaptionArray_R[39] := '1,5,,' + 'Vorjahr Sp% Umsatz mit PÄ';
+            CaptionArray_R[40] := '1,5,,' + 'Vorjahr Sp% WE (Limit)';
+            CaptionArray_R[41] := '1,5,,' + 'Vorjahr Sp% Anfangsbestand';
+            CaptionArray_R[42] := '1,5,,' + 'Vorjahr Sp% Endbestand';
+            CaptionArray_R[43] := '1,5,,' + 'Vorjahr Menge off. Best.';
+            CaptionArray_R[44] := '1,5,,' + 'Vorjahr VK off. Best.';
+            CaptionArray_R[45] := '1,5,,' + 'Vorjahr EK off. Best.';
+            CaptionArray_R[46] := '1,5,,';
+            CaptionArray_R[47] := '1,5,,';
         end;
     end;
+
 
     /// <summary>
     /// ChangeLevel.

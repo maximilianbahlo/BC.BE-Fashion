@@ -426,7 +426,6 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
             group("Planning Target")
             {
                 Caption = 'Planning Target';
-                Enabled = DocIsControlDoc_G;
                 group("Target Sales Values")
                 {
                     Caption = 'Target Sales Values';
@@ -485,7 +484,6 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
             group("Actual Values")
             {
                 Caption = 'Actual Values';
-                Enabled = DocIsControlDoc_G;
                 group("Actual Sales Values")
                 {
                     Caption = 'Actual Sales Values';
@@ -621,9 +619,6 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
         else
             GlobalLayout_G := false;
 
-        //### Planvorgaben und Ist-Werte nur bei Kontrollbeleg einblenden:
-        DocIsControlDoc_G := (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document");
-
         SetControlsEditable();
     end;
 
@@ -638,7 +633,6 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
     end;
 
     var
-        DocIsControlDoc_G: Boolean;
         FieldsEditable_G: Boolean;
         GlobalLayout_G: Boolean;
 

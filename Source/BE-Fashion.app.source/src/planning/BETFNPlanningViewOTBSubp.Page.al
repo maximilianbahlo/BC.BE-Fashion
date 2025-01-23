@@ -245,54 +245,7 @@ page 5138663 "BET FN Planning View OTB Subp"
     /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure SetLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDoc_PT: Record "BET FN Planning Document")
     begin
-        //### Layout von Ebene oder von Beleg übernehmen:
 
-        if PlanDoc_PT."Use Global Layout" then begin
-            //### VK-Werte:
-            GrossSalesAmountVisible_G := PlanDoc_PT."Plan Target Sales Amount";          //### Bruttoumsatz
-            DiscountVisible_G := PlanDoc_PT."Plan Target Discount";                //### Rabatt
-                                                                                   //SalesInclDiscountVisible_G := GrossSalesAmountVisible_G and DiscountVisible_G;   //### Umsatz inkl. Rabatt
-
-            //SalesInitInvVisible_G := PlanDoc_PT."Plan Target Sales Init. Inv.";          //### VK Anfangsbestand
-            //SalesInitClosingVisible_G := PlanDoc_PT."Plan Target Sales Inv.";    //### VK Endbestand
-            ReductionVisible_G := PlanDoc_PT."Plan Target G.S.P. Reduction";    //### Abschrift (Brutto-Preisabschrift)
-            SalesAmtPurchVisible_G := PlanDoc_PT."Plan Target Sal. Am. Purch.";       //### VK Einkaufswert (Wareneingang)
-
-            //### EK-Werte:
-            CostOfSalesVisible_G := PlanDoc_PT."Plan Target Cost of Sales";          //### EK Umsatz (=Wareneinsatz EK)
-            CostAmtPurchVisible_G := PlanDoc_PT."Plan Target Cost Am. Purch.";     //### EK WE (Limit)
-                                                                                   //CostInitInvVisible_G := PlanDoc_PT."Plan Target Cost Init. Inv.";        //### EK Anfangsbestand
-                                                                                   //CostClosingInvVisible_G := PlanDoc_PT."Plan Target Cost Inv.";   //### EK Anfangsbestand
-
-            //### Mengen:
-            QtySalesVisible_G := PlanDoc_PT."Plan Target Qty. Sale";                 //### Menge Verkauf
-            QtyPurchVisible_G := PlanDoc_PT."Plan Target Qty. Purchase";             //### Menge Einkauf
-                                                                                     //QtyInitInvVisible_G := PlanDoc_PT."Plan Target Qty. Init. Inv.";         //### Menge Anfangsbestand
-                                                                                     //QtyClosingInvVisible_G := PlanDoc_PT."Plan Target Qty. Closing Inv.";    //### Menge Endbestand
-        end else begin
-            //### VK-Werte:
-            GrossSalesAmountVisible_G := PlanDocLevel_PT."Plan Target Sales Amount";       //### Bruttoumsatz
-            DiscountVisible_G := PlanDocLevel_PT."Plan Target Sales Discount";             //### Rabatt
-                                                                                           //SalesInclDiscountVisible_G := PlanDocLevel_PT."Plan Sal. Am. incl. Discount";   //### Umsatz inkl. Rabatt
-                                                                                           //SalesInitInvVisible_G := PlanDocLevel_PT."Plan Target Sales Init. Inv.";       //### VK Anfangsbestand
-                                                                                           //SalesInitClosingVisible_G := PlanDocLevel_PT."Plan Target Sales Closing Inv."; //### VK Endbestand
-            ReductionVisible_G := PlanDocLevel_PT."Plan Target G.S.P. Reduction"; //### Abschrift (Brutto-Preisabschrift)
-            SalesAmtPurchVisible_G := PlanDocLevel_PT."Plan Target Sal. Am. Purch.";    //### VK Einkaufswert (Wareneingang)
-
-            //### EK-Werte:
-            CostOfSalesVisible_G := PlanDocLevel_PT."Plan Target Cost of Sales";           //### Wareneinsatz EK
-            CostAmtPurchVisible_G := PlanDocLevel_PT."Plan Target Cost Am. Purch.";      //### EK WE (Limit)
-                                                                                         //CostInitInvVisible_G := PlanDocLevel_PT."Plan Target Cost Init. Inv.";         //### EK Anfangsbestand
-                                                                                         //CostClosingInvVisible_G := PlanDocLevel_PT."Plan Target Cost Closing Inv.";    //### EK Anfangsbestand
-
-            //### Mengen:
-            QtySalesVisible_G := PlanDocLevel_PT."Plan Target Qty. Sale";                 //### Menge Verkauf
-            QtyPurchVisible_G := PlanDocLevel_PT."Plan Target Qty. Purchase";             //### Menge Einkauf
-                                                                                          //QtyInitInvVisible_G := PlanDocLevel_PT."Plan Target Qty. Init. Inv.";         //### Menge Anfangsbestand
-                                                                                          //QtyClosingInvVisible_G := PlanDocLevel_PT."Plan Target Qty. Closing Inv.";    //### Menge Endbestand
-        end;
-
-        CurrPage.Update(false);
     end;
 }
 

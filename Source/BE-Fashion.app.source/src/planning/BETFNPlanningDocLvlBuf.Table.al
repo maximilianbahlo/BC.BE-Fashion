@@ -36,7 +36,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         {
             Caption = 'Percentage';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
@@ -49,7 +49,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         {
             Caption = 'Weight';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }

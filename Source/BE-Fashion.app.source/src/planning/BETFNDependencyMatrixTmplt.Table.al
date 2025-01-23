@@ -5,12 +5,10 @@
 table 5138655 "BET FN Dependency Matrix Tmplt"
 {
     Caption = 'Dependency Matrix Template';
-    DrillDownPageId = "BET FN Dependency Mtx Tmplts";
-    LookupPageId = "BET FN Dependency Mtx Tmplts";
     PasteIsValid = true;
     DataClassification = CustomerContent;
 
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteTag = '22.3';
     ObsoleteReason = '#19247 Pending removal - table will be removed in future updates';
 
