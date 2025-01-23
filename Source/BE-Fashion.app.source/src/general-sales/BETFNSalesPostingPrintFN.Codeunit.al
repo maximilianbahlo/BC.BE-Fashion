@@ -114,30 +114,30 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
 
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
-                if SalesHeader."BET FN Transfer Customer" then
+                if SalesHeader."BET FN Transfer Customer" then begin
                     if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader."Location Code", SalesHeader."BET FN Transfer Cust Loc Code"), false) then
-                        exit
-                    else begin
-                        Selection := StrMenu(ShipInvoiceQst, DefaultOption);
-                        if Selection = 0 then
-                            exit(false);
-                        SalesHeader.Ship := Selection in [1, 3];
-                        SalesHeader.Invoice := Selection in [2, 3];
-                    end;
+                        exit;
+                end else begin
+                    Selection := StrMenu(ShipInvoiceQst, DefaultOption);
+                    if Selection = 0 then
+                        exit(false);
+                    SalesHeader.Ship := Selection in [1, 3];
+                    SalesHeader.Invoice := Selection in [2, 3];
+                end;
             SalesHeader."Document Type"::"Return Order":
                 begin
                     SalesHeader.TestField(SalesHeader."BET FN Intercompany Source Co", '');
                     // IC
-                    if SalesHeader."BET FN Transfer Customer" then
+                    if SalesHeader."BET FN Transfer Customer" then begin
                         if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader."BET FN Transfer Cust Loc Code", SalesHeader."Location Code"), false) then
-                            exit
-                        else begin
-                            Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
-                            if Selection = 0 then
-                                exit(false);
-                            SalesHeader.Receive := Selection in [1, 3];
-                            SalesHeader.Invoice := Selection in [2, 3];
-                        end;
+                            exit;
+                    end else begin
+                        Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
+                        if Selection = 0 then
+                            exit(false);
+                        SalesHeader.Receive := Selection in [1, 3];
+                        SalesHeader.Invoice := Selection in [2, 3];
+                    end;
                 end
             else
                 if not ConfirmManagement.GetResponse(
