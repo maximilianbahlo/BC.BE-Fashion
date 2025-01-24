@@ -116,7 +116,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         CancelledByUserErr: Label 'Cancelled by User.';
         FinishedTxt: Label 'Finished.';
         LinesAlreadyExistErr: Label 'There are already lines existing.';
-        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? Continue.', Comment = '%1';
+        AddToLogisticCorrectionQst: Label 'Do you want to add the complete inventory of Location %1 to the inventory correction? Continue.', Comment = '%1';
+
         IsHandled: Boolean;
     begin
         LogisticCorrectionHeader_PT.TestField("Location Code");
@@ -132,7 +133,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
             Error(LinesAlreadyExistErr);
 
         if Confirm_P then
-            if not ConfirmManagement.GetResponse(StrSubstNo(PasteToTransferOrderQst, LogisticCorrectionHeader_PT."Location Code"), true) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(AddToLogisticCorrectionQst, LogisticCorrectionHeader_PT."Location Code"), true) then
                 Error(CancelledByUserErr);
 
         OnBeforeOpenInventoryPerLocationQuery(LogisticCorrectionHeader_PT, LogisticCorrectionLine_LT, Confirm_P, IsHandled);
