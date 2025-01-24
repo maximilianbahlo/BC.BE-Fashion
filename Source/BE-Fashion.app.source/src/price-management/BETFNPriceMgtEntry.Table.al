@@ -108,7 +108,6 @@ table 5079276 "BET FN Price Mgt Entry"
         }
         field(20; "Price Correction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Correction';
             ToolTip = 'Specifies if entry have price correction.';
         }

@@ -129,7 +129,6 @@ table 5232589 "BET FN Stock Value Entry"
         }
         field(23; "Price Correction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Correction';
             ToolTip = 'Specifies if entry have price correction.';
         }

@@ -222,7 +222,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(2; "Auto. Print after Posting"; Boolean)
         {
             Caption = 'Auto. Print after Posting';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies if the posted lines from the source document will be printed automatically.';
         }
     }

@@ -162,7 +162,6 @@ table 5079416 "BET FN Package Line"
         }
         field(5407510; "Identification Nos Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             InitValue = EAN;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';

@@ -221,13 +221,11 @@ table 5079474 "BET FN OUT ORDRSP Line"
         }
         field(1039; "Colour Descr."; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(1040; "Item Descr."; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Description';
             ToolTip = 'Specifies the Item Description.';
         }

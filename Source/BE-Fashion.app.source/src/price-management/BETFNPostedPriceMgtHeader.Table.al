@@ -117,7 +117,6 @@ table 5079256 "BET FN Posted Price Mgt Header"
         }
         field(22; "Price Correction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Correction';
             ToolTip = 'Specifies the price correction.';
         }

@@ -20,12 +20,9 @@ page 5079398 "BET FN Location Attribute"
                     ShowCaption = false;
                     field(Name; Rec.Name)
                     {
-                        ApplicationArea = All;
                     }
-                    field("Type"; Rec."Type")
+                    field(Type; Rec.Type)
                     {
-                        ApplicationArea = All;
-
                         trigger OnValidate()
                         begin
                             UpdateControlVisibility();
@@ -33,7 +30,6 @@ page 5079398 "BET FN Location Attribute"
                     }
                     field(Blocked; Rec.Blocked)
                     {
-                        ApplicationArea = All;
                     }
                 }
                 group("Values of Option")

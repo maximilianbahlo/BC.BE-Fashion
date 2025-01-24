@@ -194,13 +194,11 @@ table 5079486 "BET FN OUT DESADV Line"
         }
         field(1029; "Colour Descr."; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(1030; "Item Descr."; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Description';
             ToolTip = 'Specifies the Item Description.';
         }

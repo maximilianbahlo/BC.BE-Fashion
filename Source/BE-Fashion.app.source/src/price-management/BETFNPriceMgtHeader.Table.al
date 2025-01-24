@@ -206,7 +206,6 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(22; "Price Correction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Correction';
             ToolTip = 'Specifies the Price Correction';
             trigger OnValidate()

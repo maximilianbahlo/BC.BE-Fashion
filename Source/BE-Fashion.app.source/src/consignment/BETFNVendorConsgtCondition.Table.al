@@ -91,7 +91,6 @@ table 5079318 "BET FN Vendor Consgt Condition"
         field(9; "Calc Method Fixed Price"; Enum "BET FN Calc Method Fixed Price")
         {
             Caption = 'Calc Method Fixed Price';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the value of the Calc Method Fixed Price field.';
             trigger OnValidate()
             begin

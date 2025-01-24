@@ -39,19 +39,16 @@ table 5407827 "BET FN Document Footer Setup"
         field(5; "Picture MS"; Media)
         {
             Caption = 'Picture';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the media preview.';
         }
         field(6; "Picture Updated"; DateTime)
         {
             Caption = 'Picture Updated';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the value of the Picture Updated field.';
         }
         field(7; "Picture Exists"; Boolean)
         {
             Caption = 'Picture Exists';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the value of the Picture Exists field.';
         }
         field(10; "Footer Column 1 Row 1"; Text[50])

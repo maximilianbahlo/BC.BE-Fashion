@@ -418,7 +418,6 @@ table 5079284 "BET FN Item Request Line"
         field(85; "Canceled By Location"; Code[20])
         {
             Caption = 'Canceled By Location';
-            DataClassification = CustomerContent;
             TableRelation = Location where("Use As In-Transit" = const(false));
             ToolTip = 'Specifies the value of the Canceled By Location field.';
         }

@@ -1221,33 +1221,28 @@ table 5079200 "BET FN Fashion Setup"
         field(32; "Check Identcard existing"; Boolean)
         {
             Caption = 'Check Identcard existing';
-            DataClassification = CustomerContent;
             InitValue = true;
             ToolTip = 'Specifies whether it should be checked whether an Identcard exists.';
         }
         field(5594119; "Use FN Production Handling"; Boolean)
         {
             Caption = 'Use Fashion Production Handling';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies whether the Fashion Production Handling is used.';
         }
         field(5594120; "Overwrite ExtDocNo on SlsHdr"; Boolean)
         {
             Caption = 'Overwrite External Document No. on Sales Order';
-            DataClassification = CustomerContent;
             InitValue = true;
             ToolTip = 'Specifies if Warehouse Shipment posting will overwrite External Document No. on Sales Order.';
         }
         field(37; "Advanced Invt Inf with Lots"; Boolean)
         {
             Caption = 'Advanced Inventory Information with Lots';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies if Lot Nos. will be shown in the Advanced Inventory Information.';
         }
         field(38; "Over-Receipt Percent Handling"; Enum "BET FN Over-Receipt Check Type")
         {
             Caption = 'Over-Receipt Percent Handling';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the value of the Over-Receipt Percent Handling field.';
             trigger OnValidate()
             begin
@@ -1258,7 +1253,6 @@ table 5079200 "BET FN Fashion Setup"
         field(39; "Max. Over-Receipt %"; Decimal)
         {
             Caption = 'Maximum Over-Receipt %';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
             ToolTip = 'Specifies the value of the Maximum Over-Receipt % field.';
@@ -1270,14 +1264,12 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(60; "Allow O.-Rec. without Wh. Rec."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allow Over-Receipt without Whse. Rec.';
             ToolTip = 'Specifies the value of the Allow Over-Receipt without Whse. Rec. field.';
         }
         field(64; "Under-Rec. Cancel Reason Code"; Code[10])
         {
             Caption = 'Under-Receipt Cancel Reason Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Cancel Reason".Code;
             ToolTip = 'Specifies the value of the Under-Receipt Cancel Reason Code field.';
         }
@@ -1294,7 +1286,6 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Create Item from Vendor Item No.';
             ToolTip = 'If set, you can create a new item from the purchase line after specifying the Vendor Item No. ';
-            DataClassification = CustomerContent;
         }
     }
 

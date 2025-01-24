@@ -90,13 +90,11 @@ table 5232605 "BET FN Intercompany Setup"
         field(2; "Use IC Transfer Order"; Boolean)
         {
             Caption = 'Use IC Transfer Order';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies the value of the Use IC Transfer Order field.';
         }
         field(3; "Post Sales invoice"; Boolean)
         {
             Caption = 'Post Sales Invoice';
-            DataClassification = CustomerContent;
             ToolTip = 'Specifies if Sales Invoices are posted.';
         }
 
