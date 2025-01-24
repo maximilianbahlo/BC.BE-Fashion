@@ -85,6 +85,12 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Caption = 'Hint';
                     Editable = false;
                 }
+                field("Shipping Station Code"; this.ShippingStationCode)
+                {
+                    ToolTip = 'Specifies the Shipping Station Code.';
+                    Caption = 'Shipping Station Code';
+                    Editable = false;
+                }
             }
             group(InfoFrame)
             {
@@ -603,6 +609,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.OnAfterOnOpenPage(this.TopMost_G);
     end;
 
+    trigger OnClosePage()
+    begin
+        this.ClosePageFunction();
+    end;
+
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Colour_GT: Record "BET FN Colour";
@@ -651,6 +662,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         Hint_G: Text;
         Input_G: Text;
         ActualNumberFromTotalText_G: Text[30];
+
+        ShippingStationCode: Code[10];
 
     local procedure CheckWhseShipQty(var WhseShipHeader_PT: Record "Warehouse Shipment Header"; AddQty_P: Integer): Boolean
     var
@@ -975,6 +988,9 @@ page 5407509 "BET FN Scanpage Control Scng"
                 end;
             5: // ungültiger Wert
                 this.SetError(StrSubstNo(this.InvalidValueTxt, this.Input_G));
+
+            10: // Versandplatz
+                Clear(Input_G);
         end;
         this.Input_G := '';
 
@@ -1149,6 +1165,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ItemReference: Record "Item Reference";
         ItemVariant: Record "Item Variant";
         PackageLine_LT: Record "BET FN Package Line";
+        ShippingStation: Record "BET FN Shipping Station";
         GeneralScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         IsHandled: Boolean;
         CreatePackage_L: Boolean;
@@ -1158,12 +1175,34 @@ page 5407509 "BET FN Scanpage Control Scng"
         QtyOfItemScannedTxt: Label 'Qty. %1 of item %2 scanned into package', Comment = '%1 %2';
         WeightSavedToPackageTxt: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
         WhseShipScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
+        NoShippingStationTxt: Label 'No Shipping Station scanned, please scan Shipping Station first';
+
     begin
         this.MultiplierEditable_G := false;
         this.ErrorMsg_G := '';
         this.Hint_G := '';
         if this.Input_G = '' then
             exit;
+
+        if ShippingStationCode = '' then begin
+            if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
+                if ShippingStation.Get(this.Input_G) then begin
+                    if not CheckShippingStation() then
+                        exit;
+                    UpdateShippingStationValue(ShippingStation);
+                    UpdatePrinterSelection();
+                    exit;
+                end else begin
+                    SetError(NoShippingStationTxt);
+                    ClearValues(10);
+                    exit;
+                end;
+        end else
+            if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
+                if ShippingStation.Get(this.Input_G) then begin
+                    if not CheckShippingStation() then
+                        exit;
+                end;
 
         if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader_GT."No.") then
             if this.PackageHeader_GT.Get(this.Input_G) then begin                                 // Package
@@ -1859,6 +1898,62 @@ page 5407509 "BET FN Scanpage Control Scng"
             Error(SrcLnNotFoundErr);
     end;
 
+    //Checks if User is already assigned to a shipping station different from the scanned one 
+    local procedure CheckShippingStation(): Boolean
+    var
+        ShippingStation: Record "BET FN Shipping Station";
+        UserAlreadyAssignedTxt: Label 'The current user is already assigned to shipping station %1. Please log out first.', Comment = '%1: ShippingStation.Code';
+    begin
+        ShippingStation.Reset();
+        ShippingStation.SetRange("User ID", UserId);
+        if ShippingStation.FindFirst() and (ShippingStation.Code <> this.Input_G)
+        then begin
+            SetError(StrSubstNo(UserAlreadyAssignedTxt, ShippingStation.Code));
+            ClearValues(10);
+            exit(false);
+        end;
+        exit(true);
+    end;
+
+    //Updates the Shipping Station
+    local procedure UpdateShippingStationValue(ShippingStation: Record "BET FN Shipping Station")
+    begin
+        ShippingStationCode := ShippingStation.Code;
+        ShippingStation."User ID" := UserId;
+        ShippingStation."Login Date" := WorkDate();
+        ShippingStation.Modify();
+        ClearValues(10);
+    end;
+
+    //Updates assigned Printers in PrinterSelection Table for the logged in User
+    local procedure UpdatePrinterSelection()
+    var
+        PrinterSelectionTable: Record "Printer Selection";
+        ShippingStationsRelatedReports: Record "BET FN Shpg Stations Rel Rpt";
+    begin
+        //delete printer selection for IDs that will be assigned through shipping station
+        ShippingStationsRelatedReports.Reset();
+        ShippingStationsRelatedReports.SetRange("Shipping Station Code", ShippingStationCode);
+        if ShippingStationsRelatedReports.FindSet() then
+            repeat
+                PrinterSelectionTable.Reset();
+                PrinterSelectionTable.SetRange("User ID", UserId);
+                PrinterSelectionTable.SetRange("Report ID", ShippingStationsRelatedReports."Report ID");
+                if not PrinterSelectionTable.IsEmpty() then
+                    PrinterSelectionTable.DeleteAll();
+            until ShippingStationsRelatedReports.Next() = 0;
+        //assign new Printers for the User
+        if ShippingStationsRelatedReports.FindSet() then
+            repeat
+                PrinterSelectionTable.Init();
+                PrinterSelectionTable."User ID" := UserId;
+                PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
+                PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports."Printer Name";
+                PrinterSelectionTable.Insert();
+            until ShippingStationsRelatedReports.Next() = 0;
+
+    end;
+
     procedure OpenPageFunction()
     var
         BETFNWhseShipControlScan: Codeunit "BET FN Whse-Ship Control Scan";
@@ -1882,6 +1977,20 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.ShowCustShipComments_G := false;
         this.MultiplierIsEditable_G := false;
         this.InputIsEditable_G := true;
+    end;
+
+    //logout user after closing the page
+    procedure ClosePageFunction()
+    var
+        ShippingStation: Record "BET FN Shipping Station";
+    begin
+        ShippingStation.Reset();
+        ShippingStation.SetRange("User ID", UserId);
+        if ShippingStation.FindFirst() then begin
+            ShippingStation."User ID" := '';
+            ShippingStation."Login Date" := 0D;
+            ShippingStation.Modify();
+        end;
     end;
 
     // [Obsolete('Replaced by OnDirectShipmentPostingOnBeforeWhsePostShipRun', '23.1')]
