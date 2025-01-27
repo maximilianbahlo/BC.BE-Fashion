@@ -68,7 +68,7 @@ codeunit 5079206 "BET FN Picture Mgt"
         FieldRefWashingLabelCode: FieldRef;
     begin
         case RecRef_PRR.Number() of
-            Database::"BET FN Washing Labels Assigned":  // Washing Labels assigned
+            Database::"BET FN Washing Labels Assigned":
                 begin
                     FieldRefWashingLabelCode := RecRef_PRR.Field(2);
                     FieldRefPicture := RecRef_PRR.Field(10);

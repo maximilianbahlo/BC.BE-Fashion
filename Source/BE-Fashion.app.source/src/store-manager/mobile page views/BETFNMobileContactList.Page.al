@@ -512,14 +512,12 @@ page 5407563 "BET FN Mobile Contact List"
             group(Prices)
             {
                 Caption = 'Prices';
-                Visible = false;
                 action(PriceLists)
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Price Lists';
                     Image = Price;
                     Visible = false;
-                    ;
                     ToolTip = 'View or set up sales price lists for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1062,6 +1060,7 @@ page 5407563 "BET FN Mobile Contact List"
             group("Category_Prices & Discounts")
             {
                 Caption = 'Prices & Discounts';
+                Visible = false;
 
                 actionref(PriceLists_Promoted; PriceLists)
                 {
@@ -1084,7 +1083,6 @@ page 5407563 "BET FN Mobile Contact List"
                     ObsoleteTag = '25.2';
                     Visible = false;
                 }
-
             }
             group(Category_Category5)
             {

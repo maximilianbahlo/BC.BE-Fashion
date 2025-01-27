@@ -178,7 +178,7 @@ codeunit 5407590 "BET FN Colour Functions FN"
         IntResult := 0;
         HexLenght := StrLen(HexValue);
 
-        for i := 1 to HexLenght Do begin
+        for i := 1 to HexLenght do begin
             case HexValue[i] of
                 '0' .. '9':
                     Evaluate(IntBuffer, HexValue[i]);

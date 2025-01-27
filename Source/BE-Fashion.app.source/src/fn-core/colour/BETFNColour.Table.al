@@ -62,7 +62,7 @@ table 5079215 "BET FN Colour"
             begin
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
-                "RGB Hex Value" := TypeHelper.IntToHex("RGB Value");
+                "RGB Hex Value" := CopyStr(TypeHelper.IntToHex("RGB Value"), 1, MaxStrLen("RGB Hex Value"));
 
 
                 ColorFunctions_GC.ImportColourImageToList("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec)
