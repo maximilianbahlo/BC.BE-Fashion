@@ -481,6 +481,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     SalesPost.SetWhseShptHeader(WhseShptHeader);
                     SalesPost.SetPreviewMode(PreviewMode);
+                    SalesPost.SetSuppressCommit(SuppressCommit);
                     SalesPost.SetCalledBy(Codeunit::"BET FN Warehouse Post Shpt");
                     IsHandled := false;
                     OnPostSourceDocumentOnBeforePostSalesHeader(SalesPost, SalesHeader, WhseShptHeader);
@@ -540,6 +541,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     PurchPost.SetWhseShptHeader(WhseShptHeader);
                     PurchPost.SetPreviewMode(PreviewMode);
+                    PurchPost.SetSuppressCommit(SuppressCommit);
 
                     IsHandled := false;
                     OnPostSourceDocumentOnBeforePostPurchHeader(PurchPost, PurchHeader, WhseShptHeader, CounterSourceDocOK, IsHandled, SuppressCommit);
@@ -580,6 +582,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     // Transfer order without transfer location (direct transfer)
                     // OnPostSourceDocumentOnBeforeCaseTransferLine () -> save WhseShptHeader in single instance
                     // PostSourceTransferDocument use ishandled to set whse ship header and call fn posting codeunit
+                    TransferPostShipment.SetSuppressCommit(SuppressCommit);
+
                     if TransHeader."In-Transit Code" = '' then begin
                         BETFNTransfOrdWithoutTrans.SetWhseShptHeader(WhseShptHeader);
                         case WhseSetup."Shipment Posting Policy" of
