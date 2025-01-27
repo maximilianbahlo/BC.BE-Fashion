@@ -1700,6 +1700,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
                 CalcPlanValues_LC.CalcSalesAmountDiffToRef(PlanView2_LT);
 
+                CalcPlanValues_LC.CalcRealizedMargin(PlanView2_LT, PlanDoc_LT);
+                CalcPlanValues_LC.CalcWhsRcptMargin(PlanView2_LT, PlanDoc_LT);
+
                 PlanView2_LT.Modify();
             until PlanView1_LT.Next() = 0;
 

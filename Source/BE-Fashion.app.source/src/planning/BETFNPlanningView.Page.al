@@ -201,6 +201,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible037_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Plan Cost of Sales"; Rec."Plan Cost of Sales")
                 {
@@ -241,6 +247,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible004_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. Sales Discount"; Rec."Ref. Sales Discount")
                 {
@@ -255,6 +267,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible005_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. Sales Discount %"; Rec."Ref. Sales Discount %")
                 {
@@ -329,6 +347,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible009_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. Gross Sales Pr. Reduction"; Rec."Ref. Gross Sales Pr. Reduction")
                 {
@@ -504,6 +528,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible019_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. Qty. Avg. Inv."; Rec."Ref. Qty. Avg. Inv.")
                 {
@@ -525,6 +555,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible002_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. Cost Init. Inv."; Rec."Ref. Cost Init. Inv.")
                 {
@@ -593,6 +629,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible039_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. Cost Am. Purchase"; Rec."Ref. Cost Am. Purchase")
                 {
@@ -640,6 +682,12 @@ page 5138653 "BET FN Planning View"
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible027_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Ref. S.Price incl. Discount"; Rec."Ref. S.Price incl. Discount")
                 {
@@ -706,6 +754,12 @@ page 5138653 "BET FN Planning View"
                     CaptionClass = CaptionArray_G[34];
                     Editable = false;
                     Visible = Visible071_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
                 }
                 field("Plan P.Price Purchase"; Rec."Plan P.Price Purchase")
                 {

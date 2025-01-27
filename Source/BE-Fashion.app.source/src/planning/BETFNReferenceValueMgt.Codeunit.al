@@ -484,7 +484,13 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanStat_LT: Record "BET FN Planning Statistic";
         PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcRefViewData(PlanView_PT, TotalSalesAmount_P, IsHandled);
+        if IsHandled then
+            exit;
+
         if not PlanStat_LT.Get() then begin
             PlanStat_LT.Init();
             PlanStat_LT.Insert();
@@ -626,11 +632,15 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
 
         //### restliche Werte berechnen (Preise, Kalkulationen, etc.)
-        CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, 33333333, 0, PlanView2_LT);
+        CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, PlanView2_LT.FieldNo("Plan Sales Amount"), 0, PlanView2_LT);
+
+        CalcRefValues(PlanView2_LT, PlanDoc_LT);
 
         //### Preise und Spannen vom Vorjahr übernehmen (nicht bei Kontrollbeleg!!)
         if PlanSetup_LT.FindFirst() and PlanSetup_LT."Assume Reference Values" then
             GetRefPricesAndMargins(PlanView2_LT);
+
+        OnAfterCalcRefViewData(PlanView_PT, TotalSalesAmount_P);
 
         PlanView2_LT.Modify();
     end;
@@ -1082,7 +1092,12 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefValuesLbl: Label 'Ref. Values';
         SavedPlanValuesLbl: Label 'Plan values (saved)';
         DateFilter_L: Text;
+        IsHandled: Boolean;
     begin
+        OnBeforeCalculateTotalView(PlanDoc_PT, PlanView_RTT, PlanView_PT, IndexFilter1_P, IndexFilter2_P, IndexFilter3_P, IndexFilter4_P, IndexFilter5_P, IndexFilter6_P, DateFilter_P, DateFilterActivated_P, IsHandled);
+        if IsHandled then
+            exit;
+
         //### Berechnung der Summenzeilen in Tabellenansicht (SubPage)
 
         PlanView_RTT.Reset();
@@ -1272,196 +1287,9 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         //### hier bei Bedarf noch die anderen Werte berechnen:
         //
 
+        OnBeforeModifyTotalView(PlanDoc_PT, PlanView_RTT, PlanView_PT, IndexFilter1_P, IndexFilter2_P, IndexFilter3_P, IndexFilter4_P, IndexFilter5_P, IndexFilter6_P, DateFilter_P, DateFilterActivated_P);
+
         PlanView_RTT.Modify();
-
-
-
-
-        /*
-        SumArray_G[1][1][2] := PlanView_LT."Plan Menge Umsatz"; //Umsatz Stück Plan
-        SumArray_G[1][2][2] := PlanView_LT."Plan VK Umsatz"; //Umsatz VK Plan
-        SumArray_G[1][4][2] := PlanView_LT."Plan EK Umsatz"; //Umsatz EK Plan
-        SumArray_G[2][1][2] := PlanView_LT."Plan Menge WE (Limit)"; //Wareneingang Stück Plan
-        SumArray_G[2][2][2] := PlanView_LT."Plan EK WE (Limit)"; //Wareneingang EK Plan
-        SumArray_G[2][4][2] := PlanView_LT."Plan VK WE (Limit)"; //Wareneingang VK Plan
-        SumArray_G[4][4][2] := PlanView_LT."Plan VK Rabatt"; //PÄ VK Plan
-        SumArray_G[4][2][2] := PlanView_LT."Plan VK Abschrift";
-        if PlanView_LT.FindLast() then begin
-          PlanView_LT.SetRange(Date, PlanView_LT.Date);
-          PlanView_LT.CalcSums("Plan EK Endbestand",
-                               "Plan Menge Endbestand",
-                               "Plan VK Endbestand");
-          SumArray_G[3][1][2] := PlanView_LT."Plan Menge Endbestand"; //Bestand Stück Plan
-          SumArray_G[3][2][2] := PlanView_LT."Plan EK Endbestand"; //Bestand EK Plan
-          SumArray_G[3][4][2] := PlanView_LT."Plan VK Endbestand"; //Bestand VK Plan
-        end;
-        
-        //### Vergleichszeile
-        
-        PlanView_LT.SetCurrentKey("Planning Document Level vert.", "Planning Document No.",
-                                  Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-        if DateFilterActivated_G then begin
-          if DateFilter_G <> '' then
-            PlanView_LT.SetFilter(Date, DateFilter_G)
-          else begin
-            PlanView_LT.SetFilter(Date,'<>%1',0D)
-          end;
-        end else
-          PlanView_LT.SetRange(Date,0D);
-        
-        PlanView_LT.CalcSums("Vgl. EK Umsatz"
-                            ,"Vgl. VK Umsatz"
-                            ,"Vgl. Menge Umsatz"
-                            ,"Vgl. VK Rabatt"
-                            ,"Vgl. EK WE (Limit)"
-                            ,"Vgl. Menge WE (Limit)"
-                            ,"Vgl. VK WE (Limit)"
-                            ,"Vgl. VK Abschrift"
-                            );
-        SumArray_G[1][1][1] := PlanView_LT."Vgl. Menge Umsatz"; //Umsatz Stück VJ
-        SumArray_G[1][2][1] := PlanView_LT."Vgl. VK Umsatz"; //Umsatz VK VJ
-        SumArray_G[1][4][1] := PlanView_LT."Vgl. EK Umsatz"; //Umsatz EK VJ
-        SumArray_G[2][1][1] := PlanView_LT."Vgl. Menge WE (Limit)"; //Wareneingang Stück VJ
-        SumArray_G[2][2][1] := PlanView_LT."Vgl. EK WE (Limit)"; //Wareneingang EK VJ
-        SumArray_G[2][4][1] := PlanView_LT."Vgl. VK WE (Limit)"; //Wareneingang VK VJ
-        
-        PlanView_LT.SetCurrentKey("Planning Document Level vert.", "Planning Document No.",
-                                  Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-        
-        
-        SumArray_G[4][4][1] := PlanView_LT."Vgl. VK Rabatt"; //PÄ VK VJ
-        SumArray_G[4][2][1] := PlanView_LT."Vgl. VK Abschrift";
-        
-        //### Endbestand:
-        if PlanView_LT.FindLast() then begin
-          PlanView_LT.SetRange(Date, PlanView_LT.Date);
-        
-          PlanView_LT.CalcSums("Vgl. EK Endbestand",
-                               "Vgl. Menge Endbestand",
-                               "Vgl. VK Endbestand");
-          SumArray_G[3][1][1] := PlanView_LT."Vgl. Menge Endbestand"; //Bestand Stück VJ
-          SumArray_G[3][2][1] := PlanView_LT."Vgl. EK Endbestand"; //Bestand EK VJ
-          SumArray_G[3][4][1] := PlanView_LT."Vgl. VK Endbestand"; //Bestand VK VJ
-        end;
-        
-        
-        
-        CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[1][3][1], SumArray_G[1][2][1], SumArray_G[1][4][1]);
-        CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[1][3][2], SumArray_G[1][2][2], SumArray_G[1][4][2]);
-        CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[2][3][1], SumArray_G[2][4][1], SumArray_G[2][2][1]);
-        CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[2][3][2], SumArray_G[2][4][2], SumArray_G[2][2][2]);
-        CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][1], SumArray_G[3][4][1], SumArray_G[3][2][1]);
-        CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][2], SumArray_G[3][4][2], SumArray_G[3][2][2]);
-        
-        //if Round(Summary[1][2][2], 0.01) <> 0 then
-        //  Summary[4][3][2] := Summary[4][4][2] / Summary[1][2][2] * 100;
-        if Round((SumArray_G[4][4][2] + SumArray_G[1][2][2]), 0.01) <> 0 then
-          SumArray_G[4][3][2] := SumArray_G[4][4][2] / (SumArray_G[4][4][2] + SumArray_G[1][2][2]) * 100;
-        
-        //PÄ % VJ
-        if Round(SumArray_G[1][2][1], 0.01) <> 0 then
-          SumArray_G[4][3][1] := SumArray_G[4][4][1] / SumArray_G[1][2][1] * 100;
-        
-        PlanView_LT.FilterGroup(0);
-        
-        
-        
-        //### 3. Summenzeile für ursprüngliche Planwerte:
-        FilterGroup(2);
-        PlanStat_LT.Reset();
-        PlanStat_LT.SetRange("Planning Document No.", GetFilter("Planning Document No."));
-        
-        if Date <> 0D then
-          PlanStat_LT.SetFilter(DateFilter, GetFilter(Date))
-        else
-          PlanStat_LT.SetRange(DateFilter);
-        
-        PlanStat_LT.SetFilter("Index 1", GetFilter("Index 1"));
-        PlanStat_LT.SetFilter("Index 2", GetFilter("Index 2"));
-        PlanStat_LT.SetFilter("Index 3", GetFilter("Index 3"));
-        PlanStat_LT.SetFilter("Index 4", GetFilter("Index 4"));
-        PlanStat_LT.SetFilter("Index 5", GetFilter("Index 5"));
-        PlanStat_LT.SetFilter("Index 6", GetFilter("Index 6"));
-        
-        PlanStat_LT.CalcFields("Plan VK Umsatz"
-                              ,"Plan VK Rabatt"
-                              ,"Plan VK Abschrift"
-                              ,"Plan VK WE (Limit)"
-                              ,"Plan EK Umsatz"
-                              ,"Plan Menge Umsatz"
-                              ,"Plan Menge WE (Limit)"
-                              ,"Plan EK WE (Limit)"
-                              );
-        
-        
-        CubeSumArray_G[1] := PlanStat_LT."Plan Menge Umsatz";     //### Menge Umsatz
-        CubeSumArray_G[2] := PlanStat_LT."Plan VK Umsatz";        //### VK Umsatz
-        
-        CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[3], PlanStat_LT."Plan VK Umsatz", PlanStat_LT."Plan EK Umsatz");
-        
-        if Round((PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz"), 0.01) <> 0 then
-          CubeSumArray_G[4] := PlanStat_LT."Plan VK Rabatt" /
-                               (PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz") * 100
-        else
-          CubeSumArray_G[4] := 0;
-        
-        CubeSumArray_G[5] := PlanStat_LT."Plan VK Abschrift";           // ### BPA
-        CubeSumArray_G[6] := PlanStat_LT."Plan Menge WE (Limit)"; // ### Menge Limit
-        CubeSumArray_G[7] := PlanStat_LT."Plan EK WE (Limit)";    // ### EK Limit
-        
-        if Round(PlanStat_LT."Plan EK WE (Limit)", 0.01) <> 0 then
-          CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[8], PlanStat_LT."Plan VK WE (Limit)",
-                                                 PlanStat_LT."Plan EK WE (Limit)")
-        else
-          CubeSumArray_G[8] := 0;
-        
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", "Planning Document No.");
-        PlanDocLevel_LT.SetRange("Planning Document Level vert.", "Planning Document Level vert.");
-        if not PlanDocLevel_LT.FindFirst() then
-          Error(Text002_G);
-        
-        if (PlanDocLevel_LT."Activate Date Level") AND
-           PlanDoc_LT.Get("Planning Document No.")  then begin
-          PlanDocDateRef_LT.Reset();
-          PlanDocDateRef_LT.SetRange("Planning Document No.", "Planning Document No.");
-          if Date <> 0D then
-            PlanDocDateRef_LT.SetFilter(Date, GetFilter(Date))
-          else
-            PlanDocDateRef_LT.SetRange(Date);
-          DateFilter_L := Format(PlanDoc_LT."Start Date");
-          if PlanDocDateRef_LT.FindLast() then
-            DateFilter_L := DateFilter_L + '..' + Format(PlanDocDateRef_LT.Date);
-          PlanStat_LT.SetFilter(DateFilter, DateFilter_L);
-        end;
-        
-        PlanStat_LT.CalcFields("Plan VK Umsatz"
-                              ,"Plan VK Rabatt"
-                              ,"Plan VK Abschrift"
-                              ,"Plan VK WE (Limit)"
-                              ,"Plan VK Anfangsbestand"
-                              ,"Plan Menge Umsatz"
-                              ,"Plan Menge WE (Limit)"
-                              ,"Plan Menge Anfangsbestand"
-                              ,"Plan EK Umsatz"
-                              ,"Plan EK WE (Limit)"
-                              ,"Plan EK Anfangsbestand"
-                              );
-        
-        SumEB_EK := PlanStat_LT."Plan EK Anfangsbestand" + PlanStat_LT."Plan EK WE (Limit)"   // ### EK Endbestand
-                    - PlanStat_LT."Plan EK Umsatz";
-        
-        CubeSumArray_G[9] := PlanStat_LT."Plan Menge Anfangsbestand" + PlanStat_LT."Plan Menge WE (Limit)"  // ### Menge Endbestand
-                             - PlanStat_LT."Plan Menge Umsatz";
-        
-        CubeSumArray_G[10] := PlanStat_LT."Plan VK Anfangsbestand" + PlanStat_LT."Plan VK WE (Limit)"     // ### VK Endbestand
-                              - PlanStat_LT."Plan VK Umsatz" - PlanStat_LT."Plan VK Abschrift" - PlanStat_LT."Plan VK Rabatt";
-        
-        CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[11], CubeSumArray_G[10], SumEB_EK);
-        
-        FilterGroup(0);
-        */
-
     end;
 
     /// <summary>
@@ -1503,9 +1331,51 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         exit(RefCube_LT."Ref. Sales Amount");
     end;
 
+    local procedure CalcRefValues(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document")
+    begin
+        // VJ WE-Spanne:
+        case BETFNPlanningDocument."Calculation Type" of
+            // WE-Spanne (Abschlag) aus VK und EK:
+            BETFNPlanningDocument."Calculation Type"::Margin:
+                if BETFNPlanningView."Ref. Sales Am. Purchase" <> 0 then
+                    BETFNPlanningView."Ref. Calc. Purchase %" :=
+                        (BETFNPlanningView."Ref. Sales Am. Purchase" - BETFNPlanningView."Ref. Cost Am. Purchase") / BETFNPlanningView."Ref. Sales Am. Purchase" * 100
+                else
+                    BETFNPlanningView."Ref. Calc. Purchase %" := 0;
+
+            // WE-Kalkulation (Aufschlag) aus VK und EK:
+            BETFNPlanningDocument."Calculation Type"::Calculation:
+                if BETFNPlanningView."Ref. Cost Am. Purchase" <> 0 then
+                    BETFNPlanningView."Ref. Calc. Purchase %" :=
+                       (BETFNPlanningView."Ref. Sales Am. Purchase" - BETFNPlanningView."Ref. Cost Am. Purchase") / BETFNPlanningView."Ref. Cost Am. Purchase" * 100
+                else
+                    BETFNPlanningView."Ref. Calc. Purchase %" := 0;
+        end;
+    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcReferenceValueCube(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateTotalView(PlanDoc_PT: Record "BET FN Planning Document"; var PlanView_RTT: Record "BET FN Planning View" temporary; PlanView_PT: Record "BET FN Planning View"; IndexFilter1_P: Text; IndexFilter2_P: Text; IndexFilter3_P: Text; IndexFilter4_P: Text; IndexFilter5_P: Text; IndexFilter6_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTotalView(PlanDoc_PT: Record "BET FN Planning Document"; var PlanView_RTT: Record "BET FN Planning View" temporary; var PlanView_PT: Record "BET FN Planning View"; IndexFilter1_P: Text; IndexFilter2_P: Text; IndexFilter3_P: Text; IndexFilter4_P: Text; IndexFilter5_P: Text; IndexFilter6_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcRefViewData(var PlanView_PT: Record "BET FN Planning View"; TotalSalesAmount_P: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcRefViewData(var PlanView_PT: Record "BET FN Planning View"; TotalSalesAmount_P: Decimal)
     begin
     end;
 }
