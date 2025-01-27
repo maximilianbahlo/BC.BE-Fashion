@@ -47,6 +47,7 @@ page 5407637 "BET FN Shipping Stations"
             action("Related Reports")
             {
                 Image = PrintForm;
+                Caption = 'Related Reports';
                 ToolTip = 'Opens the Related Reports page for the Chosen Shipping Station';
                 RunObject = page "BET FN Shpg Stations Rel Rpts";
                 RunPageLink = "Shipping Station Code" = field(Code);
