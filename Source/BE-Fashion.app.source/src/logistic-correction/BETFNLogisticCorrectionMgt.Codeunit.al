@@ -149,7 +149,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
                 Window_L.Open(CalculateInventoryTxt);
 
             while InventoryPerLocation_LQ.Read() do begin
-                if InventoryPerLocation_LQ.InventoryQty_Sum > 0 then begin
+                if InventoryPerLocation_LQ.InventoryQty_Sum <> 0 then begin
                     LogisticCorrectionLine_LT.Init();
                     LogisticCorrectionLine_LT."Document No." := LogisticCorrectionHeader_PT."No.";
                     LogisticCorrectionLine_LT."Line No." := NextLineNo_L;
