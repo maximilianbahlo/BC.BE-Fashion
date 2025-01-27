@@ -37,6 +37,9 @@ page 5079363 "BET FN Replenishment"
                         SetFieldsForOrderEditable();
                     end;
                 }
+                field("Consider Availability"; Rec."Consider Availability")
+                {
+                }
                 field("Turnover Time Calc. Formula"; Rec."Turnover Time Calc. Formula")
                 {
                 }

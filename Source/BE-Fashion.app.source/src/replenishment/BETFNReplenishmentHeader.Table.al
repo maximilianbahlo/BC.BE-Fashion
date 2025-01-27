@@ -207,6 +207,16 @@ table 5079396 "BET FN Replenishment Header"
                 CheckIfLinesExists(Rec, true);
             end;
         }
+        field(68; "Consider Availability"; Boolean)
+        {
+            Caption = 'Consider Availability';
+            ToolTip = 'Consider Availability instead of Inventory for central warehouses. (for replenishment of central warehosues and replenishment from central warehouses)';
+
+            trigger OnValidate()
+            begin
+                CheckIfLinesExists(Rec, true);
+            end;
+        }
     }
 
     keys

@@ -59,6 +59,10 @@ page 5079310 "BET FN Item Distribution"
                     {
                         Editable = Rec.Stored;
                     }
+                    field("Consider Availability"; Rec."Consider Availability")
+                    {
+                        Editable = Editable_G;
+                    }
                 }
                 group(Control5079213)
                 {

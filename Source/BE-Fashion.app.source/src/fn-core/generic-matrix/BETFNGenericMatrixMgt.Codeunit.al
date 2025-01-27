@@ -404,7 +404,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     var
         BETFNReplenishmentMgt: Codeunit "BET FN Replenishment Mgt";
     begin
-        Quantity := BETFNReplenishmentMgt.GetInventoryQty(TempBETFNGenericMatrixCopy."Item No.", ItemVariantCode, TempBETFNGenericMatrixCopy."Location Code", CompanyName);
+        Quantity := BETFNReplenishmentMgt.GetInventoryQtyEx(TempBETFNGenericMatrixCopy."Item No.", ItemVariantCode, TempBETFNGenericMatrixCopy."Location Code", CompanyName, false);
         exit(Quantity);
 
     end;

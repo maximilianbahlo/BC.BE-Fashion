@@ -4,8 +4,6 @@
 /// </summary>
 table 5079311 "BET FN Distribution Hdr Purch"
 {
-    //                    - div. Optimierungen
-
     Caption = 'Distribution Header';
     DataCaptionFields = "Allocation Type", "No.";
     DrillDownPageId = "BET FN Item Distribution List";
@@ -290,6 +288,22 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             Caption = 'Distribute Rests';
             ToolTip = 'Specifies if the Distribute Rests.';
+        }
+        field(68; "Consider Availability"; Boolean)
+        {
+            Caption = 'Consider Availability';
+            ToolTip = 'Consider Availability instead of Inventory for central warehouses.';
+
+            trigger OnValidate()
+            var
+                ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+            begin
+                if Rec."Consider Availability" then
+                    Rec.TestField(Rec."Allocation Type", Rec."Allocation Type"::Inventory);
+
+                if Rec."Consider Availability" <> xRec."Consider Availability" then
+                    ItemDistributionMgt_LC.CreateDistrLines(Rec);
+            end;
         }
         field(500; "Date Filter for Keep in Stock"; Date)
         {

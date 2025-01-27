@@ -1157,12 +1157,16 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         ItemVariant_LT: Record "Item Variant";
         PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         PurchaseLine_LT: Record "Purchase Line";
+        Location: Record Location;
+        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         InvRecordRef_LRR: RecordRef;
         SizeRecordRef_LRR: RecordRef;
         InvFieldRef_LFR: FieldRef;
         SizeFieldRef_LFR: FieldRef;
         Size_L: Text;
         IsHandled: Boolean;
+        CalcAvailability: Boolean;
+        Availability: Decimal;
     begin
         // Größen
         IsHandled := false;
@@ -1195,6 +1199,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLine_LT.Get(DistributionHeader_PT."Allocation Type", DistributionHeader_PT."No.", DistributionLine_LT."Line Type"::Inventory, LineNo_P);
         InvRecordRef_LRR.GetTable(DistributionLine_LT);
 
+        CalcAvailability := false;
+
+        if DistributionHeader_PT."Consider Availability" then begin
+            Location.Reset();
+            Location.SetRange(Code, DistributionLine_LT."Distribute from Location Code");
+            Location.SetLoadFields("BET FN Main Warehouse");
+            Location.FindFirst();   // must exist
+
+            CalcAvailability := Location."BET FN Main Warehouse";
+        end;
+
         Field_LT.Reset();
         Field_LT.SetRange(TableNo, Database::"BET FN Distribution Line Purch");
         Field_LT.SetRange("No.", 200, 229);
@@ -1221,15 +1236,29 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             ItemVariant_LT.SetRange("BET FN Colour", DistributionLine_LT.Colour);
                             ItemVariant_LT.SetRange("BET FN Size Run", DistributionLine_LT."Size Run");
                             ItemVariant_LT.SetRange("BET FN Size", Size_L);
-                            if ItemVariant_LT.FindFirst() then begin
-                                ItemLedgerEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-                                ItemLedgerEntry_LT.CalcSums(Quantity);
 
-                                if ItemLedgerEntry_LT.Quantity <> 0 then begin
-                                    InvFieldRef_LFR := InvRecordRef_LRR.Field(Field_LT."No.");
-                                    InvFieldRef_LFR.Value(Format(ItemLedgerEntry_LT.Quantity));
+                            if ItemVariant_LT.FindFirst() then
+                                if CalcAvailability then begin
+                                    IsHandled := false;
+                                    OnBeforeCalcAvailability(DistributionHeader_PT, InvRecordRef_LRR, Field_LT, ItemVariant_LT, IsHandled);
+
+                                    if not IsHandled then begin
+                                        Availability := BETFNAvailabilityCalcMgt.GetVariantAvailability(ItemVariant_LT, WorkDate(), DistributionLine_LT."Distribute from Location Code");
+
+                                        if Availability <> 0 then begin
+                                            InvFieldRef_LFR := InvRecordRef_LRR.Field(Field_LT."No.");
+                                            InvFieldRef_LFR.Value(Format(Availability));
+                                        end;
+                                    end;
+                                end else begin
+                                    ItemLedgerEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+                                    ItemLedgerEntry_LT.CalcSums(Quantity);
+
+                                    if ItemLedgerEntry_LT.Quantity <> 0 then begin
+                                        InvFieldRef_LFR := InvRecordRef_LRR.Field(Field_LT."No.");
+                                        InvFieldRef_LFR.Value(Format(ItemLedgerEntry_LT.Quantity));
+                                    end;
                                 end;
-                            end;
                         end;
                     until Field_LT.Next() = 0;
                 end;
@@ -2741,6 +2770,11 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateLotQtyLine_BeforeCreateLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; LotCode: Code[10]; var LineNo: Integer; BelongsTo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcAvailability(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var InvRecordRef: RecordRef; Field: Record Field; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
     begin
     end;
 }

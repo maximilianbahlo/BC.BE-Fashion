@@ -47,6 +47,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary;
         Location: Record Location;
         TransitLocation_LT: Record Location;
+        ReplenishmentFromLocation: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
@@ -65,6 +66,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         CalculateReplacementProposalQst: Label 'Would you like to calculate the replacement proposal?';
         CalculateValuesLbl: Label 'Calculate Values';
         CompanyName_L: Text;
+        ConsiderAvailability: Boolean;
     begin
         IsHandled := false;
         OnBeforeInitProcessing(ReplenishmentHeader_PT, AskConfirm_P, IsHandled);
@@ -129,11 +131,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 else
                                     CompanyName_L := CompanyName();
 
-                                InventoryQty_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
+                                ConsiderAvailability := ReplenishmentHeader_PT."Consider Availability" and Location."BET FN Main Warehouse";
+
+                                InventoryQty_L := GetInventoryQtyEx(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                   TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                   TempReplenishmentLineBuffer_LTT."Location Code",
-                                                                  CompanyName_L);
+                                                                  CompanyName_L,
+                                                                  ConsiderAvailability);
+
                                 TempReplenishmentLineBuffer_LTT."Inventory Quantity" := InventoryQty_L;
+
                                 if InventoryQty_L < 0 then
                                     InventoryQty_L := 0;
 
@@ -145,11 +152,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                     else
                                         CompanyName_L := CompanyName();
 
-                                    QtyInTransit_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
+                                    ConsiderAvailability := ReplenishmentHeader_PT."Consider Availability" and TransitLocation_LT."BET FN Main Warehouse";
+
+                                    QtyInTransit_L := GetInventoryQtyEx(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                       TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                       TransitLocation_LT."BET FN Allocated Transtloc",
-                                                                      CompanyName_L);
+                                                                      CompanyName_L,
+                                                                      ConsiderAvailability);
+
                                     TempReplenishmentLineBuffer_LTT."Quantity in Transit Location" := QtyInTransit_L;
+
                                     if QtyInTransit_L < 0 then
                                         QtyInTransit_L := 0;
                                 end;
@@ -210,12 +222,25 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 case ReplenishmentHeader_PT."Type of Replenishment" of
                     ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
                         begin
+                            ConsiderAvailability := false;
+
+                            if ReplenishmentHeader_PT."Consider Availability" then begin
+                                ReplenishmentFromLocation.Reset();
+                                ReplenishmentFromLocation.SetRange("Code", TempReplenishmentLineBuffer_LTT."Replenishment from Location");
+                                ReplenishmentFromLocation.SetLoadFields("BET FN Main Warehouse");
+                                ReplenishmentFromLocation.FindFirst();   // muss existieren
+
+                                ConsiderAvailability := ReplenishmentFromLocation."BET FN Main Warehouse";
+                            end;
+
                             //Bestand von Lagerort aus dem nachsortiert werden soll
-                            InventoryQtyReplFromLoc_L := GetInvQtyReplenishmentLocation(TempInvQtyReplenishmentLocBuffer_LTT,
+                            InventoryQtyReplFromLoc_L := GetInvQtyReplenishmentLocationEx(TempInvQtyReplenishmentLocBuffer_LTT,
                                                                                         TempReplenishmentLineBuffer_LTT."Item No.",
                                                                                         TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                                         TempReplenishmentLineBuffer_LTT."Replenishment from Location",
-                                                                                        TempReplenishmentLineBuffer_LTT."Line No.");
+                                                                                        TempReplenishmentLineBuffer_LTT."Line No.",
+                                                                                        ConsiderAvailability);
+
                             TempReplenishmentLineBuffer_LTT."Intentory Qty. Repl. Loc." := InventoryQtyReplFromLoc_L;
 
                             //Mengen in Odervorschlägen beachten !
@@ -479,6 +504,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     #region CalcValues
 
+    [Obsolete('replaced by GetInventoryQtyEx', '25.2')]
     procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
@@ -491,6 +517,37 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ValueEntry_LT.SetRange("Location Code", LocationCode_P);
         ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
         exit(ValueEntry_LT."Item Ledger Entry Quantity");
+    end;
+
+    procedure GetInventoryQtyEx(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Company: Text; ConsiderAvailability: Boolean): Decimal
+    var
+        ValueEntry: Record "Value Entry";
+        ItemVariant: Record "Item Variant";
+        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
+        IsHandled: Boolean;
+        Result: Decimal;
+    begin
+        IsHandled := false;
+        OnBeforeGetInventoryQtyEx(ItemNo, VariantCode, LocationCode, Company, ConsiderAvailability, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
+
+        if ConsiderAvailability then begin
+            ItemVariant.Get(ItemNo, VariantCode);   // must exist
+            exit(BETFNAvailabilityCalcMgt.GetVariantAvailability(ItemVariant, WorkDate(), LocationCode));
+        end else begin
+            ValueEntry.Reset();
+            ValueEntry.ChangeCompany(Company);
+            ValueEntry.SetCurrentKey("Item No.", "Location Code", "Item Ledger Entry Type", "Variant Code", "Posting Date");
+            ValueEntry.SetRange("Item No.", ItemNo);
+            ValueEntry.SetRange("Variant Code", VariantCode);
+            ValueEntry.SetRange("Location Code", LocationCode);
+
+            ValueEntry.CalcSums("Item Ledger Entry Quantity");
+
+            exit(ValueEntry."Item Ledger Entry Quantity");
+        end;
     end;
 
     procedure GetQtyTransferOrder(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
@@ -563,6 +620,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         exit(PurchLine_LT."Outstanding Quantity");
     end;
 
+    [Obsolete('replaced by GetInvQtyReplenishmentLocationEx', '25.2')]
     procedure GetInvQtyReplenishmentLocation(var InvQtyReplacmentLocBuffer_PT: Record "BET FN NOS Sales Ent To Rplnsh"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; EntryNo_P: Integer): Decimal
     begin
         InvQtyReplacmentLocBuffer_PT.Reset();
@@ -577,10 +635,31 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         InvQtyReplacmentLocBuffer_PT."Item No." := ItemNo_P;
         InvQtyReplacmentLocBuffer_PT."Variant Code" := VariantCode_P;
         InvQtyReplacmentLocBuffer_PT."Location Code" := LocationCode_P;
-        InvQtyReplacmentLocBuffer_PT.Quantity := GetInventoryQty(ItemNo_P, VariantCode_P, LocationCode_P, CompanyName());
+        InvQtyReplacmentLocBuffer_PT.Quantity := GetInventoryQtyEx(ItemNo_P, VariantCode_P, LocationCode_P, CompanyName(), false);
         InvQtyReplacmentLocBuffer_PT.Insert();
 
         exit(InvQtyReplacmentLocBuffer_PT.Quantity);
+    end;
+
+    procedure GetInvQtyReplenishmentLocationEx(var TempBETFNNOSSalesEntToRplnsh: Record "BET FN NOS Sales Ent To Rplnsh" temporary; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; EntryNo: Integer; ConsiderAvailability: Boolean): Decimal
+    begin
+        TempBETFNNOSSalesEntToRplnsh.Reset();
+        TempBETFNNOSSalesEntToRplnsh.SetRange("Item No.", ItemNo);
+        TempBETFNNOSSalesEntToRplnsh.SetRange("Variant Code", VariantCode);
+        TempBETFNNOSSalesEntToRplnsh.SetRange("Location Code", LocationCode);
+
+        if TempBETFNNOSSalesEntToRplnsh.FindFirst() then
+            exit(TempBETFNNOSSalesEntToRplnsh.Quantity);
+
+        TempBETFNNOSSalesEntToRplnsh.Init();
+        TempBETFNNOSSalesEntToRplnsh."Entry No." := EntryNo;
+        TempBETFNNOSSalesEntToRplnsh."Item No." := ItemNo;
+        TempBETFNNOSSalesEntToRplnsh."Variant Code" := VariantCode;
+        TempBETFNNOSSalesEntToRplnsh."Location Code" := LocationCode;
+        TempBETFNNOSSalesEntToRplnsh.Quantity := GetInventoryQtyEx(ItemNo, VariantCode, LocationCode, CompanyName(), ConsiderAvailability);
+        TempBETFNNOSSalesEntToRplnsh.Insert();
+
+        exit(TempBETFNNOSSalesEntToRplnsh.Quantity);
     end;
 
     procedure GetQtyInReplenishmentDocument(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]): Decimal
@@ -1553,5 +1632,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetInventoryQtyEx(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Company: Text; ConsiderAvailability: Boolean; var IsHandled: Boolean; var Result: Decimal)
+    begin
+    end;
     #endregion
 }
