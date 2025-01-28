@@ -744,6 +744,7 @@ page 5138671 "BET FN Model Card"
                     Image = ViewPage;
                     RunObject = page "Item Card";
                     RunPageLink = "No." = field("No.");
+                    ShortcutKey = 'Alt+Shift+I';
                 }
                 action("Show Picture")
                 {

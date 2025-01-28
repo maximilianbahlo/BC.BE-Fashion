@@ -266,7 +266,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         modify(ItemPicture)
         {
-            Visible = false; 
+            Visible = false;
         }
         addafter(ItemPicture)
         {
@@ -894,6 +894,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Image = Item;
                 RunObject = page "BET FN Model Card";
                 RunPageLink = "No." = field("No.");
+                ShortcutKey = 'Alt+Shift+M';
             }
         }
         addafter(Identifiers)
@@ -913,6 +914,12 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     RecordRef.GetTable(Rec);
                     BETFNValueAddedServMgt.EditValueAddedServices(RecordRef, true, true);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Model Card_Promoted"; "BET FN Model Card")
+            {
             }
         }
         addlast(Category_Process)
@@ -936,13 +943,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             {
             }
         }
-        addfirst(Category_Category4)
-        {
-            actionref("BET FN Model Card_Promoted"; "BET FN Model Card")
-            {
-            }
-        }
-
     }
 
     trigger OnOpenPage()
