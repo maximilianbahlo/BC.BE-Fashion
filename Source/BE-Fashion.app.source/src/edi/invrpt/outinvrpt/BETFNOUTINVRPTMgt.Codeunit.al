@@ -1026,6 +1026,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 BETFNEDIExportEntry.SetRange("EDI Partner Code", BETFNEDIPartner.Code);
                 BETFNEDIExportEntry.SetRange(EAN, BETFNEAN.Code);
                 BETFNEDIExportEntry.SetRange("Posting Date", WorkDate());
+                BETFNEDIExportEntry.SetRange("Location Code", BETFNOUTINVRPTCalcInv.LocationCode);
                 if BETFNEDIExportEntry.IsEmpty() then begin
                     BETFNEDIExportEntry."Entry No." := EntryNo;
                     BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
