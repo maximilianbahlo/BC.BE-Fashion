@@ -86,10 +86,13 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
     procedure CheckPhysInvtRecordLine(PhysInvtRecordLine: Record "Phys. Invt. Record Line")
     var
         ItemVariant: Record "Item Variant";
+        IsHandled: Boolean;
     begin
         // The inventory order does not have a release function, so there may be invalid values in the lines.
         // For this reason, everything that is relevant later in the posting must be checked here.
         // Some of the tests are also included in the posting, but that is too late for the user because the recording would then have to be deleted again
+        IsHandled := false;
+        OnBeforeCheckFNFields(ItemVariant, PhysInvtRecordLine, IsHandled);
         if PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default then begin
             PhysInvtRecordLine.TestField("Variant Code");
             PhysInvtRecordLine.TestField("BET FN Colour");
@@ -97,6 +100,11 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
             PhysInvtRecordLine.TestField("BET FN Size");
             ItemVariant.Get(PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code");
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckFNFields(ItemVariant: Record "Item Variant"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 

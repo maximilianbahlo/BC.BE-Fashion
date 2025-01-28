@@ -243,9 +243,13 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
             (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size")) or
             (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Colour")):
                 if (PhysInvtOrderLine."BET FN Size Run" <> '') and (PhysInvtOrderLine."BET FN Size" <> '') and (PhysInvtOrderLine."BET FN Colour" <> '') then begin
-                    GetItemVariant(ItemVariant, PhysInvtOrderLine."Item No.", PhysInvtOrderLine."BET FN Size Run", PhysInvtOrderLine."BET FN Size", PhysInvtOrderLine."BET FN Colour", true);
-                    if ItemVariant.Code <> PhysInvtOrderLine."Variant Code" then
-                        PhysInvtOrderLine.Validate("Variant Code", ItemVariant.Code);
+                    IsHandled := false;
+                    OnBeforeGetItemVariant(PhysInvtOrderLine, IsHandled);
+                    if not IsHandled then begin
+                        GetItemVariant(ItemVariant, PhysInvtOrderLine."Item No.", PhysInvtOrderLine."BET FN Size Run", PhysInvtOrderLine."BET FN Size", PhysInvtOrderLine."BET FN Colour", true);
+                        if ItemVariant.Code <> PhysInvtOrderLine."Variant Code" then
+                            PhysInvtOrderLine.Validate("Variant Code", ItemVariant.Code);
+                    end;
                 end
                 else
                     if PhysInvtOrderLine."Variant Code" <> '' then begin
@@ -281,6 +285,11 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyFashionAttributes(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetItemVariant(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
     begin
     end;
 }
