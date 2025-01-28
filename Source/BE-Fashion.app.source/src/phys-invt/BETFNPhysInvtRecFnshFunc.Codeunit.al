@@ -93,13 +93,14 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
         // Some of the tests are also included in the posting, but that is too late for the user because the recording would then have to be deleted again
         IsHandled := false;
         OnBeforeCheckFNFields(ItemVariant, PhysInvtRecordLine, IsHandled);
-        if PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default then begin
-            PhysInvtRecordLine.TestField("Variant Code");
-            PhysInvtRecordLine.TestField("BET FN Colour");
-            PhysInvtRecordLine.TestField("BET FN Size Run");
-            PhysInvtRecordLine.TestField("BET FN Size");
-            ItemVariant.Get(PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code");
-        end;
+        if not IsHandled then
+            if PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default then begin
+                PhysInvtRecordLine.TestField("Variant Code");
+                PhysInvtRecordLine.TestField("BET FN Colour");
+                PhysInvtRecordLine.TestField("BET FN Size Run");
+                PhysInvtRecordLine.TestField("BET FN Size");
+                ItemVariant.Get(PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code");
+            end;
     end;
 
     [IntegrationEvent(false, false)]
