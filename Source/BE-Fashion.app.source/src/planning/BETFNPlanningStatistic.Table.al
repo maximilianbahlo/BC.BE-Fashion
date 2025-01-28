@@ -2018,7 +2018,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2251; "Plan EK Limit 1"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Purch. Limit 1" where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Cost Am. Purch. 1" where("Planning Document No." = field("Planning Document No."),
                 "Index 1" = field("Index 1"),
                 "Index 2" = field("Index 2"),
                 "Index 3" = field("Index 3"),
@@ -2035,7 +2035,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2252; "Plan EK Limit 2"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Purch. Limit 2" where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Cost Am. Purch. 2" where("Planning Document No." = field("Planning Document No."),
                 "Index 1" = field("Index 1"),
                 "Index 2" = field("Index 2"),
                 "Index 3" = field("Index 3"),
@@ -2051,7 +2051,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2253; "Plan EK Limit 3"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Purch. Limit 3" where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Cost Am. Purch. 3" where("Planning Document No." = field("Planning Document No."),
                 "Index 1" = field("Index 1"),
                 "Index 2" = field("Index 2"),
                 "Index 3" = field("Index 3"),
@@ -2067,7 +2067,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2254; "Plan EK Limit 4"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Purch. Limit 4" where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Cost Am. Purch. 4" where("Planning Document No." = field("Planning Document No."),
                 "Index 1" = field("Index 1"),
                 "Index 2" = field("Index 2"),
                 "Index 3" = field("Index 3"),
@@ -2083,7 +2083,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2255; "Plan EK Limit 5"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Purch. Limit 5" where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Cost Am. Purch. 5" where("Planning Document No." = field("Planning Document No."),
                 "Index 1" = field("Index 1"),
                 "Index 2" = field("Index 2"),
                 "Index 3" = field("Index 3"),
@@ -2093,6 +2093,77 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Description = 'Planning Value Cube, BEDAV ASH 130123';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+        field(2256; "Plan Sales Limit 1"; Decimal)
+        {
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Am. Purch. 1" where("Planning Document No." = field("Planning Document No."),
+                "Index 1" = field("Index 1"),
+                "Index 2" = field("Index 2"),
+                "Index 3" = field("Index 3"),
+                "Index 4" = field("Index 4"),
+                "Index 5" = field("Index 5"),
+                "Index 6" = field("Index 6"),
+                Date = field(DateFilter),
+                Fixed = field(Fixed)));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(2257; "Plan Sales Limit 2"; Decimal)
+        {
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Am. Purch. 2" where("Planning Document No." = field("Planning Document No."),
+                "Index 1" = field("Index 1"),
+                "Index 2" = field("Index 2"),
+                "Index 3" = field("Index 3"),
+                "Index 4" = field("Index 4"),
+                "Index 5" = field("Index 5"),
+                "Index 6" = field("Index 6"),
+                Date = field(DateFilter),
+                Fixed = field(Fixed)));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(2258; "Plan Sales Limit 3"; Decimal)
+        {
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Am. Purch. 3" where("Planning Document No." = field("Planning Document No."),
+                "Index 1" = field("Index 1"),
+                "Index 2" = field("Index 2"),
+                "Index 3" = field("Index 3"),
+                "Index 4" = field("Index 4"),
+                "Index 5" = field("Index 5"),
+                "Index 6" = field("Index 6"),
+                Date = field(DateFilter),
+                Fixed = field(Fixed)));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(2259; "Plan Sales Limit 4"; Decimal)
+        {
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Am. Purch. 4" where("Planning Document No." = field("Planning Document No."),
+                "Index 1" = field("Index 1"),
+                "Index 2" = field("Index 2"),
+                "Index 3" = field("Index 3"),
+                "Index 4" = field("Index 4"),
+                "Index 5" = field("Index 5"),
+                "Index 6" = field("Index 6"),
+                Date = field(DateFilter),
+                Fixed = field(Fixed)));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(2260; "Plan Sales Limit 5"; Decimal)
+        {
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Am. Purch. 5" where("Planning Document No." = field("Planning Document No."),
+                "Index 1" = field("Index 1"),
+                "Index 2" = field("Index 2"),
+                "Index 3" = field("Index 3"),
+                "Index 4" = field("Index 4"),
+                "Index 5" = field("Index 5"),
+                "Index 6" = field("Index 6"),
+                Date = field(DateFilter),
+                Fixed = field(Fixed)));
             Editable = false;
             FieldClass = FlowField;
         }

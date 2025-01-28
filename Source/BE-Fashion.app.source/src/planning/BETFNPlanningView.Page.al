@@ -656,6 +656,152 @@ page 5138653 "BET FN Planning View"
                         UpdateLineColour();
                     end;
                 }
+
+                field("Plan Limit 1 %"; Rec."Plan Limit 1 %")
+                {
+                    ToolTip = 'Plan Limit 1 %';
+                    DecimalPlaces = 0 : 2;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Cost Am. Purch. 1"; Rec."Plan Cost Am. Purch. 1")
+                {
+                    ToolTip = 'Plan Cost Amount Purchase 1';
+                    DecimalPlaces = 0;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Limit 2 %"; Rec."Plan Limit 2 %")
+                {
+                    ToolTip = 'Plan Limit 2 %';
+                    DecimalPlaces = 0 : 2;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Cost Am. Purch. 2"; Rec."Plan Cost Am. Purch. 2")
+                {
+                    ToolTip = 'Plan Cost Amount Purchase 2';
+                    DecimalPlaces = 0;
+                    Editable = false;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Limit 3 %"; Rec."Plan Limit 3 %")
+                {
+                    ToolTip = 'Plan Limit 3 %';
+                    DecimalPlaces = 0 : 2;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Cost Am. Purch. 3"; Rec."Plan Cost Am. Purch. 3")
+                {
+                    ToolTip = 'Plan Cost Amount Purchase 3';
+                    DecimalPlaces = 0;
+                    Editable = false;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Limit 4 %"; Rec."Plan Limit 4 %")
+                {
+                    ToolTip = 'Plan Limit 4 %';
+                    DecimalPlaces = 0 : 2;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Cost Am. Purch. 4"; Rec."Plan Cost Am. Purch. 4")
+                {
+                    ToolTip = 'Plan Cost Amount Purchase 4';
+                    DecimalPlaces = 0;
+                    Editable = false;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Limit 5 %"; Rec."Plan Limit 5 %")
+                {
+                    ToolTip = 'Plan Limit 5 %';
+                    DecimalPlaces = 0 : 2;
+                    Editable = Editable_G;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
+                field("Plan Cost Am. Purch. 5"; Rec."Plan Cost Am. Purch. 5")
+                {
+                    ToolTip = 'Plan Cost Amount Purchase 5';
+                    DecimalPlaces = 0;
+                    Editable = false;
+                    StyleExpr = LineChangedStyle_G;
+                    Visible = Visible085_G;
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                        UpdateLineColour();
+                    end;
+                }
+
                 field("Ref. Cost Avg. Inv."; Rec."Ref. Cost Avg. Inv.")
                 {
                     CaptionClass = CaptionArray_G[27];
@@ -1273,6 +1419,7 @@ page 5138653 "BET FN Planning View"
         Visible082_G: Boolean;
         Visible083_G: Boolean;
         Visible084_G: Boolean;
+        Visible085_G: Boolean;
         QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
         DescrOptions_G: array[6] of Option "Code",Description,Both;
         DistributionType_G: Option RefValues,PlanValues,DistributionTemplate;
@@ -1418,6 +1565,8 @@ page 5138653 "BET FN Planning View"
             Visible082_G := LayoutTemplate_LT."Plan Sal. Am. Difference %";
             Visible083_G := LayoutTemplate_LT."Ref. Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
             Visible084_G := LayoutTemplate_LT."Plan Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
+
+            Visible085_G := LayoutTemplate_LT."Plan Cost Am. Purch. 1-5";
         end;
 
         //### Layout auf Summen-Subpage übertragen:

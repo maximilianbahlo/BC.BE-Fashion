@@ -54,10 +54,10 @@ codeunit 5079353 "BET FN Init Planning Setup"
         // Limitplanung auf Ebene Marke + HWG (mit Zuordnungstabelle):
         PlanningType_LT.Init();
         PlanningType_LT.Code := 'LIMIT';
-        PlanningType_LT.Description := 'Limitplanung (Marke+HWG)';
+        PlanningType_LT.Description := 'Limitplanung (ABTEILUNG+HWG)';
         PlanningType_LT."Write Planning Entries" := true;
         PlanningType_LT."Layout Template" := 'LIMIT';
-        PlanningType_LT.Level1 := 'MARKE';
+        PlanningType_LT.Level1 := 'ABTEILUNG';
         PlanningType_LT.Level2 := 'HWG';
         PlanningType_LT."Use Date Level" := true;
         PlanningType_LT."Check Dim. Assign. Table" := true;

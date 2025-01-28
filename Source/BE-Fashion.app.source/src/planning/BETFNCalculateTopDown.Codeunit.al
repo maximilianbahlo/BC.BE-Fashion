@@ -363,6 +363,15 @@ codeunit 5138639 "BET FN Calculate Top Down"
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Vgl. EK WE (Limit)"));
         FR_G.CalcField();
         Sum_Array_R[13] := FR_G.Value();
+
+        // TODO: Felder fehlen noch
+        //FR_G := RR_G.FIELD(PlanStat_LT.FIELDNO("Ref. Sales Order Amount"));
+        //FR_G.CALCFIELD;
+        //Sum_Array_R[14] := FR_G.VALUE;
+
+        //FR_G := RR_G.FIELD(PlanStat_LT.FIELDNO("Ref. Sales Order Qty."));
+        //FR_G.CALCFIELD;
+        //Sum_Array_R[15] := FR_G.VALUE;
     end;
 
     /// <summary>
@@ -652,9 +661,16 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
 
             //### "Plan VK WE (Limit)"
-            if Sum_Array_P[7] = 0 then
-                PlanCube_RT."Plan Sales Am. Purchase" := PlanViewSum_LT."Plan Sales Am. Purchase" / lines_P
-            else begin
+            if Sum_Array_P[7] = 0 then begin
+                PlanCube_RT."Plan Sales Am. Purchase" := PlanViewSum_LT."Plan Sales Am. Purchase" / lines_P;
+
+                //### VK-Limite 1-5:
+                PlanCube_RT."Plan Sales Am. Purch. 1" := PlanViewSum_LT."Plan Sales Am. Purch. 1" / lines_P;
+                PlanCube_RT."Plan Sales Am. Purch. 2" := PlanViewSum_LT."Plan Sales Am. Purch. 2" / lines_P;
+                PlanCube_RT."Plan Sales Am. Purch. 3" := PlanViewSum_LT."Plan Sales Am. Purch. 3" / lines_P;
+                PlanCube_RT."Plan Sales Am. Purch. 4" := PlanViewSum_LT."Plan Sales Am. Purch. 4" / lines_P;
+                PlanCube_RT."Plan Sales Am. Purch. 5" := PlanViewSum_LT."Plan Sales Am. Purch. 5" / lines_P;
+            end else begin
                 //PlanCube_RT."Plan VK WE (Limit)" := RefCube_RT."Vgl. VK WE (Limit)" / Sum_Array_P[7]
                 //                                      * PlanViewSum_LT."Plan VK WE (Limit)";
                 if PlanViewSum_LT."Plan Sales Am. Purchase" = 0 then
@@ -662,6 +678,37 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purchase";
                 PlanCube_RT."Plan Sales Am. Purchase" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
+
+                //### VK-Limite 1-5:
+                if PlanViewSum_LT."Plan Sales Am. Purch. 1" = 0 then
+                    DefaultValue_L := BaseValue_G / NoOfLines_G
+                else
+                    DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purch. 1";
+                PlanCube_RT."Plan Sales Am. Purch. 1" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
+
+                if PlanViewSum_LT."Plan Sales Am. Purch. 2" = 0 then
+                    DefaultValue_L := BaseValue_G / NoOfLines_G
+                else
+                    DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purch. 2";
+                PlanCube_RT."Plan Sales Am. Purch. 2" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
+
+                if PlanViewSum_LT."Plan Sales Am. Purch. 3" = 0 then
+                    DefaultValue_L := BaseValue_G / NoOfLines_G
+                else
+                    DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purch. 3";
+                PlanCube_RT."Plan Sales Am. Purch. 3" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
+
+                if PlanViewSum_LT."Plan Sales Am. Purch. 4" = 0 then
+                    DefaultValue_L := BaseValue_G / NoOfLines_G
+                else
+                    DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purch. 4";
+                PlanCube_RT."Plan Sales Am. Purch. 4" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
+
+                if PlanViewSum_LT."Plan Sales Am. Purch. 5" = 0 then
+                    DefaultValue_L := BaseValue_G / NoOfLines_G
+                else
+                    DefaultValue_L := PlanViewSum_LT."Plan Sales Am. Purch. 5";
+                PlanCube_RT."Plan Sales Am. Purch. 5" := RefCube_RT."Ref. Sales Am. Purchase" / Sum_Array_P[7] * DefaultValue_L;
             end;
 
 
@@ -705,51 +752,48 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 PlanCube_RT."Plan Cost Am. Purchase" := PlanViewSum_LT."Plan Cost Am. Purchase" / lines_P;
 
                 //### EK-Limite 1-5:
-                PlanCube_RT."Plan Purch. Limit 1" := PlanViewSum_LT."Plan Purch. Limit 1" / lines_P;
-                PlanCube_RT."Plan Purch. Limit 2" := PlanViewSum_LT."Plan Purch. Limit 2" / lines_P;
-                PlanCube_RT."Plan Purch. Limit 3" := PlanViewSum_LT."Plan Purch. Limit 3" / lines_P;
-                PlanCube_RT."Plan Purch. Limit 4" := PlanViewSum_LT."Plan Purch. Limit 4" / lines_P;
-                PlanCube_RT."Plan Purch. Limit 5" := PlanViewSum_LT."Plan Purch. Limit 5" / lines_P;
+                PlanCube_RT."Plan Cost Am. Purch. 1" := PlanViewSum_LT."Plan Cost Am. Purch. 1" / lines_P;
+                PlanCube_RT."Plan Cost Am. Purch. 2" := PlanViewSum_LT."Plan Cost Am. Purch. 2" / lines_P;
+                PlanCube_RT."Plan Cost Am. Purch. 3" := PlanViewSum_LT."Plan Cost Am. Purch. 3" / lines_P;
+                PlanCube_RT."Plan Cost Am. Purch. 4" := PlanViewSum_LT."Plan Cost Am. Purch. 4" / lines_P;
+                PlanCube_RT."Plan Cost Am. Purch. 5" := PlanViewSum_LT."Plan Cost Am. Purch. 5" / lines_P;
             end else begin
-                //PlanCube_RT."Plan EK WE (Limit)" := RefCube_RT."Vgl. EK WE (Limit)" / Sum_Array_P[13]
-                //                                      * PlanViewSum_LT."Plan EK WE (Limit)";
                 if PlanViewSum_LT."Plan Cost Am. Purchase" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
                     DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purchase";
                 PlanCube_RT."Plan Cost Am. Purchase" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
 
-
                 //### EK-Limite 1-5:
-                if PlanViewSum_LT."Plan Purch. Limit 1" = 0 then
+                if PlanViewSum_LT."Plan Cost Am. Purch. 1" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
-                    DefaultValue_L := PlanViewSum_LT."Plan Purch. Limit 1";
-                PlanCube_RT."Plan Purch. Limit 1" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
+                    DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purch. 1";
+                PlanCube_RT."Plan Cost Am. Purch. 1" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
 
-                if PlanViewSum_LT."Plan Purch. Limit 2" = 0 then
+                if PlanViewSum_LT."Plan Cost Am. Purch. 2" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
-                    DefaultValue_L := PlanViewSum_LT."Plan Purch. Limit 2";
-                PlanCube_RT."Plan Purch. Limit 2" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
+                    DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purch. 2";
+                PlanCube_RT."Plan Cost Am. Purch. 2" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
 
-                if PlanViewSum_LT."Plan Purch. Limit 3" = 0 then
+                if PlanViewSum_LT."Plan Cost Am. Purch. 3" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
-                    DefaultValue_L := PlanViewSum_LT."Plan Purch. Limit 3";
-                PlanCube_RT."Plan Purch. Limit 3" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
+                    DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purch. 3";
+                PlanCube_RT."Plan Cost Am. Purch. 3" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
 
-                if PlanViewSum_LT."Plan Purch. Limit 4" = 0 then
+                if PlanViewSum_LT."Plan Cost Am. Purch. 4" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
-                    DefaultValue_L := PlanViewSum_LT."Plan Purch. Limit 4";
-                PlanCube_RT."Plan Purch. Limit 4" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
+                    DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purch. 4";
+                PlanCube_RT."Plan Cost Am. Purch. 4" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
 
-                if PlanViewSum_LT."Plan Purch. Limit 5" = 0 then
+                if PlanViewSum_LT."Plan Cost Am. Purch. 5" = 0 then
                     DefaultValue_L := BaseValue_G / NoOfLines_G
                 else
-                    DefaultValue_L := PlanViewSum_LT."Plan Purch. Limit 5";
-                PlanCube_RT."Plan Purch. Limit 5" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
+                    DefaultValue_L := PlanViewSum_LT."Plan Cost Am. Purch. 5";
+                PlanCube_RT."Plan Cost Am. Purch. 5" := RefCube_RT."Ref. Cost Val. Purchase" / Sum_Array_P[13] * DefaultValue_L;
             end;
             PlanCube_RT."Plan Sales Closing Inv." := PlanCube_RT."Plan Sales Am. Purchase" -
                                                      PlanCube_RT."Plan Sales Amount" -
@@ -878,6 +922,35 @@ codeunit 5138639 "BET FN Calculate Top Down"
         FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan EK Limit 5"));
         FR_G.CalcField();
         Sum_Array_R[25] := FR_G.Value();
+
+        //### Einzellimite VK:
+        FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Limit 1"));
+        FR_G.CalcField();
+        Sum_Array_R[26] := FR_G.Value();
+
+        FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Limit 2"));
+        FR_G.CalcField();
+        Sum_Array_R[27] := FR_G.Value();
+
+        FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Limit 3"));
+        FR_G.CalcField();
+        Sum_Array_R[28] := FR_G.Value();
+
+        FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Limit 4"));
+        FR_G.CalcField();
+        Sum_Array_R[29] := FR_G.Value();
+
+        FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Limit 5"));
+        FR_G.CalcField();
+        Sum_Array_R[30] := FR_G.Value();
+
+        //FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Order Amount"));
+        //FR_G.CalcField;
+        //Sum_Array_R[14] := FR_G.Value();
+
+        //FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan Sales Order Qty."));
+        //FR_G.CalcField;
+        //Sum_Array_R[15] := FR_G.Value();
     end;
 
     /// <summary>
@@ -1070,29 +1143,29 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
 
         //### EK WE Limit 1:
-        SumArrayDistr_R[21] := PlanView_PT."Plan Purch. Limit 1" - SumArrayFixed_P[21];
+        SumArrayDistr_R[21] := PlanView_PT."Plan Cost Am. Purch. 1" - SumArrayFixed_P[21];
         if SumArrayDistr_R[21] < 0 then
-            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 1"));
+            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Cost Am. Purch. 1"));
 
         //### EK WE Limit 2:
-        SumArrayDistr_R[22] := PlanView_PT."Plan Purch. Limit 2" - SumArrayFixed_P[22];
+        SumArrayDistr_R[22] := PlanView_PT."Plan Cost Am. Purch. 2" - SumArrayFixed_P[22];
         if SumArrayDistr_R[22] < 0 then
-            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 2"));
+            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Cost Am. Purch. 2"));
 
         //### EK WE Limit 3:
-        SumArrayDistr_R[23] := PlanView_PT."Plan Purch. Limit 3" - SumArrayFixed_P[23];
+        SumArrayDistr_R[23] := PlanView_PT."Plan Cost Am. Purch. 3" - SumArrayFixed_P[23];
         if SumArrayDistr_R[23] < 0 then
-            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 3"));
+            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Cost Am. Purch. 3"));
 
         //### EK WE Limit 4:
-        SumArrayDistr_R[24] := PlanView_PT."Plan Purch. Limit 4" - SumArrayFixed_P[24];
+        SumArrayDistr_R[24] := PlanView_PT."Plan Cost Am. Purch. 4" - SumArrayFixed_P[24];
         if SumArrayDistr_R[24] < 0 then
-            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 4"));
+            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Cost Am. Purch. 4"));
 
         //### EK WE Limit 5:
-        SumArrayDistr_R[25] := PlanView_PT."Plan Purch. Limit 5" - SumArrayFixed_P[25];
+        SumArrayDistr_R[25] := PlanView_PT."Plan Cost Am. Purch. 5" - SumArrayFixed_P[25];
         if SumArrayDistr_R[25] < 0 then
-            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 5"));
+            Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Cost Am. Purch. 5"));
     end;
 
     /// <summary>
@@ -1284,33 +1357,79 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         //### EK-Limit 1:
         if Sum_Array_P[21] = 0 then
-            PlanCube_RT."Plan Purch. Limit 1" := PlanViewSum_LT."Plan Purch. Limit 1" / lines_P
+            PlanCube_RT."Plan Cost Am. Purch. 1" := PlanViewSum_LT."Plan Cost Am. Purch. 1" / lines_P
         else
-            PlanCube_RT."Plan Purch. Limit 1" := PlanCube_RT."Plan Purch. Limit 1" / Sum_Array_P[21] * PlanViewSum_LT."Plan Purch. Limit 1";
+            PlanCube_RT."Plan Cost Am. Purch. 1" := PlanCube_RT."Plan Cost Am. Purch. 1" / Sum_Array_P[21] * PlanViewSum_LT."Plan Cost Am. Purch. 1";
 
         //### EK-Limit 2:
         if Sum_Array_P[22] = 0 then
-            PlanCube_RT."Plan Purch. Limit 2" := PlanViewSum_LT."Plan Purch. Limit 2" / lines_P
+            PlanCube_RT."Plan Cost Am. Purch. 2" := PlanViewSum_LT."Plan Cost Am. Purch. 2" / lines_P
         else
-            PlanCube_RT."Plan Purch. Limit 2" := PlanCube_RT."Plan Purch. Limit 2" / Sum_Array_P[22] * PlanViewSum_LT."Plan Purch. Limit 2";
+            PlanCube_RT."Plan Cost Am. Purch. 2" := PlanCube_RT."Plan Cost Am. Purch. 2" / Sum_Array_P[22] * PlanViewSum_LT."Plan Cost Am. Purch. 2";
 
         //### EK-Limit 3:
         if Sum_Array_P[23] = 0 then
-            PlanCube_RT."Plan Purch. Limit 3" := PlanViewSum_LT."Plan Purch. Limit 3" / lines_P
+            PlanCube_RT."Plan Cost Am. Purch. 3" := PlanViewSum_LT."Plan Cost Am. Purch. 3" / lines_P
         else
-            PlanCube_RT."Plan Purch. Limit 3" := PlanCube_RT."Plan Purch. Limit 3" / Sum_Array_P[23] * PlanViewSum_LT."Plan Purch. Limit 3";
+            PlanCube_RT."Plan Cost Am. Purch. 3" := PlanCube_RT."Plan Cost Am. Purch. 3" / Sum_Array_P[23] * PlanViewSum_LT."Plan Cost Am. Purch. 3";
 
         //### EK-Limit 4:
         if Sum_Array_P[24] = 0 then
-            PlanCube_RT."Plan Purch. Limit 4" := PlanViewSum_LT."Plan Purch. Limit 4" / lines_P
+            PlanCube_RT."Plan Cost Am. Purch. 4" := PlanViewSum_LT."Plan Cost Am. Purch. 4" / lines_P
         else
-            PlanCube_RT."Plan Purch. Limit 4" := PlanCube_RT."Plan Purch. Limit 4" / Sum_Array_P[24] * PlanViewSum_LT."Plan Purch. Limit 4";
+            PlanCube_RT."Plan Cost Am. Purch. 4" := PlanCube_RT."Plan Cost Am. Purch. 4" / Sum_Array_P[24] * PlanViewSum_LT."Plan Cost Am. Purch. 4";
 
         //### EK-Limit 5:
         if Sum_Array_P[25] = 0 then
-            PlanCube_RT."Plan Purch. Limit 5" := PlanViewSum_LT."Plan Purch. Limit 5" / lines_P
+            PlanCube_RT."Plan Cost Am. Purch. 5" := PlanViewSum_LT."Plan Cost Am. Purch. 5" / lines_P
         else
-            PlanCube_RT."Plan Purch. Limit 5" := PlanCube_RT."Plan Purch. Limit 5" / Sum_Array_P[25] * PlanViewSum_LT."Plan Purch. Limit 5";
+            PlanCube_RT."Plan Cost Am. Purch. 5" := PlanCube_RT."Plan Cost Am. Purch. 5" / Sum_Array_P[25] * PlanViewSum_LT."Plan Cost Am. Purch. 5";
+
+
+        //### VK-Limite 1-5:
+
+        //### VK-Limit 1:
+        if Sum_Array_P[26] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 1" := PlanViewSum_LT."Plan Sales Am. Purch. 1" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 1" := PlanCube_RT."Plan Sales Am. Purch. 1" / Sum_Array_P[26] * PlanViewSum_LT."Plan Sales Am. Purch. 1";
+
+        //### VK-Limit 2:
+        if Sum_Array_P[27] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 2" := PlanViewSum_LT."Plan Sales Am. Purch. 2" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 2" := PlanCube_RT."Plan Sales Am. Purch. 2" / Sum_Array_P[27] * PlanViewSum_LT."Plan Sales Am. Purch. 2";
+
+        //### VK-Limit 3:
+        if Sum_Array_P[28] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 3" := PlanViewSum_LT."Plan Sales Am. Purch. 3" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 3" := PlanCube_RT."Plan Sales Am. Purch. 3" / Sum_Array_P[28] * PlanViewSum_LT."Plan Sales Am. Purch. 3";
+
+        //### VK-Limit 4:
+        if Sum_Array_P[29] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 4" := PlanViewSum_LT."Plan Sales Am. Purch. 4" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 4" := PlanCube_RT."Plan Sales Am. Purch. 4" / Sum_Array_P[29] * PlanViewSum_LT."Plan Sales Am. Purch. 4";
+
+        //### VK-Limit 5:
+        if Sum_Array_P[30] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 5" := PlanViewSum_LT."Plan Sales Am. Purch. 5" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 5" := PlanCube_RT."Plan Sales Am. Purch. 5" / Sum_Array_P[30] * PlanViewSum_LT."Plan Sales Am. Purch. 5";
+
+        //### "Plan VK Auftragseingang"
+        if Sum_Array_P[14] = 0 then
+            PlanCube_RT."Plan Sales Order Amount" := PlanViewSum_LT."Plan Sales Order Amount" / lines_P
+        else
+            PlanCube_RT."Plan Sales Order Amount" := PlanCube_RT."Plan Sales Order Amount" / Sum_Array_P[14] * PlanViewSum_LT."Plan Sales Order Amount";
+
+        //### "Plan Menge Auftragseingang"
+        if Sum_Array_P[15] = 0 then
+            PlanCube_RT."Plan Sales Order Qty." := PlanViewSum_LT."Plan Sales Order Qty." / lines_P
+        else
+            PlanCube_RT."Plan Sales Order Qty." := PlanCube_RT."Plan Sales Order Qty." / Sum_Array_P[15] * PlanViewSum_LT."Plan Sales Order Qty.";
+
 
         PlanCube_RT."Time-Stamp" := datetime_P;
         PlanCube_RT.Modify();
@@ -1491,34 +1610,78 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         //### EK-Limit 1:
         if SumArrayDelta_P[21] <> 0 then
-            PlanCube_RT."Plan Purch. Limit 1" := PlanCube_RT."Plan Purch. Limit 1" / SumArrayDelta_P[21] * SumArrayDistr_P[21]
+            PlanCube_RT."Plan Cost Am. Purch. 1" := PlanCube_RT."Plan Cost Am. Purch. 1" / SumArrayDelta_P[21] * SumArrayDistr_P[21]
         else
-            PlanCube_RT."Plan Purch. Limit 1" := 0;
+            PlanCube_RT."Plan Cost Am. Purch. 1" := 0;
 
         //### EK-Limit 2:
         if SumArrayDelta_P[22] <> 0 then
-            PlanCube_RT."Plan Purch. Limit 2" := PlanCube_RT."Plan Purch. Limit 2" / SumArrayDelta_P[22] * SumArrayDistr_P[22]
+            PlanCube_RT."Plan Cost Am. Purch. 2" := PlanCube_RT."Plan Cost Am. Purch. 2" / SumArrayDelta_P[22] * SumArrayDistr_P[22]
         else
-            PlanCube_RT."Plan Purch. Limit 2" := 0;
+            PlanCube_RT."Plan Cost Am. Purch. 2" := 0;
 
         //### EK-Limit 3:
         if SumArrayDelta_P[23] <> 0 then
-            PlanCube_RT."Plan Purch. Limit 3" := PlanCube_RT."Plan Purch. Limit 3" / SumArrayDelta_P[23] * SumArrayDistr_P[23]
+            PlanCube_RT."Plan Cost Am. Purch. 3" := PlanCube_RT."Plan Cost Am. Purch. 3" / SumArrayDelta_P[23] * SumArrayDistr_P[23]
         else
-            PlanCube_RT."Plan Purch. Limit 3" := 0;
+            PlanCube_RT."Plan Cost Am. Purch. 3" := 0;
 
         //### EK-Limit 4:
         if SumArrayDelta_P[24] <> 0 then
-            PlanCube_RT."Plan Purch. Limit 4" := PlanCube_RT."Plan Purch. Limit 4" / SumArrayDelta_P[24] * SumArrayDistr_P[24]
+            PlanCube_RT."Plan Cost Am. Purch. 4" := PlanCube_RT."Plan Cost Am. Purch. 4" / SumArrayDelta_P[24] * SumArrayDistr_P[24]
         else
-            PlanCube_RT."Plan Purch. Limit 4" := 0;
+            PlanCube_RT."Plan Cost Am. Purch. 4" := 0;
 
         //### EK-Limit 5:
         if SumArrayDelta_P[25] <> 0 then
-            PlanCube_RT."Plan Purch. Limit 5" := PlanCube_RT."Plan Purch. Limit 5" / SumArrayDelta_P[25] * SumArrayDistr_P[25]
+            PlanCube_RT."Plan Cost Am. Purch. 5" := PlanCube_RT."Plan Cost Am. Purch. 5" / SumArrayDelta_P[25] * SumArrayDistr_P[25]
         else
-            PlanCube_RT."Plan Purch. Limit 5" := 0;
+            PlanCube_RT."Plan Cost Am. Purch. 5" := 0;
 
+        //### VK-Limite 1-5:
+
+        //### VK-Limit 1:
+        if SumArrayDelta_P[26] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 1" := PlanViewSum_LT."Plan Sales Am. Purch. 1" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 1" := PlanCube_RT."Plan Sales Am. Purch. 1" / SumArrayDelta_P[26] * SumArrayDistr_P[26];
+
+        //### VK-Limit 2:
+        if SumArrayDelta_P[27] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 2" := PlanViewSum_LT."Plan Sales Am. Purch. 2" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 2" := PlanCube_RT."Plan Sales Am. Purch. 2" / SumArrayDelta_P[27] * SumArrayDistr_P[27];
+
+        //### VK-Limit 3:
+        if SumArrayDelta_P[28] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 3" := PlanViewSum_LT."Plan Sales Am. Purch. 3" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 3" := PlanCube_RT."Plan Sales Am. Purch. 3" / SumArrayDelta_P[28] * SumArrayDistr_P[28];
+
+        //### VK-Limit 4:
+        if SumArrayDelta_P[29] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 4" := PlanViewSum_LT."Plan Sales Am. Purch. 4" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 4" := PlanCube_RT."Plan Sales Am. Purch. 4" / SumArrayDelta_P[29] * SumArrayDistr_P[29];
+
+        //### VK-Limit 5:
+        if SumArrayDelta_P[30] = 0 then
+            PlanCube_RT."Plan Sales Am. Purch. 5" := PlanViewSum_LT."Plan Sales Am. Purch. 5" / lines_P
+        else
+            PlanCube_RT."Plan Sales Am. Purch. 5" := PlanCube_RT."Plan Sales Am. Purch. 5" / SumArrayDelta_P[30] * SumArrayDistr_P[30];
+
+        //### beterna ASH 190514...
+        //### "Plan VK Auftragseingang"
+        if SumArrayDelta_P[14] = 0 then
+            PlanCube_RT."Plan Sales Order Amount" := PlanViewSum_LT."Plan Sales Order Amount" / lines_P
+        else
+            PlanCube_RT."Plan Sales Order Amount" := PlanCube_RT."Plan Sales Order Amount" / SumArrayDelta_P[14] * SumArrayDistr_P[14];
+
+        //### "Plan Menge Auftragseingang"
+        if SumArrayDelta_P[15] = 0 then
+            PlanCube_RT."Plan Sales Order Qty." := PlanViewSum_LT."Plan Sales Order Qty." / lines_P
+        else
+            PlanCube_RT."Plan Sales Order Qty." := PlanCube_RT."Plan Sales Order Qty." / SumArrayDelta_P[15] * SumArrayDistr_P[15];
 
         PlanCube_RT."Time-Stamp" := datetime_P;
         PlanCube_RT.Modify();

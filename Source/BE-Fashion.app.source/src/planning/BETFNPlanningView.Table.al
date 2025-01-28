@@ -674,53 +674,53 @@ table 5138649 "BET FN Planning View"
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 1';
             Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 1.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Purch. Limit 1"), FieldNo("Plan Purch. Limit 1"), xRec);
-            end;
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 2';
             Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 2.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Purch. Limit 2"), FieldNo("Plan Purch. Limit 2"), xRec);
-            end;
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 3';
             Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 3.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Purch. Limit 3"), FieldNo("Plan Purch. Limit 3"), xRec);
-            end;
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 4';
             Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 4.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Purch. Limit 4"), FieldNo("Plan Purch. Limit 4"), xRec);
-            end;
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 5';
             Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 5.';
-            trigger OnValidate()
-            begin
-                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Purch. Limit 5"), FieldNo("Plan Purch. Limit 5"), xRec);
-            end;
         }
         field(2520; "Plan Calc. Sales %"; Decimal)
         {

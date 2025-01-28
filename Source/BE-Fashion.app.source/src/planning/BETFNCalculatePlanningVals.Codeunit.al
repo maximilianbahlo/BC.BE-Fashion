@@ -258,7 +258,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
         // Teil-Limite (NOS/Reserve/etc.) :
         CalcSingleLimitValues(BETFNPlanningView);
-
     end;
 
     /// <summary>
@@ -294,12 +293,30 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         BETFNPlanningView."Plan Sales Am. Purch. 4" := BETFNPlanningView."Plan Sales Am. Purchase" * BETFNPlanningView."Plan Limit 4 %" / 100;
         BETFNPlanningView."Plan Sales Am. Purch. 5" := BETFNPlanningView."Plan Sales Am. Purchase" * BETFNPlanningView."Plan Limit 5 %" / 100;
 
-        BETFNPlanningView."Plan Purch. Limit 1" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 1 %" / 100;
-        BETFNPlanningView."Plan Purch. Limit 2" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 2 %" / 100;
-        BETFNPlanningView."Plan Purch. Limit 3" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 3 %" / 100;
-        BETFNPlanningView."Plan Purch. Limit 4" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 4 %" / 100;
-        BETFNPlanningView."Plan Purch. Limit 5" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 5 %" / 100;
+        BETFNPlanningView."Plan Cost Am. Purch. 1" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 1 %" / 100;
+        BETFNPlanningView."Plan Cost Am. Purch. 2" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 2 %" / 100;
+        BETFNPlanningView."Plan Cost Am. Purch. 3" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 3 %" / 100;
+        BETFNPlanningView."Plan Cost Am. Purch. 4" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 4 %" / 100;
+        BETFNPlanningView."Plan Cost Am. Purch. 5" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 5 %" / 100;
     end;
+
+    internal procedure GetLimitPercentageFromPurchValue(var BETFNPlanningView: Record "BET FN Planning View")
+    begin
+        if BETFNPlanningView."Plan Cost Am. Purchase" <> 0 then begin
+            BETFNPlanningView."Plan Limit 1 %" := BETFNPlanningView."Plan Cost Am. Purch. 1" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
+            BETFNPlanningView."Plan Limit 2 %" := BETFNPlanningView."Plan Cost Am. Purch. 2" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
+            BETFNPlanningView."Plan Limit 3 %" := BETFNPlanningView."Plan Cost Am. Purch. 3" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
+            BETFNPlanningView."Plan Limit 4 %" := BETFNPlanningView."Plan Cost Am. Purch. 4" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
+            BETFNPlanningView."Plan Limit 5 %" := BETFNPlanningView."Plan Cost Am. Purch. 5" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
+        end else begin
+            BETFNPlanningView."Plan Limit 1 %" := 0;
+            BETFNPlanningView."Plan Limit 2 %" := 0;
+            BETFNPlanningView."Plan Limit 3 %" := 0;
+            BETFNPlanningView."Plan Limit 4 %" := 0;
+            BETFNPlanningView."Plan Limit 5 %" := 0;
+        end;
+    end;
+
 
     /// <summary>
     /// StartCalculationSalesPlan.
@@ -414,7 +431,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
         if BETFNPlanningType.Get(BETFNPlanningDocument."Planning Type") and
             (BETFNPlanningType."Planning Process Type" = BETFNPlanningType."Planning Process Type"::SalesPlan) then begin
-            
+
             BETFNPlanningValueCube.CalcSums("Plan Sales Amount");
 
             //### optional gleich ins Rec zurückschreiben:

@@ -725,27 +725,37 @@ page 5138669 "BET FN Planning View OTB"
                 field("Plan Purch. Limit 1"; Rec."Plan Purch. Limit 1")
                 {
                     DecimalPlaces = 0 : 0;
-                    Visible = Visible242_G;
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
                 field("Plan Purch. Limit 2"; Rec."Plan Purch. Limit 2")
                 {
                     DecimalPlaces = 0 : 0;
-                    Visible = Visible242_G;
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
                 field("Plan Purch. Limit 3"; Rec."Plan Purch. Limit 3")
                 {
                     DecimalPlaces = 0 : 0;
-                    Visible = Visible242_G;
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
                 field("Plan Purch. Limit 4"; Rec."Plan Purch. Limit 4")
                 {
                     DecimalPlaces = 0 : 0;
-                    Visible = Visible242_G;
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
                 field("Plan Purch. Limit 5"; Rec."Plan Purch. Limit 5")
                 {
                     DecimalPlaces = 0 : 0;
-                    Visible = Visible242_G;
+                    Visible = false;
+                    Editable = false;
+                    Enabled = false;
                 }
                 field("Plan S.Price Sales"; Rec."Plan S.Price Sales")
                 {

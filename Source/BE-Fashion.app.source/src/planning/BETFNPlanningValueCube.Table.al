@@ -184,26 +184,46 @@ table 5138650 "BET FN Planning Value Cube"
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 1';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 2';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 3';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 4';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.2';
+            ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
+
             Caption = 'Plan Purch. Limit 5';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }

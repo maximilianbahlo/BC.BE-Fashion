@@ -1665,11 +1665,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 PlanView2_LT."Plan Cost of Sales" := PlanStat_LT."Plan EK Umsatz";
                 PlanView2_LT."Plan Cost Init. Inv." := PlanStat_LT."Plan EK Anfangsbestand";
                 PlanView2_LT."Plan Cost Am. Purchase" := PlanStat_LT."Plan EK WE (Limit)";
-                PlanView2_LT."Plan Purch. Limit 1" := PlanStat_LT."Plan EK Limit 1";
-                PlanView2_LT."Plan Purch. Limit 2" := PlanStat_LT."Plan EK Limit 2";
-                PlanView2_LT."Plan Purch. Limit 3" := PlanStat_LT."Plan EK Limit 3";
-                PlanView2_LT."Plan Purch. Limit 4" := PlanStat_LT."Plan EK Limit 4";
-                PlanView2_LT."Plan Purch. Limit 5" := PlanStat_LT."Plan EK Limit 5";
+                PlanView2_LT."Plan Cost Am. Purch. 1" := PlanStat_LT."Plan EK Limit 1";
+                PlanView2_LT."Plan Cost Am. Purch. 2" := PlanStat_LT."Plan EK Limit 2";
+                PlanView2_LT."Plan Cost Am. Purch. 3" := PlanStat_LT."Plan EK Limit 3";
+                PlanView2_LT."Plan Cost Am. Purch. 4" := PlanStat_LT."Plan EK Limit 4";
+                PlanView2_LT."Plan Cost Am. Purch. 5" := PlanStat_LT."Plan EK Limit 5";
 
                 //### Anfangsbestände für Nichtdatumsebenen berechnen, wenn Datum im Cube aktiviert ist
                 if (PlanView2_LT.Date = 0D) and PlanDocLevel_LT."Activate Date Level" then begin
@@ -1702,6 +1702,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
                 CalcPlanValues_LC.CalcRealizedMargin(PlanView2_LT, PlanDoc_LT);
                 CalcPlanValues_LC.CalcWhsRcptMargin(PlanView2_LT, PlanDoc_LT);
+                CalcPlanValues_LC.GetLimitPercentageFromPurchValue(PlanView2_LT);
 
                 PlanView2_LT.Modify();
             until PlanView1_LT.Next() = 0;

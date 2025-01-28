@@ -1520,11 +1520,11 @@ codeunit 5138647 "BET FN Planning Functions"
                     DestCube_LT."Plan Cost Init. Inv." := SrcCube_LT."Plan Cost Init. Inv.";
                     DestCube_LT."Plan Cost Closing Inv." := SrcCube_LT."Plan Cost Closing Inv.";
                     DestCube_LT."Plan Cost Am. Purchase" := SrcCube_LT."Plan Cost Am. Purchase";
-                    DestCube_LT."Plan Purch. Limit 1" := SrcCube_LT."Plan Purch. Limit 1";
-                    DestCube_LT."Plan Purch. Limit 2" := SrcCube_LT."Plan Purch. Limit 2";
-                    DestCube_LT."Plan Purch. Limit 3" := SrcCube_LT."Plan Purch. Limit 3";
-                    DestCube_LT."Plan Purch. Limit 4" := SrcCube_LT."Plan Purch. Limit 4";
-                    DestCube_LT."Plan Purch. Limit 5" := SrcCube_LT."Plan Purch. Limit 5";
+                    DestCube_LT."Plan Cost Am. Purch. 1" := SrcCube_LT."Plan Cost Am. Purch. 1";
+                    DestCube_LT."Plan Cost Am. Purch. 2" := SrcCube_LT."Plan Cost Am. Purch. 2";
+                    DestCube_LT."Plan Cost Am. Purch. 3" := SrcCube_LT."Plan Cost Am. Purch. 3";
+                    DestCube_LT."Plan Cost Am. Purch. 4" := SrcCube_LT."Plan Cost Am. Purch. 4";
+                    DestCube_LT."Plan Cost Am. Purch. 5" := SrcCube_LT."Plan Cost Am. Purch. 5";
 
                     //### Zeitstempel aktualisieren:
                     DestCube_LT."Time-Stamp" := datetime_L;
