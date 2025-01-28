@@ -5,7 +5,7 @@
 page 5407541 "BET FN Transfer Ord Stats Fltr"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Transfer Order Statistic Filter';
 
     layout

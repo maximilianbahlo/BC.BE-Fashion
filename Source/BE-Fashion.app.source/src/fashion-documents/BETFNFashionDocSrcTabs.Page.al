@@ -85,11 +85,16 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
             }
             action("All Tables")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36274 Pending removal - action will be removed in future updates';
+                ObsoleteTag = '25.2';
                 Caption = 'All Tables';
                 ToolTip = 'All Tables.';
                 RunObject = page "All Objects";
                 RunPageLink = "Object Type" = const(Table);
                 Image = Table;
+                Visible = false;
+                Enabled = false;
             }
             action("All Tables2")
             {
@@ -113,8 +118,14 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 actionref(DocTypes_Promoted; DocTypes)
                 {
                 }
+#pragma warning disable AL0432
                 actionref("All Tables_Promoted"; "All Tables")
+#pragma warning restore AL0432
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.2';
+                    ObsoleteReason = '#36274 Pending removal - action will be removed in future updates';
                 }
 #pragma warning disable AL0432
                 actionref("All Tables2_Promoted"; "All Tables2")
