@@ -7,6 +7,7 @@ table 5407732 "BET FN Campaign Location Sched"
 
     Caption = 'Campaign Location Schedule';
     LookupPageId = "BET FN Campaign Location Sched";
+    DrillDownPageId = "BET FN Campaign Location Sched";
     DataClassification = CustomerContent;
 
     fields

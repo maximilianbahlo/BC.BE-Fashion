@@ -5,6 +5,9 @@ table 5079356 "BET FN Standard Unit Cost"
 {
     Caption = 'Standard Unit Cost';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Standard Unit Costs";
+    DrillDownPageId = "BET FN Standard Unit Costs";
+
 
     fields
     {

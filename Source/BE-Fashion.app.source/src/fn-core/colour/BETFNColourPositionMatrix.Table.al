@@ -7,6 +7,8 @@ table 5138672 "BET FN Colour Position Matrix"
 
     Caption = 'Colour Position Matrix';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Colour Position Matrix";
+    DrillDownPageId = "BET FN Colour Position Matrix";
 
     fields
     {
@@ -40,7 +42,7 @@ table 5138672 "BET FN Colour Position Matrix"
                     end;
             end;
         }
-        field(3; Text; Text[120])
+        field(3; "Text"; Text[120])
         {
             Caption = 'Text';
             ToolTip = 'Specifies the Text.';

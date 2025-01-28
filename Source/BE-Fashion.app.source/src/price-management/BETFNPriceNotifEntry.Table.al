@@ -6,6 +6,8 @@ table 5079319 "BET FN Price Notif. Entry"
 {
     Caption = 'Price Notification Entry';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Price Notif. Entries";
+    DrillDownPageId = "BET FN Price Notif. Entries";
 
     fields
     {

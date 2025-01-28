@@ -6,6 +6,9 @@ table 5407609 "BET FN OLAP Setup"
 {
     Caption = 'OLAP Setup';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN OLAP Setup List";
+    DrillDownPageId = "BET FN OLAP Setup List";
+
     fields
     {
         field(1; "List ID"; Code[10])

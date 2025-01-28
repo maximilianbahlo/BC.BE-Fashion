@@ -6,6 +6,8 @@ table 5138656 "BET FN Scenario"
 {
     Caption = 'Scenario';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Scenario List";
+    DrillDownPageId = "BET FN Scenario List";
 
     fields
     {

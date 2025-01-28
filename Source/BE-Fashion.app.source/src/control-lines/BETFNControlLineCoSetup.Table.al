@@ -7,6 +7,8 @@ table 5232608 "BET FN Control Line Co Setup"
     Caption = 'Control Line Company Setup';
     DataPerCompany = false;
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Control Line Co Setup";
+    DrillDownPageId = "BET FN Control Line Co Setup";
 
     fields
     {

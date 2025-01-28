@@ -8,6 +8,8 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
 
     Caption = 'Inventory Valuation Individual Level';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Inventory Val. Ind. Lev";
+    DrillDownPageId = "BET FN Inventory Val. Ind. Lev";
 
     fields
     {

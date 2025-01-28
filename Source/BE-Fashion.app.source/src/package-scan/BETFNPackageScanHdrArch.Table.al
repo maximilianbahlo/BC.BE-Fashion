@@ -6,6 +6,8 @@ table 5079297 "BET FN Package Scan Hdr Arch"
 {
     Caption = 'Package Scan Hdr Arch';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Package Scan Archives";
+    DrillDownPageId = "BET FN Package Scan Archive";
 
     fields
     {

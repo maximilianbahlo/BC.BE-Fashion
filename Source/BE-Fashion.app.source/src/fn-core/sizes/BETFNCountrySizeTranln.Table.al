@@ -6,6 +6,8 @@ table 5079499 "BET FN Country Size Tranln"
 {
     Caption = 'Sizes (Country) Assigned';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Country Size Tranln";
+    DrillDownPageId = "BET FN Country Size Tranln";
 
     fields
     {

@@ -7,6 +7,8 @@ table 5079417 "BET FN Correction Entry Item"
 
     Caption = 'Correction Entry Item';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Correction Entry Item";
+    DrillDownPageId = "BET FN Correction Entry Item";
 
     fields
     {

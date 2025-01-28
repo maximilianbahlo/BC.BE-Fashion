@@ -6,6 +6,7 @@ table 5407707 "BET FN EDI Partner Order Type"
 {
     Caption = 'EDI Partner Assigned Order Type';
     LookupPageId = "BET FN EDI Partner Order Type";
+    DrillDownPageId = "BET FN EDI Partner Order Type";
     DataClassification = CustomerContent;
 
     fields

@@ -5,6 +5,9 @@ table 5079318 "BET FN Vendor Consgt Condition"
 {
     Caption = 'Vendor Consignment Condition';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Vendor Consgt Condition";
+    DrillDownPageId = "BET FN Vendor Consgt Condition";
+
 
     fields
     {

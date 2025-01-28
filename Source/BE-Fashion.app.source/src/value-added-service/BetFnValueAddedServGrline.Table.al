@@ -8,6 +8,8 @@ table 5594073 "BET FN Value Added Serv.GrLine"
 
     Caption = 'Value Added Service Group Line';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Value Added Serv.GrServ";
+    DrillDownPageId = "BET FN Value Added Serv.GrServ";
 
     fields
     {

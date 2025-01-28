@@ -8,6 +8,8 @@ table 5079313 "BET FN Availability Matrix Ln"
     Caption = 'Availability Matrix Line';
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Availability List";
+    DrillDownPageId = "BET FN Availability List";
 
     fields
     {

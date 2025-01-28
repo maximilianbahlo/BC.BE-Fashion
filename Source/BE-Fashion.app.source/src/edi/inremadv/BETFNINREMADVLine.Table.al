@@ -6,6 +6,7 @@ table 5232533 "BET FN IN REMADV Line"
 {
 
     Caption = 'IN REMADV Line';
+    LookupPageId = "BET FN IN REMADV Lines";
     DrillDownPageId = "BET FN IN REMADV Lines";
     DataClassification = CustomerContent;
 

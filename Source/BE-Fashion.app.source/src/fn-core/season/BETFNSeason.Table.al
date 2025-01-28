@@ -8,6 +8,7 @@ table 5079230 "BET FN Season"
     Caption = 'Season';
     DataCaptionFields = "Code";
     LookupPageId = "BET FN Season";
+    DrillDownPageId = "BET FN Season";
     DataClassification = CustomerContent;
 
     fields

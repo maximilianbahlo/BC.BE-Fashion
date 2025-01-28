@@ -8,6 +8,7 @@ table 5079205 "BET FN Size Runs Total"
     Caption = 'Size Runs Total';
     DataCaptionFields = "Code";
     LookupPageId = "BET FN Size Run List";
+    DrillDownPageId = "BET FN Size Run List";
     DataClassification = CustomerContent;
 
     fields

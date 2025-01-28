@@ -8,6 +8,8 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
 
     Caption = 'Model Procedur Template Line';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Model Proc Tmplt Ln";
+    DrillDownPageId = "BET FN Model Proc Tmplt Ln";
 
     fields
     {
@@ -132,7 +134,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             OptionMembers = "0","1","2";
             ToolTip = 'Specifies the Calculation Condition.';
         }
-        field(42; Duration; DateFormula)
+        field(42; "Duration"; DateFormula)
         {
             Caption = 'Duration';
             ToolTip = 'Specifies the Duration.';

@@ -6,6 +6,8 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
 {
     Caption = 'IN SLSRPT Statistic Entry';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN IN SLSRPT Stat Ent List";
+    DrillDownPageId = "BET FN IN SLSRPT Stat Ent List";
 
     fields
     {

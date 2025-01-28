@@ -6,6 +6,7 @@ table 5407714 "BET FN EDI Partner Season Conv"
 {
 
     Caption = 'EDI Partner Season Conversion';
+    LookupPageId = "BET FN EDI Partner Seas Convs";
     DrillDownPageId = "BET FN EDI Partner Seas Convs";
     DataClassification = CustomerContent;
 

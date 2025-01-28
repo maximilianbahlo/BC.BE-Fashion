@@ -6,6 +6,8 @@ table 5079420 "BET FN Posted Advice Line"
 {
     Caption = 'Posted Advice Line';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Posted Advice Lines";
+    DrillDownPageId = "BET FN Posted Advice Lines";
 
     fields
     {

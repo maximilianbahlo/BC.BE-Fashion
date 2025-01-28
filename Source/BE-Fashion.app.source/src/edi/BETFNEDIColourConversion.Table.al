@@ -7,6 +7,8 @@ table 5079445 "BET FN EDI Colour Conversion"
 
     Caption = 'EDI Colour Conversion';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN EDI Colour Conversion";
+    DrillDownPageId = "BET FN EDI Colour Conversion";
 
     fields
     {

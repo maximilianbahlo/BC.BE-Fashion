@@ -2,6 +2,8 @@ table 5079273 "BET FN Loc Attr Translation"
 {
     Caption = 'Location Attribute Translation';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Loc Attr Translations";
+    DrillDownPageId = "BET FN Loc Attr Translations";
 
     fields
     {

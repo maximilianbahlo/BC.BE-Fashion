@@ -6,6 +6,8 @@ table 5079263 "BET FN Posting Order Cor Ent"
 {
     Caption = 'Order Correction Entry';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Order Correction Entrs";
+    DrillDownPageId = "BET FN Order Correction Entrs";
 
     fields
     {

@@ -7,6 +7,8 @@ table 5079451 "BET FN IN PRICAT Line"
 
     Caption = 'IN PRICAT Line';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN IN PRICAT NewVendItemNo";
+    DrillDownPageId = "BET FN IN PRICAT NewVendItemNo";
 
     fields
     {
@@ -482,7 +484,7 @@ table 5079451 "BET FN IN PRICAT Line"
             Caption = 'Material';
             ToolTip = 'Specifies the Material.';
         }
-        field(1076; "Function"; Text[35])
+        field(1076; Function; Text[35])
         {
             Caption = 'Function';
             ToolTip = 'Specifies the Function.';

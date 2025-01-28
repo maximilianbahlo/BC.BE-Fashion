@@ -7,6 +7,8 @@ table 5407834 "BET FN Component Prov Dtl Ln"
 
     Caption = 'Comp. Providing Detail Line';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Comp.Prov.Detail.Lines";
+    DrillDownPageId = "BET FN Comp.Prov.Detail.Lines";
 
     fields
     {

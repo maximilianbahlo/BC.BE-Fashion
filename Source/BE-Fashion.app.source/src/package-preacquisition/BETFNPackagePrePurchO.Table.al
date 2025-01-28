@@ -2,6 +2,8 @@ table 5581065 "BET FN Package Pre. Purch. O."
 {
     Caption = 'Package Preacquisition Purchase Orders';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Package Pre. P. Orders";
+    DrillDownPageId = "BET FN Package Pre. P. Orders";
 
     fields
     {

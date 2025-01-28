@@ -6,6 +6,8 @@ table 5407679 "BET FN Scan Check Line"
 {
     Caption = 'Scan Check Line';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN MDE Whse Rec Scan Stat";
+    DrillDownPageId = "BET FN MDE Whse Rec Scan Stat";
 
     fields
     {

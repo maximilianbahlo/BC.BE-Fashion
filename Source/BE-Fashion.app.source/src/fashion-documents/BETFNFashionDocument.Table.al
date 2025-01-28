@@ -6,6 +6,8 @@ table 5232722 "BET FN Fashion Document"
 {
     Caption = 'External Document';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Fashion Documents";
+    DrillDownPageId = "BET FN Fashion Documents";
 
     fields
     {

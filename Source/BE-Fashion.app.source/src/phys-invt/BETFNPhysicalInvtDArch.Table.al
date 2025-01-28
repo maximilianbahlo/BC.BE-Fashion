@@ -9,6 +9,8 @@ table 5407532 "BET FN Physical Invt D Arch"
 
     Caption = 'Phys. Inventory Date Archive';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Physical Invt D Arch";
+    DrillDownPageId = "BET FN Physical Invt D Arch";
 
     fields
     {

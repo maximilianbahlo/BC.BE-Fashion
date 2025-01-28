@@ -10,6 +10,8 @@ table 5407531 "BET FN Physical Inventory Mgt"
     Caption = 'Phys. Inventory Management';
     Description = 'FN,INV';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Physical Inventory Mgt";
+    DrillDownPageId = "BET FN Physical Inventory Mgt";
 
     fields
     {

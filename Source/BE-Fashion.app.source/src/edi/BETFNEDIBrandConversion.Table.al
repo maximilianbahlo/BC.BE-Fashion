@@ -6,6 +6,8 @@ table 5079449 "BET FN EDI Brand Conversion"
 {
     Caption = 'EDI Brand Conversion';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN EDI Brand Conversion";
+    DrillDownPageId = "BET FN EDI Brand Conversion";
 
     fields
     {

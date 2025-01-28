@@ -8,6 +8,8 @@ table 5407590 "BET FN Quality Check Header"
     Caption = 'Quality Check Header';
     DataCaptionFields = "No.", "Order No.", "Item No.";
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Quality Checksum";
+    DrillDownPageId = "BET FN Quality Checksum";
 
     fields
     {

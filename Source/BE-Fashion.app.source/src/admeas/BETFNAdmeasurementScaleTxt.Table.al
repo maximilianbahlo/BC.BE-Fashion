@@ -8,6 +8,8 @@ table 5138691 "BET FN Admeasurement Scale Txt"
 
     Caption = 'Admeasurement Scale Text';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Admeasurement Scale Txt";
+    DrillDownPageId = "BET FN Admeasurement Scale Txt";
 
     fields
     {

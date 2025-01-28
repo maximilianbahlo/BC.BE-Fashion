@@ -7,6 +7,7 @@ table 5138681 "BET FN Material"
 
     Caption = 'Material';
     LookupPageId = "BET FN Material List";
+    DrillDownPageId = "BET FN Material Card";
     DataClassification = CustomerContent;
 
     fields

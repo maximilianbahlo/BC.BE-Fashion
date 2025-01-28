@@ -6,6 +6,8 @@ table 5407677 "BET FN MDE Process"
 {
     Caption = 'MDE Process';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN MDE Scans";
+    DrillDownPageId = "BET FN MDE Scans";
 
     fields
     {

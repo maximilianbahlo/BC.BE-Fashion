@@ -8,6 +8,8 @@ table 5079293 "BET FN Distribution Entry"
     Caption = 'Distribution Entry';
     DataCaptionFields = "Allocation Type", "Distribution No.";
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Distribution Entry List";
+    DrillDownPageId = "BET FN Distribution Entry List";
 
     fields
     {

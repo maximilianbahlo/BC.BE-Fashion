@@ -8,6 +8,8 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
 
     Caption = 'In-Season Loc. Cont. Matrix';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN In Season Loc Ctrlg Mtx";
+    DrillDownPageId = "BET FN In Season Loc Ctrlg Mtx";
 
     fields
     {

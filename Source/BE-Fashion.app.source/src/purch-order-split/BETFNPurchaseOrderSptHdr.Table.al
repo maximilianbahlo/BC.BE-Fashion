@@ -7,6 +7,8 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
 
     Caption = 'Purchase Order Split Header';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Purchase Order Split Lt";
+    DrillDownPageId = "BET FN Purchase Order Split Lt";
 
     fields
     {

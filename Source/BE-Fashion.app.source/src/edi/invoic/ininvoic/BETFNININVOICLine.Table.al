@@ -6,6 +6,7 @@ table 5079476 "BET FN IN INVOIC Line"
 {
 
     Caption = 'IN INVOIC Line';
+    LookupPageId = "BET FN IN INVOIC Lines";
     DrillDownPageId = "BET FN IN INVOIC Lines";
     DataClassification = CustomerContent;
 

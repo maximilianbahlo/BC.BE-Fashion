@@ -6,6 +6,8 @@ table 5079372 "BET FN Feature Key"
     Caption = 'BE-terna Fashion Feature Key';
     DataPerCompany = false;
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN Feature Management";
+    DrillDownPageId = "BET FN Feature Management";
 
     fields
     {

@@ -2,6 +2,7 @@ table 5079274 "BET FN Location Attr Category"
 {
     Caption = 'Location Attribute Category';
     LookupPageId = "BET FN Loc Attr Categories";
+    DrillDownPageId = "BET FN Loc Attr Categories";
     DataClassification = CustomerContent;
 
     fields

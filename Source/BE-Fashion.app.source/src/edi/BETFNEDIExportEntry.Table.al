@@ -7,6 +7,8 @@ table 5407709 "BET FN EDI Export Entry"
 
     Caption = 'EDI Export Entry';
     DataClassification = CustomerContent;
+    LookupPageId = "BET FN OUT SLSRPT Entries";
+    DrillDownPageId = "BET FN OUT SLSRPT Entries";
 
     fields
     {
