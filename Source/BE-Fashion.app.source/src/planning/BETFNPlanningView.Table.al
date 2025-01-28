@@ -329,6 +329,7 @@ table 5138649 "BET FN Planning View"
         field(2061; "Plan Limit 1 %"; Decimal)
         {
             Caption = 'Plan Limit 1 %';
+            ToolTip = 'Plan Limit 1 %';
             Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
@@ -339,6 +340,7 @@ table 5138649 "BET FN Planning View"
         field(2062; "Plan Limit 2 %"; Decimal)
         {
             Caption = 'Plan Limit 2 %';
+            ToolTip = 'Plan Limit 2 %';
             Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
@@ -349,6 +351,7 @@ table 5138649 "BET FN Planning View"
         field(2063; "Plan Limit 3 %"; Decimal)
         {
             Caption = 'Plan Limit 3 %';
+            ToolTip = 'Plan Limit 3 %';
             Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
@@ -359,6 +362,7 @@ table 5138649 "BET FN Planning View"
         field(2064; "Plan Limit 4 %"; Decimal)
         {
             Caption = 'Plan Limit 4 %';
+            ToolTip = 'Plan Limit 4 %';
             Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
@@ -369,6 +373,7 @@ table 5138649 "BET FN Planning View"
         field(2065; "Plan Limit 5 %"; Decimal)
         {
             Caption = 'Plan Limit 5 %';
+            ToolTip = 'Plan Limit 5 %';
             Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
@@ -515,6 +520,7 @@ table 5138649 "BET FN Planning View"
         field(2251; "Plan Cost Am. Purch. 1"; Decimal)
         {
             Caption = 'Plan Cost Amount Purchase 1';
+            ToolTip = 'Plan Cost Amount Purchase 1';
             Description = 'Plan';
 
             trigger OnValidate()
@@ -525,6 +531,7 @@ table 5138649 "BET FN Planning View"
         field(2252; "Plan Cost Am. Purch. 2"; Decimal)
         {
             Caption = 'Plan Cost Amount Purchase 2';
+            ToolTip = 'Plan Cost Amount Purchase 2';
             Description = 'Plan';
 
             trigger OnValidate()
@@ -535,6 +542,7 @@ table 5138649 "BET FN Planning View"
         field(2253; "Plan Cost Am. Purch. 3"; Decimal)
         {
             Caption = 'Plan Cost Amount Purchase 3';
+            ToolTip = 'Plan Cost Amount Purchase 3';
             Description = 'Plan';
 
             trigger OnValidate()
@@ -545,6 +553,7 @@ table 5138649 "BET FN Planning View"
         field(2254; "Plan Cost Am. Purch. 4"; Decimal)
         {
             Caption = 'Plan Cost Amount Purchase 4';
+            ToolTip = 'Plan Cost Amount Purchase 4';
             Description = 'Plan';
 
             trigger OnValidate()
@@ -555,6 +564,7 @@ table 5138649 "BET FN Planning View"
         field(2255; "Plan Cost Am. Purch. 5"; Decimal)
         {
             Caption = 'Plan Cost Amount Purchase 5';
+            ToolTip = 'Plan Cost Amount Purchase 5';
             Description = 'Plan';
 
             trigger OnValidate()

@@ -5,6 +5,10 @@
 #pragma warning disable AL0432
 page 5138663 "BET FN Planning View OTB Subp"
 {
+    ObsoleteState = Pending;
+    ObsoleteTag = '25.2';
+    ObsoleteReason = '#35131 Pending removal - page will be removed in future updates';
+
     Caption = 'Total View';
     DeleteAllowed = false;
     Editable = false;

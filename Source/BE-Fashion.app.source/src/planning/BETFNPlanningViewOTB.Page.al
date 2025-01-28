@@ -1329,49 +1329,6 @@ page 5138669 "BET FN Planning View OTB"
         PlanDocFilterMgmt_GC: Codeunit "BET FN Planning Doc Fltr Mgt";
         DateFilterActivated_G: Boolean;
         DocHasDateLevel_G: Boolean;
-
-        Editable001_G: Boolean;
-        Editable002_G: Boolean;
-        Editable003_G: Boolean;
-        Editable004_G: Boolean;
-        Editable005_G: Boolean;
-        Editable006_G: Boolean;
-        Editable007_G: Boolean;
-        Editable008_G: Boolean;
-        Editable009_G: Boolean;
-        Editable010_G: Boolean;
-        Editable011_G: Boolean;
-        Editable012_G: Boolean;
-        Editable013_G: Boolean;
-        Editable014_G: Boolean;
-        Editable015_G: Boolean;
-        Editable016_G: Boolean;
-        Editable017_G: Boolean;
-        Editable018_G: Boolean;
-        Editable019_G: Boolean;
-        Editable020_G: Boolean;
-        Editable021_G: Boolean;
-        Editable022_G: Boolean;
-        Editable023_G: Boolean;
-        Editable024_G: Boolean;
-        Editable025_G: Boolean;
-        Editable026_G: Boolean;
-        Editable027_G: Boolean;
-        Editable028_G: Boolean;
-        Editable029_G: Boolean;
-        Editable030_G: Boolean;
-        Editable031_G: Boolean;
-        Editable032_G: Boolean;
-        Editable033_G: Boolean;
-        Editable034_G: Boolean;
-        Editable035_G: Boolean;
-        Editable036_G: Boolean;
-        Editable037_G: Boolean;
-        Editable038_G: Boolean;
-        Editable039_G: Boolean;
-        Editable040_G: Boolean;
-        Editable041_G: Boolean;
-        Editable042_G: Boolean;
         I1Visible_G: Boolean;
         I2Visible_G: Boolean;
         I3Visible_G: Boolean;
@@ -1421,8 +1378,6 @@ page 5138669 "BET FN Planning View OTB"
         Visible036_G: Boolean;
         Visible037_G: Boolean;
         Visible038_G: Boolean;
-        //         // Visible039_G: Boolean;
-        //         // Visible040_G: Boolean;
         Visible101_G: Boolean;
         Visible102_G: Boolean;
         Visible103_G: Boolean;
@@ -1437,7 +1392,6 @@ page 5138669 "BET FN Planning View OTB"
         Visible112_G: Boolean;
         Visible113_G: Boolean;
         Visible114_G: Boolean;
-        // Visible115_G: Boolean;
         Visible201_G: Boolean;
         Visible202_G: Boolean;
         Visible203_G: Boolean;
@@ -1479,7 +1433,6 @@ page 5138669 "BET FN Planning View OTB"
         Visible239_G: Boolean;
         Visible240_G: Boolean;
         Visible241_G: Boolean;
-        Visible242_G: Boolean;
         Visible301_G: Boolean;
         Visible302_G: Boolean;
         Visible303_G: Boolean;
@@ -1831,16 +1784,6 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetQuantityEditable(Editable_P: Boolean)
     begin
-#pragma warning disable AA0206
-        Editable001_G := Editable_P;    //"PlanMengeUmsatzEntw%
-        Editable002_G := Editable_P;    //"Plan Menge Umsatz
-        Editable003_G := Editable_P;    //"Plan Menge WE (Limit)
-        Editable004_G := Editable_P;    //PlanMengeAnfangsbestand
-        Editable005_G := Editable_P;    //"Plan Menge Endbestand
-        Editable006_G := Editable_P;    //PlanMengeLageränderung
-        Editable007_G := Editable_P;    //"PlanMengeEndbestand%
-        Editable008_G := Editable_P;    //"Plan Menge DS-Bestand
-#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -1850,13 +1793,6 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetSalesPriceEditable(Editable_P: Boolean)
     begin
-#pragma warning disable AA0206
-        Editable009_G := Editable_P;    //"Plan d.VKP Umsatz
-        Editable010_G := Editable_P;    //PlandVKPUmsatzmitPÄ
-        Editable011_G := Editable_P;    //"Plan d.VKP WE (Limit)
-        Editable012_G := Editable_P;    //PlandVKPAnfangsbestand
-        Editable013_G := Editable_P;    //"Plan d.VKP Endbestand
-#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -1866,12 +1802,6 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetUnitPriceEditable(Editable_P: Boolean)
     begin
-#pragma warning disable AA0206
-        Editable014_G := Editable_P;    //PlandEKPAnfangsbestand
-        Editable015_G := Editable_P;    //"Plan d.EKP Endbestand
-        Editable016_G := Editable_P;    //"Plan d.EKP WE (Limit)
-        Editable017_G := Editable_P;    //"Plan d.EKP Umsatz
-#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -1881,19 +1811,6 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetSalesValueEditable(Editable_P: Boolean)
     begin
-#pragma warning disable AA0206
-        Editable018_G := Editable_P;    //"Plan VK Lageränderung
-        Editable019_G := Editable_P;    //"Plan VK Endbestand
-        Editable020_G := Editable_P;    //"Plan VK Anfangsbestand
-        Editable021_G := Editable_P;    //"Plan VK BPA
-        Editable022_G := Editable_P;    //"Plan VK WE (Limit)
-        Editable023_G := Editable_P;    //"Plan VK Umsatz PÄ
-        Editable024_G := Editable_P;    //"Plan VK Umsatz PÄ %
-        Editable025_G := Editable_P;    //"Plan VK Umsatz Entw. %
-        Editable026_G := Editable_P;    //"Plan VK Umsatz mit PÄ
-        Editable027_G := Editable_P;    //"Plan VK Umsatz
-        Editable028_G := Editable_P;    //"Plan VK DS-Bestand
-#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -1903,15 +1820,6 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetCostValueEditable(Editable_P: Boolean)
     begin
-#pragma warning disable AA0206
-        Editable029_G := Editable_P;    //"Plan EK Anfangsbestand
-        Editable030_G := Editable_P;    //"Plan EK Endbestand
-        Editable031_G := Editable_P;    //"Plan EK Lageränderung
-        Editable032_G := Editable_P;    //"Plan EK WE (Limit)
-        Editable033_G := Editable_P;    //"Plan EK Umsatz
-        Editable034_G := Editable_P;    //"Plan EK Umsatz Entw. %
-        Editable035_G := Editable_P;    //"Plan EK DS-Bestand
-#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -1921,15 +1829,6 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetMarginEditable(Editable_P: Boolean)
     begin
-#pragma warning disable AA0206
-        Editable036_G := Editable_P;    //"Plan Sp% Umsatz mit PÄ
-        Editable037_G := Editable_P;    //"Plan Sp% Umsatz
-        Editable038_G := Editable_P;    //"PlanSp%Anfangsbestand
-        Editable039_G := Editable_P;    //"Plan Sp% WE (Limit)
-        Editable040_G := Editable_P;    //"Plan Sp% Endbestand
-        Editable041_G := Editable_P;    //"PlanSp%UmsatzVorgabe
-        Editable042_G := Editable_P;    //"Plan Sp% Umsatz Abw.
-#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -1939,56 +1838,7 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-        /*
-        VglCaption[1] := '1,5,,' + 'Ist VK Umsatz';
-        VglCaption[2] := '1,5,,' + 'Ist VK Teuerung %';
-        VglCaption[3] := '1,5,,' + 'Ist VK Umsatz mit PÄ';
-        VglCaption[4] := '1,5,,' + 'Ist VK Umsatz PÄ';
-        VglCaption[5] := '1,5,,' + 'Ist VK Umsatz PÄ %';
-        VglCaption[6] := '1,5,,' + 'Ist VK Anfangsbestand';
-        VglCaption[7] := '1,5,,' + 'Ist VK Endbestand';
-        VglCaption[8] := '1,5,,' + 'Ist VK Lageränderung';
-        VglCaption[9] := '1,5,,' + 'Ist VK BPA';
-        VglCaption[10] := '1,5,,' + 'Ist VK BPA %';
-        VglCaption[11] := '1,5,,' + 'Ist VK Wareneingang';
-        VglCaption[12] := '1,5,,' + 'Ist VK DS-Bestand';
-        VglCaption[13] := '1,5,,' + 'Ist Menge Umsatz';
-        VglCaption[14] := '1,5,,' + 'Ist Menge Umsatz Entw. %';
-        VglCaption[15] := '1,5,,' + 'Ist Menge Anfangsbestand';
-        VglCaption[16] := '1,5,,' + 'Ist Menge Endbestand';
-        VglCaption[17] := '1,5,,' + 'Ist Menge Lageränderung';
-        VglCaption[18] := '1,5,,' + 'Ist Menge Endbestand %';
-        VglCaption[19] := '1,5,,' + 'Ist Menge Wareneingang';
-        VglCaption[20] := '1,5,,' + 'Ist Menge DS-Bestand';
-        VglCaption[21] := '1,5,,' + 'Ist EK Umsatz';
-        //VglCaption[22] := '1,5,,' + 'Ist EK Teuerung %';
-        VglCaption[23] := '1,5,,' + 'Ist EK Anfangsbestand';
-        VglCaption[24] := '1,5,,' + 'Ist EK Endbestand';
-        VglCaption[25] := '1,5,,' + 'Ist EK Lageränderung';
-        VglCaption[26] := '1,5,,' + 'Ist EK Wareneingang';
-        VglCaption[27] := '1,5,,' + 'Ist EK DS-Bestand';
-        VglCaption[28] := '1,5,,' + 'Ist d.VKP Umsatz';
-        VglCaption[29] := '1,5,,' + 'Ist d.VKP Umsatz mit PÄ';
-        VglCaption[30] := '1,5,,' + 'Ist d.VKP Wareneingang';
-        VglCaption[31] := '1,5,,' + 'Ist d.VKP Anfangsbestand';
-        VglCaption[32] := '1,5,,' + 'Ist d.VKP Endbestand';
-        VglCaption[33] := '1,5,,' + 'Ist d.EKP Umsatz';
-        VglCaption[34] := '1,5,,' + 'Ist d.EKP Wareneingang';
-        VglCaption[35] := '1,5,,' + 'Ist d.EKP Anfangsbestand';
-        VglCaption[36] := '1,5,,' + 'Ist d.EKP Endbestand';
-        VglCaption[37] := '1,5,,' + 'Ist LUG';
-        VglCaption[38] := '1,5,,' + 'Ist Sp% Umsatz';
-        VglCaption[39] := '1,5,,' + 'Ist Sp% Umsatz mit PÄ';
-        VglCaption[40] := '1,5,,' + 'Ist Sp% Wareneingang';
-        VglCaption[41] := '1,5,,' + 'Ist Sp% Anfangsbestand';
-        VglCaption[42] := '1,5,,' + 'Ist Sp% Endbestand';
-        VglCaption[43] := '1,5,,' + 'Ist Menge Rückstand';
-        VglCaption[44] := '1,5,,' + 'Ist VK Rückstand';
-        VglCaption[45] := '1,5,,' + 'Ist EK Rückstand';
-        */
-
         PlanFunctions_LC.InitCaptionArrayRefValues(CaptionArray_G, PlanDoc_GT);
-
     end;
 
     /// <summary>

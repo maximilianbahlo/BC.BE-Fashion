@@ -403,7 +403,9 @@ table 5138650 "BET FN Planning Value Cube"
         }
         key(Key11; "Planning Document No.", "Fixed", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date, "Time-Stamp")
         {
+#pragma warning disable AL0432
             IncludedFields = "Plan Purch. Limit 1", "Plan Purch. Limit 2", "Plan Purch. Limit 3", "Plan Purch. Limit 4", "Plan Purch. Limit 5";
+#pragma warning restore AL0432
         }
         key(Key12; "Planning Document No.", "Line Type", Date)
         {

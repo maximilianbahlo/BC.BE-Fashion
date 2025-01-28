@@ -23,7 +23,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefCube_LT: Record "BET FN Reference Value Cube";
         Date_LT: Record Date;
         CalcTopDown_LC: Codeunit "BET FN Calculate Top Down";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         CalcInitialTopDown_L: Boolean;

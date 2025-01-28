@@ -659,7 +659,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Limit 1 %"; Rec."Plan Limit 1 %")
                 {
-                    ToolTip = 'Plan Limit 1 %';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -674,7 +673,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Cost Am. Purch. 1"; Rec."Plan Cost Am. Purch. 1")
                 {
-                    ToolTip = 'Plan Cost Amount Purchase 1';
                     DecimalPlaces = 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -688,7 +686,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Limit 2 %"; Rec."Plan Limit 2 %")
                 {
-                    ToolTip = 'Plan Limit 2 %';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -703,7 +700,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Cost Am. Purch. 2"; Rec."Plan Cost Am. Purch. 2")
                 {
-                    ToolTip = 'Plan Cost Amount Purchase 2';
                     DecimalPlaces = 0;
                     Editable = false;
                     StyleExpr = LineChangedStyle_G;
@@ -717,7 +713,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Limit 3 %"; Rec."Plan Limit 3 %")
                 {
-                    ToolTip = 'Plan Limit 3 %';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -732,7 +727,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Cost Am. Purch. 3"; Rec."Plan Cost Am. Purch. 3")
                 {
-                    ToolTip = 'Plan Cost Amount Purchase 3';
                     DecimalPlaces = 0;
                     Editable = false;
                     StyleExpr = LineChangedStyle_G;
@@ -746,7 +740,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Limit 4 %"; Rec."Plan Limit 4 %")
                 {
-                    ToolTip = 'Plan Limit 4 %';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -761,7 +754,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Cost Am. Purch. 4"; Rec."Plan Cost Am. Purch. 4")
                 {
-                    ToolTip = 'Plan Cost Amount Purchase 4';
                     DecimalPlaces = 0;
                     Editable = false;
                     StyleExpr = LineChangedStyle_G;
@@ -775,7 +767,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Limit 5 %"; Rec."Plan Limit 5 %")
                 {
-                    ToolTip = 'Plan Limit 5 %';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -790,7 +781,6 @@ page 5138653 "BET FN Planning View"
 
                 field("Plan Cost Am. Purch. 5"; Rec."Plan Cost Am. Purch. 5")
                 {
-                    ToolTip = 'Plan Cost Amount Purchase 5';
                     DecimalPlaces = 0;
                     Editable = false;
                     StyleExpr = LineChangedStyle_G;

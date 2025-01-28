@@ -295,18 +295,7 @@ page 5138659 "BET FN Planning View Subpage"
             SalesOrderQtyVisible_G := BETFNPlanningLayoutTmplt."Plan Sales Order Qty.";
         end;
 
-
-
-
-
-
-
-
-
-
-
         CurrPage.Update(false);
-
     end;
 }
 
