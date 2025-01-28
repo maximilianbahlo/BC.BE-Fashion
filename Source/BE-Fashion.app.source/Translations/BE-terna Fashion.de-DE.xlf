@@ -21023,13 +21023,13 @@
         </trans-unit>
         <trans-unit id="Table 1683961293 - Field 2598973814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consider Availability instead of Inventory for central warehouses.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verwendet für die Berechnung in Zentrallagern statt dem Bestand die Verfügbarkeit.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Consider Availability - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1683961293 - Field 2598973814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consider Availability</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verfügbarkeit berücksichtigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Consider Availability - Property Caption</note>
         </trans-unit>
@@ -132875,13 +132875,13 @@
         </trans-unit>
         <trans-unit id="Table 3391295976 - Field 2598973814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consider Availability instead of Inventory for central warehouses. (for replenishment of central warehosues and replenishment from central warehouses)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verwendet für die Berechnung in Zentrallagern statt dem Bestand die Verfügbarkeit. (für die Nachsortierung von Zentrallagern und die Nachsortierung aus Zentrallagern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Header - Field Consider Availability - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3391295976 - Field 2598973814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consider Availability</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verfügbarkeit berücksichtigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Header - Field Consider Availability - Property Caption</note>
         </trans-unit>

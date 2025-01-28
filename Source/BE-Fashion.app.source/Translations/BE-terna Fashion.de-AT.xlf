@@ -21021,6 +21021,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Colour Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1683961293 - Field 2598973814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consider Availability instead of Inventory for central warehouses.</source>
+          <target state="translated">Verwendet für die Berechnung in Zentrallagern statt dem Bestand die Verfügbarkeit.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Consider Availability - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1683961293 - Field 2598973814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consider Availability</source>
+          <target state="translated">Verfügbarkeit berücksichtigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Consider Availability - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1683961293 - Field 3959276093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter for Keep in Stock</source>
           <target state="translated">Startdatum für Sollbestände</target>
@@ -132861,6 +132873,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Header - Method CheckIfLinesExists - NamedType LinesExistErr</note>
         </trans-unit>
+        <trans-unit id="Table 3391295976 - Field 2598973814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consider Availability instead of Inventory for central warehouses. (for replenishment of central warehosues and replenishment from central warehouses)</source>
+          <target state="translated">Verwendet für die Berechnung in Zentrallagern statt dem Bestand die Verfügbarkeit. (für die Nachsortierung von Zentrallagern und die Nachsortierung aus Zentrallagern)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Header - Field Consider Availability - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3391295976 - Field 2598973814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consider Availability</source>
+          <target state="translated">Verfügbarkeit berücksichtigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Header - Field Consider Availability - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3391295976 - Field 496290540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Creation Date.</source>
           <target state="translated">Gibt das Errichtungsdatum an.</target>
@@ -242511,6 +242535,12 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckReferenceQty - NamedType QtyExceededTxt</note>
         </trans-unit>
+        <trans-unit id="Page 525245755 - Method 1163346282 - NamedType 2388004777" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The current user is already assigned to shipping station %1. Please log out first.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1: ShippingStation.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckShippingStation - NamedType UserAlreadyAssignedTxt</note>
+        </trans-unit>
         <trans-unit id="Page 525245755 - Method 1860168320 - NamedType 1946752116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment %1 is not released.</source>
           <target state="translated">WA %1 ist nicht freigegeben.</target>
@@ -242582,6 +242612,12 @@
           <target state="translated">WA %1 gescannt</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method EvaluateInput - NamedType WhseShipScannedTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Method 1751731455 - NamedType 4123213859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Shipping Station scanned, please scan Shipping Station first</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method EvaluateInput - NamedType NoShippingStationTxt</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Method 1267814618 - NamedType 2374061877" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour %1 not found</source>
@@ -242990,6 +243026,18 @@
           <target state="translated">Anzahl je Scan</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Multiplier_N - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Control 1667698431 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Shipping Station Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Shipping Station Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Control 1667698431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Station Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Shipping Station Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Action 3185597223 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value Added Services</source>
@@ -245954,6 +246002,12 @@
           <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shipping Stations - Action Related Reports - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 100331452 - Action 360005094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Related Reports</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shipping Stations - Action Related Reports - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 100331452 - Action 899384403 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Clears UserID and Login Date of the selected Shipping Station</source>
