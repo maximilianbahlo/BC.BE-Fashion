@@ -37451,7 +37451,7 @@
         </trans-unit>
         <trans-unit id="Table 3244436423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planning Period</source>
-          <target state="needs-adaptation">Geschäftsjahr</target>
+          <target state="translated">Planungsperiode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Financial Year - Property Caption</note>
         </trans-unit>
@@ -109923,6 +109923,36 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field Plan Sales Amount Net - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3957571804 - Field 3394511849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Limit 1</source>
+          <target state="translated">Plan VK Limit 1</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field Plan Sales Limit 1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3957571804 - Field 2756815232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Limit 2</source>
+          <target state="translated">Plan VK Limit 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field Plan Sales Limit 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3957571804 - Field 2119118615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Limit 3</source>
+          <target state="translated">Plan VK Limit 3</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field Plan Sales Limit 3 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3957571804 - Field 2288027638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Limit 4</source>
+          <target state="translated">Plan VK Limit 4</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field Plan Sales Limit 4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3957571804 - Field 1650331021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Limit 5</source>
+          <target state="translated">Plan VK Limit 5</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field Plan Sales Limit 5 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3957571804 - Field 2445131235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Target Cost Am. Purch.</source>
           <target state="translated">Vorgabe EK WE (Limit)</target>
@@ -110609,13 +110639,13 @@
         </trans-unit>
         <trans-unit id="Table 3741189162 - Field 2046236186 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Planning Process Type. Defines the type of calculation.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Planungsprozeßtyp an. Definiert die Berechnungsvorschriften.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Type - Field Planning Process Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3741189162 - Field 2046236186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planning Process Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Planungsprozeßtyp</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Type - Field Planning Process Type - Property Caption</note>
         </trans-unit>
@@ -111525,11 +111555,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Calc. Sales incl. Disc. % - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 1184448411 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Cost Amount Purchase 1</source>
+          <target state="translated">Plan EK WE (Limit) 1</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 1 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1629058733 - Field 1184448411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Cost Amount Purchase 1</source>
           <target state="translated">Plan EK WE (Limit) 1</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 3097538262 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Cost Amount Purchase 2</source>
+          <target state="translated">Plan EK WE (Limit) 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1629058733 - Field 3097538262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Cost Amount Purchase 2</source>
@@ -111537,17 +111579,35 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 2459841645 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Cost Amount Purchase 3</source>
+          <target state="translated">Plan EK WE (Limit) 3</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 3 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1629058733 - Field 2459841645 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Cost Amount Purchase 3</source>
           <target state="translated">Plan EK WE (Limit) 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 3 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 3566325856 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Cost Amount Purchase 4</source>
+          <target state="translated">Plan EK WE (Limit) 4</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 4 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1629058733 - Field 3566325856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Cost Amount Purchase 4</source>
           <target state="translated">Plan EK WE (Limit) 4</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 2928629239 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Cost Amount Purchase 5</source>
+          <target state="translated">Plan EK WE (Limit) 5</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Cost Am. Purch. 5 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1629058733 - Field 2928629239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Cost Amount Purchase 5</source>
@@ -111687,11 +111747,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Inv. Turnover - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 3414035310 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Limit 1 %</source>
+          <target state="translated">Plan Limit 1 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 1 % - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1629058733 - Field 3414035310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Limit 1 %</source>
           <target state="translated">Plan Limit 1 %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 1 % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 2200116899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Limit 2 %</source>
+          <target state="translated">Plan Limit 2 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 2 % - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1629058733 - Field 2200116899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Limit 2 %</source>
@@ -111699,17 +111771,35 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 2 % - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 1214312828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Limit 3 %</source>
+          <target state="translated">Plan Limit 3 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 3 % - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1629058733 - Field 1214312828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Limit 3 %</source>
           <target state="translated">Plan Limit 3 %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 3 % - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 3182540145 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Limit 4 %</source>
+          <target state="translated">Plan Limit 4 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 4 % - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1629058733 - Field 3182540145 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Limit 4 %</source>
           <target state="translated">Plan Limit 4 %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 4 % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1629058733 - Field 2175947722 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Limit 5 %</source>
+          <target state="translated">Plan Limit 5 %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Plan Limit 5 % - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1629058733 - Field 2175947722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Limit 5 %</source>
@@ -163247,7 +163337,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3141397590 - Method 407374809 - NamedType 309314094" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Analysis Mgt - Method CreateTempPlanningEntryTable - NamedType TotalTxt</note>
         </trans-unit>
@@ -163481,7 +163571,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 112378089 - Method 3881285774 - NamedType 1261708788" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Planning Document %1</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lösche Planungsbeleg %1</target>
           <note from="Developer" annotates="general" priority="2">%1 = PlanDocNo</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Functions - Method DeletePlanDoc - NamedType DeletePlanDocLbl</note>
         </trans-unit>
@@ -163493,13 +163583,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 112378089 - Method 2815859792 - NamedType 3210029359" size-unit="char" translate="yes" xml:space="preserve">
           <source>TOTAL</source>
-          <target state="needs-translation"/>
+          <target state="translated">GESAMT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Functions - Method InsertPlanDoc - NamedType TotalCodeLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 112378089 - Method 2815859792 - NamedType 3813358891" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gesamt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Functions - Method InsertPlanDoc - NamedType TotalDescLbl</note>
         </trans-unit>
@@ -163511,7 +163601,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 112378089 - Method 3061267574 - NamedType 2410138484" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Functions - Method UpdateLevelText - NamedType TotalLbl</note>
         </trans-unit>
@@ -226073,13 +226163,13 @@
         </trans-unit>
         <trans-unit id="Page 2370878531 - Action 3647691560 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prepare Planning</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vorbereiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Action PreparePlanning - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2370878531 - Action 3198276240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release</source>
-          <target state="needs-translation"/>
+          <target state="translated">Freigeben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Action Release_Promoted - Property Caption</note>
         </trans-unit>
@@ -227417,7 +227507,7 @@
         </trans-unit>
         <trans-unit id="Page 1629058733 - Control 245426702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning View - Control Total - Property Caption</note>
         </trans-unit>
@@ -227921,13 +228011,13 @@
         </trans-unit>
         <trans-unit id="Page 3162047086 - Control 2570220432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>obsolet</source>
-          <target state="needs-adaptation">Legt die lastupdatecontroldoc fest.</target>
+          <target state="translated">obsolet</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning View OTB - Control LastUpdateControlDoc - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3162047086 - Control 2570220432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>obsolet</source>
-          <target state="needs-adaptation">Letzte Aktualisierung</target>
+          <target state="translated">obsolet</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning View OTB - Control LastUpdateControlDoc - Property Caption</note>
         </trans-unit>
@@ -227945,7 +228035,7 @@
         </trans-unit>
         <trans-unit id="Page 3162047086 - Control 245426702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning View OTB - Control Total - Property Caption</note>
         </trans-unit>
@@ -244589,43 +244679,43 @@
         </trans-unit>
         <trans-unit id="Page 946440529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scenario List</source>
-          <target state="needs-translation"/>
+          <target state="translated">Szenarien für Planung </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 946440529 - Control 1090351696 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Active field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob das Szenario aktiv ist und bereits Statistikposten erstellt wurden.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Control Active - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 946440529 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Wert des Codefeldes an.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Control Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 946440529 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Description field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Beschreibung an.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Control Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 946440529 - Control 2649176925 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the End Date field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Enddatum an.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Control End Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 946440529 - Control 1730721962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Real. Sal. Am. per Year field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den simulierten Umsatz pro Jahr an.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Control Real. Sal. Am. per Year - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 946440529 - Control 474480784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Start Date field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Startdatum an.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario List - Control Start Date - Property ToolTip</note>
         </trans-unit>
