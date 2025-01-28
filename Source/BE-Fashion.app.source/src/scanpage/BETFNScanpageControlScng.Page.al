@@ -1199,10 +1199,9 @@ page 5407509 "BET FN Scanpage Control Scng"
                 end;
         end else
             if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                if ShippingStation.Get(this.Input_G) then begin
+                if ShippingStation.Get(this.Input_G) then
                     if not CheckShippingStation() then
                         exit;
-                end;
 
         if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader_GT."No.") then
             if this.PackageHeader_GT.Get(this.Input_G) then begin                                 // Package
@@ -1919,7 +1918,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     local procedure UpdateShippingStationValue(ShippingStation: Record "BET FN Shipping Station")
     begin
         ShippingStationCode := ShippingStation.Code;
-        ShippingStation."User ID" := UserId;
+        ShippingStation."User ID" := CopyStr(UserId, 1, MaxStrLen(ShippingStation."User ID"));
         ShippingStation."Login Date" := WorkDate();
         ShippingStation.Modify();
         ClearValues(10);

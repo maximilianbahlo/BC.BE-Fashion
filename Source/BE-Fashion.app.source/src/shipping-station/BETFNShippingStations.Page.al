@@ -83,7 +83,7 @@ page 5407637 "BET FN Shipping Stations"
         if not Confirm(ConfirmationDialogTxt, true, NumberOfSelectedRecords) then
             exit;
 
-        if ShippingStation.FindSet(true) then begin
+        if ShippingStation.FindSet(true) then
             repeat
                 if ShippingStation."User ID" <> '' then begin
                     ShippingStation."User ID" := '';
@@ -91,6 +91,5 @@ page 5407637 "BET FN Shipping Stations"
                     ShippingStation.Modify();
                 end;
             until ShippingStation.Next() = 0;
-        end;
     end;
 }

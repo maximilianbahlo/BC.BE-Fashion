@@ -94,4 +94,12 @@ page 5138670 "BET FN PDM Setup"
     actions
     {
     }
+
+    trigger OnOpenPage()
+    begin
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
+        end;
+    end;
 }

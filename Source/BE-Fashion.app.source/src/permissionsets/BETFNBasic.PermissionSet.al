@@ -551,5 +551,7 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Feature Key" = RIDM,
                 tabledata "BET FN Whse. Rcpt. Freight L." = RIDM,
                 tabledata "BET FN Plan. Dim. Assign." = RIDM,
-                tabledata "BET FN Standard Unit Cost" = RIDM;
+                tabledata "BET FN Standard Unit Cost" = RIDM,
+                tabledata "BET FN Shpg Stations Rel Rpt" = RIDM,
+                tabledata "BET FN Shipping Station" = RIDM;
 }
