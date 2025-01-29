@@ -70,17 +70,21 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
     procedure CheckPhysInvtOrderLine(PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         ItemVariant: Record "Item Variant";
+        IsHandled: Boolean;
     begin
         // The inventory order does not have a release function, so there may be invalid values in the lines.
         // For this reason, everything that is relevant later in the posting must be checked here.
         // Some of the tests are also included in the posting, but that is too late for the user because the recording would then have to be deleted again
-        if PhysInvtOrderLine."BET FN Identification Nos Type" <> PhysInvtOrderLine."BET FN Identification Nos Type"::Default then begin
-            PhysInvtOrderLine.TestField("Variant Code");
-            PhysInvtOrderLine.TestField("BET FN Colour");
-            PhysInvtOrderLine.TestField("BET FN Size Run");
-            PhysInvtOrderLine.TestField("BET FN Size");
-            ItemVariant.Get(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code");
-        end;
+        IsHandled := false;
+        OnBeforeCheckFNFieldsOnPhysInvOrderLine(ItemVariant, PhysInvtOrderLine, IsHandled);
+        if not IsHandled then
+            if PhysInvtOrderLine."BET FN Identification Nos Type" <> PhysInvtOrderLine."BET FN Identification Nos Type"::Default then begin
+                PhysInvtOrderLine.TestField("Variant Code");
+                PhysInvtOrderLine.TestField("BET FN Colour");
+                PhysInvtOrderLine.TestField("BET FN Size Run");
+                PhysInvtOrderLine.TestField("BET FN Size");
+                ItemVariant.Get(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code");
+            end;
     end;
 
     procedure CheckPhysInvtRecordLine(PhysInvtRecordLine: Record "Phys. Invt. Record Line")
@@ -105,6 +109,11 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckFNFields(ItemVariant: Record "Item Variant"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckFNFieldsOnPhysInvOrderLine(ItemVariant: Record "Item Variant"; PhysInventoryOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
     begin
     end;
 }
