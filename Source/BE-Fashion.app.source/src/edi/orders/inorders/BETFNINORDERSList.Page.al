@@ -240,27 +240,29 @@ page 5079460 "BET FN IN ORDERS List"
 
                     trigger OnAction()
                     var
-                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CheckQst: Label 'Check %1 %2?', Comment = '%1 %2';
+                        RecordVariant: Variant;
                     begin
-                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if INORDERSHeader_LT.FindSet(true) then
-                            if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, INORDERSHeader_LT.Count(), Rec.TableCaption()), false) then
-                                INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
+                        BETFNINORDERSHeader.Reset();
+                        CurrPage.SetSelectionFilter(BETFNINORDERSHeader);
 
-                        /*statt:
-                        if Confirm(Text001_L,false,TABLECAPTION) then begin
-                          CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                          if INORDERSHeader_LT.FindSet(true) then begin
-                            repeat
-                              INORDERSMgt_LC.CheckINORDERS(INORDERSHeader_LT);
-                            until INORDERSHeader_LT.Next() = 0;
-                          end;
-                        end;                        
-                        */
+                        if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, BETFNINORDERSHeader.Count(), Rec.TableCaption()), false) then begin
+                            //INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
+                            BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
 
+                            if BETFNEDISetup."ORDERS Message name" = '' then
+                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+
+                            RecordVariant := BETFNINORDERSHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."ORDERS Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("&Process IN ORDERS (Selection)")
@@ -272,27 +274,29 @@ page 5079460 "BET FN IN ORDERS List"
 
                     trigger OnAction()
                     var
-                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create %1 Sales Orders?', Comment = '%1';
+                        RecordVariant: Variant;
                     begin
-                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if INORDERSHeader_LT.FindSet(true) then
-                            if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, INORDERSHeader_LT.Count()), false) then
-                                INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
+                        BETFNINORDERSHeader.Reset();
+                        CurrPage.SetSelectionFilter(BETFNINORDERSHeader);
 
-                        /*statt:
-                        if Confirm(Text001_L,false,TABLECAPTION) then begin
-                          CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                          if INORDERSHeader_LT.FindSet(true) then begin
-                            repeat
-                              INORDERSMgt_LC.CreateSalesOrderFromINORDERS(INORDERSHeader_LT);
-                            until INORDERSHeader_LT.Next() = 0;
-                          end;
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, BETFNINORDERSHeader.Count()), false) then begin
+                            //INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
+                            BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+
+                            if BETFNEDISetup."ORDERS Message name" = '' then
+                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+
+                            RecordVariant := BETFNINORDERSHeader;
+                            BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDERS Message name", RecordVariant, true, false, false);
+
+                            if Rec.Find('=') then;
                         end;
-                        */
-
                     end;
                 }
                 action("Archive Document manually")

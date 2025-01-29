@@ -15,9 +15,20 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     trigger OnRun()
     var
-        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        RecordVariant: Variant;
     begin
-        BatchProcessInORDERS(INORDERSHeader_LT, true);
+        //BatchProcessInORDERS(INORDERSHeader_LT, true);
+        BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+
+        if BETFNEDISetup."ORDERS Message name" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+
+        RecordVariant := BETFNINORDERSHeader;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDERS Message name", RecordVariant, true, true, HideDialog_G);
     end;
 
     var

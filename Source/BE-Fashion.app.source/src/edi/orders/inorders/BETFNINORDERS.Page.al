@@ -317,14 +317,28 @@ page 5079458 "BET FN IN ORDERS"
 
                     trigger OnAction()
                     var
-                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CheckQst: Label 'Check %1 %2?', Comment = '%1 %2';
+                        RecordVariant: Variant;
                     begin
-                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, Rec.TableCaption(), Rec."No."), false) then
-                            INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
+                        if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, Rec.TableCaption(), Rec."No."), false) then begin
+                            //INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
+                            BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+                            if BETFNEDISetup."ORDERS Message name" = '' then
+                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+
+                            BETFNINORDERSHeader := Rec;
+                            BETFNINORDERSHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINORDERSHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."ORDERS Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("&Process IN ORDERS")
@@ -336,14 +350,28 @@ page 5079458 "BET FN IN ORDERS"
 
                     trigger OnAction()
                     var
-                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create a Sales Order from %1 %2?', Comment = '%1 %2';
+                        RecordVariant: Variant;
                     begin
-                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, Rec.TableCaption(), Rec."No."), false) then
-                            INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, Rec.TableCaption(), Rec."No."), false) then begin
+                            //INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
+                            BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+                            if BETFNEDISetup."ORDERS Message name" = '' then
+                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+
+                            BETFNINORDERSHeader := Rec;
+                            BETFNINORDERSHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINORDERSHeader;
+                            BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDERS Message name", RecordVariant, true, false, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("Archive Document manually")
