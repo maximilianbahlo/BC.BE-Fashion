@@ -42,10 +42,11 @@ codeunit 5079353 "BET FN Init Planning Setup"
         // Umsatzplanung auf Ebene Filiale:
         PlanningType_LT.Init();
         PlanningType_LT.Code := 'UMSATZ';
-        PlanningType_LT.Description := 'Umsatzplanung (Filiale)';
+        PlanningType_LT.Description := 'Umsatzplanung (Land + Filiale)';
         PlanningType_LT."Write Planning Entries" := true;
         PlanningType_LT."Layout Template" := 'UMSATZ';
-        PlanningType_LT.Level1 := 'FILIALE';
+        PlanningType_LT.Level1 := 'LAND';
+        PlanningType_LT.Level2 := 'FILIALE';
         PlanningType_LT."Use Date Level" := true;
         PlanningType_LT."Planning Process Type" := PlanningType_LT."Planning Process Type"::SalesPlan;
         PlanningType_LT."Auto Filter On Level Changing" := true;
@@ -54,7 +55,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         // Limitplanung auf Ebene Marke + HWG (mit Zuordnungstabelle):
         PlanningType_LT.Init();
         PlanningType_LT.Code := 'LIMIT';
-        PlanningType_LT.Description := 'Limitplanung (ABTEILUNG+HWG)';
+        PlanningType_LT.Description := 'Limitplanung (Abteilung + HWG)';
         PlanningType_LT."Write Planning Entries" := true;
         PlanningType_LT."Layout Template" := 'LIMIT';
         PlanningType_LT.Level1 := 'ABTEILUNG';
@@ -62,18 +63,20 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanningType_LT."Use Date Level" := true;
         PlanningType_LT."Check Dim. Assign. Table" := true;
         PlanningType_LT."Planning Process Type" := PlanningType_LT."Planning Process Type"::PurchasePlan;
+        PlanningType_LT."Auto Filter On Level Changing" := true;
         PlanningType_LT.Insert();
 
         // Auftragseingangsplanung auf Ebene Vertreter + Kunde:
         PlanningType_LT.Init();
         PlanningType_LT.Code := 'AUFTRAG';
-        PlanningType_LT.Description := 'Auftragseingangsplanung (Vertreter+Debitor)';
+        PlanningType_LT.Description := 'Auftragseingangsplanung (Vertreter + Debitor)';
         PlanningType_LT."Write Planning Entries" := true;
         PlanningType_LT."Layout Template" := 'AUFTRAG';
         PlanningType_LT.Level1 := 'VERTRETER';
         PlanningType_LT.Level2 := 'DEBITOR';
         PlanningType_LT."Use Date Level" := true;
         PlanningType_LT."Planning Process Type" := PlanningType_LT."Planning Process Type"::SalesOrderPlan;
+        PlanningType_LT."Auto Filter On Level Changing" := true;
         PlanningType_LT.Insert();
     end;
 
@@ -92,6 +95,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanLayoutTemplate_LT."Plan Sal. Am. Difference %" := true;         // Plan VK-Umsatzentwicklung zu VJ
         PlanLayoutTemplate_LT."Plan Sales Percentage" := true;              // Plan VK-Umsatz %-Anteil
         PlanLayoutTemplate_LT."Ref. Sales Amount" := true;                  // VJ VK-Umsatz
+        PlanLayoutTemplate_LT."Ref. Sales Percentage" := true;              // VJ VK-Umsatz %-Anteil
         PlanLayoutTemplate_LT.Insert();
 
         // LIMIT:
@@ -289,6 +293,9 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanningLevel_LT."Fash. Stat. Entry Field" := FashStatEntry_LT.FieldNo("Location Code");
         PlanningLevel_LT.Activated := true;
         PlanningLevel_LT."Description in Document" := PlanningLevel_LT."Description in Document"::Both;
+        // Zuordnung LAND:
+        PlanningLevel_LT."Assigned to Index" := 'LAND';
+        PlanningLevel_LT."Assigned to Index Field No." := Location_LT.FieldNo("Country/Region Code");
         PlanningLevel_LT.Insert();
 
         // Filialgruppe:
