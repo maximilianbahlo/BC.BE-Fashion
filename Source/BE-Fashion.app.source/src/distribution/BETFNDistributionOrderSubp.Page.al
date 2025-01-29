@@ -506,6 +506,7 @@ page 5079294 "BET FN Distribution Order Subp"
 
     local procedure LotQuantityOnAfterValidate()
     begin
+        CurrPage.SaveRecord();
         CurrPage.Update(false);
     end;
     /// <summary>

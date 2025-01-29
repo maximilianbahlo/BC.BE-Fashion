@@ -72,11 +72,6 @@ page 5232591 "BET FN Item Request"
                 {
                     Importance = Additional;
                     Editable = true;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                    end;
                 }
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
@@ -90,7 +85,6 @@ page 5232591 "BET FN Item Request"
                     trigger OnValidate()
                     begin
                         ContactFieldsMgt();
-                        CurrPage.Update(false);
                     end;
                 }
 

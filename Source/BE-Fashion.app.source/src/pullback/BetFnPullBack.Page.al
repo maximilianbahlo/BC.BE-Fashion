@@ -34,10 +34,6 @@ page 5594100 "BET FN Pull Back"
                 {
                     ShowMandatory = true;
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                    end;
                 }
                 field(PullBackToLocationName; Rec."Pull Back to Location Name")
                 {

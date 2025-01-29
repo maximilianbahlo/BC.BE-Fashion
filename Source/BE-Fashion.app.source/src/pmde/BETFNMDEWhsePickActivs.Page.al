@@ -25,7 +25,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"Single Order");
-                            CurrPage.Update(false);
                         end;
                     }
                     field("Whse. Single Picks (assigned)"; Rec."Whse. Single Picks (assigned)")
@@ -33,7 +32,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"Single Order");
-                            CurrPage.Update(false);
                         end;
                     }
                 }
@@ -45,7 +43,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"Multi Order");
-                            CurrPage.Update(false);
                         end;
                     }
                     field("Whse. Multi Picks (assigned)"; Rec."Whse. Multi Picks (assigned)")
@@ -53,7 +50,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"Multi Order");
-                            CurrPage.Update(false);
                         end;
                     }
                 }
@@ -65,7 +61,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"One Item Order");
-                            CurrPage.Update(false);
                         end;
                     }
                     field("Whse.OneItem Picks (assigned)"; Rec."Whse.OneItem Picks (assigned)")
@@ -73,7 +68,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"One Item Order");
-                            CurrPage.Update(false);
                         end;
                     }
                 }

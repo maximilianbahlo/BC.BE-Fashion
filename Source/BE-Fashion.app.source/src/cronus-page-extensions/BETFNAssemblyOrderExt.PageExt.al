@@ -19,11 +19,6 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
             {
                 ApplicationArea = All;
                 Enabled = IsAsmToOrderEditable_FN;
-
-                trigger OnValidate()
-                begin
-                    CurrPage.Update(false);
-                end;
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {

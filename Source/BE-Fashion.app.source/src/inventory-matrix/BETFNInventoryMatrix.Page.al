@@ -525,16 +525,11 @@ page 5079316 "BET FN Inventory Matrix"
                             trigger OnValidate()
                             begin
                                 ShowOnPush();
-                                CurrPage.Update(false);
                             end;
                         }
                         field("End Date Keep in Stock Qty."; Rec."Ending Date Keep in Stock Qty.")
                         {
                             Caption = 'End Date Keep in Stock Qty.';
-                            trigger OnValidate()
-                            begin
-                                CurrPage.Update(false);
-                            end;
                         }
                     }
                 }

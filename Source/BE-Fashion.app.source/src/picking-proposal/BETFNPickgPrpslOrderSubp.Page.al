@@ -83,10 +83,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Block Allocation"; Rec."Block Allocation")
                 {
-                    trigger OnValidate()
-                    begin
-                        BlockAllocationOnAfterValidate();
-                    end;
                 }
                 field("Blocking Code"; Rec."Blocking Code")
                 {
@@ -416,11 +412,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         GetSelectedLines(PickingProposalPreselection_LT);
         Clear(PickingProposalMgt_LC);
         PickingProposalMgt_LC.ShowPickPropLinesFromPresel(PickingProposalPreselection_LT, 2);  // show all
-    end;
-
-    local procedure BlockAllocationOnAfterValidate()
-    begin
-        CurrPage.Update(false);
     end;
 
     [Obsolete('#33541 Resolve warnings. Will be removed, because of no references.', '24.4')]

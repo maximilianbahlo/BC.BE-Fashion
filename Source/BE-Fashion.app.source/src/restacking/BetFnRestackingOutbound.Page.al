@@ -71,7 +71,7 @@ page 5594115 "BET FN Restacking Outbound"
                     trigger OnValidate()
                     begin
                         Rec.CheckMaxDistrQty(Rec."Qty. to distribute", xRec."Qty. to distribute");
-                        CurrPage.Update(false);
+                        CurrPage.Update();
                     end;
                 }
                 field(ToDistribute; Rec."To distribute")

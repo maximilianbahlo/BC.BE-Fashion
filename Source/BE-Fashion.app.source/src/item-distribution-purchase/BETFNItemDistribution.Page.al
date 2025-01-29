@@ -69,10 +69,6 @@ page 5079310 "BET FN Item Distribution"
                     ShowCaption = false;
                     field("Distribute %"; Rec."Distribute %")
                     {
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update(false);
-                        end;
                     }
                     field("Distribution Option"; Rec."Distribution Option")
                     {
@@ -95,10 +91,6 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Distribute Rests"; Rec."Distribute Rests")
                     {
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update(false);
-                        end;
                     }
                 }
             }

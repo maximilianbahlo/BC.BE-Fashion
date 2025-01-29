@@ -52,11 +52,6 @@ page 5138656 "BET FN Scenario Dimension Line"
                 field(Percentage; Rec.Percentage)
                 {
                     Editable = PercentageEditable;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                    end;
                 }
                 field("Avg. Price"; Rec."Avg. Price")
                 {

@@ -48,11 +48,6 @@ page 5079358 "BET FN Stock Item Cat Seas"
                 {
                     Style = Strong;
                     StyleExpr = true;
-
-                    trigger OnValidate()
-                    begin
-                        Depreciation37OnAfterValidate();
-                    end;
                 }
                 field(Quantity; Rec.Quantity)
                 {
@@ -77,10 +72,5 @@ page 5079358 "BET FN Stock Item Cat Seas"
     actions
     {
     }
-
-    local procedure Depreciation37OnAfterValidate()
-    begin
-        CurrPage.Update(false);
-    end;
 }
 

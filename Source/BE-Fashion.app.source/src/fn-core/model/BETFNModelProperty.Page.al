@@ -70,21 +70,11 @@ page 5138708 "BET FN Model Property"
                 {
                     Style = Strong;
                     StyleExpr = ValueEmphasize;
-
-                    trigger OnValidate()
-                    begin
-                        ValueOnAfterValidate();
-                    end;
                 }
                 field(Description; Rec.Description)
                 {
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                    end;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
@@ -254,12 +244,6 @@ page 5138708 "BET FN Model Property"
     local procedure PropertyOnAfterValidate()
     begin
         Rec.CalcFields("Description Property");
-        CurrPage.Update(false);
-    end;
-
-    local procedure ValueOnAfterValidate()
-    begin
-        CurrPage.Update(false);
     end;
 
     local procedure TypeOnFormat()

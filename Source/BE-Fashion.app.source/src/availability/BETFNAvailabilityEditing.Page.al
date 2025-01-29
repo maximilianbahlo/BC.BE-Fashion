@@ -1769,7 +1769,6 @@ page 5079457 "BET FN Availability Editing"
 
         UpdateTotals(Rec, TempAvailMatrixLineShow_GTT);
         Rec.Get(Rec."Source Type", Rec."Source Document Type", Rec."Source Document No.", Rec."Item No.", Rec."Size Run", Rec.Colour, Rec."Line No.");
-        CurrPage.Update(false);
     end;
 
     local procedure DateOnFormat()

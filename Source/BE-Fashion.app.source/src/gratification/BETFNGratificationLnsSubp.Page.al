@@ -43,20 +43,10 @@ page 5079248 "BET FN Gratification Lns Subp"
                 field("Gratification %"; Rec."Gratification %")
                 {
                     BlankZero = true;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                    end;
                 }
                 field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
                     BlankZero = true;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                    end;
                 }
                 field("Calculated Gratification %"; Rec."Calculated Gratification %")
                 {

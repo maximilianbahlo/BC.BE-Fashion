@@ -44,7 +44,6 @@ page 5232717 "BET FN Picking Proposal"
                     trigger OnValidate()
                     begin
                         SetVisibleSubform();
-                        CurrPage.Update(false);
                     end;
                 }
                 field("Whs. Shipments for User"; Rec."Whs. Shipments for User")

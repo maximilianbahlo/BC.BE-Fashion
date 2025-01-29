@@ -41,11 +41,6 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
                 {
                     Style = Strong;
                     StyleExpr = true;
-
-                    trigger OnValidate()
-                    begin
-                        Depreciation37OnAfterValidate();
-                    end;
                 }
                 field(Quantity; Rec.Quantity)
                 {
@@ -70,10 +65,5 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
     actions
     {
     }
-
-    local procedure Depreciation37OnAfterValidate()
-    begin
-        CurrPage.Update(false);
-    end;
 }
 
