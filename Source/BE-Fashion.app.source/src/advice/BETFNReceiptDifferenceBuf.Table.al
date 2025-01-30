@@ -687,12 +687,10 @@ table 5407691 "BET FN Receipt Difference Buf"
                             repeat
                                 // Rechnungszeile holen
                                 // TotalAmount_L += Round(-TempRcptDiffBuffer_LTT."Total Amount"); //ML THK 30.08.12
-
-                                RcptDifferences_LT.LockTable();
+                                RcptDifferences_LT.ReadIsolation := ReadIsolation::UpdLock;
                                 RcptDifferences_LT.Get(TempRcptDiffBuffer_LTT."Diff. Entry No.");
                                 RcptDifferences_LT."Purch. Credit Memo Created" := true;
                                 RcptDifferences_LT."Purch. Credit Memo No." := PurchaseHeader_LT."No.";
-
                                 RcptDifferences_LT.Finished := true;
                                 RcptDifferences_LT.Modify();
                             until TempRcptDiffBuffer_LTT.Next() = 0;
@@ -736,7 +734,7 @@ table 5407691 "BET FN Receipt Difference Buf"
             DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.Count(), CreateCreditMemosTxt);
 
             repeat
-                RcptDifferences_LT.LockTable();
+                RcptDifferences_LT.ReadIsolation := RcptDifferences_LT.ReadIsolation::UpdLock;
                 RcptDifferences_LT.Get(RcptDiffBuffer_PT."Diff. Entry No.");
                 if not RcptDifferences_LT.Finished then begin
                     RcptDifferences_LT.Finished := true;

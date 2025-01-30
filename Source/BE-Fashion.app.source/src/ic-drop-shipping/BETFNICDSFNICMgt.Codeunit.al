@@ -246,7 +246,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
             // Do not send the ic purchase order deletion again if it comes from ic transaction themselves
             ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"Return Order");
             ICInboxTransaction.SetRange("BET FN Delete Purchase Ord No", PurchaseHeader."No.");
-            ICInboxTransaction.LockTable();
+
             if ICInboxTransaction.IsEmpty() then
                 SendICPurchaseReturnOrder(PurchaseHeader, true);
         end;
@@ -265,7 +265,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."Use Fashion IC" and BETFNIntercompanySetup."IC Drop Shipping" then
             if ReturnReceiptHeader.Get(ReturnReceiptHeaderNo) and ReturnReceiptHeader."BET FN IC Drop Shipping" and (ReturnReceiptHeader."BET FN Intercompany Source Co" <> '') then begin
-                GeneralLedgerSetup.LockTable();
+                GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
                 GeneralLedgerSetup.Get();
                 NextTransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
                 GeneralLedgerSetup."Last IC Transaction No." := NextTransactionNo;
@@ -503,8 +503,8 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
         SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
         SalesInvoiceLine.SetFilter("Shipment No.", '<>%1', '');
-        SalesInvoiceLine.LockTable();
-        if SalesInvoiceLine.Find('-') then
+
+        if SalesInvoiceLine.FindSet(true) then
             repeat
                 if not TempSalesShipmentHeaderT.Get(SalesInvoiceLine."Shipment No.") then begin
 
@@ -545,7 +545,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
                 ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
                 ICInboxTransaction.SetRange("Document No.", TempSalesShipmentHeaderT."No.");
                 ICInboxTransaction.SetFilter("Transaction No.", '<>%1', ICTransactionNo);
-                ICInboxTransaction.LockTable();
+
                 if not ICInboxTransaction.IsEmpty() then
                     exit(false);
 

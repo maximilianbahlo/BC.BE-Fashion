@@ -469,9 +469,11 @@ report 5407619 "BET FN Price Level Analysis"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParameterPrLvlAnaly.Reset();
-        BETFNParameterPrLvlAnaly.LockTable();
+        BETFNParameterPrLvlAnaly.ReadIsolation := BETFNParameterPrLvlAnaly.ReadIsolation::UpdLock;
+
         if BETFNParameterPrLvlAnaly.FindLast() then
             RequestID := BETFNParameterPrLvlAnaly."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParameterPrLvlAnaly.Init();

@@ -835,7 +835,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         if BETFNPackagePreIntP.FindSet(false) then
             repeat
                 Clear(BETFNPackagePreIntP2);
-                BETFNPackagePreIntP2.LockTable();
+                BETFNPackagePreIntP2.ReadIsolation := BETFNPackagePreIntP2.ReadIsolation::UpdLock;
+
                 if not BETFNPackagePreIntP2.Get(BETFNPackagePreIntP."Document No.", BETFNPackagePreIntP."Internal Package No.") then begin
                     BETFNPackagePreIntP2.Init();
                     BETFNPackagePreIntP2 := BETFNPackagePreIntP;
@@ -867,7 +868,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         if BETFNPackagePreacquLine.FindSet(false) then
             repeat
                 Clear(BETFNPackagePreacquLine2);
-                BETFNPackagePreacquLine2.LockTable();
+                BETFNPackagePreacquLine2.ReadIsolation := BETFNPackagePreacquLine2.ReadIsolation::UpdLock;
+
                 if not BETFNPackagePreacquLine2.Get(BETFNPackagePreacquLine."Document No.", BETFNPackagePreacquLine."Internal Package No.", BETFNPackagePreacquLine."Item No.",
                                                     BETFNPackagePreacquLine."Variant Code")
                 then begin

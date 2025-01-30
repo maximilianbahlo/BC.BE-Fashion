@@ -1564,7 +1564,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTStatisticEntry_LT: Record "BET FN IN SLSRPT Statistic Ent";
     begin
         if INSLSRPTStatisticEntry_PT."Entry No." = 0 then begin
-            INSLSRPTStatisticEntry_LT.LockTable();
+            INSLSRPTStatisticEntry_LT.ReadIsolation := INSLSRPTStatisticEntry_LT.ReadIsolation::UpdLock;
+
             if INSLSRPTStatisticEntry_LT.FindLast() then
                 INSLSRPTStatisticEntry_PT."Entry No." := INSLSRPTStatisticEntry_LT."Entry No." + 1
             else
@@ -1587,13 +1588,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
         if INSLSRPTLine_LT.FindSet(false) then begin
-            INSLSRPTStatisticEntry_LT.LockTable();
             INSLSRPTStatisticEntry_LT.Reset();
+            INSLSRPTStatisticEntry_LT.ReadIsolation := INSLSRPTStatisticEntry_LT.ReadIsolation::UpdLock;
+
             if INSLSRPTStatisticEntry_LT.FindLast() then
                 NextEntryNo_L := INSLSRPTStatisticEntry_LT."Entry No." + 1
             else
                 NextEntryNo_L := 1;
+
             Clear(INSLSRPTStatisticEntry_LT);
+
             repeat
                 FillStatisticEntry(INSLSRPTStatisticEntry_LT, INSLSRPTLine_LT, NextEntryNo_L);
                 InsertStatisticEntry(INSLSRPTStatisticEntry_LT);

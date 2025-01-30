@@ -1161,7 +1161,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll: DataTransfer;
     begin
         /*
-        PurchaseLine.LockTable();
         if not PurchaseLine.IsEmpty() then
             PurchaseLine.ModifyAll("BET FN Vendor Item No.", '');
         */
@@ -1298,7 +1297,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll: DataTransfer;
     begin
         /*
-        Item.LockTable();
         if not Item.IsEmpty() then
             Item.ModifyAll("BET FN Creation Date", 0D);
         */
@@ -2211,7 +2209,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue: Code[50];
     begin
         /*
-        BETFNRestackingScanRequest.LockTable();
         if not BETFNRestackingScanRequest.IsEmpty() then begin
             BETFNRestackingScanRequest.ModifyAll("Request Created User", '');
             BETFNRestackingScanRequest.ModifyAll("Request Created Date", 0D);

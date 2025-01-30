@@ -78,10 +78,9 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
             GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
             GetSourceDocuments_LR.RunModal();
         end;
-        WhseReceiptHeader_PT.LockTable();
-        ;
-        WhseReceiptHeader_PT.Get(WhseReceiptHeader_PT."No.");
 
+        WhseReceiptHeader_PT.ReadIsolation := WhseReceiptHeader_PT.ReadIsolation::UpdLock;
+        WhseReceiptHeader_PT.Get(WhseReceiptHeader_PT."No.");
         WhseReceiptHeader_PT."Document Status" := WhseReceiptHeader_PT.GetHeaderStatus(0);
         WhseReceiptHeader_PT.Modify();
 

@@ -60,7 +60,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
                     if CreateFirstLastReceipt_L then begin
                         //Erstes WE-Datum
-                        FirstReceiptDate_LT.LockTable();
+                        FirstReceiptDate_LT.ReadIsolation := FirstReceiptDate_LT.ReadIsolation::UpdLock;
+
                         if not FirstReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
                             FirstReceiptDate_LT.Init();
                             FirstReceiptDate_LT."Item No." := ItemLedgerEntry_PT."Item No.";
@@ -77,7 +78,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         end;
 
                         //Letztes WE-Datum
-                        LastReceiptDate_LT.LockTable();
+                        LastReceiptDate_LT.ReadIsolation := LastReceiptDate_LT.ReadIsolation::UpdLock;
+
                         if not LastReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
                             LastReceiptDate_LT.Init();
                             LastReceiptDate_LT."Item No." := ItemLedgerEntry_PT."Item No.";
@@ -127,7 +129,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
         //In-Season Artikelverfolgung
         if ItemLedgerEntry.Quantity <> 0 then begin
-            BETFNInSeasonItemTrkg.LockTable();
+            BETFNInSeasonItemTrkg.ReadIsolation := BETFNInSeasonItemTrkg.ReadIsolation::UpdLock;
+
             Clear(CurrentCalendarWeek);
             Clear(CurrentYear);
             CurrentCalendarWeek := Date2DWY(ItemLedgerEntry."Posting Date", 2);
@@ -177,7 +180,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 BETFNInSeasonItemTrkg."Gross Sales Price (LCY)" := ItemLedgerEntry."BET FN Gross Sales Price LCY";
                 BETFNInSeasonItemTrkg.Insert();
             end else begin
-                BETFNInSeasonItemTrkg.LockTable();
                 BETFNInSeasonItemTrkg."Inventory Modification" := BETFNInSeasonItemTrkg."Inventory Modification" +
                                                                     ItemLedgerEntry.Quantity;
                 case ItemLedgerEntry."Entry Type" of
@@ -215,6 +217,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
+        ProcessingDialog: Dialog;
         ConfirmActiveTxt: Label 'This will create all records in %1 for existing Item Ledger Entries. Do you want to continue?', Comment = '%1: Item No.';
         ConfirmDeactiveTxt: Label 'This will delete all records in %1 for existing Item Ledger Entries. Do you want to continue?', Comment = '%1: Item No.';
         DialogTxt: Label 'Processing...';
@@ -223,24 +226,30 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             if ConfirmManagement.GetResponse(StrSubstNo(ConfirmActiveTxt, BETFNInSeasonItemTrkg.TableCaption()), true) then begin
                 ItemLedgerEntry.Reset();
                 ItemLedgerEntry.SetRange("Item No.", Item."No.");
+
                 if ItemLedgerEntry.FindSet() then begin
                     BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count, DialogTxt);
+
                     repeat
                         BETFNDialogMgt.UpdateDialog(0);
                         InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);
                     until ItemLedgerEntry.Next() = 0;
+
                     BETFNDialogMgt.CloseDialog();
                 end;
             end;
-        end
-        else
+        end else
             if ConfirmManagement.GetResponse(StrSubstNo(ConfirmDeactiveTxt, Item."No."), true) then begin
+                BETFNInSeasonItemTrkg.Reset();
                 BETFNInSeasonItemTrkg.SetRange("Item No.", Item."No.");
-                Clear(BETFNDialogMgt);
-                BETFNDialogMgt.OpenDialog(BETFNInSeasonItemTrkg.Count, DialogTxt);
-                BETFNInSeasonItemTrkg.LockTable();
-                BETFNInSeasonItemTrkg.DeleteAll();
-                BETFNDialogMgt.CloseDialog();
+
+                Clear(ProcessingDialog);
+                ProcessingDialog.Open(DialogTxt);
+
+                if not BETFNInSeasonItemTrkg.IsEmpty() then
+                    BETFNInSeasonItemTrkg.DeleteAll();
+
+                ProcessingDialog.Close();
             end;
     end;
 

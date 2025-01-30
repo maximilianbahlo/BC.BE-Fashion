@@ -303,7 +303,7 @@ page 5138634 "BET FN OTB Statistic"
         LevelDoesNotExistErr: Label 'Level %1 does not exist.', Comment = '%1';
     begin
         Season_LT.Get(PurchHeader_PT."BET FN Order Season");
-        TempOTBStatLine_GTT.LockTable();
+
         TempOTBStatLine_GTT.Reset();
         TempOTBStatLine_GTT.DeleteAll();
 

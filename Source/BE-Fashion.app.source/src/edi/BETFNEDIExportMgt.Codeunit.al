@@ -1582,10 +1582,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
         // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
         if PurchCrMemoLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
-            EDIExportEntry_LT.LockTable();
+            EDIExportEntry_LT.ReadIsolation := EDIExportEntry_LT.ReadIsolation::UpdLock;
+
             if EDIExportEntry_LT.Get(PurchCrMemoLine_PT."BET FN Source Entry No") then begin
                 EDIExportEntry_LT.Invoiced := true;
-                // statt: EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
                 EDIExportEntry_LT."Cost Amount (Actual)" := PurchCrMemoLine_PT."Line Amount";
                 ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
                 EDIExportEntry_LT.Modify();

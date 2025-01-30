@@ -440,7 +440,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Sales Order Corrections"));
 
         CorrectionEntry_LT.Reset();
-        CorrectionEntry_LT.LockTable();
+        CorrectionEntry_LT.ReadIsolation := CorrectionEntry_LT.ReadIsolation::UpdLock;
+
         if CorrectionEntry_LT.FindLast() then
             LastCorrectionEntryNo_G := CorrectionEntry_LT."Entry No." + 1
         else
@@ -544,9 +545,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             a := 0;
         end;
 
-#pragma warning disable AA0181
         if SalesLine.FindSet(true) then
-#pragma warning restore AA0181
             repeat
                 if ShowWindow_P then begin
                     a += 1;
@@ -580,12 +579,13 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                             TempSalesHeader_GTT := SalesHeader;
                             TempSalesHeader_GTT.Insert();
 
-                            SalesLine.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
+                            //SalesLine.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
                         end;
                     end;
 
-                    SalesLine2.LockTable();
-                    SalesLine2.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
+                    SalesLine2 := SalesLine;
+                    SalesLine2.Find('=');   // must exist, the sales header may have been reopened above
+                    SalesLine := SalesLine2;
 
                     case OrderCorrectionLine_PT.Type of
                         OrderCorrectionLine_PT.Type::Substitute,

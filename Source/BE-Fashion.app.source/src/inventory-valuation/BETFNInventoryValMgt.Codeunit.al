@@ -488,7 +488,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 then
                     Error(ReductionAmountMustBeLowerThanCostAmount_Err);
 
-                Item_LT.LockTable();
+                Item_LT.ReadIsolation := Item_LT.ReadIsolation::UpdLock;
                 Item_LT.Get(InventoryValuationLine_PT."Item No.");
                 if not CheckAdjusted(Item_LT, InventoryValHeader_PT."Posting Date Revaluation") then
                     CallAdjustment(Item_LT);
@@ -678,7 +678,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
             ItemJnlLine_LT.SetRange("Journal Template Name", InventoryValuation_PT."Journal Template Name");
             ItemJnlLine_LT.SetRange("Journal Batch Name", InventoryValuation_PT."Journal Batch Name");
             ItemJnlLine_LT.SetFilter("Item No.", '<>%1', '');
-            ItemJnlLine_LT.LockTable();
+
             if ItemJnlLine_LT.IsEmpty() then begin
                 InventoryValuation_LT.Get(InventoryValuation_PT."No.");
                 InventoryValuation_LT."Revaluation Posted" := true;

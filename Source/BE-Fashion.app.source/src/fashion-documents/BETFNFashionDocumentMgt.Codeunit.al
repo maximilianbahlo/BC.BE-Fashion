@@ -491,8 +491,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
     begin
         BETFNFashionDocument.TestField("Source Table", Database::"BET FN Colours Assigned");
-        BETFNColoursAssigned.LockTable();
+        BETFNColoursAssigned.ReadIsolation := BETFNColoursAssigned.ReadIsolation::UpdLock;
         BETFNColoursAssigned.GetBySystemId(BETFNFashionDocument."Source SystemId");
+
         if not IsNullGuid(BETFNColoursAssigned."Picture (Media)".MediaId()) then begin
             Clear(BETFNColoursAssigned."Picture (Media)");
             BETFNColoursAssigned.Modify();

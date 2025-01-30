@@ -37,7 +37,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         //delete existing lines
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
-        InvoiceListLine_LT.LockTable();
+
         if not InvoiceListLine_LT.IsEmpty() then
             if not ConfirmManagement.GetResponse(StrSubstNo(ExistingLinesWillBeDeletedQst, InvoiceListHeader_PT."No."), false) then
                 exit;
@@ -45,14 +45,15 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         //deletes lines
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
-        InvoiceListLine_LT.LockTable();
+
         if not InvoiceListLine_LT.IsEmpty() then
             InvoiceListLine_LT.DeleteAll();
 
         //calc new line no.
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
-        InvoiceListLine_LT.LockTable();
+        InvoiceListLine_LT.ReadIsolation := InvoiceListLine_LT.ReadIsolation::UpdLock;
+
         if InvoiceListLine_LT.FindLast() then
             NextLineNo_L := InvoiceListLine_LT."Line No." + 10000
         else

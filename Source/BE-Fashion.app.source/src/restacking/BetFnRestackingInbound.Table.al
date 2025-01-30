@@ -437,7 +437,7 @@ table 5594117 "BET FN Restacking Inbound"
                 BETFNRestackingInboundColour.SetRange("From-Location Code", Rec."From-Location Code");
                 BETFNRestackingInboundColour.SetRange("To-Location Code", Rec."To-Location Code");
                 BETFNRestackingInboundColour.SetRange("Variant Code", '');
-                BETFNRestackingInboundColour.LockTable();
+                BETFNRestackingInboundColour.ReadIsolation := BETFNRestackingInboundColour.ReadIsolation::UpdLock;
                 BETFNRestackingInboundColour.FindFirst();    // must exist
 
                 BETFNRestackingInboundColour.Delete(true);
@@ -463,7 +463,7 @@ table 5594117 "BET FN Restacking Inbound"
         BETFNRestackingInboundColour.SetRange("From-Location Code", Rec."From-Location Code");
         BETFNRestackingInboundColour.SetRange("To-Location Code", Rec."To-Location Code");
         BETFNRestackingInboundColour.SetRange("Variant Code", '');
-        BETFNRestackingInboundColour.LockTable();
+        BETFNRestackingInboundColour.ReadIsolation := BETFNRestackingInboundColour.ReadIsolation::UpdLock;
         BETFNRestackingInboundColour.FindFirst();    // must exist
 
         if not FromDelete then begin

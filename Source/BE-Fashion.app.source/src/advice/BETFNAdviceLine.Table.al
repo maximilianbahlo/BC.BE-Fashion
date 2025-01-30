@@ -525,6 +525,10 @@ table 5079407 "BET FN Advice Line"
         {
             IncludedFields = "Quantity Received Total";
         }
+        key(Key6; "Document No.")
+        {
+            IncludedFields = "Quantity Received Total";
+        }
     }
 
     fieldgroups

@@ -111,11 +111,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
                             BETFNINPRICATLine.Reset();
                             BETFNINPRICATLine.SetRange("Document No.", BETFNINPRICATHeader."No.");
-                            BETFNINPRICATLine.LockTable();
+                            BETFNINPRICATLine.ReadIsolation := BETFNINPRICATLine.ReadIsolation::UpdLock;
+
                             if BETFNINPRICATLine.FindLast() then
                                 NextLineNo := BETFNINPRICATLine."Line No." + 10000
                             else
                                 NextLineNo := 10000;
+
                             HeaderCreated_L := true;
                         end;
                     ConstKeyLine:
@@ -1810,6 +1812,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         IsHandled := false;
         this.OnBeforeUpdatePurchasePrice(BETFNINPRICATLine, IsHandled);
         BETFNEDISetup.Get();
+
         if not IsHandled then begin
             PriceListLine.Reset();
             PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
@@ -1820,12 +1823,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             PriceListLine.SetRange("Variant Code", BETFNINPRICATLine."Variant Code (internal)");
             PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, BETFNINPRICATLine."Starting Date Price (int.)");
             PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
-            PriceListLine.LockTable();
+            PriceListLine.ReadIsolation := PriceListLine.ReadIsolation::UpdLock;
+
             if PriceListLine.FindLast() then
                 // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
-                if (PriceListLine."Direct Unit Cost" <> BETFNINPRICATLine."Catalog Price Purchase (int.)") and
-                (BETFNINPRICATLine."Catalog Price Purchase (int.)" > 0)
-                then
+                if (PriceListLine."Direct Unit Cost" <> BETFNINPRICATLine."Catalog Price Purchase (int.)") and (BETFNINPRICATLine."Catalog Price Purchase (int.)" > 0) then
                     if BETFNEDISetup."Overwrite Purchase Prices" then begin
                         PriceListLine."Direct Unit Cost" := BETFNINPRICATLine."Catalog Price Purchase (int.)";
                         PriceListLine.Modify();

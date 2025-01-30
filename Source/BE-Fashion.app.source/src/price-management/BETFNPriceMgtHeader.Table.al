@@ -45,14 +45,14 @@ table 5079251 "BET FN Price Mgt Header"
                     // Update price management lines
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", "No.");
-                    PriceManagementLine_LT.LockTable();
+
                     if not PriceManagementLine_LT.IsEmpty() then
                         PriceManagementLine_LT.ModifyAll("Reduction Date", "Reduction Date");
 
                     // Update price management detail lines
                     PriceMgtDetailLine_LT.Reset();
                     PriceMgtDetailLine_LT.SetRange("Document No.", "No.");
-                    PriceMgtDetailLine_LT.LockTable();
+
                     if not PriceMgtDetailLine_LT.IsEmpty() then
                         PriceMgtDetailLine_LT.ModifyAll("Reduction Date", "Reduction Date");
                 end;

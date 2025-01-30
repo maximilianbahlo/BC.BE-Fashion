@@ -276,10 +276,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionHeader_LT.SetRange("Applies to Document Type", AppltoDocType_P);
         CommissionHeader_LT.SetRange("Applies to Document No.", DocNo_P);
         CommissionHeader_LT.SetRange(Status, CommissionHeader_LT.Status::"in Invoice/Credit Memo");
-        //if not CommissionHeader_LT.IsEmpty() then begin
-        //  CommissionHeader_LT.FindFirst();
-        CommissionHeader_LT.LockTable();
-        if CommissionHeader_LT.Find('-') then begin
+
+        CommissionHeader_LT.ReadIsolation := CommissionHeader_LT.ReadIsolation::UpdLock;
+
+        if CommissionHeader_LT.FindFirst() then begin
             CommissionHeader_LT.Status := CommissionHeader_LT.Status::closed;
             CommissionHeader_LT.Validate("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::" ");
             CommissionHeader_LT.Validate("Applies to Document No.", '');
@@ -585,7 +585,6 @@ codeunit 5079326 "BET FN Commission Mgt"
             AgentsAssigned_LT.SetRange("Main Agent No.", Agent_LT.Code);
             if AgentsAssigned_LT.FindSet() then
                 repeat
-                    DocumentCommissionLine_LT.LockTable();
                     DocumentCommissionLine_LT.Init();
                     DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Sale;
                     DocumentCommissionLine_LT."Document Type" := SalesLine_PT."Document Type";
@@ -926,7 +925,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         if (PurchaseLine_PT."BET FN Agent No" <> '') and (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then begin
             Agent_LT.Get(PurchaseLine_PT."BET FN Agent No");
 
-            DocumentCommissionLine_LT.LockTable();
             DocumentCommissionLine_LT.Init();
             DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Purchase;
             DocumentCommissionLine_LT."Document Type" := PurchaseLine_PT."Document Type";
@@ -944,7 +942,6 @@ codeunit 5079326 "BET FN Commission Mgt"
             AgentsAssigned_LT.SetRange("Main Agent No.", Agent_LT.Code);
             if AgentsAssigned_LT.FindSet() then
                 repeat
-                    DocumentCommissionLine_LT.LockTable();
                     DocumentCommissionLine_LT.Init();
                     DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Purchase;
                     DocumentCommissionLine_LT."Document Type" := PurchaseLine_PT."Document Type";
@@ -1933,9 +1930,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", OldSalesLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", OldSalesLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", OldSalesLine_PT."Line No.");
-        DocumentCommissionLine_LT.LockTable();
+
         DocCommissionLineBuffer_LC.SetDocComLinesToBuffer(DocumentCommissionLine_LT);
-        DocumentCommissionLine_LT.DeleteAll();
+
+        if not DocumentCommissionLine_LT.IsEmpty() then
+            DocumentCommissionLine_LT.DeleteAll();
     end;
 
     /// <summary>
@@ -1976,9 +1975,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.SetRange("Document Type", OldPurchaseLine_PT."Document Type");
         DocumentCommissionLine_LT.SetRange("Document No.", OldPurchaseLine_PT."Document No.");
         DocumentCommissionLine_LT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
-        DocumentCommissionLine_LT.LockTable();
+
         DocCommissionLineBuffer_LC.SetDocComLinesToBuffer(DocumentCommissionLine_LT);
-        DocumentCommissionLine_LT.DeleteAll();
+
+        if not DocumentCommissionLine_LT.IsEmpty() then
+            DocumentCommissionLine_LT.DeleteAll();
     end;
 
     /// <summary>

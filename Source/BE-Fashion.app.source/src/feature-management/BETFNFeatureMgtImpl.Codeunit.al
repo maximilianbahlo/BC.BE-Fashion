@@ -209,11 +209,11 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     /// <param name="BETFNFeatureDataUpdateSts">current status record</param>
     procedure HandleUpdateError(var BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts")
     begin
-        BETFNFeatureDataUpdateSts.LockTable();
-        if not BETFNFeatureDataUpdateSts.Get(
-            BETFNFeatureDataUpdateSts."Feature Key", BETFNFeatureDataUpdateSts."Company Name")
-        then
+        BETFNFeatureDataUpdateSts.ReadIsolation := BETFNFeatureDataUpdateSts.ReadIsolation::UpdLock;
+
+        if not BETFNFeatureDataUpdateSts.Get(BETFNFeatureDataUpdateSts."Feature Key", BETFNFeatureDataUpdateSts."Company Name") then
             exit;
+
         BETFNFeatureDataUpdateSts."Feature Status" := BETFNFeatureDataUpdateSts."Feature Status"::Incomplete;
         BETFNFeatureDataUpdateSts."Session Id" := -1;
         BETFNFeatureDataUpdateSts."Server Instance Id" := -1;

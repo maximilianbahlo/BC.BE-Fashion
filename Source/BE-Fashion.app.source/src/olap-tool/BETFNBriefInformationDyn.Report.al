@@ -528,9 +528,11 @@ report 5407612 "BET FN Brief InFormation Dyn"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParameterBrfInfoDyn.Reset();
-        BETFNParameterBrfInfoDyn.LockTable();
+        BETFNParameterBrfInfoDyn.ReadIsolation := BETFNParameterBrfInfoDyn.ReadIsolation::UpdLock;
+
         if BETFNParameterBrfInfoDyn.FindLast() then
             RequestID := BETFNParameterBrfInfoDyn."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParameterBrfInfoDyn.Init();

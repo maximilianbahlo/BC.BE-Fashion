@@ -26,7 +26,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     begin
         NextEntryNo_L := 1;
         StockValueEntry_GT.Reset();
-        StockValueEntry_GT.LockTable();
+        StockValueEntry_GT.ReadIsolation := StockValueEntry_GT.ReadIsolation::UpdLock;
+
         if StockValueEntry_GT.FindLast() then
             NextEntryNo_L := StockValueEntry_GT."Entry No." + 1;
 
@@ -452,7 +453,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     begin
         // Get last stock value entry no
         StockValueEntry_LT.Reset();
-        StockValueEntry_LT.LockTable();
+        StockValueEntry_LT.ReadIsolation := StockValueEntry_LT.ReadIsolation::UpdLock;
+
         if StockValueEntry_LT.FindLast() then
             exit(StockValueEntry_LT."Entry No." + 1)
         else

@@ -2091,7 +2091,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferLine.SetRange("Item No.", ItemNo);
         TransferLine.SetRange("Variant Code", VariantCode);
         TransferLine.SetRange("Derived From Line No.", 0);
-        TransferLine.LockTable();
+        TransferLine.ReadIsolation := TransferLine.ReadIsolation::UpdLock;
 
         if not TransferLine.FindFirst() then
             Error(LineDoesNotExistErr, ItemNo, VariantCode, TransferHeader."No.");
@@ -2212,7 +2212,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingScanRequest.Reset();
         BETFNRestackingScanRequest.SetCurrentKey("Sub Document No.");
         BETFNRestackingScanRequest.SetRange("Sub Document No.", TransferHeader."BET FN Source No");
-        BETFNRestackingScanRequest.LockTable();
+        BETFNRestackingScanRequest.ReadIsolation := BETFNRestackingScanRequest.ReadIsolation::UpdLock;
         BETFNRestackingScanRequest.FindFirst(); // must exist
 
         TransferHeader.TestField("Transfer-from Code", BETFNRestackingScanRequest."From Location Code");

@@ -1317,8 +1317,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         WarehouseActivityHeader2: Record "Warehouse Activity Header";
     begin
-        WarehouseActivityHeader2.Reset();
-        WarehouseActivityHeader2.LockTable();
+        WarehouseActivityHeader2.ReadIsolation := WarehouseActivityHeader2.ReadIsolation::UpdLock;
+
         if WarehouseActivityHeader2.Get(WarehouseActivityHeader.Type, WarehouseActivityHeader."No.") and (WarehouseActivityHeader2."Assigned User ID" = '') then begin
             WarehouseActivityHeader2.Validate("Assigned User ID", UserId);
             WarehouseActivityHeader2.Modify();
@@ -1338,8 +1338,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         WarehouseActivityHeader2: Record "Warehouse Activity Header";
     begin
-        WarehouseActivityHeader2.Reset();
-        WarehouseActivityHeader2.LockTable();
+        WarehouseActivityHeader2.ReadIsolation := WarehouseActivityHeader2.ReadIsolation::UpdLock;
+
         if WarehouseActivityHeader2.Get(WarehouseActivityHeader.Type, WarehouseActivityHeader."No.") and (WarehouseActivityHeader2."Assigned User ID" = UserId) then begin
             WarehouseActivityHeader2.Validate("Assigned User ID", '');
             WarehouseActivityHeader2.Modify();

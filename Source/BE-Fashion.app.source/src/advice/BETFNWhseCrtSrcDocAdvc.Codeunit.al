@@ -21,8 +21,8 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         WhseReceiptLine.Reset();
         WhseReceiptLine."No." := WhseReceiptHeader."No.";
         WhseReceiptLine.SetRange(WhseReceiptLine."No.", WhseReceiptLine."No.");
-        WhseReceiptLine.LockTable();
-        if WhseReceiptLine.Find('+') then;
+        WhseReceiptLine.ReadIsolation := WhseReceiptLine.ReadIsolation::UpdLock;
+        if WhseReceiptLine.FindLast() then;
 
         WhseReceiptLine.Init();
         WhseReceiptLine."Line No." := WhseReceiptLine."Line No." + 10000;

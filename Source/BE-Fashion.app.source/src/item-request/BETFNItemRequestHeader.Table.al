@@ -436,7 +436,7 @@ table 5079283 "BET FN Item Request Header"
         BETFNTransferOrderRejections.Reset();
         BETFNTransferOrderRejections.SetRange("Source Document Type", BETFNTransferOrderRejections."Source Document Type"::"Item Request");
         BETFNTransferOrderRejections.SetRange("Source No.", "No.");
-        BETFNItemRequestLine.LockTable();
+
         if not BETFNTransferOrderRejections.IsEmpty() then
             BETFNTransferOrderRejections.DeleteAll();
     end;
@@ -501,26 +501,20 @@ table 5079283 "BET FN Item Request Header"
 
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", "No.");
-        if not BETFNItemRequestLine.FindFirst() then
+
+        if not BETFNItemRequestLine.FindSet(true) then
             exit;
 
-        BETFNItemRequestLine.LockTable();
-        BETFNItemRequestLine.Modify();
+        repeat
+            case ChangedFieldName of
+                FieldCaption("Order Date"):
+                    BETFNItemRequestLine.Validate("Order Date", "Order Date"); //Pricing
+                FieldCaption("Location Code"):
+                    BETFNItemRequestLine.Validate("Location Code", "Location Code"); //Pricing
+            end;
 
-        BETFNItemRequestLine.Reset();
-
-        BETFNItemRequestLine.SetRange("Document No.", "No.");
-        if BETFNItemRequestLine.FindSet(true) then
-            repeat
-
-                case ChangedFieldName of
-                    FieldCaption("Order Date"):
-                        BETFNItemRequestLine.Validate("Order Date", "Order Date"); //Pricing
-                    FieldCaption("Location Code"):
-                        BETFNItemRequestLine.Validate("Location Code", "Location Code"); //Pricing
-                end;
-                BETFNItemRequestLine.Modify();
-            until BETFNItemRequestLine.Next() = 0;
+            BETFNItemRequestLine.Modify();
+        until BETFNItemRequestLine.Next() = 0;
     end;
 
     procedure AssistEdit(OldItemRequest: Record "BET FN Item Request Header") Result: Boolean

@@ -368,9 +368,10 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     BETFNPriceNotifEntry2.SetRange("Document No.", BETFNPriceNotifEntry."Document No.");
                     BETFNPriceNotifEntry2.SetRange("Location Code", BETFNPriceNotifEntry."Location Code");
                     BETFNPriceNotifEntry2.SetRange(Status, BETFNPriceNotifEntry2.Status::Open);
-                    BETFNPriceNotifEntry2.LockTable();
+
                     if BETFNPriceNotifEntry2.IsEmpty() then
                         Rec.Status := Rec.Status::Completed;
+
                     Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
                     OnBeforeInsertPriceMgtLine(Rec, BETFNPriceNotifEntry);
                     Rec.Insert();

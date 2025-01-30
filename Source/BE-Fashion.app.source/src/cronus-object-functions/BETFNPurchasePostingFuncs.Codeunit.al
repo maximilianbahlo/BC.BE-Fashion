@@ -98,11 +98,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         then
             ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT, false);
 
-        if (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) and
-          (PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"]) and
-          (PurchaseHeader_PT."BET FN Source No" <> '')
-        then begin
-            ININVOICHeader_LT.LockTable();
+        if (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) and (PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"]) and (PurchaseHeader_PT."BET FN Source No" <> '') then begin
+            ININVOICHeader_LT.ReadIsolation := ININVOICHeader_LT.ReadIsolation::UpdLock;
+
             if ININVOICHeader_LT.Get(PurchaseHeader_PT."BET FN Source No") then begin
                 ININVOICHeader_LT."Posted Document No." := PurchaseHeader_PT."Last Posting No.";
                 ININVOICHeader_LT.Modify();
@@ -256,9 +254,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                 PurchRcptLine_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>%1', 0);
 
                 if PurchRcptLine_LT.IsEmpty() then begin
+                    PurchRcptHeader_LT.ReadIsolation := PurchRcptHeader_LT.ReadIsolation::UpdLock;
                     PurchRcptHeader_LT.Get(PurchRcptHeader_PTT."No.");
+
                     if PurchRcptHeader_LT."BET FN Received Not Invoiced" then begin
-                        PurchRcptHeader_LT.LockTable();
                         PurchRcptHeader_LT."BET FN Received Not Invoiced" := false;
                         PurchRcptHeader_LT.Modify();
                     end;
@@ -328,7 +327,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
         if PurchInvLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
-            EDIExportEntry_LT.LockTable();
+            EDIExportEntry_LT.ReadIsolation := EDIExportEntry_LT.ReadIsolation::UpdLock;
+
             if EDIExportEntry_LT.Get(PurchInvLine_PT."BET FN Source Entry No") then begin
                 EDIExportEntry_LT.Invoiced := true;
                 // EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchInvLine_PT."Line Amount";
@@ -403,20 +403,16 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             repeat
                 if PurchaseLine_LT."Document Type" = PurchaseLine_LT."Document Type"::Order then
                     if PurchaseLine_LT."Sales Order Line No." <> 0 then begin // Drop Shipment
-                        SalesOrderLine_LT.LockTable();
-                        SalesOrderLine_LT.Get(SalesOrderLine_LT."Document Type"::Order,
-                                            PurchaseLine_LT."Sales Order No.",
-                                            PurchaseLine_LT."Sales Order Line No.");
+                        SalesOrderLine_LT.ReadIsolation := SalesOrderLine_LT.ReadIsolation::UpdLock;
+                        SalesOrderLine_LT.Get(SalesOrderLine_LT."Document Type"::Order, PurchaseLine_LT."Sales Order No.", PurchaseLine_LT."Sales Order Line No.");
                         SalesOrderLine_LT."Purchase Order No." := '';
                         SalesOrderLine_LT."Purch. Order Line No." := 0;
                         SalesOrderLine_LT."Drop Shipment" := false;
                         SalesOrderLine_LT.Modify();
                     end else
                         if PurchaseLine_LT."Special Order Sales Line No." <> 0 then begin
-                            SalesOrderLine_LT.LockTable();
-                            SalesOrderLine_LT.Get(SalesOrderLine_LT."Document Type"::Order,
-                                               PurchaseLine_LT."Special Order Sales No.",
-                                               PurchaseLine_LT."Special Order Sales Line No.");
+                            SalesOrderLine_LT.ReadIsolation := SalesOrderLine_LT.ReadIsolation::UpdLock;
+                            SalesOrderLine_LT.Get(SalesOrderLine_LT."Document Type"::Order, PurchaseLine_LT."Special Order Sales No.", PurchaseLine_LT."Special Order Sales Line No.");
                             SalesOrderLine_LT."Special Order Purchase No." := '';
                             SalesOrderLine_LT."Special Order Purch. Line No." := 0;
                             SalesOrderLine_LT."Special Order" := false;

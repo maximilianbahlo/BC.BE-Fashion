@@ -44,13 +44,14 @@ codeunit 5594090 "BET FN Deficiency Mgt"
     var
         BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
     begin
-        BETFNDeficiencyTmpltLine.LockTable();
+        BETFNDeficiencyTmpltLine.ReadIsolation := BETFNDeficiencyTmpltLine.ReadIsolation::UpdLock;
         BETFNDeficiencyTmpltLine.Get(BETFNDeficiencyTmpltLine_PT."Document No.", BETFNDeficiencyTmpltLine_PT."Line No.");
 
         case Direction of
             Direction::Left:
                 if BETFNDeficiencyTmpltLine.Indentation > 0 then
                     BETFNDeficiencyTmpltLine.Indentation -= 1;
+
             Direction::Right:
                 BETFNDeficiencyTmpltLine.Indentation += 1;
             else

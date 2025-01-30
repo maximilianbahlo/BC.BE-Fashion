@@ -329,7 +329,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         // Verkaufsprämienposten buchen
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Sale) and (ItemJournalLine_PT."BET FN Sales Bonus" <> '') and (ItemJournalLine_PT.Quantity <> 0) then begin
             SalesBonusEntry_LT.Reset();
-            SalesBonusEntry_LT.LockTable();
+            SalesBonusEntry_LT.ReadIsolation := SalesBonusEntry_LT.ReadIsolation::UpdLock;
+
             if SalesBonusEntry_LT.FindLast() then
                 NextEntryNo_L := SalesBonusEntry_LT."Line No" + 1
             else

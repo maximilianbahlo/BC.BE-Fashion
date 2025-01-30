@@ -475,7 +475,7 @@ table 5594114 "BET FN Restacking Outbound"
                 BETFNRestackingOutboundColour.SetRange(Colour, Rec.Colour);
                 BETFNRestackingOutboundColour.SetRange("From-Location Code", Rec."From-Location Code");
                 BETFNRestackingOutboundColour.SetRange("Variant Code", '');
-                BETFNRestackingOutboundColour.LockTable();
+                BETFNRestackingOutboundColour.ReadIsolation := BETFNRestackingOutboundColour.ReadIsolation::UpdLock;
                 BETFNRestackingOutboundColour.FindFirst();    // must exist
 
                 BETFNRestackingOutboundColour.Delete(true);
@@ -499,7 +499,7 @@ table 5594114 "BET FN Restacking Outbound"
         BETFNRestackingOutboundColour.SetRange(Colour, Rec.Colour);
         BETFNRestackingOutboundColour.SetRange("From-Location Code", Rec."From-Location Code");
         BETFNRestackingOutboundColour.SetRange("Variant Code", '');
-        BETFNRestackingOutboundColour.LockTable();
+        BETFNRestackingOutboundColour.ReadIsolation := BETFNRestackingOutboundColour.ReadIsolation::UpdLock;
         BETFNRestackingOutboundColour.FindFirst();    // must exist
 
         if not FromDelete then begin

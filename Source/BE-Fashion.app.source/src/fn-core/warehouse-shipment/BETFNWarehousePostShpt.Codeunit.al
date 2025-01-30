@@ -193,26 +193,26 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         case WarehouseShipmentLineGlobal."Source Type" of
             Database::"Sales Line":
                 begin
-                    SalesHeader.LockTable();
+                    SalesHeader.ReadIsolation := SalesHeader.ReadIsolation::UpdLock;
                     SalesHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := SalesHeader;
                 end;
             Database::"Purchase Line":
                 begin
                     // Return Order
-                    PurchHeader.LockTable();
+                    PurchHeader.ReadIsolation := PurchHeader.ReadIsolation::UpdLock;
                     PurchHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := PurchHeader;
                 end;
             Database::"Transfer Line":
                 begin
-                    TransHeader.LockTable();
+                    TransHeader.ReadIsolation := TransHeader.ReadIsolation::UpdLock;
                     TransHeader.Get(WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := TransHeader;
                 end;
             Database::"Service Line":
                 begin
-                    ServiceHeader.LockTable();
+                    ServiceHeader.ReadIsolation := ServiceHeader.ReadIsolation;
                     ServiceHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := ServiceHeader;
                 end;
@@ -873,8 +873,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         SalesLine.SetRange("Document Type", WarehouseShipmentLine."Source Subtype");
         SalesLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
         OnHandleSalesLineOnBeforeSalesLineFind(SalesLine);
-        SalesLine.LockTable(); // done
-        if SalesLine.Find('-') then
+
+        if SalesLine.FindSet(true) then
             repeat
                 WarehouseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
                 if WarehouseShipmentLine.FindFirst() and (WarehouseShipmentLine.Next() = 1) then
@@ -990,8 +990,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         PurchLine.SetRange("Document Type", WarehouseShipmentLine."Source Subtype");
         PurchLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
-        PurchLine.LockTable();
-        if PurchLine.Find('-') then
+
+        if PurchLine.FindSet(true) then
             repeat
                 WarehouseShipmentLine.SetRange(WarehouseShipmentLine."Source Line No.", PurchLine."Line No.");
                 if WarehouseShipmentLine.Find('-') then begin
@@ -1063,8 +1063,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         TransLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
         TransLine.SetRange("Derived From Line No.", 0);
-        TransLine.LockTable();
-        if TransLine.Find('-') then
+
+        if TransLine.FindSet(true) then
             repeat
                 WarehouseShipmentLine.SetRange(WarehouseShipmentLine."Source Line No.", TransLine."Line No.");
                 if WarehouseShipmentLine.Find('-') then begin
@@ -1115,8 +1115,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         ServLine.SetRange("Document Type", WarehouseShipmentLine."Source Subtype");
         ServLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
-        ServLine.LockTable();
-        if ServLine.Find('-') then
+
+        if ServLine.FindSet(true) then
             repeat
                 WarehouseShipmentLine.SetRange(WarehouseShipmentLine."Source Line No.", ServLine."Line No.");
                 // Whse Shipment Line

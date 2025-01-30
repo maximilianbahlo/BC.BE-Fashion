@@ -127,7 +127,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
             exit;
 
         RecordRef.GetTable(SourceHeader);
-        RecordRef.LockTable();
+        RecordRef.ReadIsolation := RecordRef.ReadIsolation::UpdLock;
 
         if RecordRef.FindFirst() then;
     end;
@@ -188,7 +188,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
                 begin
                     WhseReceiptLine.TestField("Source No.");
 
-                    BETFNAdviceHeader.LockTable();
+                    BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
                     BETFNAdviceHeader.Get(WhseReceiptLine."Source No.");    // must exist
                 end;
 
@@ -209,7 +209,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
         if WhseRcptLine.Find('-') and (WhseRcptLine.Next() = 1) then
             Error(MoreThanOneXForOneYFoundErr, WhseRcptLine.TableCaption(), PurchaseLine.TableCaption());
 
-        PurchaseLine.LockTable();
+        PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
         PurchaseLine.Find('='); // must exist
     end;
 
@@ -220,7 +220,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     /// <param name="SalesLine">VAR Record "Sales Line".</param>
     procedure LockSalesLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var SalesLine: Record "Sales Line")
     begin
-        SalesLine.LockTable();
+        SalesLine.ReadIsolation := SalesLine.ReadIsolation::UpdLock;
         SalesLine.Find('='); // must exist
     end;
 
@@ -231,7 +231,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     /// <param name="TransferLine">VAR Record "Transfer Line".</param>
     procedure LockTransferLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var TransferLine: Record "Transfer Line")
     begin
-        TransferLine.LockTable();
+        TransferLine.ReadIsolation := TransferLine.ReadIsolation::UpdLock;
         TransferLine.Find('='); // must exist
     end;
 
@@ -249,9 +249,8 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
                 begin
                     BETFNAdviceLine.Reset();
                     BETFNAdviceLine.SetRange("Document No.", WhseReceiptLine."Source No.");
-                    BETFNAdviceLine.LockTable();
 
-                    if BETFNAdviceLine.Find('-') then
+                    if BETFNAdviceLine.FindSet(true) then
                         repeat
                             WhseReceiptLine.SetRange(WhseReceiptLine."Source Line No.", BETFNAdviceLine."Line No.");
 
@@ -310,14 +309,14 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
                 begin
                     WarehouseReceiptHeader.Get(WhseRcptLine."No."); // must exist
 
-                    BETFNAdviceHeader.LockTable();
+                    BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
                     BETFNAdviceHeader.Get(WhseRcptLine."Source No.");    // must exist
 
                     BETFNAdviceMgt.SetWhseReceiptHeader(WarehouseReceiptHeader);
                     BETFNAdviceMgt.PostReceiveTransfer(BETFNAdviceHeader."No.");
 
                     if WarehouseReceiptHeader."BET FN Finish Advice" then begin
-                        BETFNAdviceHeader.LockTable();
+                        BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
 
                         if BETFNAdviceHeader.Get(BETFNAdviceHeader."No.") then begin
                             Clear(BETFNAdviceMgt);

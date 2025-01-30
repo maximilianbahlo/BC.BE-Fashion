@@ -66,8 +66,7 @@ codeunit 5079250 "BET FN Item Update Analy View"
         if DirectlyFromPosting_P then
             AnalysisView2_LT.SetRange("Update on Posting", true);
 
-        AnalysisView2_LT.LockTable();
-        if AnalysisView2_LT.Find('-') then
+        if AnalysisView2_LT.FindSet(true) then
             repeat
                 UpdateOne(AnalysisView2_LT, Which_P, not DirectlyFromPosting_P);
             until AnalysisView2_LT.Next() = 0;
@@ -87,7 +86,7 @@ codeunit 5079250 "BET FN Item Update Analy View"
         if Which_P in [Which_P::"Ledger Entries", Which_P::Both] then begin
             ValueEntry_GT.Reset();
             ValueEntry_GT.SetRange("Entry No.", AnalysisView_GT."Last Entry No." + 1, MaxNumber_G);
-            if ValueEntry_GT.Find('+') then begin
+            if ValueEntry_GT.FindLast() then begin
                 LastEntryNo_L := ValueEntry_GT."Entry No.";
                 if ShowProgressWindow_G then
                     UpdateWindowHeader();

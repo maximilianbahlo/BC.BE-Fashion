@@ -732,6 +732,10 @@ table 5079292 "BET FN Distribution Line Sale"
         {
             IncludedFields = Ranking;
         }
+        key(Key6; "Distribution No.", "Allocation Type")
+        {
+
+        }
     }
 
     fieldgroups

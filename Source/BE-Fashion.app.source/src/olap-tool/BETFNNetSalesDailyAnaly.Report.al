@@ -581,9 +581,11 @@ report 5407621 "BET FN Net Sales Daily Analy"
 
         //Creation of new record in parameter table
         BETFNParameterNetSalesDly.Reset();
-        BETFNParameterNetSalesDly.LockTable();
+        BETFNParameterNetSalesDly.ReadIsolation := BETFNParameterNetSalesDly.ReadIsolation::UpdLock;
+
         if BETFNParameterNetSalesDly.FindLast() then
             RequestID := BETFNParameterNetSalesDly."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParameterNetSalesDly.Init();

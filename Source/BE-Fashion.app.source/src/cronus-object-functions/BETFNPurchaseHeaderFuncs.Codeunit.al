@@ -182,26 +182,29 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             DocumentCommissionLine_LT.SetRange("Document Type", OldPurchaseLine_PT."Document Type");
             DocumentCommissionLine_LT.SetRange("Document No.", OldPurchaseLine_PT."Document No.");
             DocumentCommissionLine_LT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
-            DocumentCommissionLine_LT.LockTable();
-            if DocumentCommissionLine_LT.FindSet() then
+
+            if DocumentCommissionLine_LT.FindSet(true) then begin
                 repeat
                     TempDocCommissionLine_LTT := DocumentCommissionLine_LT;
                     TempDocCommissionLine_LTT.Insert();
                 until DocumentCommissionLine_LT.Next() = 0;
-            DocumentCommissionLine_LT.DeleteAll();
+
+                DocumentCommissionLine_LT.DeleteAll();
+            end;
         end else begin
             TempDocCommissionLine_LTT.Reset();
             TempDocCommissionLine_LTT.SetRange(Type, TempDocCommissionLine_LTT.Type::Purchase);
             TempDocCommissionLine_LTT.SetRange("Document Type", OldPurchaseLine_PT."Document Type");
             TempDocCommissionLine_LTT.SetRange("Document No.", OldPurchaseLine_PT."Document No.");
             TempDocCommissionLine_LTT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
-            DocumentCommissionLine_LT.LockTable();
-            if TempDocCommissionLine_LTT.FindSet() then
+
+            if TempDocCommissionLine_LTT.Find('-') then
                 repeat
                     DocumentCommissionLine_LT := TempDocCommissionLine_LTT;
                     DocumentCommissionLine_LT."Document Line No." := NewLineNo_P;
                     DocumentCommissionLine_LT.Insert();
                 until TempDocCommissionLine_LTT.Next() = 0;
+
             TempDocCommissionLine_LTT.DeleteAll();
         end;
     end;

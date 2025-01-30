@@ -77,10 +77,11 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
         ProdOrder := ProdOrder2_PT;
 
-        ProdOrderLine.LockTable();
         ProdOrderLine.SetRange(Status, ProdOrder.Status);
         ProdOrderLine.SetRange("Prod. Order No.", ProdOrder."No.");
-        ProdOrderLine.DeleteAll(true);
+
+        if not ProdOrderLine.IsEmpty() then
+            ProdOrderLine.DeleteAll(true);
 
         NextProdOrderLineNo := 10000;
 
@@ -354,10 +355,11 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         if IsHandled then
             exit;
 
-        ProdOrderLine.LockTable();
         ProdOrderLine.SetRange(Status, ProductionOrder.Status);
         ProdOrderLine.SetRange("Prod. Order No.", ProductionOrder."No.");
-        ProdOrderLine.DeleteAll(true);
+
+        if not ProdOrderLine.IsEmpty() then
+            ProdOrderLine.DeleteAll(true);
     end;
 
     local procedure InitProdOrderLine(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])

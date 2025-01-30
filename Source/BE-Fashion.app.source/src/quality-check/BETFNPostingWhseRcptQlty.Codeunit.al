@@ -44,7 +44,7 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
 
                 //Zeile aktualisieren
                 QualityCheckLine2_LT.Reset();
-                QualityCheckLine2_LT.LockTable();
+                QualityCheckLine2_LT.ReadIsolation := QualityCheckLine2_LT.ReadIsolation::UpdLock;
                 QualityCheckLine2_LT.Get(QualityCheckLine_LT."Document No.", QualityCheckLine_LT."Line No.");
                 QualityCheckLine2_LT."Post Neg. Adjustment" := false;
                 QualityCheckLine2_LT."Neg. Adjustment Posted" := true;

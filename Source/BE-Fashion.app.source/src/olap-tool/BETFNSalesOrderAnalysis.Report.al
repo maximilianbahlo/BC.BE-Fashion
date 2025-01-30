@@ -555,9 +555,11 @@ report 5407615 "BET FN Sales Order Analysis"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParamSalesOrdAnaly.Reset();
-        BETFNParamSalesOrdAnaly.LockTable();
+        BETFNParamSalesOrdAnaly.ReadIsolation := BETFNParamSalesOrdAnaly.ReadIsolation::UpdLock;
+
         if BETFNParamSalesOrdAnaly.FindLast() then
             RequestID := BETFNParamSalesOrdAnaly."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParamSalesOrdAnaly.Init();

@@ -35,8 +35,9 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_LT.SetRange("Reason Code", LogisticCorrectionHeader_PT."Reason Code");
         LogisticCorrectionLine_LT.SetRange("Gen. Bus. Posting Group", LogisticCorrectionHeader_PT."Gen. Bus. Posting Group");
 
-        LogisticCorrectionLine_LT.LockTable();
-        if LogisticCorrectionLine_LT.Find('-') then begin
+        LogisticCorrectionLine_LT.ReadIsolation := LogisticCorrectionLine_LT.ReadIsolation::UpdLock;
+
+        if LogisticCorrectionLine_LT.FindFirst() then begin
             if not IsCancel_P then
                 LogisticCorrectionLine_LT.Validate(Quantity, LogisticCorrectionLine_LT.Quantity + 1)
             else
@@ -54,8 +55,9 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
             LogisticCorrectionLine_LT.Reset();
             LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
-            LogisticCorrectionLine_LT.LockTable();
-            if LogisticCorrectionLine_LT.Find('+') then
+            LogisticCorrectionLine_LT.ReadIsolation := LogisticCorrectionLine_LT.ReadIsolation::UpdLock;
+
+            if LogisticCorrectionLine_LT.FindLast() then
                 NextLineNo_L := LogisticCorrectionLine_LT."Line No." + 10000
             else
                 NextLineNo_L := 10000;

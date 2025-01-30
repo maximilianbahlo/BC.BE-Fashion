@@ -413,26 +413,28 @@ table 5079291 "BET FN Distribution Hdr Sale"
         Question_L: Text[250];
     begin
         if DistributionLinesExist() and AskQuestion_P then begin
-            Question_L := StrSubstNo(
-              YouHaveModifiedMsg +
-              UpdateLinesQst, ChangedFieldName_P);
+            Question_L := StrSubstNo(YouHaveModifiedMsg + UpdateLinesQst, ChangedFieldName_P);
+
             if not ConfirmManagement.GetResponse(Question_L, true) then
                 exit;
         end;
+
         if DistributionLinesExist() then begin
-            DistributionLine_LT.LockTable();
-            Modify();
+            Rec.Modify();
 
             DistributionLine_LT.Reset();
+            DistributionLine_LT.SetCurrentKey("Distribution No.", "Allocation Type");
             DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
             DistributionLine_LT.SetRange("Distribution No.", "No.");
-            if DistributionLine_LT.Find('-') then
+
+            if DistributionLine_LT.FindSet(true) then
                 repeat
                     case ChangedFieldName_P of
                         FieldCaption("Shipment Date"):
                             if DistributionLine_LT."Item No." <> '' then
                                 DistributionLine_LT.Validate("Shipment Date", "Shipment Date");
                     end;
+
                     DistributionLine_LT.Modify(false);
                 until DistributionLine_LT.Next() = 0;
         end;

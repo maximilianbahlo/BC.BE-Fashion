@@ -28,9 +28,7 @@ report 5079246 "BET FN Create Grat Ent"
             begin
                 Contact.TestField("No.");
 
-                ValueEntry_LT.LockTable();
                 ValueEntry_LT.Reset();
-                ValueEntry_LT.SetCurrentKey("BET FN Contact No", "Posting Date", "Document Type", "Item Ledger Entry Type");
                 ValueEntry_LT.SetRange("BET FN Contact No", Contact."No.");
                 ValueEntry_LT.SetRange("Posting Date", GratificationHeader_GT."Starting Date", GratificationHeader_GT."Ending Date");
                 ValueEntry_LT.SetFilter("Document Type", '%1|%2|%3', ValueEntry_LT."Document Type"::" ", ValueEntry_LT."Document Type"::"Sales Invoice", ValueEntry_LT."Document Type"::"Sales Credit Memo");
@@ -38,7 +36,9 @@ report 5079246 "BET FN Create Grat Ent"
                 ValueEntry_LT.SetRange("Entry Type", ValueEntry_LT."Entry Type"::"Direct Cost");
                 ValueEntry_LT.SetRange(Adjustment, false);
                 ValueEntry_LT.SetRange("Item Charge No.", '');
-                if ValueEntry_LT.FindSet() then begin
+                ValueEntry_LT.ReadIsolation := ValueEntry_LT.ReadIsolation::ReadCommitted;
+
+                if ValueEntry_LT.FindSet(false) then begin
                     Clear(DialogMgt_LC);
                     DialogMgt_LC.OpenDialog(ValueEntry_LT.Count(), AnalyseValueEntriesLbl);
                     repeat

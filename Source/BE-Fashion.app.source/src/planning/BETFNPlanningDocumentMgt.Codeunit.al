@@ -1528,7 +1528,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     //### alle Datensätze des Views mit denen des Cubes vergleichen...
                                     //### wenn Daten gleich, dann aktualisiere View-Timestamp mit Beleg-Timestamp,
                                     //### sonst kennzeichne View als unaktuell (To Update = true)
-                                    PlanView2_LT.LockTable();
+                                    PlanView2_LT.ReadIsolation := PlanView2_LT.ReadIsolation::UpdLock;
                                     PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
                                     if not PlanCube_LT.IsEmpty() then    //### Cube ist aktueller als View: View markieren
@@ -1631,7 +1631,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 else
                     PlanStat_LT.SetRange(DateFilter, 0D);
 
-                PlanView2_LT.LockTable();
+                PlanView2_LT.ReadIsolation := PlanView2_LT.ReadIsolation::UpdLock;
                 PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
                 PlanStat_LT.CalcFields("Plan VK Umsatz"

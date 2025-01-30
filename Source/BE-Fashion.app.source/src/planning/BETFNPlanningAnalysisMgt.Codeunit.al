@@ -226,9 +226,7 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         if HideEmptyLines_P then
             PlanEntry_LT.SetFilter(PlanEntry_LT."Plan Qty. Purchase", '>0');
 
-        PlanEntry_LT.LockTable();
-
-        if PlanEntry_LT.FindSet() then
+        if PlanEntry_LT.FindSet(true) then
             repeat
                 //### alternativ Leerezeilen hier ausblenden:
 

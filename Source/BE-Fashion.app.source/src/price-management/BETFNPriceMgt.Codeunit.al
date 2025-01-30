@@ -23,7 +23,7 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetRange("Document No.", PriceManagementLine_PT."Document No.");
         PriceMgtDetailLine_LT.SetRange("Line No.", PriceManagementLine_PT."Line No.");
-        PriceMgtDetailLine_LT.LockTable();
+
         if not PriceMgtDetailLine_LT.IsEmpty() then
             PriceMgtDetailLine_LT.DeleteAll(true);
     end;
@@ -294,9 +294,10 @@ codeunit 5079252 "BET FN Price Mgt"
         NewEntryNo_L: Integer;
     begin
         PriceManagementDate_LT.Reset();
-        PriceManagementDate_LT.LockTable();
+        PriceManagementDate_LT.ReadIsolation := PriceManagementDate_LT.ReadIsolation::UpdLock;
         PriceManagementDate_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
         PriceManagementDate_LT.SetRange("Colour Code", PriceMgtDetailLine_PT."Colour Code");
+
         if not PriceManagementDate_LT.FindLast() then begin
             PriceManagementDate_LT.Init();
             PriceManagementDate_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
@@ -363,7 +364,7 @@ codeunit 5079252 "BET FN Price Mgt"
         if BETFNFashionSetup."Use Price Notif. Entry" then begin
 #pragma warning restore AL0432
             BETFNPriceNotifEntry.Reset();
-            BETFNPriceNotifEntry.LockTable();
+            BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
 
             if BETFNPriceNotifEntry.FindLast() then
                 NextEntryNo := BETFNPriceNotifEntry."Entry No." + 1;
@@ -449,7 +450,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
                     PriceManagementLine_LT.SetRange("All Variants Included", true);
-                    PriceManagementLine_LT.LockTable();
+
                     if not PriceManagementLine_LT.IsEmpty() then
                         PriceManagementLine_LT.ModifyAll("All Variants Included", false);
                 end;
@@ -1806,7 +1807,7 @@ codeunit 5079252 "BET FN Price Mgt"
         BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
         if BETFNPriceNotifBuffer.FindSet(true) then
             repeat
-                BETFNPriceNotifEntry.LockTable();
+                BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
                 BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.");
                 BETFNPriceNotifEntry.Status := Status;
                 BETFNPriceNotifEntry.Modify();
@@ -1822,7 +1823,8 @@ codeunit 5079252 "BET FN Price Mgt"
     var
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
     begin
-        BETFNPriceNotifEntry.LockTable();
+        BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
+
         if BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.") then begin
             BETFNPriceNotifEntry.Status := Status;
             BETFNPriceNotifEntry.Modify();
@@ -1847,7 +1849,6 @@ codeunit 5079252 "BET FN Price Mgt"
             Qst := OpenQst;
 
         if ConfirmManagement.GetResponse(StrSubstNo(Qst, BETFNPriceNotifEntry.Count()), false) then begin
-            BETFNPriceNotifEntry.LockTable();
             if not BETFNPriceNotifEntry.IsEmpty() then
                 if Complete then
                     BETFNPriceNotifEntry.ModifyAll(Status, BETFNPriceNotifEntry.Status::Completed)

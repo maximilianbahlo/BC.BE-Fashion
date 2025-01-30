@@ -80,7 +80,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
                   ((Item_LT."Unit Price" <> PriceMgtDetailLine_LT."New Gross Sales Price (LCY)") or
                   (Item_LT."BET FN Label Price LCY" <> PriceMgtDetailLine_LT."New Label Price (LCY)"))
                 then begin
-                    Item_LT.LockTable();
+                    Item_LT.ReadIsolation := Item_LT.ReadIsolation::UpdLock;
                     Item_LT.Get(PriceMgtDetailLine_LT."Item No.");
                     if not Item_LT."Price Includes VAT" then begin
                         VATPostingSetup_LT.Get(Item_LT."VAT Bus. Posting Gr. (Price)", Item_LT."VAT Prod. Posting Group");
@@ -259,7 +259,8 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     begin
         // Get last Entry nos. and lock tables
         PriceManagementEntry_LT.Reset();
-        PriceManagementEntry_LT.LockTable();
+        PriceManagementEntry_LT.ReadIsolation := PriceManagementEntry_LT.ReadIsolation::UpdLock;
+
         if PriceManagementEntry_LT.FindLast() then
             exit(PriceManagementEntry_LT."Entry No." + 1)
         else

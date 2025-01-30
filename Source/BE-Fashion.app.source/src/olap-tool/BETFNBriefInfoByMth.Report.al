@@ -521,9 +521,11 @@ report 5407609 "BET FN Brief Info By Mth"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParamBrfInfoByMth.Reset();
-        BETFNParamBrfInfoByMth.LockTable();
+        BETFNParamBrfInfoByMth.ReadIsolation := BETFNParamBrfInfoByMth.ReadIsolation::UpdLock;
+
         if BETFNParamBrfInfoByMth.FindLast() then
             RequestID := BETFNParamBrfInfoByMth."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParamBrfInfoByMth.Init();

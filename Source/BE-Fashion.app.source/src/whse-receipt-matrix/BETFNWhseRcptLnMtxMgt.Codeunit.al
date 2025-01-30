@@ -1031,7 +1031,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         // letzte Receiptline LineNo holen
         WhseReceiptLine_LT.Reset();
         WhseReceiptLine_LT.SetRange("No.", WhseReceiptLine_PT."No.");
-        WhseReceiptLine_LT.LockTable();
+        WhseReceiptLine_LT.ReadIsolation := WhseReceiptLine_PT.ReadIsolation::UpdLock;
+
         if WhseReceiptLine_LT.FindLast() then
             LineNo_L := WhseReceiptLine_LT."Line No."
         else
@@ -1191,8 +1192,9 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange(PurchaseLine_LT."Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange(PurchaseLine_LT."Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_LT.LockTable();
-        if PurchaseLine_LT.Find('+') then
+        PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+
+        if PurchaseLine_LT.FindLast() then
             LastNo_L := PurchaseLine_LT."Line No."
         else
             LastNo_L := 0;

@@ -59,12 +59,15 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
         PlanSetup_LT: Record "BET FN Planning Setup";
     begin
-        FashStatEntry_LT.Reset();
-        FashStatEntry_LT.LockTable();
         Window_G.Open('#3##################################');
         Window_G.Update(3, 'Lösche Statistiktabelle');
-        FashStatEntry_LT.DeleteAll();
 
+        FashStatEntry_LT.Reset();
+
+        if not FashStatEntry_LT.IsEmpty() then
+            FashStatEntry_LT.DeleteAll();
+
+        PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
         PlanSetup_LT.Get();
 
         PlanSetup_LT."Last Value Entry in FSE" := 0;
@@ -85,7 +88,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         ValueEntry_LT: Record "Value Entry";
         LastNo_L: Integer;
     begin
-
+        PlanSetup_LT.ReadIsolation := PlanSetup_LT.ReadIsolation::UpdLock;
         PlanSetup_LT.Get();
 
         FashStatEntry_LT.Reset();
@@ -103,19 +106,20 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         EndingTime_G := 0;
 
         ValueEntry_LT.Reset();
-        ValueEntry_LT.LockTable();
+        ValueEntry_LT.ReadIsolation := ValueEntry_LT.ReadIsolation::UpdLock;
+
         if ValueEntry_LT.FindLast() then
             Total_G := ValueEntry_LT."Entry No." - PlanSetup_LT."Last Value Entry in FSE";
 
         ValueEntry_LT.SetFilter("Entry No.", '>%1', PlanSetup_LT."Last Value Entry in FSE");
+
         if ValueEntry_LT.FindLast() then begin
             Counter_G := PlanSetup_LT."Last Value Entry in FSE";
             CounterActual_G := 0;
             TotalActual_G := Total_G;
         end;
 
-        if ValueEntry_LT.Find('-') then begin
-
+        if ValueEntry_LT.FindSet(false) then begin
             TempFSE_LTT.Reset();
             TempFSE_LTT.DeleteAll();
             LastNo_L := 0;
@@ -155,6 +159,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
             PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
             PlanSetup_LT.Modify();
         end;
+
         Window_G.Close();
     end;
 
@@ -172,8 +177,6 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
             FSE_RTT.SetRange(Brand, Item_LT."BET FN Brand");
             //FSE_RTT.SetRange(Season, Season);
 
-
-            FSE_RTT.LockTable();
             if not FSE_RTT.Find('-') then begin
                 FSE_RTT.Init();
                 LastNo_R += 1;
@@ -312,8 +315,9 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
                 FSE_LT.SetRange("Vendor No.", FSE_PTT."Vendor No.");
                 FSE_LT.SetRange(Brand, FSE_PTT.Brand);
 
-                FSE_LT.LockTable();
-                if FSE_LT.Find('-') then begin
+                FSE_LT.ReadIsolation := FSE_LT.ReadIsolation::UpdLock;
+
+                if FSE_LT.FindFirst() then begin
                     //### Zeile existiert bereits, also nur Werte addieren:
 
                     //### Verkäufe:

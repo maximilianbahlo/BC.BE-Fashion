@@ -73,7 +73,7 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
 
         JobQueueEntry_LT.Reset();
         JobQueueEntry_LT.ChangeCompany(JobQueueEntryCockpit_PT.Company);
-        JobQueueEntry_LT.LockTable();
+        JobQueueEntry_LT.ReadIsolation := JobQueueEntry_LT.ReadIsolation::UpdLock;
         JobQueueEntry_LT.Get(JobQueueEntryCockpit_PT.ID);
 
         JobQueueEntry_LT."User Session Started" := 0DT;

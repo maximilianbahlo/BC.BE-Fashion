@@ -317,10 +317,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine_LT.SetRange("No.", PurchLine_PT."No.");
         PurchLine_LT.SetRange("BET FN Lot Code", PurchLine_PT."BET FN Lot Code");
         PurchLine_LT.SetFilter("Line No.", '<>%1', PurchLine_PT."Line No.");
-        if PurchLine_LT.Find('-') then
+
+        if PurchLine_LT.FindSet(true) then
             repeat
-                PurchLine2_LT.LockTable();
-                PurchLine2_LT.Get(PurchLine_LT."Document Type", PurchLine_LT."Document No.", PurchLine_LT."Line No.");
+                PurchLine2_LT := PurchLine_LT;
                 PurchLine2_LT."BET FN Lot Code" := '';
                 PurchLine2_LT."BET FN Lot Quantity" := 0;
                 PurchLine2_LT."BET FN Lot Quantity Base" := 0;
@@ -343,16 +343,15 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine_LT.SetRange("No.", PurchLine_PT."No.");
         PurchLine_LT.SetRange("BET FN Lot Code", PurchLine_PT."BET FN Lot Code");
         PurchLine_LT.SetRange("Location Code", PurchLine_PT."Location Code");
-        PurchLine_LT.LockTable();
-        if PurchLine_LT.Find('-') then
+
+        if PurchLine_LT.FindSet(true) then
             repeat
                 PurchLine_LT."BET FN Lot Quantity" := PurchLine_PT."BET FN Lot Quantity";
                 PurchLine_LT.Validate(Quantity, PurchLine_LT."BET FN Lot Quantity Base" * PurchLine_LT."BET FN Lot Quantity");
-                //PurchLine_LT.Validate("Lot Quantity",PurchLine_PT."Lot Quantity");
                 PurchLine_LT.Modify();
             until PurchLine_LT.Next() = 0;
-        PurchLine_PT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.", PurchLine_PT."Line No.");
 
+        PurchLine_PT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.", PurchLine_PT."Line No.");
     end;
 
 

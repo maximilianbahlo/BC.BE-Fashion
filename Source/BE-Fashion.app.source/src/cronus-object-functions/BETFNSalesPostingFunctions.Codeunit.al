@@ -692,8 +692,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesShptHeader: Record "Sales Shipment Header";
     begin
         // "Shipped Not Invoiced" auf Verkaufslieferung setzen
-        SalesShptHeader.LockTable();
+        SalesShptHeader.ReadIsolation := SalesShptHeader.ReadIsolation::UpdLock;
         SalesShptHeader.Get(SalesShptHdrNo);
+
         if SalesShptHeader."BET FN Shipped Not Invoiced" <> ShippedNotInvoiced then begin
             SalesShptHeader."BET FN Shipped Not Invoiced" := ShippedNotInvoiced;
             SalesShptHeader.Modify();

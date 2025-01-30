@@ -442,7 +442,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TransferLine_LT.SetRange("Document No.", MatrixBuffer_PT."Source No.");
         TransferLine_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
         TransferLine_LT.SetRange("Variant Code", VariantCode_P);
-        TransferLine_LT.LockTable();
+        TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
+
         if TransferLine_LT.FindFirst() then begin
             if Quantity_P <> 0 then begin
                 if Quantity_P <> TransferLine_LT.Quantity then begin
@@ -1074,11 +1075,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         else
             PurchaseLine_LT.SetRange("BET FN Colour", MatrixBuffer_PT.Colour);
 
-        PurchaseLine_LT.LockTable();
-
-        if Quantity_P = 0 then
-            PurchaseLine_LT.DeleteAll(true)
-        else
+        if Quantity_P = 0 then begin
+            if not PurchaseLine_LT.IsEmpty() then
+                PurchaseLine_LT.DeleteAll(true);
+        end else
             if not PurchaseLine_LT.IsEmpty() then begin
                 PurchaseLine_LT.SetFilter("Quantity Received", '<>%1', 0);
                 if PurchaseLine_LT.FindSet(true) then begin
@@ -1175,7 +1175,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PurchaseLine_LT.DeleteAll(true);
                 end else begin
                     PurchaseLine_LT.SetRange("Quantity Received");
-                    PurchaseLine_LT.LockTable();
+                    PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
                     PurchaseLine_LT.FindFirst();
 
                     SavePrice_P := PurchaseLine_LT."Direct Unit Cost";
@@ -2188,7 +2188,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         DecimalBuffer_L: Decimal;
         Index_L: Integer;
     begin
-        SalesLine_LT.LockTable();
+        SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
+
         if SalesLine_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.", SalesLine_PT."Line No.") and
          (not DefaultItemHasNoItemVariant(SalesLine_LT."No.")) and (SalesLine_LT."Variant Code" = '') then
             SalesLine_LT.Delete(true);
@@ -2298,11 +2299,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 SalesLine_LT.SetRange("Variant Code", VariantCode_P);
         end else
             SalesLine_LT.SetRange("Variant Code", VariantCode_P);
-        SalesLine_LT.LockTable();
 
-        if Quantity_P = 0 then
-            SalesLine_LT.DeleteAll(true)
-        else
+        if Quantity_P = 0 then begin
+            if not SalesLine_LT.IsEmpty() then
+                SalesLine_LT.DeleteAll(true)
+        end else
             if not SalesLine_LT.IsEmpty() then begin
                 SalesLine_LT.SetFilter("Quantity Shipped", '<>%1', 0);
                 if SalesLine_LT.FindSet(true) then begin
@@ -2356,7 +2357,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     SalesLine_LT.DeleteAll(true);
                 end else begin
                     SalesLine_LT.SetRange("Quantity Shipped");
-                    SalesLine_LT.LockTable();
+                    SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
                     SalesLine_LT.FindFirst();
 
                     SavePrice_P := SalesLine_LT."Unit Price";
@@ -3123,9 +3124,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("No.", MatrixBuffer_PT."Item No.");
         SalesLine_LT.SetRange("Variant Code", VariantCode_P);
+
         if Location_P <> '' then
             SalesLine_LT.SetRange("Location Code", Location_P);
-        SalesLine_LT.LockTable();
+
         if SalesLine_LT.FindFirst() then begin
             Price_P := SalesLine_LT."Unit Price";
             RetPrice_P := SalesLine_LT."BET FN Suggested Retail Price";
@@ -3149,9 +3151,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         SalesLine.SetRange("No.", MatrixBuffer."Item No.");
         SalesLine.SetRange("Variant Code", VariantCode);
+
         if Location <> '' then
             SalesLine.SetRange("Location Code", Location);
-        SalesLine.LockTable();
+
         if SalesLine.FindFirst() then begin
             Price := SalesLine."Unit Price";
             RetPrice := SalesLine."BET FN Suggested Retail Price";
@@ -3170,7 +3173,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", MatrixBuffer_PT."Item No.");
         PurchLine_LT.SetRange("Variant Code", VariantCode_P);
-        PurchLine_LT.LockTable();
+
         if PurchLine_LT.FindFirst() then begin
             Price_P := PurchLine_LT."Direct Unit Cost";
             exit(true);

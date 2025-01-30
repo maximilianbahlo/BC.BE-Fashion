@@ -66,13 +66,15 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 if SummarizedExport_P then begin
                     if (LastReceiverID <> '') and (LastReceiverID <> TempOUTINVOICHeader_GTT."ID Receiver") then begin
                         TempOUTINVOICHeaderTemp_LTT.Reset();
+
                         if TempOUTINVOICHeaderTemp_LTT.FindSet() then begin
                             FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeaderTemp_LTT."Message Name", TempOUTINVOICHeaderTemp_LTT."No.");
                             BETFNEDIStorage := EDISetup_LT."Storage Provider";
                             WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
                             EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
+
                             repeat
-                                OUTINVOICHeader_LT.LockTable();
+                                OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
                                 OUTINVOICHeader_LT.Get(TempOUTINVOICHeaderTemp_LTT."No.");
                                 OUTINVOICHeader_LT."File created" := true;
                                 OUTINVOICHeader_LT."File Creation Date" := Today();
@@ -86,6 +88,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                                 OUTINVOICHeader2_LT.SetFilter("No.", '<>%1', OUTINVOICHeader_LT."No.");
                                 OUTINVOICHeader2_LT.SetRange("Export Entry No.", OUTINVOICHeader_LT."Export Entry No.");
                                 OUTINVOICHeader2_LT.SetRange("File created", false);
+
                                 if OUTINVOICHeader2_LT.IsEmpty() then
                                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                             until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
@@ -170,7 +173,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
-                    OUTINVOICHeader_LT.LockTable();
+                    OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
                     OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
                     OUTINVOICHeader_LT."File created" := true;
                     OUTINVOICHeader_LT."File Creation Date" := Today;
@@ -184,6 +187,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader2_LT.SetFilter("No.", '<>%1', OUTINVOICHeader_LT."No.");
                     OUTINVOICHeader2_LT.SetRange("Export Entry No.", OUTINVOICHeader_LT."Export Entry No.");
                     OUTINVOICHeader2_LT.SetRange("File created", false);
+
                     if OUTINVOICHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
@@ -194,13 +198,15 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         if SummarizedExport_P then begin
             TempOUTINVOICHeaderTemp_LTT.Reset();
+
             if TempOUTINVOICHeaderTemp_LTT.FindSet() then begin
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeaderTemp_LTT."Message Name", TempOUTINVOICHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
+
                 repeat
-                    OUTINVOICHeader_LT.LockTable();
+                    OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
                     OUTINVOICHeader_LT.Get(TempOUTINVOICHeaderTemp_LTT."No.");
                     OUTINVOICHeader_LT."File created" := true;
                     OUTINVOICHeader_LT."File Creation Date" := Today();
@@ -214,8 +220,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader2_LT.SetFilter("No.", '<>%1', OUTINVOICHeader_LT."No.");
                     OUTINVOICHeader2_LT.SetRange("Export Entry No.", OUTINVOICHeader_LT."Export Entry No.");
                     OUTINVOICHeader2_LT.SetRange("File created", false);
+
                     if OUTINVOICHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+
                     OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                 until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
             end;
@@ -2110,7 +2118,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             PurchaseHeader_PT."BET FN Invoice Amount Diff" := PurchaseHeader_PT."BET FN Check Total Document" - PurchaseHeader_PT."Amount Including VAT";
 
             if PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"] then begin
-                ININVOICHeader_LT.LockTable();
+                ININVOICHeader_LT.ReadIsolation := ININVOICHeader_LT.ReadIsolation::UpdLock;
+
                 if ININVOICHeader_LT.Get(PurchaseHeader_PT."BET FN Source No") then begin
                     Clear(ININVOICMgt_LC);
                     ININVOICMgt_LC.UpdateInInvoicAmount(PurchaseHeader_PT, ININVOICHeader_LT);
@@ -2137,7 +2146,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         BETFNOUTINVOICHeader."File Creation Time" := 0T;
         BETFNOUTINVOICHeader."File Name" := '';
         BETFNOUTINVOICHeader.Modify();
-        BETFNEDIExportHandler.LockTable();
+
+        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
         BETFNEDIExportHandler.Get(BETFNOUTINVOICHeader."Export Entry No.");
         BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
         BETFNEDIExportHandler.Modify();

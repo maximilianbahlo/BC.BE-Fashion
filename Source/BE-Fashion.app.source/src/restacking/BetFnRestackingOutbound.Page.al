@@ -95,8 +95,9 @@ page 5594115 "BET FN Restacking Outbound"
                             BETFNRestackingOutbound.SetRange(Colour, Rec.Colour);
                             BETFNRestackingOutbound.SetRange("From-Location Code", Rec."From-Location Code");
                             BETFNRestackingOutbound.SetRange(Indentation, 1);
-                            BETFNRestackingOutbound.LockTable();
-                            BETFNRestackingOutbound.ModifyAll("To Ignore", Rec."To Ignore");
+
+                            if not BETFNRestackingOutbound.IsEmpty() then
+                                BETFNRestackingOutbound.ModifyAll("To Ignore", Rec."To Ignore");
                         end;
                         CurrPage.Update(false);
                     end;

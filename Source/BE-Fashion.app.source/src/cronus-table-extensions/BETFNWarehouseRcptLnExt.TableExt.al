@@ -283,7 +283,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
                             Rec.Validate(Quantity, Rec."Qty. to Receive" + Rec."Qty. Received");
 
-                            PurchaseLine_LT.LockTable();
+                            PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
 
                             if (Rec."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then
                                 if Abs(Rec.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin
@@ -295,7 +295,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                     PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
 
                                     PurchaseLineBuffer_LT := PurchaseLine_LT;
-                                    PurchaseLine_LT.Validate(Quantity, Quantity);
+                                    PurchaseLine_LT.Validate(Quantity, Rec.Quantity);
                                     PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
                                     PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
                                     PurchaseLine_LT.Modify();

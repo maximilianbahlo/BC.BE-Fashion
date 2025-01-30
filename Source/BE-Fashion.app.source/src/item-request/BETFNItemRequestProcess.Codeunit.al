@@ -94,13 +94,15 @@ codeunit 5079298 "BET FN Item Request Process"
         if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
-        BETFNItemRequestLine.LockTable();
+        BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+
         if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then begin
             BETFNItemRequestLine.Validate("Quantity Received", BETFNItemRequestLine."Quantity Received" + TransferLine."Quantity Received");
             BETFNItemRequestLine.Modify();
 
             TransferHeader.Get(TransferLine."Document No.");
-            BETFNItemRequestHeader.LockTable();
+
+            BETFNItemRequestHeader.ReadIsolation := BETFNItemRequestHeader.ReadIsolation::UpdLock;
             BETFNItemRequestHeader.Get(TransferLine."BET FN Source No");
             BETFNItemRequestHeader."Last Receipt Date" := TransferHeader."Posting Date";
             BETFNItemRequestHeader.Modify();
@@ -123,7 +125,8 @@ codeunit 5079298 "BET FN Item Request Process"
         if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
-        BETFNItemRequestLine.LockTable();
+        BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+
         if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then begin
             BETFNItemRequestLine."Quantity Shipped" := BETFNItemRequestLine."Quantity Shipped" + TransferLine."Quantity Shipped";
             BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine."Outstanding Quantity" - TransferLine."Quantity Shipped";

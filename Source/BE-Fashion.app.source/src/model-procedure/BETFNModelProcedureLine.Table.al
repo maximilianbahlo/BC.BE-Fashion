@@ -1244,14 +1244,14 @@ table 5138678 "BET FN Model Procedure Line"
     end;
 
     procedure CheckOrderStatus(ProcLine_PT: Record "BET FN Model Procedure Line")
-    // var
+    //var
     //     PurchHeader_LT: Record "Purchase Header";
     //     Text001_L: Label 'Sie können den Auftragsstatus von Order %1 nicht ändern, da sie bereits im Status "%2" ist.';
     //     Text002_L: Label 'Keine Änderungen der Lieferkette zulässig.\\Der Auftrag %1 ist bereits im Status "%2".';
     begin
         //ML FD 20.04.12
         /*
-        PurchHeader_LT.LockTable();
+        PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
         if PurchHeader_LT.Get("Document Type","Document No.") then begin
           if OrderStatus_LT.Get(PurchHeader_LT."Order Status (Variable)") then begin
             if OrderStatus_LT."Arrived Status" or
@@ -1277,19 +1277,9 @@ table 5138678 "BET FN Model Procedure Line"
         PurchHeader_LT: Record "Purchase Header";
     begin
         if ProcLine_PT."Confirmed Date" <> 0D then begin
-            PurchHeader_LT.LockTable();
+            PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
             if PurchHeader_LT.Get(ProcLine_PT."Document Type", ProcLine_PT."Document No.") then
                 UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
-                                                              /*
-                                                              if ProcLine_PT."Linked To var. Order Status" <> '' then begin
-                                                                if ProcLine_PT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
-                                                                  PurchHeader_LT.LockTable();
-                                                                  PurchHeader_LT.Find();
-                                                                  PurchHeader_LT.Validate("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
-                                                                  PurchHeader_LT.Modify();
-                                                                end;
-                                                              end;
-                                                              */
         end else begin
             ModProcLine_LT.Reset();
             ModProcLine_LT.SetRange("Item No.", ProcLine_PT."Item No.");
@@ -1299,28 +1289,16 @@ table 5138678 "BET FN Model Procedure Line"
             ModProcLine_LT.SetRange("Document No.", ProcLine_PT."Document No.");
             ModProcLine_LT.SetFilter("Linked To var. Order Status", '<>%1', '');
             ModProcLine_LT.SetFilter("Confirmed Date", '<>%1', 0D);
+
             if ModProcLine_LT.FindLast() then begin
-                PurchHeader_LT.LockTable();
+                PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
+
                 if PurchHeader_LT.Get(ModProcLine_LT."Document Type", ModProcLine_LT."Document No.") then
                     UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
-                                                                  /*
-                                                                  if ModProcLine_LT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
-                                                                    PurchHeader_LT.LockTable();
-                                                                    PurchHeader_LT.Find();
-                                                                    PurchHeader_LT.Validate("Order Status (Variable)",ModProcLine_LT."Linked To var. Order Status");
-                                                                    PurchHeader_LT.Modify();
-                                                                  end;
-                                                                  */
             end else begin
-                PurchHeader_LT.LockTable();
+                PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
                 if PurchHeader_LT.Get(ProcLine_PT."Document Type", ProcLine_PT."Document No.") then
                     UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
-                                                                  /*
-                                                                  PurchHeader_LT.LockTable();
-                                                                  PurchHeader_LT.Find();
-                                                                  PurchHeader_LT.Validate("Order Status (Variable)",'');
-                                                                  PurchHeader_LT.Modify();
-                                                                  */
             end;
         end;
 
@@ -1355,7 +1333,8 @@ table 5138678 "BET FN Model Procedure Line"
         UpdateShippingDateQst: Label 'Do you want to update the Shipping Date (ETD) in the assigned Order %1?', Comment = '%1';
     begin
         //Aktualisiere Kopf
-        PurchHeader_LT.LockTable();
+        PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
+
         if not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P) then
             exit;
 
@@ -1366,7 +1345,6 @@ table 5138678 "BET FN Model Procedure Line"
         Clear(NewShippingDate_L); //Verschiffungsdatum
         Clear(NewExpRcptDate_L);  //Erwartetes Wareneingangsdatum
 
-        ProcLine_LT.LockTable();
         ProcLine_LT.Reset();
         ProcLine_LT.SetCurrentKey("Item No.", "Document No.", "Document Type");
         //if PurchHeader_LT."Item No." <> '' then
@@ -1374,6 +1352,8 @@ table 5138678 "BET FN Model Procedure Line"
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         ProcLine_LT.SetRange("Table ID", Database::"Purchase Header");
         ProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("Order Date"));
+        ProcLine_LT.ReadIsolation := ProcLine_LT.ReadIsolation::UpdLock;
+
         if ProcLine_LT.FindFirst() then
             if (ProcLine_LT."Due Date" <> PurchHeader_LT."Order Date") and
                (ProcLine_LT."Due Date" <> 0D) and
@@ -1382,6 +1362,7 @@ table 5138678 "BET FN Model Procedure Line"
                 NewOrderDate_L := ProcLine_LT."Due Date";
 
         ProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("BET FN Shipment Date Ex Work"));
+
         if ProcLine_LT.FindFirst() then
             if (ProcLine_LT."Due Date" <> PurchHeader_LT."BET FN Shipment Date Ex Work") and
                (ProcLine_LT."Due Date" <> 0D)
@@ -1395,6 +1376,7 @@ table 5138678 "BET FN Model Procedure Line"
                     NewExDate_L := ProcLine_LT."Start Date";
 
         ProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("BET FN Shipping Date ETD"));
+
         if ProcLine_LT.FindFirst() then
             if (ProcLine_LT."Due Date" <> PurchHeader_LT."BET FN Shipping Date ETD") and
                (ProcLine_LT."Due Date" <> 0D)
@@ -1408,6 +1390,7 @@ table 5138678 "BET FN Model Procedure Line"
                     NewShippingDate_L := ProcLine_LT."Start Date";
 
         ProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("Expected Receipt Date"));
+
         if ProcLine_LT.FindFirst() then
             if (ProcLine_LT."Due Date" <> PurchHeader_LT."Expected Receipt Date") and
                (ProcLine_LT."Due Date" <> 0D)
@@ -1424,8 +1407,7 @@ table 5138678 "BET FN Model Procedure Line"
         if (NewOrderDate_L <> 0D) or
            (NewExDate_L <> 0D) or
            (NewShippingDate_L <> 0D) or
-           (NewExpRcptDate_L <> 0D)
-        then begin
+           (NewExpRcptDate_L <> 0D) then begin
             if Reopen_L then
                 ReleasePurchDoc_LC.Reopen(PurchHeader_LT);
 
@@ -1450,6 +1432,7 @@ table 5138678 "BET FN Model Procedure Line"
             PurchHeader_LT.Modify();
 
             PurchHeader_LT.SetHideValidationDialog(false);
+
             if Reopen_L then
                 ReleasePurchDoc_LC.Run(PurchHeader_LT);
         end;
@@ -1467,7 +1450,8 @@ table 5138678 "BET FN Model Procedure Line"
     // NewExDate_L: Date;
     // NewExpRcptDate_L: Date;
     begin
-        PurchHeader_LT.LockTable();
+        PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
+
         if (OrderNo_P = '') or (Date_P = 0D) or
            (not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P))
         then
@@ -1552,7 +1536,8 @@ table 5138678 "BET FN Model Procedure Line"
         PurchHeader_LT: Record "Purchase Header";
         PurchLine_LT: Record "Purchase Line";
     begin
-        PurchHeader_LT.LockTable();
+        PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
+
         if (OrderNo_P = '') or (Date_P = 0D) or
            (not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P))
         then

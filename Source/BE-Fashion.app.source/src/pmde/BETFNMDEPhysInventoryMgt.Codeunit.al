@@ -269,8 +269,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             until TempInventoryBuffer_LTT.Next() = 0;
 
         // Inventurkennzeichnung setzen
-        Bin_LT.Reset();
-        Bin_LT.LockTable();
+        Bin_LT.ReadIsolation := Bin_LT.ReadIsolation::UpdLock;
         Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
         Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
         Bin_LT."BET FN Last Physical Invt Time" := Time();

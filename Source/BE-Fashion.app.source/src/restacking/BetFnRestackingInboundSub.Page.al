@@ -97,8 +97,9 @@ page 5594123 "BET FN Restacking Inbound Sub"
                             BETFNRestackingInbound.SetRange(Colour, Rec.Colour);
                             BETFNRestackingInbound.SetRange("From-Location Code", Rec."From-Location Code");
                             BETFNRestackingInbound.SetFilter("Variant Code", '<>', '');
-                            BETFNRestackingInbound.LockTable();
-                            BETFNRestackingInbound.ModifyAll("To Ignore", Rec."To Ignore");
+
+                            if not BETFNRestackingInbound.IsEmpty() then
+                                BETFNRestackingInbound.ModifyAll("To Ignore", Rec."To Ignore");
                         end;
                         CurrPage.Update();
                     end;

@@ -215,7 +215,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
         TransferAlreadyReleasedErr: Label 'Transfer is released already.';
     begin
-        QualityCheckHeader_LT.LockTable();
+        QualityCheckHeader_LT.ReadIsolation := QualityCheckHeader_LT.ReadIsolation::UpdLock;
         QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
         if QualityCheckHeader_LT."QM Released (Yes/No)" then
             Error(TransferAlreadyReleasedErr);
@@ -256,7 +256,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
     begin
-        QualityCheckHeader_LT.LockTable();
+        QualityCheckHeader_LT.ReadIsolation := QualityCheckHeader_LT.ReadIsolation::UpdLock;
         QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
 
         QualityCheckHeader_LT."QM Released (Yes/No)" := false;
@@ -406,8 +406,9 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             end;
 
             TransferLine_LT.Reset();
-            TransferLine_LT.LockTable();
+            TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
             TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
+
             if TransferLine_LT.FindLast() then
                 NextLineNo_L := TransferLine_LT."Line No." + 10000
             else
@@ -433,7 +434,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                 end;
             until QualityCheckLine_LT.Next() = 0;
 
-            QualityCheckHeader_LT.LockTable();
+            QualityCheckHeader_LT.ReadIsolation := QualityCheckHeader_LT.ReadIsolation::UpdLock;
             QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
             QualityCheckHeader_LT."Transfer Order QM Qty. Created" := true;
             QualityCheckHeader_LT.Modify();

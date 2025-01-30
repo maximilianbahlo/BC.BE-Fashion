@@ -1076,8 +1076,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         then
             exit;
 
-        BETFNPullBackHeader_LT.LockTable();
         BETFNPullBackHeader_LT.Get(TransferHeader_PT."BET FN Source No");
+
         if not BETFNPullBackHeader_LT."Scan allow only this Items" then
             exit;
 
@@ -1103,8 +1103,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if (PurchaseHeader."BET FN Source Type" <> Database::"BET FN Pull Back Scan Request") then
             exit(false);
 
-        BETFNPullBackHeader_LT.LockTable();
         BETFNPullBackHeader_LT.Get(PurchaseHeader."BET FN Source No");
+
         if not BETFNPullBackHeader_LT."Scan allow only this Items" then
             exit(false);
 
@@ -1223,7 +1223,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         BETFNPullBackScanRequest.SetCurrentKey("Document No.");
         BETFNPullBackScanRequest.SetRange("Document No.", PurchaseHeader."BET FN Source No");
         BETFNPullBackScanRequest.SetRange("From Location Code", PurchaseHeader."Location Code");
-        BETFNPullBackScanRequest.LockTable();
+        BETFNPullBackScanRequest.ReadIsolation := BETFNPullBackScanRequest.ReadIsolation::UpdLock;
+
         if BETFNPullBackScanRequest.FindFirst() then
             FinishScan(BETFNPullBackScanRequest, false)
         else
@@ -1245,7 +1246,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         BETFNPullBackScanRequest.Reset();
         BETFNPullBackScanRequest.SetRange("Document No.", TransferHeader."BET FN Source No");
         BETFNPullBackScanRequest.SetRange("From Location Code", TransferHeader."Transfer-from Code");
-        BETFNPullBackScanRequest.LockTable();
+        BETFNPullBackScanRequest.ReadIsolation := BETFNPullBackScanRequest.ReadIsolation::UpdLock;
 
         if BETFNPullBackScanRequest.FindFirst() then begin
             TransferHeader.TestField("Transfer-from Code", BETFNPullBackScanRequest."From Location Code");

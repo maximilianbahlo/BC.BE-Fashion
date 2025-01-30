@@ -226,8 +226,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
     local procedure CreatePostedDocument(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var PostedLogCorrectionHeader_PT: Record "BET FN Posted Logistic Cor Hdr"; PostingNo_P: Code[20]; PostingNoSeries_P: Code[20])
     begin
-        PostedLogCorrectionHeader_PT.LockTable();
-
         PostedLogCorrectionHeader_PT.Init();
         PostedLogCorrectionHeader_PT.TransferFields(LogisticCorrectionHeader_PT);
         PostedLogCorrectionHeader_PT."No." := PostingNo_P;
@@ -241,8 +239,6 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     var
         PostedLogCorrectionLine_LT: Record "BET FN Posted Logistic Cor Ln";
     begin
-        PostedLogCorrectionLine_LT.LockTable();
-
         PostedLogCorrectionLine_LT.Init();
         PostedLogCorrectionLine_LT.TransferFields(BETFNLogisticCorrectionLine);
         PostedLogCorrectionLine_LT."Document No." := PostedLogCorrectionHeader_PT."No.";

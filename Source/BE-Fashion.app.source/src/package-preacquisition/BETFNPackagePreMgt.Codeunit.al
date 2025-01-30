@@ -410,7 +410,8 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
         if PurchaseLine."BET FN Lot Code" = '' then begin
             BETFNPackagePreacquUnit.Reset();
-            BETFNPackagePreacquUnit.LockTable();
+            BETFNPackagePreacquUnit.ReadIsolation := BETFNPackagePreacquUnit.ReadIsolation::UpdLock;
+
             if not BETFNPackagePreacquUnit.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size") then begin
                 BETFNPackagePreacquUnit.Init();
                 BETFNPackagePreacquUnit."Document No." := BETFNPackagePreacquHeader."No.";
@@ -427,7 +428,8 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
             end;
         end else begin
             BETFNPackagePreacquLot.Reset();
-            BETFNPackagePreacquLot.LockTable();
+            BETFNPackagePreacquLot.ReadIsolation := BETFNPackagePreacquLot.ReadIsolation::UpdLock;
+
             if not BETFNPackagePreacquLot.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Lot Code") then begin
                 BETFNPackagePreacquLot.Init();
                 BETFNPackagePreacquLot."Document No." := BETFNPackagePreacquHeader."No.";

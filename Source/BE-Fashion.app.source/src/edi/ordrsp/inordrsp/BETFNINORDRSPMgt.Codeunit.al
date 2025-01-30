@@ -155,6 +155,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                             TempINORDRSPHeaderTemp_LTT.SetRange("GLN Vendor (internal)", INORDRSPLine_LT."GLN Vendor");
                             TempINORDRSPHeaderTemp_LTT.SetRange("Vendor Order No. (internal)", INORDRSPLine_LT."Vendor Order No.");
                             TempINORDRSPHeaderTemp_LTT.SetRange("Customer Order No. (internal)", INORDRSPLine_LT."Customer Order No.");
+
                             if not TempINORDRSPHeaderTemp_LTT.FindFirst() then begin
                                 INORDRSPHeader_LT.Init();
                                 INORDRSPHeader_LT.TransferFields(INORDRSPHeaderBuffer_LT);
@@ -174,7 +175,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                                 INORDRSPHeader_LT.Get(TempINORDRSPHeaderTemp_LTT."No.");
                                 INORDRSPLineSearch_LT.Reset();
                                 INORDRSPLineSearch_LT.SetRange("Document No.", INORDRSPHeader_LT."No.");
-                                INORDRSPLineSearch_LT.LockTable();
+                                INORDRSPLineSearch_LT.ReadIsolation := INORDRSPLineSearch_LT.ReadIsolation::UpdLock;
+
                                 if INORDRSPLineSearch_LT.FindLast() then
                                     NextLineNo_L := INORDRSPLineSearch_LT."Line No." + 10000
                                 else
@@ -186,7 +188,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INORDRSPLine_LT."Origin EAN" := INORDRSPLine_LT.EAN;
-
                             INORDRSPLine_LT.Insert();
                         end;
                     else begin
@@ -917,8 +918,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
             if TempPurchaseHeader_LTT."Buy-from IC Partner Code" <> '' then begin
                 MaxI_L := 500;
-                for i := 1 to MaxI_L do begin
 
+                for i := 1 to MaxI_L do begin
                     ICInboxTransaction.Reset();
                     ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
 
@@ -933,7 +934,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     end;
 
                     ICInboxTransaction.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
-                    ICInboxTransaction.LockTable();
+                    ICInboxTransaction.ReadIsolation := ICInboxTransaction.ReadIsolation::ReadCommitted;
+
                     if not ICInboxTransaction.IsEmpty() then begin
                         Commit();
                         Sleep(50)
@@ -941,7 +943,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                         Commit();
                         i := MaxI_L;
                     end;
-
                 end;
             end;
 

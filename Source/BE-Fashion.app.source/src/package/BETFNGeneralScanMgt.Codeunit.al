@@ -15,7 +15,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
     var
         PackageHeader_LT: Record "BET FN Package Header";
     begin
-        PackageHeader_LT.LockTable();
         PackageHeader_LT.Init();
         if PackageNo_P <> '' then
             PackageHeader_LT."No." := PackageNo_P
@@ -107,8 +106,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_LT."No.");
         WhsShipLine_LT.SetRange("Item No.", EAN_LT."Item No.");
         WhsShipLine_LT.SetRange("Variant Code", EAN_LT."Variant Code");
-        WhsShipLine_LT.LockTable();
-        if WhsShipLine_LT.Find('-') then begin
+
+        if WhsShipLine_LT.FindSet(false) then begin
             repeat
                 //ACHTUNG: doppelte Varianten in Beleg prüfen!!!
                 WhsShipLine_LT.CalcFields("BET FN Quantity In Package");
@@ -165,8 +164,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_LT."No.");
         WhsShipLine_LT.SetRange("Item No.", IdentificationCard."Item No.");
         WhsShipLine_LT.SetRange("Variant Code", IdentificationCard."Variant Code");
-        WhsShipLine_LT.LockTable();
-        if WhsShipLine_LT.Find('-') then begin
+
+        if WhsShipLine_LT.FindSet(false) then begin
             repeat
                 // doppelte Varianten in Beleg prüfen
                 WhsShipLine_LT.CalcFields("BET FN Quantity In Package");
@@ -221,8 +220,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_LT."No.");
         WhsShipLine_LT.SetRange("Item No.", ItemReference."Item No.");
         WhsShipLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
-        WhsShipLine_LT.LockTable();
-        if WhsShipLine_LT.Find('-') then begin
+
+        if WhsShipLine_LT.FindSet(false) then begin
             repeat
                 //ACHTUNG: doppelte Varianten in Beleg prüfen!!!
                 WhsShipLine_LT.CalcFields("BET FN Quantity In Package");
@@ -289,7 +288,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT.SetRange("Size Run", EAN_LT."Size Run");
         PackageLine_LT.SetRange(Size, EAN_LT.Size);
         PackageLine_LT.SetRange(Colour, EAN_LT."Colour Code");
-        PackageLine_LT.LockTable();
+
         if PackageLine_LT.FindSet(true) then begin
             repeat
                 MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
@@ -409,7 +408,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
             IdentificationCard_PT."Ident Numbers Type"::"Group Ident":
                 PackageLine_LT.SetRange("Lot No.", IdentificationCard_PT."No.");
         end;
-        PackageLine_LT.LockTable();
+        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+
         if PackageLine_LT.FindFirst() then begin
             MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
 
@@ -440,7 +440,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.LockTable();
+        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+
         if PackageLine_LT.FindLast() then
             NextLineNo_L := PackageLine_LT."Line No.";
 
@@ -481,7 +482,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.LockTable();
+        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+
         if PackageLine_LT.FindLast() then
             NextLineNo_L := PackageLine_LT."Line No.";
 
@@ -530,7 +532,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         Item.Get(ItemReference."Item No.");
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.LockTable();
+        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+
         if PackageLine_LT.FindLast() then
             NextLineNo_L := PackageLine_LT."Line No.";
 
@@ -581,12 +584,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
     begin
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.Find('-');
+        PackageLine_LT.FindSet(false);
+
         repeat
             WhsShipHead_LT.Get(PackageLine_LT."Shipment No.");
             WhsShipHead_LT.TestField(WhsShipHead_LT.Status, WhsShipHead_LT.Status::Released);
 
-            WhsShipLine_LT.LockTable();
+            WhsShipLine_LT.ReadIsolation := WhsShipLine_LT.ReadIsolation::UpdLock;
             WhsShipLine_LT.Get(PackageLine_LT."Shipment No.", PackageLine_LT."Shipment Line No.");
             WhsShipLine_LT.Validate("Qty. to Ship", WhsShipLine_LT."Qty. to Ship" + PackageLine_LT.Quantity);
             WhsShipLine_LT.Modify();

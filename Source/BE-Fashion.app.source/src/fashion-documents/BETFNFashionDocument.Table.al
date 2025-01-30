@@ -170,7 +170,7 @@ table 5232722 "BET FN Fashion Document"
                     BETFNFashionDocument.SetRange("Source Table", "Source Table");
                     BETFNFashionDocument.SetRange("Source SystemId", "Source SystemId");
                     BETFNFashionDocument.SetRange("Default Picture", true);
-                    BETFNFashionDocument.LockTable();
+
                     if not BETFNFashionDocument.IsEmpty() then
                         BETFNFashionDocument.ModifyAll("Default Picture", false);
                 end;
@@ -252,7 +252,7 @@ table 5232722 "BET FN Fashion Document"
                     BETFNFashionDocument.SetRange("Source SystemId", "Source SystemId");
                     BETFNFashionDocument.SetRange("Colour Code", "Colour Code");
                     BETFNFashionDocument.SetRange("Show in Colours Assigned", true);
-                    BETFNFashionDocument.LockTable();
+
                     if not BETFNFashionDocument.IsEmpty() then
                         BETFNFashionDocument.ModifyAll("Show in Colours Assigned", false);
 

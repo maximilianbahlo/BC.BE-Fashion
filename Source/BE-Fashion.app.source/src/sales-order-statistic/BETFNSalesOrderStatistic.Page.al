@@ -555,7 +555,6 @@ page 5232541 "BET FN Sales Order Statistic"
     begin
         Error('Procedure currently not used');
         //         SalesOrderStatistic_LT.Reset();
-        //         SalesOrderStatistic_LT.LockTable();
         //         BooleanBuffer_L := SalesOrderStatistic_LT.FindFirst();
 
         //         Commit();

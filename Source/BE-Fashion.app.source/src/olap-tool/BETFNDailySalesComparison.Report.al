@@ -447,9 +447,11 @@ report 5407618 "BET FN Daily Sales Comparison"
 
         //New creation of record in parameter table 
         BETFNParamDlySalesCmpsn.Reset();
-        BETFNParamDlySalesCmpsn.LockTable();
+        BETFNParamDlySalesCmpsn.ReadIsolation := BETFNParamDlySalesCmpsn.ReadIsolation::UpdLock;
+
         if BETFNParamDlySalesCmpsn.FindLast() then
             RequestID := BETFNParamDlySalesCmpsn."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParamDlySalesCmpsn.Init();

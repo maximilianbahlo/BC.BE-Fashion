@@ -30,7 +30,8 @@ codeunit 5138638 "BET FN Export Planning Result"
             exit;
 
         PlanEntry_LT.Reset();
-        PlanEntry_LT.LockTable();
+        PlanEntry_LT.ReadIsolation := PlanEntry_LT.ReadIsolation::UpdLock;
+
         if PlanEntry_LT.FindLast() then
             LastEntry_L := PlanEntry_LT."Entry No."
         else

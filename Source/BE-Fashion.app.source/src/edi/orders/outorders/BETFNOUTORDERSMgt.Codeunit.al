@@ -65,13 +65,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                     if SummarizedExport_P then begin
                         if (LastReceiverID <> '') and (LastReceiverID <> TempOUTORDERSHeaderTemp_GTT."ID Receiver") then begin
                             TempOUTORDERSHeaderTemp_LTT.Reset();
+
                             if TempOUTORDERSHeaderTemp_LTT.FindSet() then begin
                                 FileName_L := EDIMgt_LC.GetFileName(TempOUTORDERSHeaderTemp_LTT."Message Name", TempOUTORDERSHeaderTemp_LTT."No.");
                                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
                                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, CopyStr(FileName_L, 1, 2048), TempOUTORDERSHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
                                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, CopyStr(FullFileName, 1, 2048), WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
+
                                 repeat
-                                    OUTORDERSHeader_LT.LockTable();
+                                    OUTORDERSHeader_LT.ReadIsolation := OUTORDERSHeader_LT.ReadIsolation::UpdLock;
                                     OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_LTT."No.");
                                     OUTORDERSHeader_LT."File created" := true;
                                     OUTORDERSHeader_LT."File Creation Date" := Today();
@@ -85,6 +87,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                     OUTORDERSHeader2_LT.SetFilter("No.", '<>%1', OUTORDERSHeader_LT."No.");
                                     OUTORDERSHeader2_LT.SetRange("Export Entry No.", OUTORDERSHeader_LT."Export Entry No.");
                                     OUTORDERSHeader2_LT.SetRange("File created", false);
+
                                     if OUTORDERSHeader2_LT.IsEmpty() then
                                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                                 until TempOUTORDERSHeaderTemp_LTT.Next() = 0;
@@ -147,7 +150,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                         WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDERSHeaderTemp_GTT."ID Receiver", ErrorResponse, FullFileName);
                         EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
 
-                        OUTORDERSHeader_LT.LockTable();
+                        OUTORDERSHeader_LT.ReadIsolation := OUTORDERSHeader_LT.ReadIsolation::UpdLock;
                         OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_GTT."No.");
                         OUTORDERSHeader_LT."File created" := true;
                         OUTORDERSHeader_LT."File Creation Date" := Today();
@@ -170,13 +173,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
             if SummarizedExport_P then begin
                 TempOUTORDERSHeaderTemp_LTT.Reset();
+
                 if TempOUTORDERSHeaderTemp_LTT.FindSet() then begin
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTORDERSHeaderTemp_LTT."Message Name", TempOUTORDERSHeaderTemp_LTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDERSHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
+
                     repeat
-                        OUTORDERSHeader_LT.LockTable();
+                        OUTORDERSHeader_LT.ReadIsolation := OUTORDERSHeader_LT.ReadIsolation::UpdLock;
                         OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_LTT."No.");
                         OUTORDERSHeader_LT."File created" := true;
                         OUTORDERSHeader_LT."File Creation Date" := Today();
@@ -190,10 +195,12 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                         OUTORDERSHeader2_LT.SetFilter("No.", '<>%1', OUTORDERSHeader_LT."No.");
                         OUTORDERSHeader2_LT.SetRange("Export Entry No.", OUTORDERSHeader_LT."Export Entry No.");
                         OUTORDERSHeader2_LT.SetRange("File created", false);
+
                         if OUTORDERSHeader2_LT.IsEmpty() then
                             EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                     until TempOUTORDERSHeaderTemp_LTT.Next() = 0;
                 end;
+
                 Clear(ExportFileList);
             end;
         end;
@@ -519,7 +526,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         BETFNOUTORDERSHeader."File Creation Time" := 0T;
         BETFNOUTORDERSHeader."File Name" := '';
         BETFNOUTORDERSHeader.Modify();
-        BETFNEDIExportHandler.LockTable();
+
+        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
         BETFNEDIExportHandler.Get(BETFNOUTORDERSHeader."Export Entry No.");
         BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
         BETFNEDIExportHandler.Modify();

@@ -73,8 +73,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
         BETFNItemRequestLine.SetRange("Target No.", TransferHeader."No.");
 
-        // Set cancel qty on item request lines
-        BETFNItemRequestLine.LockTable();
+        // Set cancel qty on item request lines        
         if BETFNItemRequestLine.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(BETFNItemRequestLine.Count, RejectTransferOrderMsg);
             repeat
@@ -161,7 +160,8 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
                 // buffer modified item request lines to create new transfer order(s) and forward the canceled quantities
                 if BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Canceled Quantity" then begin
-                    BETFNItemRequestLine.LockTable();
+                    BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+                    
                     BETFNItemRequestLine."Transfer-from Code" := NewTransferFromLocationCode;
                     BETFNItemRequestLine."Cancel Reason Code" := '';
                     BETFNItemRequestLine."Canceled Quantity" := 0;
@@ -376,7 +376,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetFilter("Outstanding Quantity", '>0');
         TransferLine.SetRange("Derived From Line No.", 0);
-        TransferLine.LockTable();
+
         if TransferLine.IsEmpty() then
             Error(NoRejectionMsg, TransferHeader."No.");
 

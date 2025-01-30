@@ -142,7 +142,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
         BETFNCorrectionEntryItem.Insert(true);
 
-        Item.LockTable();
+        Item.ReadIsolation := Item.ReadIsolation::UpdLock;
         Item.Get(ItemVariant."Item No.");
         Item."BET FN To Correct" := true;
         Item.Modify();
@@ -189,7 +189,8 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         IsHandled: Boolean;
     begin
         Item_LT.Reset();
-        Item_LT.LockTable();
+        Item_LT.ReadIsolation := Item_LT.ReadIsolation::UpdLock;
+
         if not Item_LT.Get(CorrectionEntry_PT."Item No.") then
             exit(false);
 

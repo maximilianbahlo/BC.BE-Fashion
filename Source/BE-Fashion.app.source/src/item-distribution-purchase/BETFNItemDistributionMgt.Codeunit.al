@@ -2085,8 +2085,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 DistribLinePurch_LT.Modify();
             until DistribLinePurch_LT.Next() = 0;
 
-
-        SourcePurchHead_LT.LockTable();
+        SourcePurchHead_LT.ReadIsolation := SourcePurchHead_LT.ReadIsolation::UpdLock;
         SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type", SourcePurchHead_LT."No.");
         SourcePurchHead_LT."BET FN Attached To Order" := SourcePurchHead_LT."No.";
         SourcePurchHead_LT.Modify();
@@ -2242,8 +2241,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 Clear(LineNo_L);
             // Ende Kopf
 
-            // Errichte OrderLinen
-            SourcePurchHead_PT.LockTable();
+            // Errichte OrderLines
+            SourcePurchHead_PT.ReadIsolation := SourcePurchHead_PT.ReadIsolation::UpdLock;
             SourcePurchHead_PT.Get(SourcePurchHead_PT."Document Type", SourcePurchHead_PT."No.");
             ReleasePurchaseDocument_LC.Reopen(SourcePurchHead_PT);
 
@@ -2257,8 +2256,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             SourceOrderLine_LT.SetRange("BET FN Size Run", DistribLineSize_PT."Size Run");
             SourceOrderLine_LT.SetRange("BET FN Colour", DistribLineSize_PT.Colour);
             SourceOrderLine_LT.SetFilter(Quantity, '>%1', 0);
-            SourceOrderLine_LT.LockTable();
-            if SourceOrderLine_LT.Find('-') then begin
+
+            if SourceOrderLine_LT.FindSet(true) then begin
                 repeat
                     SourceOrderLine_LT.TestField("Quantity Received", 0);
                     if QtyToDistribute_L > 0 then begin

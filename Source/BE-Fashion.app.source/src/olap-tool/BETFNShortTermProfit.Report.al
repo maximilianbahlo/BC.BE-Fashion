@@ -503,9 +503,11 @@ report 5407613 "BET FN Short Term Profit"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParameterShortTmPft.Reset();
-        BETFNParameterShortTmPft.LockTable();
+        BETFNParameterShortTmPft.ReadIsolation := BETFNParameterShortTmPft.ReadIsolation::UpdLock;
+
         if BETFNParameterShortTmPft.FindLast() then
             RequestID := BETFNParameterShortTmPft."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParameterShortTmPft.Init();

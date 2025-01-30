@@ -1140,9 +1140,11 @@ report 5407616 "BET FN Chief Executive Info"
 
         //New record creation in parameter table
         BETFNParamChiefExectvInfo.Reset();
-        BETFNParamChiefExectvInfo.LockTable();
+        BETFNParamChiefExectvInfo.ReadIsolation := BETFNParamChiefExectvInfo.ReadIsolation::UpdLock;
+
         if BETFNParamChiefExectvInfo.FindLast() then
             RequestID := BETFNParamChiefExectvInfo."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParamChiefExectvInfo.Init();

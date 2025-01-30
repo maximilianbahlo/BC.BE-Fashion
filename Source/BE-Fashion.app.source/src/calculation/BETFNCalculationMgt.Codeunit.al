@@ -826,7 +826,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
         PriceListLine.SetRange("Starting Date", StartDate);
         PriceListLine.SetRange("Currency Code", Currency);
         PriceListLine.SetRange(Status, PriceListLine.Status::Active);
-        PriceListLine.LockTable();
+        PriceListLine.ReadIsolation := PriceListLine.ReadIsolation::UpdLock;
+
         if PriceListLine.FindFirst() then
             PriceListLine.Delete(true);
 

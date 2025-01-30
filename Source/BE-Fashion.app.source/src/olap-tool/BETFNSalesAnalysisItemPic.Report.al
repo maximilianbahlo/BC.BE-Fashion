@@ -545,9 +545,11 @@ report 5407614 "BET FN Sales Analysis Item Pic"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParamSalesAnalyItem.Reset();
-        BETFNParamSalesAnalyItem.LockTable();
+        BETFNParamSalesAnalyItem.ReadIsolation := BETFNRsltsSalesAnalyItem.ReadIsolation::UpdLock;
+
         if BETFNParamSalesAnalyItem.FindLast() then
             RequestID := BETFNParamSalesAnalyItem."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParamSalesAnalyItem.Init();

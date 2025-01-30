@@ -176,10 +176,13 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         // Insert shipment lines
         LineCount_L := 0;
 
+#pragma warning disable LC0031
+        // these locktables cannot be removed, since alle record instances must do UPDLOCK here
         if WhseShip_G then
             PostedWhseShptLine_GT.LockTable();
         if InvtPickPutaway_G then
             WhseRqst_GT.LockTable();
+#pragma warning restore LC0031            
 
         TransferLine_PT.SetRange(Quantity);
         TransferLine_PT.SetRange("Qty. to Ship");
@@ -209,12 +212,12 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
 
         if WhseShip_G then
-            WhseShptLine_GT.LockTable();
+            WhseShptLine_GT.ReadIsolation := WhseShptLine_GT.ReadIsolation::UpdLock;
 
-        TransferLine_PT.LockTable();
         TransferLine_PT.SetFilter(Quantity, '<>0');
         TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
-        if TransferLine_PT.Find('-') then begin
+
+        if TransferLine_PT.FindSet(true) then begin
             NextLineNo_L := AssignLineNo(TransferLine_PT."Document No.");
             repeat
                 if TransferLine_PT."In-Transit Code" <> '' then begin
@@ -250,10 +253,14 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             until TransferLine_PT.Next() = 0;
         end;
 
+#pragma warning disable LC0031
+        // these locktables cannot be removed, since alle record instances must do UPDLOCK here
         if WhseShip_G then
             WhseShptLine_GT.LockTable();
 
         TransHeader_GT.LockTable();
+#pragma warning restore LC0031
+
         if WhseShip_G then begin
             WhsePostShpt_GC.PostUpdateWhseDocuments(WhseShptHeader_GT);
             TempWhseShptHeader_GT.Delete();
@@ -310,10 +317,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             RCopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Receipt", TransHeader_PT."No.", TransferReceiptHeader."No.");
         // Insert receipt lines
         LineCount_L := 0;
-        TransRcptLine_GT.LockTable();
+
         TransferLine_PT.SetRange(Quantity);
         TransferLine_PT.SetRange("Qty. to Receive");
-        if TransferLine_PT.Find('-') then
+
+        if TransferLine_PT.FindSet(true) then
             repeat
                 LineCount_L := LineCount_L + 1;
                 if GuiAllowed() then
@@ -708,8 +716,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     var
         NoSeries: Codeunit "No. Series";
     begin
-        PostedWhseShptHeader_GT.LockTable();
-        TransferShipmentHeader.LockTable();
         TransferShipmentHeader.Init();
         TransferShipmentHeader.CopyFromTransferHeader(TransferHeader);
         TransferShipmentHeader."No. Series" := InvtSetup_GT."Posted Transfer Shpt. Nos.";
@@ -772,7 +778,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     var
         NoSeries: Codeunit "No. Series";
     begin
-        TransferReceiptHeader.LockTable();
         TransferReceiptHeader.Init();
         TransferReceiptHeader.CopyFromTransferHeader(TransferHeader);
         TransferReceiptHeader."No. Series" := InvtSetup_GT."Posted Transfer Rcpt. Nos.";
@@ -828,11 +833,13 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     var
         GLEntry: Record "G/L Entry";
     begin
-        if AutoCostPosting then
-            GLEntry.LockTable();
+        if AutoCostPosting then begin
+            GLEntry.ReadIsolation := GLEntry.ReadIsolation::UpdLock;
+
 #pragma warning disable AA0175
-        if GLEntry.FindLast() then;
+            if GLEntry.FindLast() then;
 #pragma warning restore AA0175
+        end;
     end;
 
     [IntegrationEvent(false, false)]

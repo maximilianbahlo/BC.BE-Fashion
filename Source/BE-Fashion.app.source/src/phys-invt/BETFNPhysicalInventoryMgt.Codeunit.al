@@ -271,7 +271,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     begin
         PhysInventoryDateArchive_LT.Reset();
 
-        PhysInventoryDateArchive_LT.LockTable();
+        PhysInventoryDateArchive_LT.ReadIsolation := PhysInventoryDateArchive_LT.ReadIsolation::UpdLock;
+
         if PhysInventoryDateArchive_LT.FindLast() then
             NextEntryNo_L := PhysInventoryDateArchive_LT."Entry No.";
 
@@ -343,7 +344,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             ItemJnlLine_LT.SetRange("Journal Template Name", PhysInventoryMgt_PT."Journal Template Name");
             ItemJnlLine_LT.SetRange("Journal Batch Name", PhysInventoryMgt_PT."Journal Batch Name");
             ItemJnlLine_LT.SetFilter("Item No.", '<>%1', '');
-            ItemJnlLine_LT.LockTable();
+
             if ItemJnlLine_LT.IsEmpty() then begin
                 PhysInventoryMgt_PT."Phys. Inventory Posted" := true;
                 PhysInventoryMgt_PT.Modify();

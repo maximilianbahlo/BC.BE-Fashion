@@ -478,7 +478,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
         if PickingCarriageLine_LT.FindSet() then
             repeat
-                PackageHeader_LT.LockTable();
+                PackageHeader_LT.ReadIsolation := PackageHeader_LT.ReadIsolation::UpdLock;
+
                 if PackageHeader_LT.Get(PickingCarriageLine_LT.Barcode) then begin
                     //Wenn jemand die Kommissionierung löscht und die Komm Waagen und deren Pakete auch, ist die Ware weg
                     //Wie geht man mit so einem Fall um

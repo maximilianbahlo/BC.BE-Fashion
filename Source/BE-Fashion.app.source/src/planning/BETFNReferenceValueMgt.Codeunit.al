@@ -43,8 +43,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             exit;
 
         //### Daten nicht aus Cache verwenden, sondern neu vom Server holen:
-        FashionStatEntry_LT.LockTable();
-        //FashionStatEntry_LT.FindSet();
         if FashionStatEntry_LT.IsEmpty() then
             Error('%1 not found.', FashionStatEntry_LT.TableCaption());
 

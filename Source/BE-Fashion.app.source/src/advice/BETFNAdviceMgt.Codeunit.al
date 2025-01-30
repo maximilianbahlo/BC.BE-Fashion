@@ -267,6 +267,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     var
         BETFNAdviceHeader: Record "BET FN Advice Header";
         BETFNAdviceLine: Record "BET FN Advice Line";
+        BETFNAdviceLine2: Record "BET FN Advice Line";
         BETFNAdviceLineCheckOverShip: Record "BET FN Advice Line";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         ItemJournalLine: Record "Item Journal Line";
@@ -296,6 +297,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if BETFNFashionSetup."Posted Advice Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Posted Advice Nos."));
 
+        BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
         BETFNAdviceHeader.Get(AdviceHeaderNo);
         BETFNAdviceHeader.TestField("Target Location Code");
         BETFNAdviceHeader.TestField(Status, BETFNAdviceHeader.Status::Created);
@@ -321,10 +323,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         //Überlieferung Zugang buchen
         BETFNAdviceLineCheckOverShip.Reset();
+        BETFNAdviceLineCheckOverShip.SetCurrentKey("Document No.");
         BETFNAdviceLineCheckOverShip.SetRange("Document No.", BETFNAdviceHeader."No.");
         BETFNAdviceLineCheckOverShip.SetFilter("Qty. to Receive Total", '<>%1', 0);
-        BETFNAdviceLineCheckOverShip.LockTable();
-        if BETFNAdviceLineCheckOverShip.Find('-') then
+
+        if BETFNAdviceLineCheckOverShip.FindSet(true) then
             repeat
                 QtyPosAdj := 0;
                 if not BETFNAdviceLineCheckOverShip."Not orderd" then begin
@@ -362,47 +365,53 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         // Umlagerung von Schwimmend auf Hauptlager
         BETFNAdviceLine.Reset();
+        BETFNAdviceLine.SetCurrentKey("Document No.");
         BETFNAdviceLine.SetRange("Document No.", BETFNAdviceHeader."No.");
         BETFNAdviceLine.SetFilter("Qty. to Receive Total", '<>%1', 0);
-        BETFNAdviceLine.LockTable();
+
+        Count_L := BETFNAdviceLine.Count();
+
         if BETFNAdviceLine.FindSet(true) then begin
             Window_L.Open(PostToTargetLocationTxt);
-            Count_L := BETFNAdviceLine.Count();
+
             repeat
                 Index_L := Index_L + 1;
                 Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
-                if not BETFNAdviceLine."Not orderd" then begin
+
+                BETFNAdviceLine2 := BETFNAdviceLine;
+
+                if not BETFNAdviceLine2."Not orderd" then begin
                     // Teilmenge/komplette Menge
-                    if BETFNAdviceLine."Qty. to Receive Total" <= (BETFNAdviceLine.Quantity - BETFNAdviceLine."Quantity Received Total") then begin
-                        CreateItemJnlLineTransfer(BETFNAdviceHeader, BETFNAdviceLine, ItemJournalLine, BETFNAdviceHeader."Shipping No.");
+                    if BETFNAdviceLine2."Qty. to Receive Total" <= (BETFNAdviceLine2.Quantity - BETFNAdviceLine2."Quantity Received Total") then begin
+                        CreateItemJnlLineTransfer(BETFNAdviceHeader, BETFNAdviceLine2, ItemJournalLine, BETFNAdviceHeader."Shipping No.");
                         Clear(ItemJnlPostLine);
                         ItemJnlPostLine.Run(ItemJournalLine);
                     end else begin
                         // Überlieferung bestellter Position -->Zugang Schw. Ware über Retoure (siehe oben) -->Umlagerung
-                        CreateItemJnlLineTransfer(BETFNAdviceHeader, BETFNAdviceLine, ItemJournalLine, BETFNAdviceHeader."Shipping No.");
+                        CreateItemJnlLineTransfer(BETFNAdviceHeader, BETFNAdviceLine2, ItemJournalLine, BETFNAdviceHeader."Shipping No.");
                         Clear(ItemJnlPostLine);
                         ItemJnlPostLine.Run(ItemJournalLine);
                     end;
                 end else begin
                     // Überlieferung NICHT bestellter Position -->Zugang Schw. Ware über Retoure (siehe oben)  -->Umlagerung
-                    CreateItemJnlLineTransfer(BETFNAdviceHeader, BETFNAdviceLine, ItemJournalLine, BETFNAdviceHeader."Shipping No.");
+                    CreateItemJnlLineTransfer(BETFNAdviceHeader, BETFNAdviceLine2, ItemJournalLine, BETFNAdviceHeader."Shipping No.");
                     Clear(ItemJnlPostLine);
                     ItemJnlPostLine.Run(ItemJournalLine);
                 end;
 
-                BETFNAdviceLine.Validate("Quantity Received Total", BETFNAdviceLine."Quantity Received Total" + BETFNAdviceLine."Qty. to Receive Total");
-                if BETFNAdviceLine."Outstanding Quantity" < 0 then begin
-                    BETFNAdviceLine."Outstanding Quantity" := 0;
-                    BETFNAdviceLine."Outstanding Quantity (Base)" := 0;
-                    BETFNAdviceLine."Qty. to Receive Total" := 0;
-                    BETFNAdviceLine."Qty. to Receive (Base)" := 0;
+                BETFNAdviceLine2.Validate("Quantity Received Total", BETFNAdviceLine2."Quantity Received Total" + BETFNAdviceLine2."Qty. to Receive Total");
+                if BETFNAdviceLine2."Outstanding Quantity" < 0 then begin
+                    BETFNAdviceLine2."Outstanding Quantity" := 0;
+                    BETFNAdviceLine2."Outstanding Quantity (Base)" := 0;
+                    BETFNAdviceLine2."Qty. to Receive Total" := 0;
+                    BETFNAdviceLine2."Qty. to Receive (Base)" := 0;
                 end else
                     if not FinishAdviceAfterTransfer then begin
-                        BETFNAdviceLine."Qty. to Receive Total" := 0;
-                        BETFNAdviceLine."Qty. to Receive (Base)" := 0;
+                        BETFNAdviceLine2."Qty. to Receive Total" := 0;
+                        BETFNAdviceLine2."Qty. to Receive (Base)" := 0;
                     end;
 
-                BETFNAdviceLine.Modify();
+                BETFNAdviceLine2.Modify();
 
                 if IsCalledFromWhseRcptPosting then begin
                     WarehouseReceiptLine.Reset();
@@ -410,16 +419,16 @@ codeunit 5079203 "BET FN Advice Mgt"
                     WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeaderGlobal."No.");
                     WarehouseReceiptLine.SetRange("Source Type", Database::"BET FN Advice Line");
                     WarehouseReceiptLine.SetRange("Source Subtype", 0);
-                    WarehouseReceiptLine.SetRange("Source No.", BETFNAdviceLine."Document No.");
-                    WarehouseReceiptLine.SetRange("Source Line No.", BETFNAdviceLine."Line No.");
+                    WarehouseReceiptLine.SetRange("Source No.", BETFNAdviceLine2."Document No.");
+                    WarehouseReceiptLine.SetRange("Source Line No.", BETFNAdviceLine2."Line No.");
                     WarehouseReceiptLine.FindFirst();
 
-                    WhsePostReceipt.CreatePostedRcptLine(WarehouseReceiptLine, PostedWhseReceiptHeader, PostedWhseReceiptLine,
-                      TempTrackingSpecification);
+                    WhsePostReceipt.CreatePostedRcptLine(WarehouseReceiptLine, PostedWhseReceiptHeader, PostedWhseReceiptLine, TempTrackingSpecification);
                 end;
-
             until BETFNAdviceLine.Next() = 0;
+
             Window_L.Close();
+
             BETFNAdviceHeader."Transf. posted to targ. loc." := true;
             BETFNAdviceHeader.Modify();
         end else
@@ -431,7 +440,8 @@ codeunit 5079203 "BET FN Advice Mgt"
         if FinishAdviceAfterTransfer then
             FinishAdvice(BETFNAdviceHeader, true);
 
-        BETFNAdviceHeader.LockTable();
+        BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
+
         if BETFNAdviceHeader.Get(BETFNAdviceHeader."No.") then
             if BETFNAdviceHeader."No." <> '' then begin
                 BETFNAdviceHeader."Shipping No. Series" := '';
@@ -586,23 +596,30 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         MissingQty: Decimal;
+        RecordCount: Integer;
         CheckMissingQtyOrdersInTransitTxt: Label 'Check missing qty. orders in transit';
         QtyToShipNotZeroErr: Label 'Advice not complete posted. Quantity to ship is not zero.';
     begin
         // -->Fehlmengen als Abgang buchen
 
         BETFNAdviceLine.Reset();
+        BETFNAdviceLine.SetCurrentKey("Document No.");
         BETFNAdviceLine.SetRange("Document No.", BETFNAdviceHeader."No.");
         BETFNAdviceLine.SetFilter("Qty. to Receive Total", '<>%1', 0);
+
         if not BETFNAdviceLine.IsEmpty() and not SkipCheckQtyToReceive then
             Error(QtyToShipNotZeroErr);
 
         BETFNAdviceLine.SetRange("Qty. to Receive Total");
-        BETFNAdviceLine.LockTable();
-        if BETFNAdviceLine.Find('-') then begin
-            BETFNDialogMgt.OpenDialog(BETFNAdviceLine.Count(), CheckMissingQtyOrdersInTransitTxt);
+
+        RecordCount := BETFNAdviceLine.Count();
+
+        if BETFNAdviceLine.FindSet(true) then begin
+            BETFNDialogMgt.OpenDialog(RecordCount, CheckMissingQtyOrdersInTransitTxt);
+
             repeat
                 BETFNDialogMgt.UpdateDialog(10);
+
                 MissingQty := BETFNAdviceLine.Quantity - BETFNAdviceLine."Quantity Received Total";
 
                 //Abgang der Fehlmengen buchen

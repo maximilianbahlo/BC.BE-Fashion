@@ -381,9 +381,11 @@ report 5407611 "BET FN Sales Analysis Dynamic"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParamSalesAnalyDyn.Reset();
-        BETFNParamSalesAnalyDyn.LockTable();
+        BETFNParamSalesAnalyDyn.ReadIsolation := BETFNParamSalesAnalyDyn.ReadIsolation::UpdLock;
+
         if BETFNParamSalesAnalyDyn.FindLast() then
             RequestID := BETFNParamSalesAnalyDyn."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParamSalesAnalyDyn.Init();

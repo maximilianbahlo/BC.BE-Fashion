@@ -634,7 +634,6 @@ table 5079328 "BET FN Commission Calcu Ln"
     var
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
     begin
-        CommissionHeader_LT.LockTable();
         CommissionHeader_LT.Get(DocumentNo_P);
         CommissionHeader_LT.TestField(Status, CommissionHeader_LT.Status::open);
     end;
@@ -651,6 +650,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         if Indentation = 0 then
             exit;
 
+        SumComLine_LT.ReadIsolation := SumComLine_LT.ReadIsolation::UpdLock;
         SumComLine_LT.Get("Document No.", "Attached to Sum Line No.");
         case FieldNo_P of
             FieldNo("Commission %"):

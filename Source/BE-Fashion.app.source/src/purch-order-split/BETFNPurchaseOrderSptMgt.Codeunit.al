@@ -227,12 +227,13 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             OrderCreated_L := true;
                         end;
 
-                        //Neue Bestellzeilen
-                        DstPurchaseLine_LT.LockTable();
+                        //Neue Bestellzeilen                        
                         DstPurchaseLine_LT.Reset();
                         DstPurchaseLine_LT.SetRange("Document Type", DstPurchaseHeader_LT."Document Type");
                         DstPurchaseLine_LT.SetRange("Document No.", DstPurchaseHeader_LT."No.");
-                        if DstPurchaseLine_LT.Find('+') then
+                        DstPurchaseLine_LT.ReadIsolation := DstPurchaseLine_LT.ReadIsolation::UpdLock;
+
+                        if DstPurchaseLine_LT.FindLast() then
                             NextLineNo_L := DstPurchaseLine_LT."Line No." + 10000
                         else
                             NextLineNo_L := 10000;
@@ -555,7 +556,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
         //gemerkte Eintragungen aus altem Beleg auf neuen Beleg schreiben
         PurchaseOrderSplitEntry_LT.Reset();
-        PurchaseOrderSplitEntry_LT.LockTable();
+        PurchaseOrderSplitEntry_LT.ReadIsolation := PurchaseOrderSplitEntry_LT.ReadIsolation::UpdLock;
+
         if PurchaseOrderSplitEntry_LT.FindLast() then
             NextEntryNo_L := PurchaseOrderSplitEntry_LT."Entry No." + 1
         else
@@ -760,8 +762,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         NextEntryNo_L: Integer;
     begin
         PurchaseOrderSplitEntry_LT.Reset();
-        PurchaseOrderSplitEntry_LT.LockTable();
-        if PurchaseOrderSplitEntry_LT.Find('+') then
+        PurchaseOrderSplitEntry_LT.ReadIsolation := PurchaseOrderSplitEntry_LT.ReadIsolation::UpdLock;
+
+        if PurchaseOrderSplitEntry_LT.FindLast() then
             NextEntryNo_L := PurchaseOrderSplitEntry_LT."Entry No." + 1
         else
             NextEntryNo_L := 1;

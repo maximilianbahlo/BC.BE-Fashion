@@ -131,7 +131,7 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
 
         BETFNFactoriesAssigned.Reset();
         BETFNFactoriesAssigned.SetRange("Factory No.", PurchaseHeader."No.");
-        BETFNFactoriesAssigned.LockTable();
+
         if not BETFNFactoriesAssigned.IsEmpty() then
             BETFNFactoriesAssigned.ModifyAll(Certified, PurchaseHeader."BET FN Factory Certified");
     end;

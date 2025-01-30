@@ -358,7 +358,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         PickingProposalAggregation_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document");
                     end;
 
-                    PickingProposalAggregation_LT.LockTable();
+                    PickingProposalAggregation_LT.ReadIsolation := PickingProposalAggregation_LT.ReadIsolation::UpdLock;
+
                     if PickingProposalAggregation_LT.FindFirst() then begin
                         PickingProposalAggregation_LT.Quantity := PickingProposalAggregation_LT.Quantity + PickingProposalLine_LT.Quantity;
                         PickingProposalAggregation_LT."Source Quantity" := PickingProposalAggregation_LT."Source Quantity" +
@@ -544,7 +545,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         WhseShpmtLine_LT.SetRange("Source Subtype", SalesLine_LT."Document Type");
                         WhseShpmtLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
                         WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-                        WhseShpmtLine_LT.LockTable();
+
+                        WhseShpmtLine_LT.ReadIsolation := WhseShpmtLine_LT.ReadIsolation::UpdLock;
                         WhseShpmtLine_LT.FindLast();
                         WhseShpmtLine_LT.Validate(Quantity, QuantityToShip_L);
 

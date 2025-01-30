@@ -208,7 +208,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                 INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
                                 INDESADVLineSearch_LT.Reset();
                                 INDESADVLineSearch_LT.SetRange("Document No.", INDESADVHeader_LT."No.");
-                                INDESADVLineSearch_LT.LockTable();
+                                INDESADVLineSearch_LT.ReadIsolation := INDESADVLineSearch_LT.ReadIsolation::UpdLock;
+
                                 if INDESADVLineSearch_LT.FindLast() then
                                     NextLineNo_L := INDESADVLineSearch_LT."Line No." + 10000
                                 else
@@ -1325,7 +1326,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     begin
         // Zugehörige DESADV aktualisieren
         if (WarehouseReceiptHeader."BET FN Source Type" = Database::"BET FN IN DESADV Header") and (WarehouseReceiptHeader."BET FN Source No" <> '') then begin
-            INDESADVHeader_LT.LockTable();
+            INDESADVHeader_LT.ReadIsolation := INDESADVHeader_LT.ReadIsolation::UpdLock;
+
             if INDESADVHeader_LT.Get(WarehouseReceiptHeader."BET FN Source No") then begin
                 INDESADVHeader_LT."Posted Document No." := WarehouseReceiptHeader."Last Receiving No.";
                 INDESADVHeader_LT.Modify();
@@ -1334,9 +1336,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 WarehouseReceiptHeader_LT.SetFilter("No.", '<>%1', WarehouseReceiptHeader."No.");
                 WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
                 WarehouseReceiptHeader_LT.SetRange("BET FN Source No", WarehouseReceiptHeader."BET FN Source No");
+
                 if WarehouseReceiptHeader_LT.IsEmpty() then
                     INDESADVHeader_LT.Delete(true);
-
             end;
         end;
     end;

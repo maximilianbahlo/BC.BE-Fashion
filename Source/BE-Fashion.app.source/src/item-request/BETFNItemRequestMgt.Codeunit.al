@@ -128,8 +128,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine.SetRange("Item No.", ItemNo);
         BETFNItemRequestLine.SetRange("Variant Code", VariantCode);
 
-        BETFNItemRequestLine.LockTable();
-        if BETFNItemRequestLine.Find('-') then begin
+        BETFNItemRequestLine.ReadIsolation := BETFNItemRequestHeader.ReadIsolation::UpdLock;
+        if BETFNItemRequestLine.FindFirst() then begin
             if not IsCancel then begin
                 if not OpenMatrix then
                     BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + 1);
@@ -158,8 +158,9 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
             BETFNItemRequestLine.Reset();
             BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-            BETFNItemRequestLine.LockTable();
-            if BETFNItemRequestLine.Find('+') then
+            BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+
+            if BETFNItemRequestLine.FindLast() then
                 NextLineNo := BETFNItemRequestLine."Line No." + 10000
             else
                 NextLineNo := 10000;
@@ -345,7 +346,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     var
         BETFNItemRequestHeadArch: Record "BET FN Item Request Head Arch";
     begin
-        BETFNItemRequestHeadArch.LockTable();
+        BETFNItemRequestHeadArch.ReadIsolation := BETFNItemRequestHeadArch.ReadIsolation::UpdLock;
         BETFNItemRequestHeadArch.SetRange("No.", DocNo);
         BETFNItemRequestHeadArch.SetRange("Doc. No. Occurrence", DocNoOccurrence);
         if BETFNItemRequestHeadArch.FindLast() then
@@ -362,7 +363,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
     var
         BETFNItemRequestHeaderArchive: Record "BET FN Item Request Head Arch";
     begin
-        BETFNItemRequestHeaderArchive.LockTable();
+        BETFNItemRequestHeaderArchive.ReadIsolation := BETFNItemRequestHeaderArchive.ReadIsolation::UpdLock;
+
         BETFNItemRequestHeaderArchive.SetRange("No.", DocNo);
         if BETFNItemRequestHeaderArchive.FindLast() then
             exit(BETFNItemRequestHeaderArchive."Doc. No. Occurrence" + 1);
@@ -434,7 +436,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
     begin
         ItemRequestLine.Reset();
         ItemRequestLine.SetRange("Document No.", DocumentNo);
-        ItemRequestLine.LockTable();
+        ItemRequestLine.ReadIsolation := ItemRequestLine.ReadIsolation::UpdLock;
+
         if not ItemRequestLine.FindLast() then
             exit(10000)
         else
@@ -502,7 +505,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        BETFNItemRequestLine.LockTable();
+        BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+
         if BETFNItemRequestLine.FindLast() then
             NextLineNo := BETFNItemRequestLine."Line No." + 10000
         else
@@ -532,7 +536,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
         NextLineNo: Integer;
     begin
         NextLineNo := 10000;
-        BETFNItemRequestHeader.LockTable();
         InitItemRequestHeader(BETFNItemRequestHeader);
 
         BETFNItemRequestHeader.Validate("Source Type", Database::"BET FN Item Request Line");
@@ -541,9 +544,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestHeader.Validate("Location Code", LocationCode);
         BETFNItemRequestHeader.Modify();
 
-        BETFNItemRequestLine.LockTable();
         BETFNItemRequestLine.MarkedOnly();
-        if BETFNItemRequestLine.FindSet() then
+        if BETFNItemRequestLine.FindSet(true) then
             repeat
                 BETFNItemRequestLineNew.Init();
                 BETFNItemRequestLineNew.TransferFields(BETFNItemRequestLine);

@@ -542,9 +542,11 @@ report 5407617 "BET FN Order Analysis"
 
         //neuen Datensatz in Parametertabelle anlegen
         BETFNParameterOrderAnaly.Reset();
-        BETFNParameterOrderAnaly.LockTable();
+        BETFNParameterOrderAnaly.ReadIsolation := BETFNParameterOrderAnaly.ReadIsolation::UpdLock;
+
         if BETFNParameterOrderAnaly.FindLast() then
             RequestID := BETFNParameterOrderAnaly."Request ID";
+
         RequestID := RequestID + 1;
 
         BETFNParameterOrderAnaly.Init();

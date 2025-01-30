@@ -429,16 +429,20 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     begin
         if not CreateToHeader then begin
             ToTransferHeader_PT.TestField(ToTransferHeader_PT.Status, ToTransferHeader_PT.Status::Open);
+
             if FromDocNo = '' then
                 Error(EnterDocNoTxt);
-            ToTransferHeader_PT.Find();
+
+            ToTransferHeader_PT.Find('=');
         end;
+
         TransferOldExtLines.ClearLineNumbers();
-        // FromTransferHeader_LT.Get(FromDocNo);
-        ToTransferLine_LT.LockTable();
+
+        ToTransferLine_LT.Reset();
         ToTransferLine_LT.SetRange("Document No.", ToTransferHeader_PT."No.");
+
         if IncludeHeader then
-            if ToTransferLine_LT.Find('-') then begin
+            if not ToTransferLine_LT.IsEmpty() then begin
                 Commit();
                 if not
                    ConfirmManagement.GetResponse(StrSubstNo(SelectPostedShipmentQst, ToTransferHeader_PT."No."), true)
@@ -447,13 +451,8 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
                 ToTransferLine_LT.DeleteAll(true);
             end;
 
-        if not ToTransferHeader_PT.RecordLevelLocking() then
-            ToTransferHeader_PT.LockTable(true, true);
-
         if IncludeHeader then begin
-
             case DocType_P of
-
                 DocType_P::"Transfer Order":
                     begin
                         FromTransferHeader_LT.Get(FromDocNo);
@@ -482,7 +481,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             ToTransferHeader_PT."Assigned User ID" := '';
             ToTransferHeader_PT."BET FN Creation Date" := 0D;
             ToTransferHeader_PT."BET FN Creation Time" := 0T;
-
             ToTransferHeader_PT.Modify();
 
             if ToTransferHeader_PT.Status = ToTransferHeader_PT.Status::Released then
@@ -490,7 +488,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         end;
 
         InsertTransferLines_FN(FromDocNo, DocType_P, ToTransferHeader_PT, LinesWithoutQuantity_P);
-
     end;
 
     /// <summary>

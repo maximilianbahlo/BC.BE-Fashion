@@ -72,21 +72,24 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         if (ICPartner_LT."Inbox Type" <> ICPartner_LT."Inbox Type"::Database) or (ICPartner_LT."Inbox Details" = '') then
             exit;
 
-        ICInboxItemChargeAs_LT.LockTable();
         ICInboxItemChargeAs_LT.Reset();
         ICInboxItemChargeAs_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+
         ICOutboxItemChargeAs_LT.Reset();
         ICOutboxItemChargeAs_LT.SetRange("IC Transaction No.", ICOutboxTransaction_PT."Transaction No.");
+
         if ICOutboxItemChargeAs_LT.FindSet(true) then
             repeat
                 ICInboxItemChargeAs_LT.Init();
                 ICInboxItemChargeAs_LT.TransferFields(ICOutboxItemChargeAs_LT);
+
                 case ICOutboxItemChargeAs_LT.Type of
                     ICOutboxItemChargeAs_LT.Type::Purchase:
                         ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Sale;
                     ICOutboxItemChargeAs_LT.Type::Sale:
                         ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Purchase;
                 end;
+
                 ICInboxItemChargeAs_LT.Insert();
 
                 ICOutboxItemChargeAs_LT.Handled := true;

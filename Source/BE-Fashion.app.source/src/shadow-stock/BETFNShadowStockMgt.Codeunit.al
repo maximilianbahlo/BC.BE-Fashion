@@ -51,37 +51,37 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
         SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
         SalesShipmentLine.SetFilter(Quantity, '>%1', 0);
-        if SalesShipmentLine.IsEmpty() then
+
+        if not SalesShipmentLine.FindSet(true) then
             //No error just exit because there could be e.g. only Ressource Lines to post
             //if there is no line at all to post there would be the nothing to post error anyway
             exit;
 
-        SalesShipmentLine.LockTable();
-        if SalesShipmentLine.Find('-') then begin
-            BETFNDialogMgt.OpenDialog(SalesShipmentLine.Count(), PosAdjPostLbl);
-            repeat
-                BETFNDialogMgt.UpdateDialog(10);
-                QtyToReduce := SalesShipmentLine.Quantity;
+        BETFNDialogMgt.OpenDialog(SalesShipmentLine.Count(), PosAdjPostLbl);
 
-                //Abgang der Fehlmengen buchen
-                if QtyToReduce > 0 then begin
-                    Clear(ItemJournalLine);
-                    CreateItemJnlLinePosAdj(SalesShipmentLine,
-                                            ItemJournalLine,
-                                            '',
-                                            QtyToReduce,
-                                            SalesShipmentHeader."BET FN Shadow Location Code",
-                                            BETFNFashionSetup."Pos.Adj.Shadow Posting Group",
-                                            BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
+        repeat
+            BETFNDialogMgt.UpdateDialog(10);
+            QtyToReduce := SalesShipmentLine.Quantity;
 
-                    OnPostPosAdjFromPostedWhseShipmentAfterCreateItemJnlLine(ItemJournalLine, SalesShipmentLine, QtyToReduce, SalesShipmentHeader);
+            //Abgang der Fehlmengen buchen
+            if QtyToReduce > 0 then begin
+                Clear(ItemJournalLine);
+                CreateItemJnlLinePosAdj(SalesShipmentLine,
+                                        ItemJournalLine,
+                                        '',
+                                        QtyToReduce,
+                                        SalesShipmentHeader."BET FN Shadow Location Code",
+                                        BETFNFashionSetup."Pos.Adj.Shadow Posting Group",
+                                        BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
 
-                    Clear(ItemJnlPostLine);
-                    ItemJnlPostLine.Run(ItemJournalLine);
-                end;
-            until SalesShipmentLine.Next() = 0;
-            BETFNDialogMgt.CloseDialog();
-        end;
+                OnPostPosAdjFromPostedWhseShipmentAfterCreateItemJnlLine(ItemJournalLine, SalesShipmentLine, QtyToReduce, SalesShipmentHeader);
+
+                Clear(ItemJnlPostLine);
+                ItemJnlPostLine.Run(ItemJournalLine);
+            end;
+        until SalesShipmentLine.Next() = 0;
+
+        BETFNDialogMgt.CloseDialog();
     end;
 
     procedure CreateItemJnlLinePosAdj(SalesShipmentLine: Record "Sales Shipment Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
@@ -235,37 +235,36 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         ReturnReceiptLine.SetRange("Document No.", ReturnReceiptHeader."No.");
         ReturnReceiptLine.SetRange(Type, ReturnReceiptLine.Type::Item);
         ReturnReceiptLine.SetFilter(Quantity, '>%1', 0);
-        if ReturnReceiptLine.IsEmpty() then
+
+        if not ReturnReceiptLine.FindSet(true) then
             Error(NoQuantityInPostedWhseShipmentErr);
 
-        ReturnReceiptLine.LockTable();
-        if ReturnReceiptLine.Find('-') then begin
-            BETFNDialogMgt.OpenDialog(ReturnReceiptLine.Count(), NegAdjPostLbl);
-            repeat
-                BETFNDialogMgt.UpdateDialog(10);
-                QtyToReduce := ReturnReceiptLine.Quantity;
+        BETFNDialogMgt.OpenDialog(ReturnReceiptLine.Count(), NegAdjPostLbl);
+        repeat
+            BETFNDialogMgt.UpdateDialog(10);
+            QtyToReduce := ReturnReceiptLine.Quantity;
 
-                //Abgang der Fehlmengen buchen
-                if QtyToReduce > 0 then begin
-                    Clear(ItemJournalLine);
+            //Abgang der Fehlmengen buchen
+            if QtyToReduce > 0 then begin
+                Clear(ItemJournalLine);
 #pragma warning disable AL0432
-                    CreateItemJnlLineNegAdj(ReturnReceiptLine,
-                                            ItemJournalLine,
-                                            '',
-                                            QtyToReduce,
-                                            ReturnReceiptHeader."BET FN Shadow Location Code",
-                                            BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
-                                            BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
+                CreateItemJnlLineNegAdj(ReturnReceiptLine,
+                                        ItemJournalLine,
+                                        '',
+                                        QtyToReduce,
+                                        ReturnReceiptHeader."BET FN Shadow Location Code",
+                                        BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
+                                        BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
 #pragma warning restore AL0432
 #pragma warning disable AL0432
-                    OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(ItemJournalLine, ReturnReceiptLine, QtyToReduce, ReturnReceiptHeader);
+                OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(ItemJournalLine, ReturnReceiptLine, QtyToReduce, ReturnReceiptHeader);
 #pragma warning restore AL0432
-                    Clear(ItemJnlPostLine);
-                    ItemJnlPostLine.Run(ItemJournalLine);
-                end;
-            until ReturnReceiptLine.Next() = 0;
-            BETFNDialogMgt.CloseDialog();
-        end;
+                Clear(ItemJnlPostLine);
+                ItemJnlPostLine.Run(ItemJournalLine);
+            end;
+        until ReturnReceiptLine.Next() = 0;
+
+        BETFNDialogMgt.CloseDialog();
     end;
 
     procedure PostNegAdjFromReturnOrder(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary)

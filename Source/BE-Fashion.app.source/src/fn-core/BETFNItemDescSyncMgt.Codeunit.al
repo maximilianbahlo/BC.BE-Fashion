@@ -90,7 +90,6 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             if not ConfirmManagement.GetResponse(StrSubstNo(ResetFlagQst, ItemVariant.Count()), false) then
                 exit;
 
-            ItemVariant.LockTable();
             ItemVariant.ModifyAll("BET FN Manual Description", false);
         end;
     end;
@@ -109,7 +108,6 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             if not ConfirmManagement.GetResponse(StrSubstNo(ResetFlagQst, ItemVariant.Count()), false) then
                 exit;
 
-            ItemVariant.LockTable();
             ItemVariant.ModifyAll("BET FN Manual Description 2", false);
         end;
     end;

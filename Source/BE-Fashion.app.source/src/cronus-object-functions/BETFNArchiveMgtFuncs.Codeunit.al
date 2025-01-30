@@ -74,14 +74,12 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
         PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
         PurchaseLineArchive_LT: Record "Purchase Line Archive";
     begin
-        PurchaseHeaderArchive_LT.LockTable();
-        if PurchaseHeaderArchive_LT.Get(PurchaseHeaderArchive_PT."Document Type",
-          PurchaseHeaderArchive_PT."No.",
-          PurchaseHeaderArchive_PT."Doc. No. Occurrence",
-          PurchaseHeaderArchive_PT."Version No." - 1) then begin
+        PurchaseHeaderArchive_LT.ReadIsolation := PurchaseHeaderArchive_LT.ReadIsolation::UpdLock;
 
+        if PurchaseHeaderArchive_LT.Get(PurchaseHeaderArchive_PT."Document Type", PurchaseHeaderArchive_PT."No.", PurchaseHeaderArchive_PT."Doc. No. Occurrence", PurchaseHeaderArchive_PT."Version No." - 1) then begin
             PurchaseHeaderArchive_LT."BET FN Last Archived Version" := false;
             PurchaseHeaderArchive_LT.Modify();
+
             PurchaseLineArchive_LT.Reset();
             PurchaseLineArchive_LT.SetCurrentKey("Document Type", "Document No.", "Doc. No. Occurrence", "Version No.", "BET FN Last Archived Version");
             PurchaseLineArchive_LT.SetRange("Document Type", PurchaseHeaderArchive_LT."Document Type");
@@ -89,6 +87,7 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
             PurchaseLineArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive_LT."Doc. No. Occurrence");
             PurchaseLineArchive_LT.SetRange("Version No.", PurchaseHeaderArchive_LT."Version No.");
             PurchaseLineArchive_LT.SetRange("BET FN Last Archived Version", true);
+
             if not PurchaseLineArchive_LT.IsEmpty() then
                 PurchaseLineArchive_LT.ModifyAll("BET FN Last Archived Version", false);
         end;
@@ -103,14 +102,12 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesLineArchive_LT: Record "Sales Line Archive";
     begin
-        SalesHeaderArchive_LT.LockTable();
-        if SalesHeaderArchive_LT.Get(SalesHeaderArchive_PT."Document Type",
-          SalesHeaderArchive_PT."No.",
-          SalesHeaderArchive_PT."Doc. No. Occurrence",
-          SalesHeaderArchive_PT."Version No." - 1) then begin
+        SalesHeaderArchive_LT.ReadIsolation := SalesHeaderArchive_PT.ReadIsolation::UpdLock;
 
+        if SalesHeaderArchive_LT.Get(SalesHeaderArchive_PT."Document Type", SalesHeaderArchive_PT."No.", SalesHeaderArchive_PT."Doc. No. Occurrence", SalesHeaderArchive_PT."Version No." - 1) then begin
             SalesHeaderArchive_LT."BET FN Last Archived Version" := false;
             SalesHeaderArchive_LT.Modify();
+
             SalesLineArchive_LT.Reset();
             SalesLineArchive_LT.SetCurrentKey("Document Type", "Document No.", "Doc. No. Occurrence", "Version No.", "BET FN Last Archived Version");
             SalesLineArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type");

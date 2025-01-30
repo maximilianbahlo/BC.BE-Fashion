@@ -129,7 +129,8 @@ table 5407710 "BET FN EDI Export Handler"
         NextEntryNo_L: Integer;
     begin
         EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.LockTable();
+        EDIExportHandler_LT.ReadIsolation := EDIExportHandler_LT.ReadIsolation::UpdLock;
+
         if EDIExportHandler_LT.FindLast() then
             NextEntryNo_L := EDIExportHandler_LT."Entry No." + 1
         else

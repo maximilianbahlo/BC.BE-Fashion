@@ -178,8 +178,9 @@ report 5079335 "BET FN Create Consignment Inv"
                         SetFilter("Qty. Rcd. Not Invoiced", '>0');
 
                         ReservEntry_GT.Reset();
-                        ReservEntry_GT.LockTable();
-                        if ReservEntry_GT.Find('+') then
+                        ReservEntry_GT.ReadIsolation := ReservEntry_GT.ReadIsolation::UpdLock;
+
+                        if ReservEntry_GT.FindLast() then
                             LastEntryNo_G := ReservEntry_GT."Entry No."
                         else
                             LastEntryNo_G := 0;

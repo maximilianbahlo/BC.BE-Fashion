@@ -294,7 +294,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     var
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
     begin
-        BETFNAdmeasurementScale.LockTable();
         if BETFNAdmeasurementScale.Get("Document No.") then begin
             "Item No." := BETFNAdmeasurementScale."Item No.";
             "Size Run" := BETFNAdmeasurementScale."Size Run";
