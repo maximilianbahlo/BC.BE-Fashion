@@ -1003,15 +1003,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Phys. Invt. Record Header":
                 ;
             Database::"Purchase Header":
-                begin
-                    // Check for right Vendor 
-                    if PurchaseHeader.Get(GetPurchaseHeaderTypeFromSourceSubType(BETFNScanCheckHeader), BETFNScanCheckHeader."Source No.") and Item.Get(ItemNo) then
-                        if Item."Vendor No." <> PurchaseHeader."Buy-from Vendor No." then begin
-                            Notification.Message(StrSubstNo(ItemNotFromVendorMsg, ItemNo, Item."Vendor No.", Item."Vendor Item No.", PurchaseHeader."Buy-from Vendor No."));
-                            Notification.Scope := NotificationScope::LocalScope;
-                            Notification.Send()
-                        end;
-                end;
+                // Check for right Vendor 
+                if PurchaseHeader.Get(GetPurchaseHeaderTypeFromSourceSubType(BETFNScanCheckHeader), BETFNScanCheckHeader."Source No.") and Item.Get(ItemNo) then
+                    if Item."Vendor No." <> PurchaseHeader."Buy-from Vendor No." then begin
+                        Notification.Message(StrSubstNo(ItemNotFromVendorMsg, ItemNo, Item."Vendor No.", Item."Vendor Item No.", PurchaseHeader."Buy-from Vendor No."));
+                        Notification.Scope := NotificationScope::LocalScope;
+                        Notification.Send()
+                    end;
         end;
     end;
 

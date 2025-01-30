@@ -1848,13 +1848,12 @@ codeunit 5079252 "BET FN Price Mgt"
         else
             Qst := OpenQst;
 
-        if ConfirmManagement.GetResponse(StrSubstNo(Qst, BETFNPriceNotifEntry.Count()), false) then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(Qst, BETFNPriceNotifEntry.Count()), false) then
             if not BETFNPriceNotifEntry.IsEmpty() then
                 if Complete then
                     BETFNPriceNotifEntry.ModifyAll(Status, BETFNPriceNotifEntry.Status::Completed)
                 else
                     BETFNPriceNotifEntry.ModifyAll(Status, BETFNPriceNotifEntry.Status::Open);
-        end;
     end;
 
     /// <summary>

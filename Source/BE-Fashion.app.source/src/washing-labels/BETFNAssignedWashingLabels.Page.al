@@ -7,7 +7,7 @@ page 5079345 "BET FN Assigned Washing Labels"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Model assigned Washing Labels';
     DataCaptionFields = "Item No.", "Washing Label Code";
     PageType = List;

@@ -1945,7 +1945,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         if ShippingStationsRelatedReports.FindSet() then
             repeat
                 PrinterSelectionTable.Init();
-                PrinterSelectionTable."User ID" := UserId;
+                PrinterSelectionTable."User ID" := CopyStr(UserId, 1, MaxStrLen(PrinterSelectionTable."User ID"));
                 PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
                 PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports."Printer Name";
                 PrinterSelectionTable.Insert();

@@ -5,7 +5,7 @@
 page 5232723 "BET FN Fashion Doc Typ Assgd"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'External Document Assigned Attachment Types';
     PageType = List;
     SourceTable = "BET FN Fashion Doc Typ Assgd";
