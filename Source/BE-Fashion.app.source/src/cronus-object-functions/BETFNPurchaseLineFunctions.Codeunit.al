@@ -837,7 +837,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckLotCode(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        this.OnBeforeCheckLotCode_FN(PurchaseLine_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
         // Check if purchase line is assigned to lot
         if CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT.Quantity) then
             PurchaseLine_PT.TestField(PurchaseLine_PT."BET FN Lot Code", '');
@@ -1585,6 +1591,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterVerifyFashionAttributes_FN(var PurchaseLine: Record "Purchase Line"; CalledByFieldNo_P: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckLotCode_FN(PurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
