@@ -302,7 +302,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     internal procedure GetLimitPercentageFromPurchValue(var BETFNPlanningView: Record "BET FN Planning View")
     begin
-        if BETFNPlanningView."Plan Cost Am. Purchase" <> 0 then begin
+        if Round(BETFNPlanningView."Plan Cost Am. Purchase", 1) <> 0 then begin
             BETFNPlanningView."Plan Limit 1 %" := BETFNPlanningView."Plan Cost Am. Purch. 1" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
             BETFNPlanningView."Plan Limit 2 %" := BETFNPlanningView."Plan Cost Am. Purch. 2" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
             BETFNPlanningView."Plan Limit 3 %" := BETFNPlanningView."Plan Cost Am. Purch. 3" * 100 / BETFNPlanningView."Plan Cost Am. Purchase";
