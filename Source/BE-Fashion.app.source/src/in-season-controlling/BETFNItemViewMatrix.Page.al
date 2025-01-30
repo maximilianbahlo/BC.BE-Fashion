@@ -901,11 +901,11 @@ page 5232687 "BET FN Item View Matrix"
         FollowingMonthsLbl: Label 'Following Months';
     begin
         Clear(WeekCaption);
-        WeekCaption[100] := '11,' + '' + ',' + '0' + ',' + CurrentWeekLbl + Format(Date2DWY(CalcDate('<0W>', WorkDate()), 2));
-        WeekCaption[1] := '11,' + '' + ',' + '1' + ',' + CurrentWeekLbl + Format(Date2DWY(CalcDate('<-1W>', WorkDate()), 2));
-        WeekCaption[2] := '11,' + '' + ',' + '2' + ',' + CurrentWeekLbl + Format(Date2DWY(CalcDate('<-2W>', WorkDate()), 2));
-        WeekCaption[3] := '11,' + '' + ',' + '3' + ',' + CurrentWeekLbl + Format(Date2DWY(CalcDate('<-3W>', WorkDate()), 2));
-        WeekCaption[4] := '11,' + '' + ',' + '4' + ',' + CurrentWeekLbl + Format(Date2DWY(CalcDate('<-4W>', WorkDate()), 2));
+        WeekCaption[100] := '11,' + '' + ',' + '0' + ',' + CurrentWeekLbl + Format(CalcDate('<0W>', WorkDate()).WeekNo);
+        WeekCaption[1] := '11,' + '' + ',' + '1' + ',' + CurrentWeekLbl + Format(CalcDate('<-1W>', WorkDate()).WeekNo);
+        WeekCaption[2] := '11,' + '' + ',' + '2' + ',' + CurrentWeekLbl + Format(CalcDate('<-2W>', WorkDate()).WeekNo);
+        WeekCaption[3] := '11,' + '' + ',' + '3' + ',' + CurrentWeekLbl + Format(CalcDate('<-3W>', WorkDate()).WeekNo);
+        WeekCaption[4] := '11,' + '' + ',' + '4' + ',' + CurrentWeekLbl + Format(CalcDate('<-4W>', WorkDate()).WeekNo);
 
         MonthCaption[1] := '11,' + '' + ',' + '1' + ',' + GetCurrMonthCaption(CalcDate('<CM>', WorkDate()));
         MonthCaption[2] := '11,' + '' + ',' + '2' + ',' + GetCurrMonthCaption(CalcDate('<+1M>', WorkDate()));
@@ -933,7 +933,7 @@ page 5232687 "BET FN Item View Matrix"
         OctoberLbl: Label 'October';
         SeptemberLbl: Label 'September';
     begin
-        case Date2DMY(Date, 2) of
+        case Date.Month of
             1:
                 exit(JanuaryLbl);
             2:

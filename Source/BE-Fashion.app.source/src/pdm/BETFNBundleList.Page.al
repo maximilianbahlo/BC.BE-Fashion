@@ -1095,12 +1095,14 @@ page 5079318 "BET FN Bundle List"
 
     trigger OnAfterGetRecord()
     begin
-        this.ShowDim_FN();
+
     end;
 
     var
         CalculateStandardCost: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
+
+        [Obsolete('Not Used', '25.2')]
         DimCaption: array[10] of Text[30];
 
     [Obsolete('#33538 Resolve warnings - Procedure has no references.', '24.4')]
@@ -1156,6 +1158,7 @@ page 5079318 "BET FN Bundle List"
         CurrPage.SetSelectionFilter(Item);
     end;
 
+    [Obsolete('Not Used', '25.2')]
     procedure ShowDim_FN()
     var
         BETFNFashionDimensions: Record "BET FN Fashion Dimensions";

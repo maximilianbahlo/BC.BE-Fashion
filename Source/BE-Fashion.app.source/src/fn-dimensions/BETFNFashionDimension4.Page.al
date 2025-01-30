@@ -9,6 +9,7 @@ page 5079380 "BET FN Fashion Dimension 4"
     Caption = 'Fashion Dimension 4';
     PageType = List;
     SourceTable = "BET FN Fashion Dimension 4";
+    AdditionalSearchTerms = 'Fashion Property 4';
 
     layout
     {

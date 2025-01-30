@@ -10,7 +10,13 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         modify("Item Category Code")
         {
             Visible = ItemCategoryVisible;
+            trigger OnAfterValidate()
+            begin
+                BETFNShowAndEditableDim;
+            end;
+
         }
+
         addafter("No.")
         {
             field("BET FN No. 2"; Rec."No. 2")
@@ -156,95 +162,155 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN FDim1"; Rec."BET FN FDim1")
+                group("BET FN FDim1Group")
                 {
-                    ApplicationArea = All;
-                    Editable = FDim1Editable;
+                    ShowCaption = false;
+                    Visible = FDim1Visible;
+                    field("BET FN FDim1"; Rec."BET FN FDim1")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim1Editable;
+                    }
+                    field("BET FN FDim1 Description"; Rec."BET FN FDim1 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim1 Description"; Rec."BET FN FDim1 Description")
+                group("BET FN FDim2Group")
                 {
-                    ApplicationArea = All;
+                    ShowCaption = false;
+                    Visible = FDim2Visible;
+
+                    field("BET FN FDim2"; Rec."BET FN FDim2")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim2Editable;
+                    }
+
+                    field("BET FN FDim2 Description"; Rec."BET FN FDim2 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim2"; Rec."BET FN FDim2")
+                group("BET FN FDim3Group")
                 {
-                    ApplicationArea = All;
-                    Editable = FDim2Editable;
+                    ShowCaption = false;
+                    Visible = FDim3Visible;
+
+                    field("BET FN FDim3"; Rec."BET FN FDim3")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim3Editable;
+                    }
+                    field("BET FN FDim3 Description"; Rec."BET FN FDim3 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim2 Description"; Rec."BET FN FDim2 Description")
+                group("BET FN FDim4Group")
                 {
-                    ApplicationArea = All;
+                    ShowCaption = false;
+                    Visible = FDim4Visible;
+
+                    field("BET FN FDim4"; Rec."BET FN FDim4")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim4Editable;
+                    }
+                    field("BET FN FDim4 Description"; Rec."BET FN FDim4 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim3"; Rec."BET FN FDim3")
+                group("BET FN FDim5Group")
                 {
-                    ApplicationArea = All;
-                    Editable = FDim3Editable;
+                    ShowCaption = false;
+                    Visible = FDim5Visible;
+
+                    field("BET FN FDim5"; Rec."BET FN FDim5")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim5Editable;
+                    }
+                    field("BET FN FDim5 Description"; Rec."BET FN FDim5 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim3 Description"; Rec."BET FN FDim3 Description")
+                group("BET FN FDim6Group")
                 {
-                    ApplicationArea = All;
+                    ShowCaption = false;
+                    Visible = FDim6Visible;
+
+                    field("BET FN FDim6"; Rec."BET FN FDim6")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim6Editable;
+                    }
+                    field("BET FN FDim6 Description"; Rec."BET FN FDim6 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim4"; Rec."BET FN FDim4")
+                group("BET FN FDim7Group")
                 {
-                    ApplicationArea = All;
-                    Editable = FDim4Editable;
+                    ShowCaption = false;
+                    Visible = FDim7Visible;
+
+                    field("BET FN FDim7"; Rec."BET FN FDim7")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim7Editable;
+                    }
+                    field("BET FN FDim7 Description"; Rec."BET FN FDim7 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim4 Description"; Rec."BET FN FDim4 Description")
+                group("BET FN FDim8Group")
                 {
-                    ApplicationArea = All;
+                    ShowCaption = false;
+                    Visible = FDim8Visible;
+
+                    field("BET FN FDim8"; Rec."BET FN FDim8")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim8Editable;
+                    }
+                    field("BET FN FDim8 Description"; Rec."BET FN FDim8 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim5"; Rec."BET FN FDim5")
+                group("BET FN FDim9Group")
                 {
-                    ApplicationArea = All;
-                    Editable = FDim5Editable;
+                    ShowCaption = false;
+                    Visible = FDim9Visible;
+
+                    field("BET FN FDim9"; Rec."BET FN FDim9")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim9Editable;
+                    }
+                    field("BET FN FDim9 Description"; Rec."BET FN FDim9 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("BET FN FDim5 Description"; Rec."BET FN FDim5 Description")
+                group("BET FN FDim10Group")
                 {
-                    ApplicationArea = All;
-                }
-                field("BET FN FDim6"; Rec."BET FN FDim6")
-                {
-                    ApplicationArea = All;
-                    Editable = FDim6Editable;
-                }
-                field("BET FN FDim6 Description"; Rec."BET FN FDim6 Description")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN FDim7"; Rec."BET FN FDim7")
-                {
-                    ApplicationArea = All;
-                    Editable = FDim7Editable;
-                }
-                field("BET FN FDim7 Description"; Rec."BET FN FDim7 Description")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN FDim8"; Rec."BET FN FDim8")
-                {
-                    ApplicationArea = All;
-                    Editable = FDim8Editable;
-                }
-                field("BET FN FDim8 Description"; Rec."BET FN FDim8 Description")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN FDim9"; Rec."BET FN FDim9")
-                {
-                    ApplicationArea = All;
-                    Editable = FDim9Editable;
-                }
-                field("BET FN FDim9 Description"; Rec."BET FN FDim9 Description")
-                {
-                    ApplicationArea = All;
-                }
-                field("BET FN FDim10"; Rec."BET FN FDim10")
-                {
-                    ApplicationArea = All;
-                    Editable = FDim10Editable;
-                }
-                field("BET FN FDim10 Description"; Rec."BET FN FDim10 Description")
-                {
-                    ApplicationArea = All;
+                    ShowCaption = false;
+                    Visible = FDim10Visible;
+
+                    field("BET FN FDim10"; Rec."BET FN FDim10")
+                    {
+                        ApplicationArea = All;
+                        Editable = FDim10Editable;
+                    }
+                    field("BET FN FDim10 Description"; Rec."BET FN FDim10 Description")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
             }
             group("BET FN PDM")
@@ -948,6 +1014,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+
     begin
         ItemCategoryVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"Item Card");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Card");
@@ -956,11 +1023,21 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
     trigger OnAfterGetRecord()
     begin
-        BETFNShowDim();
+        BETFNShowAndEditableDim();
     end;
 
     var
         DivisionVisible: Boolean;
+        FDim1Visible: Boolean;
+        FDim2Visible: Boolean;
+        FDim3Visible: Boolean;
+        FDim4Visible: Boolean;
+        FDim5Visible: Boolean;
+        FDim6Visible: Boolean;
+        FDim7Visible: Boolean;
+        FDim8Visible: Boolean;
+        FDim9Visible: Boolean;
+        FDim10Visible: Boolean;
         FDim1Editable: Boolean;
         FDim2Editable: Boolean;
         FDim3Editable: Boolean;
@@ -974,9 +1051,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         MainWaregroupVisible: Boolean;
         ItemCategoryVisible: Boolean;
 
-    /// <summary>
-    /// BETFNShowDim.
-    /// </summary>
+
+    [Obsolete('Not Used anymore', '25.2')]
     procedure BETFNShowDim()
     var
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
@@ -995,4 +1071,39 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         FDim9Editable := DimEdit[9];
         FDim10Editable := DimEdit[10];
     end;
+
+    procedure BETFNShowAndEditableDim()
+    var
+        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
+        FashionDimEditable: array[10] of Boolean;
+        FashionDimShow: array[10] of Boolean;
+
+    begin
+        BETFNFashionDimensionMgt.VisibleAndEditableFashionDimensionsOnItem(Rec, FashionDimEditable, FashionDimShow);
+
+        FDim1Editable := FashionDimEditable[1];
+        FDim2Editable := FashionDimEditable[2];
+        FDim3Editable := FashionDimEditable[3];
+        FDim4Editable := FashionDimEditable[4];
+        FDim5Editable := FashionDimEditable[5];
+        FDim6Editable := FashionDimEditable[6];
+        FDim7Editable := FashionDimEditable[7];
+        FDim8Editable := FashionDimEditable[8];
+        FDim9Editable := FashionDimEditable[9];
+        FDim10Editable := FashionDimEditable[10];
+
+        FDim1Visible := FashionDimShow[1];
+        FDim2Visible := FashionDimShow[2];
+        FDim3Visible := FashionDimShow[3];
+        FDim4Visible := FashionDimShow[4];
+        FDim5Visible := FashionDimShow[5];
+        FDim6Visible := FashionDimShow[6];
+        FDim7Visible := FashionDimShow[7];
+        FDim8Visible := FashionDimShow[8];
+        FDim9Visible := FashionDimShow[9];
+        FDim10Visible := FashionDimShow[10];
+    end;
+
+
+
 }

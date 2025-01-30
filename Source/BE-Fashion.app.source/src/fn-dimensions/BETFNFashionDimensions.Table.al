@@ -24,8 +24,6 @@ table 5079367 "BET FN Fashion Dimensions"
                 Item: Record Item;
                 Location: Record Location;
                 CannotBeXOrPeriodErr: Label '%1 can not be %2, %3, %4, %5 or Period. These names are used internally by the system.', Comment = '%1, %2, %3, %4, %5';
-                CodeLbl: Label 'Code';
-                FilterLbl: Label 'Filter';
                 PeriodLbl: Label 'Period';
             begin
                 if (UpperCase(Code) = UpperCase(GLAcc.TableCaption())) or
@@ -36,15 +34,19 @@ table 5079367 "BET FN Fashion Dimensions"
                 then
                     Error(CannotBeXOrPeriodErr, FieldCaption(Code), GLAcc.TableCaption(), BusUnit.TableCaption(), Item.TableCaption(), Location.TableCaption());
 
-                UpdateText(Code, '', Name);
-                UpdateText(Code, CodeLbl, "Code Caption");
-                UpdateText(Code, FilterLbl, "Filter Caption");
+                UpdateFields(rec);
             end;
         }
         field(2; Name; Text[30])
         {
             Caption = 'Description';
             ToolTip = 'Specifies the Name.';
+            trigger OnValidate()
+            var
+            begin
+
+                UpdateFields(rec);
+            end;
         }
         field(3; "Code Caption"; Text[30])
         {
@@ -72,36 +74,14 @@ table 5079367 "BET FN Fashion Dimensions"
 
     trigger OnDelete()
     var
-        CodeIsUsedInFashionSetupErr: Label 'Code %1 is used in Fashion Setup.', Comment = '%1';
+        BETFNFashionDimensionMgt: codeunit "BET FN Fashion Dimension Mgt.";
     begin
-        FashionSetup_GT.Get();
-        case Code of
-            FashionSetup_GT.FDim1:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim2:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim3:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim4:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim5:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim6:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim7:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim8:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim9:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-            FashionSetup_GT.FDim10:
-                Error(CodeIsUsedInFashionSetupErr, Code);
-        end;
+
+        BETFNFashionDimensionMgt.CheckFashionDimensionsDelete(rec);
     end;
 
-    var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
 
+    [Obsolete('#35395 Moved to fuction "UpdateFields"', '25.2')]
     procedure UpdateText(Code_P: Code[20]; AddText_P: Text[30]; var Text_P: Text[30])
     begin
         if Text_P = '' then begin
@@ -112,24 +92,45 @@ table 5079367 "BET FN Fashion Dimensions"
         end;
     end;
 
-    procedure GetFashDimCaption(DimNo_P: Integer): Text
+    procedure UpdateFields(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions")
     var
-        FashionDimensions_LT: Record "BET FN Fashion Dimensions";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        RecRefFNSetup_LRR: RecordRef;
+        CodeLbl: Label 'Code';
+        FilterLbl: Label 'Filter';
+    begin
+        case true of
+            BETFNFashionDimensions.name <> '':
+                begin
+                    BETFNFashionDimensions."Code Caption" := copystr(BETFNFashionDimensions.name, 1, MaxStrLen(BETFNFashionDimensions."Code Caption") - 1 - StrLen(codelbl)) + ' ' + CodeLbl;
+                    BETFNFashionDimensions."Filter Caption" := copystr(BETFNFashionDimensions.name, 1, MaxStrLen(BETFNFashionDimensions."Filter Caption") - 1 - StrLen(FilterLbl)) + ' ' + FilterLbl;
+                end;
+            BETFNFashionDimensions.code <> '':
+                begin
+                    BETFNFashionDimensions."Code Caption" := CopyStr(BETFNFashionDimensions.code, 1, 1) + LowerCase(CopyStr(BETFNFashionDimensions.code, 2)) + ' ' + CodeLbl;
+                    BETFNFashionDimensions."Filter Caption" := CopyStr(BETFNFashionDimensions.code, 1, 1) + LowerCase(CopyStr(BETFNFashionDimensions.code, 2)) + ' ' + FilterLbl;
+                end;
+        end;
+    end;
+
+
+    [Obsolete('#35395 Not used', '25.2')]
+    procedure GetFashDimCaption(DimNo: Integer): Text
+    var
+        BETFNFashionDimensions: Record "BET FN Fashion Dimensions";
+        BETFashionSetup: Record "BET FN Fashion Setup";
+        RecRefFNSetup: RecordRef;
         DimensionLbl: Label 'Dimension';
     begin
-        FashionSetup_LT.Get();
-        RecRefFNSetup_LRR.GetTable(FashionSetup_LT);
+        BETFashionSetup.Get();
+        RecRefFNSetup.GetTable(BETFashionSetup);
 
-        if Format(RecRefFNSetup_LRR.Field(FashionSetup_LT.FieldNo(FDim1) + DimNo_P - 1)) <> '' then begin
-            FashionDimensions_LT.Get(Format(RecRefFNSetup_LRR.Field(FashionSetup_LT.FieldNo(FDim1) + DimNo_P - 1)));
-            if FashionDimensions_LT.Name <> '' then
-                exit(FashionDimensions_LT.Name)
+        if Format(RecRefFNSetup.Field(BETFashionSetup.FieldNo(FDim1) + DimNo - 1)) <> '' then begin
+            BETFNFashionDimensions.Get(Format(RecRefFNSetup.Field(BETFashionSetup.FieldNo(FDim1) + DimNo - 1)));
+            if BETFNFashionDimensions.Name <> '' then
+                exit(BETFNFashionDimensions.Name)
             else
-                exit(Format(RecRefFNSetup_LRR.Field(FashionSetup_LT.FieldNo(FDim1) + DimNo_P - 1)));
+                exit(Format(RecRefFNSetup.Field(BETFashionSetup.FieldNo(FDim1) + DimNo - 1)));
         end else
-            exit(DimensionLbl + ' ' + Format(DimNo_P));
+            exit(DimensionLbl + ' ' + Format(DimNo));
     end;
 }
 

@@ -2,6 +2,8 @@
 /// [depreciated-objects]
 /// Modules: 
 /// </summary>
+
+//[Obsolete('Not Used', '25.2')] 
 page 5079360 "BET FN Order Fashion Dimension"
 {
 

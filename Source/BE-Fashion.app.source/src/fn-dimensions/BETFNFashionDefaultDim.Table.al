@@ -53,8 +53,11 @@ table 5079368 "BET FN Fashion Default Dim"
             else
             if ("Table ID" = const(5904)) "Service Item Group"
             else
-            if ("Table ID" = const(5940)) "Service Item";
+            if ("Table ID" = const(5940)) "Service Item"
+            else
+            if ("Table ID" = const(5722)) "Item Category";
             ToolTip = 'Specifies the No.';
+
         }
         field(3; "Dimension Code"; Code[20])
         {
@@ -63,7 +66,11 @@ table 5079368 "BET FN Fashion Default Dim"
             TableRelation = "BET FN Fashion Dimensions";
             ToolTip = 'Specifies the Dimension Code.';
             trigger OnValidate()
+            var
+                BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
             begin
+                BETFNFashionDimensionMgt.BETFNFashionDefaultDimModifyDimensionCode(Rec, "Dimension Code", xRec."Dimension Code");
+
                 if "Dimension Code" = '' then
                     "Dimension Value Code" := '';
             end;
@@ -165,7 +172,10 @@ table 5079368 "BET FN Fashion Default Dim"
                 FashDim9_LT: Record "BET FN Fashion Dimension 9";
                 FashDim10_LT: Record "BET FN Fashion Dimension 10";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
             begin
+                BETFNFashionDimensionMgt.BETFNFashionDefaultDimModifyDimensionValueCode(Rec, "Dimension Value Code", xRec."Dimension Value Code");
+
                 FashionSetup_LT.Get();
                 if "Dimension Value Code" = '' then
                     exit;
@@ -196,6 +206,10 @@ table 5079368 "BET FN Fashion Default Dim"
         }
         field(5; "Value Posting"; Option)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35395 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '25.2';
+
             Caption = 'Value Posting';
             InitValue = "Code Mandatory";
             OptionCaption = ' ,Code Mandatory,Same Code,No Code';
@@ -237,6 +251,13 @@ table 5079368 "BET FN Fashion Default Dim"
     fieldgroups
     {
     }
+
+    trigger OnDelete()
+    var
+        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
+    begin
+        BETFNFashionDimensionMgt.BETFNFashionDefaultDimDelete(Rec, '');
+    end;
 
     trigger OnRename()
     var
@@ -280,6 +301,8 @@ table 5079368 "BET FN Fashion Default Dim"
         exit('');
     end;
 
+
+    [Obsolete('Pending removal - #35395 - Repalced by CU BET FN Fashion Dimension Mgt.', '25.2.')]
     procedure FashDimNeedInput(TableNo_P: Integer; Code_P: Code[20]; var DimEdit_P: array[10] of Boolean)
     var
         FashDefDim_LT: Record "BET FN Fashion Default Dim";

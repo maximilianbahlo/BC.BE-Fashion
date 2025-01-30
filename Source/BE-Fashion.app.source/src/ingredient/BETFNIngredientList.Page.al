@@ -401,7 +401,7 @@ page 5232585 "BET FN Ingredient List"
                                       "Drop Shipment Filter" = field("Drop Shipment Filter"),
                                       "Variant Filter" = field("Variant Filter");
                     }
-                    action(Variant)
+                    action("Variant")
                     {
                         Caption = 'Variant';
                         ToolTip = 'Variant';
@@ -911,6 +911,7 @@ page 5232585 "BET FN Ingredient List"
 
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
+
         DimCaption_G: array[10] of Text[30];
 
     procedure GetSelectionFilter(): Code[250]
@@ -965,6 +966,7 @@ page 5232585 "BET FN Ingredient List"
         CurrPage.SetSelectionFilter(Item);
     end;
 
+    [Obsolete('Not Used.', '25.2')]
     procedure ShowDim_FN()
     var
         Dim_LT: Record "BET FN Fashion Dimensions";

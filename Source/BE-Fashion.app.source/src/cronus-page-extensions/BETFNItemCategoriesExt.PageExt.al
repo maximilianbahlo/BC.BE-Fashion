@@ -30,6 +30,11 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             {
                 ApplicationArea = All;
             }
+            field("BET FN Manage Dims"; Rec."BET FN Manage Dims")
+            {
+                ApplicationArea = All;
+                Visible = ManageFashionDimensionsOnItemCategory;
+            }
         }
     }
 
@@ -69,13 +74,14 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                 action("BET FN &Properties")
                 {
                     ApplicationArea = All;
-                    Caption = 'Properties';
-                    ToolTip = 'Properties';
+                    Caption = 'Allowed Fashion Dimensions';
+                    ToolTip = 'Allowed Fashion Dimensions for items in this category';
                     Image = DimensionSets;
                     RunObject = page "BET FN Fashion Default Dims";
                     RunPageLink = "Table ID" = const(5722),
                                   "No." = field(Code);
                     RunPageView = sorting("Table ID", "No.", "Dimension Code");
+                    Visible = ManageFashionDimensionsOnItemCategory;
                 }
                 action("BET FN Size Runs")
                 {
@@ -143,18 +149,26 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             actionref("BET FN NOS &Default Quantities_Promoted"; "BET FN NOS &Default Quantities")
             {
             }
+            actionref("BET FN &Fashion Default Dimension_Promoted"; "BET FN &Properties")
+            {
+            }
+
         }
     }
 
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
     begin
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Categories");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Categories");
+        ManageFashionDimensionsOnItemCategory := BETFNFashionDimensionMgt.ManageFashionDimensionsOnItemCategory();
     end;
 
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ManageFashionDimensionsOnItemCategory: Boolean;
+
 }

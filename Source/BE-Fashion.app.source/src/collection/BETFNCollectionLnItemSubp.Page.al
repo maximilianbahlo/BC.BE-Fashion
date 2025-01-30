@@ -93,11 +93,13 @@ page 5138729 "BET FN Collection Ln Item Subp"
     var
         "No.Attention": Boolean;
         "No.Emphasize": Boolean;
+        [Obsolete('Not Used and moved to BET FN Fashion Dimension Mgt.', '25.2')]
         DimCaption: array[10] of Text[30];
 
     /// <summary>
     /// ShowDim.
     /// </summary>
+    [Obsolete('Not Used and moved to BET FN Fashion Dimension Mgt.', '25.2')]
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";

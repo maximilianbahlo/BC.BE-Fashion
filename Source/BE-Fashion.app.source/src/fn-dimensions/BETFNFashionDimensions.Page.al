@@ -9,6 +9,7 @@ page 5079387 "BET FN Fashion Dimensions"
     PageType = List;
     SourceTable = "BET FN Fashion Dimensions";
     UsageCategory = Lists;
+    AdditionalSearchTerms = 'Fashion Properties';
 
     layout
     {

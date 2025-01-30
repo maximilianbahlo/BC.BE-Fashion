@@ -759,6 +759,7 @@ codeunit 5079410 "BET FN Item Functions"
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
         SkipVATBusPostingGrPrice: Boolean;
     begin
         // Übernommen aus TAB27 Item Category Code - OnValidate().
@@ -807,6 +808,9 @@ codeunit 5079410 "BET FN Item Functions"
                             Item."Global Dimension 2 Code" := DefaultDimensionItem."Dimension Value Code";
                     end;
                 until DefaultDimensionCategory.Next() = 0;
+
+            // Wenn es neben den Vorgabedimensionen auch noch zusätzlich zu dieser einen festen Vorgabedimensionswert gibt 
+            BETFNFashionDimensionMgt.GetDefaultFashionDimensionValuesFromItemCategoryToItem(Item);
         end;
         if Item."Base Unit of Measure" = '' then
             if ItemCategory.Get(Item."Item Category Code") then

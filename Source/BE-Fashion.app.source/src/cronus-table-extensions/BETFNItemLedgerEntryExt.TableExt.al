@@ -14,6 +14,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
+            
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
             ToolTip = 'Specifies the Size Run.';

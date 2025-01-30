@@ -252,9 +252,9 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
         if BETFNICDropShippingMgt.IsFNICDropShipping(PurchaseHeader."Location Code") then
-            if PurchaseLine.IsEmpty then begin
+            if PurchaseLine.IsEmpty() then begin
                 PurchaseLine.SetRange(Quantity);
-                if not PurchaseLine.IsEmpty then
+                if not PurchaseLine.IsEmpty() then
                     IsHandled := true;
                 PurchaseLine.SetFilter(Quantity, '<>0');
             end;
@@ -272,7 +272,7 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
                 PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
                 PurchaseLine.SetFilter(Type, '>%1', 0);
                 PurchaseLine.SetFilter(Quantity, '<>%1', 0);
-                if PurchaseLine.IsEmpty then
+                if PurchaseLine.IsEmpty() then
                     IsHandled := true;
             end;
     end;

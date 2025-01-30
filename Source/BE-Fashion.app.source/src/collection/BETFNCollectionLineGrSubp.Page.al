@@ -76,52 +76,42 @@ page 5138728 "BET FN Collection Line Gr Subp"
                 }
                 field(FDim1; Rec.FDim1)
                 {
-                    CaptionClass = DimCaption[1];
                     Visible = false;
                 }
                 field(FDim2; Rec.FDim2)
                 {
-                    CaptionClass = DimCaption[2];
                     Visible = false;
                 }
                 field(FDim3; Rec.FDim3)
                 {
-                    CaptionClass = DimCaption[3];
                     Visible = false;
                 }
                 field(FDim4; Rec.FDim4)
                 {
-                    CaptionClass = DimCaption[4];
                     Visible = false;
                 }
                 field(FDim5; Rec.FDim5)
                 {
-                    CaptionClass = DimCaption[5];
                     Visible = false;
                 }
                 field(FDim6; Rec.FDim6)
                 {
-                    CaptionClass = DimCaption[6];
                     Visible = false;
                 }
                 field(FDim7; Rec.FDim7)
                 {
-                    CaptionClass = DimCaption[7];
                     Visible = false;
                 }
                 field(FDim8; Rec.FDim8)
                 {
-                    CaptionClass = DimCaption[8];
                     Visible = false;
                 }
                 field(FDim9; Rec.FDim9)
                 {
-                    CaptionClass = DimCaption[9];
                     Visible = false;
                 }
                 field(FDim10; Rec.FDim10)
                 {
-                    CaptionClass = DimCaption[10];
                     Visible = false;
                 }
             }
@@ -169,11 +159,14 @@ page 5138728 "BET FN Collection Line Gr Subp"
         Value_G: Decimal;
         NosOfItems_G: Integer;
         NosOfReleasedItems_G: Integer;
+
+        //[Obsolete('Not Used and moved to BET FN Fashion Dimension Mgt.', '25.2')]
         DimCaption: array[10] of Text[30];
 
     /// <summary>
     /// ShowDim.
     /// </summary>
+    [Obsolete('Not Used and moved to BET FN Fashion Dimension Mgt.', '25.2')]
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";

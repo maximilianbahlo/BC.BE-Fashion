@@ -33323,13 +33323,13 @@
         </trans-unit>
         <trans-unit id="Table 1727233528 - Field 2580555873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Dimension Name.</source>
-          <target state="translated">Gibt 'Eigenschaftsname' an.</target>
+          <target state="translated">Gibt 'Dimension Name' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Default Dim - Field Dimension Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1727233528 - Field 2580555873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimension Name</source>
-          <target state="translated">Eigenschaftsname</target>
+          <target state="translated">Dimension Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Default Dim - Field Dimension Name - Property Caption</note>
         </trans-unit>
@@ -33701,7 +33701,7 @@
         </trans-unit>
         <trans-unit id="Table 424873592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -33711,11 +33711,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Method GetFashDimCaption - NamedType DimensionLbl</note>
         </trans-unit>
-        <trans-unit id="Table 424873592 - Method 3152277940 - NamedType 973651979" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Code %1 is used in Fashion Setup.</source>
-          <target state="translated">Code %1 ist in Fashion Einrichtung zugewiesen.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Method OnDelete - NamedType CodeIsUsedInFashionSetupErr</note>
+        <trans-unit id="Table 424873592 - Method 544469732 - NamedType 3426680361" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Method UpdateFields - NamedType CodeLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 424873592 - Method 544469732 - NamedType 4139432870" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Method UpdateFields - NamedType FilterLbl</note>
         </trans-unit>
         <trans-unit id="Table 424873592 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Code.</source>
@@ -33734,18 +33740,6 @@
           <target state="translated">%1 kann weder %2, %3, %4, %5, noch Periode sein. Diese Namen werden vom Programm intern verwendet.</target>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4, %5</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Field Code - Method OnValidate - NamedType CannotBeXOrPeriodErr</note>
-        </trans-unit>
-        <trans-unit id="Table 424873592 - Field 3004954119 - Method 2126772001 - NamedType 3426680361" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Code</source>
-          <target state="translated">Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Field Code - Method OnValidate - NamedType CodeLbl</note>
-        </trans-unit>
-        <trans-unit id="Table 424873592 - Field 3004954119 - Method 2126772001 - NamedType 4139432870" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Filter</source>
-          <target state="translated">Filter</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Field Code - Method OnValidate - NamedType FilterLbl</note>
         </trans-unit>
         <trans-unit id="Table 424873592 - Field 3004954119 - Method 2126772001 - NamedType 894566561" size-unit="char" translate="yes" xml:space="preserve">
           <source>Period</source>
@@ -35702,6 +35696,18 @@
           <target state="translated">Hauptwarengruppen verwenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Main Waregroups used - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 3598339175 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the Fashion Dimensions are managed on the Item Category.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Manage FN Dim on Item Category - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 3598339175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manage Fashion Dimension on Item Category</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Manage FN Dim on Item Category - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 253013256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the Matrix View is not editable.</source>
@@ -157461,6 +157467,60 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Check Mgt - Method ShowSystemMessage - NamedType LiveSystemMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 1626290143 - NamedType 179171405" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is at least one item which has the item category %1 with fashion-dimension %2 in use. Therefore, deleting or changing is not permitted.</source>
+          <target state="translated">Es gibt mindestens einen Artikel, der die Artikelkategorie %1 mit der Fashion-Dimension %2 verwendet. Daher ist das Löschen oder Ändern nicht erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method BETFNFashionDefaultDimDelete - NamedType LabelErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 2809192374 - NamedType 3694084062" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change fashion-dimension to %1 on all items of this item category?</source>
+          <target state="translated">Änderung der Fashion Dimension %1 für alle Artikel dieser Artikelkategorie?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method BETFNFashionDefaultDimModifyDimensionValueCode - NamedType ChangeDimOnAllItemsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 2809192374 - NamedType 331638123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Cancelled</source>
+          <target state="translated">Abbruch durch Benutzer.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method BETFNFashionDefaultDimModifyDimensionValueCode - NamedType ErrorMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 878280014 - NamedType 179171405" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion dimension %1 is already assigned in fashion setup.</source>
+          <target state="translated">Fashion Dimension %1 ist bereits in der Fashion Einrichtung zugeordnet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckFashionDimensionAssignedToFashionSetup - NamedType LabelErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 2622257604 - NamedType 2569522114" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change of assigend Fashion Dimension in Fashion Setup not allowed because of actuall using in items or assigned default dimensions.</source>
+          <target state="translated">Änderung der Fashion Dimension in der Fashion Einrichtung nicht möglich, da es bereits Artikel gibt, die diese verwenden oder diese als Fashion Vorgabedimension einer Artikelkategorie hinterlegt sind.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckFashionDimensionChangeInFashionSetup - NamedType DefaultOrItemExistsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 2622257604 - NamedType 3072701251" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Non check the change of assigend Fashion Dimension in Fashion Setup because of test database.</source>
+          <target state="translated">Keine Prüfung der Änderung der Fashion Dimension in der Fashion Einrichtung auf Grund der Einrichtung "Test Datenbank".</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckFashionDimensionChangeInFashionSetup - NamedType NotCheckForTestDBMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 3275033364 - NamedType 179171405" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not allowed to delete fashion dimension %1 because of assigned in %2.</source>
+          <target state="translated">Löschen der Fashion Dimension %1 wegen Zuordnung in %1 nicht möglich.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckFashionDimensionsDelete - NamedType LabelErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 271272792 - NamedType 1596122999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete all existing allowed default dimensions assigned item categorys?</source>
+          <target state="translated">Löschen aller bestehenden Fashion Vorgabedimension die Artikelkategorien zugeordnet sind?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckManageFashionDimensionsOnItemCategory - NamedType ConfirmLabelMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4219335097 - Method 271272792 - NamedType 179171405" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not allowed because of managed dimensions on item categorys.</source>
+          <target state="translated">Löschen nicht möglich, wegen zugeordneten Fashion Vorgabedimensionen zu Artikelkategorien.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Dimension Mgt. - Method CheckManageFashionDimensionsOnItemCategory - NamedType LabelErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 611412178 - Method 1867752568 - NamedType 2639504084" size-unit="char" translate="yes" xml:space="preserve">
           <source>Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).</source>
           <target state="translated">Die Kamera ist nicht verfügbar. Bitte überprüfen Sie Ihre Geräteeinstellungen und stellen Sie sicher, dass Sie über eine sichere Verbindung (HTTPS) eingeloggt sind.</target>
@@ -162554,48 +162614,6 @@
           <target state="translated">Eingangsüberschuss ist nur vom Wareneingang aus zulässig.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Over-Receipt Mgt. - Method VerifyOverReceiptQuantity - NamedType OverReceiptIsOnlyAllowedFromWhseReceiptErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 434274144 - Method 2854572363 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The parameter RecordVariant does not contain a vaild Package Header Record.</source>
-          <target state="translated">Der Parameter RecordVariant enthält keinen gültigen Datensatz aus der Paketkopftabelle.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method CheckPackageHeaderArchive - NamedType RecordVariantIsNotAValidRecordErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 434274144 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The posted source document '%1' of posted warehouse shipment '%2' is invalid.</source>
-          <target state="translated">Das Geb. Herkunftsdokument '%1' des Geb. Warenausgangs '%2' ist ungültig.</target>
-          <note from="Developer" annotates="general" priority="2">%1 source type, %2 warehouse shipment no.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 693747179 - Method 1922131437 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The parameter RecordVariant does not contain a vaild Package Header Record.</source>
-          <target state="translated">Der Parameter RecordVariant enthält keinen gültigen Datensatz aus der Paketkopftabelle.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method CheckPackageHeader - NamedType RecordVariantIsNotAValidRecordErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3292298585" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Credit Memo</source>
-          <target state="translated">Gutschrift</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType CreditMemoTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3172811853" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The purchase header has document type '%1' but only '%2' and '%3' are allowed for shipping label creation.</source>
-          <target state="translated">Der Einkaufskopf hat Dokumentenart = '%1', aber nur für '%2' und '%3' können Versandetiketten erstellt werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 current document type, %2 return order, %3 credit memo</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidDocumentTypeErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The source document '%1' of warehouse shipment '%2' is invalid.</source>
-          <target state="translated">Das Herkunftsdokument '%1' des Warenausgangs '%2' ist ungültig.</target>
-          <note from="Developer" annotates="general" priority="2">%1 source type, %2 warehouse shipment no.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3864838688" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Order</source>
-          <target state="translated">Reklamation</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType ReturnOrderTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3163667231 - Method 1668543428 - NamedType 3358967865" size-unit="char" translate="yes" xml:space="preserve">
           <source>The quantity to be packed must not be larger than the order quantity.</source>
@@ -185471,9 +185489,15 @@
         </trans-unit>
         <trans-unit id="Page 3133555097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Default Dimensions</source>
-          <target state="translated">Vorgabedimensionen</target>
+          <target state="translated">Fashion Vorgabedimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Default Dims - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3133555097 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Default Properties</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Default Dims - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 3918187738 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 1</source>
@@ -185481,11 +185505,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 1 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3918187738 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 1</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 1 - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 1802242658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 10</source>
           <target state="translated">Fashion Dimension 10</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 10 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1802242658 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 2</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 10 - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 2005097887 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 2</source>
@@ -185493,11 +185529,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2005097887 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 2</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 2 - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 2642794504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 3</source>
           <target state="translated">Fashion Dimension 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 3 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2642794504 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 3</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 3 - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 1536310293 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 4</source>
@@ -185505,11 +185553,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 4 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1536310293 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 4</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 4 - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 2174006910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 5</source>
           <target state="translated">Fashion Dimension 5</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 5 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2174006910 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 5</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 5 - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 260917059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 6</source>
@@ -185517,11 +185577,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 6 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 260917059 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 6</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 6 - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 898613676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 7</source>
           <target state="translated">Fashion Dimension 7</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 7 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 898613676 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 7</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 7 - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 4087096761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 8</source>
@@ -185529,17 +185601,35 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 8 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4087096761 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 8</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 8 - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 429826082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimension 9</source>
           <target state="translated">Fashion Dimension 9</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 9 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 429826082 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Property 9</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimension 9 - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 424873592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 424873592 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Properties</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimensions - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 424873592 - Action 3928860538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimension</source>
@@ -186269,13 +186359,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1291365961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1291365961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -187313,13 +187403,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1108655927 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions.</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1108655927 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions2 - Property Caption</note>
         </trans-unit>
@@ -219971,7 +220061,7 @@
         </trans-unit>
         <trans-unit id="Page 1726459875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Fashion Dim.</source>
-          <target state="translated">Bestellzeile Eigenschaften</target>
+          <target state="translated">Bestellzeile Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Fashion Dimension - Property Caption</note>
         </trans-unit>
@@ -223445,13 +223535,13 @@
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 1291365961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Fashion Dimensions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 1291365961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -271696,14 +271786,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Categories Ext - Action BET FN &amp;Hierarchy - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2790067579 - Action 2398465600 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3657300613">
-          <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <source>Allowed Fashion Dimensions for items in this category</source>
+          <target state="translated">Zulässige Fashion Dimensionen für Artikel dieser Kategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Categories Ext - Action BET FN &amp;Properties - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2790067579 - Action 2398465600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3657300613">
-          <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <source>Allowed Fashion Dimensions</source>
+          <target state="translated">Zulässige Fashion Dimensionen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Categories Ext - Action BET FN &amp;Properties - Property Caption</note>
         </trans-unit>
@@ -271780,14 +271872,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Action BET FN &amp;Dimensions - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2379263765 - Action 2398465600 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 964092419">
-          <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <source>Allowed Fashion Dimensions for items in this category</source>
+          <target state="translated">Zulässige Fashion Dimensionen für Artikel dieser Kategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Action BET FN &amp;Properties - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2379263765 - Action 2398465600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 964092419">
-          <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <source>Allowed Fashion Dimensions</source>
+          <target state="translated">Zulässige Fashion Dimensionen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Action BET FN &amp;Properties - Property Caption</note>
         </trans-unit>
@@ -280456,14 +280550,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Manage Colours - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 778660209 - Field 962574211 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
-          <source>Specifies the dimensions are managed.</source>
-          <target state="translated">Legt fest, dass die Dimensionen verwaltet werden.</target>
+          <source>Manage Fashion Dimensions on this Category.</source>
+          <target state="translated">Zulässige Fashion Dimensionen dieser Kategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Manage Dims - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 778660209 - Field 962574211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
-          <source>Manage Dimensions</source>
-          <target state="translated">Dimensionen verwalten</target>
+          <source>Managed Fashion Dimensions</source>
+          <target state="translated">Fashion Dimensionen verwalten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Manage Dims - Property Caption</note>
         </trans-unit>
@@ -307454,18 +307550,6 @@
           <target state="translated">Req.Start</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Report Sel. Usage Ext. - EnumValue BET FN Req.Start - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 3260919340 - EnumValue 571664850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
-          <source>Package Header</source>
-          <target state="translated">Paketkopf</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue BET FN Package Header - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 3260919340 - EnumValue 3014351984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
-          <source>Package Header Archive</source>
-          <target state="translated">Paketkopf Archiv</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue BET FN Package Header Archive - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3725018335 - EnumValue 1932313237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 149599118">
           <source>External Documents</source>

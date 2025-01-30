@@ -199,10 +199,10 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
 
             CalcFormula = exist("BET FN Fashion Default Dim" where("Table ID" = const(5722),
                                                                    "No." = field(Code)));
-            Caption = 'Manage Dimensions';
+            Caption = 'Managed Fashion Dimensions';
             Editable = false;
             FieldClass = FlowField;
-            ToolTip = 'Specifies the dimensions are managed.';
+            ToolTip = 'Manage Fashion Dimensions on this Category.';
         }
         field(5079402; "BET FN Ingredient"; Boolean)
         {

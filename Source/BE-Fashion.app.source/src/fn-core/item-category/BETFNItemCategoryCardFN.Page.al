@@ -183,6 +183,10 @@ page 5079410 "BET FN Item Category Card FN"
                 Caption = 'Item Category';
                 action("&Dimensions")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35395 Pending removal - field will be removed in the future.';
+                    ObsoleteTag = '25.2';
+
                     Caption = 'Dimensions';
                     ToolTip = 'Dimensions';
                     Image = Dimensions;

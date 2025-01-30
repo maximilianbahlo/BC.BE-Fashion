@@ -568,6 +568,9 @@ page 5079200 "BET FN Fashion Setup"
             group(Dimensions)
             {
                 Caption = 'Dimensions';
+                field("Manage FN Dim on Item Category"; Rec."Manage FN Dim on Item Category")
+                {
+                }
                 field(FDim1; Rec.FDim1)
                 {
                 }

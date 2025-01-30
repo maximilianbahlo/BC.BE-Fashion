@@ -1346,7 +1346,8 @@ page 5138689 "BET FN Model List"
 
     trigger OnAfterGetRecord()
     begin
-        ShowDim_FN();
+
+
         SetActionsVisible(Rec);
     end;
 
@@ -1383,6 +1384,7 @@ page 5138689 "BET FN Model List"
         [Obsolete('Pending removal. Unused var', '25.1')]
         RoutingVisible_G: Boolean;
 #pragma warning restore AA0137
+        [Obsolete('Not Used', '25.2')]
         DimCaption_G: array[10] of Text[30];
 
     trigger OnOpenPage()
@@ -1459,6 +1461,8 @@ page 5138689 "BET FN Model List"
     /// <summary>
     /// ShowDim_FN.
     /// </summary>
+    [Obsolete('Not Used', '25.2')]
+
     procedure ShowDim_FN()
     var
         BETFNFashionDimensions: Record "BET FN Fashion Dimensions";
