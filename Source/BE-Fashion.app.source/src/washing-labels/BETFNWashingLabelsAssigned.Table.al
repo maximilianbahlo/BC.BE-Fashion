@@ -52,11 +52,9 @@ table 5138714 "BET FN Washing Labels Assigned"
         }
         field(10; Picture; Blob)
         {
-            Caption = 'Picture';
+            Caption = 'Washing Symbol';
             Subtype = Bitmap;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#33566 Resolve washing label warnings. Field will be replaced by "Picture Media"';
-            ObsoleteTag = '24.4';
+            ToolTip = 'This field shows a pictogram of the assigned washing symbol © by GINETEX';
         }
         field(11; Sequence; Integer)
         {

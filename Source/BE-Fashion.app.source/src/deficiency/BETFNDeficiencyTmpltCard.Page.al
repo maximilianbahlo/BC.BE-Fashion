@@ -5,7 +5,7 @@
 page 5594093 "BET FN Deficiency Tmplt Card"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Deficiency Template Card';
     SourceTable = "BET FN Deficiency Tmplt Header";
 

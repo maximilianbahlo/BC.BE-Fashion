@@ -567,6 +567,11 @@ table 5079200 "BET FN Fashion Setup"
             OptionMembers = "Pos./Neg. Adj.",Purchase;
             ToolTip = 'Specifies how differences from advices should be posted.';
         }
+        field(112; "Washing Symbols licensed"; Boolean)
+        {
+            Caption = 'Washing Symbols licensed';
+            ToolTip = 'Washing Labels need to be licensed with GINETEX. This field is used to track the license.';
+        }
         field(122; "Delete Printjobs"; DateFormula)
         {
             Caption = 'Delete Printjobs';

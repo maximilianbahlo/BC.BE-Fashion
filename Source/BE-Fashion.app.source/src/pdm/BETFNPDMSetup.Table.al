@@ -81,6 +81,9 @@ table 5138661 "BET FN PDM Setup"
         }
         field(23; "Washing Labels Font"; Text[100])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Font is not used anymore to show the washing label symbols.';
+            ObsoleteTag = '25.2';
             Caption = 'Washing Labels Font';
             ToolTip = 'Specifies the Washing Labels Font.';
             trigger OnValidate()

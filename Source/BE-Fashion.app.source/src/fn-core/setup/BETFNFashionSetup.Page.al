@@ -56,6 +56,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Show Startup Message"; Rec."Show Startup Message")
                 {
                 }
+                field("Washing Symbols licensed"; Rec."Washing Symbols licensed")
+                {
+                }
             }
             group("Phys. Inventory")
             {

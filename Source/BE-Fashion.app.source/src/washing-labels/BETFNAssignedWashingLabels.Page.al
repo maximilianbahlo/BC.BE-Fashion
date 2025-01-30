@@ -28,9 +28,18 @@ page 5079345 "BET FN Assigned Washing Labels"
                 field("Washing Label Code"; Rec."Washing Label Code")
                 {
                     trigger OnValidate()
+                    var
+                        BETFNWashingLabels: Record "BET FN Washing Labels";
                     begin
+                        BETFNWashingLabels.Get(Rec."Washing Label Code");
+                        Rec.Sequence := BETFNWashingLabels.Sequence;
                         CurrPage.Update();
                     end;
+                }
+#pragma warning disable AW0009
+                field("Picture Media"; Rec.Picture)
+#pragma warning restore AW0009
+                {
                 }
                 field("Washing Label Type"; Rec."Washing Label Type")
                 {
@@ -40,9 +49,14 @@ page 5079345 "BET FN Assigned Washing Labels"
                 }
                 field(Picture; Rec."Picture Media")
                 {
+                    ObsoleteTag = '25.2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Showing media in a list is not supported.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
+                    Editable = false;
+                    Visible = false;
                 }
             }
         }

@@ -5,7 +5,7 @@
 page 5594090 "BET FN Deficiency Card"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Deficiency Card';
     PageType = Document;
     SourceTable = "BET FN Deficiency Header";

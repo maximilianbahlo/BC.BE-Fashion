@@ -12,6 +12,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
     PageType = ListPart;
     SourceTable = "BET FN Washing Labels Assigned";
     ApplicationArea = All;
+    SourceTableView = sorting(Sequence);
 
     layout
     {
@@ -20,7 +21,9 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Picture; Rec."Picture Media")
+#pragma warning disable AW0009
+                field(Picture; Rec."Picture")
+#pragma warning restore AW0009
                 {
                 }
                 field("Washing Label Type"; Rec."Washing Label Type")
@@ -28,7 +31,6 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                 }
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
-                    Caption = 'Description';
                 }
             }
         }
