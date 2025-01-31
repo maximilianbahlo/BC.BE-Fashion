@@ -14891,7 +14891,7 @@
         </trans-unit>
         <trans-unit id="Table 2614279644 - Field 332209098 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Purchase Invoice,Sales Credit Memo,Purchase Credit Memo,Sales Invoice</source>
-          <target state="needs-adaptation"> ,Einkaufsrechnung,Verkaufsgutschrift</target>
+          <target state="translated">,Einkaufsrechnung,Verkaufsgutschrift,Einkaufsgutschrift,Verkaufsrechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Commission Calcu Hdr - Field Applies to Document Type - Property OptionCaption</note>
         </trans-unit>
@@ -15173,7 +15173,7 @@
         </trans-unit>
         <trans-unit id="Table 3609354440 - Field 332209098 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Purchase Invoice,Sales Credit Memo,Purchase Credit Memo,Sales Invoice</source>
-          <target state="needs-adaptation"> ,Einkaufsrechnung,Verkaufsgutschrift</target>
+          <target state="translated"> ,Einkaufsrechnung,Verkaufsgutschrift,Einkaufsgutschrift,Verkaufsrechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Commission Calcu Ln - Field Applies to Document Type - Property OptionCaption</note>
         </trans-unit>
@@ -33323,13 +33323,13 @@
         </trans-unit>
         <trans-unit id="Table 1727233528 - Field 2580555873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Dimension Name.</source>
-          <target state="translated">Gibt 'Eigenschaftsname' an.</target>
+          <target state="translated">Gibt 'Dimension Name' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Default Dim - Field Dimension Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1727233528 - Field 2580555873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimension Name</source>
-          <target state="translated">Eigenschaftsname</target>
+          <target state="translated">Dimension Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Default Dim - Field Dimension Name - Property Caption</note>
         </trans-unit>
@@ -33701,7 +33701,7 @@
         </trans-unit>
         <trans-unit id="Table 424873592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -33713,7 +33713,7 @@
         </trans-unit>
         <trans-unit id="Table 424873592 - Method 3152277940 - NamedType 973651979" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code %1 is used in Fashion Setup.</source>
-          <target state="translated">Code %1 ist in Fashion Einrichtung zugewiesen.</target>
+          <target state="translated">Code %1 wird in Fashion Einrichtung benutzt.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Dimensions - Method OnDelete - NamedType CodeIsUsedInFashionSetupErr</note>
         </trans-unit>
@@ -34079,7 +34079,7 @@
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 2554608773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the duration in milliseconds to wait before the request times out. Timeout is used for fetching files with Attachment Type "URL".</source>
-          <target state="needs-adaptation">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist.</target>
+          <target state="translated">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist. Timeout wird mit Anhangsart "URL" verwendet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Timeout - Property ToolTip</note>
         </trans-unit>
@@ -37421,7 +37421,7 @@
         </trans-unit>
         <trans-unit id="Table 2565914707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fibre</source>
-          <target state="needs-translation"/>
+          <target state="translated">Faser</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fibre - Property Caption</note>
         </trans-unit>
@@ -162569,19 +162569,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 434274144 - Method 2854572363 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
           <source>The parameter RecordVariant does not contain a vaild Package Header Record.</source>
-          <target state="translated">Der Parameter RecordVariant enthält keinen gültigen Datensatz aus der Paketkopftabelle.</target>
+          <target state="translated">Der Parameter RecordVariant enthält keinen gültigen Package Header Record.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method CheckPackageHeaderArchive - NamedType RecordVariantIsNotAValidRecordErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 434274144 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
           <source>The posted source document '%1' of posted warehouse shipment '%2' is invalid.</source>
-          <target state="translated">Das Geb. Herkunftsdokument '%1' des Geb. Warenausgangs '%2' ist ungültig.</target>
+          <target state="translated">Der gebuchte Herkunftsbeleg '%1' des gebuchten Warenausgangs '%2' ist ungültig.</target>
           <note from="Developer" annotates="general" priority="2">%1 source type, %2 warehouse shipment no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 693747179 - Method 1922131437 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
           <source>The parameter RecordVariant does not contain a vaild Package Header Record.</source>
-          <target state="translated">Der Parameter RecordVariant enthält keinen gültigen Datensatz aus der Paketkopftabelle.</target>
+          <target state="translated">Der Parameter RecordVariant enthält keinen gültigen Package Header Record.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method CheckPackageHeader - NamedType RecordVariantIsNotAValidRecordErr</note>
         </trans-unit>
@@ -162593,13 +162593,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3172811853" size-unit="char" translate="yes" xml:space="preserve">
           <source>The purchase header has document type '%1' but only '%2' and '%3' are allowed for shipping label creation.</source>
-          <target state="translated">Der Einkaufskopf hat Dokumentenart = '%1', aber nur für '%2' und '%3' können Versandetiketten erstellt werden.</target>
+          <target state="translated">Der Einkaufskopf hat die Belegart '%1', aber nur '%2' und '%3' sind für die Erstellung von Versandetiketten erlaubt.</target>
           <note from="Developer" annotates="general" priority="2">%1 current document type, %2 return order, %3 credit memo</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
           <source>The source document '%1' of warehouse shipment '%2' is invalid.</source>
-          <target state="translated">Das Herkunftsdokument '%1' des Warenausgangs '%2' ist ungültig.</target>
+          <target state="translated">Der Herkunftsbeleg '%1' des Warenausgangs '%2' ist ungültig.</target>
           <note from="Developer" annotates="general" priority="2">%1 source type, %2 warehouse shipment no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
         </trans-unit>
@@ -184025,19 +184025,19 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 789588704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Key Test live system</source>
-          <target state="needs-adaptation">ABS Shared Key Import</target>
+          <target state="translated">Az Shared Key Test Produktivsystem</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key IS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.</source>
-          <target state="needs-adaptation">Gibt das SAS-Token (Kontoebene) an.</target>
+          <target state="translated">Bitte Shared Access Signature eingeben. Die Shared Access Signatur braucht die folgenden Berechtigungen: Lesezugriff, Hinzufügen, Erstellen, Schreiben, Löschen und Liste.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Access Signature live system</source>
-          <target state="needs-adaptation">ABS SAS-Token-Test</target>
+          <target state="translated">Az Shared Access Signature Produktivsystem</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature IS - Property Caption</note>
         </trans-unit>
@@ -184049,13 +184049,13 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1002941008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.</source>
-          <target state="needs-adaptation">Gibt das SAS-Token (Kontoebene) für das Testsystem an.</target>
+          <target state="translated">Bitte Shared Access Signature eingeben. Die Shared Access Signatur braucht die folgenden Berechtigungen: Lesezugriff, Hinzufügen, Erstellen, Schreiben, Löschen und Liste.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1002941008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Access Signature Test</source>
-          <target state="needs-adaptation">ABS SAS-Token-Test</target>
+          <target state="translated">Az Shared Access Signature Test</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test IS - Property Caption</note>
         </trans-unit>
@@ -184067,7 +184067,7 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 561426262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Key Test</source>
-          <target state="needs-adaptation">ABS Shared Key Import Test</target>
+          <target state="translated">Az Shared Key Test</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test IS - Property Caption</note>
         </trans-unit>
@@ -185483,7 +185483,7 @@
         </trans-unit>
         <trans-unit id="Page 3133555097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Default Dimensions</source>
-          <target state="translated">Vorgabedimensionen</target>
+          <target state="translated">Fashion Vorgabedimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Default Dims - Property Caption</note>
         </trans-unit>
@@ -185549,7 +185549,7 @@
         </trans-unit>
         <trans-unit id="Page 424873592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -186281,13 +186281,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1291365961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1291365961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -187325,13 +187325,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1108655927 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions.</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1108655927 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions2 - Property Caption</note>
         </trans-unit>
@@ -190559,7 +190559,7 @@
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.</source>
-          <target state="needs-adaptation">Gibt 'Az Shared Access Signature' an.</target>
+          <target state="translated">Bitte Shared Access Signature eingeben. Die Shared Access Signatur braucht die folgenden Berechtigungen: Lesezugriff, Hinzufügen, Erstellen, Schreiben, Löschen und Liste.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Az Shared Access Signature IS - Property ToolTip</note>
         </trans-unit>
@@ -190583,7 +190583,7 @@
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 2554608773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sets the duration in milliseconds to wait before the request times out. Timeout is used with Attachment Type "URL".</source>
-          <target state="needs-adaptation">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist.</target>
+          <target state="translated">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist. Timeout wird mit Anhangsart "URL" verwendet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Timeout - Property ToolTip</note>
         </trans-unit>
@@ -203417,7 +203417,7 @@
         </trans-unit>
         <trans-unit id="Page 3284511844 - Control 1090263378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calc. Availability</source>
-          <target state="needs-adaptation">Berechne Verfügbarkeit</target>
+          <target state="translated">Berechne Verfügbarkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control &lt;CalcAvailability_G&gt; - Property Caption</note>
         </trans-unit>
@@ -203825,7 +203825,7 @@
         </trans-unit>
         <trans-unit id="Page 534604340 - Control 1090263378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calc. Availability</source>
-          <target state="needs-adaptation">Verfügbarkeit berechnen</target>
+          <target state="translated">Berechne Verfügbarkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control &lt;CalcAvailability_G&gt; - Property Caption</note>
         </trans-unit>
@@ -219983,7 +219983,7 @@
         </trans-unit>
         <trans-unit id="Page 1726459875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Fashion Dim.</source>
-          <target state="translated">Bestellzeile Eigenschaften</target>
+          <target state="translated">Bestellzeile Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Fashion Dimension - Property Caption</note>
         </trans-unit>
@@ -223457,13 +223457,13 @@
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 1291365961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Fashion Dimensions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 1291365961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Dimensions</source>
-          <target state="translated">Fashion-Eigenschaften</target>
+          <target state="translated">Fashion Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Fashion Dimensions - Property Caption</note>
         </trans-unit>
@@ -271709,13 +271709,15 @@
         </trans-unit>
         <trans-unit id="PageExtension 2790067579 - Action 2398465600 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3657300613">
           <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <target state="translated">Zulässige Fashion Dimensionen für Artikel dieser Kategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Categories Ext - Action BET FN &amp;Properties - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2790067579 - Action 2398465600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3657300613">
           <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <target state="translated">Zulässige Fashion Dimensionen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Categories Ext - Action BET FN &amp;Properties - Property Caption</note>
         </trans-unit>
@@ -271793,13 +271795,15 @@
         </trans-unit>
         <trans-unit id="PageExtension 2379263765 - Action 2398465600 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 964092419">
           <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <target state="translated">Zulässige Fashion Dimensionen für Artikel dieser Kategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Action BET FN &amp;Properties - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2379263765 - Action 2398465600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 964092419">
           <source>Properties</source>
-          <target state="translated">Eigenschaften</target>
+          <target state="translated">Zulässige Fashion Dimensionen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Action BET FN &amp;Properties - Property Caption</note>
         </trans-unit>
@@ -280469,13 +280473,15 @@
         </trans-unit>
         <trans-unit id="TableExtension 778660209 - Field 962574211 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
           <source>Specifies the dimensions are managed.</source>
-          <target state="translated">Legt fest, dass die Dimensionen verwaltet werden.</target>
+          <target state="translated">Zulässige Fashion Dimensionen dieser Kategorie</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Manage Dims - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 778660209 - Field 962574211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
           <source>Manage Dimensions</source>
-          <target state="translated">Dimensionen verwalten</target>
+          <target state="translated">Fashion Dimensionen verwalten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Manage Dims - Property Caption</note>
         </trans-unit>
@@ -307475,7 +307481,7 @@
         </trans-unit>
         <trans-unit id="EnumExtension 3260919340 - EnumValue 3014351984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
           <source>Package Header Archive</source>
-          <target state="translated">Paketkopf Archiv</target>
+          <target state="translated">Paketarchivkopf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue BET FN Package Header Archive - Property Caption</note>
         </trans-unit>
