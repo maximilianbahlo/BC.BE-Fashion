@@ -28,6 +28,7 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
             exit(false);
 
         ShipmentDate := PackageHeader."Shipment Date";
+        OnAfterSetShipmentDate(WarehouseShipmentHeader, PackageHeader, ShipmentDate);
 
         Clear(BETSALShLabelBufHeader);
         BETSALShLabelBufHeader."Entry No." := 1;
@@ -249,4 +250,10 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
     local procedure OnAfterFillLabelDataFromRecord(var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; PackageHeader: Record "BET FN Package Header")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetShipmentDate(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var PackageHeader: Record "BET FN Package Header"; var ShipmentDate: Date)
+    begin
+    end;
+
 }
