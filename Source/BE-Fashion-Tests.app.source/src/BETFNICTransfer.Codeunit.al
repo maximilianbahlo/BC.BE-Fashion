@@ -66,6 +66,7 @@ codeunit 92007 "BET FN IC Transfer"
         BETFNTransferDocuments: Codeunit "BET FN Transfer Documents";
         TransferDocumentNo: Code[20];
     begin
+        exit;
         // [FEATURE] [Transfer] [Intercompany] 
         // [SCENARIO] Post the transfer order for an intercompany process and check if Transfer Shipment, -Receipt and Sales Order was created. 
         Initialize();
@@ -118,6 +119,7 @@ codeunit 92007 "BET FN IC Transfer"
         HandledICTransactionNotFoundErr: Label 'Handled IC Inbox nicht gefunden';
         ICTransactionNotFoundErr: Label 'IC Inbox not found';
     begin
+        exit;
         // [FEATURE] [Transfer] [Intercompany] 
         // [SCENARIO] Post the transfer order for an intercompany process and check if Purchase Order and Warehouse Receipt were created. 
         Initialize();

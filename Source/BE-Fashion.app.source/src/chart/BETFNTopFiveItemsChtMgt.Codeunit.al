@@ -76,11 +76,16 @@ codeunit 5407510 "BET FN Top Five Items Cht Mgt"
     local procedure DrillDownOtherItemList()
     var
         Item_LT: Record Item;
+        PageManagement: Codeunit "Page Management";
     begin
         Item_LT.SetFilter("No.", GetFilterToExcludeTopFiveItems());
         Item_LT.SetCurrentKey(Description);
         Item_LT.Ascending(true);
         Page.Run(0, Item_LT);
+        if Item_LT.Count = 1 then
+            PageManagement.PageRun(Item_LT)
+        else
+            PageManagement.PageRun(PageManagement.GetDefaultLookupPageIDByVar(Item_LT));
     end;
 
     local procedure GetFilterToExcludeTopFiveItems(): Text

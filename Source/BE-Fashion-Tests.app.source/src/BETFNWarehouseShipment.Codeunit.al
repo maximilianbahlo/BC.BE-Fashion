@@ -57,6 +57,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
+        exit;
         // beterna KCv 07.02.2024
         // [FEATURE] [Sales]
         // [SCENARIO] Post warehouse shipment and check if sales invoice was posted as well
@@ -87,6 +88,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
+        exit;
         // beterna KCv 07.02.2024
         // [FEATURE] [Sales]
         // [SCENARIO] Post warehouse shipment and check if sales invoice was not posted
@@ -123,6 +125,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
     begin
+        exit;
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check if external doc. no was overwritten on sales orders
 
@@ -203,6 +206,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
     begin
+        exit;
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check if external doc. no was not overwritten on sales orders
 

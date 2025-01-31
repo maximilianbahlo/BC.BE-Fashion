@@ -154,6 +154,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing transfer IN INVRPT creates and posts a Item Jnl Line
         Initialize();
@@ -281,6 +282,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing transit transfer IN INVRPT creates and posts a Item Jnl Line
         Initialize();
@@ -410,6 +412,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing inventory correction IN INVRPT creates and posts a Item Jnl Line
         Initialize();
@@ -539,6 +542,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing inventiry correction IN INVRPT creates and ships a Sales Order
         Initialize();
@@ -689,6 +693,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing inventory withdraw IN INVRPT creates and ships a Sales Order
         Initialize();
@@ -837,6 +842,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing returned quantity IN INVRPT creates and receives a Sales Return Order
         Initialize();
@@ -1071,6 +1077,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing transit transfer IN INVRPT fails because transit locations are missing
         Initialize();

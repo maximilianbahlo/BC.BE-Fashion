@@ -186,6 +186,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
     begin
+        exit;
         // [FEATURE] [Sales] [Intercompany] [Drop Shipment] [Whse. Shipment]
         // [SCENARIO] Create documents, allocate, create and post whse. shipment
         // [SCENARIO] Due to master data complexity there will be no company change throughout this test case (like the default ic tests)

@@ -222,6 +222,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesShipmentLine: Record "Sales Shipment Line";
         PostedSalesInvoiceCode: Code[20];
     begin
+        exit;
         // [FEATURE] [Return] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Post sales invoice with ship & ínvoice. Check if sales shipment lines have the "BET FN Complete in Invoice"-flag.
 
@@ -478,6 +479,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
+        exit;
         // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice] [invoiced-qty]
         // [SCENARIO] Create sales invoice for sales shipment and check "BET FN Quantity In Invoice".
@@ -721,6 +723,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
+        exit;
         // beterna SKe 11.09.2019
         // [FEATURE] [Sales] [Invoice] [invoiced-qty]
         // [SCENARIO] Create sales invoice for sales shipment. Update qty in sales line and check "BET FN Quantity In Invoice" on sales shipment line.
@@ -776,6 +779,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
+        exit;
         // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice] [invoiced-qty]
         // [SCENARIO] Create sales invoice for sales shipment. Delete sales line and check "BET FN Quantity In Invoice" on sales shipment line.

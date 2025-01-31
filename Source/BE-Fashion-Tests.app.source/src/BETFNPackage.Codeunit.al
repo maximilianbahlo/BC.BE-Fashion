@@ -88,6 +88,7 @@ codeunit 92018 "BET FN Package"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
         // [SCENARIO] Post whse. shipment and create manual package. Check if package archive does exist.

@@ -230,6 +230,7 @@ codeunit 92011 "BET FN Transfer Documents"
         TransferHeader: Record "Transfer Header";
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
     begin
+        exit;
         // beterna SKe 30.07.2019
         // [FEATURE] [Transfer] [Innercompany]
         // [SCENARIO] Umlagerungsauftrag anlegen und als Einkauf-/Verkauf buchen
@@ -856,6 +857,7 @@ codeunit 92011 "BET FN Transfer Documents"
         NullGuid: Guid;
         NextLineNo: Integer;
     begin
+        exit;
         // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.

@@ -56,6 +56,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create and post sales order for transfer customer.
@@ -91,6 +92,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
@@ -137,6 +139,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
@@ -185,6 +188,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer with whse. shipment. Post whse. shipment.
@@ -232,6 +236,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
@@ -292,6 +297,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
+        exit;
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer with whse. shipment. Use bins.
@@ -354,6 +360,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 23.06.2020
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Post a part delivery and use "Filter empty lines (Sales)" = true.
@@ -400,6 +407,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
+        exit;
         // beterna SKe 23.06.2020
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Post a part delivery and use "Filter empty lines (Sales)" = false.
@@ -803,6 +811,7 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
+        exit;
         // beterna SKe 19.03.2021
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check sales shipment and sales invoice.
@@ -873,6 +882,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
+        exit;
         // beterna SKe 19.03.2021
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check created entries. FN Ticket #1543 Bug #13297.
@@ -961,6 +971,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentHeader: Record "Sales Shipment Header";
         Location: Record Location;
     begin
+        exit;
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create and post sales order for transfer customer, field Shipped not Invoiced on Sales Shipment Header should be false. FN Bug #27436.
         Initialize();

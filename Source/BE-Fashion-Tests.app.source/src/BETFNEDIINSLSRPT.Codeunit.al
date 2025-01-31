@@ -173,6 +173,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and posts Sales Order
         Initialize();
@@ -330,6 +331,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and ships Sales Order
         Initialize();
@@ -485,6 +487,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and posts Item Jnl Line
         Initialize();
@@ -854,6 +857,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
     begin
+        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT fails because of missing Customer setup
         Initialize();

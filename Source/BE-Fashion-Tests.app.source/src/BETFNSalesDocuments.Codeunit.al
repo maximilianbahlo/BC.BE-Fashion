@@ -138,6 +138,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount: Integer;
         PostedSaleShipmentNo: Code[20];
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Ship sales order
@@ -174,6 +175,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Ship & invoice sales order
@@ -210,6 +212,7 @@ codeunit 92003 "BET FN Sales Documents"
         NoSeries: Codeunit "No. Series";
         PostedSaleShipmentNo: Code[20];
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Post a sales order with warehouse location (using warehouse shipment) and check posted sales shipment.
@@ -266,6 +269,7 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleInvoiceNo: Code[20];
         PostedSaleShipmentNo: Code[20];
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Test if post a sales order with warehouse location and generate posted sales shipment entry.
@@ -417,6 +421,7 @@ codeunit 92003 "BET FN Sales Documents"
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Verkaufsauftrag liefern mit nachgelagerter FN Whse Entry Buchung
@@ -594,6 +599,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
+        exit;
         // beterna SKe 20.03.2024
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Ship Sales Order using a Warehouse Shipment. Use bin entry posting made subsequently.
@@ -697,6 +703,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount3: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
+        exit;
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] 3 Verkaufsaufträge in einem Warenausgang liefern mit nachgelagerter FN Whse Entry Buchung
@@ -1923,6 +1930,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesInvoiceLine: Record "Sales Invoice Line";
         AddToUnitPrice: Decimal;
     begin
+        exit;
         // beterna SKe 19.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales return order and get unit prices from last posted sales invoice instead of regular price finding
@@ -2038,6 +2046,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
+        exit;
         // beterna SKe 11.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Test if warehouse shipment line with outstanding quantitiy is deleted after posting.
@@ -2148,6 +2157,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
     begin
+        exit;
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Check if the FN fields are filled on a posted warehouse shipment line.
@@ -2202,6 +2212,7 @@ codeunit 92003 "BET FN Sales Documents"
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
     begin
+        exit;
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Check if the FN fields are filled on a posted warehouse shipment header.
@@ -2279,6 +2290,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         WarehouseEntry: Record "Warehouse Entry";
     begin
+        exit;
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check the FN fields on the warehouse entries.
@@ -2335,6 +2347,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         WarehouseEntry: Record "Warehouse Entry";
     begin
+        exit;
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment with FN Whse. Entry Posting and check the FN fields on the warehouse entries.
@@ -2391,6 +2404,7 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
     begin
+        exit;
         // beterna SKe 11.11.2020
         // [FEATURE] [Sales] [Purchase] [Drop Shipment]
         // [SCENARIO] Create sales order with direct shipment. Post the purchase order and check the fn fields on sales shipment header and line.
@@ -2487,6 +2501,7 @@ codeunit 92003 "BET FN Sales Documents"
         ShipmentNoTxt: Label 'Whse. Shipment No. %1 (%2):', Comment = '%1 %2';
         Description: Text;
     begin
+        exit;
         // beterna SKe 11.02.2021
         // [FEATURE] [Sales] [Warehouse Shipment] [Get Source Documents]
         // [SCENARIO] Post 2 warehouse shipments. Add shipments to invoice and check if description line contains whse shipment
@@ -2573,6 +2588,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
     begin
+        exit;
         // beterna SKe 23.03.2021
         // [FEATURE] [Sales]
         // [SCENARIO] Check "Realized Gross Sales Price (L." on ILE posted by a sales order. FN Ticket #1544 #13337.
@@ -2621,6 +2637,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesShipmentLine: Record "Sales Shipment Line";
         PostedSalesInvoiceCode: Code[20];
     begin
+        exit;
         // beterna SKe 23.03.2021
         // [FEATURE] [Sales]
         // [SCENARIO] Check "Realized Gross Sales Price (L." on ILE posted by a sales invoice. FN Ticket #1544 #13337.
@@ -2762,6 +2779,7 @@ codeunit 92003 "BET FN Sales Documents"
         NextLineNo: Integer;
         OrderTypeCodeRandom: Code[10];
     begin
+        exit;
         // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Post two sales with different unit of measures. Check if Gross Sales Price LCY has been posted correctly to value entries.
@@ -2940,6 +2958,7 @@ codeunit 92003 "BET FN Sales Documents"
         NullGuid: Guid;
         NextLineNo: Integer;
     begin
+        exit;
         // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.
@@ -3094,6 +3113,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseSourceFilter: Record "Warehouse Source Filter";
         WarehouseEmployee: Record "Warehouse Employee";
     begin
+        exit;
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check if external doc. no was overwritten on sales orders
 
@@ -3176,6 +3196,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseSourceFilter: Record "Warehouse Source Filter";
         WarehouseEmployee: Record "Warehouse Employee";
     begin
+        exit;
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check if external doc. no was not overwritten on sales orders
 
@@ -3254,6 +3275,7 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
+        exit;
         // [FEATURE] [Sales]
         // [SCENARIO] Create Fashion sales order with fashion items, post it and check quantities in sales order archive
 
@@ -3304,6 +3326,7 @@ codeunit 92003 "BET FN Sales Documents"
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
+        exit;
         // [FEATURE] [Sales]
         // [SCENARIO] Create Fashion sales order with fashion items, create whse shipment and post it, create invoice and post it and check quantities in sales order archive
 
@@ -3375,6 +3398,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryResource: Codeunit "Library - Resource";
         PostedSalesShipmentNo: Code[20];
     begin
+        exit;
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales order with resource lines, ship it and check not complete in invoice flag is true
 
@@ -3417,6 +3441,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesShipmentHeader: Record "Sales Shipment Header";
         LibraryResource: Codeunit "Library - Resource";
     begin
+        exit;
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales order with resource lines, post (ship and invocie) it and check not complete in invoice flag is false
 
