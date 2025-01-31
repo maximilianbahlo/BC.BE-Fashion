@@ -12,7 +12,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             Visible = ItemCategoryVisible;
             trigger OnAfterValidate()
             begin
-                BETFNShowAndEditableDim;
+                BETFNShowAndEditableDim();
             end;
 
         }
@@ -1058,7 +1058,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
         DimEdit: array[10] of Boolean;
     begin
+#pragma warning disable AL0432
         BETFNFashionDefaultDim.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit);
+#pragma warning restore AL0432
 
         FDim1Editable := DimEdit[1];
         FDim2Editable := DimEdit[2];

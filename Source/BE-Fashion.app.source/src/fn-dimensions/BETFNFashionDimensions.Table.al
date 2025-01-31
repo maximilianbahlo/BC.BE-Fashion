@@ -23,7 +23,7 @@ table 5079367 "BET FN Fashion Dimensions"
                 GLAcc: Record "G/L Account";
                 Item: Record Item;
                 Location: Record Location;
-                CannotBeXOrPeriodErr: Label '%1 can not be %2, %3, %4, %5 or Period. These names are used internally by the system.', Comment = '%1, %2, %3, %4, %5';
+                CannotBeXOrPeriodErr: Label '%1 can not be %2, %3, %4, %5 or Period. These Names are used internally by the system.', Comment = '%1, %2, %3, %4, %5';
                 PeriodLbl: Label 'Period';
             begin
                 if (UpperCase(Code) = UpperCase(GLAcc.TableCaption())) or
@@ -34,7 +34,7 @@ table 5079367 "BET FN Fashion Dimensions"
                 then
                     Error(CannotBeXOrPeriodErr, FieldCaption(Code), GLAcc.TableCaption(), BusUnit.TableCaption(), Item.TableCaption(), Location.TableCaption());
 
-                UpdateFields(rec);
+                UpdateFields(Rec);
             end;
         }
         field(2; Name; Text[30])
@@ -45,7 +45,7 @@ table 5079367 "BET FN Fashion Dimensions"
             var
             begin
 
-                UpdateFields(rec);
+                UpdateFields(Rec);
             end;
         }
         field(3; "Code Caption"; Text[30])
@@ -74,10 +74,10 @@ table 5079367 "BET FN Fashion Dimensions"
 
     trigger OnDelete()
     var
-        BETFNFashionDimensionMgt: codeunit "BET FN Fashion Dimension Mgt.";
+        BETFNFashionDimensionMgt: Codeunit "BET FN Fashion Dimension Mgt.";
     begin
 
-        BETFNFashionDimensionMgt.CheckFashionDimensionsDelete(rec);
+        BETFNFashionDimensionMgt.CheckFashionDimensionsDelete(Rec);
     end;
 
 
@@ -98,15 +98,15 @@ table 5079367 "BET FN Fashion Dimensions"
         FilterLbl: Label 'Filter';
     begin
         case true of
-            BETFNFashionDimensions.name <> '':
+            BETFNFashionDimensions.Name <> '':
                 begin
-                    BETFNFashionDimensions."Code Caption" := copystr(BETFNFashionDimensions.name, 1, MaxStrLen(BETFNFashionDimensions."Code Caption") - 1 - StrLen(codelbl)) + ' ' + CodeLbl;
-                    BETFNFashionDimensions."Filter Caption" := copystr(BETFNFashionDimensions.name, 1, MaxStrLen(BETFNFashionDimensions."Filter Caption") - 1 - StrLen(FilterLbl)) + ' ' + FilterLbl;
+                    BETFNFashionDimensions."Code Caption" := CopyStr(BETFNFashionDimensions.Name, 1, MaxStrLen(BETFNFashionDimensions."Code Caption") - 1 - StrLen(CodeLbl)) + ' ' + CodeLbl;
+                    BETFNFashionDimensions."Filter Caption" := CopyStr(BETFNFashionDimensions.Name, 1, MaxStrLen(BETFNFashionDimensions."Filter Caption") - 1 - StrLen(FilterLbl)) + ' ' + FilterLbl;
                 end;
-            BETFNFashionDimensions.code <> '':
+            BETFNFashionDimensions.Code <> '':
                 begin
-                    BETFNFashionDimensions."Code Caption" := CopyStr(BETFNFashionDimensions.code, 1, 1) + LowerCase(CopyStr(BETFNFashionDimensions.code, 2)) + ' ' + CodeLbl;
-                    BETFNFashionDimensions."Filter Caption" := CopyStr(BETFNFashionDimensions.code, 1, 1) + LowerCase(CopyStr(BETFNFashionDimensions.code, 2)) + ' ' + FilterLbl;
+                    BETFNFashionDimensions."Code Caption" := CopyStr(BETFNFashionDimensions.Code, 1, 1) + LowerCase(CopyStr(BETFNFashionDimensions.Code, 2)) + ' ' + CodeLbl;
+                    BETFNFashionDimensions."Filter Caption" := CopyStr(BETFNFashionDimensions.Code, 1, 1) + LowerCase(CopyStr(BETFNFashionDimensions.Code, 2)) + ' ' + FilterLbl;
                 end;
         end;
     end;

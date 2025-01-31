@@ -631,6 +631,7 @@ page 5079360 "BET FN Order Fashion Dimension"
     /// </summary>
     /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     /// <returns>Return variable DimExists_P of type Boolean.</returns>
+    [Obsolete('Not Used anymore', '25.2')]
     procedure DefFashDim(PurchLine_PT: Record "Purchase Line") DimExists_P: Boolean
     var
         DefaultDimCat_LT: Record "BET FN Fashion Default Dim";

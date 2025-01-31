@@ -23,7 +23,7 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         if IsHandled_P then
             exit;
 
-IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
+        IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
 
         // [scancheck] Check if scan header exists   
         BETFNScanCheckMgt.ExistsScanDocumentPostAbout(TransHeader_PT."No.", true);

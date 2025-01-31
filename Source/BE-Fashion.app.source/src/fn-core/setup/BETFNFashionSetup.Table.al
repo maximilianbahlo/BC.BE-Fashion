@@ -139,9 +139,9 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(26; "Sales Order Corrections"; Code[20])
         {
-            Caption = 'Sales Order Corrections';
+            Caption = 'Sales Order CorRections';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the number-series for Sales Order Corrections.';
+            ToolTip = 'Specifies the number-series for Sales Order CorRections.';
         }
         field(27; "Sales Distribution"; Code[20])
         {
@@ -181,9 +181,9 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(34; "Posted Sales Order Corrections"; Code[20])
         {
-            Caption = 'Posted Sales Order Corrections';
+            Caption = 'Posted Sales Order CorRections';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the number-series for Posted Sales Order Corrections.';
+            ToolTip = 'Specifies the number-series for Posted Sales Order CorRections.';
         }
         field(35; "Default Return Location"; Code[10])
         {
@@ -194,9 +194,9 @@ table 5079200 "BET FN Fashion Setup"
         field(36; "Post direct Transfer with FN"; Boolean)
         {
 
-            Caption = 'Post direct Transfer with FN';
+            Caption = 'Post diRect Transfer with FN';
             InitValue = true;
-            ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
+            ToolTip = 'Specifies if diRect transfers are posted using BE-terna Fashion posting methods.';
         }
         field(40; FDim1; Code[20])
         {
@@ -205,8 +205,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 1.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim1), FDim1, xrec.FDim1);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim1), FDim1, xRec.FDim1);
             end;
         }
         field(41; FDim2; Code[20])
@@ -216,8 +216,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 2.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim2), FDim2, xrec.FDim2);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim2), FDim2, xRec.FDim2);
             end;
         }
         field(42; FDim3; Code[20])
@@ -227,8 +227,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 3.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim3), FDim3, xrec.FDim3);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim3), FDim3, xRec.FDim3);
             end;
         }
         field(44; FDim4; Code[20])
@@ -238,8 +238,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 4.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim4), FDim4, xrec.FDim4);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim4), FDim4, xRec.FDim4);
             end;
         }
         field(45; FDim5; Code[20])
@@ -249,8 +249,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 5.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim5), FDim5, xrec.FDim5);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim5), FDim5, xRec.FDim5);
             end;
         }
         field(46; FDim6; Code[20])
@@ -260,8 +260,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 6.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim6), FDim6, xrec.FDim6);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim6), FDim6, xRec.FDim6);
             end;
         }
         field(47; FDim7; Code[20])
@@ -271,8 +271,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 7.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim7), FDim7, xrec.FDim7);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim7), FDim7, xRec.FDim7);
             end;
         }
         field(48; FDim8; Code[20])
@@ -282,8 +282,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 8.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim8), FDim8, xrec.FDim8);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim8), FDim8, xRec.FDim8);
             end;
         }
         field(49; FDim9; Code[20])
@@ -293,8 +293,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 9.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim9), FDim9, xrec.FDim9);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim9), FDim9, xRec.FDim9);
             end;
         }
         field(50; FDim10; Code[20])
@@ -304,8 +304,8 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'Specifies the Fashion Dimension 10.';
             trigger OnValidate()
             begin
-                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(rec);
-                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(fieldno(fdim10), FDim10, xrec.FDim10);
+                BETFNFashionDimensionMgt.CheckFashionDimensionAssignedToFashionSetup(Rec);
+                BETFNFashionDimensionMgt.CheckFashionDimensionChangeInFashionSetup(FieldNo(FDim10), FDim10, xRec.FDim10);
             end;
         }
         field(61; "Division used"; Boolean)
@@ -731,25 +731,25 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Logistic Corr. Nos.';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the number-series for Logistic Corrections.';
+            ToolTip = 'Specifies the number-series for Logistic CorRections.';
         }
         field(5079403; "Logistic Corr. PostingGroup"; Code[20])
         {
             Caption = 'Logistic Corr. PostingGroup';
             TableRelation = "Gen. Business Posting Group";
-            ToolTip = 'Specifies the Posting Group for Logistic Corrections.';
+            ToolTip = 'Specifies the Posting Group for Logistic CorRections.';
         }
         field(5079404; "Logistic Corr. Reason Code"; Code[10])
         {
             Caption = 'Logistic Corr. Reason Code';
             TableRelation = "Reason Code";
-            ToolTip = 'Specifies the Reason Code for Logistic Corrections.';
+            ToolTip = 'Specifies the Reason Code for Logistic CorRections.';
         }
         field(5079405; "Posted Logistic Corr. Nos."; Code[20])
         {
             Caption = 'Posted Logistic Corr. Nos.';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the number-series for Posted Logistic Corrections.';
+            ToolTip = 'Specifies the number-series for Posted Logistic CorRections.';
         }
         field(5079406; "Manage FN Dim on Item Category"; Boolean)
         {
@@ -1152,7 +1152,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Use BE-terna Fashion Posting';
             InitValue = true;
-            ToolTip = 'Specifies if the BE-terna Fashion posting codeunits will be used for warehouse receipt and shipment posting.';
+            ToolTip = 'Specifies if the BE-terna Fashion posting codeunits will be used for warehouse Receipt and shipment posting.';
         }
         field(5594105; "Create Barcodes with BE-Code"; Boolean)
         {
@@ -1170,14 +1170,14 @@ table 5079200 "BET FN Fashion Setup"
             var
                 GLAccount: Record "G/L Account";
                 GLAccountDoesNotExistErr: Label 'GL Account %1 does not exist.', Comment = '%1';
-                GLAccountIsNotDirectAccountErr: Label 'GL Account %1 is not a direct account.', Comment = '%1';
+                GLAccountIsNotDiRectAccountErr: Label 'GL Account %1 is not a diRect account.', Comment = '%1';
             begin
                 GLAccount.Reset();
                 if not GLAccount.Get("Default Deficiency Account") then
                     Error(GLAccountDoesNotExistErr, "Default Deficiency Account");
 
                 if not GLAccount."Direct Posting" then
-                    Error(GLAccountIsNotDirectAccountErr, "Default Deficiency Account");
+                    Error(GLAccountIsNotDiRectAccountErr, "Default Deficiency Account");
             end;
         }
         field(5594107; "Deficiency Nos."; Code[20])

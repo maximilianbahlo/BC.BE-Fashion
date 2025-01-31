@@ -903,12 +903,6 @@ page 5232585 "BET FN Ingredient List"
             }
         }
     }
-
-    trigger OnAfterGetRecord()
-    begin
-        ShowDim_FN();
-    end;
-
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
 

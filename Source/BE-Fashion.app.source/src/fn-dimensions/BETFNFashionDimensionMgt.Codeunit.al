@@ -30,10 +30,10 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
 
     //Check Functions----------------------------------------------------------------------------------------------------------------------------
 
-    procedure CheckFashionDimensionAssignedToFashionSetup(BETFNFashionSetup: record "BET FN Fashion Setup");
+    procedure CheckFashionDimensionAssignedToFashionSetup(BETFNFashionSetup: Record "BET FN Fashion Setup");
     var
         TempBETFNFashionDimensions: Record "BET FN Fashion Dimensions" temporary;
-        LabelErr: Label 'Fashion dimension %1 is already assigned in fashion setup.';
+        LabelErr: Label 'Fashion dimension %1 is already assigned in fashion setup.', Comment = '%1 is the fashion dimension code.';
 
     begin
         // Check if the fashion dimension is not multiple assigned in the fashion setup
@@ -43,64 +43,63 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
         end;
         if BETFNFashionSetup.FDim2 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim2) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim2));
+                Error(LabelErr, BETFNFashionSetup.FDim2);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim2;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim3 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim3) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim3));
+                Error(LabelErr, BETFNFashionSetup.FDim3);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim3;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim4 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim4) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim4));
+                Error(LabelErr, BETFNFashionSetup.FDim4);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim4;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim5 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim5) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim5));
+                Error(LabelErr, BETFNFashionSetup.FDim5);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim5;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim6 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim6) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim6));
+                Error(LabelErr, BETFNFashionSetup.FDim6);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim6;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim7 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim7) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim7));
+                Error(LabelErr, BETFNFashionSetup.FDim7);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim7;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim8 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim8) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim8));
+                Error(LabelErr, BETFNFashionSetup.FDim8);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim8;
             TempBETFNFashionDimensions.Insert(true);
         end;
         if BETFNFashionSetup.FDim9 <> '' then begin
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim9) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim9));
+                Error(LabelErr, BETFNFashionSetup.FDim9);
             TempBETFNFashionDimensions.Code := BETFNFashionSetup.FDim9;
             TempBETFNFashionDimensions.Insert(true);
         end;
-        if BETFNFashionSetup.FDim10 <> '' then begin
+        if BETFNFashionSetup.FDim10 <> '' then
             if TempBETFNFashionDimensions.Get(BETFNFashionSetup.FDim10) then
-                error(StrSubstNo(LabelErr, BETFNFashionSetup.FDim10));
-        end;
+                Error(LabelErr, BETFNFashionSetup.FDim10);
     end;
 
-    procedure CheckFashionDimensionsDelete(BETFNFashionDimensions: record "BET FN Fashion Dimensions")
+    procedure CheckFashionDimensionsDelete(BETFNFashionDimensions: Record "BET FN Fashion Dimensions")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        LabelErr: Label 'Not allowed to delete fashion dimension %1 because of assigned in %2.';
+        LabelErr: Label 'Not allowed to delete fashion dimension %1 because of assigned in %2.', Comment = '%1 is the fashion dimension code. %2 is the fashion setup table.';
     begin
-        BETFNFashionSetup.get();
+        BETFNFashionSetup.Get();
         if (BETFNFashionSetup.FDim1 = BETFNFashionDimensions.Code) or
             (BETFNFashionSetup.FDim2 = BETFNFashionDimensions.Code) or
             (BETFNFashionSetup.FDim3 = BETFNFashionDimensions.Code) or
@@ -111,7 +110,7 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
             (BETFNFashionSetup.FDim8 = BETFNFashionDimensions.Code) or
             (BETFNFashionSetup.FDim9 = BETFNFashionDimensions.Code) or
             (BETFNFashionSetup.FDim10 = BETFNFashionDimensions.Code) then
-            error(StrSubstNo(LabelErr, BETFNFashionDimensions.Code, BETFNFashionSetup.TableCaption));
+            Error(LabelErr, BETFNFashionDimensions.Code, BETFNFashionSetup.TableCaption);
     end;
 
 
@@ -121,7 +120,7 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
         Item: Record Item;
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
         IsHandled: Boolean;
-        DefaultOrItemExistsErr: Label 'Change of assigend Fashion Dimension in Fashion Setup not allowed because of actuall using in items or assigned default dimensions.';
+        DefaultOrItemExistsErr: Label 'Change of assigend Fashion Dimension in Fashion Setup not allowed because of actuall using in Items or assigned default dimensions.';
         NotCheckForTestDBMsg: Label 'Non check the change of assigend Fashion Dimension in Fashion Setup because of test database.';
 
     begin
@@ -130,7 +129,7 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
             exit;
 
         if BETFNFashionSetup.IsTestDatabase(false) then begin
-            message(NotCheckForTestDBMsg);
+            Message(NotCheckForTestDBMsg);
             exit;
         end;
 
@@ -147,30 +146,30 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
 
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."Manage FN Dim on Item Category" then begin
-            item.reset;
+            Item.Reset();
             case FashionSetupFieldNo of
-                bETFNFashionSetup.FieldNo(FDim1):
-                    item.SetFilter("BET FN FDim1", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim2):
-                    item.SetFilter("BET FN FDim2", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim3):
-                    item.SetFilter("BET FN FDim3", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim4):
-                    item.SetFilter("BET FN FDim4", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim5):
-                    item.SetFilter("BET FN FDim5", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim6):
-                    item.SetFilter("BET FN FDim6", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim7):
-                    item.SetFilter("BET FN FDim7", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim8):
-                    item.SetFilter("BET FN FDim8", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim9):
-                    item.SetFilter("BET FN FDim9", '<>%1', '');
-                bETFNFashionSetup.FieldNo(FDim10):
-                    item.SetFilter("BET FN FDim10", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim1):
+                    Item.SetFilter("BET FN FDim1", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim2):
+                    Item.SetFilter("BET FN FDim2", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim3):
+                    Item.SetFilter("BET FN FDim3", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim4):
+                    Item.SetFilter("BET FN FDim4", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim5):
+                    Item.SetFilter("BET FN FDim5", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim6):
+                    Item.SetFilter("BET FN FDim6", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim7):
+                    Item.SetFilter("BET FN FDim7", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim8):
+                    Item.SetFilter("BET FN FDim8", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim9):
+                    Item.SetFilter("BET FN FDim9", '<>%1', '');
+                BETFNFashionSetup.FieldNo(FDim10):
+                    Item.SetFilter("BET FN FDim10", '<>%1', '');
             end;
-            if item.IsEmpty then
+            if Item.IsEmpty then
                 exit;
         end else begin
             BETFNFashionDefaultDim.Reset();
@@ -200,10 +199,10 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
 
     procedure BETFNFashionDefaultDimModifyDimensionValueCode(BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim"; DimensionValueCode: Code[20]; xDimensionValueCode: Code[20])
     var
-        item: Record Item;
+        Item: Record Item;
         FashionSetup: Record "BET FN Fashion Setup";
         ConfirmManagement: Codeunit "Confirm Management";
-        ChangeDimOnAllItemsLbl: Label 'Change fashion-dimension to %1 on all items of this item category?';
+        ChangeDimOnAllItemsLbl: Label 'Change fashion-dimension to %1 on all Items of this Item category?', Comment = '%1 is the fashion dimension code.';
         ErrorMsg: Label 'User Cancelled';
 
     begin
@@ -214,52 +213,50 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
         if (DimensionValueCode = xDimensionValueCode) or (DimensionValueCode = '') then
             exit;
 
-        item.reset;
-        item.SetCurrentKey("Item Category Code");
-        item.SetRange("Item Category Code", BETFNFashionDefaultDim."No.");
-        if item.IsEmpty then
+        Item.Reset();
+        Item.SetCurrentKey("Item Category Code");
+        Item.SetRange("Item Category Code", BETFNFashionDefaultDim."No.");
+        if Item.IsEmpty() then
             exit;
 
         if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(ChangeDimOnAllItemsLbl, DimensionValueCode), true) then
-            error(ErrorMsg);
-        FashionSetup.get;
+            Error(ErrorMsg);
+        FashionSetup.Get();
 
-        if item.FindSet(true) then
+        if Item.FindSet(true) then
             repeat
                 case BETFNFashionDefaultDim."Dimension Code" of
                     FashionSetup.FDim1:
-                        item.Validate("BET FN FDim1", DimensionValueCode);
+                        Item.Validate("BET FN FDim1", DimensionValueCode);
                     FashionSetup.FDim2:
-                        item.Validate("BET FN FDim2", DimensionValueCode);
+                        Item.Validate("BET FN FDim2", DimensionValueCode);
                     FashionSetup.FDim3:
-                        item.Validate("BET FN FDim3", DimensionValueCode);
+                        Item.Validate("BET FN FDim3", DimensionValueCode);
                     FashionSetup.FDim4:
-                        item.Validate("BET FN FDim4", DimensionValueCode);
+                        Item.Validate("BET FN FDim4", DimensionValueCode);
                     FashionSetup.FDim5:
-                        item.Validate("BET FN FDim5", DimensionValueCode);
+                        Item.Validate("BET FN FDim5", DimensionValueCode);
                     FashionSetup.FDim6:
-                        item.Validate("BET FN FDim6", DimensionValueCode);
+                        Item.Validate("BET FN FDim6", DimensionValueCode);
                     FashionSetup.FDim7:
-                        item.Validate("BET FN FDim7", DimensionValueCode);
+                        Item.Validate("BET FN FDim7", DimensionValueCode);
                     FashionSetup.FDim8:
-                        item.Validate("BET FN FDim8", DimensionValueCode);
+                        Item.Validate("BET FN FDim8", DimensionValueCode);
                     FashionSetup.FDim9:
-                        item.Validate("BET FN FDim9", DimensionValueCode);
+                        Item.Validate("BET FN FDim9", DimensionValueCode);
                     FashionSetup.FDim10:
-                        item.Validate("BET FN FDim10", DimensionValueCode);
+                        Item.Validate("BET FN FDim10", DimensionValueCode);
                 end;
-                item.Modify(true);
+                Item.Modify(true);
 
-            until item.next = 0;
+            until Item.Next() = 0;
     end;
-
-
 
     procedure BETFNFashionDefaultDimDelete(BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim"; DimensionValueCode: Code[20])
     var
         Item: Record Item;
         FashionSetup: Record "BET FN Fashion Setup";
-        LabelErr: Label 'There is at least one item which has the item category %1 with fashion-dimension %2 in use. Therefore, deleting or changing is not permitted.';
+        LabelErr: Label 'There is at least one Item which has the Item category %1 with fashion-dimension %2 in use. Therefore, deleting or changing is not permitted.', Comment = '%1 is the item category code. %2 is the fashion dimension code.';
     begin
         if BETFNFashionDefaultDim."Table ID" <> Database::"Item Category" then
             exit;
@@ -297,15 +294,15 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
         end;
         if Item.IsEmpty() then
             exit;
-        error(StrSubstNo(LabelErr, BETFNFashionDefaultDim."No."));
+        Error(LabelErr, Item."Item Category Code", BETFNFashionDefaultDim."No.");
     end;
 
     procedure CheckManageFashionDimensionsOnItemCategory(ManageDimensionsOnItemCategory: Boolean)
     var
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
         ConfirmManagement: Codeunit "Confirm Management";
-        ConfirmLabelMsg: Label 'Delete all existing allowed default dimensions assigned item categorys?';
-        LabelErr: Label 'Not allowed because of managed dimensions on item categorys.';
+        ConfirmLabelMsg: Label 'Delete all existing allowed default dimensions assigned Item categorys?';
+        LabelErr: Label 'Not allowed because of managed dimensions on Item categorys.';
         ShowError: Boolean;
     begin
         if not ManageDimensionsOnItemCategory then begin
@@ -351,7 +348,7 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
                         VisibleFashionDim[i] := true;
                     end else begin
                         EditableFashionDim[i] := false;
-                        visibleFashionDim[i] := false;
+                        VisibleFashionDim[i] := false;
                     end;
                 end else begin
                     EditableFashionDim[i] := true;
@@ -396,7 +393,6 @@ codeunit 5079484 "BET FN Fashion Dimension Mgt."
                     FNDimValueGlobal[10] = BETFNFashionDefaultDim."Dimension Code":
                         Item."BET FN FDim10" := BETFNFashionDefaultDim."Dimension Value Code";
                 end;
-
             until BETFNFashionDefaultDim.Next() = 0;
         end;
     end;

@@ -358,9 +358,9 @@ page 5138671 "BET FN Model Card"
                 group(Control1117300044)
                 {
 
-                    obsoletestate = Pending;
-                    obsoletereason = '#15365 Pending removal - group will be removed in future.';
-                    obsoletetag = '25.2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#15365 Pending removal - group will be removed in future.';
+                    ObsoleteTag = '25.2';
 
                     ShowCaption = false;
                     Visible = false;
