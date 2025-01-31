@@ -435,7 +435,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
         if not PickingCarriageHeader_PTT.Get(CurrContainerNo_P) then begin
             PickingCarriageHeader_PTT.Init();
+#pragma warning disable AA0139
             PickingCarriageHeader_PTT."No." := CurrContainerNo_P;
+#pragma warning restore AA0139
             PickingCarriageHeader_PTT.Insert();
             exit(true);
         end;

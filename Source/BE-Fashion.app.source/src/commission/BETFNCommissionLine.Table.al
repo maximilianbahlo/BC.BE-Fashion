@@ -13,7 +13,9 @@ table 5079325 "BET FN Commission Line"
 
     fields
     {
+#pragma warning disable LC0076
         field(1; "Commission Code"; Code[10])
+#pragma warning restore LC0076
         {
             Caption = 'Commission Code';
             NotBlank = true;

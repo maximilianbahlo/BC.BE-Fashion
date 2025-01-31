@@ -50,7 +50,9 @@ table 5079356 "BET FN Standard Unit Cost"
             NotBlank = true;
             ToolTip = 'Specifies the value of the Item No. field.';
         }
+#pragma warning disable LC0076
         field(5; "Colour Code"; Code[20])
+#pragma warning restore LC0076
         {
             Caption = 'Colour Code';
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))

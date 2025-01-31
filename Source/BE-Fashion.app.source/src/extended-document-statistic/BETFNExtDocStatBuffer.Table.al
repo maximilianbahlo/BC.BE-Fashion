@@ -294,7 +294,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
+#pragma warning disable AA0248
+#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
+#pragma warning restore AA0205
+#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -449,7 +453,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
+#pragma warning disable AA0248
+#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
+#pragma warning restore AA0205
+#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -604,7 +612,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
+#pragma warning disable AA0248
+#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
+#pragma warning restore AA0205
+#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -759,7 +771,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
+#pragma warning disable AA0248
+#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
+#pragma warning restore AA0205
+#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -914,7 +930,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
+#pragma warning disable AA0248
+#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
+#pragma warning restore AA0205
+#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -1069,7 +1089,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
+#pragma warning disable AA0248
+#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
+#pragma warning restore AA0205
+#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:

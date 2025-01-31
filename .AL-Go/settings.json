@@ -18,6 +18,7 @@
   "customCodeCops": [
     "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
+  "failOn": "warning",
   "rulesetFile": "Source\\BE-Fashion.app.source\\rulesets\\LinterCop.ruleset.json",
   "repoVersion": "latest",
   "artifact": "//*//latest"
