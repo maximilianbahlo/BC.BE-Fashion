@@ -29,7 +29,6 @@ codeunit 92026 "BET FN Freight Costs"
         ShippingAgentServices: Record "Shipping Agent Services";
         BETFNShippingCost: Record "BET FN Shipping Cost";
     begin
-        exit;
         // beterna SKe 01.09.2020
         // [FEATURE] [Sales] [freight-costs]
         // [SCENARIO] Create whse shipment with calculated freight costs from packages.
@@ -75,7 +74,6 @@ codeunit 92026 "BET FN Freight Costs"
         BETFNShippingCost: Record "BET FN Shipping Cost";
         ShipmentMethod: Record "Shipment Method";
     begin
-        exit;
         // beterna SKe 01.09.2020
         // [FEATURE] [Sales] [freight-costs]
         // [SCENARIO] Create a sales order with freight costs.
@@ -118,7 +116,6 @@ codeunit 92026 "BET FN Freight Costs"
         BETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst";
         ShipmentMethod: Record "Shipment Method";
     begin
-        exit;
         // beterna SKe 02.09.2020
         // [FEATURE] [Sales] [freight-costs]
         // [SCENARIO] Create whse shipment and add freight costs.

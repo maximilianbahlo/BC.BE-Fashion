@@ -365,7 +365,6 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Process IN DESADV fails because Warehouse Receipt already exists that has been posted
 

@@ -28,7 +28,6 @@ codeunit 92031 "BET FN Email"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        exit;
         // beterna SKe 14.09.2021
         // [FEATURE] [email]
         // [SCENARIO] Ship & invoice sales order. Add 'Type of Send Invoice' = email to customer. Check that email entry does exist.
@@ -64,7 +63,6 @@ codeunit 92031 "BET FN Email"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        exit;
         // beterna SKe 14.09.2021
         // [FEATURE] [email]
         // [SCENARIO] Ship & invoice sales order. Add 'Type of Send Invoice' = no email to customer. Check that email entry does not exist.
@@ -98,7 +96,6 @@ codeunit 92031 "BET FN Email"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        exit;
         // beterna SKe 14.09.2021
         // [FEATURE] [email]
         // [SCENARIO] Ship & invoice sales order. Do not add 'Type of Send Invoice' to customer. Check that email entry does not exist.

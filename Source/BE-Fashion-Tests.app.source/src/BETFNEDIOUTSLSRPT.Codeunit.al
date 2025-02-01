@@ -39,7 +39,6 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
-        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Check if EDI Export Entry exists after posting Sales Invoice
 
@@ -159,7 +158,6 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNExportScheduleMgt: Codeunit "BET FN Export Schedule Mgt";
     begin
-        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Check if EDI Export Handler exists after exporting EDI Export Entry
 
@@ -266,7 +264,6 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
-        exit;
         // [FEATURE] [edi]
         // [SCENARIO] Check if OUT SLSRPT exists after exporting EDI Export Handler
         Initialize();

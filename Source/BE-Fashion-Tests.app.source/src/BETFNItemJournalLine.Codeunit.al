@@ -167,7 +167,6 @@ codeunit 92030 "BET FN Item Journal Line"
         NullGuid: Guid;
         NextLineNo: Integer;
     begin
-        exit;
         // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.
@@ -318,7 +317,6 @@ codeunit 92030 "BET FN Item Journal Line"
         NullGuid: Guid;
         NextLineNo: Integer;
     begin
-        exit;
         // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.

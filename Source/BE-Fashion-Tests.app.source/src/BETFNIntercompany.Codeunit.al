@@ -303,7 +303,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         NoSeries: Codeunit "No. Series";
     begin
-        exit;
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Create Sales Order with Warehouse Shipment. Post Warehouse Shipment. Check, if Warehouse Receipt is created.
@@ -397,7 +396,6 @@ codeunit 92009 "BET FN Intercompany"
         NoOfICInboxTransactions: Integer;
         NoOfICOutboxTransactions: Integer;
     begin
-        exit;
         // beterna SKe 24.06.2019
         // [FEATURE] [Sales] [intercompany] [Invoice]
         // [SCENARIO] Create Sales Order with Warehouse Shipment. Post Warehouse Shipment. Create Sales Invoice and post it. Check, if Posted Purchase Invoice is correct.
@@ -811,7 +809,6 @@ codeunit 92009 "BET FN Intercompany"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        exit;
         // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] EK-Bestellung mit WE anlegen und WE buchen. Prüfen, ob Warenausgang erstellt wird
@@ -902,7 +899,6 @@ codeunit 92009 "BET FN Intercompany"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        exit;
         // beterna SKe 01.07.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] EK-Bestellung mit WE anlegen und WE buchen. Prüfen, ob Warenausgang erstellt wird

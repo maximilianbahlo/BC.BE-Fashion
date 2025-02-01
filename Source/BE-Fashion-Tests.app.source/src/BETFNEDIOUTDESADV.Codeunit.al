@@ -40,7 +40,6 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         PostedSaleShipmentNo: Code[20];
     begin
-        exit;
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Sales Shipment]
 
@@ -157,7 +156,6 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         PostedSaleShipmentNo: Code[20];
     begin
-        exit;
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Sales Shipment fails, Create OUT DESADV flag hasn't been activated on EDI Partner]
 
@@ -219,7 +217,6 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         PostedSaleShipmentNo: Code[20];
     begin
-        exit;
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Sales Shipment fails, GLNs are missing]
 
@@ -286,7 +283,6 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         PostedSaleShipmentNo: Code[20];
     begin
-        exit;
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Sales Shipment fails, wrong source type has been chosen in EDI Setup]
 
@@ -353,7 +349,6 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
     begin
-        exit;
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Posted Warehouse Shipment]
 
@@ -484,7 +479,6 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         ReturnShipmentLine: Record "Return Shipment Line";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
     begin
-        exit;
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Return Shipment]
 
