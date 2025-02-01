@@ -53,7 +53,9 @@ report 5079321 "BET FN Return Order Fashion"
                     column(CompanyInfoPhoneNo; CompanyInfo."Phone No.")
                     {
                     }
+#pragma warning disable AL0432
                     column(CompanyInfoHomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(CompanyInfoEmail; CompanyInfo."E-Mail")
@@ -1591,7 +1593,9 @@ report 5079321 "BET FN Return Order Fashion"
         RespCenter: Record "Responsibility Center";
         SalesPurchPerson: Record "Salesperson/Purchaser";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         Vendor_GT: Record Vendor;
         FormatAddr: Codeunit "Format Address";
         PurchPost: Codeunit "Purch.-Post";

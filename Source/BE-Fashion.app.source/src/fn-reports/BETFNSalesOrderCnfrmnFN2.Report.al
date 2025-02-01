@@ -2590,9 +2590,11 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
         SalesPurchPerson: Record "Salesperson/Purchaser";
         ShipmentMethod: Record "Shipment Method";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+#pragma warning disable AL0432
         TempPrepmtVATAmountLine: Record "VAT Amount Line" temporary;
         TempPrepmtVATAmountLineDeduct: Record "VAT Amount Line" temporary;
         TempVATAmountLine: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         ArchiveManagement: Codeunit ArchiveManagement;
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
@@ -2799,7 +2801,7 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesHeader."Salesperson Code", CurrSalesPersText);
-        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, MaxStrLen(SalesPersonText));
 
         GetSalesPersonData(SalesPurchPerson);
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesHeader."Payment Terms Code", SalesHeader."Language Code");

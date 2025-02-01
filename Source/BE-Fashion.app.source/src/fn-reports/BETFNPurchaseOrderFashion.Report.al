@@ -2178,9 +2178,11 @@ report 5079320 "BET FN Purchase Order Fashion"
         SalesPurchPerson: Record "Salesperson/Purchaser";
         ShipmentMethod: Record "Shipment Method";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+#pragma warning disable AL0432
         TempPrepmtVATAmountLine: Record "VAT Amount Line" temporary;
         TempPrePmtVATAmountLineDeduct: Record "VAT Amount Line" temporary;
         TempVATAmountLine: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         Vendor_GT: Record Vendor;
         ArchiveManagement: Codeunit ArchiveManagement;
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
@@ -2350,7 +2352,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     begin
         FashionLayoutMgt_GC.SetTotalLabels(PurchaseHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchaseHeader."Purchaser Code", CurrPurchPersText);
-        PurchaserText := CopyStr(CurrPurchPersText, 1, maxstrlen(PurchaserText));
+        PurchaserText := CopyStr(CurrPurchPersText, 1, MaxStrLen(PurchaserText));
 
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, PurchaseHeader."Language Code", PurchaseHeader."Buy-from Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 

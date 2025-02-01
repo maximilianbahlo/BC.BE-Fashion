@@ -82,7 +82,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     column(CustAddr6; CustAddr[6])
                     {
                     }
+#pragma warning disable AL0432
                     column(CompanyInfoHomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(CompanyInfoEMail; CompanyInfo."E-Mail")
@@ -2489,7 +2491,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
         ShipmentMethod: Record "Shipment Method";
         TariffNumber_GT: Record "Tariff Number";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         VATClause: Record "VAT Clause";
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
@@ -2878,7 +2882,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesInvoiceHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesInvoiceHeader."Salesperson Code", CurrSalesPersText);
-        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, MaxStrLen(SalesPersonText));
 
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesInvoiceHeader."Payment Terms Code", SalesInvoiceHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, SalesInvoiceHeader."Shipment Method Code", SalesInvoiceHeader."Language Code");
@@ -2991,7 +2995,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
         exit(PadStr('', 2, ' '));
     end;
 
+#pragma warning disable AL0432
     local procedure CalcVATAmountLines(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var VATAmountLine_PT: Record "VAT Amount Line")
+#pragma warning restore AL0432
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin

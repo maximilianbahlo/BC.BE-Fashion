@@ -77,7 +77,9 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     column(ShipToAddr6; ShipToAddr[6])
                     {
                     }
+#pragma warning disable AL0432
                     column(CompanyInfoHomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(CompanyInfoEmail; CompanyInfo."E-Mail")

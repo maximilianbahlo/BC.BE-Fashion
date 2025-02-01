@@ -80,7 +80,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     column(CompanyInfo1Picture; CompanyInfo1.Picture)
                     {
                     }
+#pragma warning disable AL0432
                     column(HomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(EMail; CompanyInfo."E-Mail")
@@ -1954,7 +1956,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
         SalesPurchPerson: Record "Salesperson/Purchaser";
         TempSalesShipmentBuffer: Record "Sales Shipment Buffer" temporary;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         VATClause: Record "VAT Clause";
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
@@ -2320,7 +2324,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesCrMemoHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesCrMemoHeader."Salesperson Code", CurrSalesPersText);
-        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, MaxStrLen(SalesPersonText));
 
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesCrMemoHeader."Language Code", SalesCrMemoHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
@@ -2364,7 +2368,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
         exit(SalesHeaderNoLbl);
     end;
 
+#pragma warning disable AL0432
     local procedure CalcTempVATAmountLines(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var TempVATAmountLine_PT: Record "VAT Amount Line")
+#pragma warning restore AL0432
     var
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
     begin

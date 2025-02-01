@@ -69,7 +69,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     column(VendAddr6; VendAddr[6])
                     {
                     }
+#pragma warning disable AL0432
                     column(CompanyInfoHomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(CompanyInfoEMail; CompanyInfo."E-Mail")
@@ -1779,7 +1781,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         RespCenter: Record "Responsibility Center";
         SalesPurchPerson: Record "Salesperson/Purchaser";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+#pragma warning disable AL0432
         TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         Vendor_GT: Record Vendor;
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
@@ -1921,7 +1925,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         LogInteraction := NewLogInteraction;
     end;
 
+#pragma warning disable AL0432
     local procedure CalcTempVATAmountLine_GTTs(PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; var TempVATAmountLine_GTT_PT: Record "VAT Amount Line")
+#pragma warning restore AL0432
     var
         PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
     begin
