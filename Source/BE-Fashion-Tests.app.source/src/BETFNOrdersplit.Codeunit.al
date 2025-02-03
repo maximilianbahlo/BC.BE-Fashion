@@ -303,7 +303,9 @@ codeunit 92043 "BET FN Order Split"
 
         // [GIVEN] Create item with 40 variants and add to purchase order
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 40);
+#pragma warning disable AL0603
         BETFNLibraryPurchase.CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
 
         // [GIVEN] Set quantity = 100 in all purchase lines.
         SetPurchLineQuantityToValue(PurchaseHeader, 100);

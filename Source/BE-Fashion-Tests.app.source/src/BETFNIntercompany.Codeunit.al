@@ -1218,7 +1218,9 @@ codeunit 92009 "BET FN Intercompany"
         // DocumentType:  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
         ICInboxTransaction.Reset();
         ICInboxTransaction.SetRange("IC Partner Code", ICPartnerCode);
-        if DocumentType < 7 then // Document Type > 7 sind in Document Type FN abgebildet
+#pragma warning disable AL0603
+        if DocumentType < 7 then
+#pragma warning restore AL0603 // Document Type > 7 sind in Document Type FN abgebildet
             ICInboxTransaction.SetRange("Document Type", DocumentType)
         else
             ICInboxTransaction.SetRange("Document Type", DocumentType);

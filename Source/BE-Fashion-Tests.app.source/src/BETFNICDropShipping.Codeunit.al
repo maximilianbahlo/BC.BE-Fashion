@@ -411,7 +411,9 @@ codeunit 92041 "BET FN IC Drop Shipping"
         SalesLine.Modify();
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+#pragma warning disable AL0603
         BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(10), LibraryRandom.RandInt(100));
+#pragma warning restore AL0603
     end;
 
     local procedure CancelSalesOrderLines(SalesHeader: Record "Sales Header")

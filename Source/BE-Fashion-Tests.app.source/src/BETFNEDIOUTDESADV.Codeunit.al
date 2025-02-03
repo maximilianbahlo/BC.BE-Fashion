@@ -409,8 +409,12 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] EDI Export Handler created from Posted Warehouse Shipment
         PostedWhseShipmentHeader.Reset();
+#pragma warning disable AA0210
         PostedWhseShipmentHeader.SetRange("BET FN Source Document", PostedWhseShipmentHeader."BET FN Source Document"::"Sales Order");
+#pragma warning restore AA0210
+#pragma warning disable AA0210
         PostedWhseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
+#pragma warning restore AA0210
         PostedWhseShipmentHeader.FindLast();
         BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
 

@@ -71,7 +71,9 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         SalesHeader.Modify();
         Customer.Get(SalesHeader."Sell-to Customer No.");
         BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, Customer."VAT Bus. Posting Group", Item."VAT Prod. Posting Group", 0, '');
+#pragma warning disable AL0603
         BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), Item."Unit Price");
+#pragma warning restore AL0603
 
         // [WHEN] Post sales invoice
         LibrarySales.PostSalesDocument(SalesHeader, true, true);
@@ -196,7 +198,9 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         SalesHeader.Modify();
         Customer.Get(SalesHeader."Sell-to Customer No.");
         BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, Customer."VAT Bus. Posting Group", Item."VAT Prod. Posting Group", 0, '');
+#pragma warning disable AL0603
         BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), Item."Unit Price");
+#pragma warning restore AL0603
 
         // [GIVEN] Posted sales invoice
         LibrarySales.PostSalesDocument(SalesHeader, true, true);
@@ -321,7 +325,9 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         SalesHeader.Modify();
         Customer.Get(SalesHeader."Sell-to Customer No.");
         BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, Customer."VAT Bus. Posting Group", Item."VAT Prod. Posting Group", 0, '');
+#pragma warning disable AL0603
         BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), Item."Unit Price");
+#pragma warning restore AL0603
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();

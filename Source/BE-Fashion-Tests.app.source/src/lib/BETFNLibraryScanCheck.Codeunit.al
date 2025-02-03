@@ -49,7 +49,9 @@ codeunit 92044 "BET FN Library Scan Check"
             repeat
                 // add stock
                 Clear(ItemJournalLine);
+#pragma warning disable AL0603
                 BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", TransferLine."Item No.", TransferLine.Quantity, 0.0, FromLocation.Code, TransferLine."Variant Code");
+#pragma warning restore AL0603
             until TransferLine.Next() = 0;
     end;
 

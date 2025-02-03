@@ -371,7 +371,9 @@ codeunit 92017 "BET FN Warehouse"
         // [THEN] Address has been updated on Warehouse Shipment.
         WarehouseShipmentHeader.Reset();
         WarehouseShipmentHeader.SetCurrentKey("BET FN Source Type", "BET FN Source Subtype", "BET FN Source No");
+#pragma warning disable AA0210
         WarehouseShipmentHeader.SetRange("BET FN Source Document", WarehouseShipmentHeader."BET FN Source Document"::"Sales Order");
+#pragma warning restore AA0210
         WarehouseShipmentHeader.SetRange("BET FN Source Type", Database::"Sales Line");
         WarehouseShipmentHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type".AsInteger());
         WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");

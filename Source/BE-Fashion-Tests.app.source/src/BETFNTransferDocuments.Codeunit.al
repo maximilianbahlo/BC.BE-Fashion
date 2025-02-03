@@ -881,7 +881,9 @@ codeunit 92011 "BET FN Transfer Documents"
         InTransitLocation.Modify();
 
         // [GIVEN] Add stock to transfer-from location
+#pragma warning disable AL0603
         BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", 10, 10, FromLocation.Code, ItemVariant.Code);
+#pragma warning restore AL0603
 
         // [GIVEN] Create sales prices within the customer price group for base unit of measure and the additional UoM with quantity = 3
         BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
@@ -991,7 +993,9 @@ codeunit 92011 "BET FN Transfer Documents"
         // first transfer line
         TransferShipmentLine.Reset();
         TransferShipmentLine.SetRange("Transfer Order No.", TransferLine."Document No.");
+#pragma warning disable AA0210
         TransferShipmentLine.SetRange("Trans. Order Line No.", TransferLine."Line No.");
+#pragma warning restore AA0210
         TransferShipmentLine.SetFilter(Quantity, '>%1', 0);
         TransferShipmentLine.FindFirst();
 

@@ -94,7 +94,9 @@ codeunit 92026 "BET FN Freight Costs"
 
         // [GIVEN] Add freight cost sales line with unit pice = 10.
         Clear(SalesLine);
+#pragma warning disable AL0603
         BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Resource, ShippingAgent."BET FN Resource No", '', 1, 10);
+#pragma warning restore AL0603
 
         // [WHEN] Post sales order with warehouse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);

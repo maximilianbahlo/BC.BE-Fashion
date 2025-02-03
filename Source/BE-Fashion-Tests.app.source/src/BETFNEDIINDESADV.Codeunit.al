@@ -5,7 +5,9 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
     var
         Assert: Codeunit Assert;
+#pragma warning disable AL0432
         BETFNLibRandom: Codeunit "BET FN Lib. Random";
+#pragma warning restore AL0432
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";

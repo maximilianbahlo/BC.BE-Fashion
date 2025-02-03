@@ -1549,7 +1549,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, '1001', '1999');
+#pragma warning disable AL0432
         BETFNFashionSetup.Redistribution := NoSeries.Code;
+#pragma warning restore AL0432
 
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'SCANNBELEG', 'Scanbeleg', true, false, 'SB000001', 'SB999991');
@@ -1721,7 +1723,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
         BETFNFashionSetup."Sales Preorder Order Type" := 'VORORDER';
         BETFNFashionSetup."Sales Reorder Order Type" := 'SOFORT';
+#pragma warning disable AL0432
         BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
+#pragma warning restore AL0432
         BETFNFashionSetup."Purch. Preorder Order Type" := 'PREORDER';
         BETFNFashionSetup."Purch. Reorder Order Type" := 'REORDER';
         BETFNFashionSetup.Modify();
@@ -1763,7 +1767,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
         CompanyInformation."VAT Representative" := '12345';
         // Communication
         CompanyInformation."E-Mail" := 'info@be-terna.com';
+#pragma warning disable AL0432
         CompanyInformation."Home Page" := 'www.be-terna.com';
+#pragma warning restore AL0432
         // Payments
         CompanyInformation."Bank Name" := 'Sparkasse';
         CompanyInformation."Bank Branch No." := '800800800';

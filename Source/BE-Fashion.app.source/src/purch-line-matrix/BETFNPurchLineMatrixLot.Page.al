@@ -65,7 +65,9 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     }
                 }
             }
+#pragma warning disable AL0269
             part(ColourBuffer_Ctrl; "BET FN Colour Entry Buffer")
+#pragma warning restore AL0269
             {
                 Caption = 'Farben';
                 ShowFilter = false;

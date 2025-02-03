@@ -183,7 +183,9 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportSchedule);
 
         // [THEN] EDI Export Handler and EDI Export Header have been created
+#pragma warning disable AA0210
         BETFNEDIExportHeader.SetRange("Document Type", BETFNEDIExportHeader."Document Type"::"OUT INVRPT");
+#pragma warning restore AA0210
         BETFNEDIExportHeader.SetRange("Vendor No.", Vendor."No.");
         Assert.RecordIsNotEmpty(BETFNEDIExportHeader);
         BETFNEDIExportHeader.FindLast();
@@ -315,13 +317,17 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportSchedule);
 
         // [THEN] EDI Export Handler, EDI Export Header and Handler have been created
+#pragma warning disable AA0210
         BETFNEDIExportHeader.SetRange("Document Type", BETFNEDIExportHeader."Document Type"::"OUT INVRPT");
+#pragma warning restore AA0210
         BETFNEDIExportHeader.SetRange("Vendor No.", Vendor."No.");
         Assert.RecordIsNotEmpty(BETFNEDIExportHeader);
         BETFNEDIExportHeader.FindLast();
 
         BETFNEDIExportHandler.Reset();
+#pragma warning disable AA0210
         BETFNEDIExportHandler.SetRange("EDI Document Type", BETFNEDIExportHandler."EDI Document Type"::"OUT INVRPT");
+#pragma warning restore AA0210
         BETFNEDIExportHandler.SetRange("Source Type", Database::"BET FN EDI Export Header");
         BETFNEDIExportHandler.SetRange("Source Subtype", 2);
         BETFNEDIExportHandler.SetRange("Source No.", BETFNEDIExportHeader."No.");
@@ -480,13 +486,17 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
 
         BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportSchedule);
 
+#pragma warning disable AA0210
         BETFNEDIExportHeader.SetRange("Document Type", BETFNEDIExportHeader."Document Type"::"OUT INVRPT");
+#pragma warning restore AA0210
         BETFNEDIExportHeader.SetRange("Vendor No.", Vendor."No.");
         Assert.RecordIsNotEmpty(BETFNEDIExportHeader);
         BETFNEDIExportHeader.FindLast();
 
         BETFNEDIExportHandler.Reset();
+#pragma warning disable AA0210
         BETFNEDIExportHandler.SetRange("EDI Document Type", BETFNEDIExportHandler."EDI Document Type"::"OUT INVRPT");
+#pragma warning restore AA0210
         BETFNEDIExportHandler.SetRange("Source Type", Database::"BET FN EDI Export Header");
         BETFNEDIExportHandler.SetRange("Source Subtype", 2);
         BETFNEDIExportHandler.SetRange("Source No.", BETFNEDIExportHeader."No.");

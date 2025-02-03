@@ -25,7 +25,9 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
+#pragma warning disable AL0432
         BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -556,7 +558,9 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
+#pragma warning disable AL0432
         BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -1110,7 +1114,9 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
+#pragma warning disable AL0432
         BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -1763,7 +1769,9 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
+#pragma warning disable AL0432
         BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -2353,7 +2361,9 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Item.Reset();
         Item.SetRange("Vendor Item No.", VendorItemNo);
         Item.SetRange("Vendor No.", Vendor."No.");
+#pragma warning disable AA0210
         Item.SetRange("BET FN Created From IN PRICAT", true);
+#pragma warning restore AA0210
         Item.FindLast();
 
         // [THEN] Purchase Price must exist in default price list
@@ -2497,7 +2507,9 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Item.Reset();
         Item.SetRange("Vendor Item No.", VendorItemNo);
         Item.SetRange("Vendor No.", Vendor."No.");
+#pragma warning disable AA0210
         Item.SetRange("BET FN Created From IN PRICAT", true);
+#pragma warning restore AA0210
         Item.FindLast();
 
         // [THEN] Purchase Price must exist in default price list

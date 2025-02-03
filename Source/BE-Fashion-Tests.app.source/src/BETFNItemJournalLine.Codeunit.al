@@ -272,7 +272,9 @@ codeunit 92030 "BET FN Item Journal Line"
         PriceListHeader.Modify();
 
         // [GIVEN] Create item journal line for given item and location. One item journal line each unit of measure (base and qty = 3)
+#pragma warning disable AL0603
         BETFNLibraryTransfer.CreateItemJrnl_FN(ItemJournalLine, ItemJournalLine."Entry Type"::Sale, Item."No.", 1);
+#pragma warning restore AL0603
         ItemJournalLine.Validate(ItemJournalLine."Location Code", Location.Code);
         ItemJournalLine.Validate(ItemJournalLine."Variant Code", ItemVariant.Code);
         ItemJournalLine.Validate(ItemJournalLine."Unit Cost", 10);
@@ -425,10 +427,14 @@ codeunit 92030 "BET FN Item Journal Line"
         PriceListHeader.Modify();
 
         // [GIVEN] Add stock to transfer-from location
+#pragma warning disable AL0603
         BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", 10, 10, Location.Code, ItemVariant.Code);
+#pragma warning restore AL0603
 
         // [GIVEN] Create item journal line for given item and location. One item journal line each unit of measure (base and qty = 3)
+#pragma warning disable AL0603
         BETFNLibraryTransfer.CreateItemJrnl_FN(ItemJournalLine, ItemJournalLine."Entry Type"::Transfer, Item."No.", 1);
+#pragma warning restore AL0603
         ItemJournalLine.Validate(ItemJournalLine."Location Code", Location.Code);
         ItemJournalLine.Validate(ItemJournalLine."New Location Code", ToLocation.Code);
         ItemJournalLine.Validate(ItemJournalLine."Variant Code", ItemVariant.Code);

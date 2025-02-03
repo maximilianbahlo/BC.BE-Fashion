@@ -45,7 +45,9 @@ codeunit 92006 "BET FN Library - Purchase"
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+#pragma warning disable AL0603
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandIntInRange(5, 100), 0);
+#pragma warning restore AL0603
         end;
     end;
 
@@ -76,7 +78,9 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+#pragma warning disable AL0603
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
             PurchaseLine.Validate("Return Reason Code", ReturnReason.Code);
             PurchaseLine.Modify();
         end;
@@ -94,7 +98,9 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <param name="UnitCost"></param>
     procedure CreatePurchaseLine_FN(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; Type: Option; No: Code[20]; VariantCode: Code[10]; Quantity: Decimal; UnitCost: Decimal)
     begin
+#pragma warning disable AL0603
         LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, Type, No, Quantity);
+#pragma warning restore AL0603
         PurchaseLine.Validate("Variant Code", VariantCode);
         PurchaseLine.Validate("Direct Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
         if UnitCost <> 0 then
@@ -153,7 +159,9 @@ codeunit 92006 "BET FN Library - Purchase"
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             BETFNLibraryInventory.CreateAdvTextMgtForItem(Item, BETFNAdvancedTextMgtHdr, BETFNAdvancedTextMgtLn);
             Quantity := 1;
+#pragma warning disable AL0603
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+#pragma warning restore AL0603
         end;
     end;
 
@@ -512,7 +520,9 @@ codeunit 92006 "BET FN Library - Purchase"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do
+#pragma warning disable AL0603
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
     end;
 
     /// <summary>
@@ -543,7 +553,9 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+#pragma warning disable AL0603
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
             PurchaseLine.Validate("Return Reason Code", ReturnReason.Code);
             PurchaseLine.Modify();
         end;

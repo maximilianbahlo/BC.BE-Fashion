@@ -181,7 +181,9 @@ codeunit 92007 "BET FN IC Transfer"
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             if PostTransfer_P then
+#pragma warning disable AL0603
                 BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);
+#pragma warning restore AL0603
             BETFNLibraryTransfer.CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", ItemVariant.Code, Quantity);
         end;
     end;
@@ -420,7 +422,9 @@ codeunit 92007 "BET FN IC Transfer"
     begin
         ICInboxTransaction.Reset();
         ICInboxTransaction.SetRange("IC Partner Code", ICPartnerCode);
+#pragma warning disable AL0603
         if DocumentType < 7 then
+#pragma warning restore AL0603
             ICInboxTransaction.SetRange("Document Type", DocumentType)
         else
             ICInboxTransaction.SetRange("Document Type", DocumentType);

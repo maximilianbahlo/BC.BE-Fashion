@@ -28,7 +28,9 @@ codeunit 92010 "BET FN Library - Transfer"
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             if PostTransfer_P then
+#pragma warning disable AL0603
                 CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);
+#pragma warning restore AL0603
             CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", ItemVariant.Code, Quantity);
         end;
     end;
@@ -51,7 +53,9 @@ codeunit 92010 "BET FN Library - Transfer"
             BETFNLibraryInventory.CreateItemWithVariantSingleIdent(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             if PostTransfer_P then
+#pragma warning disable AL0603
                 CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);
+#pragma warning restore AL0603
             CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", ItemVariant.Code, Quantity);
         end;
     end;
@@ -103,7 +107,8 @@ codeunit 92010 "BET FN Library - Transfer"
         LibraryInventory.CreateItemJournalLine(ItemJournalLine,
                                                   ItemJournalBatch."Journal Template Name",
                                                   ItemJournalBatch.Name,
-                                                  EntryType,
+#pragma warning disable AL0603
+EntryType,
                                                   ItemNo,
                                                   Qty_P);
 

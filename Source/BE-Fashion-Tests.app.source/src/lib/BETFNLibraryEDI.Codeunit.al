@@ -86,7 +86,9 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIColourConversion.Insert(true);
     end;
 
+#pragma warning disable AL0432
     procedure CreateEDIItemCatConv(var BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
+#pragma warning restore AL0432
     begin
         BETFNEDIItemCategoryConv.Init();
         BETFNEDIItemCategoryConv."Vendor No. internal" := VendorNo;

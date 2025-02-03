@@ -820,9 +820,13 @@ codeunit 92020 "BET FN Transfer Customer"
         // [GIVEN] Create warehouse shipment. Create and register pick. Post whse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+#pragma warning disable AL0603
         WarehouseShipmentHeader.Get(BETFNLibrarySales.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
+#pragma warning restore AL0603
         LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+#pragma warning disable AL0603
         BETFNLibraryWarehouse.RegisterWarehouseActivity(SalesHeader."No.", WarehouseActivityLine."Activity Type"::Pick);
+#pragma warning restore AL0603
 
         // [WHEN] Post warehouse shipment.
         FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -890,9 +894,13 @@ codeunit 92020 "BET FN Transfer Customer"
         // [GIVEN] Create warehouse shipment. Create and register pick. Post whse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+#pragma warning disable AL0603
         WarehouseShipmentHeader.Get(BETFNLibrarySales.FindWhseShipmentNo(WarehouseShipmentLine."Source Document"::"Sales Order", SalesHeader."No."));
+#pragma warning restore AL0603
         LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+#pragma warning disable AL0603
         BETFNLibraryWarehouse.RegisterWarehouseActivity(SalesHeader."No.", WarehouseActivityLine."Activity Type"::Pick);
+#pragma warning restore AL0603
 
         // [WHEN] Post warehouse shipment.
         WhseEntryCountBeforePosting := WarehouseEntry.Count;

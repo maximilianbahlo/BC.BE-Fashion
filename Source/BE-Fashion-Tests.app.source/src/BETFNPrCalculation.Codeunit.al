@@ -432,7 +432,9 @@ codeunit 92058 "BET FN Pr Calculation"
         PurchaseLine.FindSet();
         repeat
             PurchaseLine.UpdateDirectUnitCost(0);
+#pragma warning disable AA0214
             PurchaseLine.Modify(true);
+#pragma warning restore AA0214
         until PurchaseLine.Next() = 0;
 
         // [THEN] Purchase lines still have 10% line discount.
@@ -990,7 +992,9 @@ codeunit 92058 "BET FN Pr Calculation"
         SalesLine.FindSet();
         repeat
             SalesLine.UpdateUnitPrice(0);
+#pragma warning disable AA0214
             SalesLine.Modify(true);
+#pragma warning restore AA0214
         until SalesLine.Next() = 0;
 
         // [THEN] Sales lines still have 10% line discount.

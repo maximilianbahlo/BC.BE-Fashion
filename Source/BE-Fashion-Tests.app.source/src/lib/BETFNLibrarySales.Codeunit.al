@@ -68,7 +68,9 @@ codeunit 92000 "BET FN Library - Sales"
                 ItemJournalLine.Modify();
                 Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
             end;
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+#pragma warning restore AL0603
         end;
     end;
 
@@ -106,7 +108,9 @@ codeunit 92000 "BET FN Library - Sales"
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
             SalesLine.Validate("Return Reason Code", ReturnReason.Code);
             SalesLine.Modify();
         end;
@@ -141,7 +145,9 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLineOrder.SetRange("Document No.", SalesOrderHeader."No.");
         SalesLineOrder.FindSet();
         repeat
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, SalesLineOrder."No.", SalesLineOrder."Variant Code", SalesLineOrder.Quantity, 0);
+#pragma warning restore AL0603
             SalesLine.Validate("Return Reason Code", ReturnReason.Code);
             SalesLine.Modify();
         until SalesLineOrder.Next() = 0;
@@ -152,7 +158,9 @@ codeunit 92000 "BET FN Library - Sales"
     /// </summary>
     procedure CreateSalesLine_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Type: Option; No: Code[20]; VariantCode: Code[10]; Quantity: Decimal; UnitPrice: Decimal)
     begin
+#pragma warning disable AL0603
         LibrarySales.CreateSalesLineWithShipmentDate(SalesLine, SalesHeader, Type, No, SalesHeader."Shipment Date", Quantity);
+#pragma warning restore AL0603
         SalesLine.Validate("Variant Code", VariantCode);
         if UnitPrice <> 0 then
             SalesLine.Validate("Unit Price", UnitPrice);
@@ -214,7 +222,9 @@ codeunit 92000 "BET FN Library - Sales"
     begin
         BETFNTypeofSendDocument.Init();
         BETFNTypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeofSendDocument.FieldNo(Code), Database::"BET FN Type Of Send Document");
+#pragma warning disable AL0603
         BETFNTypeofSendDocument.Type := Type;
+#pragma warning restore AL0603
         BETFNTypeofSendDocument."In Package" := InPackage;
         BETFNTypeofSendDocument.Letter := Letter;
         BETFNTypeofSendDocument."E-Mail" := EMail;
@@ -232,7 +242,9 @@ codeunit 92000 "BET FN Library - Sales"
         BETFNCustomerBlockReason."Block Order" := BlockOrder;
         BETFNCustomerBlockReason."Block Allocation" := BlockAllocation_P;
         BETFNCustomerBlockReason."Block Shipment" := BlockShipment_P;
-        BETFNCustomerBlockReason."Customer Block" := CustomerBlock_P; // ,Ship,Invoice,All
+#pragma warning disable AL0603
+        BETFNCustomerBlockReason."Customer Block" := CustomerBlock_P;
+#pragma warning restore AL0603 // ,Ship,Invoice,All
         BETFNCustomerBlockReason.Insert();
     end;
 
@@ -292,7 +304,9 @@ codeunit 92000 "BET FN Library - Sales"
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             BETFNLibraryInventory.CreateAdvTextMgtForItem(Item, BETFNAdvancedTextMgtHdr, BETFNAdvancedTextMgtLn);
             Quantity := 1;
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+#pragma warning restore AL0603
         end;
     end;
 
@@ -377,7 +391,9 @@ codeunit 92000 "BET FN Library - Sales"
                 ItemJournalLine.Modify();
                 Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
             end;
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+#pragma warning restore AL0603
         end;
     end;
 
@@ -442,7 +458,9 @@ codeunit 92000 "BET FN Library - Sales"
             ItemJournalLine.Modify();
             Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
 
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+#pragma warning restore AL0603
             SalesLine.Validate("Return Reason Code", ReturnReason.Code);
             if UseBins_P then begin
                 LibraryWarehouse.CreateBin(Bin, SalesHeader."Location Code", LibraryUtility.GenerateGUID(), '', '');
@@ -515,7 +533,9 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine.FindSet();
         repeat
             SalesLine.InitQtyToShip();
+#pragma warning disable AA0214
             SalesLine.Modify();
+#pragma warning restore AA0214
         until SalesLine.Next() = 0;
     end;
 
@@ -529,7 +549,9 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine.FindSet();
         repeat
             SalesLine.InitQtyToReceive();
+#pragma warning disable AA0214
             SalesLine.Modify();
+#pragma warning restore AA0214
         until SalesLine.Next() = 0;
     end;
 
@@ -677,7 +699,9 @@ codeunit 92000 "BET FN Library - Sales"
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader_PT, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
             SalesLine.Validate("Return Reason Code", ReturnReason.Code);
             SalesLine.Modify();
         end;
@@ -714,7 +738,9 @@ codeunit 92000 "BET FN Library - Sales"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do
+#pragma warning disable AL0603
             CreateSalesLine_FN(SalesLine, SalesHeader_PT, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+#pragma warning restore AL0603
     end;
 
     procedure FindWhseShipmentNo(SourceDocument: Option; SourceNo: Code[20]): Code[20]

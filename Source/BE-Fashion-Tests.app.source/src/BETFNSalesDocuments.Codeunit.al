@@ -2016,7 +2016,9 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.FindSet();
         repeat
             SalesLine.UpdateUnitPrice(0);
+#pragma warning disable AA0214
             SalesLine.Modify(true);
+#pragma warning restore AA0214
         until SalesLine.Next() = 0;
 
         // [THEN] Sales lines still have 10% line discount.
@@ -2264,7 +2266,9 @@ codeunit 92003 "BET FN Sales Documents"
         PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments Frm", WarehouseShipmentHeader."BET FN Advance Prepayments Frm");
         PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments At", WarehouseShipmentHeader."BET FN Advance Prepayments At");
 
+#pragma warning disable AL0432
         PostedWhseShipmentHeader.TestField("BET FN Last Tracking ID", WarehouseShipmentHeader."BET FN Last Tracking ID");
+#pragma warning restore AL0432
 
         // PostedWhseShipmentHeader.TestField("Picking Type", WarehouseShipmentHeader."Picking Type");
     end;
