@@ -959,6 +959,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ImportFileTxt: Label 'Import File.';
         StringRead_L: Text;
         StringReadSmall: Text;
+        IsHandled: Boolean;
     begin
         if not CheckIfAlreadyImported(FileName_P) then
             exit;
@@ -1002,23 +1003,25 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             InStream_L.ReadText(StringRead_L);
 
             if StringRead_L <> '' then begin
-                StringReadSmall := CopyStr(StringRead_L, 1, 1024);
-                LocationCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordingHeader_LT."Location Code"));
-                EAN_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN EAN Code"));
-                QtyCount_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Quantity Phys Invt File"));
-                PhysInventoryDate_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
-                PhysInventoryTime_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
-                RespEmployee_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."Person Recorded"));
-                ShelfBinCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Inventory Zone"));
+                OnBeforeGetImportValues(PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT, PhysInvtRecordLine, StringRead_L, ConstSeparator_L, HeaderCreated_L, FileName_P, NextLineNo_L, IsHandled);
+                if not IsHandled then begin
+                    StringReadSmall := CopyStr(StringRead_L, 1, 1024);
+                    LocationCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordingHeader_LT."Location Code"));
+                    EAN_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN EAN Code"));
+                    QtyCount_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Quantity Phys Invt File"));
+                    PhysInventoryDate_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                    PhysInventoryTime_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                    RespEmployee_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."Person Recorded"));
+                    ShelfBinCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Inventory Zone"));
 
-                if not HeaderCreated_L then begin
-                    Date_L := 0D;
-                    CreateNewPhysInvRecording(FileName_P, PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT, Date_L, ShelfBinCode_L, LocationCode_L);
-                    HeaderCreated_L := true;
+                    if not HeaderCreated_L then begin
+                        Date_L := 0D;
+                        CreateNewPhysInvRecording(FileName_P, PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT, Date_L, ShelfBinCode_L, LocationCode_L);
+                        HeaderCreated_L := true;
+                    end;
+
+                    CreateNewPhysInvRecordLineEAN(EAN_L, QtyCount_L, ShelfBinCode_L, LocationCode_L, RespEmployee_L, PhysInvtRecordingHeader_LT, NextLineNo_L);
                 end;
-
-                CreateNewPhysInvRecordLineEAN(EAN_L, QtyCount_L, ShelfBinCode_L, LocationCode_L, RespEmployee_L, PhysInvtRecordingHeader_LT, NextLineNo_L);
-
             end;
         end;
 
@@ -1146,25 +1149,28 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         EAN_LT: Record "BET FN EAN";
         Location_LT: Record Location;
         DecimalBuffer_L: Decimal;
+        IsHandled: Boolean;
     begin
         PhysInvtRecordingLine_PT."BET FN Has Error" := false;
         PhysInvtRecordingLine_PT."BET FN Error Text" := '';
 
-        //1. Überprüfung Location Code
-        if not Location_LT.Get(PhysInvtRecordingLine_PT."BET FN Loc Code Phys Invt File") then begin
-            PhysInvtRecordingLine_PT."BET FN Has Error" := true;
-            PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("Location Code"), 1, 250));
-            PhysInvtRecordingLine_PT.Modify();
-            exit(false);
-        end else begin
-            PhysInvtRecordingLine_PT."Location Code" := PhysInvtRecordingLine_PT."BET FN Loc Code Phys Invt File";
-            if PhysInvtRecordingLine_PT."Location Code" <> PhysInvtRecordingHeader_PT."Location Code" then begin
+        OnBeforeCheckLocationCode(PhysInvtRecordingHeader_PT, PhysInvtRecordingLine_PT, IsHandled);
+        if not IsHandled then
+            //1. Überprüfung Location Code
+            if not Location_LT.Get(PhysInvtRecordingLine_PT."BET FN Loc Code Phys Invt File") then begin
                 PhysInvtRecordingLine_PT."BET FN Has Error" := true;
-                PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", StrSubstNo(DifferenceDocumentLineAndDocumentNoErr, PhysInvtRecordingLine_PT.FieldCaption("Location Code")));
+                PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("Location Code"), 1, 250));
                 PhysInvtRecordingLine_PT.Modify();
                 exit(false);
+            end else begin
+                PhysInvtRecordingLine_PT."Location Code" := PhysInvtRecordingLine_PT."BET FN Loc Code Phys Invt File";
+                if PhysInvtRecordingLine_PT."Location Code" <> PhysInvtRecordingHeader_PT."Location Code" then begin
+                    PhysInvtRecordingLine_PT."BET FN Has Error" := true;
+                    PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", StrSubstNo(DifferenceDocumentLineAndDocumentNoErr, PhysInvtRecordingLine_PT.FieldCaption("Location Code")));
+                    PhysInvtRecordingLine_PT.Modify();
+                    exit(false);
+                end;
             end;
-        end;
 
         //2. EAN prüfen
         if not EAN_LT.Get(PhysInvtRecordingLine_PT."BET FN EAN Code Phys Invt File") then begin
@@ -1441,6 +1447,16 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             then
                 Error(CreatedFromPhysInvMgtErr);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; HeaderCreated: Boolean; FileName: Text; NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckLocationCode(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 

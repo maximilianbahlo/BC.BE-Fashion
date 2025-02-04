@@ -252,11 +252,15 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
         LocationNotAllowedErr: Label 'Mix of Shadow and Normal Locations is not allowed in %1 %2.', Comment = 'DEU=Mischung aus Schattenlager und normales Lager nicht erlaubt in %1 %2.;ENU=Mix of Shadow and Normal Locations not allowed in %1 %2.';
         ValueNotAllowedErr: Label 'The value of field "%1" of record "%2" is "%3" but should be "%4".', Comment = '%1 = FieldCaption; %2 = RecordId; %3 = FieldValue; %4 = FieldValue';
+        IsHandled: Boolean;
     begin
         BETFNLogisticCorrectionHdr.Get(BETFNLogisticCorrectionLn."Document No.");
         if BETFNShadowStockMgt.IsShadowLocation(BETFNLogisticCorrectionLn."Location Code") <> BETFNShadowStockMgt.IsShadowLocation(BETFNLogisticCorrectionHdr."Location Code") then
             Error(LocationNotAllowedErr, BETFNLogisticCorrectionHdr.TableCaption(), BETFNLogisticCorrectionLn."Document No.");
 
+        OnBeforeCheckNewValueInLines(BETFNLogisticCorrectionLn, xBETFNLogisticCorrectionLn, FieldNo, IsHandled);
+        if IsHandled then
+            exit;
         case FieldNo of
             BETFNLogisticCorrectionLn.FieldNo("Location Code"):
                 if BETFNLogisticCorrectionLn."Location Code" <> BETFNLogisticCorrectionHdr."Location Code" then
@@ -334,6 +338,11 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOpenInventoryPerLocationQuery(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var LogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; Confirm: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckNewValueInLines(var BETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln"; xBETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln"; FieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
     #endregion
