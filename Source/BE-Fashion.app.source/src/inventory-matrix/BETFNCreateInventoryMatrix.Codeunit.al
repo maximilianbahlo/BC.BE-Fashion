@@ -312,7 +312,10 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             until SizeRunsAssigned_LT.Next() = 0;
 #pragma warning restore AL0432
                     end else begin
-                        AnalyseAndSortItemVariants(Item_LT."No.", TempBETFNItemVariantStructureSizeRun);
+                        AnalyseAndSortItemVariants(Item_LT."No.",
+                                                    InventoryMatrixFilter_PT.GetFilter("Size Run Filter"),
+                                                    InventoryMatrixFilter_PT.GetFilter("Colour Filter"),
+                                                    TempBETFNItemVariantStructureSizeRun);
 
                         TempBETFNItemVariantStructureColour.Copy(TempBETFNItemVariantStructureSizeRun, true);
 
@@ -2675,7 +2678,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
-    local procedure AnalyseAndSortItemVariants(ItemNo: Code[20]; var TempBETFNItemVariantStructure: Record "BET FN Item Variant Structure" temporary)
+    local procedure AnalyseAndSortItemVariants(ItemNo: Code[20]; SizeRunFilter: Text; ColourFilter: Text; var TempBETFNItemVariantStructure: Record "BET FN Item Variant Structure" temporary)
     var
         ItemVariant: Record "Item Variant";
         TempBETFNItemVariantStructure2: Record "BET FN Item Variant Structure" temporary;
@@ -2689,6 +2692,10 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
         ItemVariant.SetRange("Item No.", ItemNo);
+        if SizeRunFilter <> '' then
+            ItemVariant.SetFilter("BET FN Size Run", SizeRunFilter);
+        if ColourFilter <> '' then
+            ItemVariant.SetFilter("BET FN Colour", ColourFilter);
         ItemVariant.SetLoadFields("Item No.", Code, "BET FN Colour", "BET FN Size Run", "BET FN Size");
 
         if not ItemVariant.FindSet(false) then
