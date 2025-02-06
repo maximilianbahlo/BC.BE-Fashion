@@ -768,7 +768,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         ItemVariant_LT: Record "Item Variant";
         Vendor_LT: Record Vendor;
         CreateVariantsAndMore_LC: Codeunit "BET FN Create Vrnts And More";
+        IsHandled: Boolean;
     begin
+        OnBeforeVerifyFashionAttributes_FN(PurchaseLine, PurchHeader, CalledByFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
         Vendor_LT.Get(PurchaseLine."Buy-from Vendor No.");
 
         if PurchaseLine.Type <> PurchaseLine.Type::Item then
@@ -1596,6 +1601,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckLotCode_FN(PurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeVerifyFashionAttributes_FN(var PurchaseLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
