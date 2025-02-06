@@ -59,7 +59,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(9; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 19.04.16 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -69,7 +68,6 @@ table 5407691 "BET FN Receipt Difference Buf"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 19.04.16 Name und Caption geändert, Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';

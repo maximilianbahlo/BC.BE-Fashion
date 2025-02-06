@@ -22,7 +22,6 @@ table 5079227 "BET FN Brands Assigned"
         field(2; "Brand Code"; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand Code.';
@@ -40,7 +39,6 @@ table 5079227 "BET FN Brands Assigned"
 
             CalcFormula = lookup("BET FN Brand".Description where(Code = field("Brand Code")));
             Caption = 'Brand Name';
-            Description = 'USC 23.10.13';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Brand Name.';

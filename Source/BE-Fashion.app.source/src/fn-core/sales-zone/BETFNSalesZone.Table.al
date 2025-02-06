@@ -15,7 +15,6 @@ table 5079388 "BET FN Sales Zone"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }
@@ -34,7 +33,6 @@ table 5079388 "BET FN Sales Zone"
         field(5; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand.';
         }

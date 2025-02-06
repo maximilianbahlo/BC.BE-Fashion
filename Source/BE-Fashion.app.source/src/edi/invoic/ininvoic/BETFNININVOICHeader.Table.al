@@ -26,7 +26,6 @@ table 5079475 "BET FN IN INVOIC Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -42,7 +41,6 @@ table 5079475 "BET FN IN INVOIC Header"
                                                                                        "Source No." = field("No."),
                                                                                        "Source Line No." = const(0)));
             Caption = 'Error Text';
-            Description = '80 -> 250';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -191,13 +189,11 @@ table 5079475 "BET FN IN INVOIC Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEINV';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'INVOIC';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
@@ -213,7 +209,6 @@ table 5079475 "BET FN IN INVOIC Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#INVKOP';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "INVOIC Document Type"; Text[3])
@@ -449,7 +444,6 @@ table 5079475 "BET FN IN INVOIC Header"
         field(3001; "Record Key 3"; Text[6])
         {
             Caption = 'Record Key 3';
-            Description = '#INVSUM';
             ToolTip = 'Specifies the Record Key 3.';
         }
         field(3002; "Line Amount Sum"; Text[20])

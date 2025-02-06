@@ -63,7 +63,6 @@ table 5079201 "BET FN Identification Card"
         field(9; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -127,7 +126,6 @@ table 5079201 "BET FN Identification Card"
         field(18; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
@@ -136,7 +134,6 @@ table 5079201 "BET FN Identification Card"
         field(19; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
             ToolTip = 'Specifies the Vendor Item No.';
         }
         field(20; "Main Ident No."; Code[20])
@@ -297,7 +294,6 @@ table 5079201 "BET FN Identification Card"
         field(54; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
@@ -305,7 +301,6 @@ table 5079201 "BET FN Identification Card"
         field(55; "Inventory Posting Group"; Code[20])
         {
             Caption = 'Inventory Posting Group';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Inventory Posting Group";
         }
         field(56; "Label Type"; Code[10])
@@ -338,7 +333,6 @@ table 5079201 "BET FN Identification Card"
         field(60; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             Editable = false;
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand.';

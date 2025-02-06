@@ -13,7 +13,6 @@ table 5138703 "BET FN Material Description"
         field(1; "Source Code"; Code[30])
         {
             Caption = 'Source Code';
-            Description = 'BEDAV THK 10.05.16 Schreibfehler in Caption korrigiert';
             TableRelation = if (Type = const(Material)) "BET FN Material"
             else
             if (Type = const(Accessoire)) "BET FN Accessory";

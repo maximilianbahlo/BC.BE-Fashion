@@ -30,7 +30,6 @@ table 5079470 "BET FN IN ORDRSP Line"
                                                                                        "Source No." = field("Document No."),
                                                                                        "Source Line No." = field("Line No.")));
             Caption = 'Error Text';
-            Description = '80 -> 250 BEDAV CZ 12.02.16 FlowField';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -69,7 +68,6 @@ table 5079470 "BET FN IN ORDRSP Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#ORDRSP';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Order Response No."; Text[35])
@@ -260,49 +258,41 @@ table 5079470 "BET FN IN ORDRSP Line"
         field(5407700; "Manual Archived"; Boolean)
         {
             Caption = 'Manual Archived';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407701; "Item No. (internal)"; Code[20])
         {
             Caption = 'Item No. (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. (internal).';
         }
         field(5407702; "Variant Code (internal)"; Code[10])
         {
             Caption = 'Variant Code (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
         field(5407703; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407704; "Suggested Retail Price (int.)"; Decimal)
         {
             Caption = 'Suggested Retail Price (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Suggested Retail Price (internal).';
         }
         field(5407705; "Purchase Order No."; Code[20])
         {
             Caption = 'Purchase Order No.';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Purchase Order No.';
         }
         field(5407706; "Purchase Order Line No."; Integer)
         {
             Caption = 'Purchase Order Line No.';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Purchase Order Line No.';
         }
         field(5407707; "Customer Order No. (int.)"; Code[35])
         {
             Caption = 'Customer Order No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Customer Order No. (internal).';
         }
         field(5407708; "Location Name (int.)"; Text[100])
@@ -310,7 +300,6 @@ table 5079470 "BET FN IN ORDRSP Line"
 
             CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Location Name (internal).';
@@ -318,25 +307,21 @@ table 5079470 "BET FN IN ORDRSP Line"
         field(5407709; "Net Price (LCY) (internal)"; Decimal)
         {
             Caption = 'Net Price (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Net Price (LCY) (internal).';
         }
         field(5407710; "Gr. Sales Price (internal)"; Decimal)
         {
             Caption = 'Gr. Sales Price (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Gr. Sales Price (internal).';
         }
         field(5407711; "Origin EAN"; Text[13])
         {
             Caption = 'Origin EAN';
-            Description = 'BEDAV CZ 02.05.16';
             ToolTip = 'Specifies the Origin EAN.';
         }
         field(5407712; "Ignore Line"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'BEDAV CZ 02.05.16';
             ToolTip = 'Specifies if line is ignored.';
         }
     }

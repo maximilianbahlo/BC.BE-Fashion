@@ -27,7 +27,6 @@ table 5079483 "BET FN IN DESADV Header Arch"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -44,7 +43,6 @@ table 5079483 "BET FN IN DESADV Header Arch"
                                                                                            "Source Line No." = const(0),
                                                                                            "Version No." = field("Version No.")));
             Caption = 'Error Text';
-            Description = '80 -> 250 BEDAV OL CZ 08.09.14 FlowField, beterna BL 16.03.2017';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -121,13 +119,11 @@ table 5079483 "BET FN IN DESADV Header Arch"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEDES';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'DESADV';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
@@ -153,7 +149,6 @@ table 5079483 "BET FN IN DESADV Header Arch"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ToolTip = 'Specifies the archiving user.';
         }
         field(10004; "Version No."; Integer)
@@ -164,13 +159,11 @@ table 5079483 "BET FN IN DESADV Header Arch"
         field(5407700; "Manual Archived"; Boolean)
         {
             Caption = 'Manual Archived';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies if the document was manually archived.';
         }
         field(5407701; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
@@ -179,7 +172,6 @@ table 5079483 "BET FN IN DESADV Header Arch"
 
             CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the EDI Partner Description.';
@@ -189,7 +181,6 @@ table 5079483 "BET FN IN DESADV Header Arch"
 
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Receiver")));
             Caption = 'Receiver Name';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Receiver Name.';
@@ -200,7 +191,6 @@ table 5079483 "BET FN IN DESADV Header Arch"
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Sender"),
                                                                          "Source Type" = const(Vendor)));
             Caption = 'GLN Participant Name';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the GLN Participant Name.';

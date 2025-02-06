@@ -56,7 +56,6 @@ table 5232582 "BET FN PDM Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
                                                               Finished = const(false)));
             Caption = 'Not Relased QC Documents';
-            Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
@@ -66,7 +65,6 @@ table 5232582 "BET FN PDM Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
                                                               Finished = const(false)));
             Caption = 'Not Finished QC Documents';
-            Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
@@ -76,7 +74,6 @@ table 5232582 "BET FN PDM Cue"
             CalcFormula = count(Item where("BET FN Ingredient" = const(false),
                                             "BET FN Item Type" = const(Production)));
             Caption = 'Models - All';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Models -All field.';
@@ -85,7 +82,6 @@ table 5232582 "BET FN PDM Cue"
         {
             CalcFormula = count(Item where("BET FN Ingredient" = const(true)));
             Caption = 'Ingredients - All';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Ingredients - All field.';
@@ -94,7 +90,6 @@ table 5232582 "BET FN PDM Cue"
         {
             CalcFormula = count("Production BOM Header");
             Caption = 'Production BOM - All';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Production BOM - All field.';
@@ -103,7 +98,6 @@ table 5232582 "BET FN PDM Cue"
         {
             CalcFormula = count("BET FN Calculation Header");
             Caption = 'Calculations - All';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Calculations - All field.';
@@ -112,7 +106,6 @@ table 5232582 "BET FN PDM Cue"
         {
             CalcFormula = count("Purchase Header" where("BET FN Order Type Variable" = const('SAMPLE')));
             Caption = 'Sample Orders';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Sample Orders field.';
@@ -121,7 +114,6 @@ table 5232582 "BET FN PDM Cue"
         {
             CalcFormula = count("BET FN Quality Check Header");
             Caption = 'QC Documents - All';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the QC Documents - All field.';
@@ -132,7 +124,6 @@ table 5232582 "BET FN PDM Cue"
                                                               Status = const(Open),
                                                               Responsibility = field("Salesperson Filter")));
             Caption = 'Model Procedure Tasks - Open';
-            Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Model Procedure Tasks - Open field.';

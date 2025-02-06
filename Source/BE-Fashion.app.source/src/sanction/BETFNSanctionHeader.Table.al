@@ -85,7 +85,6 @@ table 5407665 "BET FN Sanction Header"
         field(8; "Sanction Template No."; Code[20])
         {
             Caption = 'Sanct. Template No.';
-            Description = 'beterna USC 06.04.18 Code10 => Code20';
             TableRelation = "BET FN Sanction Template Hdr";
 
             // trigger OnValidate()
@@ -160,7 +159,6 @@ table 5407665 "BET FN Sanction Header"
         field(17; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser" where("BET FN Purchaser Yes No" = const(true));
         }
     }

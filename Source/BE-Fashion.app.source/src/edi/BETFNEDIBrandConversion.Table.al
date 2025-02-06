@@ -25,7 +25,6 @@ table 5079449 "BET FN EDI Brand Conversion"
         field(12; "Brand (internal)"; Code[10])
         {
             Caption = 'Brand (internal)';
-            Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No. internal"));
             ToolTip = 'Specifies the Brand (internal).';
         }
@@ -45,7 +44,6 @@ table 5079449 "BET FN EDI Brand Conversion"
         field(5407700; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'FN EDI';
             TableRelation = "BET FN EDI Partner";
         }
     }

@@ -25,7 +25,6 @@ table 5079256 "BET FN Posted Price Mgt Header"
         field(4; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -113,7 +112,6 @@ table 5079256 "BET FN Posted Price Mgt Header"
         {
 
             Caption = 'From In-Season Controlling';
-            Description = 'beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung';
         }
         field(22; "Price Correction"; Boolean)
         {

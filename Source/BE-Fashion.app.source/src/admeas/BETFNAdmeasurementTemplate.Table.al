@@ -22,7 +22,6 @@ table 5138697 "BET FN Admeasurement Template"
         field(2; Description; Text[50])
         {
             Caption = 'Description';
-            Description = 'beterna FD 21.06.17 Length 30 -> 50';
             ToolTip = 'Specifies the Description.';
         }
         field(3; "Gradin Size Run"; Code[10])
@@ -56,7 +55,6 @@ table 5138697 "BET FN Admeasurement Template"
         field(6; Picture; Blob)
         {
             Caption = 'Picture';
-            Description = 'BEDAV USC 30.08.13';
             Subtype = Bitmap;
         }
     }

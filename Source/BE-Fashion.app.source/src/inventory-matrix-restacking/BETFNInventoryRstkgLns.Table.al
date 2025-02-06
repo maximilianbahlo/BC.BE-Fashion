@@ -44,21 +44,18 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         field(10; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            Description = 'AC FLB 210207';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Variant Code.';
         }
         field(11; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'AC FLB 220207, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
         field(12; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            Description = 'AC FLB 220207';
             Editable = false;
             TableRelation = Vendor;
             ToolTip = 'Specifies the Vendor No.';
@@ -66,33 +63,28 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         field(13; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'AC FLB 220207';
             ToolTip = 'Specifies the Vendor Item No.';
         }
         field(14; "Vendor Item Form"; Code[20])
         {
             Caption = 'Vendor Item Form';
-            Description = 'AC FLB 220207';
             ToolTip = 'Specifies the Vendor Item Form.';
         }
         field(15; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'AC FLB 220207';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
         field(16; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            Description = 'AC FLB 220207';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Size Run.';
         }
         field(17; Size; Code[10])
         {
             Caption = 'Size Code';
-            Description = 'AC FLB 220207';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
             ToolTip = 'Specifies the Size.';
         }
@@ -102,7 +94,6 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Colour Code" = field(Colour),
                                                                                 "Item No." = field("Item No.")));
             Caption = 'Colour Description';
-            Description = 'AC FLB 220207';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -111,7 +102,6 @@ table 5407803 "BET FN Inventory Rstkg Lns"
 
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = 'AC FLB 220207';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -120,14 +110,12 @@ table 5407803 "BET FN Inventory Rstkg Lns"
 
             CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
-            Description = 'AC FLB 220207';
             Editable = false;
             FieldClass = FlowField;
         }
         field(21; "User ID"; Code[50])
         {
             Caption = 'User ID';
-            Description = 'AC FLB 270207, beterna CLI 05.10.18';
             NotBlank = true;
             TableRelation = User."User Name";
             //This property is currently not supported
@@ -137,24 +125,20 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         field(22; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
-            Description = 'AC FLB 270207';
             ToolTip = 'Specifies the Creation Date.';
         }
         field(23; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
-            Description = 'AC FLB 270207';
             ToolTip = 'Specifies the Creation Time.';
         }
         field(24; "First Printing Date"; Date)
         {
             Caption = 'First Printing Date';
-            Description = 'AC FLB 010307';
         }
         field(25; "Ident No."; Code[50])
         {
             Caption = 'Ident No.';
-            Description = 'BEDAV LOS 090717';
             TableRelation = "BET FN Identification Card";
         }
     }

@@ -37,7 +37,6 @@ table 5407651 "BET FN Purchase Order Split Ln"
         field(5; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }

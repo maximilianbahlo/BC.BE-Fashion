@@ -27,7 +27,6 @@ table 5079409 "BET FN Location Assigned"
 
             CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
-            Description = 'BEDAV USC 14.07.14';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the location name.';

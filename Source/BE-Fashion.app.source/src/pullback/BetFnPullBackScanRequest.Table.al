@@ -141,7 +141,6 @@ table 5594104 "BET FN Pull Back Scan Request"
             BlankZero = true;
             Caption = 'Quantity Calculated';
             DecimalPlaces = 0 : 2;
-            Description = 'tmp';
             ToolTip = 'Specifies the Quantity Calculated.';
         }
         field(101; "Quantity Picked"; Decimal)
@@ -149,7 +148,6 @@ table 5594104 "BET FN Pull Back Scan Request"
             BlankZero = true;
             Caption = 'Quantity Picked';
             DecimalPlaces = 0 : 2;
-            Description = 'tmp';
             ToolTip = 'Specifies the Quantity Picked.';
         }
         field(102; "Inventory Quantity"; Decimal)
@@ -157,7 +155,6 @@ table 5594104 "BET FN Pull Back Scan Request"
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DecimalPlaces = 0 : 2;
-            Description = 'tmp';
             ToolTip = 'Specifies the Inventory Quantity.';
         }
         field(3; "Shipped Quantity"; Decimal)

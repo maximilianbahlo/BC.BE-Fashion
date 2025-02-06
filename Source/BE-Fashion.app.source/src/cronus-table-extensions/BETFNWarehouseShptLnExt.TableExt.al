@@ -327,7 +327,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Qty. Packed TMP';
-            Description = 'FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet';
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -336,7 +335,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Total Volumen';
-            Description = 'FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet';
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -345,7 +343,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Total Gross Weight';
-            Description = 'FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet';
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';

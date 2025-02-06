@@ -35,7 +35,6 @@ table 5079390 "BET FN Receipt Book"
         field(4; "Vendor/Customer No."; Code[20])
         {
             Caption = 'Vendor/Customer No.';
-            Description = 'FD 17.12.15 Feldname wg. Customer';
             TableRelation = if ("Vendor/Customer" = const(Vendor)) Vendor
             else
             if ("Vendor/Customer" = const(Customer)) Customer;
@@ -57,7 +56,6 @@ table 5079390 "BET FN Receipt Book"
         field(6; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -113,7 +111,6 @@ table 5079390 "BET FN Receipt Book"
         field(28; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Purchaser Code.';
         }
@@ -146,7 +143,6 @@ table 5079390 "BET FN Receipt Book"
         field(34; "Vendor/Customer"; Option)
         {
             Caption = 'Vendor/Debitor';
-            Description = 'USC 13.04.11 Field Name, OptionString';
             OptionCaption = 'Vendor,Customer';
             OptionMembers = Vendor,Customer;
             ToolTip = 'Specifies the Vendor/Customer.';
@@ -166,13 +162,11 @@ table 5079390 "BET FN Receipt Book"
         field(37; "Source Document"; Enum "BET FN Rcpt Bk. Src. Doc. Type")
         {
             Caption = 'Source Document';
-            Description = 'FD 17.12.15 SM';
             ToolTip = 'Specifies the Source Document.';
         }
         field(38; "Source Document No."; Code[20])
         {
             Caption = 'Source Document No.';
-            Description = 'FD 17.12.15 SM';
             TableRelation = if ("Source Document" = const("Purchase Order"),
                                 "Vendor/Customer" = const(Vendor)) "Purchase Header"."No." where("Document Type" = const(Order),
                                                                                                 "Buy-from Vendor No." = field("Vendor/Customer No."))

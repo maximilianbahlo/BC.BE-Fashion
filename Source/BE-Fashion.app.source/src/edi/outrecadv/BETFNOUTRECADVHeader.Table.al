@@ -26,7 +26,6 @@ table 5232662 "BET FN OUT RECADV Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
             ToolTip = 'Specifies the No. Series.';
@@ -103,13 +102,11 @@ table 5232662 "BET FN OUT RECADV Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEDES';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'RECADV';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "Message Version"; Text[3])
@@ -135,7 +132,6 @@ table 5232662 "BET FN OUT RECADV Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = 'KOPREC';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Receipt Advice No."; Text[35])

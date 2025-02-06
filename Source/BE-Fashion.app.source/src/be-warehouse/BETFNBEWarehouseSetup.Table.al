@@ -28,7 +28,6 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(12; "Registering Date Type in Bin C"; Option)
         {
             Caption = 'Registering Date Type in Bin Content';
-            Description = 'SCL';
             OptionCaption = 'First Entry,Last Entry';
             OptionMembers = "First Entry","Last Entry";
         }
@@ -192,7 +191,6 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(800; "Scan Code Weight"; Code[20])
         {
             Caption = 'Scan Code Weight';
-            Description = 'SCAN';
             ToolTip = 'Specifies the Scan Code Weight.';
         }
 
@@ -215,14 +213,12 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(32; "Phys. Invt. W. T. Name"; Code[10])
         {
             Caption = 'Phys. Invt. Whse. Tmpl. Name';
-            Description = 'beterna THK 29.04.20 PMDE';
             TableRelation = "Warehouse Journal Template" where(Type = const("Physical Inventory"));
             ToolTip = 'Specifies the Physical Inventory Warehouse Template Name.';
         }
         field(33; "Phys. Invt. W. B. Name"; Code[10])
         {
             Caption = 'Phys. Invt. Whse. Jnl. Batch Name';
-            Description = 'beterna THK 29.04.20 PMDE';
             TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Phys. Invt. W. T. Name"));
             ToolTip = 'Specifies the Physical Inventory Warehouse Batch Name.';
         }
@@ -249,14 +245,12 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(36; "Whse. Cor. J. Template"; Code[10])
         {
             Caption = 'Whse. Correction J. Template';
-            Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Warehouse Journal Template";
             ToolTip = 'Specifies the Warehouse Correction Journal Template.';
         }
         field(37; "Whse. Cor. J. Batch Name"; Code[10])
         {
             Caption = 'MDE Whse. J. Batch Name';
-            Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Whse. Cor. J. Template"));
             ToolTip = 'Specifies the Warehouse Correction Journal Batch Name.';
         }
@@ -289,26 +283,22 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(600; "Mulit Order Max.No.Of.Pos.Whse"; Integer)
         {
             Caption = 'Mulit Order Max. No. Of. Positiones in Whse. Shipments';
-            Description = 'beterna SFI 23.04.20 PMDE';
             ToolTip = 'Specifies the Multi Order Maximum Number of Pos Warehouse.';
         }
         field(601; "Mulit Order Max.No.Of.Qty.Whse"; Integer)
         {
             Caption = 'Mulit Order Max. No. Of. Quantity in Whse. Shipments';
-            Description = 'beterna SFI 23.04.20 PMDE';
             ToolTip = 'Specifies the Multi Order Maximum Number of Quantity Warehouse.';
         }
         field(602; "MDE Default Shipping Unit"; Code[10])
         {
             Caption = 'MDE Default Shipping Unit';
-            Description = 'beterna SFI 29.04.20 PMDE';
             TableRelation = "BET FN Shipping Unit";
             ToolTip = 'Specifies the MDE Default Shipping Unit.';
         }
         field(603; "Activate One Item Orders"; Boolean)
         {
             Caption = 'Activate One Item Orders';
-            Description = 'beterna SFI 29.04.20 PMDE';
             ToolTip = 'Specifies whether to activate one item orders.';
             trigger OnValidate()
             begin
@@ -321,25 +311,21 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(604; "No. of. Order per Pick"; Integer)
         {
             Caption = 'No. of. Order per Pick';
-            Description = 'beterna SFI 29.04.20 PMDE';
             ToolTip = 'Specifies the number of order per pick.';
         }
         field(605; "No.of.Whse. Activity(Single)"; Integer)
         {
             Caption = 'No.of.Whse. Activity(Single)';
-            Description = 'beterna SFI 06.05.20 PMDE';
             ToolTip = 'Specifies the number of warehouse activity (single).';
         }
         field(606; "No.of.Whse. Activity(Multi)"; Integer)
         {
             Caption = 'No.of.Whse. Activity(Multi)';
-            Description = 'beterna SFI 06.05.20 PMDE';
             ToolTip = 'Specifies the number of warehouse activity (multi).';
         }
         field(607; "No.of.Whse. Activity(One Item)"; Integer)
         {
             Caption = 'No.of.Whse. Activity(One Item)';
-            Description = 'beterna SFI 06.05.20 PMDE';
             ToolTip = 'Specifies the number of warehouse activity (one item).';
         }
 

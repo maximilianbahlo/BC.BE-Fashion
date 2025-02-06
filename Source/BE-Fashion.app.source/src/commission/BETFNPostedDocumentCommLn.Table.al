@@ -98,7 +98,6 @@ table 5079338 "BET FN Posted Document Comm Ln"
         field(20; "Commission From Posted Invoice"; Boolean)
         {
             Caption = 'Commission From Posted Invoice';
-            Description = 'BEDAV SF 20.03.15';
         }
         field(100; "Changed by"; Code[50])
         {

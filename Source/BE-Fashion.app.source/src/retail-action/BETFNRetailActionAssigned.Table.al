@@ -121,7 +121,6 @@ table 5079257 "BET FN Retail Action Assigned"
         field(25; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
         }
@@ -129,21 +128,18 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Campaign Starting Date';
-            Description = 'beterna FD 05.09.18';
             Editable = false;
         }
         field(27; "Campaign Ending Date"; Date)
         {
 
             Caption = 'Campaign Ending Date';
-            Description = 'beterna FD 05.09.18';
             Editable = false;
         }
         field(28; Status; Option)
         {
 
             Caption = 'Status';
-            Description = 'beterna FD 05.09.18';
             Editable = false;
             OptionCaption = 'Open,Released,Finished';
             OptionMembers = Open,Released,Finished;
@@ -152,27 +148,23 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Canceled';
-            Description = 'beterna FD 05.09.18';
         }
         field(30; "Action Profit %"; Decimal)
         {
 
             Caption = 'Action Profit %';
-            Description = 'beterna FD 05.09.18';
             ToolTip = 'Specifies the Action Profit %.';
         }
         field(31; "Gross Sales Profit %"; Decimal)
         {
 
             Caption = 'Gross Sales Profit %';
-            Description = 'beterna FD 05.09.18';
             ToolTip = 'Specifies the Gross Sales Profit %.';
         }
         field(32; "Action Reduction %"; Decimal)
         {
 
             Caption = 'Action Reduction %';
-            Description = 'beterna FD 05.09.18';
             MaxValue = 100;
             MinValue = 0;
             ToolTip = 'Specifies the Action Reduction %.';
@@ -181,13 +173,11 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Rounded Prices';
-            Description = 'beterna FD 05.09.18';
         }
         field(34; "Vendor Item No."; Code[35])
         {
 
             Caption = 'Vendor Item No.';
-            Description = 'beterna FD 05.09.18';
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
@@ -197,26 +187,22 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Enter Sequence No.';
-            Description = 'beterna FD 05.09.18';
         }
         field(36; "Unit Cost"; Decimal)
         {
 
             Caption = 'Unit Cost';
-            Description = 'beterna FD 05.09.18';
         }
         field(37; "Campaign Unit Price"; Decimal)
         {
 
             Caption = 'Campaign Unit Price';
-            Description = 'beterna FD 05.09.18';
             ToolTip = 'Specifies the Campaign Unit Price.';
         }
         field(38; "Expected Receipt Date"; Date)
         {
 
             Caption = 'Expected Receipt Date';
-            Description = 'beterna FD 05.09.18';
             Editable = false;
             ToolTip = 'Specifies the Expected Receipt Date.';
         }
@@ -224,7 +210,6 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Purchase Order No.';
-            Description = 'beterna FD 05.09.18';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -235,7 +220,6 @@ table 5079257 "BET FN Retail Action Assigned"
 
             Caption = 'Reduction';
             DecimalPlaces = 1 : 1;
-            Description = 'beterna FD 05.09.18';
         }
         field(41; "Vendor Item No. 50"; Code[50])
         {

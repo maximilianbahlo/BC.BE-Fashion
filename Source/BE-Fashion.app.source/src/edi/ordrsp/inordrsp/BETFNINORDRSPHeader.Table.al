@@ -26,7 +26,6 @@ table 5079469 "BET FN IN ORDRSP Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -42,7 +41,6 @@ table 5079469 "BET FN IN ORDRSP Header"
                                                                                        "Source No." = field("No."),
                                                                                        "Source Line No." = const(0)));
             Caption = 'Error Text';
-            Description = '80 -> 250 FlowField';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -141,13 +139,11 @@ table 5079469 "BET FN IN ORDRSP Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTERSP';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'ORDRSP';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
@@ -163,12 +159,10 @@ table 5079469 "BET FN IN ORDRSP Header"
         field(5407700; "Manual Archived"; Boolean)
         {
             Caption = 'Manual Archived';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407701; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
@@ -177,7 +171,6 @@ table 5079469 "BET FN IN ORDRSP Header"
 
             CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the EDI Partner Description.';
@@ -187,7 +180,6 @@ table 5079469 "BET FN IN ORDRSP Header"
 
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Receiver")));
             Caption = 'Receiver Name';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Receiver Name.';
@@ -195,13 +187,11 @@ table 5079469 "BET FN IN ORDRSP Header"
         field(5407704; "Currency Factor (internal)"; Decimal)
         {
             Caption = 'Currency Factor (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Currency Factor (internal).';
         }
         field(5407705; "Create Purch. Order"; Boolean)
         {
             Caption = 'Create Purch. Order';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies if a purchase order should be created.';
         }
         field(5407706; "GLN Participant Name"; Text[100])
@@ -210,7 +200,6 @@ table 5079469 "BET FN IN ORDRSP Header"
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("GLN Vendor (internal)"),
                                                                          "Source Type" = const(Vendor)));
             Caption = 'GLN Participant Name';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the GLN Participant Name.';

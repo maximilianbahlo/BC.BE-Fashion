@@ -48,7 +48,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'ValidateTableRelation=No, BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = if ("Line Type" = const("Qty.")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the Colour.';
@@ -88,7 +87,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(8; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Colour Description.';
             trigger OnValidate()
             var
@@ -131,7 +129,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(13; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             Editable = false;
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
@@ -141,7 +138,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(14; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
             Editable = false;
             ToolTip = 'Specifies the Vendor Item No.';
         }
@@ -175,7 +171,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(25; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
             TableRelation = "Item Category";
         }
@@ -209,14 +204,12 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(60; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
-            Description = 'BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
             ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(61; "Vendor Colour Code"; Code[35])
         {
             Caption = 'Vendor Colour';
-            Description = 'BEDAV USC 15.10.15';
             Editable = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code";
             ToolTip = 'Specifies the Vendor Colour Code.';
@@ -269,7 +262,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         field(62; "Vendor Colour Description"; Text[50])
         {
             Caption = 'Vendor Colour Description';
-            Description = 'BEDAV USC 15.10.15';
             ToolTip = 'Specifies the Vendor Colour Description.';
             trigger OnValidate()
             var

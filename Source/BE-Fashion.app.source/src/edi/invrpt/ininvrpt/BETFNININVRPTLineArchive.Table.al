@@ -33,7 +33,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
                                                                                            "Source Line No." = field("Line No."),
                                                                                            "Version No." = field("Version No.")));
             Caption = 'Error Text';
-            Description = 'beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -57,25 +56,21 @@ table 5407720 "BET FN IN INVRPT Line Archive"
         field(110; "Origin EAN"; Text[13])
         {
             Caption = 'Origin EAN';
-            Description = 'BEDAV BL 01.02.2017';
         }
         field(111; "Ignore Line"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies if Line is ignored.';
         }
         field(112; "Item No. (internal)"; Code[20])
         {
             Caption = 'Item No. (internal)';
-            Description = 'BEDAV BL 01.02.2017';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. (internal).';
         }
         field(113; "Variant Code (internal)"; Code[10])
         {
             Caption = 'Variant Code (internal)';
-            Description = 'BEDAV BL 01.02.2017';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
@@ -84,7 +79,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Inventory withdraw Qty. (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Inventory Withdraw Qty. (internal).';
         }
         field(116; "Inv. Correction Qty. (int.)"; Decimal)
@@ -92,7 +86,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Inv. Correction Qty. (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Inv. Correction Qty. (internal).';
         }
         field(117; "Return Qty. Customer (int.)"; Decimal)
@@ -100,7 +93,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Return Qty. Customer (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Return Qty. Customer (internal).';
         }
         field(118; "Return Qty. to Vendor (int.)"; Decimal)
@@ -108,7 +100,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Return Qty. to Vendor (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Return Qty. to Vendor (internal).';
         }
         field(119; "Real. Gross Sales Price (int.)"; Decimal)
@@ -117,7 +108,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Realized Gross Sales Price';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Real. Gross Sales Price (internal).';
         }
         field(120; "Internal Receipts (int.)"; Decimal)
@@ -125,7 +115,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Internal Receipts (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Internal Receipts (internal).';
         }
         field(121; "Exchange Quantity Branch (int)"; Decimal)
@@ -133,7 +122,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Exchange Quantity Branch (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Exchange Quantity Branch (int).';
         }
         field(122; "Transit Inventory (int.)"; Decimal)
@@ -141,7 +129,6 @@ table 5407720 "BET FN IN INVRPT Line Archive"
             BlankZero = true;
             Caption = 'Transit Inventory (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Transit Inventory (internal).';
         }
         field(1001; "Record Key"; Text[6])

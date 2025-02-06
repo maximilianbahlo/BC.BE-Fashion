@@ -24,14 +24,12 @@ table 5079315 "BET FN Inventory Matrix"
         field(4; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
         field(5; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(6; "Line Type"; Option)
@@ -316,7 +314,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Item Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
@@ -324,7 +321,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Colour Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colour";
         }
@@ -332,7 +328,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Size Run Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Size Runs Total";
         }
@@ -340,7 +335,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Location Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
@@ -348,42 +342,36 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Date Filter Inventory';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1006; "Date Filter Sales"; Date)
         {
 
             Caption = 'Date Filter Sales';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1007; "Date Filter Purchase"; Date)
         {
 
             Caption = 'Date Filter Purchase';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1008; "Date Filter Sales Order"; Date)
         {
 
             Caption = 'Date Filter Sales Order';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1009; "Date Filter Purchase Order"; Date)
         {
 
             Caption = 'Date Filter Purchase Order';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1010; "Division Filter"; Code[250])
         {
 
             Caption = 'Division Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Division";
         }
@@ -391,7 +379,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Main Waregroup Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Main Waregroup";
         }
@@ -399,7 +386,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Item Category Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "Item Category";
         }
@@ -407,7 +393,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Brand Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Brand";
         }
@@ -415,7 +400,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Vendor Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = Vendor;
         }
@@ -423,7 +407,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Season Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Season";
         }
@@ -431,7 +414,6 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Mandant Filter';
-            Description = 'FlowFilter,BEDAV BSF 09.07.15';
             FieldClass = FlowFilter;
             TableRelation = Company.Name;
             ValidateTableRelation = false;
@@ -440,18 +422,15 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Date Filter Whs. Shipment';
-            Description = 'BEDAV SF 22.02.16 FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1500; "Size Line No."; Integer)
         {
             Caption = 'Size Line No.';
-            Description = 'BEDAV USC 28.03.14';
         }
         field(2000; "Location Name"; Text[100])
         {
             Caption = 'Location Name';
-            Description = 'BEDAV USC 28.03.14 30 => 50';
             Editable = false;
             ToolTip = 'Specifies the Location Name.';
         }
@@ -459,49 +438,40 @@ table 5079315 "BET FN Inventory Matrix"
         {
 
             Caption = 'Item No. 2 Filter';
-            Description = 'BEDAV LT 26.03.15';
             FieldClass = FlowFilter;
             TableRelation = Item."No. 2";
         }
         field(3001; "Show Invenory"; Boolean)
         {
             Caption = 'Show Inventory';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3002; "Show Sale"; Boolean)
         {
             Caption = 'Show Sale';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3003; "Show Purchase"; Boolean)
         {
             Caption = 'Show Purchase';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3004; "Show Sales Order"; Boolean)
         {
             Caption = 'Show Sales Order';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3005; "Show Purch. Order"; Boolean)
         {
             Caption = 'Show Purch. Order';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3006; "Show Keep in Stock"; Boolean)
         {
             Caption = 'Show Keep in Stock';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3007; "Show Whse. Shipment"; Boolean)
         {
             Caption = 'Show Whse. Shipment';
-            Description = 'beterna DAN 18.10.17';
         }
         field(3008; "Items with Inventory only"; Boolean)
         {
             Caption = 'Items with Inventory only';
-            Description = 'beterna DAN 18.10.17';
         }
     }
 

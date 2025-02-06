@@ -81,7 +81,6 @@ table 5138670 "BET FN Calcu BOM"
         field(5; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             ToolTip = 'Specifies the Description.';
         }
         field(6; "Unit of Measure"; Code[10])

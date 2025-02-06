@@ -41,7 +41,6 @@ table 5079263 "BET FN Posting Order Cor Ent"
         field(12; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -68,7 +67,6 @@ table 5079263 "BET FN Posting Order Cor Ent"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -85,7 +83,6 @@ table 5079263 "BET FN Posting Order Cor Ent"
         field(21; "Substitute Colour"; Code[35])
         {
             Caption = 'Substitute Colour';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
             ToolTip = 'Specifies the Substitute Colour.';
         }
@@ -112,19 +109,16 @@ table 5079263 "BET FN Posting Order Cor Ent"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Substitute Item No."),
                                                                                 "Colour Code" = field("Substitute Colour")));
             Caption = 'Substitute Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
         field(30; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(31; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(40; "Source Document Table No."; Integer)
         {

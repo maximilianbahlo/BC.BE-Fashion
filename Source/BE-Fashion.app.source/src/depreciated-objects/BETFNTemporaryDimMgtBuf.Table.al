@@ -117,7 +117,6 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
         field(27; Colour_P; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
         }
     }
 

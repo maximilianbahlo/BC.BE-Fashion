@@ -54,17 +54,14 @@ table 5407706 "BET FN EDI Error Codes  Arch"
         field(10001; "Time Archived"; Time)
         {
             Caption = 'Time Archived';
-            Description = 'BEDAV FL 09.02.17';
         }
         field(10002; "Date Archived"; Date)
         {
             Caption = 'Date Archived';
-            Description = 'BEDAV FL 09.02.17';
         }
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV FL 09.02.17';
         }
     }
 

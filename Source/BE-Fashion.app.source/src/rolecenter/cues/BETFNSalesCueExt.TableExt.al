@@ -49,7 +49,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 
             CalcFormula = count("Sales Shipment Header" where("BET FN Shipped Not Invoiced" = filter(true)));
             Caption = 'Shipped Not Invoiced';
-            Description = 'FN BEDAV LT 20.04.15';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Shipped Not Invoiced field.';
@@ -61,7 +60,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
                                                       "BET FN Need Freight Cost Check" = const(true),
                                                       "BET FN Freight Cost Checked" = const(false)));
             Caption = 'Invoice need Freight Cost Check';
-            Description = 'FN FK BEDAV SF 26.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Inv. need Freight Cost Check field.';
@@ -72,7 +70,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
                                                                    "BET FN Prepayment Invoice Pstd" = const(false)));
             Caption = 'Whse.Ship.Prepayment to Create';
-            Description = 'FN BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
@@ -84,7 +81,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
                                                                    "BET FN Prepayment Invoice Pstd" = const(true),
                                                                    "BET FN Advance Prepayments" = const(false)));
             Caption = 'Whse.Ship.Prepayment not Payed';
-            Description = 'FN BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
@@ -95,7 +91,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             CalcFormula = count("Sales Invoice Header" where("BET FN To Print" = const(true),
                                                               "BET FN Printed" = const(false)));
             Caption = 'Posted Invoices to Print';
-            Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Posted Invoices to Print field.';
@@ -106,7 +101,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             CalcFormula = count("Sales Cr.Memo Header" where("BET FN To Print" = const(true),
                                                               "BET FN Printed" = const(false)));
             Caption = 'Posted Credit Memos to Print';
-            Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Posted Credit Memos to Print field.';
@@ -117,7 +111,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
                                                               Finished = const(false)));
             Caption = 'Not Relased QC Documents';
-            Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
@@ -128,7 +121,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
                                                               Finished = const(false)));
             Caption = 'Not Finished QC Documents';
-            Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Finished QC Documents field.';

@@ -69,7 +69,6 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(7; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(8; "Item No."; Code[20])
@@ -147,7 +146,6 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(20; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }

@@ -40,7 +40,6 @@ table 5079410 "BET FN Purchase Order Stats"
         field(13; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -71,20 +70,17 @@ table 5079410 "BET FN Purchase Order Stats"
         field(53; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand.';
         }
         field(55; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
-            Description = 'USC 17.07.14 Text30 => Text50';
             ToolTip = 'Specifies the Item Description.';
         }
         field(56; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(57; "No. 2"; Code[20])
@@ -257,7 +253,6 @@ table 5079410 "BET FN Purchase Order Stats"
         {
 
             Caption = 'Colour Filter';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No. Filter"));
         }

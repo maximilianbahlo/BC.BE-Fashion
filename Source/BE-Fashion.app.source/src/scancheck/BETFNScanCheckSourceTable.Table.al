@@ -61,7 +61,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(10; "Scan Check Sum Item"; Boolean)
         {
             Caption = 'Sum Item';
-            Description = 'Summenzeile je Artikel automatisch anlegen';
             ToolTip = 'Specifies the value of the Sum Item field.';
             trigger OnValidate()
             begin
@@ -71,7 +70,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(11; "Scan Check Sum Item Colour"; Boolean)
         {
             Caption = 'Sum Colour';
-            Description = 'Summenzeile je Artikelfarbe automatisch anlegen';
             ToolTip = 'Specifies the value of the Sum Colour field.';
             trigger OnValidate()
             begin
@@ -81,7 +79,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(12; "Scan Check Sum Item Variant"; Boolean)
         {
             Caption = 'Sum Item Variant';
-            Description = 'Summenzeile je Artikelvariante automatisch anlegen (sinnvoll bei Seriennummern)';
             ToolTip = 'Specifies the value of the Sum Item Variant field.';
             trigger OnValidate()
             begin
@@ -91,7 +88,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(13; "Default View"; Option)
         {
             Caption = 'Default View';
-            Description = 'Standardansicht beim Öffnen der Scanpage';
             OptionCaption = 'Tree,Item,Colour,Variant,SKU';
             OptionMembers = Tree,Item,Colour,Variant,SKU;
             ToolTip = 'Specifies the value of the Default View field.';
@@ -99,19 +95,16 @@ table 5407680 "BET FN Scan Check Source Table"
         field(14; "Create also for empty document"; Boolean)
         {
             Caption = 'Create also for empty document';
-            Description = 'Scanbeleg auch anlegen, wenn keine Zeilen vorhanden (z.B. für Anlage einer Filialumlagerung)';
             ToolTip = 'Specifies the value of the Create also for empty document field.';
         }
         field(20; "Allow complete confirmation"; Boolean)
         {
             Caption = 'Allow complete confirmation';
-            Description = 'Funktion Komplettbestätigung anzeigen';
             ToolTip = 'Specifies the value of the Allow complete confirmation field.';
         }
         field(21; "Allow unknown SKU"; Option)
         {
             Caption = 'Allow unknown SKU';
-            Description = 'Erfassung von SKU die nicht im Beleg ist';
             OptionCaption = 'Yes,No,Optional (Default Yes),Optional (Default No)';
             OptionMembers = Yes,No,OptionalYes,OptionalNo;
             ToolTip = 'Specifies the value of the Allow unknown SKU field.';
@@ -119,7 +112,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(22; "Allow to change Variant"; Boolean)
         {
             Caption = 'Allow to change Variant';
-            Description = 'Variantenänderung im Beleg ermöglichen';
             ToolTip = 'Specifies the value of the Allow to change Variant field.';
             trigger OnValidate()
             begin
@@ -133,7 +125,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(23; "Allow manual quantity input"; Boolean)
         {
             Caption = 'Allow manual quantity input';
-            Description = 'Feld erfasste Menge editierbar';
             ToolTip = 'Specifies the value of the Allow manual quantity input field.';
         }
         field(24; "Allow Overship"; Boolean)
@@ -144,7 +135,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(30; "Info Field No. 1"; Integer)
         {
             Caption = 'Infofeldnr. 1';
-            Description = 'Infofeld';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
             ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
@@ -155,7 +145,6 @@ table 5407680 "BET FN Scan Check Source Table"
         field(31; "Info Field Name 1"; Text[50])
         {
             Caption = 'Infofeldname 1';
-            Description = 'Caption Infofeld';
             Editable = false;
             ToolTip = 'Specifies the value of the information field.';
         }
@@ -210,14 +199,12 @@ table 5407680 "BET FN Scan Check Source Table"
         field(40; "Correction Journal Template"; Code[10])
         {
             Caption = 'Correction Journal Template';
-            Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
             TableRelation = "Item Journal Template";
             ToolTip = 'Specifies the value of the Correction Journal Template field.';
         }
         field(41; "Correction Journal Batch"; Code[10])
         {
             Caption = 'Correction Journal Batch';
-            Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Correction Journal Template"));
             ToolTip = 'Specifies the value of the Correction Journal Batch field.';
         }

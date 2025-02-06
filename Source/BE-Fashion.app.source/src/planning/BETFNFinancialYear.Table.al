@@ -14,7 +14,6 @@ table 5138636 "BET FN Financial Year"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'PK';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }

@@ -84,7 +84,6 @@ tableextension 5232670 "BET FN Zone Ext" extends Zone
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Taget Zone';
-            Description = 'FN WHS Multipicking 2 Step';
             ToolTip = 'Specifies "2 Step Multip. Taget Zone".';
         }
     }

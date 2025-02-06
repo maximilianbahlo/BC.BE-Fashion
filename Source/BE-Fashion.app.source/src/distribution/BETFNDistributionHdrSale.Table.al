@@ -90,7 +90,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(7; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
@@ -163,7 +162,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';
@@ -171,7 +169,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(66; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }

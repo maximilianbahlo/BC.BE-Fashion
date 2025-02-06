@@ -96,7 +96,6 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#INVPOS';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Position No."; Text[6])
@@ -297,7 +296,6 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         field(1041; "Performance Date"; Text[8])
         {
             Caption = 'Performance Date';
-            Description = 'JJJJMMTT';
             ToolTip = 'Specifies the Performance Date.';
         }
         field(1042; "Salesreport No."; Text[35])
@@ -403,7 +401,6 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         field(1062; "Free Text"; Text[250])
         {
             Caption = 'Free Text';
-            Description = 'eigentlich 350';
             ToolTip = 'Specifies the Free Text.';
         }
         field(10001; "Time Archived"; Time)
@@ -419,7 +416,6 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ToolTip = 'Specifies the user that has archived the document.';
         }
         field(10004; "Version No."; Integer)
@@ -465,12 +461,10 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         field(5407708; "Origin EAN"; Text[13])
         {
             Caption = 'Origin EAN';
-            Description = 'BEDAV CZ 02.05.16';
         }
         field(5407709; "Ignore Line"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'BEDAV CZ 02.05.16';
         }
     }
 

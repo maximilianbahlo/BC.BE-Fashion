@@ -15,7 +15,6 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
-            Description = 'PK';
             ToolTip = 'Specifies the Entry No.';
         }
         field(2; "Location Code"; Code[10])
@@ -32,7 +31,6 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(4; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -60,7 +58,6 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(9; "Season Type"; Option)
         {
             Caption = 'Season Type';
-            Description = 'BEDAV ASH 141103';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
         }
@@ -155,19 +152,16 @@ table 5138633 "BET FN Purchase Statistic Ent"
         field(1001; "Outstanding Quantity"; Decimal)
         {
             Caption = 'S Quantity';
-            Description = 'Orders';
             ToolTip = 'Specifies the Outstanding Quantity.';
         }
         field(1002; "Outst. Gross Sales Amt. (LCY)"; Decimal)
         {
             Caption = 'S Cost Amount';
-            Description = 'Orders';
             ToolTip = 'Specifies the Outstanding Gross Sales Amount (LCY).';
         }
         field(1003; "Net Outstanding Amount (LCY)"; Decimal)
         {
             Caption = 'S Inventory Value Sales (LCY)';
-            Description = 'Orders';
             ToolTip = 'Specifies the Net Outstanding Amount (LCY).';
         }
     }

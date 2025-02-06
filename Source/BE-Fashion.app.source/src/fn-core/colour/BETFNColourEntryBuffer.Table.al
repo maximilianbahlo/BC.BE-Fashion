@@ -24,7 +24,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(2; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'ValidateTableRelation=No; BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -94,7 +93,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(4; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = true;
             ToolTip = 'Specifies the Colour Description.';
         }
@@ -109,14 +107,12 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(22; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
-            Description = 'BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
             ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(23; "Vendor Colour Code"; Code[35])
         {
             Caption = 'Vendor Colour Code';
-            Description = 'BEDAV THK 30.12.15';
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -126,13 +122,11 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(24; "Vendor Colour Description"; Text[50])
         {
             Caption = 'Vendor Colour Description';
-            Description = 'BEDAV THK 30.12.15';
             ToolTip = 'Specifies the Vendor Colour Description.';
         }
         field(25; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            Description = 'BEDAV THK 30.12.15';
             TableRelation = Vendor;
         }
         field(31; "Nos. Seasons"; Integer)
@@ -164,13 +158,11 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(50; Picture; Media)
         {
             Caption = 'Picture';
-            Description = 'PDM';
             ToolTip = 'Specifies the Picture.';
         }
         field(51; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-            Description = 'PDM';
 
             trigger OnValidate()
             begin
@@ -180,7 +172,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(52; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-            Description = 'PDM';
 
             trigger OnValidate()
             begin
@@ -190,7 +181,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(53; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-            Description = 'PDM';
 
             trigger OnValidate()
             begin
@@ -204,20 +194,17 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(101; Discountable; Boolean)
         {
             Caption = 'Discountable';
-            Description = 'Fashion EKM';
             InitValue = true;
         }
         field(103; "Block Quantity"; Decimal)
         {
             Caption = 'Block Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'Fashion EKM';
             MinValue = 0;
         }
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-            Description = 'PDM';
 
             trigger OnValidate()
             begin

@@ -61,7 +61,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(11; Tolerance; Decimal)
         {
             Caption = 'Tolerance';
-            Description = 'beterna FD 25.07.17';
             ToolTip = 'Specifies the Tolerance.';
         }
         field(101; "Size 1"; Code[20])

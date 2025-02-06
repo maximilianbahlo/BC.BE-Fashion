@@ -214,19 +214,16 @@ table 5079440 "BET FN EDI Setup"
         field(74; "Days Tolerance Delivery"; Integer)
         {
             Caption = 'BTE Days Tolerance Delivery';
-            Description = 'BTE';
             ToolTip = 'Specifies the number of Tolerance Days for Delivery.';
         }
         field(75; "No.-Series Order"; Code[20])
         {
             Caption = 'No.-Series Order';
-            Description = 'BTE';
             TableRelation = "No. Series";
         }
         field(76; "No.-Series Purchase Credit"; Code[20])
         {
             Caption = 'No.-Series Purchase Credit Memo';
-            Description = 'BTE';
             TableRelation = "No. Series";
         }
         field(77; "INVRPT Error Journal Name"; Code[20])
@@ -351,14 +348,12 @@ table 5079440 "BET FN EDI Setup"
         field(122; "Freight Charge Sign"; Code[10])
         {
             Caption = 'Freight Charge Sign';
-            Description = 'BEDAV BL 17.05.2016 Text3 -> Code10';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Freight Charge Sign.';
         }
         field(123; "Packaging Charge Sign"; Code[10])
         {
             Caption = 'Packaging Charge Sign';
-            Description = 'BEDAV BL 17.05.2016 Text3 -> Code10';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Packaging Charge Sign.';
         }
@@ -377,7 +372,6 @@ table 5079440 "BET FN EDI Setup"
         field(126; "Discount Charge Sign"; Code[10])
         {
             Caption = 'Discount Charge Sign';
-            Description = 'BEDAV BL 17.05.2016 Text3 -> Code10';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Discount Charge Sign.';
         }
@@ -497,132 +491,111 @@ table 5079440 "BET FN EDI Setup"
         field(151; "REMADV Message Name"; Text[6])
         {
             Caption = 'REMADV Message Name';
-            Description = 'BEDAV USC 28.05.13 aus Terrax';
             ToolTip = 'Specifies the REMADV Message Name.';
         }
         field(152; "IN REMADV-Nos."; Code[20])
         {
             Caption = 'IN REMADV-Nos.';
-            Description = 'BEDAV USC 28.05.13 aus Terrax';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the IN REMADV number series.';
         }
         field(153; "OUT RECADV-Nos."; Code[20])
         {
             Caption = 'OUT RECADV-Nos.';
-            Description = 'BEDAV USC 20.03.15';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the OUT RECADV number series.';
         }
         field(154; "RECADV Message name"; Text[6])
         {
             Caption = 'RECADV Message name';
-            Description = 'BEDAV USC 20.03.15';
             ToolTip = 'Specifies the RECADV Message name.';
         }
         field(156; "Process IN PRICAT"; Boolean)
         {
             Caption = 'Process IN PRICAT';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if incoming PRICAT-Documents will be processed.';
         }
         field(157; "Process IN ORDRSP"; Boolean)
         {
             Caption = 'Process IN ORDRSP';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if incoming ORDRSP-Documents will be processed.';
         }
         field(158; "Process IN DESADV"; Boolean)
         {
             Caption = 'Process IN DESADV';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if incoming DESADV-Documents will be processed.';
         }
         field(159; "Process IN SLSRPT"; Boolean)
         {
             Caption = 'Process IN SLSRPT';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if incoming SLSRPT-Documents will be processed.';
         }
         field(160; "Process IN INVOIC"; Boolean)
         {
             Caption = 'Process IN INVOIC';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if incoming INVOIC-Documents will be processed.';
         }
         field(161; "Process IN INVRPT"; Boolean)
         {
             Caption = 'Process IN INVRPT';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if incoming INVRPT-Documents will be processed.';
         }
         field(162; "Process IN REMADV"; Boolean)
         {
             Caption = 'Process IN REMADV';
-            Description = 'BEDAV CZ 10.02.16';
         }
         field(168; "Create Master Data"; Boolean)
         {
             Caption = 'Create Master Data';
-            Description = 'BEDAV CZ 11.02.16';
             ToolTip = 'Specifies if master data will be created from EDI-documents.';
         }
         field(169; "EDI Export Nos."; Code[20])
         {
             Caption = 'EDI SLSRPT Export Nos.';
-            Description = 'BEDAV CZ 11.02.16';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the EDI Export number series.';
         }
         field(170; "Export Plan. Nos."; Code[20])
         {
             Caption = 'EDI Partner Exp. Nos.';
-            Description = 'BEDAV CZ 11.02.16';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Export Planning number series.';
         }
         field(171; "Def. Return Reason Code"; Code[10])
         {
             Caption = 'Def. Return Reason Code';
-            Description = '[consignment] BEDAV CZ 23.02.16';
             TableRelation = "Return Reason";
             ToolTip = 'Specifies the default Return Reason Code.';
         }
         field(172; "Def. Order Type Purch. Diff"; Code[10])
         {
             Caption = 'Def. Order Type Purch. Diff';
-            Description = '[consignment] BEDAV CZ 23.02.16';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
             ToolTip = 'Specifies the default Order Type that is used for Purchase Differences.';
         }
         field(173; "OUT SLSRPT Immediately Export"; Boolean)
         {
             Caption = 'OUT SLSRPT Immediately Export';
-            Description = 'BEDAV CZ 15.03.16';
             ToolTip = 'Specifies if an outgoing SLSRPT is exported immediately.';
         }
         field(174; "OUT INVRPT Immediately Export"; Boolean)
         {
             Caption = 'OUT INVRPT Immediately Export';
-            Description = 'BEDAV CZ 15.03.16';
             ToolTip = 'Specifies if an outgoing INVRPT is exported immediately.';
         }
         field(175; "Summarize OUT Documents"; Boolean)
         {
             Caption = 'Summarize OUT Documents';
-            Description = 'BEDAV CZ 15.03.16';
             ToolTip = 'Specifies if outgoing documents will be summarized.';
         }
         field(176; "Process IN ORDERS"; Boolean)
         {
             Caption = 'Process IN ORDERS';
-            Description = 'BEDAV BL 05.04.2016';
             ToolTip = 'Specifies if incoming ORDER-Documents will be processed.';
         }
         field(177; "Cancel Reason Not Avail. Qty."; Code[10])
         {
             Caption = 'Cancel Reason Not Avail. Qty.';
-            Description = 'BEDAV BL 11.04.2016 (aus huber)';
             TableRelation = "BET FN Cancel Reason";
             ToolTip = 'Specifies the Cancel Reason for not available quantity.';
         }
@@ -635,55 +608,46 @@ table 5079440 "BET FN EDI Setup"
         field(300; "Del. Date For. Error C. Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular Error C. Archiv';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Date Formular';
         }
         field(301; "Del. Date For. IN PRICAT Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date for the IN PRICAT-archive.';
         }
         field(302; "Del. Date For. IN ORDRSP Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(303; "Del. Date For. IN DESADV Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(304; "Del. Date For. IN REMADV Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(305; "Del. Date For. IN SLSRPT Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(306; "Del. Date For. IN INVOICE Arch"; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(307; "Del. Date For. IN INVRPT Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(308; "Del. Date For. IN ORDERS Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular';
-            Description = 'beterna BL 16.03.2017';
             ToolTip = 'Specifies the Deletion Date.';
         }
         field(309; "Storage Provider"; Enum "BET FN EDI Storage Provider")

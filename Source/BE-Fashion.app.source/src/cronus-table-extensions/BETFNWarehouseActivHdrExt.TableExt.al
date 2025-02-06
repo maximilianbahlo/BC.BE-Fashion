@@ -56,7 +56,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Transport Medium';
-            Description = 'FN MDE';
             TableRelation = "BET FN Transport Medium".Code;
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
@@ -66,7 +65,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Status';
-            Description = 'FN MDE';
             OptionCaption = 'Open,Released for Stacking,Released for Destacking';
             OptionMembers = Open,"Released for Stacking","Released for Destacking";
             ObsoleteState = Removed;
@@ -97,7 +95,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'MDE Sorting Sequence';
-            Description = 'FN BEDAV MDE FL 09.03.16 --> nur in Temp. Fkt. verwenden!!.';
         }
         field(5407519; "BET FN Total Quantity Outstd"; Decimal)
         {

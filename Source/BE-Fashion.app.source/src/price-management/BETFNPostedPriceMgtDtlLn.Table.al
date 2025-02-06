@@ -56,7 +56,6 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         field(14; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -97,7 +96,6 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         field(23; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -116,7 +114,6 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         field(26; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
             //ValidateTableRelation = false;
             ObsoleteState = Pending;
@@ -173,7 +170,6 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         field(38; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
             ToolTip = 'Specifies the Vendor Item No.';
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
             //ValidateTableRelation = false;

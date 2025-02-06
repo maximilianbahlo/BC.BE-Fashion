@@ -22,7 +22,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IC Errors';
-            Description = 'IC';
             ToolTip = 'Specifies No. of IC Errors.';
             trigger OnLookup()
             begin
@@ -38,7 +37,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IC Queue';
-            Description = 'IC';
             ToolTip = 'Specifies No. of IC Queues.';
             trigger OnLookup()
             begin
@@ -54,7 +52,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IC Handled Transactions';
-            Description = 'IC';
             ToolTip = 'Specifies No. of Handled IC Transactions.';
             trigger OnLookup()
             var
@@ -70,7 +67,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IC Canceled Transactions';
-            Description = 'IC';
 
             trigger OnLookup()
             begin
@@ -86,7 +82,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN PRICAT Without Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming PRICAT-documents without error.';
             trigger OnLookup()
             begin
@@ -102,7 +97,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN PRICAT Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming PRICAT -documents with error.';
             trigger OnLookup()
             begin
@@ -118,7 +112,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN ORDRSP Without Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming ORDRSP-documents without error.';
             trigger OnLookup()
             begin
@@ -134,7 +127,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN ORDRSP Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming ORDRSP -documents with error.';
             trigger OnLookup()
             begin
@@ -150,7 +142,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN DESADV Without Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming DESADV-documents without error.';
             trigger OnLookup()
             begin
@@ -166,7 +157,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN DESADV Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming DESADV-documents with error.';
             trigger OnLookup()
             begin
@@ -182,7 +172,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN SLSRPT Without Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
             trigger OnLookup()
             begin
@@ -198,7 +187,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN SLSRPT Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
             trigger OnLookup()
             begin
@@ -214,7 +202,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN INVRPT Without Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
             trigger OnLookup()
             begin
@@ -230,7 +217,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN INVRPT Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
             trigger OnLookup()
             begin
@@ -246,7 +232,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN INVOIC Without Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming INVOIC-documents without error.';
             trigger OnLookup()
             begin
@@ -262,7 +247,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN INVOIC Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of incoming INVOIC-documents with error.';
             trigger OnLookup()
             begin
@@ -278,7 +262,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Create';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Create.';
             trigger OnLookup()
             begin
@@ -296,7 +279,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Export';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Export.';
             trigger OnLookup()
             begin
@@ -314,7 +296,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Create Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
             trigger OnLookup()
             begin
@@ -332,7 +313,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDERS To Export Error';
-            Description = 'EDI';
             ToolTip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
             trigger OnLookup()
             begin
@@ -350,7 +330,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN ORDERS Without Error';
-            Description = 'EDI, beterna BL 29.08.2017';
             ToolTip = 'Specifies the value of the IN ORDERS Without Error field.', Comment = '%';
             trigger OnLookup()
             begin
@@ -366,7 +345,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'IN ORDERS Error';
-            Description = 'EDI, beterna BL 29.08.2017';
             ToolTip = 'Specifies the value of the IN ORDERS Error field.', Comment = '%';
             trigger OnLookup()
             begin
@@ -382,7 +360,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'JobQueue Ready';
-            Description = 'JobQueue';
             ToolTip = 'Specifies the number of ready Job Queues.';
             trigger OnLookup()
             begin
@@ -398,7 +375,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'JobQueue In Process';
-            Description = 'JobQueue';
             ToolTip = 'Specifies the number of Job Queues In Process.';
             trigger OnLookup()
             begin
@@ -414,7 +390,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'JobQueue Error';
-            Description = 'JobQueue';
             ToolTip = 'Specifies No. of Job Queues with error.';
             trigger OnLookup()
             begin
@@ -430,7 +405,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'JobQueue On Hold';
-            Description = 'JobQueue';
             ToolTip = 'Specifies the number of Job Queues on fold.';
             trigger OnLookup()
             begin
@@ -446,7 +420,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'JobQueue Finished';
-            Description = 'JobQueue';
             ToolTip = 'Specifies the number of Job Queues finished.';
             trigger OnLookup()
             begin
@@ -462,7 +435,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'JobQueue Total';
-            Description = 'JobQueue';
             ToolTip = 'Specifies the number of total Job Queues.';
             trigger OnLookup()
             begin
@@ -477,7 +449,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT PRICAT To Create';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -495,7 +466,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT PRICAT To Export';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -513,7 +483,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT PRICAT To Create Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -531,7 +500,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT PRICAT To Export Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -549,7 +517,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDRSP To Create';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -567,7 +534,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDRSP To Export';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -585,7 +551,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDRSP To Create Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -603,7 +568,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT ORDRSP To Export Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -621,7 +585,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT DESADV To Create';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -639,7 +602,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT DESADV To Export';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -657,7 +619,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT DESADV To Create Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -675,7 +636,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT DESADV To Export Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -693,7 +653,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVOIC To Create';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -711,7 +670,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVOIC To Export';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -729,7 +687,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVOIC To Create Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -747,7 +704,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVOIC To Export Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -765,7 +721,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVRPT To Create';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -783,7 +738,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVRPT To Export';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -801,7 +755,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVRPT To Create Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -819,7 +772,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT INVRPT To Export Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -837,7 +789,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT SLSRPT To Create';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -855,7 +806,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT SLSRPT To Export';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -873,7 +823,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT SLSRPT To Create Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -891,7 +840,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'OUT SLSRPT To Export Error';
-            Description = 'EDI, beterna BL 29.08.2017';
 
             trigger OnLookup()
             begin
@@ -909,7 +857,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'Sales Shipment - Shipped Not Invoiced';
-            Description = 'WWS';
             ToolTip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
             trigger OnLookup()
             var
@@ -928,7 +875,6 @@ table 5232609 "BET FN Control Line"
         {
             BlankZero = true;
             Caption = 'Purchase Receipt - Received Not Invoiced';
-            Description = 'WWS';
             ToolTip = 'Specifies the Purchase Receipts that are received and not invoiced.';
             trigger OnLookup()
             var
@@ -946,7 +892,6 @@ table 5232609 "BET FN Control Line"
         field(400; "Allow Posting From"; Date)
         {
             Caption = 'Allow Posting From';
-            Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
             ToolTip = 'Specifies the Allow Posting From Date.';
             trigger OnLookup()
             begin
@@ -960,7 +905,6 @@ table 5232609 "BET FN Control Line"
         field(401; "Allow Posting To"; Date)
         {
             Caption = 'Allow Posting To';
-            Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
             ToolTip = 'Specifies the Allow Posting To Date.';
             trigger OnLookup()
             begin
@@ -974,7 +918,6 @@ table 5232609 "BET FN Control Line"
         field(402; "Last Open Inv. Period Name"; Text[50])
         {
             Caption = 'Last Open Inv. Period Name';
-            Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
             ToolTip = 'Specifies the Last Open Inv. Period Name.';
             trigger OnLookup()
             begin
@@ -988,7 +931,6 @@ table 5232609 "BET FN Control Line"
         field(403; "Last Open Inv. Period End Date"; Date)
         {
             Caption = 'Last Open Inv. Period Ending Date';
-            Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
             ToolTip = 'Specifies the Last Open Inv. Period End Date.';
             trigger OnLookup()
             begin

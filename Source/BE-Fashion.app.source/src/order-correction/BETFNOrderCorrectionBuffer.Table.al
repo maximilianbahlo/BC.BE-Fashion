@@ -49,7 +49,6 @@ table 5079254 "BET FN Order Correction Buffer"
         field(7; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -80,7 +79,6 @@ table 5079254 "BET FN Order Correction Buffer"
         field(12; "Substitute Colour"; Code[35])
         {
             Caption = 'Substitute Colour';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
             ToolTip = 'Specifies the Substitute Colour.';
         }
@@ -180,7 +178,6 @@ table 5079254 "BET FN Order Correction Buffer"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';
@@ -191,7 +188,6 @@ table 5079254 "BET FN Order Correction Buffer"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Substitute Item No."),
                                                                                 "Colour Code" = field("Substitute Colour")));
             Caption = 'Substitute Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Substitute Colour Description.';

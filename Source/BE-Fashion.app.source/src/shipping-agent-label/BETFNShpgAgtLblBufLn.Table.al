@@ -97,63 +97,51 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
         field(2020; "Request - Shipment Number"; Text[30])
         {
             Caption = 'Request - Shipment Number';
-            Description = 'Rückgabe';
         }
         field(2021; "Request - Tracking-ID"; Text[30])
         {
             Caption = 'Request - Tracking-ID';
-            Description = 'Rückgabe';
         }
         field(3000; "UPS Packaging Code"; Text[2])
         {
             Caption = 'UPS Packaging Code';
-            Description = 'UPS';
         }
         field(3010; "UPS Package Descr."; Text[35])
         {
             Caption = 'UPS Package Description';
-            Description = 'UPS';
         }
         field(3020; "UPS Large Package Indicator"; Boolean)
         {
             Caption = 'UPS Large Package Indicator';
-            Description = 'UPS';
         }
         field(3030; "UPS Add. Handling Indicator"; Boolean)
         {
             Caption = 'UPS Additional Handling Indicator';
-            Description = 'UPS';
         }
         field(9010; "Label Path"; Text[250])
         {
             Caption = 'Label Path';
-            Description = 'Rückgabe';
         }
         field(9011; "Label Url"; Text[250])
         {
             Caption = 'Label Url';
-            Description = 'Rückgabe';
         }
         field(9012; "Exp. Doc. Path"; Text[250])
         {
             Caption = 'Export Document Path';
-            Description = 'Rückgabe';
         }
         field(9020; "Response - Shipment Number"; Text[30])
         {
             Caption = 'Response - Shipment Number';
-            Description = 'Rückgabe';
         }
         field(9021; "Response - Tracking-ID"; Text[30])
         {
             Caption = 'Response - Tracking-ID';
-            Description = 'Rückgabe';
         }
         field(9030; "Total Charge"; Decimal)
         {
             Caption = 'Total Charge';
             DecimalPlaces = 2 : 2;
-            Description = 'Rückgabe';
         }
     }
 

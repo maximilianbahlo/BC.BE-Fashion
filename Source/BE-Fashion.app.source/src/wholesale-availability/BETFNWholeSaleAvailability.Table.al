@@ -25,7 +25,6 @@ table 5079306 "BET FN Whole Sale Availability"
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -473,7 +472,6 @@ table 5079306 "BET FN Whole Sale Availability"
         {
 
             Caption = 'Colour Filter';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
         }
         field(1003; "Size Run Filter"; Code[10])

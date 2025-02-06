@@ -27,7 +27,6 @@ table 5079216 "BET FN Colours Assigned"
         field(2; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'Code10=> Code35;';
             TableRelation = "BET FN Colour";
             ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
@@ -89,7 +88,6 @@ table 5079216 "BET FN Colours Assigned"
         field(4; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'Text30=>Text50';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(5; "Item Description"; Text[100])
@@ -166,19 +164,16 @@ table 5079216 "BET FN Colours Assigned"
         field(33; "Restocking by"; Enum "BET FN Replenishment By")
         {
             Caption = 'Restocking by';
-            Description = 'NOS';
             ToolTip = 'Specifies how the item will be restocked.';
         }
         field(34; NOS; Boolean)
         {
             Caption = 'NOS';
-            Description = 'NOS';
             ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
         }
         field(35; "NOS Starting Date"; Date)
         {
             Caption = 'NOS Starting Date';
-            Description = 'NOS';
             ToolTip = 'Specifies the NOS Starting Date.';
             trigger OnValidate()
             var
@@ -191,7 +186,6 @@ table 5079216 "BET FN Colours Assigned"
         field(36; "NOS Ending Date"; Date)
         {
             Caption = 'NOS Ending Date';
-            Description = 'NOS';
             ToolTip = 'Specifies the NOS Ending Date.';
             trigger OnValidate()
             var
@@ -204,13 +198,11 @@ table 5079216 "BET FN Colours Assigned"
         field(50; Picture; Media)
         {
             Caption = 'Picture';
-            Description = 'PDM';
             ToolTip = 'Specifies the value of the ColourValue field.';
         }
         field(51; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
@@ -221,7 +213,6 @@ table 5079216 "BET FN Colours Assigned"
         field(52; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
@@ -232,7 +223,6 @@ table 5079216 "BET FN Colours Assigned"
         field(53; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin
@@ -248,7 +238,6 @@ table 5079216 "BET FN Colours Assigned"
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin

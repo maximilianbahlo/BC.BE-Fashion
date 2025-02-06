@@ -40,7 +40,6 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
         {
 
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colour";
         }
@@ -124,7 +123,6 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
         {
 
             Caption = 'Customer Group';
-            Description = 'beterna MTH 26.09.18';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Customer Group";
         }
@@ -132,14 +130,12 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
         {
 
             Caption = 'Priority';
-            Description = 'beterna MTH 26.09.18';
             FieldClass = FlowFilter;
         }
         field(210; "Salesperson Code"; Code[20])
         {
 
             Caption = 'Salesperson Code';
-            Description = 'beterna MTH 26.09.18';
             FieldClass = FlowFilter;
             TableRelation = "Salesperson/Purchaser";
         }

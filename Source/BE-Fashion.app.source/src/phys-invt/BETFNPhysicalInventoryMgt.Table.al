@@ -8,7 +8,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
     //                                       - FN-Code in COD5079433 ausgelagert
 
     Caption = 'Phys. Inventory Management';
-    Description = 'FN,INV';
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Physical Inventory Mgt";
     DrillDownPageId = "BET FN Physical Inventory Mgt";
@@ -38,7 +37,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
 
             CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
-            Description = 'USC 19.03.15';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -159,7 +157,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(15; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = '10 -> 20';
             ToolTip = 'Specifies the Document No.';
             trigger OnValidate()
             begin
@@ -169,7 +166,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(16; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
 
             trigger OnValidate()
@@ -180,7 +176,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(17; "POS Data imported"; Boolean)
         {
             Caption = 'POS Data imported';
-            Description = 'BEDAV OL CZ 06.08.14 Caption angepasst';
 
             trigger OnValidate()
             begin
@@ -222,7 +217,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(21; "Document No. Series"; Code[20])
         {
             Caption = 'Document No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
 
             trigger OnValidate()
@@ -264,7 +258,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(26; "Posted Document No."; Code[20])
         {
             Caption = 'Posted Document No.';
-            Description = 'BEDAV SF 22.04.15';
             Editable = false;
         }
         field(50; "Purchasing Area Filter"; Code[250])
@@ -438,7 +431,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(205; "Last Modification by User"; Code[50])
         {
             Caption = 'Last Modification by User';
-            Description = 'beterna USC 06.04.18 Code20 => Code50';
         }
         field(5079200; "Not Finish Recording exists"; Boolean)
         {
@@ -446,7 +438,6 @@ table 5407531 "BET FN Physical Inventory Mgt"
             CalcFormula = exist("Phys. Invt. Record Header" where("Order No." = field("Document No."),
                                                                    Status = filter(<> Finished)));
             Caption = 'Unfinished Recording exists';
-            Description = 'BEDAV bg LT 06.02.15';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies if unfinished recordings are existing.';

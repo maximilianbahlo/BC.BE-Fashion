@@ -126,7 +126,6 @@ table 5079336 "BET FN Document Commission Ln"
         field(20; "Commission From Posted Invoice"; Boolean)
         {
             Caption = 'Commission From Posted Invoice';
-            Description = 'BEDAV SF 20.03.15';
         }
         field(100; "Changed by"; Code[50])
         {
@@ -202,7 +201,6 @@ table 5079336 "BET FN Document Commission Ln"
         field(120; "Manually Created Line"; Boolean)
         {
             Caption = 'Manually Created Line';
-            Description = 'BEDAV SF 04.05.15';
             ToolTip = 'Specifies the if line is manually created.';
             trigger OnValidate()
             begin
@@ -213,13 +211,11 @@ table 5079336 "BET FN Document Commission Ln"
         field(121; "Manually Created Line by"; Code[50])
         {
             Caption = 'Manually Created Line by';
-            Description = 'BEDAV SF 04.05.15';
             ToolTip = 'Specifies the creation user.';
         }
         field(122; "Manually Created Line at"; Date)
         {
             Caption = 'Manually Created Line at';
-            Description = 'BEDAV SF 04.05.15';
             ToolTip = 'Specifies the creation date.';
         }
     }

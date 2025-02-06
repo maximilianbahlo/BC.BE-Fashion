@@ -217,7 +217,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         field(32; "Sales Person"; Code[20])
         {
             Caption = 'Sales Person';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser".Code;
             ToolTip = 'Specifies the Sales Person.';
         }
@@ -269,7 +268,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         field(42; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -348,18 +346,15 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             BlankZero = true;
             Caption = 'Discount %';
-            Description = 'NL TBL 28.10.13';
         }
         field(51; "Discount Amount incl. VAT"; Decimal)
         {
             Caption = 'Discount Amount incl. VAT';
-            Description = 'NL TBL 28.10.13';
             ToolTip = 'Specifies the Discount Amount incl. VAT.';
         }
         field(52; "Disc. Amount incl. VAT (LCY)"; Decimal)
         {
             Caption = 'Disc. Amount incl. VAT (LCY)';
-            Description = 'NL TBL 28.10.13';
             ToolTip = 'Specifies the Disc. Amount incl. VAT (LCY).';
         }
         field(100; "Commission Entry No."; Integer)
@@ -462,7 +457,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         field(107; "Applies to Document No."; Code[20])
         {
             Caption = 'Attached to Document No.';
-            Description = 'beterna BL 29.08.2017 Code10->Code20';
             ToolTip = 'Specifies the Applies to Document No.';
             trigger OnLookup()
             var

@@ -16,7 +16,6 @@ table 5079279 "BET FN Price Mgt Location"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = 'BEDAV USC 18.12.14 Code10 => Code20';
             TableRelation = "BET FN Posted Price Mgt Header";
         }
         field(2; "Location Code"; Code[10])
@@ -32,7 +31,6 @@ table 5079279 "BET FN Price Mgt Location"
         field(4; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5; "Location Name"; Text[100])
@@ -68,7 +66,6 @@ table 5079279 "BET FN Price Mgt Location"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

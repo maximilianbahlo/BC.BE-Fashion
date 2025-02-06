@@ -131,7 +131,6 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(37; "Measured By Code"; Code[20])
         {
             Caption = 'Measured By Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Measured By Code.';
         }
@@ -152,7 +151,6 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(50; "Approved By Code"; Code[20])
         {
             Caption = 'Approved By Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Approved By Code.';
         }

@@ -32,7 +32,6 @@ table 5232535 "BET FN IN REMADV Line Archive"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#REMPOS';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "REMADV Document Type"; Text[3])

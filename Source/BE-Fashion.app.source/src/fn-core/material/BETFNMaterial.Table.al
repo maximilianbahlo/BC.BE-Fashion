@@ -15,14 +15,12 @@ table 5138681 "BET FN Material"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             ToolTip = 'Specifies the Description.';
         }
         field(3; Function; Text[80])

@@ -89,7 +89,6 @@ table 5407590 "BET FN Quality Check Header"
         field(8; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(9; "Finishing Date"; Date)
@@ -135,7 +134,6 @@ table 5407590 "BET FN Quality Check Header"
         field(21; "Pre Measured by Code"; Code[20])
         {
             Caption = 'Pre Measured by Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Pre Measured by Code.';
         }
@@ -209,7 +207,6 @@ table 5407590 "BET FN Quality Check Header"
         field(35; "Factory No."; Code[20])
         {
             Caption = 'Factory No.';
-            Description = 'beterna FD 09.03.17 Code50 < Code20';
             TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
             ToolTip = 'Specifies the Factory No.';
         }
@@ -272,7 +269,6 @@ table 5407590 "BET FN Quality Check Header"
         field(47; "Agency No."; Code[20])
         {
             Caption = 'Agency No.';
-            Description = 'beterna FD 09.03.17';
             TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
             ToolTip = 'Specifies the Agency No.';
         }
@@ -281,7 +277,6 @@ table 5407590 "BET FN Quality Check Header"
 
             CalcFormula = lookup(Vendor.Name where("No." = field("Agency No.")));
             Caption = 'Agency Name';
-            Description = 'beterna FD 09.03.17';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Agency Name.';
@@ -296,7 +291,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim1" where("No." = field("Item No.")));
             CaptionClass = '12,1,1';
             Caption = 'FDim1';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -306,7 +300,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim2" where("No." = field("Item No.")));
             CaptionClass = '12,2,1';
             Caption = 'FDim2';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -316,7 +309,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim3" where("No." = field("Item No.")));
             CaptionClass = '12,3,1';
             Caption = 'FDim3';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -326,7 +318,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim4" where("No." = field("Item No.")));
             CaptionClass = '12,4,1';
             Caption = 'FDim4';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -336,7 +327,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim5" where("No." = field("Item No.")));
             CaptionClass = '12,5,1';
             Caption = 'FDim5';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -346,7 +336,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim6" where("No." = field("Item No.")));
             CaptionClass = '12,6,1';
             Caption = 'FDim6';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -356,7 +345,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim7" where("No." = field("Item No.")));
             CaptionClass = '12,7,1';
             Caption = 'FDim7';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -366,7 +354,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim8" where("No." = field("Item No.")));
             CaptionClass = '12,8,1';
             Caption = 'FDim8';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -376,7 +363,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim9" where("No." = field("Item No.")));
             CaptionClass = '12,9,1';
             Caption = 'FDim9';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -386,7 +372,6 @@ table 5407590 "BET FN Quality Check Header"
             CalcFormula = lookup(Item."BET FN FDim10" where("No." = field("Item No.")));
             CaptionClass = '12,10,1';
             Caption = 'FDim10';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             FieldClass = FlowField;
         }

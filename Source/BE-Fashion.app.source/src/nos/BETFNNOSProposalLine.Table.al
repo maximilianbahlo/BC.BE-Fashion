@@ -51,7 +51,6 @@ table 5079375 "BET FN NOS Proposal Line"
         field(5; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -61,7 +60,6 @@ table 5079375 "BET FN NOS Proposal Line"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 29.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';
@@ -155,7 +153,6 @@ table 5079375 "BET FN NOS Proposal Line"
         field(17; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -485,7 +482,6 @@ table 5079375 "BET FN NOS Proposal Line"
             BlankZero = true;
             Caption = 'Unit Price';
             DecimalPlaces = 2 : 5;
-            Description = 'EK des Händlers';
             Editable = false;
             MinValue = 0;
             ToolTip = 'Specifies the Unit Price.';
@@ -508,7 +504,6 @@ table 5079375 "BET FN NOS Proposal Line"
             BlankZero = true;
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
-            Description = 'EK des Händlers';
             Editable = false;
             MinValue = 0;
             ToolTip = 'Specifies the Whole Sales Amount.';

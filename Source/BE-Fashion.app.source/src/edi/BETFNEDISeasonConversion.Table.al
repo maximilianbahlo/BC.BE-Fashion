@@ -20,7 +20,6 @@ table 5079446 "BET FN EDI Season Conversion"
         field(10; "Vendor Season"; Code[35])
         {
             Caption = 'Vendor Season';
-            Description = '10 -> 35 USC 02.10.13';
             ToolTip = 'Specifies the Vendor Season.';
         }
         field(12; "Season (internal)"; Code[10])
@@ -45,7 +44,6 @@ table 5079446 "BET FN EDI Season Conversion"
         field(5407700; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'FN EDI';
             TableRelation = "BET FN EDI Partner";
         }
     }

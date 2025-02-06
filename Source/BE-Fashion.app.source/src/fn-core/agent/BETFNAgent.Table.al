@@ -82,23 +82,19 @@ table 5079239 "BET FN Agent"
         field(11; "Personal Accounting"; Boolean)
         {
             Caption = 'Personal Accounting';
-            Description = '[commission]';
         }
         field(12; "Regard Cash Discount"; Boolean)
         {
             Caption = 'Regard Cash Discount';
-            Description = '[commission]';
         }
         field(13; "No Commission"; Boolean)
         {
             Caption = 'No Commission';
-            Description = 'beterna MTH 07.03.18';
             ToolTip = 'Specifies if "no commission" is active.';
         }
         field(14; "Only Paid Documents"; Boolean)
         {
             Caption = 'Only Paid Documents';
-            Description = 'beterna MTH 07.03.18';
             ToolTip = 'Specifies if "Only Paid Documents" is active.';
         }
     }

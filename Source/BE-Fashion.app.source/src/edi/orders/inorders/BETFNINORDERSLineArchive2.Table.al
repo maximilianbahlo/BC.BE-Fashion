@@ -33,7 +33,6 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
                                                                                            "Source Line No." = field("Line No."),
                                                                                            "Version No." = field("Version No.")));
             Caption = 'Error Text';
-            Description = 'BEDAV BL 05.04.2016 80 -> 250, FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -63,21 +62,18 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
         field(104; "Item No. (internal)"; Code[20])
         {
             Caption = 'Item No. (internal)';
-            Description = 'BEDAV BL 18.04.2016 (aus Huber)';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. (internal).';
         }
         field(105; "Variant Code (internal)"; Code[10])
         {
             Caption = 'Variant Code (internal)';
-            Description = 'BEDAV BL 18.04.2016 (aus Huber)';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
         field(106; "Delivery Date (internal)"; Date)
         {
             Caption = 'Delivery Date (internal)';
-            Description = 'BEDAV BL 18.04.2016 (aus Huber)';
             ToolTip = 'Specifies the Delivery Date (internal).';
         }
         field(107; "Not Available Quantity"; Decimal)
@@ -85,25 +81,21 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
             BlankZero = true;
             Caption = 'Not Available Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV BL 18.04.2016 (aus Huber)';
             ToolTip = 'Specifies the Not Available Quantity.';
         }
         field(108; "Origin EAN"; Text[13])
         {
             Caption = 'Origin EAN';
-            Description = 'BEDAV BL 06.05.2016 (aus Huber)';
             ToolTip = 'Specifies the Origin EAN.';
         }
         field(109; "Ignore Line"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'BEDAV BL 06.05.2016 (aus Huber)';
             ToolTip = 'Specifies if line is ignored.';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#POSORD';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Position No."; Text[6])

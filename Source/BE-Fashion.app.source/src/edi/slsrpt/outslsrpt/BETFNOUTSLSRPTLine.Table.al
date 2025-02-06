@@ -31,7 +31,6 @@ table 5079463 "BET FN OUT SLSRPT Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#ORTSLS';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "GLN Point of Sale"; Text[13])

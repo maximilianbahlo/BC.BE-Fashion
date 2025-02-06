@@ -183,7 +183,6 @@ table 5079255 "BET FN Supplier Condition"
         field(32; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Source No."));
         }
         field(101; "Agent No."; Code[20])

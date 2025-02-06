@@ -51,7 +51,6 @@ table 5079350 "BET FN Stocktaking Depr"
         field(5; "Item Category Filter"; Code[20])
         {
             Caption = 'Item Category Filter';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             FieldClass = FlowFilter;
             TableRelation = "Item Category".Code where("BET FN Division" = field("Division Filter"));
         }
@@ -141,7 +140,6 @@ table 5079350 "BET FN Stocktaking Depr"
         field(16; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }

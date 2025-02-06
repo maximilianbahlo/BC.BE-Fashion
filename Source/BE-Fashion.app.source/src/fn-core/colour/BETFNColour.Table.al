@@ -31,7 +31,6 @@ table 5079215 "BET FN Colour"
         field(4; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
-            Description = 'BEDAV USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
             ToolTip = 'Specifies the Statistic Colour Code.';
         }
@@ -42,7 +41,6 @@ table 5079215 "BET FN Colour"
         field(3; Dummy; Boolean)
         {
             Caption = 'Dummy';
-            Description = 'Fashion EKM';
         }
         field(6; "Statistic Colour Description"; Text[50])
         {
@@ -56,7 +54,6 @@ table 5079215 "BET FN Colour"
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
@@ -71,7 +68,6 @@ table 5079215 "BET FN Colour"
         field(5138671; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
@@ -81,7 +77,6 @@ table 5079215 "BET FN Colour"
         field(5138672; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
@@ -91,7 +86,6 @@ table 5079215 "BET FN Colour"
         field(5138673; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin

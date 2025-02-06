@@ -47,7 +47,6 @@ table 5079486 "BET FN OUT DESADV Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#DESADV';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Position No."; Text[6])
@@ -189,7 +188,6 @@ table 5079486 "BET FN OUT DESADV Line"
         field(1028; EPC; Text[24])
         {
             Caption = 'EPC';
-            Description = 'BEDAV BL 02.01.2017';
             ToolTip = 'Specifies the EPC.';
         }
         field(1029; "Colour Descr."; Text[50])

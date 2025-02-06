@@ -77,14 +77,12 @@ table 5138710 "BET FN Required Components"
         field(13; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
         }
         field(14; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category".Code;
         }
         field(15; "Vendor Item No. 50"; Code[50])

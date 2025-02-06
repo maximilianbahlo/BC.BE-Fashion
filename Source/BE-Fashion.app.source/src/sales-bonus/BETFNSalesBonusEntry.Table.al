@@ -42,7 +42,6 @@ table 5079349 "BET FN Sales Bonus Entry"
         field(6; "Salespers./Purch. Code"; Code[20])
         {
             Caption = 'Salespers./Purch. Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Salespers./Purch. Code.';
         }

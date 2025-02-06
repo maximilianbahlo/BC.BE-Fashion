@@ -38,7 +38,6 @@ table 5079423 "BET FN Package Header Archive"
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             Editable = false;
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
@@ -66,7 +65,6 @@ table 5079423 "BET FN Package Header Archive"
         field(15; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(30; "Tracking ID"; Code[20])
@@ -85,7 +83,6 @@ table 5079423 "BET FN Package Header Archive"
         field(40; "Shipping Unit"; Code[10])
         {
             Caption = 'Shipping Unit';
-            Description = 'BEDAV SF 29.02.16';
             TableRelation = "BET FN Shipping Unit";
             ToolTip = 'Specifies the Shipping Unit.';
         }
@@ -107,7 +104,6 @@ table 5079423 "BET FN Package Header Archive"
             BlankZero = true;
             Caption = 'Volume m³ ';
             DecimalPlaces = 5 : 5;
-            Description = 'BEDAV SF 29.02.16';
             Editable = false;
         }
         field(100; "Shipping Agent Name"; Text[50])
@@ -115,7 +111,6 @@ table 5079423 "BET FN Package Header Archive"
 
             CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
-            Description = 'FN, USC 28.02.18 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Shipping Agent Name.';
@@ -133,7 +128,6 @@ table 5079423 "BET FN Package Header Archive"
         field(1000; "Archived from user"; Code[50])
         {
             Caption = 'Archived from user';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ObsoleteState = Pending;
             ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
             ObsoleteTag = '23.1';
@@ -339,25 +333,21 @@ table 5079423 "BET FN Package Header Archive"
         field(5407561; "Package was weighted"; Boolean)
         {
             Caption = 'Package was weighted';
-            Description = 'FN WHS';
             ToolTip = 'Specifies if the Package was weighed.';
         }
         field(5407562; "Label Printed"; Boolean)
         {
             Caption = 'Label Printed';
-            Description = 'FN WHS';
             ToolTip = 'Specifies if the shipping label was printed.';
         }
         field(5407563; "Label Printed at Date"; Date)
         {
             Caption = 'Label Printed at Date';
-            Description = 'FN WHS';
             ToolTip = 'Specifies the printing date of the shipping label.';
         }
         field(5407564; "Label Printed from User"; Code[50])
         {
             Caption = 'Label Printed from User';
-            Description = 'FN WHS, beterna USC 06.04.18 Code20 => Code50';
             ToolTip = 'Specifies the user that has printed the shipping label.';
         }
         field(5407565; "Ship. Consolidation No."; Code[10])
@@ -365,7 +355,6 @@ table 5079423 "BET FN Package Header Archive"
 
             CalcFormula = lookup("Posted Whse. Shipment Header"."BET FN Shipment Consoldt No" where("Whse. Shipment No." = field("Shipment No.")));
             Caption = 'Ship. Consolidation No.';
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Shipping Consolidation No.';
@@ -373,7 +362,6 @@ table 5079423 "BET FN Package Header Archive"
         field(5407566; "1 Step Multip. Colour assigned"; Code[10])
         {
             Caption = '1 Step Multip. Colour assigned';
-            Description = 'FN MDE Multipicking 1 Stufig';
             TableRelation = "BET FN Multipicking Colour".Code;
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
@@ -382,7 +370,6 @@ table 5079423 "BET FN Package Header Archive"
         field(5407567; "1 Step Multip. Colour Picture"; Blob)
         {
             Caption = '1 Step Multip. Colour Picture';
-            Description = 'FN MDE Multipicking 1 Stufig';
             Subtype = Bitmap;
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
@@ -392,18 +379,15 @@ table 5079423 "BET FN Package Header Archive"
         field(5407570; "Warehouse Activity No."; Code[20])
         {
             Caption = 'Warehouse Activity No.';
-            Description = 'beterna SFI 16.04.20 @PMDE';
             TableRelation = "Warehouse Activity Header";
         }
         field(5407571; "Is Picking Container"; Boolean)
         {
             Caption = 'Is Picking Container';
-            Description = 'beterna SFI 25.04.20 @PMDE';
         }
         field(5407572; "Picking Container Picture"; Blob)
         {
             Caption = 'Picking Container Picture';
-            Description = 'beterna SFI 25.04.20 @PMDE';
             Subtype = Bitmap;
         }
         #endregion [pmde]

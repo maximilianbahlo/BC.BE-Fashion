@@ -41,7 +41,6 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
         field(2501; "Record Key"; Text[6])
         {
             Caption = 'Record Key 2_2';
-            Description = '#INVKO2';
             ToolTip = 'Specifies the Record Key.';
         }
         field(2502; "Invoicing Party Name 1"; Text[35])
@@ -397,7 +396,6 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
         field(2572; "VAT ID Payment Recipient"; Text[20])
         {
             Caption = 'VAT ID Payment Recipient';
-            Description = 'BEDAV BL 13.05.2016 Text14 -> Text20';
             ToolTip = 'Specifies the VAT ID Payment Recipient.';
         }
         field(2573; "GLN Shipment Point"; Text[13])
@@ -423,7 +421,6 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
         field(2577; "Free Text"; Text[250])
         {
             Caption = 'Free Text';
-            Description = 'eigentlich 350';
             ToolTip = 'Specifies the Free Text.';
         }
     }

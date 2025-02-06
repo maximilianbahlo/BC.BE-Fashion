@@ -51,7 +51,6 @@ table 5079253 "BET FN Price Mgt Detail Line"
         field(14; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -92,7 +91,6 @@ table 5079253 "BET FN Price Mgt Detail Line"
         field(23; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
         }

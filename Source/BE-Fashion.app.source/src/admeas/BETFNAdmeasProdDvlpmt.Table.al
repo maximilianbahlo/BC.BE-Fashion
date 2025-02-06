@@ -102,7 +102,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(10; "No."; Code[20])
         {
             Caption = 'No.';
-            Description = 'beterna FD 21.06.17';
             ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
@@ -115,13 +114,11 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(11; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna FD 21.06.17, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(12; "Admeasurement Scale No."; Code[20])
         {
             Caption = 'Admeasurement Scale No.';
-            Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeasurement Scale"."No." where("Item No." = field("Item No."),
                                                                "Size Run" = field("Size Run"));
             ToolTip = 'Specifies the Admeasurement Scale No.';
@@ -148,7 +145,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(13; "Last Date/Time Modified"; DateTime)
         {
             Caption = 'Last Date/Time Modified';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -157,7 +153,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(14; "Last Modified by User"; Code[50])
         {
             Caption = 'Last Modified by User';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -166,7 +161,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(15; "Creation Date/Time"; DateTime)
         {
             Caption = 'Creation Date/Time';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -175,7 +169,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(16; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -186,7 +179,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
             CalcFormula = count("BET FN Admeas Prod Rcdg Hdr" where("Admeas. Prod. Dev. Doc. No." = field("No.")));
             Caption = 'No. of Recordings';
-            Description = 'beterna FD 22.06.17';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Recordings.';

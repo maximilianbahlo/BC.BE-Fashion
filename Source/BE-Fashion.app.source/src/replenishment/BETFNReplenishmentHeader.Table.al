@@ -95,7 +95,6 @@ table 5079396 "BET FN Replenishment Header"
         field(8; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Purchaser Code.';
             trigger OnValidate()
@@ -117,7 +116,6 @@ table 5079396 "BET FN Replenishment Header"
         field(10; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 09.07.2019 #1323';
             ToolTip = 'Specifies the No. Series.';
         }
         field(11; "Create Date"; Date)

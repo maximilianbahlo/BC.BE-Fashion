@@ -50,7 +50,6 @@ page 5079261 "BET FN Order Correction"
                     }
                     group(Control5079236)
                     {
-                        Description = 'beterna CLI 08.11.2018';
                         ShowCaption = false;
                         Visible = CancelReasonCodeVISIBLE_G;
                         field("Cancel Reason Code"; Rec."Cancel Reason Code")
@@ -63,7 +62,6 @@ page 5079261 "BET FN Order Correction"
                     }
                     group(Control5079238)
                     {
-                        Description = 'beterna CLI 08.11.2018';
                         ShowCaption = false;
                         Visible = CancelReasonDescVISIBLE_G;
                         field("Cancel Reason Description"; Rec."Cancel Reason Description")
@@ -72,7 +70,6 @@ page 5079261 "BET FN Order Correction"
                     }
                     group(Control5079239)
                     {
-                        Description = 'beterna CLI 08.11.2018';
                         ShowCaption = false;
                         Visible = NewShipmentDateVISIBLE_G;
                         field("New Shipment Date"; Rec."New Shipment Date")

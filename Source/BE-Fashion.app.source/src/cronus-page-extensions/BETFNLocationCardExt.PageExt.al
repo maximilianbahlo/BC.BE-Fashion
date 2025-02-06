@@ -342,7 +342,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 ApplicationArea = All;
                 Caption = 'Replenishment';
                 ToolTip = 'Replenishment';
-                Description = 'FN NOS';
                 Image = Timeline;
                 RunObject = page "BET FN Replenishment Locations";
                 RunPageLink = "Location Code" = field(Code);

@@ -35,7 +35,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(4; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'beterna FD 21.06.17 Length 30->80';
             ToolTip = 'Specifies the Description.';
         }
         field(5; "Line Type"; Option)
@@ -53,7 +52,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(7; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeasurement Scale"."No.";
         }
         field(101; "1"; Code[20])

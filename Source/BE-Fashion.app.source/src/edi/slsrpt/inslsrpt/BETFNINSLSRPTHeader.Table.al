@@ -26,7 +26,6 @@ table 5079460 "BET FN IN SLSRPT Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -123,7 +122,6 @@ table 5079460 "BET FN IN SLSRPT Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#Infozeile';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
@@ -154,7 +152,6 @@ table 5079460 "BET FN IN SLSRPT Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#KOPSLS';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Salesreport No."; Text[35])

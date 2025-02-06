@@ -25,7 +25,6 @@ table 5407725 "BET FN EDI Charge Sign"
         field(3; "Decimal Buffer"; Decimal)
         {
             Caption = 'Decimal Buffer';
-            Description = 'Temporär';
         }
     }
 

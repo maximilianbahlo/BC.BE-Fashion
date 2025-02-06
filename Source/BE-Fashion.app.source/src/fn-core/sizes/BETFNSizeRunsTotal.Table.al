@@ -53,13 +53,11 @@ table 5079205 "BET FN Size Runs Total"
         field(6; "Short Description"; Text[30])
         {
             Caption = 'Short Description';
-            Description = 'BEDAV USC 11.06.13';
             ToolTip = 'Specifies the Short Description.';
         }
         field(7; "Size Run Group Sequence"; Integer)
         {
             Caption = 'Size Run Group Sequence';
-            Description = 'BEDAV USC 11.06.13';
             MinValue = 0;
             ToolTip = 'Specifies the Size Run Group Sequence.';
         }

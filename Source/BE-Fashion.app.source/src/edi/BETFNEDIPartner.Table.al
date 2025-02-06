@@ -82,7 +82,6 @@ table 5407700 "BET FN EDI Partner"
 
             CalcFormula = count(Customer where("BET FN EDI Partner Code" = field(Code)));
             Caption = 'No. of Customer Assigned';
-            Description = 'BEDAV BL 10.03.2016 Flow';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Customer Assigned.';
@@ -269,55 +268,46 @@ table 5407700 "BET FN EDI Partner"
         field(800; "Create OUT PRICAT"; Boolean)
         {
             Caption = 'Create OUT PRICAT';
-            Description = 'BEDAV BL 08.03.2016';
             ToolTip = 'Specifies if OUT PRICAT-documents should be created.';
         }
         field(801; "Additional Partner ID Customer"; Text[35])
         {
             Caption = 'Additional Partner ID Customer';
-            Description = 'BEDAV BL 09.03.2016';
             ToolTip = 'Specifies the Additional Partner ID Customer.';
         }
         field(802; "Use Season Conversion"; Boolean)
         {
             Caption = 'Use Season Conversion';
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies if the Season Conversion should be used.';
         }
         field(803; "Use Item Hierarchy Conversion"; Boolean)
         {
             Caption = 'Use Item Hierarchy Conversion';
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies if the Item Hierarchy Conversion should be used.';
         }
         field(804; "Use Product Group Conversion"; Boolean)
         {
             Caption = 'Use Product Group Conversion';
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies if the Product Group Conversion should be used.';
         }
         field(805; "Purch. Department Mandatory"; Boolean)
         {
             Caption = 'Purchasing Department Mandatory';
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies if a Purchase Department is mandatory.';
         }
         field(806; "Sugg. Retail Price Mandatory"; Boolean)
         {
             Caption = 'Sugg. Retail Price Mandatory';
-            Description = 'BEDAV BL 24.03.2016';
             ToolTip = 'Specifies if a Suggested Retail Price is mandatory.';
         }
         field(807; "OUT PRICAT Customer No."; Code[20])
         {
             Caption = 'OUT PRICAT Customer No.';
-            Description = 'BEDAV BL 14.03.2016';
             TableRelation = Customer;
         }
         field(900; "Process Type IN ORDERS"; Option)
         {
             Caption = 'Process Type IN ORDERS (at Import)';
-            Description = 'BEDAV BL 05.04.2016';
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN ORDERS.';
@@ -325,13 +315,11 @@ table 5407700 "BET FN EDI Partner"
         field(901; "Check Availability IN ORDERS"; Boolean)
         {
             Caption = 'Check Availability IN ORDERS';
-            Description = 'BEDAV BL 05.04.2016';
             ToolTip = 'Specifies whether an availability check is carried out for the items when the IN ORDER document is processed. The document remains with an error if the quantity is not available.';
         }
         field(902; "Use IN ORDERS Prices"; Boolean)
         {
             Caption = 'Use IN ORDERS Prices';
-            Description = 'BEDAV BL 05.04.2016';
             ToolTip = 'Specifies if the "Net Price" of the IN ORDER document will be used as a "Unit Price" in the sales order line.';
         }
         field(1000; "Create OUT ORDRSP"; Boolean)
@@ -400,13 +388,11 @@ table 5407700 "BET FN EDI Partner"
         field(1206; "Return Order Mandatory"; Boolean)
         {
             Caption = 'Return Order Mandatory for Customer Returns';
-            Description = 'HB AxS 07.08.14';
             ToolTip = 'Specifies if sales return orders are mandatory.';
         }
         field(1207; "SLSRPT Price Type"; Option)
         {
             Caption = 'SLSRPT Price Type';
-            Description = 'HB AxS 01.04.14';
             OptionCaption = ' ,Customer Price Group,Calculation';
             OptionMembers = " ","Customer Price Group",Calculation;
             ToolTip = 'Specifies the SLSRPT Price Type.';
@@ -416,7 +402,6 @@ table 5407700 "BET FN EDI Partner"
             BlankZero = true;
             Caption = 'SLSRPT Price Calculation %';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 01.04.14';
             MaxValue = 100;
             MinValue = 0;
             ToolTip = 'Specifies the SLSRPT Price Calculation %.';
@@ -429,7 +414,6 @@ table 5407700 "BET FN EDI Partner"
         field(1301; "Message Receiver INVOIC"; Code[20])
         {
             Caption = 'EDI Message Receiver Code';
-            Description = 'BEDAV BL 05.04.2016 (HB ASH 140624)';
             TableRelation = if ("Message Receiver Type INVOIC" = const(Customer)) Customer
             else
             if ("Message Receiver Type INVOIC" = const(Vendor)) Vendor;
@@ -438,7 +422,6 @@ table 5407700 "BET FN EDI Partner"
         field(1302; "Message Receiver Type INVOIC"; Option)
         {
             Caption = 'EDI Message Receiver Type';
-            Description = 'BEDAV BL 05.04.2016 (HB ASH 140624)';
             OptionCaption = ' ,Customer,Vendor';
             OptionMembers = " ",Customer,Vendor;
             ToolTip = 'Specifies the Message Receiver Type for "INVOIC".';

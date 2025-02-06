@@ -40,7 +40,6 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }

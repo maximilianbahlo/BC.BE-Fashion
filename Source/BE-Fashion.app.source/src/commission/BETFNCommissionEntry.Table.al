@@ -128,7 +128,6 @@ table 5079324 "BET FN Commission Entry"
         {
             Caption = 'Currency Factor (Document)';
             DecimalPlaces = 0 : 15;
-            Description = 'beterna MTH 02.05.18';
         }
         field(23; "Sell-to Customer Name"; Text[100])
         {
@@ -163,7 +162,6 @@ table 5079324 "BET FN Commission Entry"
         field(29; "Sales Person"; Code[20])
         {
             Caption = 'Sales Person';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
             TableRelation = "Salesperson/Purchaser".Code;
         }
@@ -194,7 +192,6 @@ table 5079324 "BET FN Commission Entry"
         field(34; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -237,7 +234,6 @@ table 5079324 "BET FN Commission Entry"
         field(106; "Document Comm. Blocked"; Boolean)
         {
             Caption = 'Document Commission Blocked';
-            Description = 'beterna MTH 07.03.18';
         }
         field(111; "Discount Amount Including VAT"; Decimal)
         {

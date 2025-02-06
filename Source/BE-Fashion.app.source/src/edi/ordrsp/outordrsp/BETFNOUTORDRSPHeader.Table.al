@@ -26,7 +26,6 @@ table 5079473 "BET FN OUT ORDRSP Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -101,13 +100,11 @@ table 5079473 "BET FN OUT ORDRSP Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTERSP';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'ORDRSP';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])

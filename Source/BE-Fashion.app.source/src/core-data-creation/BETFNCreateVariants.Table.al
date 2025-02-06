@@ -28,7 +28,6 @@ table 5079203 "BET FN Create Variants"
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Numeric = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
@@ -396,7 +395,6 @@ table 5079203 "BET FN Create Variants"
         field(300; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Colour Description.';
         }
     }

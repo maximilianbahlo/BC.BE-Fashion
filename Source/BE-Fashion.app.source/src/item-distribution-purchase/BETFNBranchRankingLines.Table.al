@@ -53,7 +53,6 @@ table 5079278 "BET FN Branch Ranking Lines"
         field(7; "Direct Shipment"; Boolean)
         {
             Caption = 'Direct Shipment';
-            Description = 'Feld für die Verteilung';
             ToolTip = 'Specifies if Direct Shipment is used.';
         }
         field(8; "Last Document No."; Code[20])
@@ -80,7 +79,6 @@ table 5079278 "BET FN Branch Ranking Lines"
 
             CalcFormula = lookup(Location."BET FN Active" where(Code = field("Location Code")));
             Caption = 'Location Activ';
-            Description = 'MTH 29.06.15';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies if the location is active.';

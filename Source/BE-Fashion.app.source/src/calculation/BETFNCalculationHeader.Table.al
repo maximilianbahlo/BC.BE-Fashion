@@ -50,7 +50,6 @@ table 5138666 "BET FN Calculation Header"
         field(6; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(7; Season; Code[10])
@@ -549,37 +548,31 @@ table 5138666 "BET FN Calculation Header"
         field(600; "Start Date for Sales Price"; Date)
         {
             Caption = 'Sales Price Starting Date';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies the Start Date for Sales Price.';
         }
         field(601; "Create Sales Price Calc 1"; Boolean)
         {
             Caption = 'Create Sales Price 1';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies if the sales price should be created.';
         }
         field(602; "Create Sales Price Calc 2"; Boolean)
         {
             Caption = 'Create Sales Price 2';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies if the sales price should be created.';
         }
         field(603; "Create Sales Price Calc 3"; Boolean)
         {
             Caption = 'Create Sales Price 3';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies if the sales price should be created.';
         }
         field(604; "Create Sales Price Calc 4"; Boolean)
         {
             Caption = 'Create Sales Price 4';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies if the sales price should be created.';
         }
         field(605; "Create Sales Price Calc 5"; Boolean)
         {
             Caption = 'Create Sales Price 5';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies if the sales price should be created.';
         }
         field(700; "Purchase Price"; Decimal)
@@ -589,7 +582,6 @@ table 5138666 "BET FN Calculation Header"
             CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
                                                                            "For Calc.List is Purch Price" = filter(true)));
             Caption = 'Purchase Price';
-            Description = 'BEDAV SF 18.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Purchase Price.';
@@ -601,7 +593,6 @@ table 5138666 "BET FN Calculation Header"
             CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
                                                                            "For Calc.List is Sales Price" = filter(true)));
             Caption = 'Sales Price';
-            Description = 'BEDAV SF 18.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Sales Price.';
@@ -613,7 +604,6 @@ table 5138666 "BET FN Calculation Header"
             CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
                                                                            "For Calc.List is GrSales Price" = filter(true)));
             Caption = 'Gross Sales Price';
-            Description = 'BEDAV SF 18.07.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Gross Sales Price.';
@@ -625,7 +615,6 @@ table 5138666 "BET FN Calculation Header"
             CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
                                                                            "For Calc.List is Margin" = filter(true)));
             Caption = 'Margin';
-            Description = 'BEDAV SF 18.07.16';
             FieldClass = FlowField;
             Editable = false;
             ToolTip = 'Specifies the Margin.';

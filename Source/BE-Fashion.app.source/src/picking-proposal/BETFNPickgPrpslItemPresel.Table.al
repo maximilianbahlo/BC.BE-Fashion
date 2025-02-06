@@ -121,7 +121,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         field(33; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
@@ -132,7 +131,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         field(34; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(60; "Location Code"; Code[10])

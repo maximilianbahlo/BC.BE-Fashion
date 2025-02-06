@@ -33,7 +33,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(4; "Location Code"; Code[10])

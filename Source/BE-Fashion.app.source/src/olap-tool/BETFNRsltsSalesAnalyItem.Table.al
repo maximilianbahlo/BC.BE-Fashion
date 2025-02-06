@@ -31,12 +31,10 @@ table 5407613 "BET FN Rslts Sales Analy Item"
         field(5; Colour; Code[35])
         {
             Caption = 'Colour';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
         }
         field(6; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 29.10.15 Text30 => Text50';
         }
         field(100; "Start Date"; Date)
         {

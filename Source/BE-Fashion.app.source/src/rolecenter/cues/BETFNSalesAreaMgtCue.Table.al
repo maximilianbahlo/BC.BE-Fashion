@@ -47,7 +47,6 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         {
             CalcFormula = count("BET FN Label Print Job Header");
             Caption = 'Label Print Jobs - All';
-            Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Label Print Jobs - All field.';
@@ -56,7 +55,6 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         {
             CalcFormula = count("BET FN Label Print Job Header" where(Status = const(Released)));
             Caption = 'Label Print Jobs - Released';
-            Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Label Print Jobs - Released field.';

@@ -30,7 +30,6 @@ table 5079408 "BET FN Location Group"
             BlankZero = true;
             CalcFormula = count("BET FN Location Assigned" where("Location Group Code" = field(Code)));
             Caption = 'No. of Locations assigned';
-            Description = 'BEDAV USC 14.07.14';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of assigned locations.';

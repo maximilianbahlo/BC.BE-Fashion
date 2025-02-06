@@ -27,7 +27,6 @@ table 5232663 "BET FN OUT RECADV Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#POSREC';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Position No."; Text[6])

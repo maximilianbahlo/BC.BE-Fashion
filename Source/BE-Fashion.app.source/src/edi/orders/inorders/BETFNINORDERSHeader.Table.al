@@ -26,7 +26,6 @@ table 5079456 "BET FN IN ORDERS Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -42,7 +41,6 @@ table 5079456 "BET FN IN ORDERS Header"
                                                                                        "Source No." = field("No."),
                                                                                        "Source Line No." = const(0)));
             Caption = 'Error Text';
-            Description = 'BEDAV BL 05.04.2016 80 -> 250 Flowfield';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -137,7 +135,6 @@ table 5079456 "BET FN IN ORDERS Header"
         field(108; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV BL 05.04.2016';
             TableRelation = "BET FN EDI Partner".Code;
             ToolTip = 'Specifies the EDI Partner Code.';
         }
@@ -145,7 +142,6 @@ table 5079456 "BET FN IN ORDERS Header"
         {
 
             CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
-            Description = 'BEDAV BL 05.04.2016';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the EDI Partner Description.';
@@ -153,26 +149,22 @@ table 5079456 "BET FN IN ORDERS Header"
         field(110; "Transfer Customer"; Boolean)
         {
             Caption = 'Transfer Customer';
-            Description = 'BEDAV BL 05.04.2016 (aus Huber)';
             ToolTip = 'Specifies if the customer is a transfer customer.';
         }
         field(111; "No Sales Order Relase"; Boolean)
         {
             Caption = 'No Sales Order Relase';
-            Description = 'BEDAV BL 05.04.2016 (aus Huber)';
             ToolTip = 'Specifies the No Sales Order Relase.';
         }
         field(112; "Order Type (variable)"; Code[10])
         {
             Caption = 'Order Type (variable)';
-            Description = 'BEDAV BL 07.04.2016';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
             ToolTip = 'Specifies the Order Type (variable).';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#Infozeile';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
@@ -203,7 +195,6 @@ table 5079456 "BET FN IN ORDERS Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#KOPORD';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Order Type Code"; Text[3])
@@ -344,7 +335,6 @@ table 5079456 "BET FN IN ORDERS Header"
         field(3001; "Record Key 3"; Text[6])
         {
             Caption = 'Record Key 3';
-            Description = '#ENDORD';
             ToolTip = 'Specifies the Record Key 3.';
         }
         field(3002; "Number of Lines"; Text[6])

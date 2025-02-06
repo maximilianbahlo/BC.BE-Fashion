@@ -110,7 +110,6 @@ table 5079220 "BET FN EAN"
         field(5; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -131,7 +130,6 @@ table 5079220 "BET FN EAN"
         field(10; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(12; "Size Run"; Code[10])
@@ -159,27 +157,23 @@ table 5079220 "BET FN EAN"
         field(16; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'USC 11.06.14 Text30 => Text50';
             ToolTip = 'Specifies the Description.';
         }
         field(17; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'USC 14.10.15';
             TableRelation = "BET FN Colour";
             ToolTip = 'Specifies the Colour Code.';
         }
         field(18; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
-            Description = 'USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
             ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(20; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
@@ -194,7 +188,6 @@ table 5079220 "BET FN EAN"
         field(22; "Vendor Colour"; Code[35])
         {
             Caption = 'Vendor Colour';
-            Description = 'Fashion Code 10 -> Code 35';
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
             ToolTip = 'Specifies the Vendor Colour.';
             trigger OnValidate()
@@ -230,13 +223,11 @@ table 5079220 "BET FN EAN"
         field(26; "Vendor Colour Desription"; Text[50])
         {
             Caption = 'Vendor Colour Desription';
-            Description = 'USC 14.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Description of the Vendor Colour.';
         }
         field(27; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
             ToolTip = 'Specifies the Vendor Item No.';
         }
         field(30; "Unit Cost (LCY)"; Decimal)
@@ -323,7 +314,6 @@ table 5079220 "BET FN EAN"
         field(60; Brand; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
         }
         field(61; FDim1; Code[20])

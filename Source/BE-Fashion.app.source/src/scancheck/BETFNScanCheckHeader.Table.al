@@ -41,21 +41,18 @@ table 5407678 "BET FN Scan Check Header"
         field(15; "Document Location Code"; Code[10])
         {
             Caption = 'Document Location Code';
-            Description = 'aus Beleg';
             TableRelation = Location;
             ToolTip = 'Specifies the value of the Document Location Code field.';
         }
         field(16; "New Document Location Code"; Code[10])
         {
             Caption = 'New Document Location Code';
-            Description = 'aus Beleg';
             TableRelation = Location;
             ToolTip = 'Specifies the value of the New Document Location Code field.';
         }
         field(17; "Store Location Code"; Code[10])
         {
             Caption = 'Document Location Code';
-            Description = 'für Filterung';
             TableRelation = Location;
         }
         field(18; "Origin Source Type"; Integer)

@@ -26,7 +26,6 @@ table 5079485 "BET FN OUT DESADV Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
             ToolTip = 'Specifies the No. Series.';
@@ -112,13 +111,11 @@ table 5079485 "BET FN OUT DESADV Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEDES';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'DESADV';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])

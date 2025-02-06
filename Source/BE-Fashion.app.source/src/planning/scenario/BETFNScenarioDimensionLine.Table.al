@@ -14,12 +14,10 @@ table 5138658 "BET FN Scenario Dimension Line"
         field(1; "Scenario Code"; Code[20])
         {
             Caption = 'Scenario Code';
-            Description = 'Szenario';
         }
         field(2; "Dimension Code"; Code[20])
         {
             Caption = 'Dimension Code';
-            Description = 'Dimension';
             ToolTip = 'Specifies the Dimension Code.';
         }
         field(3; "Code"; Code[20])
@@ -55,7 +53,6 @@ table 5138658 "BET FN Scenario Dimension Line"
         field(6; "Sorting No."; Integer)
         {
             Caption = 'Sorting No.';
-            Description = 'speziell für Monate, da Datum in Codefeld';
         }
         field(10; Weight; Decimal)
         {
@@ -75,7 +72,6 @@ table 5138658 "BET FN Scenario Dimension Line"
         field(12; "Avg. Price"; Decimal)
         {
             Caption = 'Avg. Price';
-            Description = 'für Ermittlung v. Mengen';
             ToolTip = 'Specifies the Avg. Price.';
         }
     }

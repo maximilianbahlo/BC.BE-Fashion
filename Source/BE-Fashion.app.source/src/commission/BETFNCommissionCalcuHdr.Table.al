@@ -21,7 +21,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -227,7 +226,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
 
             CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
             Caption = 'Agent Name';
-            Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Agent Name.';
@@ -276,7 +274,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         field(20; "Calculation Period"; Text[30])
         {
             Caption = 'Calculation Period';
-            Description = 'BEDAV SF 22.04.15';
             ToolTip = 'Specifies the Calculation Period.';
             trigger OnValidate()
             var
@@ -292,13 +289,11 @@ table 5079327 "BET FN Commission Calcu Hdr"
         field(21; "Calculated Automatically"; Boolean)
         {
             Caption = 'Calculated Automatically';
-            Description = 'BEDAV SF 22.04.15';
             ToolTip = 'Specifies if the document was calculated automatically.';
         }
         field(22; "Only Paid Documents"; Boolean)
         {
             Caption = 'Only Payed Documents';
-            Description = 'BEDAV SF 22.04.15';
             ToolTip = 'Specifies if Only Paid Documents are used.';
         }
         field(23; "Commission (Agent)"; Decimal)
@@ -309,7 +304,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
             CalcFormula = sum("BET FN Commission Calcu Ln"."Commission (Agent)" where("Document No." = field("No."),
                                                                                         Indentation = const(1)));
             Caption = 'Commission (Agent)';
-            Description = 'BEDAV SF 22.04.15';
             Editable = false;
             FieldClass = FlowField;
         }

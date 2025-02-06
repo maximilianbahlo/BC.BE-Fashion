@@ -56,26 +56,22 @@ table 5079466 "BET FN IN INVRPT Line"
         field(110; "Origin EAN"; Text[13])
         {
             Caption = 'Origin EAN';
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies the Origin EAN.';
         }
         field(111; "Ignore Line"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies if Line is ignored.';
         }
         field(112; "Item No. (internal)"; Code[20])
         {
             Caption = 'Item No. (internal)';
-            Description = 'HB AxS 11.06.14';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. (internal).';
         }
         field(113; "Variant Code (internal)"; Code[10])
         {
             Caption = 'Variant Code (internal)';
-            Description = 'HB AxS 11.06.14';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
@@ -84,7 +80,6 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Inventory withdraw Qty. (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies the Inventory Withdraw Qty. (internal).';
         }
         field(116; "Inv. Correction Qty. (int.)"; Decimal)
@@ -92,7 +87,6 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Bestandskorrekturmenge (intern)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies the Inv. Correction Qty. (internal).';
         }
         field(117; "Return Qty. Customer (int.)"; Decimal)
@@ -100,7 +94,6 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Return Qty. Customer (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies the Return Qty. Customer (internal).';
         }
         field(118; "Return Qty. to Vendor (int.)"; Decimal)
@@ -108,7 +101,6 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Return Qty. to Vendor (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies the Return Qty. to Vendor (internal).';
         }
         field(119; "Real. Gross Sales Price (int.)"; Decimal)
@@ -117,7 +109,6 @@ table 5079466 "BET FN IN INVRPT Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Realized Gross Sales Price';
-            Description = 'HB AxS 11.06.14';
             ToolTip = 'Specifies the Real. Gross Sales Price (internal).';
         }
         field(120; "Internal Receipts (int.)"; Decimal)
@@ -125,7 +116,6 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Internal Receipts (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 20.06.14';
             ToolTip = 'Specifies the Internal Receipts (internal).';
         }
         field(121; "Exchange Quantity Branch (int)"; Decimal)
@@ -133,7 +123,6 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Exchange Quantity Branch (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 20.06.14';
             ToolTip = 'Specifies the Exchange Quantity Branch (int).';
         }
         field(122; "Transit Inventory (int.)"; Decimal)
@@ -141,13 +130,11 @@ table 5079466 "BET FN IN INVRPT Line"
             BlankZero = true;
             Caption = 'Transit Inventory (int.)';
             DecimalPlaces = 0 : 5;
-            Description = 'HB AxS 20.06.14';
             ToolTip = 'Specifies the Transit Inventory (internal).';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#POSINR';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; EAN; Text[13])

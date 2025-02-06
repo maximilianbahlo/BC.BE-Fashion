@@ -15,7 +15,6 @@ table 5079226 "BET FN Brand"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'USC 30.11.11 Text => Code, 30.04.2013 Property NotBlank YES';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }

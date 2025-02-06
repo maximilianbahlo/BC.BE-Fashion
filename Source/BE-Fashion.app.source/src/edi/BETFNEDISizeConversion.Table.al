@@ -69,7 +69,6 @@ table 5079444 "BET FN EDI Size Conversion"
         field(41; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(42; "Item Category Description"; Text[100])

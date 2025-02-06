@@ -23,7 +23,6 @@ table 5079214 "BET FN Vendor Colour"
         field(2; "Vendor Colour Code"; Code[35])
         {
             Caption = 'Vendor Colour Code';
-            Description = 'BEDAV CZ 10 -> 35';
             ToolTip = 'Specifies the Vendor Colour Code.';
             trigger OnValidate()
             var
@@ -99,12 +98,10 @@ table 5079214 "BET FN Vendor Colour"
         field(5407700; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407701; "PRICAT Colour and Description"; Text[70])
         {
             Caption = 'PRICAT Colour and Description';
-            Description = 'BEDAV CZ 11.02.16';
         }
     }
 

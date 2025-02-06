@@ -13,7 +13,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Error Notification';
-            Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
             ToolTip = 'Specifies the Code of the Error Notification.';
         }
@@ -21,7 +20,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Success Notification';
-            Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
             ToolTip = 'Specifies the Code of the Success Notification.';
         }
@@ -65,7 +63,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Delete Date Formular Job Queue Log Entry';
-            Description = 'FN BEDAV SF 16.03.16';
             ToolTip = 'Specifies the period after which the log entries are deleted.';
         }
     }

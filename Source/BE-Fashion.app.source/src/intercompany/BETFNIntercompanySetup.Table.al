@@ -37,13 +37,11 @@ table 5232605 "BET FN Intercompany Setup"
         field(11; "Post Purchase Credit Memo"; Boolean)
         {
             Caption = 'Post Purchase Credit Memo';
-            Description = 'BEDAV THK 28.02.17';
             ToolTip = 'Specifies if Purchase Credit Memos will be posted';
         }
         field(12; "Use Fashion IC"; Boolean)
         {
             Caption = 'Use Fashion IC';
-            Description = 'beterna SKe 27.06.2019';
             ToolTip = 'Specifies if BE-terna Fashion IC is used instead of default Business Central IC.';
         }
         field(13; "IC Drop Shipping"; Boolean)

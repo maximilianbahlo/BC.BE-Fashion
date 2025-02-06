@@ -19,7 +19,6 @@ table 5407605 "BET FN In Season Item Trkg"
         field(3; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'beterna FD 04.09.18 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Location Code"; Code[10])
@@ -95,7 +94,6 @@ table 5407605 "BET FN In Season Item Trkg"
         field(25; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(26; "Sales Quantity (IC)"; Decimal)
@@ -103,12 +101,10 @@ table 5407605 "BET FN In Season Item Trkg"
             BlankZero = true;
             Caption = 'Sales Quantity (IC)';
             DecimalPlaces = 0 : 5;
-            Description = 'beterna FD 04.09.18';
         }
         field(27; "Company Name"; Text[30])
         {
             Caption = 'Company Name';
-            Description = 'beterna FD 04.09.18';
         }
     }
 

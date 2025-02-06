@@ -28,7 +28,6 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -50,7 +49,6 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(7; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -167,7 +165,6 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(29; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            Description = 'BEDAV LT 20.04.15';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. 2.';
         }

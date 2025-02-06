@@ -47,7 +47,6 @@ table 5079206 "BET FN Size Runs Assigned"
 
             CalcFormula = lookup("BET FN Size Runs Total"."Size Run Group" where(Code = field("Size Run")));
             Caption = 'Size Run Group';
-            Description = 'BEDAV USC 11.06.13';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Size Run Group.';
@@ -55,7 +54,6 @@ table 5079206 "BET FN Size Runs Assigned"
         field(5; "Size Run Group Sequence"; Integer)
         {
             Caption = 'Size Run Group Sequence';
-            Description = 'BEDAV USC 11.06.13';
             MinValue = 0;
             ToolTip = 'Specifies the Size Run Group Sequence.';
         }

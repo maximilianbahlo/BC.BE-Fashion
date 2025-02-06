@@ -38,7 +38,6 @@ table 5079416 "BET FN Package Line"
         field(5; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            Description = 'USC 13.04.11 Code13 => Code20';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code.';
         }
@@ -58,7 +57,6 @@ table 5079416 "BET FN Package Line"
         field(8; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
@@ -127,7 +125,6 @@ table 5079416 "BET FN Package Line"
         field(105; "Create from User"; Code[50])
         {
             Caption = 'Create from User';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ToolTip = 'Specifies the user that has created the package.';
         }
         field(106; "Create at Date"; Date)
@@ -146,7 +143,6 @@ table 5079416 "BET FN Package Line"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

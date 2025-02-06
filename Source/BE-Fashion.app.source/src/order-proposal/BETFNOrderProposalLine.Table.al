@@ -63,14 +63,12 @@ table 5232711 "BET FN Order Proposal Line"
         field(12; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             ToolTip = 'Specifies the Description.';
         }
         field(13; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             ToolTip = 'Specifies the Description 2.';
         }
@@ -100,7 +98,6 @@ table 5232711 "BET FN Order Proposal Line"
         field(17; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
@@ -108,7 +105,6 @@ table 5232711 "BET FN Order Proposal Line"
         field(18; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
             ToolTip = 'Specifies the Colour Description.';
         }
@@ -122,7 +118,6 @@ table 5232711 "BET FN Order Proposal Line"
         field(21; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
@@ -130,7 +125,6 @@ table 5232711 "BET FN Order Proposal Line"
         field(25; "Purch. Unit of Measure"; Code[10])
         {
             Caption = 'Purch. Unit of Measure';
-            Description = 'beterna MTH 10.09.18';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Unit of Measure of purchases.';
         }
@@ -138,7 +132,6 @@ table 5232711 "BET FN Order Proposal Line"
         {
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
-            Description = 'beterna MTH 10.09.18';
             Editable = false;
             InitValue = 1;
             ToolTip = 'Specifies the quantity per Unit of Measure.';
@@ -181,7 +174,6 @@ table 5232711 "BET FN Order Proposal Line"
             BlankZero = true;
             Caption = 'Outstanding Qty. To Provide (Base)';
             DecimalPlaces = 0 : 5;
-            Description = 'KBS beterna MTH 25.07.18';
             Editable = false;
             ToolTip = 'Specifies the Outstanding Quantity To Provide (Base).';
         }
@@ -256,7 +248,6 @@ table 5232711 "BET FN Order Proposal Line"
         {
 
             Caption = 'Component Line';
-            Description = 'KBS beterna MTH 25.07.18';
             ToolTip = 'Specifies the Component Line.';
         }
         field(300; Indention; Integer)

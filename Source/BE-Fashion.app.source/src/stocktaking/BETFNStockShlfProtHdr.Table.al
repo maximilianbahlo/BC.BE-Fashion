@@ -64,7 +64,6 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         field(7; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }

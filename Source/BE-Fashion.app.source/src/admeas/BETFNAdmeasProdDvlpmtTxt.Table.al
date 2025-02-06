@@ -34,12 +34,10 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
         field(4; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'beterna FD 21.06.17 Length 30->80';
         }
         field(5; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeas Prod Dvlpmt"."No.";
         }
     }

@@ -89,7 +89,6 @@ table 5079268 "BET FN Shipping Cost"
 
             CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
-            Description = 'FF';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Shipping Agent Name.';

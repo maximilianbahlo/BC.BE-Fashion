@@ -26,7 +26,6 @@ table 5407672 "BET FN Transport Medium"
         {
             CalcFormula = exist("Warehouse Activity Header" where("BET FN Transport Medium" = field(Code)));
             Caption = 'In Use in Whse. Act. Header';
-            Description = 'Flowfield';
             Editable = false;
             FieldClass = FlowField;
             ObsoleteState = Removed;

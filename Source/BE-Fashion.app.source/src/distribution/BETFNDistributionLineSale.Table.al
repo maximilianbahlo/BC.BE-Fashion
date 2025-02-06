@@ -148,7 +148,6 @@ table 5079292 "BET FN Distribution Line Sale"
         field(17; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
@@ -198,12 +197,10 @@ table 5079292 "BET FN Distribution Line Sale"
         field(24; "Branch No."; Code[20])
         {
             Caption = 'Branch No.';
-            Description = 'BEDAV AD 12.12.09 Table relation';
         }
         field(25; Description; Text[150])
         {
             Caption = 'Description';
-            Description = 'BEDAV AD 12.12.09 Länge erw.';
             ToolTip = 'Specifies the Description.';
         }
         field(26; Lot; Code[10])

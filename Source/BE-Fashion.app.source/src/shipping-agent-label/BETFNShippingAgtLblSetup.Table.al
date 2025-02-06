@@ -153,7 +153,6 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         field(200; "UPS Archive Request"; Code[20])
         {
             Caption = 'UPS Archive Request';
-            Description = 'UPS';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(201; "UPS Archive Response"; Code[20])

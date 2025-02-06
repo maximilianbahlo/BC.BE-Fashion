@@ -20,7 +20,6 @@ table 5079487 "BET FN EDI Event Journal"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -63,7 +62,6 @@ table 5079487 "BET FN EDI Event Journal"
         field(18; "Error Text"; Text[250])
         {
             Caption = 'Error Text';
-            Description = '50 --> 250 BEDAV CZ 11.03.16';
             ToolTip = 'Specifies the Error Text.';
         }
         field(5407700; "Document Type"; Enum "BET FN EDI Ev. Jnl. Doc. Type")
@@ -74,13 +72,11 @@ table 5079487 "BET FN EDI Event Journal"
         field(5407701; Finished; Boolean)
         {
             Caption = 'Finished';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies if the process is finished.';
         }
         field(5407702; "Finished By"; Text[80])
         {
             Caption = 'Finished By';
-            Description = 'BEDAV CZ 10.02.16';
             ToolTip = 'Specifies the user that has finished the process.';
         }
     }

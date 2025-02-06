@@ -102,7 +102,6 @@ table 5138661 "BET FN PDM Setup"
         field(24; "Show Details Page"; Option)
         {
             Caption = 'Show Details Page';
-            Description = 'BEDAV USC 21.08.12';
             InitValue = "Model Card";
             OptionCaption = 'Item Card,Model Card';
             OptionMembers = "Item Card","Model Card";
@@ -111,21 +110,18 @@ table 5138661 "BET FN PDM Setup"
         field(25; "Admeasurement Scale Nos."; Code[20])
         {
             Caption = 'Admeasurement Scale Nos.';
-            Description = 'beterna FD 21.06.17';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Admeasurement Scale number-series.';
         }
         field(26; "Prod. Admeasurement Scale Nos."; Code[20])
         {
             Caption = 'Prod. Admeasurement Scale Nos.';
-            Description = 'beterna FD 21.06.17';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Prod. Admeasurement Scale number-series.';
         }
         field(27; "Admeas. Scale Tolerance Factor"; Decimal)
         {
             Caption = 'Admeas. Scale Tolerance Factor';
-            Description = 'beterna FD 25.07.17';
             MinValue = 0;
             ToolTip = 'Specifies the Admeas. Scale Tolerance Factor.';
         }

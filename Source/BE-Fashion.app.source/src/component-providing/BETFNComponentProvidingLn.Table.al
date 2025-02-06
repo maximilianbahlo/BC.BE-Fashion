@@ -15,14 +15,12 @@ table 5407833 "BET FN Component Providing Ln"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = 'PK';
             TableRelation = "BET FN Component Providing Hdr"."No.";
             ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            Description = 'PK';
             ToolTip = 'Specifies the Line No.';
         }
         field(10; "Item No."; Code[20])

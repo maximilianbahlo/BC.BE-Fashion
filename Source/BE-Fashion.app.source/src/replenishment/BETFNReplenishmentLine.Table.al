@@ -41,14 +41,12 @@ table 5079397 "BET FN Replenishment Line"
         field(13; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
         field(14; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
-            Description = 'BEDAV USC 30=>50';
             ToolTip = 'Specifies the Item Description.';
         }
         field(15; "Location Code"; Code[10])
@@ -90,7 +88,6 @@ table 5079397 "BET FN Replenishment Line"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 29.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';

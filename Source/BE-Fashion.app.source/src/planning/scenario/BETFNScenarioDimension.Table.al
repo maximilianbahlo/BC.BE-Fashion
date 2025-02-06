@@ -21,7 +21,6 @@ table 5138657 "BET FN Scenario Dimension"
         field(2; "Code"; Code[20])
         {
             Caption = 'Code';
-            Description = 'siehe Planning Level';
             NotBlank = true;
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
             ToolTip = 'Specifies the Code.';

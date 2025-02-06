@@ -61,7 +61,6 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
         field(9; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }

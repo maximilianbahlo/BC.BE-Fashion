@@ -37,7 +37,6 @@ table 5138650 "BET FN Planning Value Cube"
         {
             AutoIncrement = true;
             Caption = 'Cube Entry No.';
-            Description = 'PK';
         }
         field(101; "Planning Document No."; Code[20])
         {
@@ -189,7 +188,6 @@ table 5138650 "BET FN Planning Value Cube"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 1';
-            Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
         {
@@ -198,7 +196,6 @@ table 5138650 "BET FN Planning Value Cube"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 2';
-            Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
         {
@@ -207,7 +204,6 @@ table 5138650 "BET FN Planning Value Cube"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 3';
-            Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
         {
@@ -216,7 +212,6 @@ table 5138650 "BET FN Planning Value Cube"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 4';
-            Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
         {
@@ -225,137 +220,110 @@ table 5138650 "BET FN Planning Value Cube"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 5';
-            Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(5000; "Free Purchase Limit"; Decimal)
         {
             Caption = 'Open To Buy';
-            Description = 'Kontrollbeleg';
         }
         field(6000; "Plan Target Sales Amount"; Decimal)
         {
             Caption = 'Plan Target Sales Amount';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6001; "Plan Target Sales Am. Net"; Decimal)
         {
             Caption = 'Plan Target Sales Am. Net';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6002; "Plan Target Discount"; Decimal)
         {
             Caption = 'Plan Target Discount';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6003; "Plan Target Discount Net"; Decimal)
         {
             Caption = 'Plan Target Discount Net';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6004; "Plan Target Sales Init. Inv."; Decimal)
         {
             Caption = 'Plan Target Sales Init. Inv.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6005; "Plan Target Sales Closing Inv."; Decimal)
         {
             Caption = 'Plan Target Sales Closing Inv.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6006; "Plan Target G.S.P. Reduction"; Decimal)
         {
             Caption = 'Plan Target G.S.P. Reduction';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6007; "Plan Target Sal. Am. Purch."; Decimal)
         {
             Caption = 'Plan Target Sal. Am. Purch.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6010; "Plan Target Qty. Sale"; Decimal)
         {
             Caption = 'Plan Target Qty. Turnover';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6011; "Plan Target Qty. Init. Inv."; Decimal)
         {
             Caption = 'Plan Target Qty. Init. Inv.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6012; "Plan Target Qty. Closing Inv."; Decimal)
         {
             Caption = 'Plan Target Qty. Closing Inv.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6013; "Plan Target Qty. Purchase"; Decimal)
         {
             Caption = 'Plan Target Qty. Purchase';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6020; "Plan Target Cost of Sales"; Decimal)
         {
             Caption = 'Plan Target Cost of Sales';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6021; "Plan Target Cost Init. Inv."; Decimal)
         {
             Caption = 'Plan Target Cost Init. Inv.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6022; "Plan Target Cost Closing Inv."; Decimal)
         {
             Caption = 'Plan Target Cost Closing Inv.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6023; "Plan Target Cost Am. Purch."; Decimal)
         {
             Caption = 'Plan Target Cost Val. Purch.';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6024; "Plan Target Purch. Limit 1"; Decimal)
         {
             Caption = 'Plan Target Purch. Limit 1';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6025; "Plan Target Purch. Limit 2"; Decimal)
         {
             Caption = 'Plan Target Purch. Limit 2';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6026; "Plan Target Purch. Limit 3"; Decimal)
         {
             Caption = 'Plan Target Purch. Limit 3';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6027; "Plan Target Purch. Limit 4"; Decimal)
         {
             Caption = 'Plan Target Purch. Limit 4';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6028; "Plan Target Purch. Limit 5"; Decimal)
         {
             Caption = 'Plan Target Purch. Limit 5';
-            Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(10000; "Proj. Sales Closing Inv."; Decimal)
         {
             Caption = 'Proj. Sales Closing Inv.';
-            Description = 'Kontrollbeleg: Hochrechnung';
         }
         field(10001; "Proj. Cost Closing Inv."; Decimal)
         {
             Caption = 'Proj. Cost Closing Inv.';
-            Description = 'Kontrollbeleg: Hochrechnung';
         }
         field(10002; "Proj. Qty. Closing Inv."; Decimal)
         {
             Caption = 'Proj. Qty. Closing Inv.';
-            Description = 'Kontrollbeleg: Hochrechnung';
         }
         field(10003; "Proj. Sales Amount"; Decimal)
         {
             Caption = 'Proj. Sales Amount';
-            Description = 'Kontrollbeleg: Hochrechnung';
         }
     }
 

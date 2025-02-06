@@ -37,17 +37,14 @@ table 5079455 "BET FN OUT PRICAT Line"
         field(6; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            Description = 'BEDAV BL 14.03.2016';
         }
         field(10; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
-            Description = 'BEDAV BL 14.03.2016';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#PRICAT';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Catalog Document No."; Text[35])
@@ -498,28 +495,23 @@ table 5079455 "BET FN OUT PRICAT Line"
         field(1091; "Product Group Fedas"; Text[35])
         {
             Caption = 'Product Group Fedas';
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies the Product Group Fedas.';
         }
         field(1092; "Image No. 2"; Text[70])
         {
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies the Image No. 2.';
         }
         field(1093; "Image No. 3"; Text[70])
         {
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies the Image No. 3.';
         }
         field(1094; "Image No. 4"; Text[70])
         {
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies the Image No. 4.';
         }
         field(1095; "Season Code BTE"; Text[35])
         {
             Caption = 'Season Code BTE';
-            Description = 'BEDAV BL 10.03.2016';
             ToolTip = 'Specifies the Season Code BTE.';
         }
     }

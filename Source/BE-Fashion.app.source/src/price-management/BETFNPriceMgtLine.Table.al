@@ -92,7 +92,6 @@ table 5079252 "BET FN Price Mgt Line"
         field(14; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             //This property is currently not supported
             //TestTableRelation = false;
@@ -107,7 +106,6 @@ table 5079252 "BET FN Price Mgt Line"
         field(30; "Reduction Method"; Option)
         {
             Caption = 'Reduction Method';
-            Description = 'BEDAV CZ 31.05.13 Optionswert Reduction Amount entfernt';
             OptionCaption = 'New Gross Sales Price,Reduction %';
             OptionMembers = "New Gross Sales Price","Reduction %";
             ToolTip = 'Specifies the Reduction Method.';
@@ -217,7 +215,6 @@ table 5079252 "BET FN Price Mgt Line"
         field(42; "Colour Code"; Code[35])
         {
             Caption = 'Colour (Filter)';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -402,7 +399,6 @@ table 5079252 "BET FN Price Mgt Line"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';
@@ -419,7 +415,6 @@ table 5079252 "BET FN Price Mgt Line"
         field(70; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
-            Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
             ToolTip = 'Specifies the Customer Price Group.';
         }
@@ -441,7 +436,6 @@ table 5079252 "BET FN Price Mgt Line"
         field(80; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            Description = 'BEDAV FD 31.01.17';
             ToolTip = 'Specifies the Item No. 2.';
 
             // trigger OnLookup()

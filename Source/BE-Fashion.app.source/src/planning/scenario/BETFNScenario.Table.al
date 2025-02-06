@@ -25,7 +25,6 @@ table 5138656 "BET FN Scenario"
         field(3; Active; Boolean)
         {
             Caption = 'Active';
-            Description = 'nur ein Szenario kann aktiv sein';
             ToolTip = 'Specifies the Active.';
         }
         field(10; "Start Date"; Date)
@@ -116,24 +115,20 @@ table 5138656 "BET FN Scenario"
         field(71; "Calculation (WR)"; Decimal)
         {
             Caption = 'Calculation (WR)';
-            Description = 'BEDAV LINK 110331: notwendig für Bestände';
         }
         field(100; Fluctuation; Decimal)
         {
             Caption = 'Fluctuation';
-            Description = 'Abweichung in %';
             ToolTip = 'Specifies the Fluctuation.';
         }
         field(101; "Purch. Val. in Purch. Order %"; Decimal)
         {
             Caption = 'Purch. Val. in Purch. Order %';
-            Description = '%-Anteil des gesamten Jahres-EK-WE, der z.Zt. in Bestellungen steckt';
             ToolTip = 'Specifies the Purch. Val. in Purch. Order %.';
         }
         field(102; "VAT %"; Decimal)
         {
             Caption = 'MwSt. %';
-            Description = 'BEDAV LINK 120502';
             ToolTip = 'Specifies the VAT %.';
         }
     }

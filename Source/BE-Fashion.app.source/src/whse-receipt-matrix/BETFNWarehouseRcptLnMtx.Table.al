@@ -28,7 +28,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -60,7 +59,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(9; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(10; Text; Text[50])
         {

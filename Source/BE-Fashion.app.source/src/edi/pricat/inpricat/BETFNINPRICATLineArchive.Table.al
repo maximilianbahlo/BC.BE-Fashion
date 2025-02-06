@@ -110,12 +110,10 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         {
 
             Caption = 'Vendor Item No. (internal)';
-            Description = 'beterna BL 30.07.2018';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#PRICAT';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Catalog Document No."; Text[35])
@@ -567,31 +565,26 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         {
 
             Caption = 'Fedas';
-            Description = 'beterna BL 30.07.2018';
         }
         field(1092; "Picture No. 2"; Text[70])
         {
 
             Caption = 'Picture No. 2';
-            Description = 'beterna BL 30.07.2018';
         }
         field(1093; "Picture No. 3"; Text[70])
         {
 
             Caption = 'Picture No. 3';
-            Description = 'beterna BL 30.07.2018';
         }
         field(1094; "Picture No. 4"; Text[70])
         {
 
             Caption = 'Picture No. 4';
-            Description = 'beterna BL 30.07.2018';
         }
         field(1095; "BTE Season Code"; Text[35])
         {
 
             Caption = 'BTE Season Code';
-            Description = 'beterna BL 30.07.2018';
         }
         field(10001; "Time Archived"; Time)
         {
@@ -606,7 +599,6 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ToolTip = 'Specifies the user that has archived the document.';
         }
         field(10004; "Version No."; Integer)
@@ -617,147 +609,120 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         field(5407700; "Manual Archived"; Boolean)
         {
             Caption = 'Manual Archived';
-            Description = 'BEDAV CZ 11.02.16';
             ToolTip = 'Specifies if the document was manually archived.';
         }
         field(5407701; "Item No. (internal)"; Code[20])
         {
             Caption = 'Item No. (internal)';
-            Description = 'BEDAV CZ 11.02.16';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. (internal).';
         }
         field(5407702; "Variant Code (internal)"; Code[10])
         {
             Caption = 'Variant Code (internal)';
-            Description = 'BEDAV CZ 11.02.16';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
         field(5407703; "Size Run (internal)"; Code[10])
         {
             Caption = 'Size Run Code (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407704; "Size (internal)"; Code[10])
         {
             Caption = 'Size (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407705; "Colour (internal)"; Code[35])
         {
             Caption = 'Colour Code (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407706; "Brand (internal)"; Code[10])
         {
             Caption = 'Brand (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407707; "Season (internal)"; Code[10])
         {
             Caption = 'Season (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407708; "Item Category (internal)"; Code[10])
         {
             Caption = 'Item Category (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407709; "House Colour (internal)"; Code[10])
         {
             Caption = 'House Colour (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407710; "Product Group Code (internal)"; Code[10])
         {
             Caption = 'Product Group Code (internal)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407711; "First Poss. Order Date (int.)"; Date)
         {
             Caption = 'First Poss. Order Date (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407712; "Last Poss. Order Date (int.)"; Date)
         {
             Caption = 'Last Poss. Order Date (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407713; "Earliest Delivery Date (int.)"; Date)
         {
             Caption = 'Earliest Delivery Date (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407714; "Latest Delivery Date (int.)"; Date)
         {
             Caption = 'Latest Delivery Date (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407715; "Vendor Colour (int.)"; Code[35])
         {
             Caption = 'Vendor Colour (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407716; "Colour Description (int.)"; Text[50])
         {
             Caption = 'Colour Description (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407717; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407718; "Country of Origin Code (int.)"; Code[10])
         {
             Caption = 'Country of Origin Code (int.)';
-            Description = 'BEDAV CZ 11.02.16';
             TableRelation = "Country/Region";
         }
         field(5407719; "Currency Code (Purchase)"; Text[35])
         {
             Caption = 'Currency Code (Purchase)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407720; "Currency Code (Sale)"; Text[35])
         {
             Caption = 'Currency Code (Sale)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407721; "Starting Date Price (int.)"; Date)
         {
             Caption = 'Starting Date Price (int.)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407722; "Customer Price Group (int.)"; Code[10])
         {
             Caption = 'Debitorenpreisgruppe (intern)';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407723; "EDI Partner Description"; Text[80])
         {
 
             CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
-            Description = 'BEDAV CZ 11.02.16';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5407724; "Gross Weight (int.)"; Decimal)
         {
             Caption = 'Gross Weight';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407725; "New Item Variant"; Boolean)
         {
             Caption = 'New Item Variant';
-            Description = 'BEDAV CZ 11.02.16';
         }
         field(5407726; "No Process"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'beterna BL 10.05.2017';
             ToolTip = 'Specifies if line should not be processed.';
         }
     }

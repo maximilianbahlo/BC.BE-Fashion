@@ -153,7 +153,6 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         {
             DataClassification = CustomerContent;
             Caption = 'Process Type';
-            Description = 'FN WHS,Pflege NUR über Kopf, keine Abweichung zum Kopf, für C68007';
             OptionCaption = ' ,Stacking,Whse. Replenishment,Transfer';
             OptionMembers = " ",Stacking,"Whse. Replenishment",Transfer;
         }

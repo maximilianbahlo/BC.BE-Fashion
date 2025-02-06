@@ -36,7 +36,6 @@ table 5138700 "BET FN Bundle Line"
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
@@ -142,7 +141,6 @@ table 5138700 "BET FN Bundle Line"
         field(13; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
@@ -150,7 +148,6 @@ table 5138700 "BET FN Bundle Line"
         field(14; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
         }
         field(30; "Field 1"; Code[10])
         {
@@ -616,7 +613,6 @@ table 5138700 "BET FN Bundle Line"
         {
             Caption = 'Qty. per Lot Colour';
             DecimalPlaces = 0 : 3;
-            Description = 'Anzahl=1';
             Editable = false;
             ToolTip = 'Specifies the Quantity per Lot Colour.';
         }
@@ -627,7 +623,6 @@ table 5138700 "BET FN Bundle Line"
                                                                          "Line Type" = const(Colour)));
             Caption = 'Quantity per Lot';
             DecimalPlaces = 0 : 3;
-            Description = 'Anzahl=1 FF';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Quantity per Lot.';
@@ -636,7 +631,6 @@ table 5138700 "BET FN Bundle Line"
         {
             AutoFormatType = 2;
             Caption = 'Amount per Lot Colour';
-            Description = 'Anzahl=1';
             Editable = false;
         }
         field(63; "Sales Amount per Lot"; Decimal)
@@ -647,35 +641,30 @@ table 5138700 "BET FN Bundle Line"
             CalcFormula = sum("BET FN Bundle Line"."Amount per Lot Colour" where("Bundle No." = field("Bundle No."),
                                                                            "Line Type" = const(Colour)));
             Caption = 'Sales Amount per Lot';
-            Description = 'Anzahl=1 FF';
             Editable = false;
             FieldClass = FlowField;
         }
         field(65; "Total Quantity (Colour,Base)"; Decimal)
         {
             Caption = 'Total Quantity (Colour,Base)';
-            Description = 'Anzahl>1';
             Editable = false;
         }
         field(66; "Sales Amount (Colour,Base)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Sales Amount (Colour,Base)';
-            Description = 'Anzahl>1';
             Editable = false;
         }
         field(68; "Purchase Amount (Colour,Base)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Purchase Amount (Colour,Base)';
-            Description = 'Anzahl>1';
             Editable = false;
         }
         field(72; "Unit Price"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'Unit Price';
-            Description = 'pro Teil';
         }
         field(73; Status; Option)
         {

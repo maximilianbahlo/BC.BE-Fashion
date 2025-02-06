@@ -20,7 +20,6 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
         field(2501; "Record Key 2_2"; Text[6])
         {
             Caption = 'Record Key 2_2';
-            Description = '#INVKO2';
         }
         field(2502; "Invoicing Party Name 1"; Text[35])
         {
@@ -325,7 +324,6 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
         field(2577; "Free Text"; Text[250])
         {
             Caption = 'Free Text';
-            Description = 'eigentlich 350';
         }
         field(10001; "Time Archived"; Time)
         {
@@ -338,7 +336,6 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
         }
         field(10004; "Version No."; Integer)
         {

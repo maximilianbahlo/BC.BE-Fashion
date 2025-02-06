@@ -181,7 +181,6 @@ table 5138709 "BET FN Collection Line"
         field(101; "Nos. of Items"; Integer)
         {
             Caption = 'No. of Item';
-            Description = 'FlowField CalcFormula';
             Editable = false;
         }
         field(102; "Nos. Styles"; Integer)

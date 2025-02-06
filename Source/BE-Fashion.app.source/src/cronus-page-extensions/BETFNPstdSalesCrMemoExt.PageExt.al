@@ -56,7 +56,6 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                     ApplicationArea = All;
                     Caption = 'OUT INVOIC';
                     ToolTip = 'OUT INVOIC';
-                    Description = 'FN EDI';
                     Image = List;
                     RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(114),

@@ -66,13 +66,11 @@ table 5079208 "BET FN Sizes Assigned"
         field(20; "Print Size"; Code[10])
         {
             Caption = 'Print Size';
-            Description = 'BEDAV USC 20.05.14';
             ToolTip = 'Specifies the Size that is printed on reports.';
         }
         field(5; "Capture Disabled"; Boolean)
         {
             Caption = 'Capture Disabled';
-            Description = 'Fashion EKM';
 
             trigger OnValidate()
             begin
@@ -82,13 +80,11 @@ table 5079208 "BET FN Sizes Assigned"
         field(6; "Size Run Group"; Code[10])
         {
             Caption = 'Size Run Group';
-            Description = 'Fashion EKM';
             TableRelation = "BET FN Size Run Group";
         }
         field(7; "Short Description"; Text[30])
         {
             Caption = 'Short Description';
-            Description = 'Fashion EKM';
         }
     }
 

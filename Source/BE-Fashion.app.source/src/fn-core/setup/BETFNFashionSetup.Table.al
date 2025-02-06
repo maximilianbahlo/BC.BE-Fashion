@@ -646,7 +646,6 @@ table 5079200 "BET FN Fashion Setup"
         field(330; "PostWithemptGen.Bus.PosGr.allo"; Boolean)
         {
             Caption = 'Posting with empty Gen. Bus. Posting Gr. allowed';
-            Description = 'BEDAV SF 18.03.16';
             ToolTip = 'Specifies if posting with an empty General Business Posting Group is allowed.';
         }
         field(352; "Item Numbering"; Option)

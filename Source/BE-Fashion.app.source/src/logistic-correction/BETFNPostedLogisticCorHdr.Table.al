@@ -19,7 +19,6 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -84,7 +83,6 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(12; "Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
             ToolTip = 'Specifies the General Business Posting Group.';
         }
@@ -160,7 +158,6 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(901; "Source No. Series"; Code[20])
         {
             Caption = 'Source No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Source No. Series.';

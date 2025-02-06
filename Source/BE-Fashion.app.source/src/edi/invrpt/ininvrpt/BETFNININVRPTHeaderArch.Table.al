@@ -27,7 +27,6 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -44,7 +43,6 @@ table 5407719 "BET FN IN INVRPT Header Arch"
                                                                                            "Source Line No." = const(0),
                                                                                            "Version No." = field("Version No.")));
             Caption = 'Error Text';
-            Description = 'beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -114,7 +112,6 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         field(102; "Location Code (internal)"; Code[10])
         {
             Caption = 'Location Code (internal)';
-            Description = 'BEDAV OL CZ 22.10.14 Caption geändert';
             TableRelation = Location.Code;
             ToolTip = 'Specifies the Location Code (internal).';
         }
@@ -138,130 +135,109 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         field(106; "Sell-to Customer No."; Code[20])
         {
             Caption = 'Sell-to Customer No.';
-            Description = 'BEDAV BL 01.02.2017';
             TableRelation = Customer;
             ToolTip = 'Specifies the Sell-to Customer No.';
         }
         field(107; "Bill-to Customer No."; Code[20])
         {
             Caption = 'Bill-to Customer No.';
-            Description = 'BEDAV BL 01.02.2017';
             TableRelation = Customer;
             ToolTip = 'Specifies the Bill-to Customer No.';
         }
         field(109; "Currency Code (internal)"; Code[10])
         {
             Caption = 'Currency Code (internal)';
-            Description = 'BEDAV BL 01.02.2017';
             TableRelation = Currency;
             ToolTip = 'Specifies the Currency Code (internal).';
         }
         field(110; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV BL 01.02.2017';
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(111; "Process Inventory"; Boolean)
         {
             Caption = 'Process Inventory';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Process Inventory.';
         }
         field(112; "Process Transfer"; Boolean)
         {
             Caption = 'Process Transfer';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Process Transfer.';
         }
         field(113; "Process Transit Transfer"; Boolean)
         {
             Caption = 'Process Transit Transfer';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Process Transit Transfer.';
         }
         field(114; "Process Inventory Correction"; Boolean)
         {
             Caption = 'Process Inventory Correction';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Process Inventory Correction.';
         }
         field(115; "Process Returned Quantity"; Boolean)
         {
             Caption = 'Process Returned Quantity';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Process Returned Quantity.';
         }
         field(116; "Process Inventory Withdraw"; Boolean)
         {
             Caption = 'Process Inventory Withdraw';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Process Inventory Withdraw.';
         }
         field(118; "Post INVRPT Correction as Sale"; Boolean)
         {
             Caption = 'Post INVRPT Correction as Sale';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Post INVRPT Correction as Sale.';
         }
         field(119; "Transit Location Code Branch"; Code[10])
         {
             Caption = 'Transit Location Code Branch';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Transit Location Code Branch.';
         }
         field(120; "Transit Location Code Central"; Code[10])
         {
             Caption = 'Transit Location Central Warehouse';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Transit Location Code Central.';
         }
         field(121; "Post INVRPT Returned Qty Imm."; Boolean)
         {
             Caption = 'Post INVRPT Returned Qty Immediately';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Post INVRPT Returned Qty Imm.';
         }
         field(122; "Post INVRPT Inventory Imm."; Boolean)
         {
             Caption = 'Post INVRPT Phys. Inventory Immediately';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Post INVRPT Inventory Imm.';
         }
         field(123; "Allow Lines without Phys. Inv"; Boolean)
         {
             Caption = 'Allow Lines without Phys. Inventory';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Allow Lines without Phys. Inv.';
         }
         field(124; "Return Order Mandatory"; Boolean)
         {
             Caption = 'Return Order Mandatory for Customer Returns';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies if a return order is mandatory.';
         }
         field(125; "Return Order for Invt. Withdr."; Boolean)
         {
             Caption = 'Create Return Order for neg. Inventory Withdraw';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Return Order for Invt. Withdr.';
         }
         field(126; "Multiple INVRPTs allowed"; Boolean)
         {
             Caption = 'Multiple INVRPTs allowed';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the Multiple INVRPTs allowed.';
         }
         field(127; "Invoice No. is SLSRPT No."; Boolean)
         {
             Caption = 'Invoice No. is INVRPT / SLSRPT No.';
-            Description = 'BEDAV BL 01.02.2017';
         }
         field(128; "New Posting Date"; Date)
         {
             Caption = 'New Posting Date';
-            Description = 'BEDAV BL 01.02.2017';
             ToolTip = 'Specifies the New Posting Date.';
         }
         field(1001; "Record Key"; Text[6])
@@ -392,7 +368,6 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ToolTip = 'Specifies the user that has archived the document.';
         }
         field(10004; "Version No."; Integer)

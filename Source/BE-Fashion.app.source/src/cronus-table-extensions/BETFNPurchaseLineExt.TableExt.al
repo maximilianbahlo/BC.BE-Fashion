@@ -1061,14 +1061,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Phys. Inventory';
-            Description = 'FN KONSI CZ 12.02.16';
             Editable = false;
         }
         field(5407707; "BET FN Phys. Inv. Doc. No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Doc. No.';
-            Description = 'FN KONSI CZ 12.02.16';
             Editable = false;
         }
         field(5407708; "BET FN Phys. Qty. (Calculated)"; Decimal)
@@ -1076,7 +1074,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Qty. (Calculated)';
             DecimalPlaces = 0 : 5;
-            Description = 'FN KONSI CZ 12.02.16';
             Editable = false;
         }
         field(5407709; "BET FN Phys. Qty. (Phys. Inv.)"; Decimal)
@@ -1084,7 +1081,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Qty. (Phys. Inventory)';
             DecimalPlaces = 0 : 5;
-            Description = 'FN KONSI CZ 12.02.16';
             Editable = false;
         }
         field(5407710; "BET FN Freight Charge Line"; Boolean)

@@ -20,7 +20,6 @@ table 5138674 "BET FN Colour Position Mtx Txt"
         field(2; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             //This property is currently not supported
             //TestTableRelation = false;

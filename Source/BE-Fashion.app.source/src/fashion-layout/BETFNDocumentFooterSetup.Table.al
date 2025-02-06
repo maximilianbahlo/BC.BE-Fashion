@@ -6,7 +6,6 @@ table 5407827 "BET FN Document Footer Setup"
 {
 
     Caption = 'Document Footer Setup';
-    Description = 'beterna LS 05.06.2018';
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Document Foo Setup Lt";
     DrillDownPageId = "BET FN Document Foo Setup Lt";

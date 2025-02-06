@@ -49,7 +49,6 @@ table 5232608 "BET FN Control Line Co Setup"
         field(15; "Show in FICO Control Center"; Boolean)
         {
             Caption = 'Show in FICO Control Center';
-            Description = 'BE.Terna FL 20.03.17 - Ticket 807';
             InitValue = true;
             ToolTip = 'Specifies if the control lines will be shown in the FICO Control Center.';
         }
@@ -57,7 +56,6 @@ table 5232608 "BET FN Control Line Co Setup"
         field(16; "Show in MDE Log.Control Center"; Boolean)
         {
             Caption = 'Show in MDE Log.Control Center';
-            Description = 'beterna SFI 05.05.20@PMDE';
             ToolTip = 'Specifies if the control lines will be shown in the MDE Logistics Control Center.';
         }
         #endregion [pmde]

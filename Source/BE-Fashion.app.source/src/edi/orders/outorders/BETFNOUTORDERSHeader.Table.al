@@ -26,7 +26,6 @@ table 5079458 "BET FN OUT ORDERS Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -102,7 +101,6 @@ table 5079458 "BET FN OUT ORDERS Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#Infozeile';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
@@ -133,7 +131,6 @@ table 5079458 "BET FN OUT ORDERS Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#KOPORD';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Order Type Code"; Text[3])
@@ -274,7 +271,6 @@ table 5079458 "BET FN OUT ORDERS Header"
         field(3001; "Record Key 3"; Text[6])
         {
             Caption = 'Record Key 3';
-            Description = '#ENDORD';
             ToolTip = 'Specifies the Record Key 3.';
         }
         field(3002; "Number of Lines"; Text[6])

@@ -215,7 +215,6 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
 
             Caption = 'Comp. Document No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         #endregion FN KBS

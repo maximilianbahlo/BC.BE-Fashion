@@ -331,7 +331,6 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
         field(5079330; "UPS Customer Context"; Text[20])
         {
             Caption = 'UPS Customer Context';
-            Description = 'max. 512 - bei uns 20 wg. Belegnr.';
         }
         field(5079331; "UPS Goods Description"; Text[35])
         {

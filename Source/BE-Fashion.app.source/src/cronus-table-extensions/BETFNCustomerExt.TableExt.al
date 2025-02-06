@@ -425,7 +425,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
-            Description = 'FN EDI';
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }

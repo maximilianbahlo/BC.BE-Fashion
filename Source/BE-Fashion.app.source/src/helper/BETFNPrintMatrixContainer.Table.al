@@ -40,7 +40,6 @@ table 5079403 "BET FN Print Matrix Container"
         field(7; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 16.10.15 Code10 => Code35';
         }
         field(8; "Size Run"; Code[10])
         {
@@ -106,7 +105,6 @@ table 5079403 "BET FN Print Matrix Container"
         {
             AutoFormatType = 1;
             Caption = 'Betrag incl. VAT';
-            Description = 'FN TB 13.06.14: Price inc. VAT -> Amount incl. VAT';
         }
         field(23; "Allow Invoice Disc."; Boolean)
         {
@@ -125,14 +123,12 @@ table 5079403 "BET FN Print Matrix Container"
         field(26; "VAT Calculation Type"; Enum "Tax Calculation Type")
         {
             Caption = 'VAT Calculation Type';
-            Description = 'FN TB 20.05.14';
             Editable = false;
         }
         field(27; "Inv. Discount Amount"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Invoice Discount';
-            Description = 'FN TB 20.05.14, 13.06.14 umbenannt';
         }
         field(28; Amount; Decimal)
         {
@@ -147,7 +143,6 @@ table 5079403 "BET FN Print Matrix Container"
         field(30; "VAT Identifier"; Code[20])
         {
             Caption = 'VAT Identifier';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
         }
         field(101; "Quantity 1"; Decimal)
         {
@@ -924,7 +919,6 @@ table 5079403 "BET FN Print Matrix Container"
         field(31; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 16.10.15 Text30 => Text50';
             Editable = true;
         }
         field(32; "No. 2"; Code[20])
@@ -935,14 +929,12 @@ table 5079403 "BET FN Print Matrix Container"
         field(33; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
-            Description = 'BEDAV USC 16.10.15';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
         }
         field(34; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             Caption = 'Source Document';
-            Description = 'FN CLI 15.03.18';
             Editable = false;
         }
         field(35; "Source Table"; Integer)

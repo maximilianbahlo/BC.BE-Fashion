@@ -22,7 +22,6 @@ table 5079418 "BET FN Advice Header"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -138,7 +137,6 @@ table 5079418 "BET FN Advice Header"
         field(16; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Purchaser Code.';
         }
@@ -159,7 +157,6 @@ table 5079418 "BET FN Advice Header"
         field(26; "Vendor Invoice No."; Code[35])
         {
             Caption = 'Vendor Invoice No.';
-            Description = 'beterna USC 13.03.2018 Code20 => Code35';
             ToolTip = 'Specifies the Vendor Invoice No.';
         }
         field(35; "Currency Code"; Code[10])
@@ -315,7 +312,6 @@ table 5079418 "BET FN Advice Header"
         field(71; "Shipping No. Series"; Code[20])
         {
             Caption = 'Shipping No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(72; "Quantity Received"; Decimal)

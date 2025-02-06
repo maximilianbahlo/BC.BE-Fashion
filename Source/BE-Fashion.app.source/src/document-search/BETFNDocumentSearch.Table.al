@@ -163,7 +163,6 @@ table 5407524 "BET FN Document Search"
         {
 
             Caption = 'External Document No. Filter';
-            Description = 'beterna USC 13.03.2018 Code20 => Code35';
             FieldClass = FlowFilter;
             ToolTip = 'Specifies the External Document No. Filter.';
         }
@@ -171,7 +170,6 @@ table 5407524 "BET FN Document Search"
         {
 
             Caption = 'Kred.-Lieferungsnr. Filter';
-            Description = 'beterna USC 13.03.2018 Code20 => Code35';
             FieldClass = FlowFilter;
             ToolTip = 'Specifies the Vendor Shipment No. Filter.';
         }
@@ -179,7 +177,6 @@ table 5407524 "BET FN Document Search"
         {
 
             Caption = 'Kred.-Rechnungsnr. Filter';
-            Description = 'beterna USC 13.03.2018 Code20 => Code35';
             FieldClass = FlowFilter;
             ToolTip = 'Specifies the Vendor Invoice No. Filter.';
         }

@@ -80,7 +80,6 @@ table 5138649 "BET FN Planning View"
         field(322; "Timestamp Reference Values"; DateTime)
         {
             Caption = 'Timestamp Reference Values';
-            Description = 'OBSOLET??';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -137,7 +136,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Sales Amount';
             DecimalPlaces = 2 : 2;
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Amount.';
             trigger OnValidate()
             begin
@@ -147,7 +145,6 @@ table 5138649 "BET FN Planning View"
         field(2011; "Plan Sal. Am. Difference %"; Decimal)
         {
             Caption = 'Plan Sal. Am. Difference %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sal. Am. Difference %.';
             trigger OnValidate()
             begin
@@ -157,7 +154,6 @@ table 5138649 "BET FN Planning View"
         field(2012; "Plan Sal. Am. incl. Discount"; Decimal)
         {
             Caption = 'Plan Sal. Am. incl. Discount';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sal. Am. incl. Discount.';
             trigger OnValidate()
             begin
@@ -167,22 +163,18 @@ table 5138649 "BET FN Planning View"
         field(2013; "Plan Sales Amount Net"; Decimal)
         {
             Caption = 'Plan Sales Amount Net';
-            Description = 'Plan';
         }
         field(2014; "Plan Gross Profit"; Decimal)
         {
             Caption = 'Plan Gross Profit';
-            Description = 'Plan';
         }
         field(2015; "Plan Gross Profit Rate %"; Decimal)
         {
             Caption = 'Plan Gross Profit Rate %';
-            Description = 'Plan';
         }
         field(2016; "Plan Sales Percentage"; Decimal)
         {
             Caption = 'Plan Sales Percentage';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Percentage.';
             trigger OnValidate()
             begin
@@ -193,7 +185,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Sales Discount';
             DecimalPlaces = 2 : 2;
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Discount.';
             trigger OnValidate()
             begin
@@ -203,7 +194,6 @@ table 5138649 "BET FN Planning View"
         field(2021; "Plan Sales Discount %"; Decimal)
         {
             Caption = 'Plan Sales Discount %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Discount %.';
             trigger OnValidate()
             begin
@@ -213,7 +203,6 @@ table 5138649 "BET FN Planning View"
         field(2030; "Plan Sales Init. Inv."; Decimal)
         {
             Caption = 'Plan Sales Init. Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Init. Inv.';
             trigger OnValidate()
             begin
@@ -223,7 +212,6 @@ table 5138649 "BET FN Planning View"
         field(2031; "Plan Sales Closing Inv."; Decimal)
         {
             Caption = 'Plan Sales Closing Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Closing Inv.';
             trigger OnValidate()
             begin
@@ -233,7 +221,6 @@ table 5138649 "BET FN Planning View"
         field(2032; "Plan Sales Inv. Change"; Decimal)
         {
             Caption = 'Plan Sales Inv. Change';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Inv. Change.';
             trigger OnValidate()
             begin
@@ -243,7 +230,6 @@ table 5138649 "BET FN Planning View"
         field(2040; "Plan Gross Sales Pr. Reduction"; Decimal)
         {
             Caption = 'Plan Gross Sales Pr. Reduction';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Gross Sales Pr. Reduction.';
             trigger OnValidate()
             begin
@@ -253,7 +239,6 @@ table 5138649 "BET FN Planning View"
         field(2041; "Plan Gross Sales Pr. Red. %"; Decimal)
         {
             Caption = 'Plan Gross Sales Pr. Red. %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan VK BPA %.';
             trigger OnValidate()
             begin
@@ -263,7 +248,6 @@ table 5138649 "BET FN Planning View"
         field(2050; "Plan Sales Am. Purchase"; Decimal)
         {
             Caption = 'Plan Sales Am. Purchase';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Am. Purchase.';
             trigger OnValidate()
             begin
@@ -273,7 +257,6 @@ table 5138649 "BET FN Planning View"
         field(2051; "Plan Sales Am. Purch. 1"; Decimal)
         {
             Caption = 'Plan Sales Am. Purch. 1';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -283,7 +266,6 @@ table 5138649 "BET FN Planning View"
         field(2052; "Plan Sales Am. Purch. 2"; Decimal)
         {
             Caption = 'Plan Sales Am. Purch. 2';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -293,7 +275,6 @@ table 5138649 "BET FN Planning View"
         field(2053; "Plan Sales Am. Purch. 3"; Decimal)
         {
             Caption = 'Plan Sales Am. Purch. 3';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -303,7 +284,6 @@ table 5138649 "BET FN Planning View"
         field(2054; "Plan Sales Am. Purch. 4"; Decimal)
         {
             Caption = 'Plan Sales Am. Purch. 4';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -313,7 +293,6 @@ table 5138649 "BET FN Planning View"
         field(2055; "Plan Sales Am. Purch. 5"; Decimal)
         {
             Caption = 'Plan Sales Am. Purch. 5';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -323,14 +302,12 @@ table 5138649 "BET FN Planning View"
         field(2060; "Plan Sales Avg. Inv."; Decimal)
         {
             Caption = 'Plan Sales Avg. Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Sales Avg. Inv.';
         }
         field(2061; "Plan Limit 1 %"; Decimal)
         {
             Caption = 'Plan Limit 1 %';
             ToolTip = 'Plan Limit 1 %';
-            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
             begin
@@ -341,7 +318,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Limit 2 %';
             ToolTip = 'Plan Limit 2 %';
-            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
             begin
@@ -352,7 +328,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Limit 3 %';
             ToolTip = 'Plan Limit 3 %';
-            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
             begin
@@ -363,7 +338,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Limit 4 %';
             ToolTip = 'Plan Limit 4 %';
-            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
             begin
@@ -374,7 +348,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Limit 5 %';
             ToolTip = 'Plan Limit 5 %';
-            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
 
             trigger OnValidate()
             begin
@@ -384,7 +357,6 @@ table 5138649 "BET FN Planning View"
         field(2110; "Plan Qty. Sale"; Decimal)
         {
             Caption = 'Plan Qty. Sale';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Sale.';
             trigger OnValidate()
             begin
@@ -394,7 +366,6 @@ table 5138649 "BET FN Planning View"
         field(2111; "Plan Qty. Sale Diff. %"; Decimal)
         {
             Caption = 'Plan Qty. Sale Diff. %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Sale Diff. %.';
             trigger OnValidate()
             begin
@@ -404,7 +375,6 @@ table 5138649 "BET FN Planning View"
         field(2130; "Plan Qty. Init. Inv."; Decimal)
         {
             Caption = 'Plan Qty. Init. Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Init. Inv.';
             trigger OnValidate()
             begin
@@ -414,7 +384,6 @@ table 5138649 "BET FN Planning View"
         field(2131; "Plan Qty. Closing Inv."; Decimal)
         {
             Caption = 'Plan Qty. Closing Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Closing Inv.';
             trigger OnValidate()
             begin
@@ -424,7 +393,6 @@ table 5138649 "BET FN Planning View"
         field(2132; "Plan Qty. Inv. Change"; Decimal)
         {
             Caption = 'Plan Qty. Inv. Change';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Inv. Change.';
             trigger OnValidate()
             begin
@@ -434,7 +402,6 @@ table 5138649 "BET FN Planning View"
         field(2133; "Plan Qty. Closing Inv. %"; Decimal)
         {
             Caption = 'Plan Qty. Closing Inv. %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Closing Inv. %.';
             trigger OnValidate()
             begin
@@ -444,7 +411,6 @@ table 5138649 "BET FN Planning View"
         field(2150; "Plan Qty. Purchase"; Decimal)
         {
             Caption = 'Plan Qty. Purchase';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Purchase.';
             trigger OnValidate()
             begin
@@ -454,13 +420,11 @@ table 5138649 "BET FN Planning View"
         field(2160; "Plan Qty. Avg. Inv."; Decimal)
         {
             Caption = 'Plan Qty. Avg. Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Qty. Avg. Inv.';
         }
         field(2210; "Plan Cost of Sales"; Decimal)
         {
             Caption = 'Plan Cost of Sales';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost of Sales.';
             trigger OnValidate()
             begin
@@ -470,7 +434,6 @@ table 5138649 "BET FN Planning View"
         field(2211; "Plan Cost of Sales %"; Decimal)
         {
             Caption = 'Plan Cost of Sales %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost of Sales %.';
             trigger OnValidate()
             begin
@@ -480,7 +443,6 @@ table 5138649 "BET FN Planning View"
         field(2230; "Plan Cost Init. Inv."; Decimal)
         {
             Caption = 'Plan Cost Init. Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost Init. Inv.';
             trigger OnValidate()
             begin
@@ -490,7 +452,6 @@ table 5138649 "BET FN Planning View"
         field(2231; "Plan Cost Closing Inv."; Decimal)
         {
             Caption = 'Plan Cost Closing Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost Closing Inv.';
             trigger OnValidate()
             begin
@@ -500,7 +461,6 @@ table 5138649 "BET FN Planning View"
         field(2232; "Plan Cost Inv. Change"; Decimal)
         {
             Caption = 'Plan Cost Inv. Change';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost Inv. Change.';
             trigger OnValidate()
             begin
@@ -510,7 +470,6 @@ table 5138649 "BET FN Planning View"
         field(2250; "Plan Cost Am. Purchase"; Decimal)
         {
             Caption = 'Plan Cost Amount Purchase';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost Am. Purchase.';
             trigger OnValidate()
             begin
@@ -521,7 +480,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Cost Amount Purchase 1';
             ToolTip = 'Plan Cost Amount Purchase 1';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -532,7 +490,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Cost Amount Purchase 2';
             ToolTip = 'Plan Cost Amount Purchase 2';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -543,7 +500,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Cost Amount Purchase 3';
             ToolTip = 'Plan Cost Amount Purchase 3';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -554,7 +510,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Cost Amount Purchase 4';
             ToolTip = 'Plan Cost Amount Purchase 4';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -565,7 +520,6 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Plan Cost Amount Purchase 5';
             ToolTip = 'Plan Cost Amount Purchase 5';
-            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -575,13 +529,11 @@ table 5138649 "BET FN Planning View"
         field(2260; "Plan Cost Avg. Inv."; Decimal)
         {
             Caption = 'Plan Cost Avg. Inv.';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Cost Avg. Inv.';
         }
         field(2310; "Plan S.Price Sales"; Decimal)
         {
             Caption = 'Plan S.Price Sales';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan S.Price Sales.';
             trigger OnValidate()
             begin
@@ -591,7 +543,6 @@ table 5138649 "BET FN Planning View"
         field(2320; "Plan S.Price incl. Discount"; Decimal)
         {
             Caption = 'Plan S.Price incl. Discount';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan S.Price incl. Discount.';
             trigger OnValidate()
             begin
@@ -601,7 +552,6 @@ table 5138649 "BET FN Planning View"
         field(2330; "Plan S.Price Purchase"; Decimal)
         {
             Caption = 'Plan S.Price Purchase';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan S.Price Purchase.';
             trigger OnValidate()
             begin
@@ -611,7 +561,6 @@ table 5138649 "BET FN Planning View"
         field(2340; "Plan S.Price Init. Inv."; Decimal)
         {
             Caption = 'Plan S.Price Init. Inv.';
-            Description = 'Plan';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -625,7 +574,6 @@ table 5138649 "BET FN Planning View"
         field(2350; "Plan S.Price Closing Inv."; Decimal)
         {
             Caption = 'Plan S.Price Closing Inv.';
-            Description = 'Plan';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -635,7 +583,6 @@ table 5138649 "BET FN Planning View"
         field(2410; "Plan P.Price Sales"; Decimal)
         {
             Caption = 'Plan P.Price Sales';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan P.Price Sales.';
             trigger OnValidate()
             begin
@@ -645,7 +592,6 @@ table 5138649 "BET FN Planning View"
         field(2430; "Plan P.Price Purchase"; Decimal)
         {
             Caption = 'Plan P.Price Purchase';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan P.Price Purchase.';
             trigger OnValidate()
             begin
@@ -655,7 +601,6 @@ table 5138649 "BET FN Planning View"
         field(2440; "Plan P.Price Init. Inv."; Decimal)
         {
             Caption = 'Plan P.Price Init. Inv.';
-            Description = 'Plan';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -669,7 +614,6 @@ table 5138649 "BET FN Planning View"
         field(2450; "Plan P.Price Closing Inv."; Decimal)
         {
             Caption = 'Plan P.Price Closing Inv.';
-            Description = 'Plan';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -679,7 +623,6 @@ table 5138649 "BET FN Planning View"
         field(2510; "Plan Inv. Turnover"; Decimal)
         {
             Caption = 'Plan Inv. Turnover';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Inv. Turnover.';
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
@@ -689,7 +632,6 @@ table 5138649 "BET FN Planning View"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 1';
-            Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 1.';
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
@@ -699,7 +641,6 @@ table 5138649 "BET FN Planning View"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 2';
-            Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 2.';
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
@@ -709,7 +650,6 @@ table 5138649 "BET FN Planning View"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 3';
-            Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 3.';
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
@@ -719,7 +659,6 @@ table 5138649 "BET FN Planning View"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 4';
-            Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 4.';
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
@@ -729,13 +668,11 @@ table 5138649 "BET FN Planning View"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Plan Purch. Limit 5';
-            Description = 'Plan, 130123: für Aufteilung EK-Limit';
             ToolTip = 'Specifies the Plan Purch. Limit 5.';
         }
         field(2520; "Plan Calc. Sales %"; Decimal)
         {
             Caption = 'Plan Calc. Sales %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Calc. Sales %.';
             trigger OnValidate()
             begin
@@ -745,7 +682,6 @@ table 5138649 "BET FN Planning View"
         field(2530; "Plan Calc. Sales incl. Disc. %"; Decimal)
         {
             Caption = 'Plan Calc. Sales incl. Disc. %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Calc. Sales incl. Disc. %.';
             trigger OnValidate()
             begin
@@ -755,7 +691,6 @@ table 5138649 "BET FN Planning View"
         field(2540; "Plan Calc. Purchase %"; Decimal)
         {
             Caption = 'Plan Calc. Purchase %';
-            Description = 'Plan';
             ToolTip = 'Specifies the Plan Calc. Purchase %.';
             trigger OnValidate()
             begin
@@ -765,7 +700,6 @@ table 5138649 "BET FN Planning View"
         field(2550; "Plan Calc. Init. Inv. %"; Decimal)
         {
             Caption = 'Plan Calc. Init. Inv. %';
-            Description = 'Plan';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -779,7 +713,6 @@ table 5138649 "BET FN Planning View"
         field(2560; "Plan Calc. Closing Inv. %"; Decimal)
         {
             Caption = 'Plan Calc. Closing Inv. %';
-            Description = 'Plan';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -793,202 +726,168 @@ table 5138649 "BET FN Planning View"
         field(2660; "Plan Sales Order Amount"; Decimal)
         {
             Caption = 'Plan Sales Order Amount';
-            Description = 'Plan - Auftragseingang';
         }
         field(2661; "Plan Sales Order Qty."; Decimal)
         {
             Caption = 'Plan Sales Order Qty.';
-            Description = 'Plan - Auftragseingang';
         }
         field(3010; "Ref. Sales Amount"; Decimal)
         {
             Caption = 'Ref. Sales Amount';
             DecimalPlaces = 0 : 5;
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Amount.';
         }
         field(3012; "Ref. Sal. Am. incl. Discount"; Decimal)
         {
             Caption = 'Ref. Sal. Am. incl. Discount';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sal. Am. incl. Discount.';
         }
         field(3013; "Ref. Sales Amount Net"; Decimal)
         {
             Caption = 'Ref. Sales Amount Net';
-            Description = 'Vorjahr, BEDAV ASH 150727';
         }
         field(3014; "Ref. Gross Profit"; Decimal)
         {
             Caption = 'Ref. Gross Profit';
-            Description = 'Vorjahr, BEDAV ASH 150727';
         }
         field(3015; "Ref. Gross Profit Rate %"; Decimal)
         {
             Caption = 'Ref. Gross Profit Rate %';
-            Description = 'Vorjahr, BEDAV ASH 150727';
         }
         field(3016; "Ref. Sales Percentage"; Decimal)
         {
             Caption = 'Ref. Sales Percentage';
-            Description = 'Vorjahr, BEDAV ASH 160107';
             ToolTip = 'Specifies the Ref. Sales Percentage.';
         }
         field(3020; "Ref. Sales Discount"; Decimal)
         {
             Caption = 'Ref. Sales Discount';
             DecimalPlaces = 0 : 5;
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Discount.';
         }
         field(3021; "Ref. Sales Discount %"; Decimal)
         {
             Caption = 'Ref. Sales Discount %';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Discount %.';
         }
         field(3030; "Ref. Sales Init. Inv."; Decimal)
         {
             Caption = 'Ref. Sales Init. Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Init. Inv.';
         }
         field(3031; "Ref. Sales Closing Inv."; Decimal)
         {
             Caption = 'Ref. Sales Closing Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Closing Inv.';
         }
         field(3032; "Ref. Sales Inv. Change"; Decimal)
         {
             Caption = 'Ref. Sales Inv. Change';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Inv. Change.';
         }
         field(3040; "Ref. Gross Sales Pr. Reduction"; Decimal)
         {
             Caption = 'Ref. Gross Sales Pr. Reduction';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Gross Sales Pr. Reduction.';
         }
         field(3041; "Ref. Gross Sales Pr. Red. %"; Decimal)
         {
             Caption = 'Ref. Gross Sales Pr. Red. %';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Gross Sales Pr. Red. %.';
         }
         field(3050; "Ref. Sales Am. Purchase"; Decimal)
         {
             Caption = 'Ref. Sales Am. Purchase';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Am. Purchase.';
         }
         field(3060; "Ref. Sales Avg. Inv."; Decimal)
         {
             Caption = 'Ref. Sales Avg. Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Sales Avg. Inv.';
         }
         field(3110; "Ref. Qty. Sale"; Decimal)
         {
             Caption = 'Ref. Qty. Sale';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Sale.';
         }
         field(3130; "Ref. Qty. Init. Inv."; Decimal)
         {
             Caption = 'Ref. Qty. Init. Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Init. Inv.';
         }
         field(3131; "Ref. Qty. Closing Inv."; Decimal)
         {
             Caption = 'Ref. Qty. Closing Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Closing Inv.';
         }
         field(3132; "Ref. Qty. Inv. Change"; Decimal)
         {
             Caption = 'Ref. Qty. Inv. Change';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Inv. Change.';
         }
         field(3133; "Ref. Qty. Closing Inv. %"; Decimal)
         {
             Caption = 'Ref. Qty. Closing Inv. %';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Closing Inv. %.';
         }
         field(3150; "Ref. Qty. Purchase"; Decimal)
         {
             Caption = 'Ref. Qty. Purchase';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Purchase.';
         }
         field(3160; "Ref. Qty. Avg. Inv."; Decimal)
         {
             Caption = 'Ref. Qty. Avg. Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Qty. Avg. Inv.';
         }
         field(3210; "Ref. Cost of Sales"; Decimal)
         {
             Caption = 'Ref. Cost of Sales';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Cost of Sales.';
         }
         field(3230; "Ref. Cost Init. Inv."; Decimal)
         {
             Caption = 'Ref. Cost Init. Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Cost Init. Inv.';
         }
         field(3231; "Ref. Cost Closing Inv."; Decimal)
         {
             Caption = 'Ref. Cost Closing Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Cost Closing Inv.';
         }
         field(3232; "Ref. Cost Inv. Change"; Decimal)
         {
             Caption = 'Ref. Cost Inv. Change';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Cost Inv. Change.';
         }
         field(3250; "Ref. Cost Am. Purchase"; Decimal)
         {
             Caption = 'Ref. Cost Val. Purchase';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Cost Am. Purchase.';
         }
         field(3260; "Ref. Cost Avg. Inv."; Decimal)
         {
             Caption = 'Ref. Cost Avg. Inv.';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Cost Avg. Inv.';
         }
         field(3310; "Ref. S.Price Sales"; Decimal)
         {
             Caption = 'Ref. S.Price Sales';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. S.Price Sales.';
         }
         field(3320; "Ref. S.Price incl. Discount"; Decimal)
         {
             Caption = 'Ref. S.Price incl. Discount';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. S.Price incl. Discount.';
         }
         field(3330; "Ref. S.Price Purchase"; Decimal)
         {
             Caption = 'Ref. S.Price Purchase';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. S.Price Purchase.';
         }
         field(3340; "Ref. S.Price Init. Inv."; Decimal)
         {
             Caption = 'Ref. S.Price Init. Inv.';
-            Description = 'Vorjahr';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -998,7 +897,6 @@ table 5138649 "BET FN Planning View"
         field(3350; "Ref. S.Price Closing Inv."; Decimal)
         {
             Caption = 'Ref. S.Price Closing Inv.';
-            Description = 'Vorjahr';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -1008,19 +906,16 @@ table 5138649 "BET FN Planning View"
         field(3410; "Ref. P.Price Sales"; Decimal)
         {
             Caption = 'Ref. P.Price Sales';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. P.Price Sales.';
         }
         field(3430; "Ref. P.Price Purchase"; Decimal)
         {
             Caption = 'Ref. P.Price Purchase';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. P.Price Purchase.';
         }
         field(3440; "Ref. P.Price Init. Inv."; Decimal)
         {
             Caption = 'Ref. P.Price Init. Inv.';
-            Description = 'Vorjahr';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -1030,7 +925,6 @@ table 5138649 "BET FN Planning View"
         field(3450; "Ref. P.Price Closing Inv."; Decimal)
         {
             Caption = 'Ref. P.Price Closing Inv.';
-            Description = 'Vorjahr';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -1040,31 +934,26 @@ table 5138649 "BET FN Planning View"
         field(3510; "Ref. Inv. Turnover"; Decimal)
         {
             Caption = 'Ref. Inv. Turnover';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Inv. Turnover.';
         }
         field(3520; "Ref. Calc. Sales %"; Decimal)
         {
             Caption = 'Ref. Calc. Sales %';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Calc. Sales %.';
         }
         field(3530; "Ref. Calc. Sales incl. Disc. %"; Decimal)
         {
             Caption = 'Ref. Calc. Sales incl. Disc. %';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
         }
         field(3540; "Ref. Calc. Purchase %"; Decimal)
         {
             Caption = 'Ref. Calc. Purchase %';
-            Description = 'Vorjahr';
             ToolTip = 'Specifies the Ref. Calc. Purchase %.';
         }
         field(3550; "Ref. Calc. Init. Inv. %"; Decimal)
         {
             Caption = 'Ref. Calc. Init. Inv. %';
-            Description = 'Vorjahr';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -1074,7 +963,6 @@ table 5138649 "BET FN Planning View"
         field(3560; "Ref. Calc. Closing Inv. %"; Decimal)
         {
             Caption = 'Ref. Calc. Closing Inv. %';
-            Description = 'Vorjahr';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -1084,125 +972,104 @@ table 5138649 "BET FN Planning View"
         field(3570; "Ref. Sales Order Amount"; Decimal)
         {
             Caption = 'Ref. Sales Order Amount';
-            Description = 'Vorjahr - Auftragseingang';
         }
         field(3571; "Ref. Sales Order Qty."; Decimal)
         {
             Caption = 'Ref. Sales Order Qty.';
-            Description = 'Vorjahr - Auftragseingang';
         }
         field(3700; "Purch. Order Outst. Qty."; Decimal)
         {
             Caption = 'Purch. Order Outst. Qty.';
-            Description = 'Restbestellmenge Einkaufsbestellung';
             ToolTip = 'Specifies the Purch. Order Outst. Qty.';
         }
         field(3710; "Purch. Order Outst. Amt."; Decimal)
         {
             Caption = 'Purch. Order Outst. Amt.';
-            Description = 'Restbestellbetrag Einkaufsbestellung';
             ToolTip = 'Specifies the Purch. Order Outst. Amt.';
         }
         field(3720; "Purch. Order Outst. Amt. Net."; Decimal)
         {
             Caption = 'Purch. Order Outst. Amt. Net.';
-            Description = 'Restbestellbetrag Einkaufsbestellung';
             ToolTip = 'Specifies the Purch. Order Outst. Amt. Net.';
         }
         field(4000; "Actual Sales Amount"; Decimal)
         {
             Caption = 'Actual Sales Amount';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Sales Amount.';
         }
         field(4001; "Actual Sal. Am. Discount"; Decimal)
         {
             Caption = 'Actual Sal. Am. Discount';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Sal. Am. Discount.';
         }
         field(4002; "Actual Gross Sales Pr. Red."; Decimal)
         {
             Caption = 'Actual Gross Sales Pr. Red.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Gross Sales Pr. Red.';
         }
         field(4003; "Actual Sales Am. Purchase"; Decimal)
         {
             Caption = 'Actual Sal. Am. Purch.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Sales Am. Purchase.';
         }
         field(4004; "Actual Sales Init. Inv."; Decimal)
         {
             Caption = 'Actual Sales Init. Inv.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Sales Init. Inv.';
         }
         field(4005; "Actual Sales Closing Inv."; Decimal)
         {
             Caption = 'Actual Sales Closing Inv.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Sales Closing Inv.';
         }
         field(4006; "Actual Sales Amount Net"; Decimal)
         {
             Caption = 'Actual Sales Amount Net';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Sales Amount Net.';
         }
         field(4010; "Actual Cost of Sales"; Decimal)
         {
             Caption = 'Actual Cost of Sales';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Cost of Sales.';
         }
         field(4011; "Actual Cost Am. Purchase"; Decimal)
         {
             Caption = 'Actual Cost Am. Purchase';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Cost Am. Purchase.';
         }
         field(4012; "Actual Cost Init. Inv."; Decimal)
         {
             Caption = 'Actual Cost Init. Inv.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Cost Init. Inv.';
         }
         field(4013; "Actual Cost Closing Inv."; Decimal)
         {
             Caption = 'Actual Cost Inv.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Cost Closing Inv.';
         }
         field(4020; "Actual Qty. Sale"; Decimal)
         {
             Caption = 'Actual Qty. Turnover';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Qty. Sale.';
         }
         field(4021; "Actual Qty. Purchase"; Decimal)
         {
             Caption = 'Actual Qty. Purchase';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Qty. Purchase.';
         }
         field(4022; "Actual Qty. Init. Inv."; Decimal)
         {
             Caption = 'Actual Qty. Init. Inv.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Qty. Init. Inv.';
         }
         field(4023; "Actual Qty. Closing Inv."; Decimal)
         {
             Caption = 'Actual Qty. Closing Inv.';
-            Description = 'Ist';
             ToolTip = 'Specifies the Actual Qty. Closing Inv.';
         }
         field(5000; "Free Purchase Limit"; Decimal)
         {
             Caption = 'Free Purchase Limit';
-            Description = 'Kontrollbeleg - freies Limit';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -1212,117 +1079,97 @@ table 5138649 "BET FN Planning View"
         field(6000; "Plan Target Sales Amount"; Decimal)
         {
             Caption = 'Plan Target Sales Amount';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Sales Amount.';
         }
         field(6001; "Plan Target Sales Am. Net"; Decimal)
         {
             Caption = 'Plan Target Sales Am. Net';
-            Description = 'Vorgabe';
         }
         field(6002; "Plan Target Discount"; Decimal)
         {
             Caption = 'Plan Target Discount';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Discount.';
         }
         field(6003; "Plan Target Discount Net"; Decimal)
         {
             Caption = 'Plan Target Discount Net';
-            Description = 'Vorgabe';
         }
         field(6004; "Plan Target Sales Init. Inv."; Decimal)
         {
             Caption = 'Plan Target Sales Init. Inv.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Sales Init. Inv.';
         }
         field(6005; "Plan Target Sales Closing Inv."; Decimal)
         {
             Caption = 'Plan Target Sales Inv.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Sales Closing Inv.';
         }
         field(6006; "Plan Target G.S.P. Reduction"; Decimal)
         {
             Caption = 'Plan Target G.S.P. Reduction';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target G.S.P. Reduction.';
         }
         field(6007; "Plan Target Sal. Am. Purch."; Decimal)
         {
             Caption = 'Plan Target Sal. Am. Purch.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Sal. Am. Purch.';
         }
         field(6010; "Plan Target Qty. Sale"; Decimal)
         {
             Caption = 'Plan Target Qty. Turnover';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Qty. Sale.';
         }
         field(6011; "Plan Target Qty. Init. Inv."; Decimal)
         {
             Caption = 'Plan Target Qty. Init. Inv.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Qty. Init. Inv.';
         }
         field(6012; "Plan Target Qty. Closing Inv."; Decimal)
         {
             Caption = 'Plan Target Qty. Closing Inv.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Qty. Closing Inv.';
         }
         field(6013; "Plan Target Qty. Purchase"; Decimal)
         {
             Caption = 'Plan Target Qty. Purchase';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Qty. Purchase.';
         }
         field(6020; "Plan Target Cost of Sales"; Decimal)
         {
             Caption = 'Plan Target Cost of Sales';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Cost of Sales.';
         }
         field(6021; "Plan Target Cost Init. Inv."; Decimal)
         {
             Caption = 'Plan Target Cost Init. Inv.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Cost Init. Inv.';
         }
         field(6022; "Plan Target Cost Closing Inv."; Decimal)
         {
             Caption = 'Plan Target Cost Inv.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Cost Closing Inv.';
         }
         field(6023; "Plan Target Cost Am. Purch."; Decimal)
         {
             Caption = 'Plan Target Cost Val. Purch.';
-            Description = 'Vorgabe';
             ToolTip = 'Specifies the Plan Target Cost Am. Purch.';
         }
         field(10000; "Proj. Sales Closing Inv."; Decimal)
         {
             Caption = 'Proj. Sales Closing Inv.';
-            Description = 'Hochrechnung';
         }
         field(10001; "Proj. Cost Closing Inv."; Decimal)
         {
             Caption = 'Proj. Cost Closing Inv.';
-            Description = 'Hochrechnung';
             ToolTip = 'Specifies the Proj. Cost Closing Inv.';
         }
         field(10002; "Proj. Qty. Closing Inv."; Decimal)
         {
             Caption = 'Proj. Qty. Closing Inv.';
-            Description = 'Hochrechnung';
         }
         field(10003; "Proj. Sales Amount"; Decimal)
         {
             Caption = 'Proj. Sales Amount';
-            Description = 'Hochrechnung';
             ToolTip = 'Specifies the Proj. Sales Amount.';
         }
     }

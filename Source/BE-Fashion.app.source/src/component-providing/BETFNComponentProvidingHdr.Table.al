@@ -15,7 +15,6 @@ table 5407832 "BET FN Component Providing Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            Description = 'PK';
             ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var

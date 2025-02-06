@@ -28,7 +28,6 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -45,7 +44,6 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
                                                                                            "Source Line No." = const(0),
                                                                                            "Version No." = field("Version No.")));
             Caption = 'Error Text';
-            Description = '80 -> 250 BEDAV OL CZ 08.09.14 FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -128,7 +126,6 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#Infozeile';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
@@ -159,7 +156,6 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#KOPSLS';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Salesreport No."; Text[35])
@@ -215,7 +211,6 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ToolTip = 'Specifies the user that has archived the document.';
         }
         field(10004; "Version No."; Integer)
@@ -231,19 +226,16 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(5407701; "Bill-to Address Code"; Code[10])
         {
             Caption = 'Bill-to Address Code';
-            Description = 'BEDAV BL 02.01.2017';
         }
         field(5407702; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV BL 02.01.2017';
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(5407703; "SLSRPT Proccesing Type"; Option)
         {
             Caption = 'SLSRPT Proccesing Type';
-            Description = 'BEDAV BL 02.01.2017';
             OptionCaption = ' ,Statistic only,Shipment,Shipment and Invoice,Item Posting only';
             OptionMembers = " ","Statistic only",Shipment,"Shipment and Invoice","Item Posting only";
             ToolTip = 'Specifies the SLSRPT Proccesing Type.';
@@ -251,13 +243,11 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(5407704; "Create Inv. per Sell-to Cust."; Boolean)
         {
             Caption = 'Create Invoice per Sell-to Customer';
-            Description = 'BEDAV BL 02.01.2017';
             ToolTip = 'Specifies if invoices are created per Sell-to Customer.';
         }
         field(5407705; "SLSRPT Invoice Posting Date"; Option)
         {
             Caption = 'SLSRPT Invoice Posting Date';
-            Description = 'BEDAV BL 02.01.2017';
             OptionCaption = ' ,Document Date,Sales Period End (Header),Sales Period End (Line)';
             OptionMembers = " ","Document Date","Sales Period End (Header)","Sales Period End (Line)";
             ToolTip = 'Specifies the SLSRPT Invoice Posting Date.';
@@ -265,13 +255,11 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(5407706; "Return Order Mandatory"; Boolean)
         {
             Caption = 'Return Order Mandatory for Customer Returns';
-            Description = 'BEDAV BL 02.01.2017';
             ToolTip = 'Specifies if a return order is mandatory.';
         }
         field(5407707; "New Posting Date"; Date)
         {
             Caption = 'New Posting Date';
-            Description = 'BEDAV BL 02.01.2017';
             ToolTip = 'Specifies the New Posting Date.';
         }
     }

@@ -15,7 +15,6 @@ table 5079314 "BET FN Shop Class Assgd"
         field(1; "Location Code"; Code[20])
         {
             Caption = 'Location Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = Location.Code where("BET FN Shop" = const(true));
             ToolTip = 'Specifies the Location Code.';
         }

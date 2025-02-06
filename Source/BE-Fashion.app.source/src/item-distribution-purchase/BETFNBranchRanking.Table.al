@@ -26,7 +26,6 @@ table 5079277 "BET FN Branch Ranking"
         field(3; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Purchaser Code.';
         }

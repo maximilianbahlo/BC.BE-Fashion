@@ -35,7 +35,6 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
         field(5; "Ingredient Colour"; Code[35])
         {
             Caption = 'Ingredient Colour';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Ingredient Colour"));
             ToolTip = 'Specifies the value of the Ingredient Colour field.';
         }
@@ -60,7 +59,6 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
         field(11; "Model Colour"; Code[35])
         {
             Caption = 'Model Colour';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
         }
         field(12; "Model Size Run"; Code[10])
         {
@@ -98,7 +96,6 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Ingredient No."),
                                                                                 "Colour Code" = field("Ingredient Colour")));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Colour Description field.';

@@ -26,7 +26,6 @@ table 5138675 "BET FN Model Procedure Tmplt"
         field(4; "Process Chain Type"; Option)
         {
             Caption = 'Process Chain Type';
-            Description = 'Process Chain';
             InitValue = Shipment;
             OptionCaption = 'PDM,Shipment';
             OptionMembers = PDM,Shipment;

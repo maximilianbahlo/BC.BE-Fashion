@@ -122,19 +122,16 @@ table 5079391 "BET FN Calculation Regulation"
         field(710; "Plan Profit Tetail DIS %>"; Decimal)
         {
             Caption = 'Plan Profit Tetail DIS %>';
-            Description = 'entfällt';
             ToolTip = 'Specifies the Plan Profit Tetail DIS %>.';
         }
         field(720; "Plan Surcharge Retail DIS %"; Decimal)
         {
             Caption = 'Plan Surcharge Retail DIS %';
-            Description = 'entfällt';
             ToolTip = 'Specifies the Plan Surcharge Retail DIS %.';
         }
         field(721; "Control Profit DIS %"; Decimal)
         {
             Caption = 'Control Profit DIS %';
-            Description = 'entfällt';
             ToolTip = 'Specifies the Control Profit DIS %.';
         }
         field(730; "Plan Profit DIS FOB %"; Decimal)

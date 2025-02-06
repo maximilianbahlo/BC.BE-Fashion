@@ -139,13 +139,11 @@ table 5138641 "BET FN Planning Level"
         field(40; "Assigned to Index Field No."; Integer)
         {
             Caption = 'Assigned to Index Field No.';
-            Description = 'Feldnummer der zugeordneten Ebene (z.B. HWG-Feld in WG-Tabelle)';
             ToolTip = 'Specifies the Assigned to Index Field No.';
         }
         field(41; "Description in Document"; Option)
         {
             Caption = 'Description in Document';
-            Description = 'optional im Beleg anzeigen: Code oder Beschreibung oder beides';
             OptionCaption = 'Code,Description,Both';
             OptionMembers = "Code",Description,Both;
             ToolTip = 'Specifies the Description in Document.';
@@ -153,31 +151,26 @@ table 5138641 "BET FN Planning Level"
         field(42; "Check Dim. Assign. Table"; Boolean)
         {
             Caption = 'Check Dim. Assign. Table';
-            Description = 'use complex assignment with assignment table';
             ToolTip = 'use complex assignment with assignment table';
         }
         field(43; "Dim. Assign. Field No."; Integer)
         {
             Caption = 'Dim. Assign. Field No.';
-            Description = 'field no. in assignment table';
             ToolTip = 'field no. in assignment table';
         }
         field(44; "Use Dummy"; Boolean)
         {
             Caption = 'Use Dummy';
-            Description = 'use additional dummy element in buffer and levels';
             ToolTip = 'use additional dummy element in buffer and levels';
         }
         field(45; "Filter Field"; Integer)
         {
             Caption = 'Filter Field';
-            Description = 'fix filter field for this level';
             ToolTip = 'fix filter field for this level';
         }
         field(46; "Filter Value"; Code[20])
         {
             Caption = 'Filter Value';
-            Description = 'fix filter value for this level';
             ToolTip = 'fix filter value for this level';
         }
     }

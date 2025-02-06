@@ -34,7 +34,6 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         field(5; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(6; "Description 2"; Text[30])
@@ -110,7 +109,6 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         field(32; "Created by"; Code[50])
         {
             Caption = 'Created by';
-            Description = 'BEDAV USC 01.09.14 Code20 => Code50';
         }
         field(40; "Location Filter"; Code[10])
         {
@@ -148,7 +146,6 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         field(60; "By Substitute Save Price/Disc"; Boolean)
         {
             Caption = 'By Substitute Save Price/Disc';
-            Description = 'BEDAV SF 22.02.16';
             ToolTip = 'Specifies the By Substitute Save Price/Disc.';
             trigger OnValidate()
             begin

@@ -67,13 +67,11 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         field(7; "Affects Ending Date"; Boolean)
         {
             Caption = 'Affects Ending Date';
-            Description = 'Fashion PK';
             ToolTip = 'Specifies the affected ending date.';
         }
         field(8; "Table ID"; Integer)
         {
             Caption = 'Table ID';
-            Description = 'Fashion PK';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
             ToolTip = 'Specifies the Table ID.';
         }
@@ -83,7 +81,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             CalcFormula = lookup(AllObj."Object Name" where("Object Type" = const(Table),
                                                              "Object ID" = field("Table ID")));
             Caption = 'Table Name';
-            Description = 'Fashion PK';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Table Name.';
@@ -91,14 +88,12 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         field(11; Responsibility; Code[20])
         {
             Caption = 'Responsibility';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Responsibility.';
         }
         field(12; "Field ID"; Integer)
         {
             Caption = 'Field ID';
-            Description = 'Fashion PK';
             TableRelation = Field."No." where(TableNo = field("Table ID"));
             ToolTip = 'Specifies the Field ID.';
         }
@@ -108,7 +103,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             CalcFormula = lookup(Field.FieldName where(TableNo = field("Table ID"),
                                                         "No." = field("Field ID")));
             Caption = 'Field Name';
-            Description = 'Fashion PK';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Field Name.';
@@ -116,20 +110,17 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         field(14; "Linked To var. Order Status"; Code[10])
         {
             Caption = 'Linked To var. Order Status';
-            Description = 'Fashion PK';
             ToolTip = 'Specifies the Linked To var. Order Status.';
         }
         field(16; "Linked To Order Status Text"; Text[50])
         {
             Caption = 'Linked To Order Status Text';
-            Description = 'Fashion PK';
             Editable = false;
             ToolTip = 'Specifies the Linked To Order Status Text.';
         }
         field(23; "Calculation Condition"; Option)
         {
             Caption = 'Calculation Condition';
-            Description = 'Fashion PK';
             OptionCaption = '<>,>,<';
             OptionMembers = "0","1","2";
             ToolTip = 'Specifies the Calculation Condition.';
@@ -142,7 +133,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         field(43; Dependency; Code[10])
         {
             Caption = 'Dependency';
-            Description = 'Fashion PK';
             TableRelation = "BET FN Model Procedure Tasks";
             ToolTip = 'Specifies the Dependency.';
         }
@@ -165,7 +155,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 1 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 1';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(101; "Picture 2"; Blob)
@@ -174,7 +163,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 2 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 2';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(102; "Picture 3"; Blob)
@@ -183,7 +171,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 3 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 3';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(103; "Picture 4"; Blob)
@@ -192,7 +179,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 4 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 4';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(104; "Picture 5"; Blob)
@@ -201,7 +187,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 5 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 5';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(105; "Picture 6"; Blob)
@@ -210,7 +195,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 6 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 6';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(106; "Picture 7"; Blob)
@@ -219,7 +203,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 7 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 7';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(107; "Picture 8"; Blob)
@@ -228,7 +211,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 8 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 8';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(108; "Picture 9"; Blob)
@@ -237,7 +219,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 9 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 9';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(109; "Picture 10"; Blob)
@@ -246,7 +227,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 10 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 10';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(110; "Picture 11"; Blob)
@@ -255,7 +235,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 11 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 11';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(111; "Picture 12"; Blob)
@@ -264,7 +243,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 12 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 12';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(112; "Picture 13"; Blob)
@@ -273,7 +251,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 13 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 13';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(113; "Picture 14"; Blob)
@@ -282,7 +259,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 14 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 14';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(114; "Picture 15"; Blob)
@@ -291,7 +267,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 15 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 15';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(115; "Picture 16"; Blob)
@@ -300,7 +275,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 16 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 16';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(116; "Picture 17"; Blob)
@@ -309,7 +283,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 17 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 17';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(117; "Picture 18"; Blob)
@@ -318,7 +291,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 18 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 18';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(118; "Picture 19"; Blob)
@@ -327,7 +299,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 19 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 19';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(119; "Picture 20"; Blob)
@@ -336,7 +307,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 20 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 20';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(120; "Picture 21"; Blob)
@@ -345,7 +315,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 21 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 21';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(121; "Picture 22"; Blob)
@@ -354,7 +323,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 22 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 22';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(122; "Picture 23"; Blob)
@@ -363,7 +331,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 23 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 23';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(123; "Picture 24"; Blob)
@@ -372,7 +339,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 24 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 24';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(124; "Picture 25"; Blob)
@@ -381,7 +347,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 25 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 25';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(125; "Picture 26"; Blob)
@@ -390,7 +355,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 26 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 26';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(126; "Picture 27"; Blob)
@@ -399,7 +363,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 27 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 27';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(127; "Picture 28"; Blob)
@@ -408,7 +371,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 28 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 28';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(128; "Picture 29"; Blob)
@@ -417,7 +379,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 29 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 29';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(129; "Picture 30"; Blob)
@@ -426,7 +387,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 30 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 30';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(130; "Picture 31"; Blob)
@@ -435,7 +395,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 31 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 31';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(131; "Picture 32"; Blob)
@@ -444,7 +403,6 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 32 Media"';
             ObsoleteTag = '24.4';
             Caption = 'Picture 32';
-            Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
 

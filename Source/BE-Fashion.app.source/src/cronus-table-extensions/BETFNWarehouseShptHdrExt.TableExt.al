@@ -487,7 +487,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'MDE Sorting Sequence';
-            Description = 'FN MDE BEDAV FL 09.03.16 --> nur in Temp. Fkt. verwenden!!.';
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -496,7 +495,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Scan Complete';
-            Description = 'FN MDE BEDAV FL 11.03.16';
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -505,7 +503,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Whse. Act. Doc.';
-            Description = 'FN MDE Multipicking 2 Stufig';
             TableRelation = "Warehouse Activity Header"."No." where(Type = const(Movement));
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
@@ -515,7 +512,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Pick From Bin';
-            Description = 'FN MDE Multipicking 2 Stufig';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
             ObsoleteState = Pending;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
@@ -525,7 +521,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = '1 Step Multip. Doc. No.';
-            Description = 'FN MDE Multipicking 1 Stufig';
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';

@@ -75,7 +75,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Replenishment by';
-            Description = 'FN NOS';
             ToolTip = 'Specifies how the item is Replenished.';
             trigger OnValidate()
             begin

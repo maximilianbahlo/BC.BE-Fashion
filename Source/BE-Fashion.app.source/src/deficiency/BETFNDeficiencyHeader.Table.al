@@ -160,7 +160,6 @@ table 5594090 "BET FN Deficiency Header"
         field(17; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser" where("BET FN Purchaser Yes No" = const(true));
             ToolTip = 'Specifies the Purchaser Code.';
         }

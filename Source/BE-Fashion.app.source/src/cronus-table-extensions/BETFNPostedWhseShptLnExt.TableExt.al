@@ -152,7 +152,6 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             BlankZero = true;
             Caption = 'Quantity for manual Package';
             DecimalPlaces = 0 : 2;
-            Description = 'FN Scan';
             MinValue = 0;
         }
         #endregion FN Scan

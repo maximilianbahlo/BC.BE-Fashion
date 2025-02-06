@@ -123,7 +123,6 @@ table 5232581 "BET FN Logistician Cue"
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
                                                                    "BET FN Prepayment Invoice Pstd" = const(false)));
             Caption = 'Whse.Ship.Prepayment to Create';
-            Description = 'BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
@@ -135,7 +134,6 @@ table 5232581 "BET FN Logistician Cue"
                                                                    "BET FN Prepayment Invoice Pstd" = const(true),
                                                                    "BET FN Advance Prepayments" = const(false)));
             Caption = 'Whse.Ship.Prepayment not Payed';
-            Description = 'BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
@@ -146,7 +144,6 @@ table 5232581 "BET FN Logistician Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
                                                               Finished = const(false)));
             Caption = 'Not Relased QC Documents';
-            Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
@@ -157,7 +154,6 @@ table 5232581 "BET FN Logistician Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
                                                               Finished = const(false)));
             Caption = 'Not Finished QC Documents';
-            Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Finished QC Documents field.';

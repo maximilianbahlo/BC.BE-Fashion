@@ -54,7 +54,6 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
         field(16; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(17; "Size Run"; Code[10])
@@ -131,7 +130,6 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
         field(31; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
         }
         field(32; "Item No. 2"; Code[20])

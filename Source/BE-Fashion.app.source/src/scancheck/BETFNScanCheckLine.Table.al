@@ -223,13 +223,11 @@ table 5407679 "BET FN Scan Check Line"
         field(102; Picture; MediaSet)
         {
             Caption = 'Picture';
-            Description = 'beterna DAN 28.02.18';
             ToolTip = 'Specifies the value of the Picture field.';
         }
         field(103; "Variant Text"; Text[50])
         {
             Caption = 'Variant Text';
-            Description = 'beterna DAN 28.02.18';
             ToolTip = 'Specifies the current Variant (colour, size run, size) for this item.';
         }
         field(5079205; "Size Run"; Code[10])

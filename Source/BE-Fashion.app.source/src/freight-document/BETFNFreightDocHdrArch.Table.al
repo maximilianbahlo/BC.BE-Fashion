@@ -372,7 +372,6 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
             CalcFormula = - exist("BET FN Freight Doc Ln Arch" where("Document No." = field("No."),
                                                                     "Logistic Document posted" = const(false)));
             Caption = 'All Lines are posted';
-            Description = 'FF, beterna CLI 19.05.21';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies that all lines are posted.';
@@ -383,7 +382,6 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
             CalcFormula = exist("BET FN Freight Doc Ln Arch" where("Document No." = field("No."),
                                                                        "Error by Posting" = const(true)));
             Caption = 'Error in Lines';
-            Description = 'FF';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies that an error exists in the lines.';

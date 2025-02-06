@@ -35,7 +35,6 @@ table 5138648 "BET FN Planning Type"
         field(7; "Company Plan"; Boolean)
         {
             Caption = 'Company Plan';
-            Description = 'Kennzeichen für Umsatzplanung';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -45,7 +44,6 @@ table 5138648 "BET FN Planning Type"
         field(8; "Purchase Plan"; Boolean)
         {
             Caption = 'Purchase Plan';
-            Description = 'Kennzeichen für Einkaufsplanung';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -144,13 +142,11 @@ table 5138648 "BET FN Planning Type"
         field(18; "Use Date Level"; Boolean)
         {
             Caption = 'Use Date Level';
-            Description = 'Datumsebene optional';
             ToolTip = 'Specifies the Use Date Level.';
         }
         field(20; "Starting Level"; Option)
         {
             Caption = 'Starting Level';
-            Description = 'Einstieg bei Öffnen des Belegs';
             OptionCaption = ' ,Level 1,Level 2,Level 3,Level 4,Level 5';
             OptionMembers = Level0,Level1,Level2,Level3,Level4,Level5;
             ToolTip = 'Specifies the Starting Level.';
@@ -162,25 +158,21 @@ table 5138648 "BET FN Planning Type"
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
             Caption = 'Auto Filter On Level Changing';
-            Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
             ToolTip = 'Specifies the Auto Filter On Level Changing.';
         }
         field(122; "Dim. Assign. per Purchaser"; Boolean)
         {
             Caption = 'Dim. Assign. per Purchaser';
-            Description = 'dimension assignment per purchaser';
             ToolTip = 'Specifies the Dim. Assign. per Purchaser.';
         }
         field(123; "Check Dim. Assign. Table"; Boolean)
         {
             Caption = 'Check Dim. Assign. Table';
-            Description = 'use complex assignment with assignment table';
             ToolTip = 'Specifies whether to check then Dim. Assign. Table.';
         }
         field(124; "Calculation Type"; Boolean)
         {
             Caption = 'Calculation Type';
-            Description = 'which calculation model is used';
 
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -194,7 +186,6 @@ table 5138648 "BET FN Planning Type"
             ObsoleteReason = '#35131 Pending removal - field will be removed in future updates';
 
             Caption = 'Type of Calculation';
-            Description = 'which calculation model is used';
             OptionMembers = " ",SalesPlan,PurchasePlan,SalesOrderPlan,Quantity;
             OptionCaption = ' ,SalesPlan,PurchasePlan,SalesOrderPlan,Quantity';
             ToolTip = 'Specifies the Calculation Type.';

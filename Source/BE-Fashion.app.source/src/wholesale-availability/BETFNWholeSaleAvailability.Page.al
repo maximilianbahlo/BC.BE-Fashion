@@ -292,7 +292,6 @@ page 5079307 "BET FN Whole Sale Availability"
             {
                 Caption = 'Next Location';
                 ToolTip = 'Next Location';
-                Description = 'none';
                 Image = NextSet;
                 Visible = false;
                 ObsoleteState = Pending;

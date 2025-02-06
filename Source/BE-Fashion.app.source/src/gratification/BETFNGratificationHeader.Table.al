@@ -91,7 +91,6 @@ table 5079247 "BET FN Gratification Header"
         field(18; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(19; "Create Voucher"; Boolean)

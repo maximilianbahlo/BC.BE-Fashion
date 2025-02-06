@@ -58,7 +58,6 @@ table 5079211 "BET FN Lot Header"
         field(5; "Lot Type"; Option)
         {
             Caption = 'Lot Type';
-            Description = 'Fashion EKM';
             OptionCaption = 'Single Colour,Multi Colour';
             OptionMembers = "Single Colour","Multi Colour";
             ToolTip = 'Specifies the Lot Type.';
@@ -66,13 +65,11 @@ table 5079211 "BET FN Lot Header"
         field(6; "Lot Description"; Text[50])
         {
             Caption = 'Lot Description';
-            Description = 'BEDAV THK 14.04.16';
             ToolTip = 'Specifies the Lot Description.';
         }
         field(7; "Size Run Group"; Code[10])
         {
             Caption = 'Size Run Group';
-            Description = 'Fashion EKM';
             TableRelation = "BET FN Size Run Group";
             ToolTip = 'Specifies the Size Run Group.';
             trigger OnValidate()
@@ -83,12 +80,10 @@ table 5079211 "BET FN Lot Header"
         field(8; "Source Type"; Integer)
         {
             Caption = 'Source Type';
-            Description = 'Fashion EKM';
         }
         field(9; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            Description = 'Fashion EKM';
         }
         field(10; "Quantity per Lot"; Decimal)
         {
@@ -107,7 +102,6 @@ table 5079211 "BET FN Lot Header"
             CalcFormula = sum("BET FN Lot Detail Line"."Colour Counter" where("Item No." = field("Item No."),
                                                                         "Lot Code" = field("Lot Code")));
             Caption = 'Nos. of colours';
-            Description = 'BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Colours.';
@@ -119,7 +113,6 @@ table 5079211 "BET FN Lot Header"
                                                                 "Lot Code" = field("Lot Code")));
             Caption = 'Total Quantity (Base)';
             DecimalPlaces = 0 : 3;
-            Description = 'BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Total Quantity (Base).';
@@ -149,7 +142,6 @@ table 5079211 "BET FN Lot Header"
         {
 
             Caption = 'Colour Filter';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colour";
         }
@@ -191,14 +183,12 @@ table 5079211 "BET FN Lot Header"
         field(21; "Shop Class Code"; Code[10])
         {
             Caption = 'Shop Class Code';
-            Description = 'BEDAV MTH 13.07.15';
             TableRelation = "BET FN Shop Classification";
             ToolTip = 'Specifies the Shop Class Code.';
         }
         field(16; "Created From Order No."; Code[20])
         {
             Caption = 'Created From Order No.';
-            Description = 'Fashion EKM';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
     }

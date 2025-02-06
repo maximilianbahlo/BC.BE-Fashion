@@ -622,7 +622,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Caption = 'Create Label Print Job';
-                Description = 'FN,LPJ';
                 Image = PrintForm;
                 ToolTip = 'One label print job per label type of the used items in the purchase order will be created.';
 

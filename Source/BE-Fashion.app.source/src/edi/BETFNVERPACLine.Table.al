@@ -35,7 +35,6 @@ table 5079492 "BET FN VERPAC Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#VERPAC';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Hierarchical ID No."; Text[12])

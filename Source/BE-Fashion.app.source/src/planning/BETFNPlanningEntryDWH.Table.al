@@ -106,7 +106,6 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(19; "Item Category"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category.';
         }
@@ -128,7 +127,6 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(102; "Planning Type"; Code[20])
         {
             Caption = 'Planning Type';
-            Description = 'BEDAV ASH 151230';
             TableRelation = "BET FN Planning Type";
             ToolTip = 'Specifies the Planning Type';
         }

@@ -135,28 +135,24 @@ table 5232589 "BET FN Stock Value Entry"
         field(30; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            Description = 'BEDAV SF 23.04.15';
             TableRelation = "BET FN Size Runs Total";
             ToolTip = 'Specifies the Size Run.';
         }
         field(31; Size; Code[10])
         {
             Caption = 'Size Code';
-            Description = 'BEDAV SF 23.04.15';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
             ToolTip = 'Specifies the Size.';
         }
         field(32; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV SF 23.04.15, BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
         field(33; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            Description = 'BEDAV SF 23.04.15';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
@@ -164,19 +160,16 @@ table 5232589 "BET FN Stock Value Entry"
         field(40; "Ident Numbers Type"; Option)
         {
             Caption = 'Ident Numbers Type';
-            Description = 'beterna MTH 15.02.17';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
         field(41; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
-            Description = 'beterna MTH 15.02.17';
         }
         field(42; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
-            Description = 'beterna MTH 15.02.17';
         }
     }
 

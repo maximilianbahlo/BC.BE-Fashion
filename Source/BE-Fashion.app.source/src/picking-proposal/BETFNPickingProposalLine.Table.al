@@ -121,7 +121,6 @@ table 5232715 "BET FN Picking Proposal Line"
         field(16; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
         }
@@ -212,7 +211,6 @@ table 5232715 "BET FN Picking Proposal Line"
         field(31; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
             ToolTip = 'Specifies the Colour Description.';
         }
@@ -287,25 +285,21 @@ table 5232715 "BET FN Picking Proposal Line"
         field(90; "Quantity man. updated"; Boolean)
         {
             Caption = 'Quantity man. updated';
-            Description = 'BEDAV USC 29.10.14';
             ToolTip = 'Specifies if the quantity was manually updated.';
         }
         field(91; "Quantity man. updated from"; Code[50])
         {
             Caption = 'Quantity man. updated from';
-            Description = 'BEDAV USC 29.10.14';
             ToolTip = 'Specifies the user that has manually updated the quantity.';
         }
         field(92; "Quantity man. updated Date"; Date)
         {
             Caption = 'Quantity man. updated Date';
-            Description = 'BEDAV USC 29.10.14';
             ToolTip = 'Specifies when the quantity was manually updated.';
         }
         field(93; "Quantity man. updated Time"; Time)
         {
             Caption = 'Quantity man. updated Time';
-            Description = 'BEDAV USC 29.10.14';
             ToolTip = 'Specifies when the quantity was manually updated.';
         }
         field(94; "Quantity man. updated OrigQty"; Decimal)
@@ -313,14 +307,12 @@ table 5232715 "BET FN Picking Proposal Line"
             BlankZero = true;
             Caption = 'Quantity man. updated orig. Qty';
             DecimalPlaces = 0 : 2;
-            Description = 'BEDAV USC 29.10.14';
             MinValue = 0;
             ToolTip = 'Specifies "Quantity man. updated orig. Qty".';
         }
         field(100; "Customer Block Reason Code"; Code[10])
         {
             Caption = 'Customer Block Reason Code';
-            Description = 'BEDAV FD 26.01.17';
             TableRelation = "BET FN Customer Block Reason";
         }
         field(1000; "To Delete"; Boolean)

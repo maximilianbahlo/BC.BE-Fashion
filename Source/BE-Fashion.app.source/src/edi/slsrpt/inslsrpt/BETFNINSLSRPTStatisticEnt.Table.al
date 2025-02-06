@@ -162,7 +162,6 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         field(29; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
-            Description = 'HB AxS 17.10.14';
             TableRelation = Currency;
             ToolTip = 'Specifies the value of the Currency Code field.';
         }
@@ -170,21 +169,18 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         {
             BlankZero = true;
             Caption = 'Realized Sales Price';
-            Description = 'HB AxS 17.10.14';
             ToolTip = 'Specifies the value of the Realized Sales Price field.';
         }
         field(31; "Original Sales Price"; Decimal)
         {
             BlankZero = true;
             Caption = 'Original Sales Price';
-            Description = 'HB AxS 17.10.14';
             ToolTip = 'Specifies the value of the Original Sales Price field.';
         }
         field(32; "Currency Factor"; Decimal)
         {
             Caption = 'Currency Factor';
             DecimalPlaces = 0 : 15;
-            Description = 'HB AxS 17.10.14';
             Editable = false;
             MinValue = 0;
             ToolTip = 'Specifies the value of the Currency Factor field.';
@@ -192,7 +188,6 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         field(33; Canceled; Boolean)
         {
             Caption = 'Canceled for BI';
-            Description = 'HB SKe 22.02.16 Ticket #1853';
             ToolTip = 'Specifies the value of the Canceled for BI field.';
             trigger OnValidate()
             begin
@@ -208,21 +203,18 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         field(34; "Cancel User"; Code[50])
         {
             Caption = 'Canceled (User)';
-            Description = 'HB SKe 22.02.16 Ticket #1853';
             Editable = false;
             ToolTip = 'Specifies the value of the Canceled (User) field.';
         }
         field(35; "Cancel Date"; Date)
         {
             Caption = 'Canceled (Date)';
-            Description = 'HB SKe 22.02.16 Ticket #1853';
             Editable = false;
             ToolTip = 'Specifies the value of the Canceled (Date) field.';
         }
         field(36; "Cancel Time"; Time)
         {
             Caption = 'Canceled (Time())';
-            Description = 'HB SKe 22.02.16 Ticket #1853';
             ToolTip = 'Specifies the value of the Canceled (Time) field.';
         }
     }

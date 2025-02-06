@@ -34,7 +34,6 @@ table 5232533 "BET FN IN REMADV Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#REMPOS';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "REMADV Document Type"; Text[3])
@@ -105,17 +104,14 @@ table 5232533 "BET FN IN REMADV Line"
         field(1015; "REMADV Valuta Date (internal)"; Date)
         {
             Caption = 'REMADV Valuta Date (internal)';
-            Description = 'BEDAV TSC 04.04.12';
         }
         field(1016; "Document No. (internal)"; Code[20])
         {
             Caption = 'Document No. (internal)';
-            Description = 'BEDAV TSC 04.04.12';
         }
         field(1017; "Sell-to Customer No."; Code[20])
         {
             Caption = 'Sell-to Customer No.';
-            Description = 'BEDAV TSC 04.04.12';
         }
         field(1018; "Amount Due/Am. pay. (internal)"; Decimal)
         {

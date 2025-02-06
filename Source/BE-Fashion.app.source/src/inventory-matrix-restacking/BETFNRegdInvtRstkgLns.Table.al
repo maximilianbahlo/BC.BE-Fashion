@@ -45,21 +45,18 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         field(10; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            Description = 'AC FLB 210207';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Item Variant Code.';
         }
         field(11; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'AC FLB 220207, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
         field(12; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            Description = 'AC FLB 220207';
             Editable = false;
             TableRelation = Vendor;
             ToolTip = 'Specifies the Vendor No.';
@@ -67,59 +64,50 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         field(13; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'AC FLB 220207';
             ToolTip = 'Specifies the Vendor Item No.';
         }
         field(14; "Vendor Item Form"; Code[20])
         {
             Caption = 'Vendor Item Form';
-            Description = 'AC FLB 220207';
             ToolTip = 'Specifies the Vendor Item Form.';
         }
         field(15; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'AC FLB 220207';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
         field(16; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            Description = 'AC FLB 220207';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Size Run.';
         }
         field(17; Size; Code[10])
         {
             Caption = 'Size Code';
-            Description = 'AC FLB 220207';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
             ToolTip = 'Specifies the Size.';
         }
         field(18; "Colour Text"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'AC FLB 220207 RM 12.10.2007 Item No ergänzt';
             Editable = false;
         }
         field(19; "Vendor Name"; Text[50])
         {
             Caption = 'Vendor Name';
-            Description = 'AC FLB 220207';
             Editable = false;
         }
         field(20; "Item Description"; Text[50])
         {
             Caption = 'Item Description';
-            Description = 'AC FLB 220207';
             Editable = false;
             ToolTip = 'Specifies the Item Description.';
         }
         field(21; "User ID"; Code[50])
         {
             Caption = 'User ID';
-            Description = 'AC FLB 270207, beterna CLI 05.10.2018';
             NotBlank = true;
             TableRelation = User;
             //This property is currently not supported
@@ -130,23 +118,19 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         field(22; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
-            Description = 'AC FLB 270207';
         }
         field(23; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
-            Description = 'AC FLB 270207';
         }
         field(24; "First Printing Date"; Date)
         {
             Caption = 'First Printing Date';
-            Description = 'AC FLB 010307';
             ToolTip = 'Specifies the First Printing Date.';
         }
         field(25; "Ident No."; Code[20])
         {
             Caption = 'Ident No.';
-            Description = 'BEDAV LOS 090717';
             TableRelation = "BET FN Identification Card";
             ToolTip = 'Specifies the Ident No.';
         }
@@ -154,78 +138,65 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         {
             Caption = 'Remaining Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'RM 28.07.2008';
             ToolTip = 'Specifies the Remaining Quantity.';
         }
         field(27; "Applies-to Entry"; Integer)
         {
             Caption = 'Applies-to Entry';
-            Description = 'RM 28.07.2008';
             ToolTip = 'Specifies the Applies-to Entry No.';
         }
         field(28; Open; Boolean)
         {
             Caption = 'Open';
-            Description = 'RM 28.07.2008';
             ToolTip = 'Specifies if the entry is open.';
         }
         field(29; Positive; Boolean)
         {
             Caption = 'Positive';
-            Description = 'RM 28.07.2008';
             ToolTip = 'Specifies if the entry is positive.';
         }
         field(30; "External Document No."; Code[20])
         {
             Caption = 'External Document No.';
-            Description = 'RM 28.07.2008';
         }
         field(31; "Group No."; Code[10])
         {
             Caption = 'Group No.';
-            Description = '090219 LINK';
         }
         field(32; "Registration No."; Code[20])
         {
             Caption = 'Registration No.';
-            Description = 'AC FLB 270207';
             ToolTip = 'Specifies the Registration No.';
         }
         field(33; "Registration Date"; Date)
         {
             Caption = 'Registration Date';
-            Description = 'AC FLB 270207';
             ToolTip = 'Specifies the Registration Date.';
         }
         field(34; "Registration Time"; Time)
         {
             Caption = 'Registration Time';
-            Description = 'AC FLB 270207';
             ToolTip = 'Specifies the Registration Time.';
         }
         field(35; "First Printing Time"; Time)
         {
             Caption = 'Druckzeit';
-            Description = 'RM 28.07.2008';
             ToolTip = 'Specifies the First Printing Time.';
         }
         field(36; Printed; Boolean)
         {
             Caption = 'Printed';
-            Description = 'RM 28.07.2008';
             ToolTip = 'Specifies if the line was printed.';
         }
         field(37; "Entry No."; Integer)
         {
             AutoIncrement = true;
             Caption = 'Entry No.';
-            Description = 'RM 29.07.2008 PRIMARY KEY';
             ToolTip = 'Specifies the Entry No.';
         }
         field(38; "Applied Document No."; Text[30])
         {
             Caption = 'Applied-Document No.';
-            Description = 'RM 29.07.2008';
         }
     }
 

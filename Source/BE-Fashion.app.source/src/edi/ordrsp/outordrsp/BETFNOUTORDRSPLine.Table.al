@@ -26,7 +26,6 @@ table 5079474 "BET FN OUT ORDRSP Line"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#ORDRSP';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Order Response No."; Text[35])

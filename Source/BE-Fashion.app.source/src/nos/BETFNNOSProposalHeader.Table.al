@@ -111,7 +111,6 @@ table 5079374 "BET FN NOS Proposal Header"
                                                                               "Line Type" = const(Quantity)));
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
-            Description = 'EK des Händlers';
             Editable = false;
             FieldClass = FlowField;
             MinValue = 0;

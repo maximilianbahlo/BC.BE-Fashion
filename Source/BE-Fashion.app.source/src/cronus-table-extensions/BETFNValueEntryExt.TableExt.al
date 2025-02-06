@@ -160,7 +160,6 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Contact No.';
-            Description = 'FN Bonus';
             TableRelation = Contact;
         }
         field(5232640; "BET FN Ship-to Code"; Code[10])

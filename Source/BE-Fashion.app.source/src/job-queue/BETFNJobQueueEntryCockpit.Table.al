@@ -228,31 +228,26 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         }
         field(50; Company; Text[30])
         {
-            Description = 'FN YB 21.02.2017';
             ToolTip = 'Specifies the Company.';
         }
         field(51; Indentation; Integer)
         {
-            Description = 'FN YB 21.02.2017';
         }
         field(52; "Delete Date Formular Job Q. L."; DateFormula)
         {
             Caption = 'Delete Date Formular Job Queue Log Entry';
-            Description = 'FN YB 21.02.2017';
             InitValue = '-1M';
             ToolTip = 'Specifies the date formula that defines the log entries that will be deleted.';
         }
         field(60; "Error Notification"; Code[10])
         {
             Caption = 'Error Notification';
-            Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
             ToolTip = 'Specifies the Error Notification Code.';
         }
         field(61; "Success Notification"; Code[10])
         {
             Caption = 'Success Notification';
-            Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
             ToolTip = 'Specifies the Success Notification Code.';
         }
@@ -268,7 +263,6 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(553; "Start Job after Error"; Boolean)
         {
             Caption = 'Start Job after Error';
-            Description = 'FN YB 21.02.2017';
             InitValue = true;
             ToolTip = 'Specifies if the job queue will perform a restart after an error.';
         }

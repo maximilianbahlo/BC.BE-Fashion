@@ -16,7 +16,6 @@ table 5079250 "BET FN Item Category Vendor"
         field(1; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             NotBlank = true;
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';

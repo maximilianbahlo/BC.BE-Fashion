@@ -26,7 +26,6 @@ table 5079454 "BET FN OUT PRICAT Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -55,7 +54,6 @@ table 5079454 "BET FN OUT PRICAT Header"
         field(9; "Export Entry No."; Integer)
         {
             Caption = 'Export Entry No.';
-            Description = 'BEDAV BL 14.03.2016';
             TableRelation = "BET FN EDI Export Handler"."Entry No.";
             ToolTip = 'Specifies the Export Entry No.';
         }
@@ -98,13 +96,11 @@ table 5079454 "BET FN OUT PRICAT Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEPRI';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'PRICAT';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])

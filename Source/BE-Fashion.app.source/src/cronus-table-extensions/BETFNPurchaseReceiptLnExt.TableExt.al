@@ -329,7 +329,6 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
                                                                      "Posted Document No." = field("Document No."),
                                                                      "Posted Document Line No." = field("Line No.")));
             Caption = 'No. of Commission Lines';
-            Description = 'FN [commission]';
             Editable = false;
             FieldClass = FlowField;
         }

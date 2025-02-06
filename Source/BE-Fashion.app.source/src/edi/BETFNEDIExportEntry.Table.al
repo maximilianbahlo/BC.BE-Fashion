@@ -202,7 +202,6 @@ table 5407709 "BET FN EDI Export Entry"
         field(503; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -273,13 +272,11 @@ table 5407709 "BET FN EDI Export Entry"
         field(1001; "VAT Bus. Posting Gr. (Price)"; Code[20])
         {
             Caption = 'VAT Bus. Posting Gr. (Price)';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Business Posting Group";
         }
         field(1002; "VAT Prod. Posting Group"; Code[20])
         {
             Caption = 'VAT Prod. Posting Group';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Product Posting Group";
         }
         field(1003; "Cost Amount (Expected)"; Decimal)

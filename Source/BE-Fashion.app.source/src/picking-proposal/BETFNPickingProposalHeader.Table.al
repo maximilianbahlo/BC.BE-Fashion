@@ -21,7 +21,6 @@ table 5232714 "BET FN Picking Proposal Header"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -57,7 +56,6 @@ table 5232714 "BET FN Picking Proposal Header"
             BlankZero = true;
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Allocation Document No" = field("No.")));
             Caption = 'Whse. Shipments';
-            Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Warehouse Shipments.';
@@ -69,7 +67,6 @@ table 5232714 "BET FN Picking Proposal Header"
             CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
             MinValue = 0;
@@ -82,7 +79,6 @@ table 5232714 "BET FN Picking Proposal Header"
             CalcFormula = sum("BET FN Picking Proposal Line"."Source Quantity" where("Document No." = field("No.")));
             Caption = 'Source Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
             MinValue = 0;
@@ -95,7 +91,6 @@ table 5232714 "BET FN Picking Proposal Header"
             CalcFormula = sum("BET FN Picking Proposal Line"."Outst. Qty. in Whse. Shipment" where("Document No." = field("No.")));
             Caption = 'Outst. Qty. in Whse. Shipment';
             DecimalPlaces = 0 : 5;
-            Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Outstanding Qty. in Warehouse Shipments.';
@@ -107,7 +102,6 @@ table 5232714 "BET FN Picking Proposal Header"
             CalcFormula = sum("BET FN Picking Proposal Line"."Qty. not allocated" where("Document No." = field("No.")));
             Caption = 'Qty. not allocated';
             DecimalPlaces = 0 : 5;
-            Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the quantity that is not allocated.';
@@ -120,7 +114,6 @@ table 5232714 "BET FN Picking Proposal Header"
         field(15; "Pick. Prop. Template Code"; Code[10])
         {
             Caption = 'Pick. Prop. Template Code';
-            Description = 'beterna MTH 26.09.18';
             TableRelation = "BET FN Picking Prpsl Bat Setup";
             ToolTip = 'Specifies the Picking Proposal Template Code.';
         }
@@ -128,7 +121,6 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             Caption = 'Created From Batch';
-            Description = 'beterna MTH 26.09.18';
             Editable = false;
             ToolTip = 'Specifies if the Document has been created from a batch process.';
         }

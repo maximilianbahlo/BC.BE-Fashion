@@ -19,13 +19,11 @@ table 5138678 "BET FN Model Procedure Line"
         field(2; "Process Chain No."; Code[20])
         {
             Caption = 'Process Chain No.';
-            Description = 'Fashion PK';
             TableRelation = "BET FN Process Chain Header";
         }
         field(3; "Confirmed Date"; Date)
         {
             Caption = 'Confirmed Date';
-            Description = 'Fashion PK';
             ToolTip = 'Specifies the Confirmed Date.';
             trigger OnValidate()
             var
@@ -77,13 +75,11 @@ table 5138678 "BET FN Model Procedure Line"
         field(7; "Affects Ending Date"; Boolean)
         {
             Caption = 'Affects Ending Date';
-            Description = 'Fashion PK';
             ToolTip = 'Specifies the affected ending date.';
         }
         field(8; "Table ID"; Integer)
         {
             Caption = 'Table ID';
-            Description = 'Fashion PK';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(9; "Table Name"; Text[50])
@@ -92,7 +88,6 @@ table 5138678 "BET FN Model Procedure Line"
             CalcFormula = lookup(AllObj."Object Name" where("Object Type" = const(Table),
                                                              "Object ID" = field("Table ID")));
             Caption = 'Table Name';
-            Description = 'Fashion PK';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -104,14 +99,12 @@ table 5138678 "BET FN Model Procedure Line"
         field(11; Responsibility; Code[20])
         {
             Caption = 'Responsibility';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
             ToolTip = 'Specifies the Responsibility.';
         }
         field(12; "Field ID"; Integer)
         {
             Caption = 'Field ID';
-            Description = 'Fashion PK';
             TableRelation = Field."No." where(TableNo = field("Table ID"));
         }
         field(13; "Field Name"; Text[50])
@@ -120,14 +113,12 @@ table 5138678 "BET FN Model Procedure Line"
             CalcFormula = lookup(Field.FieldName where(TableNo = field("Table ID"),
                                                         "No." = field("Field ID")));
             Caption = 'Field Name';
-            Description = 'Fashion PK';
             Editable = false;
             FieldClass = FlowField;
         }
         field(14; "Linked To var. Order Status"; Code[10])
         {
             Caption = 'Linked To var. Order Status';
-            Description = 'Fashion PK';
         }
         field(15; "Task Code"; Code[10])
         {
@@ -147,23 +138,19 @@ table 5138678 "BET FN Model Procedure Line"
         field(16; "Linked To Order Status Text"; Text[50])
         {
             Caption = 'Linked To Order Status Text';
-            Description = 'Fashion PK';
             Editable = false;
         }
         field(17; "Variable Shipping Time"; Boolean)
         {
             Caption = 'Variable Shipping Time';
-            Description = 'Fashion PK';
         }
         field(18; "Inbound Update Only"; Boolean)
         {
             Caption = 'Inbound Update Only';
-            Description = 'Fashion PK';
         }
         field(19; "Status Picture"; Blob)
         {
             Caption = 'Status Picture';
-            Description = 'Fashion PK';
             Subtype = Bitmap;
         }
         field(20; Description; Text[80])
@@ -174,7 +161,6 @@ table 5138678 "BET FN Model Procedure Line"
         field(21; "Active Version"; Boolean)
         {
             Caption = 'Active Version';
-            Description = 'Fashion PK';
         }
         field(22; "Description 2"; Text[80])
         {
@@ -184,7 +170,6 @@ table 5138678 "BET FN Model Procedure Line"
         field(23; "Calculation Condition"; Option)
         {
             Caption = 'Calculation Condition';
-            Description = 'Fashion PK';
             OptionCaption = '<<>,>,<>';
             OptionMembers = "0","1","2";
             ToolTip = 'Specifies the Calculation Condition.';
@@ -356,7 +341,6 @@ table 5138678 "BET FN Model Procedure Line"
         field(106; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()

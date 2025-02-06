@@ -15,7 +15,6 @@ table 5138682 "BET FN Property Text Class"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }

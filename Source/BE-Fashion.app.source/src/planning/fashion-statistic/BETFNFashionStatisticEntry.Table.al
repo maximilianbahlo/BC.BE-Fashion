@@ -33,7 +33,6 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(4; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -86,7 +85,6 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(50; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
-            Description = 'PK';
             ToolTip = 'Specifies the Entry No.';
         }
         field(51; "Entry Source Type"; Option)
@@ -163,139 +161,116 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(1001; "S Quantity"; Decimal)
         {
             Caption = 'S Quantity';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Quantity.';
         }
         field(1002; "S Cost Amount"; Decimal)
         {
             Caption = 'S Cost Amount';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Cost Amount.';
         }
         field(1003; "S Inventory Value Sales"; Decimal)
         {
             Caption = 'S Inventory Value Sales (LCY)';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Inventory Value Sales.';
         }
         field(1004; "S Realized Gross Sales Amount"; Decimal)
         {
             Caption = 'S Realized Gross Sales Amount';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Realized Gross Sales Amount.';
         }
         field(1005; "S Discount Amount Gross"; Decimal)
         {
             Caption = 'S Discount Amount Gross (LCY)';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Discount Amount Gross.';
         }
         field(1006; "S Discount Amount Gross S."; Decimal)
         {
             Caption = 'S Discount Amount Gross (LCY)';
             DecimalPlaces = 2 : 2;
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Discount Amount Gross S..';
         }
         field(1007; "S Realized GSP Reduction"; Decimal)
         {
             Caption = 'S Realized GSPR-Amount';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Realized GSP Reduction.';
         }
         field(1008; "S Change in GS-Prices"; Decimal)
         {
             Caption = 'S Change in GS-Prices';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Change in GS-Prices.';
         }
         field(1009; "S Real. Net Sales Amount"; Decimal)
         {
             Caption = 'S Real. Net Sales Amount';
-            Description = 'Umsatz';
             ToolTip = 'Specifies the S Real. Net Sales Amount.';
         }
         field(1010; "S Discount Amount"; Decimal)
         {
             Caption = 'Rabattbetrag VK Netto';
-            Description = 'Umsatz';
         }
         field(2001; "P Quantity"; Decimal)
         {
             Caption = 'P Quantity';
-            Description = 'Einkauf';
             ToolTip = 'Specifies the P Quantity.';
         }
         field(2002; "P Cost Amount"; Decimal)
         {
             Caption = 'P Cost Amount';
-            Description = 'Einkauf';
             ToolTip = 'Specifies the P Cost Amount.';
         }
         field(2003; "P Inventory Value Sales"; Decimal)
         {
             Caption = 'P Inventory Value Sales (LCY)';
-            Description = 'Einkauf';
             ToolTip = 'Specifies the P Inventory Value Sales.';
         }
         field(3001; "A Quantity"; Decimal)
         {
             Caption = 'A Quantity';
-            Description = 'Zugang/Abgang';
             ToolTip = 'Specifies the A Quantity.';
         }
         field(3002; "A Cost Amount"; Decimal)
         {
             Caption = 'A Cost Amount';
-            Description = 'Zugang/Abgang';
             ToolTip = 'Specifies the A Cost Amount.';
         }
         field(3003; "A Inventory Value Sales"; Decimal)
         {
             Caption = 'A Inventory Value Sales (LCY)';
-            Description = 'Zugang/Abgang';
             ToolTip = 'Specifies the A Inventory Value Sales.';
         }
         field(4001; "T Quantity"; Decimal)
         {
             Caption = 'T Quantity';
-            Description = 'Umlagerung';
             ToolTip = 'Specifies the T Quantity.';
         }
         field(4002; "T Cost Amount"; Decimal)
         {
             Caption = 'T Cost Amount';
-            Description = 'Umlagerung';
             ToolTip = 'Specifies the T Cost Amount.';
         }
         field(4003; "T Inventory Value Sales"; Decimal)
         {
             Caption = 'T Inventory Value Sales (LCY)';
-            Description = 'Umlagerung';
             ToolTip = 'Specifies the T Inventory Value Sales.';
         }
         field(5001; "I Quantity"; Decimal)
         {
             Caption = 'I Quantity';
-            Description = 'Bestand';
             ToolTip = 'Specifies the I Quantity.';
         }
         field(5002; "I Cost Amount"; Decimal)
         {
             Caption = 'I Cost Amount';
-            Description = 'Bestand';
             ToolTip = 'Specifies the I Cost Amount.';
         }
         field(5003; "I Inventory Value Sales"; Decimal)
         {
             Caption = 'I Inventory Value Sales (LCY)';
-            Description = 'Bestand';
             ToolTip = 'Specifies the I Inventory Value Sales.';
         }
         field(6001; "D Inventory Value Sales"; Decimal)
         {
             Caption = 'D Inventory Value Sales (LCY)';
-            Description = 'Bruttopreisabschrift';
             ToolTip = 'Specifies the D Inventory Value Sales.';
         }
     }

@@ -16,7 +16,6 @@ table 5079228 "BET FN Program"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }

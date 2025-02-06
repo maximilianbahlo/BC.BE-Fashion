@@ -73,7 +73,6 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
         field(10; "Whse. Activity No."; Code[20])
         {
             Caption = 'Whse. Activity No.';
-            Description = 'Ursprungsbelegnr. aus Tabelle 5707674';
         }
         field(11; "Location Code"; Code[10])
         {

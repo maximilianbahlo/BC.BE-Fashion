@@ -37,7 +37,6 @@ table 5079204 "BET FN Order Type"
         field(5; "Check Season Colours"; Boolean)
         {
             Caption = 'Check Season Colours';
-            Description = 'Fashion beterna SFI 09.07.18';
             ToolTip = 'Specifies if Season Colours are checked.';
             trigger OnValidate()
             var

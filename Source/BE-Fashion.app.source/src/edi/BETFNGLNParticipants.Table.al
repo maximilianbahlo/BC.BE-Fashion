@@ -27,7 +27,6 @@ table 5407702 "BET FN GLN Participants"
         field(5; "Source Type"; Option)
         {
             Caption = 'Source Type';
-            Description = 'BEDAV BL 27.05.2016 keine EDI Adresse mehr';
             OptionCaption = 'Vendor,Customer,Location,Ship-to Address,,Own ILN';
             OptionMembers = Vendor,Customer,Location,"Ship-to Address",,"Own ILN";
             ToolTip = 'Specifies the Source Type.';

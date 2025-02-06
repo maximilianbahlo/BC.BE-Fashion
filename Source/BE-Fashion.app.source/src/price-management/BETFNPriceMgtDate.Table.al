@@ -21,7 +21,6 @@ table 5079264 "BET FN Price Mgt Date"
         field(2; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colour";
             ToolTip = 'Specifies the Colour Code.';
         }
@@ -54,7 +53,6 @@ table 5079264 "BET FN Price Mgt Date"
         field(8; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = 'BEDAV FD 29.04.16 TableRelation';
             ToolTip = 'Specifies the Document No.';
         }
         field(9; "Reduction Level"; Integer)

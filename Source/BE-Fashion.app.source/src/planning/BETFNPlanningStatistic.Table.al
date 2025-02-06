@@ -59,7 +59,6 @@ table 5138652 "BET FN Planning Statistic"
         {
 
             Caption = 'Item Category Filter';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             FieldClass = FlowFilter;
             TableRelation = "Item Category";
         }
@@ -102,7 +101,6 @@ table 5138652 "BET FN Planning Statistic"
         {
 
             Caption = 'Purchaser Filter';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             FieldClass = FlowFilter;
             TableRelation = "Salesperson/Purchaser";
         }
@@ -171,7 +169,6 @@ table 5138652 "BET FN Planning Statistic"
         {
 
             Caption = 'SeasonTypeFilter';
-            Description = 'BEDAV ASH 141103';
             FieldClass = FlowFilter;
             OptionCaption = 'Complete year,Summer,Winter';
             OptionMembers = "Complete year",Summer,Winter;
@@ -535,7 +532,6 @@ table 5138652 "BET FN Planning Statistic"
                                                                              FDim10 = field(FDim10)));
             Caption = 'OTB Sale Quantity';
             DecimalPlaces = 0 : 0;
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Sales Quantity.';
@@ -567,7 +563,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Cost Of Sales';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Cost Of Sales.';
@@ -599,7 +594,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Gross Sales Amount';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Gross Sales Amount.';
@@ -632,7 +626,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim10 = field(FDim10)));
             Caption = 'OTB Qty. Purchase';
             DecimalPlaces = 0 : 0;
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Qty. Purchase.';
@@ -664,7 +657,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Cost Am. Purchase';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Cost Am. Purchase.';
@@ -696,7 +688,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Sales Am. Purchase';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Sales Am. Purchase.';
@@ -729,7 +720,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim10 = field(FDim10)));
             Caption = 'OTB Qty. Closing Inv.';
             DecimalPlaces = 0 : 0;
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Qty. Closing Inv.';
@@ -761,7 +751,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Cost Closing Inv.';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Cost Closing Inv.';
@@ -793,7 +782,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Sales Closing Inv.';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Sales Closing Inv.';
@@ -825,7 +813,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Gross Sales Pr. Reduction';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Gross Sales Pr. Reduction.';
@@ -856,7 +843,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Qty. Init. Inv.';
-            Description = 'Planungsposten';
             FieldClass = FlowField;
             Editable = false;
         }
@@ -886,7 +872,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Cost Init. Inv.';
-            Description = 'Planungsposten';
             FieldClass = FlowField;
             Editable = false;
         }
@@ -916,7 +901,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Sales Init. Inv.';
-            Description = 'Planungsposten';
             FieldClass = FlowField;
             Editable = false;
         }
@@ -947,7 +931,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Sales Amount Net';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -978,7 +961,6 @@ table 5138652 "BET FN Planning Statistic"
                 FDim9 = field(FDim9),
                 FDim10 = field(FDim10)));
             Caption = 'OTB Sal. Am. Discount';
-            Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the OTB Sal. Am. Discount.';
@@ -1015,7 +997,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FES Sale Quantity';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Sale Quantity.';
@@ -1052,7 +1033,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Sale Value (Cost)';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Sale Value (Cost).';
@@ -1089,7 +1069,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Sale Value';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Sale Value.';
@@ -1127,7 +1106,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Purchase Quantity';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Purchase Quantity.';
@@ -1164,7 +1142,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Purchase Value (Cost)';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Purchase Value (Cost).';
@@ -1201,7 +1178,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Purchase Value';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Purchase Value.';
@@ -1238,7 +1214,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Inventory Quantity';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Inventory Quantity.';
@@ -1275,7 +1250,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Inventory Value (Cost)';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Inventory Value (Cost).';
@@ -1312,7 +1286,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Inventory Value';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Inventory Value.';
@@ -1349,7 +1322,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE G.S.P. Reduction';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE G.S.P. Reduction.';
@@ -1385,7 +1357,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Country Code" = field(CountryFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Gross Discount';
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Gross Discount.';
@@ -1419,7 +1390,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Country Code" = field(CountryFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Change in GS-Prices';
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the FSE Change in GS-Prices.';
@@ -1456,7 +1426,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Sale Value Net';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1491,7 +1460,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Country Code" = field(CountryFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Discount Net';
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1523,7 +1491,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Adjmt. Quantity';
             DecimalPlaces = 0 : 0;
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1554,7 +1521,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Country Code" = field(CountryFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Adjmt. Value (Cost)';
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1585,7 +1551,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Country Code" = field(CountryFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Adjmt. Value';
-            Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1610,7 +1575,6 @@ table 5138652 "BET FN Planning Statistic"
                 "BET FN Brand" = field(BrandFilter),
                 "Unit Price (LCY)" = field(PriceFilter)));
             Caption = 'Outst. Qty. in Purch. Order';
-            Description = 'Purchase Line';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1635,7 +1599,6 @@ table 5138652 "BET FN Planning Statistic"
                 "BET FN Brand" = field(BrandFilter),
                 "Unit Price (LCY)" = field(PriceFilter)));
             Caption = 'Outst. Amount in Purch. Order (incl. VAT)';
-            Description = 'Purchase Line';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1660,7 +1623,6 @@ table 5138652 "BET FN Planning Statistic"
                 "BET FN Brand" = field(BrandFilter),
                 "Unit Price (LCY)" = field(PriceFilter)));
             Caption = 'Outst. Amount Net Purch. Order';
-            Description = 'Purchase Line';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1691,7 +1653,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Item No." = field(ItemFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'PSE Outstanding Qty.';
-            Description = 'PSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the PSE Outstanding Qty.';
@@ -1723,7 +1684,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Item No." = field(ItemFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'PSE Outst. Gross Sal. Amt.';
-            Description = 'PSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the PSE Outst. Gross Sal. Amt.';
@@ -1755,7 +1715,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Item No." = field(ItemFilter),
                 "Season Type" = field(SeasonTypeFilter)));
             Caption = 'PSE Outstanding Amount';
-            Description = 'PSE';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the PSE Outstanding Amount.';
@@ -1774,7 +1733,6 @@ table 5138652 "BET FN Planning Statistic"
                 Fixed = field(Fixed)));
             Caption = 'Plan Sales Amount';
             DecimalPlaces = 0 : 5;
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1792,7 +1750,6 @@ table 5138652 "BET FN Planning Statistic"
                 Fixed = field(Fixed)));
             Caption = 'Plan Sales Amount Net';
             DecimalPlaces = 0 : 5;
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1810,7 +1767,6 @@ table 5138652 "BET FN Planning Statistic"
                 Fixed = field(Fixed)));
             Caption = 'Plan Sal. Am. Depreciation';
             DecimalPlaces = 0 : 5;
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1827,7 +1783,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Sales Init. Inv.';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1843,7 +1798,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost Closing Inv.';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1859,7 +1813,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan GSPR Amount';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1875,7 +1828,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Sales Am. Purchase';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1892,7 +1844,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Qty. Sale';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1909,7 +1860,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Qty. Init. Inv.';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1926,7 +1876,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost Closing Inv.';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1943,7 +1892,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Qty. Purchase';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1960,7 +1908,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost of Sales';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1977,7 +1924,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost Init. Inv.';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1994,7 +1940,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost Closing Inv.';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2011,7 +1956,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost Val. Purchase';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2028,7 +1972,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
             Caption = 'Plan Cost Val. Purchase';
-            Description = 'Planning Value Cube, BEDAV ASH 130123';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2044,7 +1987,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
-            Description = 'Planning Value Cube, BEDAV ASH 130123';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2060,7 +2002,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
-            Description = 'Planning Value Cube, BEDAV ASH 130123';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2076,7 +2017,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
-            Description = 'Planning Value Cube, BEDAV ASH 130123';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2092,7 +2032,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter),
                 Fixed = field(Fixed)));
-            Description = 'Planning Value Cube, BEDAV ASH 130123';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2179,7 +2118,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Open To Buy';
-            Description = 'Planning Value Cube';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2195,7 +2133,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Proj. Sales Closing Inv.';
-            Description = 'Planning Value Cube, BEDAV ASH 140905';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2211,7 +2148,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Proj. Cost Closing Inv.';
-            Description = 'Planning Value Cube, BEDAV ASH 140905';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2227,7 +2163,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Proj. Qty. Closing Inv.';
-            Description = 'Planning Value Cube, BEDAV ASH 140905';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2243,7 +2178,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Proj. Sales Amount';
-            Description = 'Planning Value Cube, BEDAV ASH 140905';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2259,7 +2193,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Sales Amount';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2275,7 +2208,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Discount';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2291,7 +2223,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target G.S.P. Reduction';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2307,7 +2238,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Sal. Am. Purch.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2323,7 +2253,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Sales Init. Inv.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2339,7 +2268,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Sales Closing Inv.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2355,7 +2283,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Sales Am. Net';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2371,7 +2298,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Discount Net';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2387,7 +2313,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Cost of Sales';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2403,7 +2328,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Cost Am. Purch.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2419,7 +2343,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Cost Init. Inv.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2435,7 +2358,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Cost Closing Inv.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2451,7 +2373,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Purch. Limit 1';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2467,7 +2388,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Purch. Limit 2';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2483,7 +2403,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Purch. Limit 3';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2499,7 +2418,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Purch. Limit 4';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2515,7 +2433,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Purch. Limit 5';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2531,7 +2448,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Qty. Sale';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2547,7 +2463,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Qty. Purchase';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2563,7 +2478,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Qty. Init. Inv.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2579,7 +2493,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Plan Target Qty. Closing Inv.';
-            Description = 'Planning Value Cube - Vorgabe';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2595,7 +2508,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Amount';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2611,7 +2523,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Amount Net';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2627,7 +2538,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sal. Am. Depreciation';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2643,7 +2553,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Vgl. VK Rabatt Netto';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2659,7 +2568,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Init. Inv.';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2675,7 +2583,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Closing Inv.';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2691,7 +2598,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. GSPR Amount';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2707,7 +2613,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Am. Purchase';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2723,7 +2628,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Sale';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2739,7 +2643,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Init. Inv.';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2755,7 +2658,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Closing Inv.';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2771,7 +2673,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Purchase';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2787,7 +2688,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost of Sales';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2803,7 +2703,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Init. Inv.';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2819,7 +2718,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Closing Inv.';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2835,7 +2733,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Val. Purchase';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2851,7 +2748,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Orders';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2867,7 +2763,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Orders';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2883,7 +2778,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Orders';
-            Description = 'Reference Value Cube - Vorjahr';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2900,7 +2794,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Amount';
             DecimalPlaces = 0 : 5;
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2916,7 +2809,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Amount Net';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2933,7 +2825,6 @@ table 5138652 "BET FN Planning Statistic"
                 Date = field(DateFilter)));
             Caption = 'Ref. Sal. Am. Discount';
             DecimalPlaces = 0 : 5;
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2949,7 +2840,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Discount Net';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2965,7 +2855,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Init. Inv.';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2981,7 +2870,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Closing Inv.';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -2997,7 +2885,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Gross Sales Pr. Reduction';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3013,7 +2900,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Sales Am. Purchase';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3029,7 +2915,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Sale';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3045,7 +2930,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Init. Inv.';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3061,7 +2945,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Closing Inv.';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3077,7 +2960,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Qty. Purchase';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3093,7 +2975,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost of Sales';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3109,7 +2990,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Init. Inv.';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3125,7 +3005,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Closing Inv.';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3141,7 +3020,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Date = field(DateFilter)));
             Caption = 'Ref. Cost Val. Purchase';
-            Description = 'Reference Value Cube - Ist';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3159,7 +3037,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Sales Amount';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3177,7 +3054,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Sal. Am. Depreciation';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3195,7 +3071,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan GSPR Amount';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3213,7 +3088,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Sales Am. Purchase';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3231,7 +3105,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Qty. Sale';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3249,7 +3122,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Qty. Purchase';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3267,7 +3139,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Cost of Sales';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3285,7 +3156,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Cost Val. Purchase';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3303,7 +3173,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Sales Init. Inv.';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3321,7 +3190,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Cost Init. Inv.';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -3339,7 +3207,6 @@ table 5138652 "BET FN Planning Statistic"
                 "Index 6" = field("Index 6"),
                 Fixed = field(Fixed)));
             Caption = 'View Plan Qty. Init. Inv.';
-            Description = 'Planning View';
             Editable = false;
             FieldClass = FlowField;
         }

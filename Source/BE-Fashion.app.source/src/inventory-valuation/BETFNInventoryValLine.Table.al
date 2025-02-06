@@ -274,7 +274,6 @@ table 5594081 "BET FN Inventory Val. Line"
             BlankZero = true;
             Caption = 'Revaluation Amount';
             DecimalPlaces = 2 : 2;
-            Description = 'berechnet durch Buchung';
             Editable = false;
             ToolTip = 'Specifies the Revaluation Amount.';
         }
@@ -283,7 +282,6 @@ table 5594081 "BET FN Inventory Val. Line"
             BlankZero = true;
             Caption = 'Revaluation Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'berechnet durch Buchung';
             Editable = false;
             ToolTip = 'Specifies the Revaluation Quantity.';
         }
@@ -319,7 +317,6 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'New Unit Cost';
             BlankZero = true;
-            Description = 'beterna FD 07.04.2022';
             ToolTip = 'Specifies the value of the New Unit Cost field.';
         }
         field(1000; "Main Waregroup Description"; Text[50])

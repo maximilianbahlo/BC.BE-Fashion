@@ -25,7 +25,6 @@ table 5079443 "BET FN EDI Item Category Conv"
         field(20; "Vendor Item Category Code"; Code[35])
         {
             Caption = 'Vendor Item Category Code';
-            Description = '10 -> 35 USC 02.10.13';
             ToolTip = 'Specifies the Vendor Item Category Code.';
         }
         field(21; "BTE Item Category Code"; Code[10])
@@ -41,7 +40,6 @@ table 5079443 "BET FN EDI Item Category Conv"
         field(30; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
             trigger OnValidate()
@@ -75,7 +73,6 @@ table 5079443 "BET FN EDI Item Category Conv"
         field(5407700; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'FN EDI';
             TableRelation = "BET FN EDI Partner";
         }
     }

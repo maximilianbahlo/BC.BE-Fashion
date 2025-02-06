@@ -346,7 +346,6 @@ table 5232580 "BET FN Fashion Cue"
 
             CalcFormula = count("Job Queue Entry" where(Status = filter(Ready)));
             Caption = 'Job Que Entry Ready';
-            Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Job Que Entry Ready field.';
@@ -356,7 +355,6 @@ table 5232580 "BET FN Fashion Cue"
 
             CalcFormula = count("Job Queue Entry" where(Status = filter("On Hold")));
             Caption = 'Job Que Entry On Hold';
-            Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Job Que Entry On Hold field.';
@@ -366,7 +364,6 @@ table 5232580 "BET FN Fashion Cue"
 
             CalcFormula = count("Job Queue Entry" where(Status = filter(Error)));
             Caption = 'Job Que Entry Error';
-            Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Job Que Entry Error field.';
@@ -376,7 +373,6 @@ table 5232580 "BET FN Fashion Cue"
 
             CalcFormula = count("Job Queue Entry" where(Status = filter("In Process")));
             Caption = 'Job Que Entry In Process';
-            Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Job Que Entry In Process field.';
@@ -386,7 +382,6 @@ table 5232580 "BET FN Fashion Cue"
 
             CalcFormula = count("Active Session" where("Client Type" = const("Windows Client")));
             Caption = 'Active Sessions';
-            Description = 'FN IT BEDAV SF 22.04.15';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Active Sessions field.';

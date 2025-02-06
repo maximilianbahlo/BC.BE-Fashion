@@ -146,7 +146,6 @@ table 5232718 "BET FN Picking Proposal Presel"
         {
 
             Caption = 'Customer Group';
-            Description = 'beterna MTH 26.09.18';
             TableRelation = "BET FN Customer Group";
         }
         field(50; Allocated; Boolean)
@@ -162,7 +161,6 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(60; "Blocking Code"; Code[10])
         {
             Caption = 'Blocking Code';
-            Description = 'BEDAV FD 26.01.17 TableRelation';
             Editable = false;
             TableRelation = "BET FN Customer Block Reason";
             ToolTip = 'Specifies the Blocking Code.';
@@ -198,7 +196,6 @@ table 5232718 "BET FN Picking Proposal Presel"
 
             CalcFormula = lookup("BET FN Customer Block Reason".Description where(Code = field("Blocking Code")));
             Caption = 'Blocking Code Description';
-            Description = 'BEDAV FD 26.01.17 FieldClass + CalcFormula';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Blocking Code Description.';

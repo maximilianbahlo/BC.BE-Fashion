@@ -396,7 +396,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
-                Description = 'FN,LPJ';
                 Image = PrintChecklistReport;
                 RunObject = page "BET FN Label Print Jobs";
                 RunPageLink = "Source Type" = const(7320),
@@ -479,7 +478,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
                 ApplicationArea = All;
                 Caption = 'Create Label Print Jobs';
-                Description = 'FN,LPJ';
                 Image = PrintForm;
                 ToolTip = 'One label print job per label type of the used items in the warehouse shipment will be created.';
 

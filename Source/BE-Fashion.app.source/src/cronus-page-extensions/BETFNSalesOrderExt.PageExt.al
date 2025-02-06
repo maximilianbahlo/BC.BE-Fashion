@@ -522,7 +522,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
-                Description = 'FN,LPJ';
                 Image = PrintChecklistReport;
                 RunObject = page "BET FN Label Print Jobs";
                 RunPageLink = "Source Type" = const(36),
@@ -789,7 +788,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
                 ApplicationArea = All;
                 Caption = 'Create Label Print Job';
-                Description = 'FN,LPJ';
                 Image = PrintForm;
                 ToolTip = 'One label print job per label type of the used items in the sales order will be created.';
 

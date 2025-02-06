@@ -20,7 +20,6 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         {
             DataClassification = CustomerContent;
             Caption = 'Transport Medium';
-            Description = 'FN MDE';
             TableRelation = "BET FN Transport Medium".Code;
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
@@ -30,7 +29,6 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Status';
-            Description = 'FN MDE';
             OptionCaption = ' ,Released for De-Stacking';
             OptionMembers = " ","Released for De-Stacking";
             ObsoleteState = Removed;

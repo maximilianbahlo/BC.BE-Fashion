@@ -264,7 +264,6 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
         {
             DataClassification = CustomerContent;
             Caption = 'Canceled';
-            Description = 'FN BEDAV SF 15.12.15';
             Editable = false;
             ToolTip = 'Specifies if the record is canceled.';
         }

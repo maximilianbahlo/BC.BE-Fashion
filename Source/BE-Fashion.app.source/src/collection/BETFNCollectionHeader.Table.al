@@ -76,7 +76,6 @@ table 5138708 "BET FN Collection Header"
         field(9; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -89,14 +88,12 @@ table 5138708 "BET FN Collection Header"
         field(12; "Program"; Code[20])
         {
             Caption = 'Program';
-            Description = 'BEDAV USC 28.08.13 Code 10 => Code 20';
             TableRelation = "BET FN Program";
             ToolTip = 'Specifies the Program.';
         }
         field(13; "Brand Code"; Code[10])
         {
             Caption = 'Brand Code';
-            Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand Code.';

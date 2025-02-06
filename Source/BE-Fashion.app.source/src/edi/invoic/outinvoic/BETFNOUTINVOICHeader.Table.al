@@ -26,7 +26,6 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -106,28 +105,23 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(108; "Charge Amount 1 (internal)"; Decimal)
         {
             Caption = 'Charge Amount 1 (internal)';
-            Description = 'RO FLB 150806';
         }
         field(109; "Charge Amount 2 (internal)"; Decimal)
         {
             Caption = 'Charge Amount 2 (internal)';
-            Description = 'BEDAV BL 04.05.2016';
         }
         field(110; "Charge Amount 3 (internal)"; Decimal)
         {
             Caption = 'Charge Amount 3 (internal)';
-            Description = 'BEDAV BL 04.05.2016';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEINV';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'INVOIC';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
@@ -143,7 +137,6 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#INVKOP';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "INVOIC Document Type"; Text[3])
@@ -189,7 +182,6 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(2010; "VAT ID Customer"; Text[20])
         {
             Caption = 'VAT ID Customer';
-            Description = 'BEDAV BL Text14 -> Text20';
             ToolTip = 'Specifies the VAT ID of the customer.';
         }
         field(2011; "GLN Vendor"; Text[13])
@@ -200,7 +192,6 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(2012; "VAT ID Vendor"; Text[20])
         {
             Caption = 'VAT ID Vendor';
-            Description = 'BEDAV BL Text14 -> Text20';
             ToolTip = 'Specifies the VAT ID of the vendor.';
         }
         field(2013; "GLN Consignee"; Text[13])
@@ -216,7 +207,6 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(2015; "VAT ID Invoice Recipient"; Text[20])
         {
             Caption = 'VAT ID Invoice Recipient';
-            Description = 'BEDAV BL Text14 -> Text20';
             ToolTip = 'Specifies the VAT ID of the Invoice Recipient.';
         }
         field(2016; "GLN Invoicing Party"; Text[13])
@@ -227,7 +217,6 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(2017; "VAT ID Invoicing Party"; Text[20])
         {
             Caption = 'VAT ID Invoicing Party';
-            Description = 'BEDAV BL Text14 -> Text20';
             ToolTip = 'Specifies the VAT ID of the invoicing party.';
         }
         field(2018; "VAT %"; Text[7])
@@ -378,12 +367,10 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(2047; "Bank Statement Number"; Text[35])
         {
             Caption = 'Bank Statement Number';
-            Description = 'BEDAV BL 06.03.2016';
         }
         field(3001; "Record Key 3"; Text[6])
         {
             Caption = 'Record Key 3';
-            Description = '#INVSUM';
             ToolTip = 'Specifies the Record Key 3.';
         }
         field(3002; "Line Amount Sum"; Text[20])
@@ -464,12 +451,10 @@ table 5079479 "BET FN OUT INVOIC Header"
         field(3017; "Taxable Amount VAT % 1"; Text[20])
         {
             Caption = 'Taxable Amount, VAT % 1';
-            Description = 'BEDAV BL 06.03.2016';
         }
         field(3018; "Taxable Amount VAT % 2"; Text[20])
         {
             Caption = 'Taxable Amount, VAT % 2';
-            Description = 'BEDAV BL 06.03.2016';
         }
     }
 

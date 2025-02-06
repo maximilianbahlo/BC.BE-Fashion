@@ -75,7 +75,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
 
             CalcFormula = count("Purch. Rcpt. Header" where("BET FN Received Not Invoiced" = filter(true)));
             Caption = 'Received Not Invoiced';
-            Description = 'FN BEDAV LT 20.04.15';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Received Not Invoiced field.';
@@ -86,7 +85,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
                                                               Finished = const(false)));
             Caption = 'Not Relased QC Documents';
-            Description = 'FN BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
@@ -97,7 +95,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
                                                               Finished = const(false)));
             Caption = 'Not Finished QC Documents';
-            Description = 'FN BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Not Finished QC Documents field.';

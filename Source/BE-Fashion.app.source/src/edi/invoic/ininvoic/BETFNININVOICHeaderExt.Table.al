@@ -20,7 +20,6 @@ table 5079495 "BET FN IN INVOIC Header Ext"
         field(2501; "Record Key 2_2"; Text[6])
         {
             Caption = 'Record Key 2_2';
-            Description = '#INVKO2';
         }
         field(2502; "Invoicing Party Name 1"; Text[35])
         {
@@ -325,7 +324,6 @@ table 5079495 "BET FN IN INVOIC Header Ext"
         field(2577; "Free Text"; Text[250])
         {
             Caption = 'Free Text';
-            Description = 'eigentlich 350';
         }
     }
 

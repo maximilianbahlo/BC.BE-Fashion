@@ -25,7 +25,6 @@ table 5079218 "BET FN Statistic Colour"
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
@@ -37,7 +36,6 @@ table 5079218 "BET FN Statistic Colour"
         field(5138671; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
@@ -48,7 +46,6 @@ table 5079218 "BET FN Statistic Colour"
         field(5138672; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
@@ -59,7 +56,6 @@ table 5079218 "BET FN Statistic Colour"
         field(5138673; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-            Description = 'PDM';
             ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin

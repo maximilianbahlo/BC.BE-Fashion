@@ -63,7 +63,6 @@ table 5079348 "BET FN Sales Bonus Item"
         field(4; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 27.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field(Code));
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()

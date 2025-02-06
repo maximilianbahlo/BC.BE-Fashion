@@ -29,7 +29,6 @@ table 5079399 "BET FN NOS Correction Factor"
         field(3; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category".Code where("BET FN Main Waregroup" = field("Main Waregroup"));
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -42,7 +41,6 @@ table 5079399 "BET FN NOS Correction Factor"
         field(5; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
         }
@@ -123,7 +121,6 @@ table 5079399 "BET FN NOS Correction Factor"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 29.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Description.';

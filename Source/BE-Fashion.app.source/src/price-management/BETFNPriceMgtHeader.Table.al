@@ -172,7 +172,6 @@ table 5079251 "BET FN Price Mgt Header"
         field(19; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
-            Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
             ToolTip = 'Specifies the Customer Price Group.';
             trigger OnValidate()

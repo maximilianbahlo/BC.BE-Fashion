@@ -15,7 +15,6 @@ table 5079281 "BET FN Main Waregroup"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
         }
@@ -42,7 +41,6 @@ table 5079281 "BET FN Main Waregroup"
         field(5079312; "Def. No. Series"; Code[20])
         {
             Caption = 'Def. No. Series';
-            Description = 'PDM, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Default No. Series.';
         }

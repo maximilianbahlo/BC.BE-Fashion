@@ -112,7 +112,6 @@ table 5407532 "BET FN Physical Invt D Arch"
         field(26; "Posted Document No."; Code[20])
         {
             Caption = 'Posted Document No.';
-            Description = 'BEDAV SF 22.04.15';
             Editable = false;
             ToolTip = 'Specifies the Posted Document No.';
         }
@@ -239,7 +238,6 @@ table 5407532 "BET FN Physical Invt D Arch"
         field(205; "Last Modification by User"; Code[50])
         {
             Caption = 'Last Modification by User';
-            Description = 'beterna USC 06.04.18 Code30 => Code50';
         }
         field(1000; "Entry No."; Integer)
         {

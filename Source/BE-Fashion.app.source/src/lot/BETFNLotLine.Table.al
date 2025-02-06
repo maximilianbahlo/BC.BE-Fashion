@@ -34,7 +34,6 @@ table 5079212 "BET FN Lot Line"
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -70,7 +69,6 @@ table 5079212 "BET FN Lot Line"
         field(13; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
@@ -78,12 +76,10 @@ table 5079212 "BET FN Lot Line"
         field(14; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
         }
         field(15; "Size Line No."; Integer)
         {
             Caption = 'Variant Size Run Colour Loc';
-            Description = 'Fashion USC 06.08.12';
         }
         field(60; "Qty. per Lot Colour"; Decimal)
         {
@@ -123,7 +119,6 @@ table 5079212 "BET FN Lot Line"
             BlankZero = true;
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'BEDAV THK 14.04.16 Caption geändert';
             ToolTip = 'Specifies the Total Quantity (Colour,Base).';
         }
         field(66; "Sales Amount (Colour,Base)"; Decimal)

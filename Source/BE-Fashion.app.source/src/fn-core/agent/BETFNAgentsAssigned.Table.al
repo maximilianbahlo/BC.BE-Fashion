@@ -48,7 +48,6 @@ table 5079237 "BET FN Agents Assigned"
 
             CalcFormula = lookup("BET FN Agent".Description where(Code = field("Sub Agent No.")));
             Caption = 'Name (Sub Agent)';
-            Description = 'beterna KU BL 29.09.2017 Text30 -> Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Name (Sub Agent).';

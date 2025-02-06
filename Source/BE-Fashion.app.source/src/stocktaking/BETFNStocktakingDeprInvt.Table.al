@@ -28,7 +28,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(3; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -41,7 +40,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 27.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; Quantity; Decimal)
@@ -175,7 +173,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         {
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 27.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

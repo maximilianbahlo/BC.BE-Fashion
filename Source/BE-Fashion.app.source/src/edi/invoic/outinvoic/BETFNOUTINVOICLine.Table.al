@@ -26,23 +26,19 @@ table 5079480 "BET FN OUT INVOIC Line"
         field(4; "Source Type"; Integer)
         {
             Caption = 'Source Type';
-            Description = 'BEDAV BL 09.05.2016';
             Editable = false;
         }
         field(5; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
-            Description = 'BEDAV BL 09.05.2016';
         }
         field(6; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            Description = 'BEDAV BL 09.05.2016';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#INVPOS';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Position No."; Text[6])
@@ -243,7 +239,6 @@ table 5079480 "BET FN OUT INVOIC Line"
         field(1041; "Performance Date"; Text[8])
         {
             Caption = 'Performance Date';
-            Description = 'JJJJMMTT';
             ToolTip = 'Specifies the Performance Date.';
         }
         field(1042; "Salesreport No."; Text[35])
@@ -254,127 +249,106 @@ table 5079480 "BET FN OUT INVOIC Line"
         field(1043; "Posting Date"; Text[8])
         {
             Caption = 'Posting Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Posting Date.';
         }
         field(1044; "Order Date"; Text[8])
         {
             Caption = 'Order Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Order Date.';
         }
         field(1045; "Answer Date"; Text[8])
         {
             Caption = 'Answer Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Answer Date.';
         }
         field(1046; "Shipment Date"; Text[8])
         {
             Caption = 'Shipment Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Shipment Date.';
         }
         field(1047; "RECADV No."; Text[35])
         {
             Caption = 'RECADV No.';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the RECADV No.';
         }
         field(1048; "RECADV Date"; Text[8])
         {
             Caption = 'RECADV Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the RECADV Date.';
         }
         field(1049; "INVRPT No."; Text[35])
         {
             Caption = 'INVRPT No.';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the INVRPT No.';
         }
         field(1050; "INVRPT Date"; Text[8])
         {
             Caption = 'INVRPT Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the INVRPT Date.';
         }
         field(1051; "DESADV No."; Text[35])
         {
             Caption = 'DESADV No.';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the DESADV No.';
         }
         field(1052; "DESADV Date"; Text[8])
         {
             Caption = 'DESADV Date';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the DESADV Date.';
         }
         field(1053; "Serial No."; Text[35])
         {
             Caption = 'Serial No.';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Serial No.';
         }
         field(1054; "Assortment Classification"; Text[35])
         {
             Caption = 'Assortment Classification';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Assortment Classification.';
         }
         field(1055; "Charge No."; Text[35])
         {
             Caption = 'Charge No.';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Charge No.';
         }
         field(1056; "Campaign Item"; Text[35])
         {
             Caption = 'Campaign Item';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Campaign Item.';
         }
         field(1057; "Invoice Unit of Measure"; Text[3])
         {
             Caption = 'Invoice Unit of Measure';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Invoice Unit of Measure.';
         }
         field(1058; "Consumption Unit of Measure"; Text[3])
         {
             Caption = 'Consumption Unit of Measure';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Consumption Unit of Measure.';
         }
         field(1059; "Size Description"; Text[35])
         {
             Caption = 'Size Description';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Size Description.';
         }
         field(1060; "Quantity Shipped"; Text[15])
         {
             Caption = 'Quantity Shipped';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Shipped Quantity.';
         }
         field(1061; "Recommended Sales Price"; Text[15])
         {
             Caption = 'Recommended Sales Price';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Recommended Sales Price.';
         }
         field(1062; "Free Text"; Text[250])
         {
             Caption = 'Free Text';
-            Description = 'BEDAV BL 03.05.2016 - eig. 350';
             ToolTip = 'Specifies the Free Text.';
         }
         field(1063; "Order Position No."; Text[6])
         {
             Caption = 'Order Position No.';
-            Description = 'BEDAV BL 03.05.2016';
             ToolTip = 'Specifies the Order Position No.';
         }
     }

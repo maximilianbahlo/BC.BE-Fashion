@@ -34,7 +34,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(3; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'beterna FD 21.06.17 Length 30->50';
             ToolTip = 'Specifies the Description.';
         }
         field(4; "Template Name"; Code[10])
@@ -52,7 +51,6 @@ table 5138689 "BET FN Admeasurement Scale"
 
             CalcFormula = lookup("BET FN Admeasurement Template".Description where("Template Name" = field("Template Name")));
             Caption = 'Template Description';
-            Description = 'beterna FD 21.06.17 Length 30->50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Template Description.';
@@ -88,7 +86,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(9; "No."; Code[20])
         {
             Caption = 'No.';
-            Description = 'beterna FD 21.06.17';
             ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
@@ -101,19 +98,16 @@ table 5138689 "BET FN Admeasurement Scale"
         field(10; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna FD 21.06.17, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(11; "Active Version"; Boolean)
         {
             Caption = 'Active Version';
-            Description = 'beterna FD 21.06.17';
             ToolTip = 'Specifies the Active Version.';
         }
         field(12; "Version No."; Integer)
         {
             Caption = 'Version No.';
-            Description = 'beterna FD 21.06.17';
             Editable = false;
             MinValue = 1;
             ToolTip = 'Specifies the Version No.';
@@ -121,7 +115,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(13; "Last Date/Time Modified"; DateTime)
         {
             Caption = 'Last Date/Time Modified';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -130,7 +123,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(14; "Last Modified by User"; Code[50])
         {
             Caption = 'Last Modified by User';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -139,7 +131,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(15; "Creation Date/Time"; DateTime)
         {
             Caption = 'Creation Date/Time';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -148,7 +139,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(16; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
-            Description = 'beterna FD 21.06.17';
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
@@ -157,7 +147,6 @@ table 5138689 "BET FN Admeasurement Scale"
         field(17; Picture; Blob)
         {
             Caption = 'Picture';
-            Description = 'BEDAV USC 30.08.13';
             Subtype = Bitmap;
         }
     }

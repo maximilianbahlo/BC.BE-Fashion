@@ -48,7 +48,6 @@ table 5079331 "BET FN Sales Line Matrix"
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = if ("Line Type" = const("Qty.")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -85,7 +84,6 @@ table 5079331 "BET FN Sales Line Matrix"
         field(13; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code20 -> Code35';
             Editable = false;
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
@@ -94,7 +92,6 @@ table 5079331 "BET FN Sales Line Matrix"
         field(14; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
-            Description = 'Fashion Code35 -> Code50';
             Editable = false;
         }
         field(15; Calculation; Decimal)
@@ -121,7 +118,6 @@ table 5079331 "BET FN Sales Line Matrix"
         field(25; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
             TableRelation = "Item Category";
         }

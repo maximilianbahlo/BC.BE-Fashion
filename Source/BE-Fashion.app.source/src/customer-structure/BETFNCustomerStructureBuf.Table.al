@@ -169,7 +169,6 @@ table 5407529 "BET FN Customer Structure Buf"
         field(48; "Basic Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Basic Gen. Bus. Posting Group';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
             ToolTip = 'Specifies the Basic Gen. Bus. Posting Group.';
         }

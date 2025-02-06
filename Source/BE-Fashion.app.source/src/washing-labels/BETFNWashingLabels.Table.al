@@ -92,7 +92,6 @@ table 5138713 "BET FN Washing Labels"
         field(104; Sequence; Integer)
         {
             Caption = 'Sequence';
-            Description = 'beterna FD 09.03.17';
             ToolTip = 'Specifies the Sequence.';
         }
     }

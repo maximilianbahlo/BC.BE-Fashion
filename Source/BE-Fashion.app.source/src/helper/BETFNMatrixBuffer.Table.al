@@ -23,7 +23,6 @@ table 5079202 "BET FN Matrix Buffer"
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the Colour.';
@@ -89,24 +88,20 @@ table 5079202 "BET FN Matrix Buffer"
         field(14; Picture; Blob)
         {
             Caption = 'Picture';
-            Description = 'PDM';
             Subtype = Bitmap;
             ToolTip = 'Specifies the Picture.';
         }
         field(15; "Vendor Colour Code"; Code[35])
         {
             Caption = 'Vendor Colour Code';
-            Description = 'BEDAV THK 30.12.15';
         }
         field(16; "Vendor Colour Description"; Text[50])
         {
             Caption = 'Vendor Colour Description';
-            Description = 'BEDAV THK 30.12.15';
         }
         field(501; "Line Type"; Option)
         {
             Caption = 'Line Type';
-            Description = 'Fashion EKM';
             Editable = false;
             OptionCaption = 'Quantity,Size,Total,----------,Price,Quantity to Receive,Total Receipt,Quantity Lot Base,Reference Size';
             OptionMembers = Quantity,Size,Total,Space,Price,"Quantity to Receive","Total Receipt","Quantity Lot Base","Reference Size";
@@ -351,42 +346,35 @@ table 5079202 "BET FN Matrix Buffer"
         field(17; "Lot Code"; Code[10])
         {
             Caption = 'Lot Code';
-            Description = 'Fashion EKM';
             ToolTip = 'Specifies the Lot Code.';
         }
         field(18; "Lot Quantity"; Integer)
         {
             BlankZero = true;
             Caption = 'Number of Lots';
-            Description = 'Fashion EKM';
             ToolTip = 'Specifies the Lot Quantity.';
         }
         field(19; "Lot Type"; Option)
         {
             Caption = 'Lot Type';
-            Description = 'Fashion EKM   BEDAV THK 14.04.16 - Anpassung an "Lot Header"';
             OptionCaption = 'Single Colour,Multi Colour';
             OptionMembers = "Single Colour","Multi Colour";
         }
         field(20; "Lot Exists"; Boolean)
         {
             Caption = 'Lot exists';
-            Description = 'Fashion EKM';
         }
         field(21; "Entry No. Price"; Integer)
         {
             Caption = 'Entry No. Price';
-            Description = 'Fashion EKM';
         }
         field(22; Rest; Boolean)
         {
             Caption = 'Rest';
-            Description = 'Fashion EKM';
         }
         field(23; "Origin Order No."; Code[20])
         {
             Caption = 'Origin Order No.';
-            Description = 'Fashion EKM';
         }
         field(24; "Item No. (Old)"; Code[20])
         {
@@ -394,7 +382,6 @@ table 5079202 "BET FN Matrix Buffer"
             CalcFormula = lookup("BET FN Colours Assigned"."Item No." where("Item No." = field("Item No."),
                                                                       "Colour Code" = field(Colour)));
             Caption = 'Item No. (Old)';
-            Description = 'Fashion EKM';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -402,7 +389,6 @@ table 5079202 "BET FN Matrix Buffer"
         {
 
             Caption = 'Item Filter';
-            Description = 'Fashion EKM';
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
@@ -410,21 +396,18 @@ table 5079202 "BET FN Matrix Buffer"
         {
 
             Caption = 'Date Filter';
-            Description = 'Fashion EKM';
             FieldClass = FlowFilter;
         }
         field(27; "Item Colour Filter"; Code[35])
         {
 
             Caption = 'Colour Filter';
-            Description = 'Fashion EKM BEDAV USC 15.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(28; "Size Run Group"; Code[10])
         {
             Caption = 'Size Run Group';
-            Description = 'Fashion EKM';
         }
         field(29; "Statistic Colour Code"; Code[10])
         {
@@ -432,7 +415,6 @@ table 5079202 "BET FN Matrix Buffer"
             CalcFormula = lookup("BET FN Colours Assigned"."Statistic Colour Code" where("Item No." = field("Item No."),
                                                                                    "Colour Code" = field(Colour)));
             Caption = 'Statistic Colour Code';
-            Description = 'BEDAV USC 15.10.15';
             Editable = false;
             FieldClass = FlowField;
         }

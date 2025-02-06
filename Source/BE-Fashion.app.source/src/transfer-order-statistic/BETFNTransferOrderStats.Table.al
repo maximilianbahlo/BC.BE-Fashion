@@ -169,14 +169,12 @@ table 5407540 "BET FN Transfer Order Stats"
         field(105; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
         field(106; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(107; Brand; Code[10])
@@ -315,7 +313,6 @@ table 5407540 "BET FN Transfer Order Stats"
         {
 
             Caption = 'Colour Filter';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No. Filter"));
         }

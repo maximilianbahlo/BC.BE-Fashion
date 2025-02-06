@@ -40,19 +40,16 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(11; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            Description = 'BEDAV USC 22.07.15 DataType und Length korrigiert';
             ToolTip = 'Specifies the Item No.';
         }
         field(12; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'BEDAV USC 22.07.15 Length korrigiert';
             ToolTip = 'Specifies the Description.';
         }
         field(14; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             //This property is currently not supported
             //TestTableRelation = false;
@@ -102,7 +99,6 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(42; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 13.05.14 DataType korrigiert, BEDAV USC 15.10.15 Code10 => Code35';
             //This property is currently not supported
             //TestTableRelation = false;
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
@@ -214,7 +210,6 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -243,7 +238,6 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(80; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            Description = 'BEDAV FD 31.01.17';
             ToolTip = 'Specifies the Item No. 2.';
         }
         field(100; "Source Document No."; Code[20])

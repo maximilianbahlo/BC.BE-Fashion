@@ -138,7 +138,6 @@ table 5138669 "BET FN Calculation Template Ln"
         field(300; "Sales Type"; Enum "Sales Price Type")
         {
             Caption = 'Valid-for Type';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies the Sales Type.';
             trigger OnValidate()
             begin
@@ -149,7 +148,6 @@ table 5138669 "BET FN Calculation Template Ln"
         field(301; "Sales Code"; Code[20])
         {
             Caption = 'Valid-for No.';
-            Description = 'BEDAV SF 18.07.16';
             TableRelation = if ("Sales Type" = const("Customer Price Group")) "Customer Price Group"
             else
             if ("Sales Type" = const(Customer)) Customer
@@ -160,25 +158,21 @@ table 5138669 "BET FN Calculation Template Ln"
         field(302; "For Calc.List is Purch Price"; Boolean)
         {
             Caption = 'For Calc.List is Purchase Price';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies the For Calc.List is Purch Price.';
         }
         field(303; "For Calc.List is Sales Price"; Boolean)
         {
             Caption = 'For Calc.List is Sales Price';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies the For Calc.List is Sales Price.';
         }
         field(304; "For Calc.List is GrSales Price"; Boolean)
         {
             Caption = 'For Calc.List is Gross Sales Price';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies the For Calc.List is GrSales Price.';
         }
         field(305; "For Calc.List is Margin"; Boolean)
         {
             Caption = 'For Calc.List is Margin';
-            Description = 'BEDAV SF 18.07.16';
             ToolTip = 'Specifies the For Calc.List is Margin.';
         }
     }

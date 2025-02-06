@@ -34,7 +34,6 @@ table 5079411 "BET FN Sales Order Statistic"
         field(13; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -81,7 +80,6 @@ table 5079411 "BET FN Sales Order Statistic"
         field(53; Brand; Code[10])
         {
             Caption = 'Code';
-            Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Brand.';
         }
@@ -93,7 +91,6 @@ table 5079411 "BET FN Sales Order Statistic"
         field(56; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             ToolTip = 'Specifies the Colour Description.';
         }
         field(57; "No. 2"; Code[20])
@@ -120,7 +117,6 @@ table 5079411 "BET FN Sales Order Statistic"
         field(61; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
         }
@@ -242,84 +238,72 @@ table 5079411 "BET FN Sales Order Statistic"
         {
 
             Caption = 'Sell-to Customer No. Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1001; "Location Code Filter"; Code[50])
         {
 
             Caption = 'Location Code Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1002; "Order Type (var.) Filter"; Code[50])
         {
 
             Caption = 'Order Type (variable) Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1003; "Whs. Shipment Date Filter"; Date)
         {
 
             Caption = 'Whs. Shipment Date Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1004; "Agent Filter"; Code[50])
         {
 
             Caption = 'Agent Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1005; "Order Season Filter"; Code[10])
         {
 
             Caption = 'Order Season Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1006; "Document No. Filter"; Code[100])
         {
 
             Caption = 'Document No. Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1009; "Item No. Filter"; Code[50])
         {
 
             Caption = 'Item No. Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1010; "Brand Filter"; Code[50])
         {
 
             Caption = 'Brand Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1011; "LatestWhs. Shipment DateFilter"; Date)
         {
 
             Caption = 'LatestWhs. Shipment DateFilter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1012; "Cancel Reason Filter"; Code[20])
         {
 
             Caption = 'Cancel Reason Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
         field(1014; "Status Filter"; Option)
         {
 
             Caption = 'Status Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             OptionCaption = ' ,Open,Released';
             OptionMembers = " ",Open,Released;
@@ -328,7 +312,6 @@ table 5079411 "BET FN Sales Order Statistic"
         {
 
             Caption = 'Colour Filter';
-            Description = 'FlowFilter, BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No. Filter"));
         }
@@ -336,7 +319,6 @@ table 5079411 "BET FN Sales Order Statistic"
         {
 
             Caption = 'Size Run Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No. Filter"));
         }
@@ -344,7 +326,6 @@ table 5079411 "BET FN Sales Order Statistic"
         {
 
             Caption = 'Item No. 2 Filter';
-            Description = 'FlowFilter';
             FieldClass = FlowFilter;
         }
     }

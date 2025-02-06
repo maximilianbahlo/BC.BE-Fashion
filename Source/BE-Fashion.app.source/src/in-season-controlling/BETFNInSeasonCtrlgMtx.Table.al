@@ -63,7 +63,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(3; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'beterna FD 04.09.18 Code10 => Code35';
             Editable = false;
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour Code.';
@@ -225,7 +224,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(26; "No. 2"; Code[20])
         {
             Caption = 'No. 2';
-            Description = ' beterna FD 04.09.18 Caption';
             Editable = false;
             ToolTip = 'Specifies the No. 2.';
         }
@@ -461,7 +459,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(105; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
             ToolTip = 'Specifies the Item Category Code.';
             trigger OnValidate()
@@ -516,7 +513,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(116; "Last Order No."; Code[20])
         {
             Caption = 'Order No.';
-            Description = 'beterna CLI 09.07.2019 #1318';
             Editable = false;
             ToolTip = 'Specifies the Last Order No.';
         }
@@ -741,7 +737,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         {
 
             Caption = 'Company Filter';
-            Description = 'beterna FD 04.09.18';
             FieldClass = FlowFilter;
             TableRelation = Company;
             ToolTip = 'Specifies the Company Filter.';
@@ -749,7 +744,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(516; "Cumul. Realized Calculation"; Decimal)
         {
             Caption = 'Cumul. Realized Calculation';
-            Description = 'beterna FD 04.09.18';
             Editable = false;
             ToolTip = 'Specifies the Cumulated Realized Calculation.';
         }
@@ -758,7 +752,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             BlankZero = true;
             Caption = 'Total Sales Quantity (IC)';
             DecimalPlaces = 0 : 5;
-            Description = 'beterna JF FD 04.09.18';
             Editable = false;
             ToolTip = 'Specifies the Total Sales Quantity (Intercompany).';
         }
@@ -766,33 +759,28 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         {
 
             Caption = 'Date Filter';
-            Description = 'beterna FD 04.09.18';
             FieldClass = FlowFilter;
             ToolTip = 'Specifies the Date Filter.';
         }
         field(519; "Price Group Filter"; Code[10])
         {
             Caption = 'Price Group Filter';
-            Description = 'beterna FD 04.09.18';
             TableRelation = "Customer Price Group";
             ToolTip = 'Specifies the Customer Price Group Filter.';
         }
         field(520; "Is Current Line"; Boolean)
         {
             Caption = 'Is Current Line';
-            Description = 'beterna FD 04.09.18';
         }
         field(521; "Last Restacking Date"; Date)
         {
             Caption = 'Last Restacking Date';
-            Description = 'beterna FD 04.09.18';
             Editable = false;
             ToolTip = 'Specifies the Last Restacking Date.';
         }
         field(522; "Campaign No."; Code[20])
         {
             Caption = 'No.';
-            Description = 'beterna FD 04.09.18';
             Editable = false;
             TableRelation = Campaign;
             ToolTip = 'Specifies the Campaign No.';
@@ -802,7 +790,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
 
             CalcFormula = lookup(Campaign.Description where("No." = field("Campaign No.")));
             Caption = 'Description';
-            Description = 'beterna FD 04.09.18';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Campaign Description.';
@@ -810,14 +797,12 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(524; "Receipt Book Date"; Date)
         {
             Caption = 'Receipt Book Date';
-            Description = 'beterna FD 04.09.18';
             Editable = false;
         }
         field(525; "Sales Rate To Filter"; Decimal)
         {
             BlankZero = true;
             Caption = 'Sales Rate To Filter';
-            Description = 'beterna FD 04.09.18';
             MinValue = 0;
             ToolTip = 'Specifies "Sales Rate to".';
         }

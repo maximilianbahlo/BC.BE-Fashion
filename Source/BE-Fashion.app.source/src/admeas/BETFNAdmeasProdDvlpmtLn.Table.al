@@ -33,7 +33,6 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(4; Description; Text[100])
         {
             Caption = 'Description';
-            Description = 'beterna FD 21.06.17 Length 30->80';
             ToolTip = 'Specifies the Description.';
         }
         field(5; "Line Type"; Option)
@@ -51,19 +50,16 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(7; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeas Prod Dvlpmt"."No.";
         }
         field(8; "Admeas. Scale No."; Code[20])
         {
             Caption = 'Admeas. Scale No.';
-            Description = 'beterna FD 22.06.17';
             TableRelation = "BET FN Admeasurement Scale";
         }
         field(9; "Admeas. Scale Line No."; Integer)
         {
             Caption = 'Admeas. Scale Line No.';
-            Description = 'beterna FD 22.06.17';
         }
         field(100; "Default Value"; Decimal)
         {

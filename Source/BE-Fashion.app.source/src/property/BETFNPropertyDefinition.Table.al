@@ -15,7 +15,6 @@ table 5138683 "BET FN Property Definition"
         field(1; Property; Text[30])
         {
             Caption = 'Property';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
             ToolTip = 'Specifies the Property.';
         }

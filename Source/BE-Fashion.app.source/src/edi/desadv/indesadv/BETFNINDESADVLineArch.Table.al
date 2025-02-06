@@ -33,7 +33,6 @@ table 5079484 "BET FN IN DESADV Line Arch"
                                                                                            "Source Line No." = field("Line No."),
                                                                                            "Version No." = field("Version No.")));
             Caption = 'Error Text';
-            Description = '80 -> 250 BEDAV CZ 12.02.16, beterna BL 16.03.2017';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Error Text.';
@@ -57,7 +56,6 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#DESADV';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Position No."; Text[6])
@@ -192,12 +190,10 @@ table 5079484 "BET FN IN DESADV Line Arch"
         }
         field(1028; EPC; Text[24])
         {
-            Description = 'BEDAV BL 02.02.2017';
             ToolTip = 'Specifies the EPC.';
         }
         field(1029; EK; Text[15])
         {
-            Description = 'BEDAV BL 02.02.2017';
             ToolTip = 'Specifies the EK.';
         }
         field(10001; "Time Archived"; Time)
@@ -211,7 +207,6 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(10003; "Archived By"; Code[50])
         {
             Caption = 'Archived By';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
         }
         field(10004; "Version No."; Integer)
         {
@@ -220,31 +215,26 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(5407700; "Manual Archived"; Boolean)
         {
             Caption = 'Manual Archived';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407701; "Item No. (internal)"; Code[20])
         {
             Caption = 'Item No. (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = Item;
             ToolTip = 'Specifies the Item No. (internal).';
         }
         field(5407702; "Variant Code (internal)"; Code[10])
         {
             Caption = 'Variant Code (internal)';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
         field(5407703; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407704; "Purchase Order No. (int.)"; Code[20])
         {
             Caption = 'Purchase Order No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             //This property is currently not supported
             //TestTableRelation = false;
@@ -254,42 +244,35 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(5407705; "Purchase Order Line No. (int.)"; Integer)
         {
             Caption = 'Purchase Order Line No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Purchase Order Line No. (internal).';
         }
         field(5407706; "Whse. Rcpt. No. (int.)"; Code[20])
         {
             Caption = 'Wareneingangsnr. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Whse. Rcpt. No. (internal).';
         }
         field(5407707; "Whse. Rcpt. Line No. (int.)"; Integer)
         {
             Caption = 'Whse. Rcpt. Line No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Whse. Rcpt. Line No. (internal).';
         }
         field(5407708; "Check Purchase Order"; Boolean)
         {
             Caption = 'Check Purchase Order';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407709; "Delivery Receipt No. (int.)"; Code[35])
         {
             Caption = 'Delivery Receipt No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Delivery Receipt No. (internal).';
         }
         field(5407710; "Vendor No. (int.)"; Code[20])
         {
             Caption = 'Vendor No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Vendor No. (internal).';
         }
         field(5407711; "Vendor Order No. (int.)"; Code[35])
         {
             Caption = 'Vendor Order No. (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Vendor Order No. (internal).';
         }
         field(5407712; "Location Name (int.)"; Text[100])
@@ -297,32 +280,27 @@ table 5079484 "BET FN IN DESADV Line Arch"
 
             CalcFormula = lookup(Location.Name where(Code = field("Location Code (internal)")));
             Caption = 'Location Name (int.)';
-            Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Location Name (internal).';
         }
         field(5407713; "Purchase Price (int.)"; Decimal)
         {
-            Description = 'BEDAV CZ 12.02.16';
             ToolTip = 'Specifies the Purchase Price (internal).';
         }
         field(5407714; "VERPAC Line No."; Integer)
         {
             Caption = 'VERPAC Line No.';
-            Description = 'BEDAV CZ 22.04.16';
             ToolTip = 'Specifies the VERPAC Line No.';
         }
         field(5407715; "Origin EAN"; Text[13])
         {
             Caption = 'Origin EAN';
-            Description = 'BEDAV CZ 02.05.16';
             ToolTip = 'Specifies the Origin EAN.';
         }
         field(5407716; "Ignore Line"; Boolean)
         {
             Caption = 'Ignore Line';
-            Description = 'BEDAV CZ 02.05.16';
             ToolTip = 'Specifies if Line is ignored.';
         }
     }

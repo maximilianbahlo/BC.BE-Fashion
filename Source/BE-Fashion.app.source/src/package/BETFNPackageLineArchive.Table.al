@@ -36,7 +36,6 @@ table 5079424 "BET FN Package Line Archive"
         field(5; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            Description = 'USC 13.04.11 Code13 => Code20';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code.';
         }
@@ -56,7 +55,6 @@ table 5079424 "BET FN Package Line Archive"
         field(8; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
@@ -122,7 +120,6 @@ table 5079424 "BET FN Package Line Archive"
         field(105; "Create from User"; Code[50])
         {
             Caption = 'Create from User';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
         }
         field(106; "Create at Date"; Date)
         {
@@ -135,7 +132,6 @@ table 5079424 "BET FN Package Line Archive"
         field(1000; "Archived from user"; Code[50])
         {
             Caption = 'Archived from user';
-            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             ObsoleteState = Pending;
             ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
             ObsoleteTag = '23.1';

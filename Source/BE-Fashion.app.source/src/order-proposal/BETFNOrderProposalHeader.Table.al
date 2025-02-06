@@ -40,7 +40,6 @@ table 5232710 "BET FN Order Proposal Header"
         field(12; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the No. Series.';
         }
@@ -67,7 +66,6 @@ table 5232710 "BET FN Order Proposal Header"
         {
 
             Caption = 'Type of Calculation';
-            Description = 'KBS beterna MTH 17.08.18';
             OptionCaption = 'Model,Component,Model and Component';
             OptionMembers = Model,Component,"Model and Component";
             ToolTip = 'Specifies the Type of Calculation.';
@@ -98,7 +96,6 @@ table 5232710 "BET FN Order Proposal Header"
         field(102; "Purch.-Comp. until Provi.-Date"; Date)
         {
             Caption = 'Purch. Component until Providing Date';
-            Description = 'KBS beterna MTH 25.07.18';
             ToolTip = 'Specifies the Purch.-Comp. until Provi.-Date.';
             trigger OnValidate()
             begin

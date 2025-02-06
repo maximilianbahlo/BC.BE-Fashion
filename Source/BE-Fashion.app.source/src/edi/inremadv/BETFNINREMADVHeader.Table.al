@@ -26,7 +26,6 @@ table 5232532 "BET FN IN REMADV Header"
         field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -84,13 +83,11 @@ table 5232532 "BET FN IN REMADV Header"
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
-            Description = '#BTEREM';
             ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
-            Description = 'REMADV';
             ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
@@ -106,7 +103,6 @@ table 5232532 "BET FN IN REMADV Header"
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
-            Description = '#REMKOP';
             ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Payment Advice No."; Text[35])
@@ -147,18 +143,15 @@ table 5232532 "BET FN IN REMADV Header"
         field(2009; "Payment Advice Date (internal)"; Date)
         {
             Caption = 'Payment Advice Date (internal)';
-            Description = 'BEDAV TSC 04.04.12';
         }
         field(2010; "Currency Code (internal)"; Code[10])
         {
             Caption = 'Currency Code (internal)';
-            Description = 'BEDAV TSC 04.04.12';
             TableRelation = Currency;
         }
         field(3001; "Record Key 3"; Text[6])
         {
             Caption = 'Record Key 3';
-            Description = '#REMSUM';
             ToolTip = 'Specifies the Record Key 3.';
         }
         field(3002; "Amount Remitted"; Text[18])
@@ -179,17 +172,14 @@ table 5232532 "BET FN IN REMADV Header"
         field(3005; "Amount Remitted (internal)"; Decimal)
         {
             Caption = 'Amount Remitted (internal)';
-            Description = 'BEDAV TSC 04.04.12';
         }
         field(3006; "Total Disc. Amount (internal)"; Decimal)
         {
             Caption = 'Total Discount Amount (internal)';
-            Description = 'BEDAV TSC 04.04.12';
         }
         field(3007; "Total Com. Amount (internal)"; Decimal)
         {
             Caption = 'Total Commission Amount (internal)';
-            Description = 'BEDAV TSC 04.04.12';
         }
     }
 

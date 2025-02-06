@@ -69,7 +69,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(11; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV FD 29.04.16';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ToolTip = 'Specifies the Colour.';
         }
@@ -79,7 +78,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 19.01.17 Text30=>Text50';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Colour Text.';
@@ -136,7 +134,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(20; "Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
             ToolTip = 'Specifies the General Business Posting Group.';
         }
@@ -180,7 +177,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(26; "Zone Code"; Code[10])
         {
             Caption = 'Zone Code';
-            Description = 'beterna THK 06.05.2020';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
@@ -192,7 +188,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(27; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
-            Description = 'beterna THK 06.05.2020';
             TableRelation = if ("Zone Code" = filter(<> '')) Bin.Code where("Location Code" = field("Location Code"),
                                                                           "Zone Code" = field("Zone Code"))
             else
