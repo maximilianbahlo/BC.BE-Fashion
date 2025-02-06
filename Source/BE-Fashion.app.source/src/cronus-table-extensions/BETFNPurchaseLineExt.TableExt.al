@@ -181,7 +181,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                 LotCodeChangeNotAllowedErr: Label 'Changing Lot Code is not allowed.';
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateLotCode_BETFN(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "BET FN Lot Code" <> '' then begin
                     TestField(Type, Type::Item);
                     TestField("No.");
@@ -1330,5 +1336,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
     local procedure GetPurchHeader_BETFN(var PurchHeader_PT: Record "Purchase Header"; PurchaseLine_PT: Record "Purchase Line")
     begin
         PurchHeader_PT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateLotCode_BETFN(Rec: Record "Purchase Line"; xRec: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
