@@ -1,6 +1,6 @@
 {
   "type": "AppSource App",
-  "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@v6.1",
+  "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
   "CICDPushBranches": [
     "main",
     "release/*"
@@ -45,5 +45,5 @@
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
-  "templateSha": "c3442f9a11ff414e52e147d6a03c635bf9b6809c"
+  "templateSha": "0518c00023a7c84818c1a59f58df346f64003fdb"
 }
