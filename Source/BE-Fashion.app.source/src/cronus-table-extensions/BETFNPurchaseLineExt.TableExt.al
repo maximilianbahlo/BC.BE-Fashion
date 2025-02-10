@@ -216,7 +216,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateLotQuantity_BETFN(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 BETFNPurchaseLineFunctions.UpdateLotQuantity_FN(Rec);
             end;
         }
@@ -1340,6 +1346,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateLotCode_BETFN(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateLotQuantity_BETFN(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
