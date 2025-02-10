@@ -1339,7 +1339,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateLotCode_BETFN(Rec: Record "Purchase Line"; xRec: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    local procedure OnBeforeValidateLotCode_BETFN(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
