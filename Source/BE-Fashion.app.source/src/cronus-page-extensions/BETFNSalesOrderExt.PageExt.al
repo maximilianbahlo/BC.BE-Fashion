@@ -482,6 +482,22 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             //     SubPageLink = "Item Filter" = FIELD("No."),
             //                   "Colour Filter" = FIELD(Colour);
             // }
+            part("BET FN Value Added Services FB"; "BET FN Value Add Serv Ass FB")
+            {
+                ApplicationArea = All;
+                Caption = 'VAS';
+                SubPageLink = "Source Table" = const(Database::"Sales Header"), "Source SystemId" = field("SystemId");
+                Visible = VASFactboxVisibleDocument;
+            }
+            part("BET FN VAS Item Lines FB"; "BET FN Value Add Serv Ass FB")
+            {
+                ApplicationArea = All;
+                Caption = 'VAS Item';
+                UpdatePropagation = Both;
+                Provider = SalesLines;
+                SubPageLink = "Source Table" = const(Database::"Sales Line"), "Source SystemId" = field("SystemId");
+                Visible = VASFactboxVisibleItem;
+            }
             part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
@@ -1124,6 +1140,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    //SalesOrder: Record "Sales Header";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
@@ -1135,6 +1152,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     trigger OnAfterGetCurrRecord()
     begin
         CurrPage."BET FN ICDS Factbox".Page.SetSourceRecord(Rec);
+        SetVASVisibility();
     end;
 
     var
@@ -1142,6 +1160,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         Cancel_G: Boolean;
         OpenMatrix_G: Boolean;
         UseAssignedColours: Boolean;
+        VASFactboxVisibleDocument: Boolean;
+        VASFactboxVisibleItem: Boolean;
         LastScanSize_G: Code[10];
         ItemNo2_G: Code[20];
         LastEAN_G: Code[20];
@@ -1173,4 +1193,33 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 
+    local procedure SetVASVisibility()
+    var
+        AssignedVAS: Record "BET FN Value Added Serv. Ass.";
+        SalesLine: Record "Sales Line";
+    begin
+        //Visibility of VAS Factbox for whole order
+        AssignedVAS.Reset();
+        AssignedVAS.SetRange("Source Table", Database::"Sales Header");
+        AssignedVAS.SetRange("Source SystemId", Rec.SystemId);
+        if AssignedVAS.IsEmpty() then
+            VASFactboxVisibleDocument := false
+        else
+            VASFactboxVisibleDocument := true;
+
+        //Visibility of VAS Factbox for sales lines  
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", Rec."No.");
+        if SalesLine.FindSet() then
+            repeat
+                AssignedVAS.Reset();
+                AssignedVAS.SetRange("Source Table", Database::"Sales Line");
+                AssignedVAS.SetRange("Source SystemId", SalesLine.SystemId);
+                if not AssignedVAS.IsEmpty() then begin
+                    VASFactboxVisibleItem := true;
+                    exit;
+                end;
+            until SalesLine.Next() = 0;
+        VASFactboxVisibleItem := false;
+    end;
 }

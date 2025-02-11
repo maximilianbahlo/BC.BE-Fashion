@@ -330,6 +330,23 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
         addfirst(factboxes)
         {
+
+            part("BET FN Value Added Services FB"; "BET FN Value Add Serv Ass FB")
+            {
+                ApplicationArea = All;
+                Caption = 'VAS';
+                SubPageLink = "Source Table" = const(Database::"Warehouse Shipment Header"), "Source SystemId" = field("SystemId");
+                Visible = VASFactboxVisibleDocument;
+            }
+            part("BET FN VAS Item Lines FB"; "BET FN Value Add Serv Ass FB")
+            {
+                ApplicationArea = All;
+                Caption = 'VAS Item';
+                UpdatePropagation = Both;
+                Provider = WhseShptLines;
+                SubPageLink = "Source Table" = const(Database::"Warehouse Shipment Line"), "Source SystemId" = field("SystemId");
+                Visible = VASFactboxVisibleItem;
+            }
             part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
@@ -654,6 +671,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             UseAssignedColours := true
         else
             UseAssignedColours := false;
+        SetVASVisibility();
     end;
 
     /// <summary>
@@ -670,4 +688,36 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         UseAssignedColours: Boolean;
+        VASFactboxVisibleDocument: Boolean;
+        VASFactboxVisibleItem: Boolean;
+
+    local procedure SetVASVisibility()
+    var
+        AssignedVAS: Record "BET FN Value Added Serv. Ass.";
+        WhseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        //Visibility of VAS Factbox for whole order
+        AssignedVAS.Reset();
+        AssignedVAS.SetRange("Source Table", Database::"Warehouse Shipment Header");
+        AssignedVAS.SetRange("Source SystemId", Rec.SystemId);
+        if AssignedVAS.IsEmpty() then
+            VASFactboxVisibleDocument := false
+        else
+            VASFactboxVisibleDocument := true;
+
+        //Visibility of VAS Factbox for sales lines  
+        WhseShipmentLine.Reset();
+        WhseShipmentLine.SetRange("No.", Rec."No.");
+        if WhseShipmentLine.FindSet() then
+            repeat
+                AssignedVAS.Reset();
+                AssignedVAS.SetRange("Source Table", Database::"Warehouse Shipment Line");
+                AssignedVAS.SetRange("Source SystemId", WhseShipmentLine.SystemId);
+                if not AssignedVAS.IsEmpty() then begin
+                    VASFactboxVisibleItem := true;
+                    exit;
+                end;
+            until WhseShipmentLine.Next() = 0;
+        VASFactboxVisibleItem := false;
+    end;
 }

@@ -279,6 +279,18 @@ page 5407509 "BET FN Scanpage Control Scng"
         }
         area(FactBoxes)
         {
+            part(ValueAddedServicesDocument; "BET FN Value Add Serv Ass FB")
+            {
+                Caption = 'VAS';
+                Visible = VASFactboxVisibleDocument;
+
+            }
+            part(ValueAddedServicesItem; "BET FN Value Add Serv Ass FB")
+            {
+                Caption = 'VAS Item';
+                Visible = VASFactboxVisibleItem;
+
+            }
             part(CustShipCommentsFactBox; "BET FN Cust Pick Cmts FactB")
             {
                 Visible = ShowCustShipComments_G;
@@ -664,6 +676,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         ActualNumberFromTotalText_G: Text[30];
 
         ShippingStationCode: Code[10];
+        VASFactboxVisibleDocument: Boolean;
+        VASFactboxVisibleItem: Boolean;
 
     local procedure CheckWhseShipQty(var WhseShipHeader_PT: Record "Warehouse Shipment Header"; AddQty_P: Integer): Boolean
     var
@@ -850,6 +864,56 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         if this.PackageHeader_GT."No." <> '' then
             this.PackageHeader_GT.CalcFields(Quantity);
+    end;
+
+    local procedure UpdateVASFilterDocument()
+    var
+        AssVASTable: Record "BET FN Value Added Serv. Ass.";
+        RecRef: RecordRef;
+        WarehouseShipmentID: Guid;
+    begin
+        RecRef.GetTable(WarehouseShipmentHeader_GT);
+        WarehouseShipmentID := RecRef.Field(RecRef.SystemIdNo()).Value();
+
+        AssVASTable.Reset();
+        AssVASTable.SetRange("Source Table", Database::"Warehouse Shipment Header");
+        AssVASTable.SetRange("Source SystemId", WarehouseShipmentID);
+        if not AssVASTable.IsEmpty() then begin
+            VASFactboxVisibleDocument := true;
+            Currpage.ValueAddedServicesDocument.Page.SetFBFilters(AssVASTable);
+        end else
+            VASFactboxVisibleDocument := false;
+    end;
+
+    local procedure UpdateVASFilterItem()
+    var
+        AssVASTable: Record "BET FN Value Added Serv. Ass.";
+        WhseShipmentLine: Record "Warehouse Shipment Line";
+        RecRef: RecordRef;
+        ItemID: Guid;
+        NoItemFoundTxt: Label 'No Warehouse Shipment Line Found, please check the EAN Code';
+    begin
+
+        WhseShipmentLine.Reset();
+        WhseShipmentLine.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+        WhseShipmentLine.SetRange("Item No.", EAN_GT."Item No.");
+        if WhseShipmentLine.FindFirst() then begin
+            RecRef.GetTable(WhseShipmentLine);
+            ItemID := RecRef.Field(RecRef.SystemIdNo()).Value();
+        end else begin
+            SetError(NoItemFoundTxt);
+            exit;
+        end;
+
+        AssVASTable.Reset();
+        AssVASTable.SetRange("Source Table", Database::"Warehouse Shipment Line");
+        AssVASTable.SetRange("Source SystemId", ItemID);
+        if not AssVASTable.IsEmpty() then begin
+            VASFactboxVisibleItem := true;
+            CurrPage.ValueAddedServicesItem.Page.SetFBFilters(AssVASTable);
+        end else
+            VASFactboxVisibleItem := false;
+
     end;
 
     local procedure CreatePackage()
@@ -1211,6 +1275,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     this.GetCustomer();
                     this.UpdateQuantities();
+                    this.UpdateVASFilterDocument();
                     this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader_GT."No.");
                     this.ShippingUnit_GT.Get(this.PackageHeader_GT."Shipping Unit");
                     this.ClearValues(2);
@@ -1226,6 +1291,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     this.GetCustomer();
                     this.UpdateQuantities();
+                    this.UpdateVASFilterDocument();
                     this.ClearValues(1);
                     this.Hint_G := StrSubstNo(WhseShipScannedTxt, this.WarehouseShipmentHeader_GT."No.");
                     if this.BETFNBEWarehouseSetup."ShipScanPage select open Pack." and (this.PackageHeader_GT."No." = '') then begin
@@ -1312,6 +1378,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     GeneralScanMgt_LC.ScannEANToPackage(this.PackageHeader_GT, this.EAN_GT.Code, this.Multiplier_G);
                     this.Hint_G := StrSubstNo(QtyOfItemScannedTxt, this.Multiplier_G, this.Item_GT."No.");
                     this.UpdateQuantities();
+                    this.UpdateVASFilterItem();
                     this.ClearValues(3);
                     this.ScanConfirmSound();
                 end else
