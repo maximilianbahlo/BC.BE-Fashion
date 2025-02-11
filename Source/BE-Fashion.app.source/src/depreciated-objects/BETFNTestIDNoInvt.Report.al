@@ -9,6 +9,9 @@ report 5079378 "BET FN Test ID No Invt"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TestIdentNoInventory.rdlc';
     Caption = 'Test Inventory Singel Identno.';
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page is no longer used.';
+    ObsoleteTag = '25.3';
 
     dataset
     {
@@ -16,7 +19,7 @@ report 5079378 "BET FN Test ID No Invt"
         {
             DataItemTableView = sorting("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") where("Entry Type" = filter(Sale | Transfer | "Negative Adjmt."), "Serial No." = filter(<> ''));
             RequestFilterFields = "Posting Date";
-            column(USERID; UserId())
+            column("USERID"; UserId())
             {
             }
             column(Item_Ledger_Entry__Posting_Date_; "Posting Date")

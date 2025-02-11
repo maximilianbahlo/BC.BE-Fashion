@@ -12,6 +12,9 @@ page 5079360 "BET FN Order Fashion Dimension"
     SourceTable = "Purchase Line";
     UsageCategory = None;
     ApplicationArea = All;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page is no longer used.';
+    ObsoleteTag = '25.3';
 
     layout
     {

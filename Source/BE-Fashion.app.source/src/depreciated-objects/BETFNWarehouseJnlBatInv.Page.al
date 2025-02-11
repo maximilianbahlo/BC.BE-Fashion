@@ -12,6 +12,9 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "Warehouse Journal Batch";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page is no longer used.';
+    ObsoleteTag = '25.3';
 
     layout
     {

@@ -85,8 +85,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Deficiency Task" = RIMD,
                 tabledata "BET FN Deficiency Tmplt Header" = RIMD,
                 tabledata "BET FN Deficiency Tmplt Line" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN Item Inventory Built" = RIMD,
                 tabledata "BET FN Temporary Dim Mgt Buf" = RIMD,
+#pragma warning restore AL0432
                 tabledata "BET FN Distribution Entry" = RIMD,
                 tabledata "BET FN Distribution Hdr Purch" = RIMD,
                 tabledata "BET FN Distribution Hdr Sale" = RIMD,

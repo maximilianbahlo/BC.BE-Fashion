@@ -9,6 +9,9 @@ report 5079454 "BET FN Orders For Sending"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/Ordersforsending.rdlc';
     Caption = 'Orders to send';
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page is no longer used.';
+    ObsoleteTag = '25.3';
 
     dataset
     {
@@ -17,7 +20,7 @@ report 5079454 "BET FN Orders For Sending"
             CalcFields = Amount, "Amount Including VAT";
             DataItemTableView = sorting("Document Type", "No.");
             RequestFilterFields = "Buy-from Vendor No.", "Purchaser Code", "Posting Date", "Expected Receipt Date";
-            column(USERID; UserId())
+            column("USERID"; UserId())
             {
             }
             column(Text002_G___CURRENTKEY; SortingLbl + CurrentKey())
@@ -29,7 +32,7 @@ report 5079454 "BET FN Orders For Sending"
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {
             }
-            column(TABLECAPTION; TableCaption())
+            column("TABLECAPTION"; TableCaption())
             {
             }
             column(COMPANYNAME; CompanyName())

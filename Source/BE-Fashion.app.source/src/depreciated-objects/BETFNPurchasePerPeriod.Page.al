@@ -10,6 +10,9 @@ page 5079414 "BET FN Purchase Per Period"
     SaveValues = true;
     SourceTable = Vendor;
     UsageCategory = ReportsAndAnalysis;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page is no longer used.';
+    ObsoleteTag = '25.3';
 
     layout
     {
