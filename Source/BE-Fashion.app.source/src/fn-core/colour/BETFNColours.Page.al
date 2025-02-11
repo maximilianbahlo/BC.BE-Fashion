@@ -72,6 +72,12 @@ page 5079215 "BET FN Colours"
             {
                 Visible = true;
             }
+            part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
+            {
+                SubPageLink = "Source Table" = const(5079215),
+                              "Source SystemId" = field(SystemId),
+                                "Default Picture" = const(true);
+            }
         }
     }
 
@@ -93,6 +99,7 @@ page 5079215 "BET FN Colours"
                     Visible = true;
                 }
             }
+
         }
         area(Processing)
         {
@@ -150,6 +157,25 @@ page 5079215 "BET FN Colours"
                     end;
                 }
             }
+            group(External_Documents)
+            {
+                action("&External Documents")
+                {
+                    Caption = 'External Documents';
+                    ToolTip = 'External Documents';
+                    Image = ExternalDocument;
+
+                    trigger OnAction()
+                    var
+                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                        RecordRef_LRR: RecordRef;
+                    begin
+                        // [fashion-documents]
+                        RecordRef_LRR.GetTable(Rec);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                    end;
+                }
+            }
         }
         area(Promoted)
         {
@@ -158,6 +184,9 @@ page 5079215 "BET FN Colours"
                 Caption = 'Process';
 
                 actionref("Vendor Colours_Promoted"; "Vendor Colours")
+                {
+                }
+                actionref("&External Documents_Promoted"; "&External Documents")
                 {
                 }
             }
