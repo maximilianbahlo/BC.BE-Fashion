@@ -404,18 +404,22 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
         OneActiveHeaderErr: Label 'There is an open prepayment invoice %1, please post a credit note first.', Comment = '%1 Open PrePayment Invoice';
+        IsHandled: Boolean;
     begin
         Handled := false;
-        SalesInvoiceHeader.Reset();
-        SalesInvoiceHeader.SetCurrentKey("Prepayment Order No.", "Prepayment Invoice");
-        SalesInvoiceHeader.SetRange("Prepayment Invoice", true);
-        SalesInvoiceHeader.SetRange("Prepayment Order No.", SalesHeader."No.");
-        SalesInvoiceHeader.SetAutoCalcFields("Remaining Amount");
-        if SalesInvoiceHeader.FindSet(false) then
-            repeat
-                if SalesInvoiceHeader."Remaining Amount" > 0 then
-                    Error(OneActiveHeaderErr, SalesInvoiceHeader."No.");
-            until SalesInvoiceHeader.Next() = 0;
+        OnBeforeCheckActivePreypementInvoice(SalesHeader, IsHandled);
+        if not IsHandled then begin
+            SalesInvoiceHeader.Reset();
+            SalesInvoiceHeader.SetCurrentKey("Prepayment Order No.", "Prepayment Invoice");
+            SalesInvoiceHeader.SetRange("Prepayment Invoice", true);
+            SalesInvoiceHeader.SetRange("Prepayment Order No.", SalesHeader."No.");
+            SalesInvoiceHeader.SetAutoCalcFields("Remaining Amount");
+            if SalesInvoiceHeader.FindSet(false) then
+                repeat
+                    if SalesInvoiceHeader."Remaining Amount" > 0 then
+                        Error(OneActiveHeaderErr, SalesInvoiceHeader."No.");
+                until SalesInvoiceHeader.Next() = 0;
+        end;
     end;
 
     local procedure CheckStatus(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
@@ -431,11 +435,15 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     local procedure CheckPrepaymentWithInvoiceDisc(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         InvoiceDiscAndPreErr: Label 'Prepayment cannot be posted. Invoice discount is not allowed for prepayment percent < 100%.';
+        IsHandled: Boolean;
     begin
         Handled := false;
-        SalesHeader.CalcFields("Invoice Discount Amount");
-        if (SalesHeader."Invoice Discount Amount" > 0) and (SalesHeader."Prepayment %" < 100) then
-            Error(InvoiceDiscAndPreErr);
+        OnBeforeCheckPrepaymentWithInvoiceDisc(SalesHeader, IsHandled);
+        if not IsHandled then begin
+            SalesHeader.CalcFields("Invoice Discount Amount");
+            if (SalesHeader."Invoice Discount Amount" > 0) and (SalesHeader."Prepayment %" < 100) then
+                Error(InvoiceDiscAndPreErr);
+        end;
     end;
 
     [IntegrationEvent(false, false)]
@@ -447,5 +455,16 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     local procedure OnSetFilterOnBeforeResetPrepaymentInOrder(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckActivePreypementInvoice(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPrepaymentWithInvoiceDisc(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
