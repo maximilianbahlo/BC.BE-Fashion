@@ -395,6 +395,15 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             DataClassification = CustomerContent;
             Caption = 'Factory Name';
         }
+        #region currency-planning
+        field(5079225; "BET FN Fixed Exchange Rate"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fixed Exchange Rate';
+            MinValue = false;
+            BlankZero = true;
+        }
+        #endregion currency-planning
     }
 
     trigger OnBeforeDelete()

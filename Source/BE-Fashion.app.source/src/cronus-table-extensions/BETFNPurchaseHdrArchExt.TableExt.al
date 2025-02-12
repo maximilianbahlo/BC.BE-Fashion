@@ -397,5 +397,14 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             DataClassification = CustomerContent;
             Caption = 'Factory Name';
         }
+        #region currency-planning
+        field(5079225; "BET FN Fixed Exchange Rate"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fixed Exchange Rate';
+            MinValue = false;
+            BlankZero = true;
+        }
+        #endregion currency-planning
     }
 }

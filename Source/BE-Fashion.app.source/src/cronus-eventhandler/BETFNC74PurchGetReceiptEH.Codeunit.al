@@ -21,5 +21,16 @@ codeunit 5407883 "BET FN C74PurchGetReceiptEH"
         // [cronus-object-functions] Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".
         PurchGetReceiptFunctions_LC.SetCompleteInInvoice2(PurchRcptLine, false);
     end;
+    
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", 'OnBeforeInsertInvoiceLineFromReceiptLine', '', false, false)]
+    local procedure OnBeforeInsertInvoiceLineFromReceiptLine(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchHeader: Record "Purchase Header"; TransferLine: Boolean)
+    var
+        BETFNPurchaseGetRcptFuncs: Codeunit "BET FN Purchase Get Rcpt Funcs";
+    begin
+        // [cronus-object-functions]
+        #region currency-planning
+        BETFNPurchaseGetRcptFuncs.CheckFixedExchangeRate(PurchRcptHeader, PurchHeader, TransferLine);
+        #endregion currency-planning
+    end;
 }
 

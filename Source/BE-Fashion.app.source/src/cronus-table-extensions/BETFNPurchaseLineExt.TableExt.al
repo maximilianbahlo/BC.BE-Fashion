@@ -1223,6 +1223,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
         }
         #endregion FN KBS
+        #region currency-planning
+        field(5079225; "BET FN Currency Plan Document"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Currency Plan Document';
+            TableRelation = "BET FN Currency Plan Header";
+        }
+        #endregion currency-planning
     }
 
     keys

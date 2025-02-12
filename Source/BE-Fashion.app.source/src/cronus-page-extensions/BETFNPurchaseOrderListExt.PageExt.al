@@ -111,6 +111,16 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                 ApplicationArea = All;
             }
         }
+
+        #region currency-planning
+        addafter("Currency Code")
+        {
+            field("BET FN Fixed Exchange Rate"; Rec."BET FN Fixed Exchange Rate")
+            {
+                ApplicationArea = All;
+            }
+        }
+        #endregion currency-planning
     }
 
     actions

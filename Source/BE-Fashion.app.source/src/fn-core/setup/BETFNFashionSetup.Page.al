@@ -710,6 +710,14 @@ page 5079200 "BET FN Fashion Setup"
                     {
                     }
                 }
+
+                group("Currency planning")
+                {
+                    field("Letter of Credits"; Rec."Letter of Credits")
+                    {
+                        ApplicationArea = All;
+                    }
+                }
                 group("Advanced Inventory Information")
                 {
                     Caption = 'Advanced Inventory Information';

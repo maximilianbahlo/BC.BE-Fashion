@@ -303,6 +303,9 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Intercompany Dest Ln No" := 0;
         PurchLine_PT."BET FN Posted Sales Doc No" := '';
         PurchLine_PT."BET FN Posted Sales Doc Ln No" := 0;
+
+        // [currency-planning]
+        PurchLine_PT."BET FN Currency Plan Document" := '';
     end;
 
     /// <summary>
@@ -317,7 +320,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN No Of Order" := 0;
         PurchHeader_PT."BET FN Deleted Manually" := false;
 
-
         // [intercompany]
         PurchHeader_PT."BET FN Intercompany Dest Co" := '';
         PurchHeader_PT."BET FN Intercompany Dest Subt" := 0;
@@ -329,7 +331,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN Component Prov Doc No" := '';
         PurchHeader_PT."BET FN Created From Commission" := false;
 
+        // [currency-planning]
+        PurchHeader_PT."BET FN Fixed Exchange Rate" := false;
         PurchHeader_PT."BET FN IC Drop Shipping" := false;
+
     end;
 
     /// <summary>

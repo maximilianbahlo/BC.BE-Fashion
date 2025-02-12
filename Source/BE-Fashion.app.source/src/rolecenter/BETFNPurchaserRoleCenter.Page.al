@@ -154,6 +154,26 @@ page 5232602 "BET FN Purchaser Role Center"
                     ToolTip = 'Expected Whse. Receipts';
                 }
             }
+            group("Currency Planning")
+            {
+                Caption = 'Currency Planning';
+                action("Currency Requirements")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Currency Requirements';
+                    Image = Currency;
+                    RunObject = page "BET FN Curr Plan Requirements";
+                    ToolTip = 'Currency Requirements.';
+                }
+                action("Currency Balance")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Currency Balance';
+                    Image = CoupledCurrency;
+                    RunObject = page "BET FN Curr Plan Bal by Period";
+                    ToolTip = 'Currency Balance.';
+                }
+            }
             group(Administration)
             {
                 Caption = 'Administration';

@@ -788,6 +788,24 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Factory Name';
             ToolTip = 'Specifies the Factory Name.';
         }
+        #region currency-planning
+        field(5079225; "BET FN Fixed Exchange Rate"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fixed Exchange Rate';
+            MinValue = false;
+            BlankZero = true;
+            ToolTip = 'Specifies the value of the Fixed Exchange Rate field.';
+        }
+        field(5079226; "BET FN Currency Plan Document"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Currency Plan Document';
+            TableRelation = "BET FN Currency Plan Header";
+            Editable = false;
+            ToolTip = 'Specifies the Currency Plan Document.';
+        }
+        #endregion currency-planning
     }
 
     keys

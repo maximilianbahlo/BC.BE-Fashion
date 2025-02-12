@@ -554,6 +554,11 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Whse. Rcpt. Freight L." = RIDM,
                 tabledata "BET FN Plan. Dim. Assign." = RIDM,
                 tabledata "BET FN Standard Unit Cost" = RIDM,
+                tabledata "BET FN Currency Plan Purchase" = RIMD,
+                tabledata "BET FN Curr Plan Purch Withdr" = RIMD,
+                tabledata "BET FN CurrPlanPurchWithdr Ent" = RIMD,
+                tabledata "BET FN Currency Plan Header" = RIMD,
+                tabledata "BET FN Currency Plan Line" = RIMD,
                 tabledata "BET FN Shpg Stations Rel Rpt" = RIDM,
                 tabledata "BET FN Shipping Station" = RIDM;
 }

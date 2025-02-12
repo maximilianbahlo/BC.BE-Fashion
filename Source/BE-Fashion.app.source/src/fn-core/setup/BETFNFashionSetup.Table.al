@@ -661,6 +661,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Letter of Credits';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the value of the Letter of Credits field.';
         }
         field(405; "Default Colour"; Code[35])
         {
