@@ -25,6 +25,10 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
         PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
         ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
     begin
+        OnBeforeWhsePostReceiptPrint(WhseReceiptLine_PT, IsHandled_P);
+        if IsHandled_P then
+            exit;
+
         IsHandled_P := true;
 
         if WhseReceiptLine_PT.Find() then begin
@@ -72,6 +76,11 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 
     [IntegrationEvent(false, false)]
     local procedure OnWhsePostRecPrtBeforeCallWhsePostReceipt(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhsePostReceiptPrint(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     begin
     end;
 }
