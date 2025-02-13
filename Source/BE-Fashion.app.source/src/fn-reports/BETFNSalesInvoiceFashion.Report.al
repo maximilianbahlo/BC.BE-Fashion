@@ -2118,8 +2118,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                 trigger OnPostDataItem()
                 begin
-                    if not CurrReport.Preview() then
-                        SalesInvCountPrinted.Run("Sales Invoice Header");
+                    if not IsReportInPreviewMode() then
+                        Codeunit.Run(Codeunit::"Sales Inv.-Printed", "Sales Invoice Header");
                 end;
 
                 trigger OnPreDataItem()
@@ -2499,7 +2499,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         FormatAddr: Codeunit "Format Address";
         FormatDocument: Codeunit "Format Document";
-        SalesInvCountPrinted: Codeunit "Sales Inv.-Printed";
         SegManagement: Codeunit SegManagement;
         TempBlob_GC: Codeunit "Temp Blob";
         CompressSizes_G: Boolean;
@@ -3086,6 +3085,13 @@ report 5079401 "BET FN Sales Invoice Fashion"
             exit("Sales Invoice Header"."Posting Date");
 
         exit(0D);
+    end;
+
+    protected procedure IsReportInPreviewMode(): Boolean
+    var
+        MailManagement: Codeunit "Mail Management";
+    begin
+        exit(CurrReport.Preview() or MailManagement.IsHandlingGetEmailBody());
     end;
 }
 
