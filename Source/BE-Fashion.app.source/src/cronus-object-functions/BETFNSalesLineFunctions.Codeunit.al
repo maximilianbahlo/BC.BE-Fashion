@@ -906,7 +906,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        OnBeforeVerifyFashionAttributes(SalesLine_PT, CalledByFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
         // Get() Size Run, Size, Colour, Item Variant for given attributes
         if not (SalesLine_PT.Type = SalesLine_PT.Type::Item) then
             exit;
@@ -1200,6 +1204,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindLastInvoicePrice(var SalesLine: Record "Sales Line"; var SalesInvoiceLine: Record "Sales Invoice Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeVerifyFashionAttributes(var SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

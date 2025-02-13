@@ -130,7 +130,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             var
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 LotCodeChangeNotAllowedErr: Label 'Changing Lot Code is not allowed.';
+                IsHandled: Boolean;
             begin
+                BETFNOnBeforeValidateLotCode(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
                 if "BET FN Lot Code" <> '' then begin
                     TestField(Type, Type::Item);
                     TestField("No.");
@@ -157,7 +161,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 SalesLineCopy_LT: Record "Sales Line";
+                IsHandled: Boolean;
             begin
+                BETFNOnBeforeValidateLotQuantity(Rec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
                 // lokale Variable, da sonst der Betrag nicht aktualisiert wird
                 SalesLineCopy_LT := Rec;
                 SalesLineCopy_LT.Validate(Quantity, "BET FN Lot Quantity Base" * "BET FN Lot Quantity");
@@ -1121,6 +1129,16 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNBeforeOnValidateNo2(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateLotCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateLotQuantity(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
