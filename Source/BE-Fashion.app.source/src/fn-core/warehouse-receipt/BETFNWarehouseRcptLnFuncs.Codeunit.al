@@ -65,7 +65,13 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     procedure OnBeforeValidateVariantCode_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeValidateVariantCode_BETFN(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Variant Code - OnValidate().
         if (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Variant Code")) and (WarehouseReceiptLine_PT."Variant Code" <> xWarehouseReceiptLine_PT."Variant Code") then
             WarehouseReceiptLine_PT.TestField(WarehouseReceiptLine_PT."Source No.", '');
@@ -488,6 +494,11 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     [Obsolete('replaced by Cronus Over-Receipt module', '24.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOvershipPurchaseOrderLine(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateVariantCode_BETFN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
