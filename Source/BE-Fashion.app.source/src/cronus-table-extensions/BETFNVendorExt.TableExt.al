@@ -17,6 +17,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
     // KWE 15.08.2019 - OnDelete() in COD5407810 ausgelagert.
     // CLI 06.09.2019 - #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst.
     // SKe 01.09.2021 - #14891 refactoring vendor type.
+    // LKR 14.02.2025 - #36832 Transform Option "Vendor Type" from Option to Enum
 
     fields
     {
@@ -175,12 +176,10 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             end;
         }
         #endregion [edi]
-        field(5407704; "BET FN Vendor Type"; Option)
+        field(5407704; "BET FN Vendor Type"; Enum "BET FN Vendor Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Type';
-            OptionCaption = 'Vendor,Agency,Factory';
-            OptionMembers = Vendor,Agency,Factory;
             ToolTip = 'Specifies the Vendor Type.';
             BlankZero = true;
             trigger OnValidate()
