@@ -317,7 +317,13 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        IsHandled, Result : Boolean;
     begin
+        Clear(IsHandled);
+        OnBeforeFindLastInvoicePrice_FN(SalesLine_PT, IsHandled, Result);
+        if IsHandled then
+            exit(Result);
+
         // Übernommen aus TAB37
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetCurrentKey("No.", "Variant Code", "Bill-to Customer No.", Type);
@@ -1209,6 +1215,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyFashionAttributes(var SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindLastInvoicePrice_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 }
