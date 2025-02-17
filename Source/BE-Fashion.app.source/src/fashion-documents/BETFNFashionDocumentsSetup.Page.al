@@ -34,6 +34,9 @@ page 5079272 "BET FN Fashion Documents Setup"
                         Caption = 'Table Name';
                         Editable = false;
                     }
+                    field("Show Colour Code"; Rec."Show Colour Code")
+                    {
+                    }
                     field("Show Output Sequence"; Rec."Show Output Sequence")
                     {
                     }
