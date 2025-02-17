@@ -86,24 +86,6 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 Image = Add;
                 RunObject = report "BET FN Add Seq To Item Vrnt";
             }
-            action(BETFNDeleteUpdateSts)
-            {
-                ApplicationArea = All;
-                Caption = 'Del Update Stst';
-                ToolTip = '-';
-                Image = Add;
-                trigger OnAction()
-                var
-                    BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
-                    BTFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-                begin
-                    BETFNFeatureDataUpdateSts.Reset();
-                    BETFNFeatureDataUpdateSts.SetRange("Feature Key", BTFNFeatureKeyMgt.GetPurchasingBlockedFeatureKey());
-                    BETFNFeatureDataUpdateSts.DeleteAll();
-                    Message('Deleted');
-                end;
-            }
-
         }
         addlast(Processing)
         {
