@@ -1,0 +1,40 @@
+{
+	// make your own https://code.visualstudio.com/docs/editor/userdefinedsnippets
+	"BE-LogUsage": {
+		"prefix": "BE-LogUsage",
+		"description": "Snippet: Log Usage",
+		"body": [
+			"FeatureTelemetry.LogUsage('${1:EventID}', '${2:FeatureName}', '${3:EventName}');"
+		]
+	},
+	"BE-LogError": {
+		"prefix": "BE-LogError",
+		"description": "Snippet: Log Error",
+		"body": [
+			"FeatureTelemetry.LogError('${1:EventID}', '${2:FeatureName}', '${3:EventName}', '${4:ErrorText}');"
+		]
+	},
+	"BE-LogUptake": {
+		"prefix": "BE-LogUptake",
+		"description": "Snippet: Log Uptake",
+		"body": [
+			"FeatureTelemetry.LogUptake('${1:EventID}', '${2:FeatureName}', Enum::\"Feature Uptake Status\"::${3|Discovered,\"Set up\",Undiscovered,Used|});"
+		]
+	},
+	"Snippet: Obsolete3": {
+		"prefix": "XObsolete3",
+		"body": [
+			"ObsoleteState = Pending;",
+			"ObsoleteReason = '#${1:TicketNo.} Pending - ${2:Reason}';",
+			"ObsoleteTag = '${3:BC-Version}';"
+		],
+		"description": "Snippet: Obsolete Reason, Tag, State"
+	},
+	"Snippet: Obsolete1": {
+		"prefix": "XObsolete1",
+		"body": [
+			"[Obsolete('#${1:TicketNo.} Pending removal - ${2:Reason}', '${3:BC-Version}')]"
+		],
+		"description": "Snippet: Obsolete Reason, Tag, State"
+	},
+}

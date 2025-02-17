@@ -1,0 +1,19 @@
+{
+	// make your own https://code.visualstudio.com/docs/editor/userdefinedsnippets
+	"Add ATDD Tags": {
+		"prefix": "be-atdd",
+		"description": "Add ATDD Tags for AL Unit Tests",
+		"body": [
+			"//[FEATURE] [$1]",
+			"$2",
+			"//[SCENARIO] $3",
+			"$4",
+			"//[GIVEN] $5",
+			"$6",
+			"//[WHEN] $7",
+			"$8",
+			"//[THEN] $9",
+			"$10"
+		]
+	},
+}
