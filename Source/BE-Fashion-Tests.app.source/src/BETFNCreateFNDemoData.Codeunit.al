@@ -7,7 +7,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
     trigger OnRun()
     var
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
     begin
+        BETFNLazySetup.Run();
         // beterna SKe 18.12.2019
         // Setup FN demo data needed for FN Tests
 
@@ -19,7 +21,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         InsertSetupTables();
 
         // unit of measure codes
-        CreateUnitOfMeasureCodes();
+        // CreateUnitOfMeasureCodes();
 
         // posting groups        
         CreatePostingGroupSetup();
@@ -1221,69 +1223,69 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // Sales & Receivables Setup
         SalesReceivablesSetup.Get();
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'DEB', 'Debitor', true, true, 'D00010', 'D99990');
-        SalesReceivablesSetup."Customer Nos." := 'DEB';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'DEB', 'Debitor', true, true, 'D00010', 'D99990');
+        // SalesReceivablesSetup."Customer Nos." := 'DEB';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ANGEB', 'Verkaufsangebot', true, false, '1001', '1999');
-        SalesReceivablesSetup."Quote Nos." := 'V-ANGEB';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ANGEB', 'Verkaufsangebot', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Quote Nos." := 'V-ANGEB';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RAHMEN', 'Rahmenauftrag', true, false, '1001', '1999');
-        SalesReceivablesSetup."Blanket Order Nos." := 'V-RAHMEN';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RAHMEN', 'Rahmenauftrag', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Blanket Order Nos." := 'V-RAHMEN';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-AUFTR-1', 'Verkaufsauftrag', true, false, '1001', '1999');
-        SalesReceivablesSetup."Order Nos." := 'V-AUFTR-1';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-AUFTR-1', 'Verkaufsauftrag', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Order Nos." := 'V-AUFTR-1';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'S-RETORD', 'Verkaufsreklamation', true, false, '1001', '1999');
-        SalesReceivablesSetup."Return Order Nos." := 'S-RETORD';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'S-RETORD', 'Verkaufsreklamation', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Return Order Nos." := 'S-RETORD';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RG', 'Verkaufsrechnung', true, false, '1001', '1999');
-        SalesReceivablesSetup."Invoice Nos." := 'V-RG';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RG', 'Verkaufsrechnung', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Invoice Nos." := 'V-RG';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RG+', 'Geb. Verkaufsrechnung', true, false, '103001', '103999');
-        SalesReceivablesSetup."Posted Invoice Nos." := 'V-RG+';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-RG+', 'Geb. Verkaufsrechnung', true, false, '103001', '103999');
+        // SalesReceivablesSetup."Posted Invoice Nos." := 'V-RG+';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-GS', 'Verkaufsgutschrift', true, false, '1001', '1999');
-        SalesReceivablesSetup."Credit Memo Nos." := 'V-GS';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-GS', 'Verkaufsgutschrift', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Credit Memo Nos." := 'V-GS';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-GS+', 'Geb. Verkaufsgutschrift', true, false, '104001', '104999');
-        SalesReceivablesSetup."Posted Credit Memo Nos." := 'V-GS+';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-GS+', 'Geb. Verkaufsgutschrift', true, false, '104001', '104999');
+        // SalesReceivablesSetup."Posted Credit Memo Nos." := 'V-GS+';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-LIEF', 'Verkaufslieferung', true, false, '102001', '102999');
-        SalesReceivablesSetup."Posted Shipment Nos." := 'V-LIEF';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-LIEF', 'Verkaufslieferung', true, false, '102001', '102999');
+        // SalesReceivablesSetup."Posted Shipment Nos." := 'V-LIEF';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-EING', 'Geb. Verkaufseingang', true, false, '107001', '107999');
-        SalesReceivablesSetup."Posted Return Receipt Nos." := 'V-EING';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-EING', 'Geb. Verkaufseingang', true, false, '107001', '107999');
+        // SalesReceivablesSetup."Posted Return Receipt Nos." := 'V-EING';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-MAHN', 'Mahnung', true, false, '1001', '1999');
-        SalesReceivablesSetup."Reminder Nos." := 'V-MAHN';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-MAHN', 'Mahnung', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Reminder Nos." := 'V-MAHN';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-MAHN+', 'Registrierte Mahnung', true, false, '105001', '105999');
-        SalesReceivablesSetup."Issued Reminder Nos." := 'V-MAHN+';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-MAHN+', 'Registrierte Mahnung', true, false, '105001', '105999');
+        // SalesReceivablesSetup."Issued Reminder Nos." := 'V-MAHN+';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ZINSRG', 'Zinsrechnung', true, false, '1001', '1999');
-        SalesReceivablesSetup."Fin. Chrg. Memo Nos." := 'V-ZINSRG';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ZINSRG', 'Zinsrechnung', true, false, '1001', '1999');
+        // SalesReceivablesSetup."Fin. Chrg. Memo Nos." := 'V-ZINSRG';
 
-        Clear(NoSeries);
-        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ZINSRG+', 'Registrierte Zinsrechnungen', true, false, '106001', '106999');
-        SalesReceivablesSetup."Issued Fin. Chrg. M. Nos." := 'V-ZINSRG+';
+        // Clear(NoSeries);
+        // BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'V-ZINSRG+', 'Registrierte Zinsrechnungen', true, false, '106001', '106999');
+        // SalesReceivablesSetup."Issued Fin. Chrg. M. Nos." := 'V-ZINSRG+';
 
-        SalesReceivablesSetup."Posted Prepmt. Inv. Nos." := 'V-RG+';
-        SalesReceivablesSetup."Posted Prepmt. Cr. Memo Nos." := 'V-GS+';
-        SalesReceivablesSetup.Modify();
+        // SalesReceivablesSetup."Posted Prepmt. Inv. Nos." := 'V-RG+';
+        // SalesReceivablesSetup."Posted Prepmt. Cr. Memo Nos." := 'V-GS+';
+        // SalesReceivablesSetup.Modify();
 
         // Warehouse Setup
         WarehouseSetup.Get();

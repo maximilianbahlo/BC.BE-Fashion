@@ -9,11 +9,12 @@
             "port": 7049,
             "serverInstance": "BC",
             "authentication": "Windows",
-            "startupObjectId": 22,
+            "startupObjectId": 130451,
             "startupObjectType": "Page",
-            "breakOnError": true,
+            "breakOnError": "ExcludeTry",
             "launchBrowser": true,
-            "schemaUpdateMode": "ForceSync"
+            "schemaUpdateMode": "ForceSync",
+            "dependencyPublishingOption": "Ignore"
         }
     ]
 }

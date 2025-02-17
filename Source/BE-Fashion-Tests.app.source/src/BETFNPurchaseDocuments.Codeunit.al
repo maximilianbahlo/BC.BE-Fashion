@@ -1664,8 +1664,8 @@ codeunit 92005 "BET FN Purchase Documents"
         // [GIVEN] Create location and add customer price group
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
-        CustomerPriceGroup.Validate("Price Includes VAT", true);
-        CustomerPriceGroup.Modify();
+        // CustomerPriceGroup.Validate("Price Includes VAT", true);
+        // CustomerPriceGroup.Modify();
         Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
         Location.Modify();
 
@@ -1687,8 +1687,8 @@ codeunit 92005 "BET FN Purchase Documents"
                                         0, // BET FN Source Line No
                                         NullGuid, // BET FN Source ID
                                         false);
-        PriceListHeader."Price Includes VAT" := true;
-        PriceListHeader.Modify();
+        // PriceListHeader."Price Includes VAT" := true;
+        // PriceListHeader.Modify();
 
         // create price list line for base unit of measure.
         // unit price: 49.95

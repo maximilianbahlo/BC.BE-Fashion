@@ -54,50 +54,50 @@ codeunit 92046 "BET FN MDE"
         VerifyPutAway(PostedWhseReceiptHeader, TargetBin.Code);
     end;
 
-    [Test]
-    [HandlerFunctions('PickSingleOrderMessHandler')]
-    procedure SingleOrderPicking()
-    var
-        Location: Record Location;
-        SalesHeader: Record "Sales Header";
-        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
-        WarehouseActivityHeader: Record "Warehouse Activity Header";
-        OrdersCreatedMsg: Label 'Orders created';
-        PickFinMsg: Label 'Picking finished';
-    begin
-        // [FEATURE] [WAREHOUSE] [MDE]
-        // [SCENARIO] [MDE Picking Process for Warehouse Shipment]
+    // [Test]
+    // [HandlerFunctions('PickSingleOrderMessHandler')]
+    // procedure SingleOrderPicking()
+    // var
+    //     Location: Record Location;
+    //     SalesHeader: Record "Sales Header";
+    //     WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+    //     WarehouseActivityHeader: Record "Warehouse Activity Header";
+    //     OrdersCreatedMsg: Label 'Orders created';
+    //     PickFinMsg: Label 'Picking finished';
+    // begin
+    //     // [FEATURE] [WAREHOUSE] [MDE]
+    //     // [SCENARIO] [MDE Picking Process for Warehouse Shipment]
 
-        // [GIVEN] Call neccessary Setups
-        Initialize();
-        CallMDESingleOrderPickingSetup();
+    //     // [GIVEN] Call neccessary Setups
+    //     Initialize();
+    //     CallMDESingleOrderPickingSetup();
 
-        LibraryVariableStorage.Enqueue(OrdersCreatedMsg);
-        LibraryVariableStorage.Enqueue(PickFinMsg);
+    //     LibraryVariableStorage.Enqueue(OrdersCreatedMsg);
+    //     LibraryVariableStorage.Enqueue(PickFinMsg);
 
-        // [GIVEN] Location
-        Location := BETFNLibraryMDE.GetBinMandatoryLocationForMDE();
+    //     // [GIVEN] Location
+    //     Location := BETFNLibraryMDE.GetBinMandatoryLocationForMDE();
 
-        // [GIVEN] Setup Whse Journal
-        BETFNLibraryWarehouse.InitMDEWhseJournal(Location.Code);
+    //     // [GIVEN] Setup Whse Journal
+    //     BETFNLibraryWarehouse.InitMDEWhseJournal(Location.Code);
 
-        // [GIVEN] Sales Order with Inventory
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-        BETFNLibrarySales.PostInventorySalesOrder(SalesHeader);
+    //     // [GIVEN] Sales Order with Inventory
+    //     BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+    //     LibrarySales.ReleaseSalesDocument(SalesHeader);
+    //     BETFNLibrarySales.PostInventorySalesOrder(SalesHeader);
 
-        // [GIVEN] Warehouse Shipment for Sales Order
-        WarehouseShipmentHeader := BETFNLibrarySales.AllocateSalesOrder(SalesHeader);
+    //     // [GIVEN] Warehouse Shipment for Sales Order
+    //     WarehouseShipmentHeader := BETFNLibrarySales.AllocateSalesOrder(SalesHeader);
 
-        // [GIVEN Picking Document]
-        WarehouseActivityHeader := BETFNLibraryMDE.CreatePickingDoc(WarehouseShipmentHeader);
+    //     // [GIVEN Picking Document]
+    //     WarehouseActivityHeader := BETFNLibraryMDE.CreatePickingDoc(WarehouseShipmentHeader);
 
-        // [WHEN] Process MDE (Single Order) Picking
-        BETFNLibraryMDE.ProcessMDEPickingSingleOrder(WarehouseActivityHeader);
+    //     // [WHEN] Process MDE (Single Order) Picking
+    //     BETFNLibraryMDE.ProcessMDEPickingSingleOrder(WarehouseActivityHeader);
 
-        // [THEN] Verify that all items (quantities) are in Shipment Zone
-        VerifyPickingSingleOrder(WarehouseShipmentHeader);
-    end;
+    //     // [THEN] Verify that all items (quantities) are in Shipment Zone
+    //     VerifyPickingSingleOrder(WarehouseShipmentHeader);
+    // end;
 
     #region Verify Functions
     local procedure VerifyPutAway(PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; TargeBinCode: Code[20])

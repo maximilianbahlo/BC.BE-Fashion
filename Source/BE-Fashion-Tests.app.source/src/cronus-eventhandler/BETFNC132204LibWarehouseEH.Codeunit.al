@@ -1,7 +1,7 @@
 /// <summary>
-/// This codeunit provides event handlers for codeunit 132204 "Library - Warehouse".
+/// This codeunit provides event handlers for codeunit_132204_"Library - Warehouse".
 /// </summary>
-codeunit 92004 C_132204_LibraryWarehouse_EH
+codeunit 92004 "BET FN C132204 LibWarehouse EH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Library - Warehouse", OnAfterCreateLocationWMS, '', false, false)]
     local procedure OnAfterCreateLocationWMS(var Location: Record Location; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)

@@ -13,6 +13,11 @@
             "id": "AA0218",
             "action": "Error",
             "justification": "[modified] You must write a tooltip in the Tooltip property for all controls of type Action and Field that exist on page objects.."
+        },
+        {
+            "id": "AS0081",
+            "action": "Info",
+            "justification": "[modified] The InternalsVisibleTo setting will expose your internal objects to any extension with the given name, publisher, and ID. Access modifiers are not designed to be used as a security boundary, but for API development"
         }
     ]
 }

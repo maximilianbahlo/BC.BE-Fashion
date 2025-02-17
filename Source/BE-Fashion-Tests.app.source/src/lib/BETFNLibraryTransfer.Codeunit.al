@@ -102,16 +102,18 @@ codeunit 92010 "BET FN Library - Transfer"
         ItemJournalTemplate: Record "Item Journal Template";
         ItemJournalBatch: Record "Item Journal Batch";
     begin
+#pragma warning disable AL0603          
         LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate, ItemJournalTemplate.Type::Item);
         LibraryInventory.SelectItemJournalBatchName(ItemJournalBatch, ItemJournalTemplate.Type::Item, ItemJournalTemplate.Name);
-        LibraryInventory.CreateItemJournalLine(ItemJournalLine,
-                                                  ItemJournalBatch."Journal Template Name",
-                                                  ItemJournalBatch.Name,
-#pragma warning disable AL0603
-EntryType,
-                                                  ItemNo,
-                                                  Qty_P);
-
+        LibraryInventory.CreateItemJournalLine(
+            ItemJournalLine,
+            ItemJournalBatch."Journal Template Name",
+            ItemJournalBatch.Name,
+            EntryType,
+            ItemNo,
+            Qty_P
+        );
+#pragma warning restore AL0603  
     end;
 
     procedure CreateItemTrackingLinesForItemJournalLine(ItemJournalLine: Record "Item Journal Line")
@@ -124,9 +126,6 @@ EntryType,
         SerialNo: Code[20];
         LotNo: Code[20];
         i: Integer;
-
-
-
     begin
         if ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::"Positive Adjmt." then
             exit;

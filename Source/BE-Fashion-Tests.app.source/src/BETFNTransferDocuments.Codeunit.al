@@ -871,8 +871,8 @@ codeunit 92011 "BET FN Transfer Documents"
         // [GIVEN] Create locations and add customer price groups
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
         LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
-        CustomerPriceGroup.Validate("Price Includes VAT", true);
-        CustomerPriceGroup.Modify();
+        // CustomerPriceGroup.Validate("Price Includes VAT", true);
+        // CustomerPriceGroup.Modify();
         FromLocation."BET FN Location Price Group" := CustomerPriceGroup.Code;
         FromLocation.Modify();
         ToLocation."BET FN Location Price Group" := CustomerPriceGroup.Code;
@@ -886,25 +886,27 @@ codeunit 92011 "BET FN Transfer Documents"
 #pragma warning restore AL0603
 
         // [GIVEN] Create sales prices within the customer price group for base unit of measure and the additional UoM with quantity = 3
-        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                                        '', // Description
-                                        PriceListHeader."Source Group"::Customer, // SourceGroup
-                                        PriceListHeader."Source Type"::"Customer Price Group", // SourceType
-                                        CustomerPriceGroup.Code, // SourceNo
-                                        PriceListHeader."Price Type"::Sale, // PriceType
-                                        CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
-                                        WorkDate(), // StartingDate
-                                        WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Draft, // PriceStatus
-                                        PriceListHeader."Amount Type"::Price, //PriceAmountType
-                                        false,
-                                        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
-                                        '', // BET FN Source No
-                                        0, // BET FN Source Line No
-                                        NullGuid, // BET FN Source ID
-                                        false);
-        PriceListHeader."Price Includes VAT" := true;
-        PriceListHeader.Modify();
+        BETFNHelpersPriceCalc.CreatePriceListHeader(
+            PriceListHeader,
+            '', // Description
+            PriceListHeader."Source Group"::Customer, // SourceGroup
+            PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+            CustomerPriceGroup.Code, // SourceNo
+            PriceListHeader."Price Type"::Sale, // PriceType
+            CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+            WorkDate(), // StartingDate
+            WorkDate(), // EndingDate
+            PriceListHeader.Status::Draft, // PriceStatus
+            PriceListHeader."Amount Type"::Price, //PriceAmountType
+            false,
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid, // BET FN Source ID
+            false
+        );
+        // PriceListHeader."Price Includes VAT" := true;
+        // PriceListHeader.Modify();
 
         // create price list line for base unit of measure.
         // unit price: 49.95

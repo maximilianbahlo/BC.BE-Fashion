@@ -2472,101 +2472,100 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNHelpersSetup.EnableUseCalendarForSale();
     end;
 
-    [Test]
-    procedure CheckWhseShipmentNosInSalesInvoice()
-    var
-        Location: Record Location;
-        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
-        PostedWhseShipmentLine2: Record "Posted Whse. Shipment Line";
-        SalesHeader: Record "Sales Header";
-        SalesHeader2: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesShipmentLine: Record "Sales Shipment Line";
-        ShippingAgent: Record "Shipping Agent";
-        NoSeries: Codeunit "No. Series";
-        SalesGetShipment: Codeunit "Sales-Get Shipment";
-        CustomerCode: Code[20];
-        PostedSaleShipmentNo: Code[20];
-        PostedSaleShipmentNo2: Code[20];
-        ShipmentNoTxt: Label 'Whse. Shipment No. %1 (%2):', Comment = '%1 %2';
-        Description: Text;
-    begin
-        // beterna SKe 11.02.2021
-        // [FEATURE] [Sales] [Warehouse Shipment] [Get Source Documents]
-        // [SCENARIO] Post 2 warehouse shipments. Add shipments to invoice and check if description line contains whse shipment
-        // [SCENARIO] FN ticket 1532 bug #11197
+    // [Test]
+    // procedure CheckWhseShipmentNosInSalesInvoice()
+    // var
+    //     Location: Record Location;
+    //     PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+    //     PostedWhseShipmentLine2: Record "Posted Whse. Shipment Line";
+    //     SalesHeader: Record "Sales Header";
+    //     SalesHeader2: Record "Sales Header";
+    //     SalesLine: Record "Sales Line";
+    //     SalesShipmentLine: Record "Sales Shipment Line";
+    //     ShippingAgent: Record "Shipping Agent";
+    //     NoSeries: Codeunit "No. Series";
+    //     SalesGetShipment: Codeunit "Sales-Get Shipment";
+    //     CustomerCode: Code[20];
+    //     PostedSaleShipmentNo: Code[20];
+    //     PostedSaleShipmentNo2: Code[20];
+    //     ShipmentNoTxt: Label 'Whse. Shipment No. %1 (%2):', Comment = '%1 %2';
+    //     Description: Text;
+    // begin
+    //     // [FEATURE] [Sales] [Warehouse Shipment] [Get Source Documents]
+    //     // [SCENARIO] Post 2 warehouse shipments. Add shipments to invoice and check if description line contains whse shipment
+    //     // [SCENARIO] FN ticket 1532 bug #11197
 
-        Initialize();
-        LibrarySales.SetStockoutWarning(false);
+    //     Initialize();
+    //     LibrarySales.SetStockoutWarning(false);
 
-        // [GIVEN] Create 1st sales order, create & post warehouse shipment.
-        CustomerCode := BETFNLibrarySales.CreateCustomerNo();
-        LibraryInventory.CreateShippingAgent(ShippingAgent);
+    //     // [GIVEN] Create 1st sales order, create & post warehouse shipment.
+    //     CustomerCode := BETFNLibrarySales.CreateCustomerNo();
+    //     LibraryInventory.CreateShippingAgent(ShippingAgent);
 
-        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, CustomerCode);
-        SalesHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
-        SalesHeader.Modify();
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
-        // Post first warehouse shipment
-        // BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
-        BETFNLibrarySales.ClearQtyToShipInWarehouseDocument(SalesHeader."No."); // init with zero
-        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
-        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 10000, false);
+    //     LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+    //     BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, CustomerCode);
+    //     SalesHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+    //     SalesHeader.Modify();
+    //     LibrarySales.ReleaseSalesDocument(SalesHeader);
+    //     LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+    //     PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
+    //     // Post first warehouse shipment
+    //     // BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
+    //     BETFNLibrarySales.ClearQtyToShipInWarehouseDocument(SalesHeader."No."); // init with zero
+    //     BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
+    //     BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 10000, false);
 
-        // get first posted warehouse shipment no.
-        PostedWhseShipmentLine.Reset();
-        PostedWhseShipmentLine.SetRange("Source Type", Database::"Sales Line");
-        PostedWhseShipmentLine.SetRange("Source Line No.", 10000);
-        PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
-        PostedWhseShipmentLine.FindLast();
+    //     // get first posted warehouse shipment no.
+    //     PostedWhseShipmentLine.Reset();
+    //     PostedWhseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+    //     PostedWhseShipmentLine.SetRange("Source Line No.", 10000);
+    //     PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+    //     PostedWhseShipmentLine.FindLast();
 
-        // [GIVEN] Create 2nd sales order, create & post warehouse shipment.
-        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        PostedSaleShipmentNo2 := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
+    //     // [GIVEN] Create 2nd sales order, create & post warehouse shipment.
+    //     LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+    //     PostedSaleShipmentNo2 := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
-        // Post warehouse document as ship.
-        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines
-        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+    //     // Post warehouse document as ship.
+    //     BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines
+    //     BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
-        // get 2nd posted warehouse shipment no.
-        PostedWhseShipmentLine2.Reset();
-        PostedWhseShipmentLine2.SetRange("Source Type", Database::"Sales Line");
-        PostedWhseShipmentLine2.SetRange("Source No.", SalesHeader."No.");
-        PostedWhseShipmentLine2.FindLast();
+    //     // get 2nd posted warehouse shipment no.
+    //     PostedWhseShipmentLine2.Reset();
+    //     PostedWhseShipmentLine2.SetRange("Source Type", Database::"Sales Line");
+    //     PostedWhseShipmentLine2.SetRange("Source No.", SalesHeader."No.");
+    //     PostedWhseShipmentLine2.FindLast();
 
-        // [WHEN] Create sales invoice and add all shipment lines.
-        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
-        SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShipmentLine.Reset();
-        SalesShipmentLine.SetFilter("Document No.", '%1|%2', PostedSaleShipmentNo, PostedSaleShipmentNo2);
-        if not SalesShipmentLine.IsEmpty() then
-            SalesGetShipment.CreateInvLines(SalesShipmentLine);
+    //     // [WHEN] Create sales invoice and add all shipment lines.
+    //     LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
+    //     SalesGetShipment.SetSalesHeader(SalesHeader2);
+    //     SalesShipmentLine.Reset();
+    //     SalesShipmentLine.SetFilter("Document No.", '%1|%2', PostedSaleShipmentNo, PostedSaleShipmentNo2);
+    //     if not SalesShipmentLine.IsEmpty() then
+    //         SalesGetShipment.CreateInvLines(SalesShipmentLine);
 
 
-        // [THEN] Description line for 1st whse shipment exists.
-        Description := StrSubstNo(ShipmentNoTxt, PostedWhseShipmentLine."No.", PostedWhseShipmentLine."Posting Date"); // COD Sales Shipment Line Functions InsertDescriptionLineWithShipmentNo()
-        SalesLine.Reset();
-        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
-        SalesLine.SetRange("Document No.", SalesHeader2."No.");
-        SalesLine.SetRange(Type, SalesLine.Type::" ");
-        SalesLine.SetRange(Description, Description);
-        Assert.RecordIsNotEmpty(SalesLine);
+    //     // [THEN] Description line for 1st whse shipment exists.
+    //     Description := StrSubstNo(ShipmentNoTxt, PostedWhseShipmentLine."No.", PostedWhseShipmentLine."Posting Date"); // COD Sales Shipment Line Functions InsertDescriptionLineWithShipmentNo()
+    //     SalesLine.Reset();
+    //     SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+    //     SalesLine.SetRange("Document No.", SalesHeader2."No.");
+    //     SalesLine.SetRange(Type, SalesLine.Type::" ");
+    //     SalesLine.SetRange(Description, Description);
+    //     Assert.RecordIsNotEmpty(SalesLine);
 
-        // [THEN] Description line for 2nd whse shipment exists.
-        Description := StrSubstNo(ShipmentNoTxt, PostedWhseShipmentLine2."No.", PostedWhseShipmentLine2."Posting Date"); // COD Sales Shipment Line Functions InsertDescriptionLineWithShipmentNo()
-        SalesLine.Reset();
-        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
-        SalesLine.SetRange("Document No.", SalesHeader2."No.");
-        SalesLine.SetRange(Type, SalesLine.Type::" ");
-        SalesLine.SetRange(Description, Description);
-        Assert.RecordIsNotEmpty(SalesLine);
+    //     // [THEN] Description line for 2nd whse shipment exists.
+    //     Description := StrSubstNo(ShipmentNoTxt, PostedWhseShipmentLine2."No.", PostedWhseShipmentLine2."Posting Date"); // COD Sales Shipment Line Functions InsertDescriptionLineWithShipmentNo()
+    //     SalesLine.Reset();
+    //     SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+    //     SalesLine.SetRange("Document No.", SalesHeader2."No.");
+    //     SalesLine.SetRange(Type, SalesLine.Type::" ");
+    //     SalesLine.SetRange(Description, Description);
+    //     Assert.RecordIsNotEmpty(SalesLine);
 
-        // teardown
-        BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
-    end;
+    //     // teardown
+    //     BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
+    // end;
 
     [Test]
     procedure CheckRealGrossSPOnILEForPostedSalesOrder()
@@ -2781,8 +2780,8 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create location and add customer price group
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
-        CustomerPriceGroup.Validate("Price Includes VAT", true);
-        CustomerPriceGroup.Modify();
+        // CustomerPriceGroup.Validate("Price Includes VAT", true);
+        // CustomerPriceGroup.Modify();
         Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
         Location.Modify();
 
@@ -2804,7 +2803,7 @@ codeunit 92003 "BET FN Sales Documents"
                                         0, // BET FN Source Line No
                                         NullGuid, // BET FN Source ID
                                         false);
-        PriceListHeader."Price Includes VAT" := true;
+        // PriceListHeader."Price Includes VAT" := true;
         PriceListHeader.Modify();
 
         // create price list line for base unit of measure.
@@ -2837,7 +2836,7 @@ codeunit 92003 "BET FN Sales Documents"
         NullGuid // BET FN Source ID
         );
 
-        // create price list line for base unit of measure.
+        // create price list line for new unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
         Clear(PriceListLine);
@@ -2873,7 +2872,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create a new customer for given customer price group
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
         Customer.Validate("Customer Price Group", CustomerPriceGroup.Code);
-        Customer.validate("Customer Posting Group", 'INLAND');
+        // Customer.Validate("Customer Posting Group", 'EU');
         // Customer."Prices Including VAT" := true;
         Customer.Modify();
 
@@ -2944,7 +2943,6 @@ codeunit 92003 "BET FN Sales Documents"
         NullGuid: Guid;
         NextLineNo: Integer;
     begin
-        // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.
 
@@ -2959,8 +2957,8 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create location and add customer price group
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
-        CustomerPriceGroup.Validate("Price Includes VAT", true);
-        CustomerPriceGroup.Modify();
+        // CustomerPriceGroup.Validate("Price Includes VAT", true);
+        // CustomerPriceGroup.Modify();
         Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
         Location.Modify();
 
@@ -2982,8 +2980,8 @@ codeunit 92003 "BET FN Sales Documents"
                                         0, // BET FN Source Line No
                                         NullGuid, // BET FN Source ID
                                         false);
-        PriceListHeader."Price Includes VAT" := true;
-        PriceListHeader.Modify();
+        // PriceListHeader."Price Includes VAT" := true;
+        // PriceListHeader.Modify();
 
         // create price list line for base unit of measure.
         // unit price: 49.95

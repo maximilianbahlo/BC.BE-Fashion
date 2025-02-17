@@ -1,7 +1,7 @@
 /// <summary>
-/// This codeunit provides event handlers for codeunit 132250 "Library - Test Initialize".
+/// This codeunit provides event handlers for codeunit_132250_"Library - Test Initialize".
 /// </summary>
-codeunit 92013 C_132250_LibraryTestInit_EH
+codeunit 92013 "BET FN C132250 LibTest EH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Library - Test Initialize", OnAfterTestSuiteInitialize, '', false, false)]
     local procedure OnAfterTestSuiteInitialize(CallerCodeunitID: Integer)
