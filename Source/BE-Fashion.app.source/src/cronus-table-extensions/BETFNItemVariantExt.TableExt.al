@@ -81,6 +81,9 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             DataClassification = CustomerContent;
             Caption = 'Blocked for Purchase';
             ToolTip = 'Specifies the Blocked for Purchase.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32748 - field will be removed. Use BC standard field "Purchasing Blocked" instead. Activate in FN Feature Management.';
+            ObsoleteTag = '25.3';
         }
         field(5079370; "BET FN Inventory"; Decimal)
         {

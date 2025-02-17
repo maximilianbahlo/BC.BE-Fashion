@@ -114,6 +114,7 @@ table 5079356 "BET FN Standard Unit Cost"
     local procedure VerifyFashionAttributes(CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         if "Item No." = '' then
             exit;
@@ -122,7 +123,12 @@ table 5079356 "BET FN Standard Unit Cost"
             CalledByFieldNo_P in [FieldNo("Variant Code")]:
                 if "Variant Code" <> '' then begin
                     ItemVariant_LT.Get("Item No.", "Variant Code");
-                    ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
+                    if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
+                        ItemVariant_LT.TestField("Purchasing Blocked", false)
+                    else
+#pragma warning disable AL0432
+                        ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
+#pragma warning restore AL0432
                     "Size Run Code" := ItemVariant_LT."BET FN Size Run";
                     "Size Code" := ItemVariant_LT."BET FN Size";
                     "Colour Code" := CopyStr(ItemVariant_LT."BET FN Colour", 1, MaxStrLen("Colour Code"));
@@ -141,7 +147,7 @@ table 5079356 "BET FN Standard Unit Cost"
                     CheckItemVariantExists(ItemVariant_LT, "Item No.", CopyStr("Size Run Code", 1, 10), CopyStr("Size Code", 1, 10), "Colour Code", true);
 
                     if ItemVariant_LT.Code <> "Variant Code" then
-                        ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
+                        ItemVariant_LT.TestField("Purchasing Blocked", false);
 
                     Validate("Variant Code", ItemVariant_LT.Code);
                 end else

@@ -303,9 +303,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             CreateIngredientContentFibreFeatureKey();
             UpgradeTagMgt.SetUpgradeTag(GetIngredientContentTag());
         end;
-    end;
-    #region MoveBrandPictures
 
+        // Use field "Purchasing Blocked" on Item Variant instead of "BET FN Blocked for Purchase"
+        if not UpgradeTagMgt.HasUpgradeTag(GetBlockedForPurchaseTag()) then begin
+            CreatePurchasingBlockedFeatureKey();
+            UpgradeTagMgt.SetUpgradeTag(GetBlockedForPurchaseTag());
+        end;
+    end;
+
+    #region MoveBrandPictures
     /// <summary>
     /// Move brand pictures from blob to mediaset. #11158
     /// </summary>
@@ -1472,6 +1478,19 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion IngredientContentFibre
 
+    local procedure CreatePurchasingBlockedFeatureKey()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreatePurchasingBlockedFeatureKey();
+    end;
+
+    local procedure GetBlockedForPurchaseTag(): Code[250]
+    begin
+        // #32748
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-32748-UsePurchasingBlockedInsteadOfBETFNBlockedForPurchase-20250204');
+    end;
 
     #region Package Archive
     local procedure RemoveArchiveFieldsFromPackageArchive()
@@ -2751,7 +2770,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-1-MoveWashingLabelPictures-20240911');
     end;
-
     #endregion Washing-Labels
 
     // Register the new upgrade tag for new companies when they are created.
@@ -2806,6 +2824,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
         PerCompanyUpgradeTags.Add(GetCronusEDIFieldLengthTag());
         PerCompanyUpgradeTags.Add(GetIngredientContentTag());
+        PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
     end;
 
 

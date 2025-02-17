@@ -40,6 +40,10 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             field("BET FN Blocked For Purchase"; Rec."BET FN Blocked For Purchase")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#32748 - field will be removed. Use BC standard field "Purchasing Blocked" instead. Activate in FN Feature Management.';
+                ObsoleteTag = '25.3';
+                Visible = BETFNBlockedForPurchasingVisible;
             }
             field("BET FN Inventory"; Rec."BET FN Inventory")
             {
@@ -81,6 +85,23 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 ToolTip = 'This report updates the sequence field with the corresponding variant code.';
                 Image = Add;
                 RunObject = report "BET FN Add Seq To Item Vrnt";
+            }
+            action(BETFNDeleteUpdateSts)
+            {
+                ApplicationArea = All;
+                Caption = 'Del Update Stst';
+                ToolTip = '-';
+                Image = Add;
+                trigger OnAction()
+                var
+                    BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
+                    BTFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                begin
+                    BETFNFeatureDataUpdateSts.Reset();
+                    BETFNFeatureDataUpdateSts.SetRange("Feature Key", BTFNFeatureKeyMgt.GetPurchasingBlockedFeatureKey());
+                    BETFNFeatureDataUpdateSts.DeleteAll();
+                    Message('Deleted');
+                end;
             }
 
         }
@@ -173,4 +194,13 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             }
         }
     }
+    var
+        BETFNBlockedForPurchasingVisible: Boolean;
+
+    trigger OnOpenPage()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNBlockedForPurchasingVisible := not BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled();
+    end;
 }

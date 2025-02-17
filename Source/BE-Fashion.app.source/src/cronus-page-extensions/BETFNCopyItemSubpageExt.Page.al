@@ -41,9 +41,15 @@ page 5079231 "BET FN Copy Item Subpage Ext"
                     ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
-                field("Blocked for Purchase"; Rec."BET FN Blocked For Purchase")
+                field("Blocked for Purchase"; Rec."Purchasing Blocked")
                 {
-                    Visible = false;
+                    ToolTip = 'Specifies whether the item is blocked for purchase.';
+                    Visible = BETFNBlockedForPurchasingVisible;
+                }
+                field("Purchasing Blocked"; Rec."Purchasing Blocked")
+                {
+                    ToolTip = 'Specifies whether the item is blocked for purchase.';
+                    Visible = not this.BETFNBlockedForPurchasingVisible;
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
@@ -98,6 +104,16 @@ page 5079231 "BET FN Copy Item Subpage Ext"
     begin
         CurrPage.SetSelectionFilter(ItemVariant);
         exit(SelectionFilterManagement.GetSelectionFilterForItemVariant(ItemVariant));
+    end;
+
+    var
+        BETFNBlockedForPurchasingVisible: Boolean;
+
+    trigger OnOpenPage()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        this.BETFNBlockedForPurchasingVisible := not BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled();
     end;
 
 }

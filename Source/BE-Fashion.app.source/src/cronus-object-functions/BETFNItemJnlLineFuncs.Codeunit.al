@@ -287,6 +287,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         Variant_LT: Record "Item Variant";
         CreateNewVariants_LC: Codeunit "BET FN Create Vrnts And More";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         UnknownVariantErr: Label 'Unknown variant.';
     begin
         // Übernommen aus TAB83
@@ -313,7 +314,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     //   (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::"Positive Adjmt.")
                     then
                         if Variant_LT.FindFirst() then begin
-                            Variant_LT.TestField("BET FN Blocked For Purchase", false);
+                            if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
+                                Variant_LT.TestField("Purchasing Blocked", false)
+                            else
+#pragma warning disable AL0432
+                        Variant_LT.TestField("BET FN Blocked For Purchase", false);
+#pragma warning restore AL0432
                             JournalLine_PT.Validate("Variant Code", Variant_LT.Code)
                         end else begin
                             JournalLine_PT."Variant Code" := CreateNewVariants_LC.CreateNewVariant(JournalLine_PT."Item No.",
@@ -754,8 +760,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemVariant_LT.Get(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
             if not ItemJournalLine_PT."Phys. Inventory" then
                 if ItemJournalLine_PT."Entry Type" in [ItemJournalLine_PT."Entry Type"::Purchase] then
-                    //STATT: if "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  then begin
-                    ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
+                    ItemVariant_LT.TestField("Purchasing Blocked", false);
         end;
     end;
 
