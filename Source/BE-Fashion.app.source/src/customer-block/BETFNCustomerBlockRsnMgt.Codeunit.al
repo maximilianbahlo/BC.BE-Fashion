@@ -144,10 +144,19 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         SalesHeader_LT: Record "Sales Header";
         TempSalesHeaderToModify_LTT: Record "Sales Header" temporary;
         ConfirmManagement: Codeunit "Confirm Management";
+        SkipConfirm: Boolean;
+        IsHandled: Boolean;
         UpdateCustomerBlockReasonQst: Label 'Do you want to update the customer block reason for existing orders?';
     begin
-        if not ConfirmManagement.GetResponse(UpdateCustomerBlockReasonQst, false) then
+        SkipConfirm := false;
+        IsHandled := false;
+        OnBeforeUpdateCustomerBlocks(Customer_PT, IsHandled, SkipConfirm);
+        if IsHandled then
             exit;
+
+        if not SkipConfirm then
+            if not ConfirmManagement.GetResponse(UpdateCustomerBlockReasonQst, false) then
+                exit;
 
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetCurrentKey("Sell-to Customer No.");
@@ -284,6 +293,11 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckCustomerBlockOnSalesHeader(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean; SkipCheckReleaseRestrictions: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateCustomerBlocks(var Customer_PT: Record Customer; var IsHandled: Boolean; var SkipConfirm: Boolean)
     begin
     end;
     #endregion Events
