@@ -21,8 +21,8 @@
 			"FeatureTelemetry.LogUptake('${1:EventID}', '${2:FeatureName}', Enum::\"Feature Uptake Status\"::${3|Discovered,\"Set up\",Undiscovered,Used|});"
 		]
 	},
-	"Snippet: Obsolete3": {
-		"prefix": "XObsolete3",
+	"Snippet: BE-ObsoleteProperty": {
+		"prefix": "BE-ObsoleteProperty",
 		"body": [
 			"ObsoleteState = Pending;",
 			"ObsoleteReason = '#${1:TicketNo.} Pending - ${2:Reason}';",
@@ -30,8 +30,8 @@
 		],
 		"description": "Snippet: Obsolete Reason, Tag, State"
 	},
-	"Snippet: Obsolete1": {
-		"prefix": "XObsolete1",
+	"Snippet: BE-ObsoleteProcedure": {
+		"prefix": "BE-ObsoleteProcedure",
 		"body": [
 			"[Obsolete('#${1:TicketNo.} Pending removal - ${2:Reason}', '${3:BC-Version}')]"
 		],
