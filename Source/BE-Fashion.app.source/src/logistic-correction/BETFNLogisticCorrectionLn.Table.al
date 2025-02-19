@@ -403,6 +403,7 @@ table 5407654 "BET FN Logistic Correction Ln"
     local procedure VerifyFashionAttributes(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
         if LogisticCorrectionLine_PT."Item No." = '' then
             exit;
@@ -414,6 +415,7 @@ table 5407654 "BET FN Logistic Correction Ln"
                     LogisticCorrectionLine_PT."Size Run" := ItemVariant_LT."BET FN Size Run";
                     LogisticCorrectionLine_PT.Size := ItemVariant_LT."BET FN Size";
                     LogisticCorrectionLine_PT.Colour := ItemVariant_LT."BET FN Colour";
+                    OnBeforeValidateFashionAttributes(LogisticCorrectionLine_PT, ItemVariant_LT, CalledByFieldNo_P);
                     LogisticCorrectionLine_PT.Validate("Size Run");
                     LogisticCorrectionLine_PT.Validate(Size);
                     LogisticCorrectionLine_PT.Validate(Colour);
@@ -434,9 +436,12 @@ table 5407654 "BET FN Logistic Correction Ln"
                                     LogisticCorrectionLine_PT.Colour, true);
                     if ItemVariant_LT.Code <> LogisticCorrectionLine_PT."Variant Code" then
                         LogisticCorrectionLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
-                end else
-                    if LogisticCorrectionLine_PT."Variant Code" <> '' then
-                        LogisticCorrectionLine_PT.Validate("Variant Code", '');
+                end else begin
+                    OnBeforeValidateEmptyVariantCode(LogisticCorrectionLine_PT, ItemVariant_LT, CalledByFieldNo_P, IsHandled);
+                    if not IsHandled then
+                        if LogisticCorrectionLine_PT."Variant Code" <> '' then
+                            LogisticCorrectionLine_PT.Validate("Variant Code", '');
+                end;
         end;
     end;
 
@@ -582,6 +587,16 @@ table 5407654 "BET FN Logistic Correction Ln"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcCosts(var Rec: Record "BET FN Logistic Correction Ln"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateFashionAttributes(var LogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; ItemVariant: Record "Item Variant"; CalledByFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateEmptyVariantCode(var LogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; ItemVariant: Record "Item Variant"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

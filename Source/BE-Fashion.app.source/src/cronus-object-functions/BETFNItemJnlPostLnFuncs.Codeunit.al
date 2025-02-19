@@ -633,9 +633,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     var
         Location_LT: Record Location;
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
+        IsHandled: Boolean;
     begin
         // Übernommen aus TAB14
         // Buchung nur für Lagerorte in dennen der gleiche Mandant wie der aktuell ausgewählte oder LEER (für IC Lagerorte) enhalten ist
+        OnBeforeCheckCompanyLocation(Location_P, IsHandled);
+        if IsHandled then
+            exit;
         if Location_P = '' then
             exit;
 
@@ -653,6 +657,11 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillFNFieldsInInitItemLedgEntry(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckCompanyLocation(LocationCode: Code[10]; var IsHandled: Boolean)
     begin
     end;
 }
