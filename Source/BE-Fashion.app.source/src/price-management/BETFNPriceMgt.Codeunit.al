@@ -593,6 +593,7 @@ codeunit 5079252 "BET FN Price Mgt"
         Location_LT.SetRange("BET FN Shop", true);
         if PriceMgtDetailLine_PT."Customer Price Group" <> '' then
             Location_LT.SetRange("BET FN Location Price Group", PriceMgtDetailLine_PT."Customer Price Group");
+        OnBeforeFindLocationOnCreatePriceNoficationForDetailLine(PriceMgtDetailLine_PT, Location_LT);
         if Location_LT.FindSet() then begin
             ValueEntry_LT.Reset();
             ValueEntry_LT.SetCurrentKey("Item No.", "Location Code", "Item Ledger Entry Type", "BET FN Colour", "BET FN Season", "Posting Date");
@@ -1928,6 +1929,11 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillPriceNotificationLocationsPerPriceMgtDetailLine(PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindLocationOnCreatePriceNoficationForDetailLine(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var Location: Record Location)
     begin
     end;
 
