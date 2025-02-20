@@ -285,11 +285,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     procedure CheckAllPickLinesHasAContainerNo(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; OnlyCheck_P: Boolean; ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
-        TempPickingCarriageHeader_LTT: Record "BET FN Picking Carriage Header" temporary;
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         UpdateWarehouseActivityLine_LT: Record "Warehouse Activity Line";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        TempPickingCarriageHeader: List of [Code[20]];
         FindFreeContainer_L: Boolean;
         CurrContainerNo_L: Code[20];
         FreeContNotFoundErr: Label 'Es wasn''t found a %1.', Comment = '%1';
@@ -338,8 +338,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         TempWarehouseShipmentHeader_LTT.Reset();
         TempWarehouseShipmentHeader_LTT.DeleteAll();
 
-        TempPickingCarriageHeader_LTT.Reset();
-        TempPickingCarriageHeader_LTT.DeleteAll();
+        Clear(TempPickingCarriageHeader);
 
         //über alle Zeilen gehen und prüfen, wer welche Container Zuordnung bekommen hat
         WarehouseActivityLine_LT.SetRange("BET FN Picking Carriage No");
@@ -366,10 +365,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
                 //nur ein BEhälter für die Kommissionierung, am Ende wird in einzelne Pakete geschoben
                 //Für diesen Wagen existiert nur ein Behälter, der auf alle WAs zugeordnet wird
-                if PickingCarriageHeader_PT.Type = PickingCarriageHeader_PT.Type::"One Item Order" then begin
-                    TempPickingCarriageHeader_LTT.Reset();
-                    TempPickingCarriageHeader_LTT.DeleteAll();
-                end;
+                if PickingCarriageHeader_PT.Type = PickingCarriageHeader_PT.Type::"One Item Order" then
+                    Clear(TempPickingCarriageHeader);
 
                 TempWarehouseShipmentHeader_LTT.Init();
                 TempWarehouseShipmentHeader_LTT."No." := WarehouseActivityLine_LT."Whse. Document No.";
@@ -396,7 +393,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
 
                     UpdateWarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
-                    if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
+                    if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader) then begin
                         UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
                         UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Container No", CurrContainerNo_L);
                         //Paket erstellen
@@ -413,7 +410,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                         CurrContainerNo_L := CopyStr(PickingCarriageLine_LT.Barcode, 1, MaxStrLen(CurrContainerNo_L));
                         IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
                         UpdateWarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
-                        if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
+                        if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader) then begin
                             UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
                             UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Container No", CurrContainerNo_L);
                             FindFreeContainer_L := true;
@@ -431,18 +428,19 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         exit(false);
     end;
 
-    local procedure IsContainerNoFreeForCurrDocument(CurrContainerNo_P: Code[20]; var PickingCarriageHeader_PTT: Record "BET FN Picking Carriage Header" temporary): Boolean
+    local procedure IsContainerNoFreeForCurrDocument(CurrContainerNo_P: Code[20]; var PickingCarriageHeader: List of [Code[20]]): Boolean
     begin
-        if not PickingCarriageHeader_PTT.Get(CurrContainerNo_P) then begin
-            PickingCarriageHeader_PTT.Init();
-#pragma warning disable AA0139
-            PickingCarriageHeader_PTT."No." := CurrContainerNo_P;
-#pragma warning restore AA0139
-            PickingCarriageHeader_PTT.Insert();
-            exit(true);
+        // Check if the current container number already exists in the list
+        if not PickingCarriageHeader.Contains(CurrContainerNo_P) then begin
+            // Add the current container number to the list
+            PickingCarriageHeader.Add(CurrContainerNo_P);
+            exit(true); // Container number was free and is now added
         end;
+
+        // If it already exists, return false
         exit(false);
     end;
+
 
     local procedure IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; CurrContainerNo_P: Code[20]): Boolean
     var
