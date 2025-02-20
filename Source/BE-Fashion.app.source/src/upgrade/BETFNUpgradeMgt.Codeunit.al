@@ -309,6 +309,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             CreatePurchasingBlockedFeatureKey();
             UpgradeTagMgt.SetUpgradeTag(GetBlockedForPurchaseTag());
         end;
+
+        // Use Shipping Stations in Main Scanpage
+        if not UpgradeTagMgt.HasUpgradeTag(GetShippingStationTag()) then begin
+            CreateShippingStationFeatureKey();
+            UpgradeTagMgt.SetUpgradeTag(GetShippingStationTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2772,6 +2778,21 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Washing-Labels
 
+    #region ShippingStation
+    local procedure CreateShippingStationFeatureKey()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateShippingStationFeatureKey();
+    end;
+
+    local procedure GetShippingStationTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BETFN-5407509-ShippingStationTag-20250214');
+    end;
+    #endregion ShippingStation
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2825,6 +2846,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetCronusEDIFieldLengthTag());
         PerCompanyUpgradeTags.Add(GetIngredientContentTag());
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
+        PerCompanyUpgradeTags.Add(GetShippingStationTag());
     end;
 
 

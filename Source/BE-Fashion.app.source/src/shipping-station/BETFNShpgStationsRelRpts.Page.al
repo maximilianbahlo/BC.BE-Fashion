@@ -42,4 +42,11 @@ page 5407638 "BET FN Shpg Stations Rel Rpts"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
+    begin
+        BETFNShpgStatFunction.CheckShippingStationFeature();
+    end;
+
 }

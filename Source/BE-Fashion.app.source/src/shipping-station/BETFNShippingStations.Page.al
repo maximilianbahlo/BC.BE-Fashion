@@ -68,9 +68,14 @@ page 5407637 "BET FN Shipping Stations"
                 end;
             }
         }
-
-
     }
+    trigger OnOpenPage()
+    var
+        BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
+    begin
+        BETFNShpgStatFunction.CheckShippingStationFeature();
+    end;
+
     local procedure DeleteSelectedUsers()
     var
         ShippingStation: Record "BET FN Shipping Station";

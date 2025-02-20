@@ -90,6 +90,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     ToolTip = 'Specifies the Shipping Station Code.';
                     Caption = 'Shipping Station Code';
                     Editable = false;
+                    Visible = ShippingStationEnabled;
                 }
             }
             group(InfoFrame)
@@ -622,8 +623,11 @@ page 5407509 "BET FN Scanpage Control Scng"
     end;
 
     trigger OnClosePage()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        this.ClosePageFunction();
+        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
+            this.ClosePageFunction();
     end;
 
     var
@@ -676,6 +680,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ActualNumberFromTotalText_G: Text[30];
 
         ShippingStationCode: Code[10];
+        ShippingStationEnabled: Boolean;
         VASFactboxVisibleDocument: Boolean;
         VASFactboxVisibleItem: Boolean;
 
@@ -1230,6 +1235,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ItemVariant: Record "Item Variant";
         PackageLine_LT: Record "BET FN Package Line";
         ShippingStation: Record "BET FN Shipping Station";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         GeneralScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         IsHandled: Boolean;
         CreatePackage_L: Boolean;
@@ -1248,24 +1254,27 @@ page 5407509 "BET FN Scanpage Control Scng"
         if this.Input_G = '' then
             exit;
 
-        if ShippingStationCode = '' then begin
-            if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                if ShippingStation.Get(this.Input_G) then begin
-                    if not CheckShippingStation() then
+        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
+            if ShippingStationCode = '' then begin
+                if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
+                    if ShippingStation.Get(this.Input_G) then begin
+                        if not CheckShippingStation() then
+                            exit;
+                        UpdateShippingStationValue(ShippingStation);
+                        UpdatePrinterSelection();
                         exit;
-                    UpdateShippingStationValue(ShippingStation);
-                    UpdatePrinterSelection();
-                    exit;
-                end else begin
-                    SetError(NoShippingStationTxt);
-                    ClearValues(10);
-                    exit;
-                end;
-        end else
-            if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
-                if ShippingStation.Get(this.Input_G) then
-                    if not CheckShippingStation() then
+                    end else begin
+                        SetError(NoShippingStationTxt);
+                        ClearValues(10);
                         exit;
+                    end;
+            end else
+                if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
+                    if ShippingStation.Get(this.Input_G) then begin
+                        CheckShippingStation();
+                        ClearValues(10);
+                        exit;
+                    end;
 
         if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader_GT."No.") then
             if this.PackageHeader_GT.Get(this.Input_G) then begin                                 // Package
@@ -1964,7 +1973,22 @@ page 5407509 "BET FN Scanpage Control Scng"
             Error(SrcLnNotFoundErr);
     end;
 
-    //Checks if User is already assigned to a shipping station different from the scanned one 
+    /// <summary>
+    /// Checks if Shipping Station Feature is enabled and sets "Shipping Station" field visibility
+    /// </summary>
+    local procedure SetShippingStationVisibility()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
+            this.ShippingStationEnabled := true
+        else
+            this.ShippingStationEnabled := false;
+    end;
+
+    /// <summary>
+    /// Checks if User is already assigned to a shipping station different from the scanned one
+    /// </summary>
     local procedure CheckShippingStation(): Boolean
     var
         ShippingStation: Record "BET FN Shipping Station";
@@ -1972,16 +1996,19 @@ page 5407509 "BET FN Scanpage Control Scng"
     begin
         ShippingStation.Reset();
         ShippingStation.SetRange("User ID", UserId);
-        if ShippingStation.FindFirst() and (ShippingStation.Code <> this.Input_G)
-        then begin
-            SetError(StrSubstNo(UserAlreadyAssignedTxt, ShippingStation.Code));
-            ClearValues(10);
-            exit(false);
-        end;
+        if ShippingStation.FindFirst() then
+            if LowerCase(ShippingStation.Code) <> LowerCase(this.Input_G) then begin
+                SetError(StrSubstNo(UserAlreadyAssignedTxt, ShippingStation.Code));
+                ClearValues(10);
+                exit(false);
+            end else
+                exit(true);
         exit(true);
     end;
 
-    //Updates the Shipping Station
+    /// <summary>
+    /// Updates the Shipping Station Field
+    /// </summary>
     local procedure UpdateShippingStationValue(ShippingStation: Record "BET FN Shipping Station")
     begin
         ShippingStationCode := ShippingStation.Code;
@@ -1991,7 +2018,9 @@ page 5407509 "BET FN Scanpage Control Scng"
         ClearValues(10);
     end;
 
-    //Updates assigned Printers in PrinterSelection Table for the logged in User
+    /// <summary>
+    /// Updates assigned Printers in PrinterSelection Table for the logged in User
+    /// </summary>
     local procedure UpdatePrinterSelection()
     var
         PrinterSelectionTable: Record "Printer Selection";
@@ -2043,6 +2072,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.ShowCustShipComments_G := false;
         this.MultiplierIsEditable_G := false;
         this.InputIsEditable_G := true;
+
+        SetShippingStationVisibility();
     end;
 
     //logout user after closing the page

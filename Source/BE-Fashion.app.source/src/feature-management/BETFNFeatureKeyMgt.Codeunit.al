@@ -8,6 +8,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         CronusEDIFieldLengthLbl: Label 'Be-Fashion-32422-EDIFieldLength-20241108', Locked = true;
         IngredientContentFibreLbl: Label 'Be-Fashion-34007-IngredientContentFibre-20241210', Locked = true;
         PurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
+        ShippingStationLbl: Label 'Be-Fashion-5407509-ShippingStation-20250214', Locked = true;
 
     #region [enabled functions]
     procedure IsCronusWhseShipmentPostingEnabled() FeatureEnabled: Boolean;
@@ -40,7 +41,13 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetPurchasingBlockedFeatureKey());
         this.OnIsPurchasingBlockedEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
-    #endregion [enabled functions]
+
+    internal procedure IsShippingStationEnabled() FeatureEnabled: Boolean;
+    begin
+        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetShippingStationFeatureKey());
+        OnIsShippingStationEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
+    end;
+#endregion [enabled functions]
 
     #region [create feature key functions]
     internal procedure CreateCronusWhseShipmentPostingFeatureKey()
@@ -128,10 +135,8 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         FeatureKeyLbl: Text[50];
     begin
         FeatureKeyLbl := this.GetPurchasingBlockedFeatureKey();
-
         if BETFNFeatureKey.Get(FeatureKeyLbl) then
             exit;
-
         BETFNFeatureKey.Init();
         BETFNFeatureKey.ID := FeatureKeyLbl;
         BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
@@ -141,6 +146,25 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey."Data Update Required" := false;
         BETFNFeatureKey.Insert();
     end;
+    
+    internal procedure CreateShippingStationFeatureKey()
+     var
+        BETFNFeatureKey: Record "BET FN Feature Key";
+        FeatureKeyLbl: Text[50];
+     begin
+        FeatureKeyLbl := GetShippingStationFeatureKey();
+        if BETFNFeatureKey.Get(FeatureKeyLbl) then
+            exit;
+        BETFNFeatureKey.Init();
+        BETFNFeatureKey.ID := FeatureKeyLbl;
+        BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
+        BETFNFeatureKey.Description := 'Use Shipping Station Scan to assign correct printers';
+        BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/36039';
+        BETFNFeatureKey."Is One Way" := false;
+        BETFNFeatureKey."Data Update Required" := false;
+        BETFNFeatureKey.Insert();
+    end;
+        
     #endregion
 
     #region [get feature key functions]
@@ -164,6 +188,11 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         exit(this.IngredientContentFibreLbl);
     end;
 
+    internal procedure GetShippingStationFeatureKey(): Text[50]
+    begin
+        exit(ShippingStationLbl);
+    end;
+    
     internal procedure GetPurchasingBlockedFeatureKey(): Text[50]
     begin
         exit(this.PurchasingBlockedLbl);
@@ -171,6 +200,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     #endregion [get feature key functions]
 
     #region [handle feature enable/disable confirmed]
+
     internal procedure HandleOnAfterFeatureDisableConfirmed(BETFNFeatureKey: Record "BET FN Feature Key")
     begin
         case BETFNFeatureKey.ID of
@@ -179,7 +209,8 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 
             this.CronusOverReceiptHandlingLbl:
                 this.DisableCronusOverReceiptHandling();
-
+            this.ShippingStationLbl:
+                this.DisableShippingStation();
             this.IngredientContentFibreLbl:
                 this.DisableIngredientContentFibre();
         end;
@@ -194,6 +225,8 @@ codeunit 5079386 "BET FN Feature Key Mgt"
                 this.BETFNEDIItemCategoryConvUpgrade();
             this.PurchasingBlockedLbl:
                 this.UsePurchasingBlockedOnVariant();
+            this.ShippingStationLbl:
+                this.ShowShippingStationHint();
         end;
     end;
 
@@ -207,6 +240,14 @@ codeunit 5079386 "BET FN Feature Key Mgt"
             ItemVariant.ModifyAll("Purchasing Blocked", true);
     end;
     #endregion [handle feature enable/disable confirmed]
+
+    local procedure ShowShippingStationHint()
+    var
+        ShipingStationEnabledTxt: Label 'Before Scanning, please define Shipping Stations and assign printers on pages ''Shipping Stations'' and ''Shpg Stat Rel Rpts''.';
+    begin
+        if GuiAllowed() then
+            Message(ShipingStationEnabledTxt);
+    end;
 
     #region [remove feature key from list]
     /// <summary>
@@ -240,6 +281,15 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
     #endregion [remove feature key from list]
+
+    local procedure DisableShippingStation()
+    var
+        BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
+    begin
+        BETFNFeatureDataUpdateSts.Reset();
+        BETFNFeatureDataUpdateSts.SetRange("Feature Key", GetShippingStationFeatureKey());
+        BETFNFeatureDataUpdateSts.DeleteAll();
+    end;
 
     local procedure BETFNEDIItemCategoryConvUpgrade()
     var
@@ -304,6 +354,11 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnIsPurchasingBlockedEnabled(var Result: Boolean)
+    begin
+    end;
+    
+    [IntegrationEvent(false, false)]
+    local procedure OnIsShippingStationEnabled(var Result: Boolean)
     begin
     end;
     #endregion [publisher]
