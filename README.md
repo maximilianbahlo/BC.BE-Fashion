@@ -8,7 +8,7 @@
 BE-terna Fashion providing solutions for the fashion industry using Business Central (BC). The primary language is AL.
 - [EULA](https://fashion.help.be-terna.com/About/License-Agreement/)
 - [Help](https://fashion.help.be-terna.com/)
-- [Website](https://www.be-terna.com/be-fashion/)
+- [Website](https://www.be-terna.com/industries/fashion)
 - [Appsource App](https://appsource.microsoft.com/en-us/product/dynamics-365-business-central/PUBID.terna%7CAID.be-fashion%7CPAPPID.9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a?tab=Overview)
 
 ## Devops
