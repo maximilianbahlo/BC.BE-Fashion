@@ -5,17 +5,17 @@ changelog:
       - events
       - internal
   categories:
-    - title: 🚀 New Features
+    - title: New Features
       labels: 
         - feature
-    - title: 🌟 Improvements 
+    - title: Improvements 
       labels:
         - refactor
         - docu
         - test
-    - title: 🗑️ Deprecations
+    - title: Deprecations
       labels: 
         - obsolete
-    - title: 🐛 Bug Fixes
+    - title: Bug Fixes
       labels:
         - fix
