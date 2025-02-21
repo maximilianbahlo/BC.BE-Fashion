@@ -1140,9 +1140,9 @@ table 5138678 "BET FN Model Procedure Line"
             repeat
                 TempTx_L := Format(ModProcLine_LT.Duration);
                 if CopyStr(TempTx_L, 1, 1) = '-' then
-                    TempTx_L := CopyStr(TempTx_L, 2, StrLen(TempTx_L))
+                    TempTx_L := CopyStr(TempTx_L, 2, MaxStrLen(TempTx_L))
                 else
-                    TempTx_L := CopyStr('-' + TempTx_L, 1, StrLen(TempTx_L));
+                    TempTx_L := CopyStr('-' + TempTx_L, 1, MaxStrLen(TempTx_L));
 
                 Evaluate(DateFormula_L, TempTx_L);
                 if ModProcLine_PT."Due Date" <> 0D then
