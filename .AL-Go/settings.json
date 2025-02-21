@@ -22,6 +22,6 @@
   "doNotBuildTests": false,
   "failOn": "Warning",
   "rulesetFile": "Source\\BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
-  "repoVersion": "25.3",
+  "repoVersion": "25.4",
   "artifact": "//*//latest"
 }
