@@ -80,7 +80,7 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeWhsePostReceiptPrint(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    local procedure OnBeforeWhsePostReceiptPrint(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsHandled_P: Boolean)
     begin
     end;
 }
