@@ -1450,7 +1450,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; HeaderCreated: Boolean; FileName: Text; var NextLineNo: Integer; var IsHandled: Boolean)
+    local procedure OnBeforeGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; HeaderCreated: Boolean; FileName: Text; NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
