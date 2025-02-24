@@ -158637,6 +158637,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Feature Key Mgt - Method ShowOverReceiptBIMessage - NamedType OverReceiptBIMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544170922 - Method 2607590604 - NamedType 3195214015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Before Scanning, please define Shipping Stations and assign printers on pages 'Shipping Stations' and 'Shpg Stat Rel Rpts'.</source>
+          <target state="translated">Bitte richten Sie vor dem Scannen die Versandplätze und Drucker auf den Seiten "Versandplätze" und "Vers.-plätze zugeh. Ber." ein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Feature Key Mgt - Method ShowShippingStationHint - NamedType ShipingStationEnabledTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2788602145 - NamedType 1943873903" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must sign out and then sign in again to make the changes take effect.</source>
           <target state="translated">Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.</target>
@@ -183104,6 +183110,12 @@
           <target state="translated">EAN-Codes</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EAN List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2981069949 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EAN; GTIN; UPC; EAN Code; GTIN Code; UPC Code; EAN Codes; GTIN Codes; UPC Codes</source>
+          <target state="translated">EAN; GTIN; UPC; EAN Code; GTIN Code; UPC Code; EAN Codes; GTIN Codes; UPC Codes</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EAN List - Property AdditionalSearchTerms</note>
         </trans-unit>
         <trans-unit id="Page 2981069949 - Control 2512543841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
