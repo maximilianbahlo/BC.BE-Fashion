@@ -145,6 +145,10 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
     begin
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
+        IsHandled := false;
+        OnBeforeValidateQtytoReceive_BETFN(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
 
         CheckQuantities_FN(WarehouseReceiptLine_PT);
 
@@ -499,6 +503,11 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateVariantCode_BETFN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateQtytoReceive_BETFN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
