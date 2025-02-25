@@ -53,7 +53,7 @@ table 5079283 "BET FN Item Request Header"
         field(5; "Salesperson Code"; Code[20])
         {
             Caption = 'Salesperson Code';
-            TableRelation = "Salesperson/Purchaser";
+            TableRelation = "Salesperson/Purchaser".Code where(Blocked = const(false));
             ToolTip = 'Specifies the salesperson who created the item request.';
             trigger OnValidate()
             begin
