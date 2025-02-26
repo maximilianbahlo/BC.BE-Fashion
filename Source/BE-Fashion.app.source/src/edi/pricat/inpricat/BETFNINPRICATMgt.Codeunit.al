@@ -1397,7 +1397,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT.Get(INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
 
         IsHandled := false;
+        this.OnProcessInPricatLineOnBeforeDeleteINPRICATLLines3(INPRICATLine_PT, ErrorText, FileImport, IsHandled);
+#pragma warning disable AL0432
         this.OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(BETFNINPRICATLine, ErrorText, FileImport, IsHandled);
+#pragma warning restore AL0432
         if not IsHandled then
 #pragma warning disable AL0432
             this.
@@ -2455,6 +2458,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines3(INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#33803 Pending removal - Replaced by procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines3', '25.3')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(INPRICATLine_LT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean; var IsHandled: Boolean)
     begin
