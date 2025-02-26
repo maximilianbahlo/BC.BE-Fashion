@@ -8,7 +8,7 @@ page 5232647 "BET FN Process Chain"
     UsageCategory = None;
     Caption = 'Process Chain';
     DataCaptionExpression = ProcessChainLbl;
-    DeleteAllowed = false;
+    DeleteAllowed = true;
     InsertAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Process Chain Header";
