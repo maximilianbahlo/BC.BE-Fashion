@@ -9,6 +9,7 @@ table 5079220 "BET FN EAN"
     DrillDownPageId = "BET FN EAN List";
     LookupPageId = "BET FN EAN List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232649 "BET FN T5108SalesLineArchiveEH"
 {
+    Access = Public;
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 

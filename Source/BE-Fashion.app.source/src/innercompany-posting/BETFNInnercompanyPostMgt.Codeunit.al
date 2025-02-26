@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232606 "BET FN Innercompany Post Mgt"
 {
-
+    Access = Public;
 
     procedure CheckPostItemShipment(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var IsHandled_P: Boolean)
     var

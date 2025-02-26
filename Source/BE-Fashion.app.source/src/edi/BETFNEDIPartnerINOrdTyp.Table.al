@@ -8,6 +8,7 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
     // 05.04.2016 : erstellt (aus Huber teilweise übernommen)
     LookupPageId = "BET FN EDI Partner IN Ords Typ";
     DrillDownPageId = "BET FN EDI Partner IN Ords Typ";
+    Access = Public;
 
     fields
     {

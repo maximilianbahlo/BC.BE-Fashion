@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5993 "Transfer Warehouse Mgt.".
+/// Codeunit contains event subscribers for codeunit 5993 "BET FN Transfer Warehouse Mgt.".
 /// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5079379 "BET FN C5993TransferWhseMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Warehouse Mgt.", OnFromTransLine2ShptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnFromTransLine2ShptLineOnAfterInitNewLine_FN(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; TransferLine: Record "Transfer Line")
     var

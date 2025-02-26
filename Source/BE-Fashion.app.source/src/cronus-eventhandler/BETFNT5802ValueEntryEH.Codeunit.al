@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407837 "BET FN T5802ValueEntryEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Value Entry", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsertValueEntryTab_FN(var Rec: Record "Value Entry"; RunTrigger: Boolean)
     var

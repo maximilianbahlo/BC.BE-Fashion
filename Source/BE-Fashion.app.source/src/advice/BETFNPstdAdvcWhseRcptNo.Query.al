@@ -7,6 +7,7 @@ query 5407560 "BET FN Pstd Advc Whse Rcpt No"
     // Verwendung Avise
 
     Caption = 'PostedAdv. Per PostedWhsRecNo';
+    Access = Public;
 
     elements
     {

@@ -4,7 +4,7 @@
 /// </summary>
 query 5407556 "BET FN Item Invt Stk Pr Grp"
 {
-
+    Access = Public;
 
     elements
     {

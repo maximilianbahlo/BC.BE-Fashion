@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 7307 "Whse.-Activity-Register".
+/// Codeunit contains event subscribers for codeunit 7307 "BET FN Whse.-Activity-Register".
 /// Modules: [cronus-object-functions] [pmde]
 /// </summary>
 codeunit 5407754 "BET FN C7307WhseActivityRegEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", OnBeforeWhseJnlRegisterLine, '', false, false)]
     local procedure OnBeforeWhseJnlRegisterLine_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
     var

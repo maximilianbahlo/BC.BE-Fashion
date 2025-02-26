@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232559 "BET FN Warranty Ledg Ent Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetVendorItemNoToUppercase.

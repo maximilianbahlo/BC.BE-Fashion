@@ -4,6 +4,8 @@
 /// </summary>
 enum 5079251 "BET FN Param Sales Ord An SK"
 {
+    Access = Public;
+
     /// <summary>
     /// Sort Key Value Item Number.
     /// </summary>

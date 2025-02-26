@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232547 "BET FN Shipping Agent Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckIfDeletionIsAllowed.

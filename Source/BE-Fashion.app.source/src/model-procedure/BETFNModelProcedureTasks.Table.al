@@ -10,6 +10,7 @@ table 5138677 "BET FN Model Procedure Tasks"
     DrillDownPageId = "BET FN Model Procedure Tasks";
     LookupPageId = "BET FN Model Procedure Tasks";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

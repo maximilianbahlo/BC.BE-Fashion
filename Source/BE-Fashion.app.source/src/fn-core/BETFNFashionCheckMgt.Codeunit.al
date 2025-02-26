@@ -6,6 +6,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 {
 
     TableNo = "Item Journal Line";
+    Access = Public;
 
     trigger OnRun()
     var

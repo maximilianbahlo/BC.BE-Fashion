@@ -6,6 +6,7 @@
 enum 5594080 "BET FN Inventory Val Ref Type"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// Division.

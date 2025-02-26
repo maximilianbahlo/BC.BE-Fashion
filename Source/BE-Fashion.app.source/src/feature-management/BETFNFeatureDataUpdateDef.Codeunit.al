@@ -1,5 +1,7 @@
 codeunit 5079361 "BET FN Feature Data Update Def" implements "BET FN Feature Data Update"
 {
+    Access = Public;
+
     procedure IsDataUpdateRequired(): Boolean;
     begin
 

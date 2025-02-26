@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5079278 "BET FN Report Substitution Mgt"
 {
+    Access = Public;
 
     /// <summary>
     /// Replace a cronus report with a fashion report.

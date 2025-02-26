@@ -8,6 +8,7 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
 {
 #pragma warning restore AL0432
     Extensible = true;
+    Access = Public;
     DefaultImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Database Storage";
     UnknownValueImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Unknown Storage";
 

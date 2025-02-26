@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138717 "BET FN Bin Content Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// ShowBinContentsForZone_FN.

@@ -7,6 +7,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
 
     Caption = 'Temp. Phys. Inventory Deviances';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138663 "BET FN Chart Mgt Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// ChartDescription_FN.

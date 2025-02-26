@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407631 "BET FN T3PaymentTermsEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Payment Terms", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record "Payment Terms"; RunTrigger: Boolean)
     var

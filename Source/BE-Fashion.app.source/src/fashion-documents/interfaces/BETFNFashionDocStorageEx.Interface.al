@@ -5,6 +5,8 @@
 /// </summary>
 interface "BET FN Fashion Doc Storage Ex"
 {
+    Access = Public;
+
     /// <summary>
     /// Fetches a media file from a remote destination.
     /// </summary>

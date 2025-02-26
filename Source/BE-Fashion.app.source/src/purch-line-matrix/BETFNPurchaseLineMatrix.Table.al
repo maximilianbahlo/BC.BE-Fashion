@@ -9,6 +9,7 @@ table 5079330 "BET FN Purchase Line Matrix"
     DrillDownPageId = "BET FN Purchase Line Matrix";
     LookupPageId = "BET FN Purchase Line Matrix";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

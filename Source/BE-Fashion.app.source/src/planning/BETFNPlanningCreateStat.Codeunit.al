@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079352 "BET FN Planning Create Stat."
 {
+    Access = Public;
+
     trigger OnRun()
     begin
         CreateStatistics(false);

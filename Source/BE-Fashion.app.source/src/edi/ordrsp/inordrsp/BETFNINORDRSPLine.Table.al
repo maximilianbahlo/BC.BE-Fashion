@@ -6,6 +6,7 @@ table 5079470 "BET FN IN ORDRSP Line"
 {
     Caption = 'IN ORDRSP Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

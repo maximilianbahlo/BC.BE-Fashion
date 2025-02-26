@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// DisableCreateOutboxSalesInvTrans.

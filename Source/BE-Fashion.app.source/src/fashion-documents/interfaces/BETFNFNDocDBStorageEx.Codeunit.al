@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc Storage Ex"
 {
+    Access = Public;
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
         TenantMedia: Record "Tenant Media";

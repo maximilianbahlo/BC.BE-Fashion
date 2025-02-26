@@ -9,6 +9,7 @@ table 5407840 "BET FN External Link"
     LookupPageId = "BET FN External Links";
     DrillDownPageId = "BET FN External Links";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -6,6 +6,8 @@
 /// </summary>
 codeunit 5079360 "BET FN Del Old Docs With No Ln"
 {
+    Access = Public;
+
     trigger OnRun()
     var
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";

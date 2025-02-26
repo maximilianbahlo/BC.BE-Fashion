@@ -4,6 +4,7 @@
 enum 5079265 "BET FN Feature Status"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Disabled)
     {

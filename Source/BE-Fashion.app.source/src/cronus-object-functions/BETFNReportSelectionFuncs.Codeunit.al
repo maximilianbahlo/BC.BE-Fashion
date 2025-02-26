@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079317 "BET FN Report Selection Funcs"
 {
+    Access = Public;
+
     /// <summary>
     /// SetUsageFilterForSalesExt.
     /// </summary>

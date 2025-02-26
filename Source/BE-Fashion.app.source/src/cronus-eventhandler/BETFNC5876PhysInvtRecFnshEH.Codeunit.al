@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5876 "Phys. Invt. Rec.-Finish".
+/// Codeunit contains event subscribers for codeunit 5876 "BET FN Phys. Invt. Rec.-Finish".
 /// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnAfterOnRun, '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var

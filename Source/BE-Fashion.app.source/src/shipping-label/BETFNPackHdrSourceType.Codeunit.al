@@ -1,5 +1,6 @@
 codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type Handler"
 {
+    Access = Public;
 
 #pragma warning disable AA0150
     procedure CheckReturnLabelCreationBySourceType(var RecordVariant: Variant; var CreateReturnLabel: Boolean)

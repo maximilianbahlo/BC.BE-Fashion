@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138715 "BET FN Sales Price Calc Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetSalesPrice_FN.

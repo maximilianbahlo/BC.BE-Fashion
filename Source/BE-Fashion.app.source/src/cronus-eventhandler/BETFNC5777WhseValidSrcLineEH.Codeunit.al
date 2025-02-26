@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232636 "BET FN C5777WhseValidSrcLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Validate Source Line", OnBeforeVerifyFieldNotChanged, '', false, false)]
     local procedure OnBeforeVerifyFieldNotChanged_FN(NewRecRef: RecordRef; OldRecRef: RecordRef; FieldNumber: Integer; var IsHandled: Boolean)
     var

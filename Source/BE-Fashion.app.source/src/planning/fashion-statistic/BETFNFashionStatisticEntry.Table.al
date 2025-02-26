@@ -10,6 +10,7 @@ table 5138632 "BET FN Fashion Statistic Entry"
     DrillDownPageId = "BET FN Fashion Statistic Entrs";
     LookupPageId = "BET FN Fashion Statistic Entrs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

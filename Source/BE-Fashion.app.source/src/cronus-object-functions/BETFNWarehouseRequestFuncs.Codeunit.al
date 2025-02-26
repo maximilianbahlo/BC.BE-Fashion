@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079414 "BET FN Warehouse Request Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// InsertCurrencyCodeFromPurchHeader.

@@ -8,6 +8,7 @@ table 5079374 "BET FN NOS Proposal Header"
     DrillDownPageId = "BET FN NOS Proposal List";
     LookupPageId = "BET FN NOS Proposal List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

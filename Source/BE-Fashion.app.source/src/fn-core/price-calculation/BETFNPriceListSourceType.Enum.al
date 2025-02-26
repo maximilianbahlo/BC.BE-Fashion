@@ -5,9 +5,8 @@
 /// </summary>
 enum 5079206 "BET FN Price List Source Type"
 {
-    // SKe 24.08.2021 - #15228 added calculation.
-
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

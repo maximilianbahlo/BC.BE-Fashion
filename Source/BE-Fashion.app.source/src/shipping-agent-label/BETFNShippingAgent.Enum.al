@@ -6,6 +6,7 @@
 enum 5079207 "BET FN Shipping Agent"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

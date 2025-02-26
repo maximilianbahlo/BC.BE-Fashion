@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407590 "BET FN Colour Functions FN"
 {
-
+    Access = Public;
 
     /// <summary>
     /// RgbFromNavColorValue.

@@ -8,6 +8,7 @@ table 5079372 "BET FN Feature Key"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Feature Management";
     DrillDownPageId = "BET FN Feature Management";
+    Access = Public;
 
     fields
     {

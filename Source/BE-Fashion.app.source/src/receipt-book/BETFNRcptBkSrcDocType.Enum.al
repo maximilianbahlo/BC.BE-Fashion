@@ -1,6 +1,7 @@
 enum 5079203 "BET FN Rcpt Bk. Src. Doc. Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; None)
     {

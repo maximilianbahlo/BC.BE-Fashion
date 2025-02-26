@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407731 "BET FN Component Providing Mgt"
 {
+    Access = Public;
 
     var
         TEMPPurchaseComponentLine_GTT: Record "BET FN Purchase Component Line" temporary;

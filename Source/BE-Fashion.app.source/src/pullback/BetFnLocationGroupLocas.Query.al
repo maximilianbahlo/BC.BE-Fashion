@@ -3,6 +3,8 @@
 /// </summary>
 query 5594100 "BET FN Location Group Locas"
 {
+    Access = Public;
+
     elements
     {
         dataitem(Location; Location)

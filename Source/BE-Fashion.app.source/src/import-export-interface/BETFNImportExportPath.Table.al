@@ -10,6 +10,7 @@ table 5407539 "BET FN Import Export Path"
     DrillDownPageId = "BET FN Import Export Paths";
     LookupPageId = "BET FN Import Export Paths";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

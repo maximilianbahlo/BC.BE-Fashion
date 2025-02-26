@@ -9,6 +9,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     DrillDownPageId = "BET FN Pickg Prpsl Item Presel";
     LookupPageId = "BET FN Pickg Prpsl Item Presel";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

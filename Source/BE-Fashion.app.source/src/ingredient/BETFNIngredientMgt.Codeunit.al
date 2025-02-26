@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079357 "BET FN Ingredient Mgt"
 {
+    Access = Public;
     /// <summary>
     /// Check if assigning of fibres is coreect.
     /// </summary>

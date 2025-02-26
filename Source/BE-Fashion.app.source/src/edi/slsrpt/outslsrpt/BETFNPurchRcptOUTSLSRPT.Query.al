@@ -4,6 +4,7 @@
 /// </summary>
 query 5407709 "BET FN Purch Rcpt OUT SLSRPT"
 {
+    Access = Public;
 
     elements
     {

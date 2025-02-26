@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079327 "BET FN Replenishment Mgt"
 {
+    Access = Public;
+
     trigger OnRun()
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", OnAfterCheckItemJnlLine, '', false, false)]
     local procedure OnAfterCheckItemJnlLine_FN(var ItemJnlLine: Record "Item Journal Line")
     var

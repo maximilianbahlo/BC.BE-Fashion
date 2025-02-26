@@ -6,6 +6,8 @@ table 5407610 "BET FN Param Brf Info By Mth"
 {
     Caption = 'Parameter Brief Info by Months';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

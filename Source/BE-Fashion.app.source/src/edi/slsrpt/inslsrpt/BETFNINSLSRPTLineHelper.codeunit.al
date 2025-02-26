@@ -5,6 +5,9 @@ codeunit 5079318 "BET FN INSLSRPT Line Helper"
     /// </summary>
     /// <param name="BETFNINSLSRPTLine"></param>
     /// <param name="ErrorText"></param>
+
+    Access = Public;
+
     procedure WriteError(var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; ErrorText: Text)
     var
         BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";

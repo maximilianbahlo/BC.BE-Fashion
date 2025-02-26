@@ -8,6 +8,7 @@ table 5138701 "BET FN Accessory"
     DrillDownPageId = "BET FN Accessory";
     LookupPageId = "BET FN Accessory";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -2,6 +2,7 @@ enum 5581062 "BET FN Package P. M. Line Type"
 {
     Caption = 'Package Preacquisition Matrix Line Type';
     Extensible = true;
+    Access = Public;
 
     value(0; Empty)
     {

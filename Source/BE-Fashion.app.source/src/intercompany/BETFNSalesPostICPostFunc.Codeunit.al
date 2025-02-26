@@ -7,6 +7,8 @@
 /// </summary>
 codeunit 5079225 "BET FN Sales Post IC Post Func"
 {
+    Access = Public;
+
     /// <summary>
     /// Prüfung auf "IC Source No."/Verarbeitung der IC Inbox.
     /// </summary>

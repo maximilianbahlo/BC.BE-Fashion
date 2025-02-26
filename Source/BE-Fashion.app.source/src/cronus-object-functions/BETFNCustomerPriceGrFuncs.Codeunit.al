@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232544 "BET FN Customer Price Gr Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckIfDeletionIsAllowed.

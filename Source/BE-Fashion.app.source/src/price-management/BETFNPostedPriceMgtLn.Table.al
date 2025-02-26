@@ -9,6 +9,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
 
     Caption = 'Posted Price Management Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

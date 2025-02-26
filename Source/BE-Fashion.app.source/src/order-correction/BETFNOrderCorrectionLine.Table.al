@@ -6,6 +6,7 @@ table 5079262 "BET FN Order Correction Line"
 {
     Caption = 'Order Correction Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

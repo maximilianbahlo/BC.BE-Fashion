@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// // Fill FN fields on warehouse journal line

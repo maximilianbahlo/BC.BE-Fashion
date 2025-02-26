@@ -9,6 +9,7 @@ table 5079346 "BET FN Stock Depr Age Group"
     DrillDownPageId = "BET FN Stocktaking Age Group";
     LookupPageId = "BET FN Stocktaking Age Group";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

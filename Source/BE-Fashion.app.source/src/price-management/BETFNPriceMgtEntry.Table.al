@@ -9,6 +9,7 @@ table 5079276 "BET FN Price Mgt Entry"
     DrillDownPageId = "BET FN Price Mgt Entries";
     LookupPageId = "BET FN Price Mgt Entries";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

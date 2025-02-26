@@ -5,6 +5,7 @@
 enum 5079201 "BET FN Print Matrix Cntr Typ"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; " ") { Caption = ' '; }

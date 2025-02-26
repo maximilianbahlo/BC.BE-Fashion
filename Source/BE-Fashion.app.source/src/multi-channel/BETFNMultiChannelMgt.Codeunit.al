@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079343 "BET FN Multi-Channel Mgt."
 {
+    Access = Public;
+
     /// <summary>
     /// Triggers the creation of a Warehouse Shipment for a Sales Header, if the conditions for it are met.
     /// </summary>

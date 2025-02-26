@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5407578 "BET FN Feature Mgt Facade"
 {
+    Access = Public;
+
     var
         BETFNFeatureMgtImpl: Codeunit "BET FN Feature Mgt Impl.";
 

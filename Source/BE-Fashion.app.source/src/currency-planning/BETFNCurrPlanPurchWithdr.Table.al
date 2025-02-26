@@ -6,6 +6,8 @@ table 5079383 "BET FN Curr Plan Purch Withdr"
 {
     Caption = 'Currency Purchase Withdrawals';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Bank Account"; Code[20])

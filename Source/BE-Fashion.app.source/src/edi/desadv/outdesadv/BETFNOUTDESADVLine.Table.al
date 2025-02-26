@@ -7,6 +7,7 @@ table 5079486 "BET FN OUT DESADV Line"
 
     Caption = 'OUT DESADV Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

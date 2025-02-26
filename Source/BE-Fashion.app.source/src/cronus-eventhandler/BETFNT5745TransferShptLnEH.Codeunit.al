@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407834 "BET FN T5745TransferShptLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Transfer Shipment Line", OnAfterCopyFromTransferLine, '', false, false)]
     local procedure OnAfterCopyFromTransferLine_FN(var TransferShipmentLine: Record "Transfer Shipment Line"; TransferLine: Record "Transfer Line")
     var

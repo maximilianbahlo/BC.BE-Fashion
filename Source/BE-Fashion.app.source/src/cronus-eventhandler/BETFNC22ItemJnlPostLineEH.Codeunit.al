@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforePostItemJnlLine, '', false, false)]
     local procedure OnBeforePostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line")
     var

@@ -11,6 +11,7 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
     DrillDownPageId = "BET FN NOS Sales Ent To Rplnsh";
     LookupPageId = "BET FN NOS Sales Ent To Rplnsh";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -5,6 +5,7 @@
 codeunit 5138680 "BET FN Sales Posting Print FN"
 {
     TableNo = "Sales Header";
+    Access = Public;
 
     var
         SendReportAsEmailGlobal: Boolean;

@@ -3,6 +3,8 @@
 /// </summary>
 enum 5079248 "BET FN Rslts Chief ExectI LT"
 {
+    Access = Public;
+
     /// <summary>
     /// Line Type Value Sales.
     /// </summary>

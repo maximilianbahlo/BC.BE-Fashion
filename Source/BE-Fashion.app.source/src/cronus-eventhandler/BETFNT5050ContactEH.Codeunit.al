@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407801 "BET FN T5050ContactEH"
 {
+    Access = Public;
+
     [Obsolete('Replaced by OnAfterCreateCustomer. Event is obsolete in Cronus.', '20.4')]
     [EventSubscriber(ObjectType::Table, Database::Contact, OnCreateCustomerOnBeforeUpdateQuotes, '', true, true)]
     local procedure OnCreateCustomerOnBeforeUpdateQuotes_FN(var Customer: Record Customer; Contact: Record Contact)

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407626 "BET FN C99000792CrtProdOrdFSEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Prod. Order from Sale", OnCreateProdOrderOnAfterProdOrderInsert, '', false, false)]
     local procedure OnAfterInitProdOrder_FN(var ProductionOrder: Record "Production Order")
     var

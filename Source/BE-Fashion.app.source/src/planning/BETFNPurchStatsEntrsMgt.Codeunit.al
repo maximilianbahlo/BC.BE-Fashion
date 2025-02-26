@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5138640 "BET FN Purch Stats Entrs Mgt"
 {
+    Access = Public;
 
     trigger OnRun()
     begin

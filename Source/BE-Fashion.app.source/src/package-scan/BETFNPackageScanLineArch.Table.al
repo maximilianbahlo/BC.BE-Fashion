@@ -6,6 +6,7 @@ table 5079300 "BET FN Package Scan Line Arch"
 {
     Caption = 'Package Scan Line Arch';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

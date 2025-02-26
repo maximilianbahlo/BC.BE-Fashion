@@ -2,6 +2,7 @@ table 5581077 "BET FN Whse. Receipt P. Line"
 {
     Caption = 'Warehouse Receipt Package Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5079203 "BET FN Create Variants"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Create Variants View";
     DrillDownPageId = "BET FN Create Variants View";
+    Access = Public;
 
     fields
     {

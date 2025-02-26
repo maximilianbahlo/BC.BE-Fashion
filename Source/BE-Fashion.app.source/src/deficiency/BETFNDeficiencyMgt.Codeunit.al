@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5594090 "BET FN Deficiency Mgt"
 {
-
+    Access = Public;
 
     procedure GetTemplate(DeficiencyTemplNo: Code[20]; var BETFNDeficiencyHeader: Record "BET FN Deficiency Header")
     var

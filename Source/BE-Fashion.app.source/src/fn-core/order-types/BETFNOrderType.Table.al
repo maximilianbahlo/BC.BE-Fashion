@@ -8,6 +8,7 @@ table 5079204 "BET FN Order Type"
     DrillDownPageId = "BET FN Order Types";
     LookupPageId = "BET FN Order Types";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

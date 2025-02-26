@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138714 "BET FN Crt Prod Ord Frm Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillTimeStampsOnProductionOrder.

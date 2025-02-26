@@ -2,6 +2,7 @@ table 5079288 "BET FN Item Request Setup"
 {
     Caption = 'Item Request Setup';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

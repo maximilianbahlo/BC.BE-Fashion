@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 {
+    Access = Public;
 
     /// <summary>
     /// SetVendorItemNoToUppercase.

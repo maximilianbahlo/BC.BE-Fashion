@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
 {
+    Access = Public;
+
     procedure CreateFreightChargeLine_FN(var PurchaseHeader: Record "Purchase Header"; ItemChargeAmount: Decimal; ChargeType: Option ,"&Zu gleichen Teilen","&Betrag")
     var
         PurchaseLine: Record "Purchase Line";

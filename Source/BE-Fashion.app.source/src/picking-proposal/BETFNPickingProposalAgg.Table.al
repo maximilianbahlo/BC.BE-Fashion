@@ -7,6 +7,7 @@ table 5232716 "BET FN Picking Proposal Agg"
 
     Caption = 'Picking Proposal Aggregation';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

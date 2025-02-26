@@ -7,6 +7,7 @@ table 5079284 "BET FN Item Request Line"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Rejected Items";
     DrillDownPageId = "BET FN Rejected Items";
+    Access = Public;
 
     fields
     {

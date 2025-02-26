@@ -8,6 +8,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
     Caption = 'Inventory Matrix Restacking';
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

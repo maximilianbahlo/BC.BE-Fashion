@@ -8,6 +8,7 @@ table 5407605 "BET FN In Season Item Trkg"
 
     Caption = 'In-Season Item Tracking';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

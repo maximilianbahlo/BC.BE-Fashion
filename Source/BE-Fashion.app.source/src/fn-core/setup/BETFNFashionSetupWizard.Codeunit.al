@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
+    Access = Public;
+
     var
         BETFNWizardNotif: Notification;
         SetupTxt: Label 'Set up BE-terna Fashion';

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407886 "BET FN C333ReqWkshMakeOrderEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", OnAfterInitPurchOrderLine, '', false, false)]
     local procedure OnAfterInitPurchOrderLine_FN(var PurchaseLine: Record "Purchase Line"; RequisitionLine: Record "Requisition Line")
     var

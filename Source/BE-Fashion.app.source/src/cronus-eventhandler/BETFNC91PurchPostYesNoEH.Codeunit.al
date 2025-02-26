@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407794 "BET FN C91PurchPostYesNoEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", OnBeforeConfirmPost, '', false, false)]
     local procedure OnBeforeConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var

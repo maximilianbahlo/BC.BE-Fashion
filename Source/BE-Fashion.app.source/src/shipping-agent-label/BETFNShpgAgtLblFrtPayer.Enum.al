@@ -6,6 +6,7 @@
 enum 5079210 "BET FN Shpg Agt Lbl Frt Payer"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

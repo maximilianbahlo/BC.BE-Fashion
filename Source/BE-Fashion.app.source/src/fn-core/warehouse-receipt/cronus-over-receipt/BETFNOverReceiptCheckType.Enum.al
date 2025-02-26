@@ -1,6 +1,7 @@
 enum 5079278 "BET FN Over-Receipt Check Type" implements "BET FN Over Receipt Check"
 {
     Extensible = true;
+    Access = Public;
     DefaultImplementation = "BET FN Over Receipt Check" = "BET FN Over-Rec. Default Impl";
     UnknownValueImplementation = "BET FN Over Receipt Check" = "BET FN Over-Rec. Default Impl";
 

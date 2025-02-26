@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232577 "BET FN SK Unit Functions"
 {
+    Access = Public;
 
     /// <summary>
     /// SetVendorItemNoToUppercase.

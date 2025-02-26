@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079346 "BET FN Feature Mgt Impl."
 {
+    Access = Public;
     InherentEntitlements = X;
     InherentPermissions = X;
     Permissions = tabledata "Active Session" = r,

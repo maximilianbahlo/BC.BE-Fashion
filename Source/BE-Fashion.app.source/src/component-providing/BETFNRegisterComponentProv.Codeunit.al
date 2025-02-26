@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407732 "BET FN Register Component Prov"
 {
-
+    Access = Public;
     TableNo = "BET FN Component Providing Hdr";
 
     trigger OnRun()

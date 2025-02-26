@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138686 "BET FN Req Wksh Make Ord Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillFNFieldsInInitPurchOrderLine.

@@ -9,6 +9,7 @@ table 5079485 "BET FN OUT DESADV Header"
     DrillDownPageId = "BET FN OUT DESADV List";
     LookupPageId = "BET FN OUT DESADV List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

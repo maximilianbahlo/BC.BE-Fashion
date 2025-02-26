@@ -4,6 +4,7 @@
 enum 5079205 "BET FN Item Creation Pr Lt Typ"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; "Default Price List")
     {

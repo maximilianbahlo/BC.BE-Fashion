@@ -9,6 +9,7 @@ table 5138721 "BET FN Price Level"
     DrillDownPageId = "BET FN Price Level";
     LookupPageId = "BET FN Price Level";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

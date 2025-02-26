@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407823 "BET FN T337ReservationEntryEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Reservation Entry", OnAfterInsertEvent, '', false, false)]
     local procedure OnAfterInsertReservationEntry(var Rec: Record "Reservation Entry"; RunTrigger: Boolean)
     var

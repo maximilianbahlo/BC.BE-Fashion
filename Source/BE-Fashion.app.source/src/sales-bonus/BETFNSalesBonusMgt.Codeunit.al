@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079228 "BET FN Sales Bonus Mgt"
 {
+    Access = Public;
 
     procedure GetSalesBonus_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     var

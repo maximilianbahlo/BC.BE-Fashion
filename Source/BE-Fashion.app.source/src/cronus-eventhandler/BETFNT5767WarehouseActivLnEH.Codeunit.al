@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232646 "BET FN T5767WarehouseActivLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Activity Line"; RunTrigger: Boolean)
     var

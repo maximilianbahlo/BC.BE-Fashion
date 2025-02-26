@@ -4,6 +4,7 @@
 /// </summary>
 query 5407670 "BET FN GetWhseActivLnForStats"
 {
+    Access = Public;
 
     elements
     {

@@ -4,11 +4,12 @@
 /// </summary>
 codeunit 5079217 "BET FN Advice Import Info Mgt"
 {
+    Access = Public;
+
     trigger OnRun()
     begin
         ShowAdviceInfo(true);
     end;
-
 
     /// <summary>
     /// CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn.

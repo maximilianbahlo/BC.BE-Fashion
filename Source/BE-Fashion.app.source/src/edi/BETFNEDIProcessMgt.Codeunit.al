@@ -6,7 +6,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
 {
     // Erstellung einer möglichst generischen CU zur Verarbeitung aller EDI Nachrichtentypen
     //                       Archivierung nach erfolgreichem SLSRPT/INVRPT (#779)
-
+    Access = Public;
 
     trigger OnRun()
     var

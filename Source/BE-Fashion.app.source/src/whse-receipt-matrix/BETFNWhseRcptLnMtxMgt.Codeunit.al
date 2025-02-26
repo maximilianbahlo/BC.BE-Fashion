@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 {
-
+    Access = Public;
 
     var
         AcceptSurplusInReceiptQst: Label 'There are surpluses in receipt. Accept them?';

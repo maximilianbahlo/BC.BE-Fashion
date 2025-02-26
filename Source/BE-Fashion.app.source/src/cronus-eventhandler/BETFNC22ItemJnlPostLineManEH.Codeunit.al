@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079334 "BET FN C22ItemJnlPostLineManEH"
 {
+    Access = Public;
+
     EventSubscriberInstance = Manual;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterInsertItemLedgEntry, '', false, false)]

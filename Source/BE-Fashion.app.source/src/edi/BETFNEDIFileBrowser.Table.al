@@ -6,6 +6,7 @@ table 5079442 "BET FN EDI File Browser"
 {
     Caption = 'EDI File Browser';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

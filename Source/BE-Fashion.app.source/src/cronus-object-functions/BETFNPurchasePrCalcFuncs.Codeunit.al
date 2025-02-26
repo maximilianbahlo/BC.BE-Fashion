@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
 {
-
+    Access = Public;
 
     var
         PurchHeader_GT: Record "Purchase Header";

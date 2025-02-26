@@ -7,6 +7,8 @@ table 5407649 "BET FN Parameter Order Analy"
 
     Caption = 'Param. Order Analysis';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

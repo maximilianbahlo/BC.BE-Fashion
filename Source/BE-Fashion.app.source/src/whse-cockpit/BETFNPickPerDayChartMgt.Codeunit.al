@@ -1,6 +1,6 @@
 codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 {
-
+    Access = Public;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";

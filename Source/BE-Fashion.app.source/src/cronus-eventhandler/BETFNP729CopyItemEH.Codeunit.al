@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079224 "BET FN P729CopyItemEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Page, Page::"Copy Item", OnAfterInitCopyItemBuffer, '', false, false)]
     local procedure OnAfterInitCopyItemBuffer_FN(var CopyItemBuffer: Record "Copy Item Buffer")
     var

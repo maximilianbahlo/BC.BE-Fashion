@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407847 "BET FN T121PurchRcptLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnAfterInsertInvLineFromRcptLine, '', false, false)]
     local procedure OnAfterInsertInvLineFromRcptLine_FN(var PurchLine: Record "Purchase Line")
     var

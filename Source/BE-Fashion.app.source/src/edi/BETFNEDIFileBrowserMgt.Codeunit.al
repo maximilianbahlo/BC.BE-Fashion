@@ -1,5 +1,7 @@
 codeunit 5079285 "BET FN EDI File Browser Mgt"
 {
+    Access = Public;
+
     var
         HideDialog: Boolean;
 

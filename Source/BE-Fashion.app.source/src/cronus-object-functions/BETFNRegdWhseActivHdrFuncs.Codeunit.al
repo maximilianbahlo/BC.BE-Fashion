@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079441 "BET FN Regd WhseActivHdr Funcs"
 {
+    Access = Public;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

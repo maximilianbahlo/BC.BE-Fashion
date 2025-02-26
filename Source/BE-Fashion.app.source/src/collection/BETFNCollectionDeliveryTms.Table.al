@@ -8,6 +8,7 @@ table 5138711 "BET FN Collection Delivery Tms"
     DrillDownPageId = "BET FN Collection Delivery Tms";
     LookupPageId = "BET FN Collection Delivery Tms";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

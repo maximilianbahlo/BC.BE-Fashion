@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
 {
+    Access = Public;
 
     /// <summary>
     /// Run Codeunit "TransferOrder-Post Shipment" without commits

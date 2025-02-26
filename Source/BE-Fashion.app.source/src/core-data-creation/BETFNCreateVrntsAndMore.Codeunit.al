@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5079305 "BET FN Create Vrnts And More"
 {
-    // //NL130408 Fehler bei Darstellung
-    // 
-
+    Access = Public;
     TableNo = "Item Journal Line";
 
     trigger OnRun()

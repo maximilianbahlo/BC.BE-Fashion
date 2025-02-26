@@ -8,6 +8,7 @@ table 5594094 "BET FN Deficiency Task"
     DrillDownPageId = "BET FN Deficiency Task";
     LookupPageId = "BET FN Deficiency Task";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

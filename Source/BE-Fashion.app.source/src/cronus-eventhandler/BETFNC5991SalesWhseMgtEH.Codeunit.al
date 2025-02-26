@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5991 "Sales Warehouse Mgt.".
+/// Codeunit contains event subscribers for codeunit 5991 "BET FN Sales Warehouse Mgt.".
 /// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnAfterInitNewWhseShptLine, '', false, false)]
     local procedure OnAfterInitNewWhseShptLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; AssembleToOrder: Boolean; WhseShptLineQty: Decimal; WhseShptLineQtyBase: Decimal; var IsHandled: Boolean; var Return: Boolean)
     var

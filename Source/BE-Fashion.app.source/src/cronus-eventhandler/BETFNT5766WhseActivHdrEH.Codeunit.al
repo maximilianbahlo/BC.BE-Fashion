@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5407789 "BET FN T5766WhseActivHdrEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", OnAfterDeleteWhseActivHeader, '', false, false)]
     local procedure OnAfterDeleteWhseActivHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header")
     var

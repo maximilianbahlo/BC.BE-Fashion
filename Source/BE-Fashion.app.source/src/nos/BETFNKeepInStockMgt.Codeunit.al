@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079229 "BET FN Keep In Stock Mgt"
 {
+    Access = Public;
 
     /// <summary>
     /// Delete keep in stock quantities for item variant.

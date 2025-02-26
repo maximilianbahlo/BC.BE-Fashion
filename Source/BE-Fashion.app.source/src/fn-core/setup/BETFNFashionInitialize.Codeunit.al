@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079200 "BET FN Fashion Initialize"
 {
-
+    Access = Public;
 
     trigger OnRun()
     begin

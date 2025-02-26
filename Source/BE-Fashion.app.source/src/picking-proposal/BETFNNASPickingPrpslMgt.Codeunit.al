@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 {
-
+    Access = Public;
 
     trigger OnRun()
     begin

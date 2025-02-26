@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079303 "BET FN Del Rec Item Requests"
 {
+    Access = Public;
+
     trigger OnRun()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";

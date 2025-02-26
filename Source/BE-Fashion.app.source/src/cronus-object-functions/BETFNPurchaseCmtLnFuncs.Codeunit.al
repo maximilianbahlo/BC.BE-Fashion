@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138706 "BET FN Purchase Cmt Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// ShowPurchComment_FN.

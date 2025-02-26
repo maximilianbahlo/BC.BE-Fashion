@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 {
+    Access = Public;
+
     var
         TempBETFNAdvancedInventoryInfoGlobal: Record "BET FN Advanced Inventory Info" temporary;
         TempBETFNAdvancedInventoryInfoGlobal2: Record "BET FN Advanced Inventory Info" temporary;

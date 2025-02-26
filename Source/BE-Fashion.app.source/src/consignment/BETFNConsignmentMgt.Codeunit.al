@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407705 "BET FN Consignment Mgt"
 {
-    // !!!!! KOMPLETE CODEUNIT IST [consignment] !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    Access = Public;
 
     Permissions = tabledata "Item Ledger Entry" = rm,
                   tabledata "Sales Shipment Header" = rm,

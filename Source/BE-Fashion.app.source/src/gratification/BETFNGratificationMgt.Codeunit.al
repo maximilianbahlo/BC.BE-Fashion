@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079246 "BET FN Gratification Mgt"
 {
-
+    Access = Public;
 
     procedure ReleaseGratificationDoc(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var

@@ -6,6 +6,7 @@ table 5079299 "BET FN Package Scan Line"
 {
     Caption = 'Package Scan Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

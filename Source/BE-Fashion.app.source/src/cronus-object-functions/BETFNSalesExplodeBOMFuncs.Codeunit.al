@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232576 "BET FN Sales Explode BOM Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
@@ -16,10 +16,10 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
         ItemVariantNotDefinedErr: Label 'BOM cannot be exploded because item variant is not defined on sales line.';
     begin
         FashionSetup_LT.Get();
-        
+
         if not FashionSetup_LT."Use FN Production Handling" then
             exit;
-            
+
         if FashionSetup_LT."Item Variant mandatory for BOM" then
             if SalesLine_PT."Variant Code" = '' then
                 Error(ItemVariantNotDefinedErr);
@@ -35,10 +35,10 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
         FashionSetup_LT.Get();
-        
+
         if not FashionSetup_LT."Use FN Production Handling" then
             exit;
-            
+
         if FashionSetup_LT."Item Variant mandatory for BOM" then
             BOMComponent_PT.SetRange("BET FN Parent Variant Code", SalesLine_PT."Variant Code");
     end;
@@ -53,7 +53,7 @@ codeunit 5232576 "BET FN Sales Explode BOM Funcs"
         ItemVariantNotDefinedErr: Label 'BOM cannot be exploded because item variant is not defined on BOM.';
     begin
         FashionSetup_LT.Get();
-        
+
         if not FashionSetup_LT."Use FN Production Handling" then
             exit;
 

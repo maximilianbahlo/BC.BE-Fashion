@@ -9,6 +9,7 @@ table 5232534 "BET FN IN REMADV Header Arch"
     DrillDownPageId = "BET FN IN REMADV Archive List";
     LookupPageId = "BET FN IN REMADV Archive List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

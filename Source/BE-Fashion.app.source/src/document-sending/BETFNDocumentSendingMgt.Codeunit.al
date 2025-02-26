@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5079279 "BET FN Document Sending Mgt"
 {
+    Access = Public;
     Permissions = tabledata "Sales Invoice Header" = rm,
                   tabledata "Sales Cr.Memo Header" = rm;
 

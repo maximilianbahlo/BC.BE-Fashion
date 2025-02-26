@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232558 "BET FN Ship To Address Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckIfDeletionIsAllowed.

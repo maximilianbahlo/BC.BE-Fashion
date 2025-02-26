@@ -7,6 +7,7 @@ table 5407704 "BET FN EDI Error Codes Setup"
 
     Caption = 'EDI Error Codes Setup';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
     Caption = 'Advice Information Buffer';
     TableType = Temporary;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

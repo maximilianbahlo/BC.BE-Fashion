@@ -6,6 +6,7 @@
 enum 5079212 "BET FN Shpg Agt Lbl XML Ln Typ"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

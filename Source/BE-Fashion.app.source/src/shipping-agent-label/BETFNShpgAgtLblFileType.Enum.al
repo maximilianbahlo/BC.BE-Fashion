@@ -6,6 +6,7 @@
 enum 5079211 "BET FN Shpg Agt Lbl File Type"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

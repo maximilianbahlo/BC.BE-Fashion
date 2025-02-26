@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079400 "BET FN Sales Header Functions"
 {
+    Access = Public;
+
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 

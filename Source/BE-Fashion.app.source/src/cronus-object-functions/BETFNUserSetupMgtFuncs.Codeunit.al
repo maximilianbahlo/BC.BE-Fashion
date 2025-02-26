@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138670 "BET FN User Setup Mgt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckUserLocationCentralWhseWholeSale_FN.

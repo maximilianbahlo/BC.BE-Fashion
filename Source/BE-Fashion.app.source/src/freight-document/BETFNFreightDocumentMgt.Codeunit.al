@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407716 "BET FN Freight Document Mgt"
 {
+    Access = Public;
+
     procedure GetSourceDocuments(FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";

@@ -9,6 +9,7 @@ table 5079223 "BET FN Item Oversizes"
     DrillDownPageId = "BET FN Item Oversizes";
     LookupPageId = "BET FN Item Oversizes";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

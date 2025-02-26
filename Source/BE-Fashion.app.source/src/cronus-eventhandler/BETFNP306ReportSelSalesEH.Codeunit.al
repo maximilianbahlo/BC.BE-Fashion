@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079315 "BET FN P306ReportSelSalesEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Page, Page::"Report Selection - Sales", OnSetUsageFilterOnAfterSetFiltersByReportUsage, '', false, false)]
     local procedure OnSetUsageFilterOnAfterSetFiltersByReportUsage(var Rec: Record "Report Selections"; ReportUsage2: Option)
     var

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232655 "BET FN Key Data Calculate Mgt"
 {
+    Access = Public;
+
     /// <summary>
     /// GetAverageUnitCostReturnOrders.
     /// </summary>

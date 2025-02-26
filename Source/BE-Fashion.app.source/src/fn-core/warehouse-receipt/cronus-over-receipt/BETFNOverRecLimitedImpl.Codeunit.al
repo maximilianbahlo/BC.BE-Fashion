@@ -1,5 +1,7 @@
 codeunit 5079432 "BET FN Over-Rec. Limited Impl" implements "BET FN Over Receipt Check"
 {
+    Access = Public;
+
     trigger OnRun()
     begin
     end;

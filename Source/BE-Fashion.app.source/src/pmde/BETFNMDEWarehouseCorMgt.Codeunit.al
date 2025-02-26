@@ -4,8 +4,7 @@
 /// </summary>
 codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 {
-
-
+    Access = Public;
 
     /// <summary>
     /// InitMDEWarehouseCorrection.

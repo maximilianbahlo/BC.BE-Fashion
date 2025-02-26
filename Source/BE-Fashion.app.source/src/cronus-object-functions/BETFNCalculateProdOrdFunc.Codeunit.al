@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138705 "BET FN Calculate Prod Ord Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetFiltersOnProdBOMLine.

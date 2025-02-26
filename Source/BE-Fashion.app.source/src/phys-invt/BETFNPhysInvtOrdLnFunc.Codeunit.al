@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 {
+    Access = Public;
+
     procedure GetVariant_FN(var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         ItemVariant_LT: Record "Item Variant";

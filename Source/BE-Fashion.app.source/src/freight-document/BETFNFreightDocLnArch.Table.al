@@ -8,6 +8,7 @@ table 5079494 "BET FN Freight Doc Ln Arch"
 
     Caption = 'Freight Document Line Archive';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

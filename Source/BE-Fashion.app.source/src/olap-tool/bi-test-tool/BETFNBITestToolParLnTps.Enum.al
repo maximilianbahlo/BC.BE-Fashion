@@ -1,8 +1,10 @@
 /// <summary>
-/// Defines Line Type for Field in Table 5407643 "BET FN BI Test Tool Parameter."
+/// Defines Line Type for Field in Table_5407643 "BET FN BI Test Tool Parameter."
 /// </summary>
 enum 5079253 "BET FN BI Test Tool Par Ln Tps"
 {
+    Access = Public;
+
     /// <summary>
     /// Value Sales for Line Type.
     /// </summary>

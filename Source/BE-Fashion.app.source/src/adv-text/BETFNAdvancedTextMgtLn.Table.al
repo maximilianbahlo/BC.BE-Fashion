@@ -7,6 +7,7 @@ table 5232601 "BET FN Advanced Text Mgt Ln"
 
     Caption = 'Text Management Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

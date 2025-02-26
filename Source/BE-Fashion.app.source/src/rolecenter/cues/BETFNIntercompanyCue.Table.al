@@ -6,6 +6,7 @@ table 5232607 "BET FN Intercompany Cue"
 {
     Caption = 'IC Cue';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

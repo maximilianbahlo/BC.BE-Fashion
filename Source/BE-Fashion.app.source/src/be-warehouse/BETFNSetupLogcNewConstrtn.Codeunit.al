@@ -4,64 +4,10 @@
 /// </summary>
 codeunit 5079213 "BET FN Setup Logc New Constrtn"
 {
-    // ACHTUNG: NUR Temporäre Verwendung für Testzwecke!!!!!
-    // 
-    // 
-
+    Access = Public;
 
     trigger OnRun()
     begin
-        //!!CreateDummyInventoryForZone('03','RS','4711',true);
-        //!!SetMinMaxValuesForBinContents('03','KM','',true,true,true);
-
-
-        /*
-        if not Confirm('Start Verarbeitung zur Initialisierung! Fortfahren?',false) then
-          exit;
-        
-        "00-ScanLogistiktSetupEinricht";
-        "10-LagerplatzartenErrichten";
-        "30-LagerorteErrichten";
-        "40-ZonenFürLagerortErrichten";
-        "50-StellplätzeErrichten";
-        */
-
-
-
-        //--------------------------------------------------------------------------------------------------
-
-
-        /*
-        "00-ScanLogistiktSetupEinricht";
-        "02-NrSerienAnlegen";
-        
-        //!!"03-FashionSetupEinrichtung";     //erst fr Go-Live notwendig
-        
-        
-        "04-BenutzerEinrichtung";
-        
-        "10-LagerplatzartenErrichten";
-        
-        //!!"20-LagerklassenErrichten";       //nicht verwenden
-        //!!"22-Einlagerungsvorschläge";      //nicht verwenden
-        
-        "30-LagerorteErrichten";
-        "31-LagerortKostenstellen";
-        "32-LagerKennzeichenNachbereitg";
-        "33-LagermitarbeiterEinrichten";
-        "40-ZonenFürLagerortErrichten";
-        
-        //!!"50-StellplätzeErrichten";        //erst fr Go-Live notwendig
-        
-        "51-StellplätzeErrichtenWAWEAU";         //Anlage der Stellplätze für WE Zone, WA Zone, Ausgleichszone
-        
-        "60-BehälterTypAnlegen";
-        "70-Stellplatzklassifikation";
-        "80-Wagenanlegen";
-        //"90-ZonenGruppenVerfügBestand";       //erst fr Go-Live notwendig
-        //"100-ZonenGruppeZuteilung";           //erst fr Go-Live notwendig
-        */
-
     end;
 
     /// <summary>
@@ -99,55 +45,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     /// 02-NrSerienAnlegen.
     /// </summary>
     procedure "02-NrSerienAnlegen"()
-    // var
-    //     FashionSetup_LT: Record "Fashion Setup";
-    //     NoSeries_LT: Record "No. Series";
     begin
-        /*
-        ScanlogisticSetup_LT.Get();
-        
-        //Behälter
-        Clear(NoSeries_LT);
-        CreateNoSeriesCode(NoSeries_LT,'Behälter','Behälter',true,false);
-        CreateNoSeriensLine(NoSeries_LT,'B000001');                                        //7 Stellen laut Basiskonzept
-        ScanlogisticSetup_LT."Loading Box Nos." := NoSeries_LT.Code;
-        
-        //Paletten
-        Clear(NoSeries_LT);
-        CreateNoSeriesCode(NoSeries_LT,'Palette','Palette',true,false);
-        CreateNoSeriensLine(NoSeries_LT,'P00001');                                        //6 Stellen laut Basiskonzept
-        ScanlogisticSetup_LT."Palette Nos." := NoSeries_LT.Code;
-        
-        //Kommissioniergruppen
-        FashionSetup_LT.Get();
-        Clear(NoSeries_LT);
-        CreateNoSeriesCode(NoSeries_LT,'KOM-GRP','Kommiss. Gruppe',true,false);
-        CreateNoSeriensLine(NoSeries_LT,'KG000001');
-        FashionSetup_LT."Picking Group Nos." := NoSeries_LT.Code;
-        
-        //Umkartons
-        CreateNoSeriesCode(NoSeries_LT,'UMKARTON','Umkartons',true,false);
-        CreateNoSeriensLine(NoSeries_LT,'UK00000001');
-        ScanlogisticSetup_LT."Covering Box Nos." := NoSeries_LT.Code;
-        
-        //Pakete (Kundenkartons)
-        CreateNoSeriesCode(NoSeries_LT,'KARTON','Karton Versand',true,false);
-        CreateNoSeriensLine(NoSeries_LT,'K00000001');
-        ScanlogisticSetup_LT."Packages Nos." := NoSeries_LT.Code;
-        
-        
-        //Multiorder Nr. Serie
-        CreateNoSeriesCode(NoSeries_LT,'MULTIORDER','Multi Order',true,false);
-        CreateNoSeriensLine(NoSeries_LT,'MO0000001');
-        ScanlogisticSetup_LT."Multiorder Nos" := NoSeries_LT.Code;
-        
-        
-        ScanlogisticSetup_LT.Modify();
-        FashionSetup_LT.Modify();
-        
-        Message('Nr. Serien angelegt.');
-        */
-
     end;
 
     /// <summary>

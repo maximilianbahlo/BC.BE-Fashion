@@ -10,6 +10,7 @@ table 5407590 "BET FN Quality Check Header"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Quality Checksum";
     DrillDownPageId = "BET FN Quality Checksum";
+    Access = Public;
 
     fields
     {

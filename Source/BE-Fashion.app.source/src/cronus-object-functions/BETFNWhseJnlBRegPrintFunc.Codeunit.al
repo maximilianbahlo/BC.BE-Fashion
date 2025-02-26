@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138693 "BET FN WhseJnlB Reg Print Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetCommit.

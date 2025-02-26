@@ -5,6 +5,7 @@
 enum 5079200 "BET FN Doc Com Line Doc Typ"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; Quote) { Caption = 'Quote'; }

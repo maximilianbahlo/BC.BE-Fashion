@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079335 "BET FN Consgt. Return Mgt"
 {
+    Access = Public;
     SingleInstance = true;
 
     var

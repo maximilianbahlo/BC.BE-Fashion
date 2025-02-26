@@ -2,6 +2,7 @@ table 5581066 "BET FN Package Pre. Setup"
 {
     Caption = 'Package Preacquisition Setup';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

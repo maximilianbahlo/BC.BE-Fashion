@@ -11,6 +11,7 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
     DrillDownPageId = "BET FN IN SLSRPT Archive List";
     LookupPageId = "BET FN IN SLSRPT Archive List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

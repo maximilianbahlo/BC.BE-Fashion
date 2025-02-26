@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232650 "BET FN Whse Good Data Mgt"
 {
-
+    Access = Public;
 
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232643 "BET FN T900AssemblyHeaderEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Assembly Header", OnAfterValidateEvent, Quantity, false, false)]
     local procedure OnAfterValidateQuantity(var Rec: Record "Assembly Header"; var xRec: Record "Assembly Header"; CurrFieldNo: Integer)
     var

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Fashion Prüfungen ausführen.

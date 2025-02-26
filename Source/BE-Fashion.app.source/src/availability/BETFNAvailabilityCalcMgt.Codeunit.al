@@ -4,16 +4,7 @@
 /// </summary>
 codeunit 5079201 "BET FN Availability Calc Mgt"
 {
-    // Fashion NAS,WHS
-    // 
-    //                      - Montageauftragskopf --> Zugänge erhöhen Verfügbarkeit (analog Avise)
-    //                      - Montageauftragszeilen --> Abgänge reduzieren Verfügbarkeit (analog Aufträgen)
-    //                      - Fertigungszeilen --> Zugänge erhöhen Verfügbarkeit (analog Avise)
-    //                      - Fertigungskomponenten --> Abgänge reduzieren Verfügbarkeit (analog Aufträgen)
-    // 
-    //                      - Transfer Line --> Transfer To Location --> Zugänge erhöhen Verfügbarkeit
-    //                      - Transfer Line --> Transfer From Location --> Abgänge reduzieren Verfügbarkeit
-
+    Access = Public;
 
     trigger OnRun()
     var

@@ -4,6 +4,8 @@
 /// </summary>
 query 5079206 "BET FN CurrPlanGetOutstPrchAmt"
 {
+    Access = Public;
+
     elements
     {
         dataitem(Purchase_Header; "Purchase Header")

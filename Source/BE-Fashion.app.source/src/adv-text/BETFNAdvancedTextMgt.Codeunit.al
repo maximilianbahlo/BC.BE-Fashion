@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232600 "BET FN Advanced Text Mgt"
 {
+    Access = Public;
 
     var
         OptionValueCaption_G: array[4] of Text;

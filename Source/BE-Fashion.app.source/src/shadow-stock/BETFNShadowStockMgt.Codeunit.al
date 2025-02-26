@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079384 "BET FN Shadow Stock Mgt."
 {
+    Access = Public;
+
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
 

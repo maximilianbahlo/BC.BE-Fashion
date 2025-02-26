@@ -9,6 +9,7 @@ table 5138699 "BET FN Model Status Mtx Items"
     DataCaptionFields = "No.", Description;
     Permissions =;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

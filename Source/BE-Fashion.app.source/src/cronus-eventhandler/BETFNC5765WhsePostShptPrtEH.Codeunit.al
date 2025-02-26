@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407863 "BET FN C5765WhsePostShptPrtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment + Print", OnBeforeCode, '', false, false)]
     local procedure OnBeforeCode(var WhseShptLine: Record "Warehouse Shipment Line"; var HideDialog: Boolean; var Invoice: Boolean; var IsPosted: Boolean)
     var

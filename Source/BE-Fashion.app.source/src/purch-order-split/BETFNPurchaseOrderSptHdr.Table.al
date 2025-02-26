@@ -9,6 +9,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Purchase Order Split Lt";
     DrillDownPageId = "BET FN Purchase Order Split Lt";
+    Access = Public;
 
     fields
     {

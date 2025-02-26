@@ -1,6 +1,6 @@
 codeunit 5079338 "BET FN Skip Whse Rcpt Line Cr"
 {
-
+    Access = Public;
     SingleInstance = true;
 
     var

@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079351 "BET FN Unit Cost Mgt."
 {
+    Access = Public;
+
     /// <summary>
     /// GetFNUnitCost.
     /// </summary>

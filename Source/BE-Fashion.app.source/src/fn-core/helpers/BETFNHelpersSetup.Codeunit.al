@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079260 "BET FN Helpers - Setup"
 {
+    Access = Public;
+
     /// <summary>
     /// EnableLocationMandatory.
     /// </summary>

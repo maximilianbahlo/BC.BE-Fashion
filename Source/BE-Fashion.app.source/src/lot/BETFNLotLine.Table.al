@@ -10,6 +10,7 @@ table 5079212 "BET FN Lot Line"
     DrillDownPageId = "BET FN Lot Line Subpage";
     LookupPageId = "BET FN Lot Line Subpage";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

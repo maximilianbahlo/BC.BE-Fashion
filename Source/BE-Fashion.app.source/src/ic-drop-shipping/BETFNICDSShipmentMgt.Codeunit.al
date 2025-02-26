@@ -1,5 +1,6 @@
 codeunit 5079374 "BET FN ICDS Shipment Mgt."
 {
+    Access = Public;
     procedure TestStatusReleasedForICDS(SalesLine: Record "Sales Line")
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";

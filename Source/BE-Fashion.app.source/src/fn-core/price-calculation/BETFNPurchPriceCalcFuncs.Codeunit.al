@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079238 "BET FN Purch Price Calc Funcs"
 {
+    Access = Public;
 
     /// <summary>
     /// SkipPurchPriceCalculation.

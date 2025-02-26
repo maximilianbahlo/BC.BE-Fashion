@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407632 "BET FN T4CurrencyEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::Currency, OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert_FN(var Rec: Record Currency; RunTrigger: Boolean)
     var

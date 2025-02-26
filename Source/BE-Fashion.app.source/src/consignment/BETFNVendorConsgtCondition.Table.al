@@ -7,7 +7,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Vendor Consgt Condition";
     DrillDownPageId = "BET FN Vendor Consgt Condition";
-
+    Access = Public;
 
     fields
     {

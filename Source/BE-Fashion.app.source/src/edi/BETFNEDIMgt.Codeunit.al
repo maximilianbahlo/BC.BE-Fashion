@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079459 "BET FN EDI Mgt"
 {
+    Access = Public;
+
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SkipError_G: Boolean;

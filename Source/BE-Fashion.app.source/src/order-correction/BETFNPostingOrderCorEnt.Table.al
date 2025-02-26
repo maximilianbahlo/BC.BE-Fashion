@@ -8,6 +8,7 @@ table 5079263 "BET FN Posting Order Cor Ent"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Order Correction Entrs";
     DrillDownPageId = "BET FN Order Correction Entrs";
+    Access = Public;
 
     fields
     {

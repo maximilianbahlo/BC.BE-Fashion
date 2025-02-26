@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079437 "BET FN Sales Posting Functions"
 {
+    Access = Public;
+
     //                        - FillFNFieldsInInsertReturnReceiptLine_FN(), SetSuppressCommit_FN(), FillFNFieldsInInsertShipmentLine_FN()
 
     Permissions =

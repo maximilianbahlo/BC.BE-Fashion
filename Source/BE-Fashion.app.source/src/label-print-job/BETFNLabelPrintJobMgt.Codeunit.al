@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079245 "BET FN Label Print Job Mgt"
 {
-
+    Access = Public;
 
     // Calls
 

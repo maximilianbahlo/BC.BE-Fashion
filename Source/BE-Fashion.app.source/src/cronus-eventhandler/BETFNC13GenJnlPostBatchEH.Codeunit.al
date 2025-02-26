@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407767 "BET FN C13GenJnlPostBatchEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Batch", OnPostAllocationsOnBeforeCopyFromGenJnlAlloc, '', false, false)]
     local procedure OnPostAllocationsOnBeforeCopyFromGenJnlAlloc(var GenJournalLine: Record "Gen. Journal Line"; var AllocateGenJournalLine: Record "Gen. Journal Line"; var Reversing: Boolean)
     var

@@ -4,6 +4,7 @@ permissionset 5079202 "BET FN S. Portal"
     IncludedPermissionSets = LOGIN, "Permissions & Licenses - Read", "BET LIZ Modul Mgt.";
     ExcludedPermissionSets = "BET FN S. Portal Ex.";
     Assignable = true;
+    Access = Public;
     Permissions =
                 tabledata "BET FN Package Pre. Setup" = R,
                 tabledata "BET FN Supplier Portal Cue" = R,

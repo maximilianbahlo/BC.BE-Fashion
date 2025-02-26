@@ -4,6 +4,7 @@
 /// </summary>
 query 5407708 "BET FN IN INVOIC Ct Ret Shpt"
 {
+    Access = Public;
 
     elements
     {

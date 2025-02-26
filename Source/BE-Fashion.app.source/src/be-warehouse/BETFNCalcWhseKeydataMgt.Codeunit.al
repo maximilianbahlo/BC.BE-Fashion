@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CalcValues.

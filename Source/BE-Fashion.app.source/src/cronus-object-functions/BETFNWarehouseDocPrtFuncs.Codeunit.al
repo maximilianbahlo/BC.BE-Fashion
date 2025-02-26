@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// PrintRcptHeader_FN.

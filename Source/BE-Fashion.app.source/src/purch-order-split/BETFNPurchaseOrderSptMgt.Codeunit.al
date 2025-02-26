@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 {
-
+    Access = Public;
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";

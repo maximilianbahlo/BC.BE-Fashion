@@ -10,6 +10,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
     DrillDownPageId = "BET FN Freight Document Archs";
     LookupPageId = "BET FN Freight Document Archs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

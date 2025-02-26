@@ -9,6 +9,7 @@ table 5079331 "BET FN Sales Line Matrix"
     DrillDownPageId = "BET FN Sales Line Matrix";
     LookupPageId = "BET FN Sales Line Matrix";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

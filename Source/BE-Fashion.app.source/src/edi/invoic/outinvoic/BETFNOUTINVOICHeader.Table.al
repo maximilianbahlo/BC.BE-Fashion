@@ -9,6 +9,7 @@ table 5079479 "BET FN OUT INVOIC Header"
     DrillDownPageId = "BET FN OUT INVOIC List";
     LookupPageId = "BET FN OUT INVOIC List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

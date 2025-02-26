@@ -10,6 +10,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Model Proc Tmplt Ln";
     DrillDownPageId = "BET FN Model Proc Tmplt Ln";
+    Access = Public;
 
     fields
     {

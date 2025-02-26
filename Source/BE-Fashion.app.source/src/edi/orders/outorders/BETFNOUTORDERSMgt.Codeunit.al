@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079465 "BET FN OUT ORDERS Mgt"
 {
-
+    Access = Public;
 
     trigger OnRun()
     var

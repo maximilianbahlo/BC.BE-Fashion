@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407882 "BET FN C5063ArchiveMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStoreSalesLineArchive, '', false, false)]
     local procedure OnAfterStoreSalesLineArchive_FN(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesHeaderArchive: Record "Sales Header Archive"; var SalesLineArchive: Record "Sales Line Archive")
     var

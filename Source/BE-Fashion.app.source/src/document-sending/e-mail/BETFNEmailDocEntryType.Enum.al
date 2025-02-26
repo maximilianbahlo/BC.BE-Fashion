@@ -6,6 +6,7 @@
 enum 5079235 "BET FN Email Doc. Entry Type"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// The default email document entry type.

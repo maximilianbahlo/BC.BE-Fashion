@@ -7,6 +7,7 @@ table 5138637 "BET FN Planning Setup"
 
     Caption = 'Planning Setup';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

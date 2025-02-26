@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138708 "BET FN Sales Comment Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CopyDiffDocsCommentLines_FN.

@@ -1,5 +1,7 @@
 codeunit 5079294 "BET FN Loc Attr Mgt"
 {
+    Access = Public;
+
     var
         DeleteAttributesInheritedFromOldCategoryQst: Label 'Do you want to delete the attributes that are inherited from location category ''%1''?', Comment = '%1 - location category code';
         DeleteLocationInheritedParentCategoryAttributesQst: Label 'One or more locations belong to location category ''''%1'''', which is a child of location category ''''%2''''.\\Do you want to delete the inherited location attributes for the locations in question?', Comment = '%1 - location category code,%2 - location category code';

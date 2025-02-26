@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079262 "BET FN Helpers - Price Calc"
 {
+    Access = Public;
 
     // SKe 23.08.2021 - #15228 added SalesTypeToPriceSourceType().
 

@@ -4,6 +4,7 @@ table 5079369 "BET FN Post Consumptions"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Post Consumptions";
     DrillDownPageId = "BET FN Post Consumptions";
+    Access = Public;
 
     fields
     {

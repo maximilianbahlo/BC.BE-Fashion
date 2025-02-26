@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407507 "BET FN General Scan Mgt"
 {
-
+    Access = Public;
 
     var
         IsManualPackage_G: Boolean;

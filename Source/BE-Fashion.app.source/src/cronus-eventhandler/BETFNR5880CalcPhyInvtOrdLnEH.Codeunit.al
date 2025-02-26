@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079271 "BET FN R5880CalcPhyInvtOrdLnEH"
 {
+    Access = Public;
 
     // SKe 30.08.2019 - #13509 OnBeforeOnPreDataItemItem_FN(). 
 

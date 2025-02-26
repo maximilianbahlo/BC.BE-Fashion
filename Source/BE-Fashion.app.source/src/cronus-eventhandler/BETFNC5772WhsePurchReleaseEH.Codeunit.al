@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407854 "BET FN C5772WhsePurchReleaseEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Purch. Release", OnBeforeCreateWhseRequest, '', false, false)]
     local procedure OnBeforeCreateWhseRequest_FN(var WhseRqst: Record "Warehouse Request"; PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line")
     var

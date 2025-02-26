@@ -6,6 +6,7 @@
 enum 5079217 "BET FN Shpg Agt Lbl Notif"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

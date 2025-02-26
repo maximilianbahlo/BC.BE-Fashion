@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138638 "BET FN Export Planning Result"
 {
-
+    Access = Public;
 
     var
         ExportingPlanningDataLbl: Label 'Exporting Planning data';

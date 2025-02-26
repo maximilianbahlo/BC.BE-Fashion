@@ -4,6 +4,7 @@
 /// </summary>
 query 5407706 "BET FN Calc SLSRPT Expt Ent Lt"
 {
+    Access = Public;
 
     elements
     {

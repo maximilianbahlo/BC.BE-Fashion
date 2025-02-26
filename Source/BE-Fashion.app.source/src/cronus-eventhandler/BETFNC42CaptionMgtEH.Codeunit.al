@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407747 "BET FN C42CaptionMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Caption Class", OnResolveCaptionClass, '', false, false)]
     local procedure OnResolveCaptionClass(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     var

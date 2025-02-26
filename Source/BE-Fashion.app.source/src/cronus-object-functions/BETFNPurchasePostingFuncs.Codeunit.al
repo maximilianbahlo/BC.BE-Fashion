@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079444 "BET FN Purchase Posting Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Run Codeunit "Purch.-Post" without commits

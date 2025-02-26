@@ -10,6 +10,7 @@ table 5232589 "BET FN Stock Value Entry"
     DrillDownPageId = "BET FN Stock Value Entries";
     LookupPageId = "BET FN Stock Value Entries";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

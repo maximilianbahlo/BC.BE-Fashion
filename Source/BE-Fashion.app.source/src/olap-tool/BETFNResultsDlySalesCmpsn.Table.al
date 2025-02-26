@@ -7,6 +7,8 @@ table 5407659 "BET FN Results Dly Sales Cmpsn"
 
     Caption = 'Results Daily Sales Comparison';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

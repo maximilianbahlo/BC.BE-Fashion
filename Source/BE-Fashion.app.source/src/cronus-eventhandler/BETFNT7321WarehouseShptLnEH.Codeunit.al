@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Line"; RunTrigger: Boolean)
     var

@@ -10,6 +10,7 @@ table 5079230 "BET FN Season"
     LookupPageId = "BET FN Season";
     DrillDownPageId = "BET FN Season";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

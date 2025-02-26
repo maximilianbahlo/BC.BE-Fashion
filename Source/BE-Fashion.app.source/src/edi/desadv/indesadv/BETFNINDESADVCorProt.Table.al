@@ -8,6 +8,7 @@ table 5079490 "BET FN IN DESADV Cor Prot"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN IN DESADV Cor Prot";
     DrillDownPageId = "BET FN IN DESADV Cor Prot";
+    Access = Public;
 
     fields
     {

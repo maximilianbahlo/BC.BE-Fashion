@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232543 "BET FN Payment Terms Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckDelete.

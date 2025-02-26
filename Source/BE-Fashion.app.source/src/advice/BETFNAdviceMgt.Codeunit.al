@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079203 "BET FN Advice Mgt"
 {
-
+    Access = Public;
 
     var
         WarehouseReceiptHeaderGlobal: Record "Warehouse Receipt Header";

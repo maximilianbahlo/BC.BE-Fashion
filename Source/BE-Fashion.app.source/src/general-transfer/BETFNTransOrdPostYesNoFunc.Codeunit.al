@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 {
+    Access = Public;
+
     procedure TransferOrderPostYesNo_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

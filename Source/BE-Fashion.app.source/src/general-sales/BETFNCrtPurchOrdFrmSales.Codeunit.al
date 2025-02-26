@@ -5,6 +5,7 @@
 codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
 {
     TableNo = "Sales Header";
+    Access = Public;
 
     trigger OnRun()
     begin

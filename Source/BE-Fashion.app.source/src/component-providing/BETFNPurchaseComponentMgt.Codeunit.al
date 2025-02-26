@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407730 "BET FN Purchase Component Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CreateOrUpdateProductionCompLine.

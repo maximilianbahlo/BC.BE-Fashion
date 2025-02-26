@@ -8,6 +8,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     // 
 
     TableNo = "IC Inbox Transaction";
+    Access = Public;
 
     trigger OnRun()
     begin

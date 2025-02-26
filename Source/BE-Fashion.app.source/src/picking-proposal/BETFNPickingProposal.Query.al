@@ -4,7 +4,7 @@
 /// </summary>
 query 5232712 "BET FN Picking Proposal"
 {
-
+    Access = Public;
 
     elements
     {

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407812 "BET FN T27ItemEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Net Weight", false, false)]
     local procedure OnAfterValidateNetWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var

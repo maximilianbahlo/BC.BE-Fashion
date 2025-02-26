@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079321 "BET FN Mobile Item Info Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FindItemVariant.

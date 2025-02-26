@@ -5,7 +5,7 @@
 #pragma warning disable AL0432
 codeunit 5138637 "BET FN Reference Value Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CalcReferenceValueCube.

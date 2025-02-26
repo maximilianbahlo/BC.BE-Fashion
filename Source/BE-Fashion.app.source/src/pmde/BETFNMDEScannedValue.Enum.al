@@ -1,11 +1,11 @@
 /// <summary>
 /// Defines scanned MDE values.
-/// 
 /// </summary>
 /// Modules: [pmde]
 enum 5079216 "BET FN MDE Scanned Value"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// Scanned value was wrong.

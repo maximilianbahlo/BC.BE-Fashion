@@ -4,6 +4,7 @@
 /// </summary>
 query 5138632 "BET FN Planning Entry"
 {
+    Access = Public;
 
     elements
     {

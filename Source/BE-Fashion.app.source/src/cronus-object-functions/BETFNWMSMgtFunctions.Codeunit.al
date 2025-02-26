@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079433 "BET FN WMS Mgt Functions"
 {
+    Access = Public;
+
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 

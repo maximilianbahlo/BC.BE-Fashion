@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232540 "BET FN Dialog Mgt"
 {
-
+    Access = Public;
 
     var
         MultiLineDialog_G: Boolean;

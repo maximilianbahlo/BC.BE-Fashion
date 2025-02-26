@@ -1,11 +1,11 @@
 /// <summary>
 /// Defines the shipping agent label Swiss Post label layout.
-/// 
 /// Modules: [shipping-agent-label]
 /// </summary>
 enum 5079215 "BET FN Shpg Agt Lbl PCH LblLyo"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

@@ -5,6 +5,7 @@ table 5594113 "BET FN Restacking From-Loc."
 {
     Caption = 'Restacking From-Location';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

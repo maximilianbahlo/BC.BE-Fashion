@@ -10,6 +10,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
     LookupPageId = "BET FN IN ORDRSP Archive List";
     DrillDownPageId = "BET FN IN ORDRSP Archive List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

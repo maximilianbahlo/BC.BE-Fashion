@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", OnBeforeOnRun, '', false, false)]
     local procedure OnBeforeRun_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var

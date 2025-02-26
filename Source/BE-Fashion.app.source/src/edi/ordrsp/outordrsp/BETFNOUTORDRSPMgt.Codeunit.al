@@ -8,7 +8,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     //                   AddBom hinzugefügt
     //                   Use UTF-8 Files ergänzt
 
-
+    Access = Public;
     trigger OnRun()
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";

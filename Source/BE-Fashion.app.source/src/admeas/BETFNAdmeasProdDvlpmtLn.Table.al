@@ -7,6 +7,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
 
     Caption = 'Admeas. Prod. Development Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

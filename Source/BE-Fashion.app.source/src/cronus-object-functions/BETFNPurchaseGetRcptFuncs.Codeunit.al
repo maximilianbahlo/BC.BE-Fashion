@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138674 "BET FN Purchase Get Rcpt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".

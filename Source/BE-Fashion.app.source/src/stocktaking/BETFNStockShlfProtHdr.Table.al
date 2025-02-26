@@ -10,6 +10,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
     LookupPageId = "BET FN Stock Shlf Prot Hdr Lt";
     DrillDownPageId = "BET FN Stock Shlf Prot Hdr Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

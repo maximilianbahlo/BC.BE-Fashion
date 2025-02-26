@@ -5,7 +5,8 @@
 enum 5079275 "BET FN Curr Plan Amount Type"
 {
     Extensible = true;
-    
+    Access = Public;
+
     value(0; "Net Change")
     {
         Caption = 'Net Change';

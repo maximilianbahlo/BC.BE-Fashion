@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", OnAfterCode, '', false, false)]
     local procedure OnAfterCode_FN(var SalesShipmentLine: Record "Sales Shipment Line")
     var

@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079268 "BET FN C7022ItemJnlLnPrEH"
 {
+    Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Journal Line - Price", OnAfterFillBuffer, '', false, false)]
     local procedure OnAfterFillBufferBETFN(var PriceCalculationBuffer: Record "Price Calculation Buffer"; ItemJournalLine: Record "Item Journal Line")

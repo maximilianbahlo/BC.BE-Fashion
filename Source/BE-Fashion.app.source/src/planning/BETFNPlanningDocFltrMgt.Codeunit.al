@@ -5,6 +5,7 @@
 codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
 {
     SingleInstance = true;
+    Access = Public;
 
 
     var

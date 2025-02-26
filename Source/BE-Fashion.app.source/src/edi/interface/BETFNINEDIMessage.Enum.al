@@ -4,6 +4,7 @@ enum 5079244 "BET FN IN EDI Message" implements "BET FN IN EDI Message"
     Caption = 'IN EDI Message';
     DefaultImplementation = "BET FN IN EDI Message" = "BET FN IN EDI Msg. Def. Impl.";
     UnknownValueImplementation = "BET FN IN EDI Message" = "BET FN IN EDI Msg. Def. Impl.";
+    Access = Public;
 
     value(0; Default)
     {

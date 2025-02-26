@@ -7,6 +7,7 @@ table 5407527 "BET FN Related Items Buffer"
 
     Caption = 'Related Items';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

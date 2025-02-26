@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138661 "BET FN WhsePostShpt Print Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// WhsePostShipmentPrint_FN.

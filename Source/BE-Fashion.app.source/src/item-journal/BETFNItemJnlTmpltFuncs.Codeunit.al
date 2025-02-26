@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232570 "BET FN Item Jnl Tmplt Funcs"
 {
-
+    Access = Public;
 
     procedure OnAfterValidateType(ItemJournalTemplate_PT: Record "Item Journal Template"; SourceCodeSetup_PT: Record "Source Code Setup")
     begin

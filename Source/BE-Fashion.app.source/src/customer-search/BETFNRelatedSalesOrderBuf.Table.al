@@ -7,6 +7,7 @@ table 5407522 "BET FN Related Sales Order Buf"
 
     Caption = 'Related Sales Orders';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

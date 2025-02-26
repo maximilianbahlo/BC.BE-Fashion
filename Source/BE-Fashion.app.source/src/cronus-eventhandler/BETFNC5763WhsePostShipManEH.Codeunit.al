@@ -4,6 +4,7 @@
 codeunit 5079477 "BET FN C5763WhsePostShipManEH"
 {
     EventSubscriberInstance = Manual;
+    Access = Public;
 
     trigger OnRun()
     begin

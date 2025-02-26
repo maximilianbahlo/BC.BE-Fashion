@@ -1,6 +1,6 @@
 codeunit 5594063 "BET FN Avg. Pick Chart Mgt."
 {
-
+    Access = Public;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";

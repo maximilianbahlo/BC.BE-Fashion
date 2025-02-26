@@ -5,6 +5,7 @@
 query 5407669 "BET FN GetBinCtntForPhysInvt"
 {
     Caption = 'Bin Contents for MDE-Phys. Invt.';
+    Access = Public;
 
     elements
     {

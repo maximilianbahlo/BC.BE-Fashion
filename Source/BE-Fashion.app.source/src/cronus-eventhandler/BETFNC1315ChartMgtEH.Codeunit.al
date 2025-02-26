@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407742 "BET FN C1315ChartMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeChartDescription, '', false, false)]
     local procedure OnBeforeChartDescription_FN(ChartDefinition: Record "Chart Definition"; var ChartDescription: Text; var IsHandled: Boolean)
     var

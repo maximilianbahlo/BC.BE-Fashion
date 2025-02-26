@@ -8,6 +8,7 @@ table 5594080 "BET FN Inventory Val. Header"
     DrillDownPageId = "BET FN Inventory Val. List";
     LookupPageId = "BET FN Inventory Val. List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

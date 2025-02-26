@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079358 "BET FN Consgt Adjmt Mgt"
 {
+    Access = Public;
+
     procedure CheckNegativeInventoryForTransferShipment(var TransferHeader: Record "Transfer Header")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

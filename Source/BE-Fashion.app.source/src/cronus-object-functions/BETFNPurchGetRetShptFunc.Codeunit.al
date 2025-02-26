@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138684 "BET FN Purch Get Ret Shpt Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetFNFilters.

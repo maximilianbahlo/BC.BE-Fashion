@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079248 "BET FN T7000PriceListHeaderEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Price List Header", OnAfterCopyFromPriceSource, '', false, false)]
     local procedure BETFNOnAfterCopyToPriceSource(var sender: Record "Price List Header"; PriceSource: Record "Price Source")
     var

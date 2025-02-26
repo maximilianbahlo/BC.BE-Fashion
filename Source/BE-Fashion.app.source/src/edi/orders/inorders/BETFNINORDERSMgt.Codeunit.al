@@ -11,7 +11,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     //                   Commit nach Dateitransaktion
     //                   BatchProcess/BatchCheck
     //                       Korrekte Tabellen-ID in Fehlertabelle nutzen (#796)
-
+    Access = Public;
 
     trigger OnRun()
     var

@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079336 "BET FN Consgt. Inv. Mgt. Def"
 {
+    Access = Public;
+
     /// <summary>
     /// FindPurchRcptLinesFromEDIExportEntry.
     /// </summary>

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138712 "BET FN Location Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// ValidateShortcutDimCode_FN.

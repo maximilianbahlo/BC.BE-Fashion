@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5138728 "BET FN Assembly Header Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Set size run, size and colour on the assembly header.

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
 {
-
+    Access = Public;
     Permissions = tabledata "Sales Shipment Header" = rm;
 
 

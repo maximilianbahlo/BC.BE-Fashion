@@ -8,6 +8,7 @@ table 5138667 "BET FN Calculation Line"
 
     Caption = 'Calculation Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

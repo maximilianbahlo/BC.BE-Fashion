@@ -13,6 +13,7 @@ table 5079206 "BET FN Size Runs Assigned"
     DrillDownPageId = "BET FN Assigned Size Runs";
     LookupPageId = "BET FN Assigned Size Runs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

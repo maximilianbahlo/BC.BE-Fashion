@@ -8,6 +8,7 @@ table 5079306 "BET FN Whole Sale Availability"
     Caption = 'Whole Sale Availability';
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

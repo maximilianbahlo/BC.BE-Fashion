@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079306 "BET FN FN Doc Unknown Stor. Ex" implements "BET FN Fashion Doc Storage Ex"
 {
+    Access = Public;
+
     var
         InvalidValueErr: Label 'Invalid value assigned for %1. Please assign a new value in %2.', Comment = '%1 = Interface name, %2 = Setup table name';
 

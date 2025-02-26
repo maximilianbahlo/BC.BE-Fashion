@@ -5,6 +5,7 @@
 codeunit 5232620 "BET FN Transfer Customer Buf"
 {
     SingleInstance = true;
+    Access = Public;
 
 
     var

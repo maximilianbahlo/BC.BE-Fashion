@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232550 "BET FN Vendor Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Check if deletion of the vendor is allowe.

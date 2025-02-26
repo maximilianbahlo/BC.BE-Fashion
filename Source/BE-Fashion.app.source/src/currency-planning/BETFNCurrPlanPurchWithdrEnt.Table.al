@@ -8,6 +8,8 @@ table 5079384 "BET FN CurrPlanPurchWithdr Ent"
     DrillDownPageId = "BET FN CurrPlanPurchWithdEntrs";
     LookupPageId = "BET FN CurrPlanPurchWithdEntrs";
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Currency Plan No."; Code[20])

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407719 "BET FN Retail Action Mgt"
 {
-
+    Access = Public;
 
     procedure TestStatusOpen_RA(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var

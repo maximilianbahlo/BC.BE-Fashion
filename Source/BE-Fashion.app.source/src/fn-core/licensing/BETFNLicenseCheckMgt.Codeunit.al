@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079286 "BET FN License Check Mgt"
 {
+    Access = Public;
 
     var
         BeFashionPrefixTok: Label 'FN', Locked = true;

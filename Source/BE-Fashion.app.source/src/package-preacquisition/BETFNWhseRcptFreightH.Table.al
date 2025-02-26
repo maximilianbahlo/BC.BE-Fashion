@@ -4,6 +4,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
     DataClassification = CustomerContent;
     DrillDownPageId = "BET FN Whse. Rcpt. Fr. Lists";
     LookupPageId = "BET FN Whse. Rcpt. Fr. Lists";
+    Access = Public;
 
     fields
     {

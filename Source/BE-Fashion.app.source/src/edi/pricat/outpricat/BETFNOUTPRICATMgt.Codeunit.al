@@ -7,7 +7,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     //                       "Consignment" über "Umlagerungsdebitor" statt über Artikel füllen (#747)
     //                       "Colour Description" mit CopyStr zuschneiden (#747)
     //                       Filter für SalesHeaderArchive/SalesLineArchive ergänzt (#804)
-
+    Access = Public;
 
     trigger OnRun()
     var

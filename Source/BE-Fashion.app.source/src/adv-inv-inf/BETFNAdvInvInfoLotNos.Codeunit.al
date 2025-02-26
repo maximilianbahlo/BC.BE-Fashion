@@ -1,5 +1,7 @@
 codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
 {
+    Access = Public;
+
     [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
     procedure ShowLotNos(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])
     var

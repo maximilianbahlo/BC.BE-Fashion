@@ -10,6 +10,7 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Inventory Val. Ind. Lev";
     DrillDownPageId = "BET FN Inventory Val. Ind. Lev";
+    Access = Public;
 
     fields
     {

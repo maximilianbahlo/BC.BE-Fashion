@@ -9,6 +9,7 @@ table 5232661 "BET FN RECADV Diff IN Qty Cse"
     DrillDownPageId = "BET FN RECADV Diff IN Qty Cse";
     LookupPageId = "BET FN RECADV Diff IN Qty Cse";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

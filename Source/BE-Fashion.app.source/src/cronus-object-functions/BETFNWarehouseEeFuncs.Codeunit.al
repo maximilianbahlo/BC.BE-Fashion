@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138718 "BET FN Warehouse Ee Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CreateWhseEmployee_FN.

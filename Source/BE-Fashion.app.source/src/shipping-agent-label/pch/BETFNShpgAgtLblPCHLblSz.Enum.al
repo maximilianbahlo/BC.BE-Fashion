@@ -6,6 +6,7 @@
 enum 5079214 "BET FN Shpg Agt Lbl PCH Lbl Sz"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

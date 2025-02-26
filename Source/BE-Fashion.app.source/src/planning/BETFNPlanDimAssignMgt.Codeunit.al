@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 {
+    Access = Public;
 
     /// <summary>
     /// CheckSingleBufferIndex.

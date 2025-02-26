@@ -6,6 +6,7 @@ query 5407631 "BET FN Advanced Invt Info SO"
 {
 
     Caption = 'Advanced Inv. Information Sales Orders';
+    Access = Public;
     OrderBy = ascending(Location_Code), ascending(Shipment_Date), ascending(Order_Type_variable), ascending(Document_No);
 
     elements

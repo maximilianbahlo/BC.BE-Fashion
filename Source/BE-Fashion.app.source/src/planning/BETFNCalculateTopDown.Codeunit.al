@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138639 "BET FN Calculate Top Down"
 {
-
+    Access = Public;
 
     var
         RR_G: RecordRef;

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079464 "BET FN IN PRICAT Mgt"
 {
-
+    Access = Public;
 
     trigger OnRun()
     var

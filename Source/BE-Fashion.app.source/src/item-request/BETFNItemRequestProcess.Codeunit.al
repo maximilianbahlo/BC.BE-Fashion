@@ -6,6 +6,7 @@
 codeunit 5079298 "BET FN Item Request Process"
 {
     TableNo = "BET FN Item Request Header";
+    Access = Public;
 
     trigger OnRun()
     begin

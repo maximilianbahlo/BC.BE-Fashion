@@ -9,6 +9,7 @@ table 5079260 "BET FN Combine Documents Plan."
     DataClassification = CustomerContent;
     DrillDownPageId = "BET FN Combine Doc. Plan. List";
     LookupPageId = "BET FN Combine Doc. Plan. List";
+    Access = Public;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079238 "BET FN Ring"
     DrillDownPageId = "BET FN Ring List";
     LookupPageId = "BET FN Ring List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

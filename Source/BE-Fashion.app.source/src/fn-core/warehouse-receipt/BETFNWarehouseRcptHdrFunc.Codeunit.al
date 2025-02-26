@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138716 "BET FN Warehouse Rcpt Hdr Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckIfLinesExists_FN.

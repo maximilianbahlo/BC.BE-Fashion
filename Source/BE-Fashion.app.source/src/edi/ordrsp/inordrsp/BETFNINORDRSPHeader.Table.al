@@ -9,6 +9,7 @@ table 5079469 "BET FN IN ORDRSP Header"
     DrillDownPageId = "BET FN IN ORDRSP List";
     LookupPageId = "BET FN IN ORDRSP List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

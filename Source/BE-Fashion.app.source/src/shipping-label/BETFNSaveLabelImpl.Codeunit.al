@@ -1,5 +1,7 @@
 codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
 {
+    Access = Public;
+
     procedure SaveLabel(var BETSALRequestShippingLabel: Record "BET SAL Request Shipping Label")
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";

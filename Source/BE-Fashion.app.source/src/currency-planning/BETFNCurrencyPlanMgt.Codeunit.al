@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079399 "BET FN Currency Plan Mgt"
 {
+    Access = Public;
+
     trigger OnRun()
     begin
     end;

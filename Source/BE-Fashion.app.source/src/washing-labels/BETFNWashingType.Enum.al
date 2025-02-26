@@ -6,6 +6,7 @@
 enum 5079219 "BET FN Washing Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Washing)
     {

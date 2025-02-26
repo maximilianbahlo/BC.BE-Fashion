@@ -6,6 +6,7 @@
 enum 5079226 "BET FN Customer Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; "Whole Sale Customer")
     {

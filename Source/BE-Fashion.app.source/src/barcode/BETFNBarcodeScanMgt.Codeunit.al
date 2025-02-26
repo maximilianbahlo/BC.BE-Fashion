@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079472 "BET FN Barcode Scan Mgt"
 {
+    Access = Public;
+
     var
         OpenMatrix_G: Boolean;
 

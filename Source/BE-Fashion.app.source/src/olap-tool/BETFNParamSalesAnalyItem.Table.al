@@ -7,6 +7,8 @@ table 5407612 "BET FN Param Sales Analy Item"
 
     Caption = 'Parameter Sales Analysis Item';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

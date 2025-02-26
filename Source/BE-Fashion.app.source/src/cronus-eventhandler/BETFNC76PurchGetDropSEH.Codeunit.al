@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079372 "BET FN C76PurchGetDropSEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Drop Shpt.", OnCodeOnBeforeSelectSalesHeader, '', false, false)]
     local procedure OnCodeOnBeforeSelectSalesHeader(var PurchaseHeader: Record "Purchase Header"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var

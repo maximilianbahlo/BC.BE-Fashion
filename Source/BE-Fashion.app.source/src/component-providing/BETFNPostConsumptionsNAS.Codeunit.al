@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079391 "BET FN Post Consumptions NAS"
 {
+    Access = Public;
+
     var
         ReceiptNoGlobal: Code[20];
 

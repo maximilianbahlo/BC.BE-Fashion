@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079452 "BET FN IC Outbx Expt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CallSendToInternalPartner_FN.

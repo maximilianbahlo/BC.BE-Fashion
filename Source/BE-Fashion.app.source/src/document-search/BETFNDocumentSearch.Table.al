@@ -7,6 +7,7 @@ table 5407524 "BET FN Document Search"
 
     Caption = 'Document Search';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

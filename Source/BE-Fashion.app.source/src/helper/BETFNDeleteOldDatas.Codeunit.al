@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407528 "BET FN Delete Old Datas"
 {
+    Access = Public;
 
     trigger OnRun()
     begin

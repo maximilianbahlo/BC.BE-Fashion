@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5594100 "BET FN Pull Back Mgt."
 {
+    Access = Public;
+
     #region get functions
 
     procedure GetItems(var PullBackHeader_PT: Record "BET FN Pull Back Header")

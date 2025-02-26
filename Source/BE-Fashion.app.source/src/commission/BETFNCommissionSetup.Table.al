@@ -7,6 +7,7 @@ table 5079339 "BET FN Commission Setup"
 
     Caption = 'Commission Setup';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

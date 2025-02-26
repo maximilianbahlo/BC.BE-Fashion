@@ -5,6 +5,7 @@
 enum 5079202 "BET FN Print Mtx Cnt Doc Typ"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; Quote) { Caption = 'Quote'; }

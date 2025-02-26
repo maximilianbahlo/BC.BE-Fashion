@@ -1,5 +1,6 @@
 codeunit 5079375 "BET FN ICDS Delete Purchase"
 {
+    Access = Public;
     SingleInstance = true;
 
     procedure SetPurchaseDocsToDelete(SalesHeader: Record "Sales Header")

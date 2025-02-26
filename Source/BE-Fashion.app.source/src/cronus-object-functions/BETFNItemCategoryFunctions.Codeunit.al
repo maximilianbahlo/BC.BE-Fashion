@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079411 "BET FN Item Category Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// DeleteFashionDefaultDimFromItemCategory.

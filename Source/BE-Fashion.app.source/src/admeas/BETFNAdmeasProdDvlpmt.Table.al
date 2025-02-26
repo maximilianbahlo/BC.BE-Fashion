@@ -13,6 +13,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     DrillDownPageId = "BET FN Admeas Prod Dvlpmt Lt";
     LookupPageId = "BET FN Admeas Prod Dvlpmt Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

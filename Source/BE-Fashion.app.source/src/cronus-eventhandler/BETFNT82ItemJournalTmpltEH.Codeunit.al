@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407645 "BET FN T82ItemJournalTmpltEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Template", OnAfterValidateType, '', false, false)]
     local procedure OnAfterValidateType(ItemJournalTemplate: Record "Item Journal Template"; SourceCodeSetup: Record "Source Code Setup")
     var

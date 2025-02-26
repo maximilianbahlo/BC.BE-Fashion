@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407792 "BET FN C212ResJnlPostLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Res. Jnl.-Post Line", OnBeforeResLedgEntryInsert, '', false, false)]
     local procedure OnBeforeResLedgEntryInsert(var ResLedgerEntry: Record "Res. Ledger Entry"; ResJournalLine: Record "Res. Journal Line")
     var

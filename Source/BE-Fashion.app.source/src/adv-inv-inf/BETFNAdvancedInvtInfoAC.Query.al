@@ -7,6 +7,7 @@ query 5407632 "BET FN Advanced Invt Info AC"
     // SCH AxS 04.11.15 - Source für Quantity_Provided geä.
 
     Caption = 'Advanced Inv. Information Assembly Consumption';
+    Access = Public;
     OrderBy = ascending(Location_Code), ascending(Due_Date);
 
     elements

@@ -5,7 +5,7 @@
 codeunit 5079212 "BET FN Maintenance Stats Colrs"
 {
     // USC neues Farbdatenmodell
-
+    Access = Public;
 
     trigger OnRun()
     begin

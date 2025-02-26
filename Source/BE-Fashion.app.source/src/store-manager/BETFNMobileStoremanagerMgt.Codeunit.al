@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5594150 "BET FN Mobile Storemanager Mgt"
 {
+    Access = Public;
+
     #region general storemanager logic
     /// <summary>
     /// GetStore.

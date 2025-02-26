@@ -9,6 +9,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
     DrillDownPageId = "BET FN Item Distribution List";
     LookupPageId = "BET FN Item Distribution List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

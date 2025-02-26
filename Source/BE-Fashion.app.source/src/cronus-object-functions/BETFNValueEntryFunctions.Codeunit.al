@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079230 "BET FN Value Entry Functions"
 {
+    Access = Public;
+
     /// <summary>
     /// Calculate "Cost Amount (LCY)".
     /// </summary>

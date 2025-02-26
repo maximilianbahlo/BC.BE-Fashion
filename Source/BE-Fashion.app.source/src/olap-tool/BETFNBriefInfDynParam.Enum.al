@@ -4,6 +4,8 @@
 /// </summary>
 enum 5079256 "BET FN Brief Inf Dyn Param"
 {
+    Access = Public;
+
     /// <summary>
     /// Value Number.
     /// </summary>

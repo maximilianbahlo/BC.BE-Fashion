@@ -6,6 +6,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 {
 
     TableNo = "BET FN Price Mgt Header";
+    Access = Public;
 
     trigger OnRun()
     var

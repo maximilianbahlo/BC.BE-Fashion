@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407859 "BET FN External Link Mgt"
 {
+    Access = Public;
 
 
     trigger OnRun()

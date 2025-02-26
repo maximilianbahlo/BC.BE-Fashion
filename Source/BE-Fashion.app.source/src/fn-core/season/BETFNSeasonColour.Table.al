@@ -9,6 +9,7 @@ table 5079405 "BET FN Season Colour"
     DrillDownPageId = "BET FN Season Colours";
     LookupPageId = "BET FN Season Colours";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

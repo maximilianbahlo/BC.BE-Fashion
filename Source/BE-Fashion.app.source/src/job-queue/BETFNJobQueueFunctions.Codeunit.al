@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232579 "BET FN Job Queue Functions"
 {
-
+    Access = Public;
 
     procedure CalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; var NewRunDateTime: DateTime; var IsHandled: Boolean)
     var

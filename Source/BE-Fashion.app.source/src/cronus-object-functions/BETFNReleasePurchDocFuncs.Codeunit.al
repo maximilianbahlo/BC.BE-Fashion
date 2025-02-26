@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079421 "BET FN Release Purch Doc Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetStatusOnPurchLinesOnReopen_FN.

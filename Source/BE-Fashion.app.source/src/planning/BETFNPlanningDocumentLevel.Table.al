@@ -10,6 +10,7 @@ table 5138643 "BET FN Planning Document Level"
     DrillDownPageId = "BET FN Planning Document Lvls";
     LookupPageId = "BET FN Planning Document Lvls";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

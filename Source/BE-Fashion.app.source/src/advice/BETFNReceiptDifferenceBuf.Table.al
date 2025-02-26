@@ -7,6 +7,7 @@ table 5407691 "BET FN Receipt Difference Buf"
 
     Caption = 'Receipt Difference';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

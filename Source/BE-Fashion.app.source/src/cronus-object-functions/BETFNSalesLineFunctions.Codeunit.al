@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079401 "BET FN Sales Line Functions"
 {
+    Access = Public;
+
     // USC 01.02.2018 - Objekt angelegt.
     // USC 01.02.2018 - Quellcode aus T37 in Fkt. AfterAssignHeaderValues_FN.
     // USC 01.02.2018 - Quellcode aus T111 in Fkt. BeforeInsertInvLineFromShptLine_FN.

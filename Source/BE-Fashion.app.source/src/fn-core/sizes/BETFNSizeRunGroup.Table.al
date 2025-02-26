@@ -8,6 +8,7 @@ table 5079213 "BET FN Size Run Group"
     DrillDownPageId = "BET FN Size Run Groups";
     LookupPageId = "BET FN Size Run Groups";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

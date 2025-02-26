@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232651 "BET FN Whse Posting Mgt"
 {
-
+    Access = Public;
 
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")
     var

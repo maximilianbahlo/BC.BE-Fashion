@@ -10,6 +10,7 @@ table 5138713 "BET FN Washing Labels"
     DrillDownPageId = "BET FN Washing Labels";
     LookupPageId = "BET FN Washing Labels";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

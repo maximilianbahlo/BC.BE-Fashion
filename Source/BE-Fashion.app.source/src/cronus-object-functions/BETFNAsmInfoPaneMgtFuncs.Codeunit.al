@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5079455 "BET FN Asm Info Pane Mgt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Analog COD915.

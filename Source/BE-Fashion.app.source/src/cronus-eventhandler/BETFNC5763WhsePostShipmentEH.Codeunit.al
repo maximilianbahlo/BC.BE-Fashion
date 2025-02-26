@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 5763 "Whse.-Post Shipment".
+/// Codeunit contains event subscribers for codeunit 5763 "BET FN Whse.-Post Shipment".
 /// Modules: [warehouse-shipment] [fashion-documents] [value-added-services]
 /// </summary>
 codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforePostWhseJnlLine, '', false, false)]
     local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var

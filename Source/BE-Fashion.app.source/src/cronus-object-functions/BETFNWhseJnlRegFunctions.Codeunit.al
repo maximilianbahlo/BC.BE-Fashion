@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232565 "BET FN Whse Jnl Reg Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Suppress commit in Codeunit 7304 "Whse. Jnl.-Register Batch".

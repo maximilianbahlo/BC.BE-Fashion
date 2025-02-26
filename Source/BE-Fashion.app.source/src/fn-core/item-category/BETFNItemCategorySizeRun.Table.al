@@ -10,6 +10,7 @@ table 5079209 "BET FN Item Category Size Run"
     DrillDownPageId = "BET FN Item Category Size Runs";
     LookupPageId = "BET FN Item Category Size Runs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

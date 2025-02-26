@@ -9,7 +9,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     // BL  30.07.2018 - Ignore Line beachten.
     // CLI 09.08.2019 - Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseReceiptLines).
     // SKe 26.08.2021 - FN Ticket 1581 #15200.
-
+    Access = Public;
 
     trigger OnRun()
     var

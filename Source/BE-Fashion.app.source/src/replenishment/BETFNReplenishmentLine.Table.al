@@ -9,6 +9,7 @@ table 5079397 "BET FN Replenishment Line"
 
     Caption = 'Replenishment Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

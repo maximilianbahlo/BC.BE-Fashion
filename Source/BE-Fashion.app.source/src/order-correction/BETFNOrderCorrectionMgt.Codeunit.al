@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079261 "BET FN Order Correction Mgt"
 {
+    Access = Public;
+
     var
         TempSalesHeader_GTT: Record "Sales Header" temporary;
         LastCorrectionEntryNo_G: Integer;

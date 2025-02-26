@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.

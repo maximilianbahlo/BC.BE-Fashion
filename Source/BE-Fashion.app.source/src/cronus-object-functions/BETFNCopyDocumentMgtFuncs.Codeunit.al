@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 {
-
+    Access = Public;
 
     var
         TransferOldExtLines: Codeunit "Transfer Old Ext. Text Lines";

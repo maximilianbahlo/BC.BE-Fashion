@@ -1,6 +1,7 @@
 enum 5581064 "BET FN Package Preacqu. Status"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Open)
     {

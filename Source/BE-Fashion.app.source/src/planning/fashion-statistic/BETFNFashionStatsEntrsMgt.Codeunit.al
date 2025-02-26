@@ -6,6 +6,8 @@
 #pragma warning disable AL0432
 codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 {
+    Access = Public;
+
     trigger OnRun()
     var
         PlanSetup_LT: Record "BET FN Planning Setup";

@@ -7,6 +7,7 @@ table 5594111 "BET FN Restacking Header"
     DrillDownPageId = "BET FN Restacking List";
     LookupPageId = "BET FN Restacking List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

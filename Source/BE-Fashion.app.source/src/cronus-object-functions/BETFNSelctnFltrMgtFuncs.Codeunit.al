@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetSelectionFilterForBrand_FN.

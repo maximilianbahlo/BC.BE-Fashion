@@ -3,6 +3,8 @@
 /// </summary>
 enum 5079252 "BET FN Filter Types"
 {
+    Access = Public;
+
     /// <summary>
     /// Filter Type Detail.
     /// </summary>

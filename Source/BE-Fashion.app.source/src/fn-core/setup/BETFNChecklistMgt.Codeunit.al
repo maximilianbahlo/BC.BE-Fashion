@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5079291 "BET FN Checklist Mgt"
 {
+    Access = Public;
 
     var
         ManualSetupCategory: Enum "Manual Setup Category";

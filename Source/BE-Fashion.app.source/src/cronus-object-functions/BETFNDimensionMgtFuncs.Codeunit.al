@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079409 "BET FN Dimension Mgt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetupObjectNoList_FN.

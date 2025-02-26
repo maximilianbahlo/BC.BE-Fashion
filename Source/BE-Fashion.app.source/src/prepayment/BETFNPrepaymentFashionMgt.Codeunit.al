@@ -4,8 +4,7 @@
 /// </summary>
 codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 {
-
-
+    Access = Public;
     procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Prepayment was not advanced.', Comment = '%1';

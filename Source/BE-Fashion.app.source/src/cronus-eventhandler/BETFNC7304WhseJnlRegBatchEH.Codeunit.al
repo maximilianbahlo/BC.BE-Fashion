@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407624 "BET FN C7304WhseJnlRegBatchEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Batch", OnBeforeRegisterLines, '', false, false)]
     local procedure OnBeforeRegisterLines_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary)
     var

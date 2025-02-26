@@ -8,6 +8,7 @@ table 5407726 "BET FN EDI Ptnr INVRPT Doc Typ"
     DrillDownPageId = "BET FN EDI Ptnr INVRPT Doc Typ";
     LookupPageId = "BET FN EDI Ptnr INVRPT Doc Typ";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

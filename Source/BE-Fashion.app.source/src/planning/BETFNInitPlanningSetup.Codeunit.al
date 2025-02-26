@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079353 "BET FN Init Planning Setup"
 {
+    Access = Public;
+
     trigger OnRun()
     begin
         InitAll();

@@ -6,6 +6,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 {
     Permissions = tabledata "Item Entry Relation" = i;
     TableNo = "Transfer Header";
+    Access = Public;
 
     trigger OnRun()
     var

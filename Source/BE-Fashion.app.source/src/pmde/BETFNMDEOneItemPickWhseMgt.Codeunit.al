@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 {
-
+    Access = Public;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

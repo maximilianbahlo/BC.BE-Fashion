@@ -8,6 +8,7 @@ query 5407634 "BET FN Advanced Invt Info TR"
     // SKe 27.08.2021 - FN Ticket 1574 #15300 use DataItemTableFilter = "Derived From Line No." = filter(<> 0).
 
     Caption = 'Advanced Inv. Information Transfer';
+    Access = Public;
     OrderBy = ascending(Shipment_Date), ascending(Document_No);
 
     elements

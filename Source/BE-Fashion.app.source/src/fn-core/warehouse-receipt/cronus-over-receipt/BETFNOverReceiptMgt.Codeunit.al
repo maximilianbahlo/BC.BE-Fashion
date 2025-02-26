@@ -1,5 +1,7 @@
 codeunit 5079446 "BET FN Over-Receipt Mgt."
 {
+    Access = Public;
+
     trigger OnRun()
     begin
     end;

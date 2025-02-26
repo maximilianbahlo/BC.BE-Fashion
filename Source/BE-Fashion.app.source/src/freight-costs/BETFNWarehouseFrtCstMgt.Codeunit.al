@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 {
-
+    Access = Public;
 
     procedure CreatePostedWhseAdditionalCosts(WhseShipmentNo_P: Code[20]; PostedWhseShipmentNo_P: Code[20])
     var

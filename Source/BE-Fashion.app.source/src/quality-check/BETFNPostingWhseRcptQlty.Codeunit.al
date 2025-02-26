@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
 {
-
+    Access = Public;
 
     procedure PostNegAdjustments(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var

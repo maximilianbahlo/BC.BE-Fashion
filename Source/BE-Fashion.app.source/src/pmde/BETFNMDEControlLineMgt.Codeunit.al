@@ -4,8 +4,7 @@
 /// </summary>
 codeunit 5407678 "BET FN MDE Control Line Mgt"
 {
-
-
+    Access = Public;
 
     /// <summary>
     /// CreateControlLines.

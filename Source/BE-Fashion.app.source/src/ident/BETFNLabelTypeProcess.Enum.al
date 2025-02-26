@@ -5,6 +5,7 @@
 enum 5079228 "BET FN Label Type Process"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; "Self printing") { Caption = 'Self printing'; }

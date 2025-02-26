@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407646 "BET FN T6651ReturnShipmentLnEH"
 {
+    Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", OnAfterCopyFieldsFromReturnShipmentLine, '', false, false)]
     local procedure OnAfterCopyFieldsFromReturnShipmentLine(var ReturnShipmentLine: Record "Return Shipment Line"; var PurchaseLine: Record "Purchase Line")

@@ -1,6 +1,7 @@
 query 5594140 "BET FN EDS Sales Cr. Memos"
 {
     // version FN,EDS
+    Access = Public;
 
     elements
     {

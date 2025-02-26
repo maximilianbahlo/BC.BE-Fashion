@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232572 "BET FN Pstd WhseRcpt Hdr Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// TestPostedWhseReceiptNos.

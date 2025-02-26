@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138651 "BET FN Calculation Mgt"
 {
-
+    Access = Public;
 
     var
         CallLevel: Integer;

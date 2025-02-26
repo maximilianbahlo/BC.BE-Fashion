@@ -10,6 +10,7 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Admeasurement Scale Txt";
     DrillDownPageId = "BET FN Admeasurement Scale Txt";
+    Access = Public;
 
     fields
     {

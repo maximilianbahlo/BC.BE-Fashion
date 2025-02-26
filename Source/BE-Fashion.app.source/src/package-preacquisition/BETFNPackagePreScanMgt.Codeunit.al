@@ -1,5 +1,7 @@
 codeunit 5581064 "BET FN Package Pre. Scan Mgt."
 {
+    Access = Public;
+
     procedure GetShippingUnit(var BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf.")
     var
         BETFNShippingUnit: Record "BET FN Shipping Unit";

@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 {
+    Access = Public;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

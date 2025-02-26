@@ -6,6 +6,7 @@
 enum 5079233 "BET FN FN Doc Stg Provider Ex" implements "BET FN Fashion Doc Storage Ex"
 {
     Extensible = true;
+    Access = Public;
     DefaultImplementation = "BET FN Fashion Doc Storage Ex" = "BET FN FN Doc DB Storage Ex";
     UnknownValueImplementation = "BET FN Fashion Doc Storage Ex" = "BET FN FN Doc Unknown Stor. Ex";
 

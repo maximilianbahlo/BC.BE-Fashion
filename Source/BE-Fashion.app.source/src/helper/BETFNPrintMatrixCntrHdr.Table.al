@@ -6,6 +6,7 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
 {
     Caption = 'Print Matrix Container Header';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

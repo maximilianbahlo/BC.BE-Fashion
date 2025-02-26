@@ -8,6 +8,7 @@ table 5407683 "BET FN Picking Carriage Line"
     DrillDownPageId = "BET FN Picking Carriage Lines";
     LookupPageId = "BET FN Picking Carriage Lines";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

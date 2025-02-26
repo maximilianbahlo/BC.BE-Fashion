@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232545 "BET FN Country Region Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// ValidateISOCode_FN.

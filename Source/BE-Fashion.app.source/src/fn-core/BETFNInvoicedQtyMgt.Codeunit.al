@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079234 "BET FN Invoiced Qty Mgt"
 {
+    Access = Public;
 
     Permissions = tabledata "Sales Shipment Line" = m,
                   tabledata "Purch. Rcpt. Line" = m,

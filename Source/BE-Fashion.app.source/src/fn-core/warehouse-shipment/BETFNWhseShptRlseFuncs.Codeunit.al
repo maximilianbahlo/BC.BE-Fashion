@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckCreditLimit_FN.

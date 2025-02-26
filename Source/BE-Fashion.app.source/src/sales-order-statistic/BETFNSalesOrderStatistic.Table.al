@@ -7,6 +7,7 @@ table 5079411 "BET FN Sales Order Statistic"
 
     Caption = 'Sales Order Statistic';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

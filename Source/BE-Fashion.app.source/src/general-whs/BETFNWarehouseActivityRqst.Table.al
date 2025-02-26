@@ -9,6 +9,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     LookupPageId = "BET FN Warehouse Activ Rqsts";
     PasteIsValid = false;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

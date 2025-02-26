@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079471 "BET FN Delete EDI Data Archive"
 {
-
+    Access = Public;
     trigger OnRun()
     begin
         INPRICATArchive_DeleteOldData();

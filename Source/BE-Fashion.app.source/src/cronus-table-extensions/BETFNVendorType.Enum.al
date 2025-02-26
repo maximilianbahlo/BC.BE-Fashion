@@ -3,6 +3,7 @@ enum 5079312 "BET FN Vendor Type"
 //OptionMembers = Vendor,Agency,Factory;
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Vendor)
     {

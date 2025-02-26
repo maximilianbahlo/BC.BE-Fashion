@@ -7,6 +7,7 @@ table 5079295 "BET FN Generic Matrix"
     Caption = 'Matrix Buffer';
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

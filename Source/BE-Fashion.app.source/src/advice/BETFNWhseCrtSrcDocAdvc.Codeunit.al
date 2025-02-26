@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
 {
+    Access = Public;
 
 
     /// <summary>

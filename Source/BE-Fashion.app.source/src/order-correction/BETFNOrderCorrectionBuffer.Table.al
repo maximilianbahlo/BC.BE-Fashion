@@ -6,6 +6,7 @@ table 5079254 "BET FN Order Correction Buffer"
 {
     Caption = 'Order Correction Buffer';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

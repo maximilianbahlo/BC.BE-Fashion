@@ -8,6 +8,7 @@ table 5079261 "BET FN Order Correction Header"
     DrillDownPageId = "BET FN Order Correction List";
     LookupPageId = "BET FN Order Correction List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

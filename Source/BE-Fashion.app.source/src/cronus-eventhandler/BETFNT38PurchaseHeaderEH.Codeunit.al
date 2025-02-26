@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407811 "BET FN T38PurchaseHeaderEH"
 {
+    Access = Public;
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
     // SKe 01.09.2021 - #14891 removed OnAfterValidateAgencyNo_FN(), OnAfterValidateFactoryNo_FN().

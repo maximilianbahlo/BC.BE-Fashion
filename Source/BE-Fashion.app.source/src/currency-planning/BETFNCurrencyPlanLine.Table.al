@@ -6,6 +6,8 @@ table 5079381 "BET FN Currency Plan Line"
 {
     Caption = 'Currency Plan Line';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Document No."; Code[20])

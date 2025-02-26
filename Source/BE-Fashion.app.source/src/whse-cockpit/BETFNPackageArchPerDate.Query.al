@@ -1,5 +1,7 @@
 query 5594063 "BET FN Package Arch. Per Date"
 {
+    Access = Public;
+
     elements
     {
         dataitem(Package_Line_Archive; "BET FN Package Line Archive")

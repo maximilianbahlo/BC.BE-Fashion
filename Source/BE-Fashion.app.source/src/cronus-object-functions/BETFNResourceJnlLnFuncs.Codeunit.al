@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetCommit_FN.

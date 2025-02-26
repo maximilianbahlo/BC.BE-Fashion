@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 {
+    Access = Public;
 
 
     var

@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079277 "BET FN T112SalesInvoiceHdrEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", OnBeforeInsertEvent, '', false, false)]
     local procedure SetToPrintOnSalesInvoiceHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
     var

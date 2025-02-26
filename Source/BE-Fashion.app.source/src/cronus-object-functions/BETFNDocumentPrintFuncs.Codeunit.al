@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079448 "BET FN Document Print Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// EmailPurchOrderDirectly.

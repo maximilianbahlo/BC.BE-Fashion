@@ -9,6 +9,7 @@ table 5232662 "BET FN OUT RECADV Header"
     DrillDownPageId = "BET FN OUT RECADV List";
     LookupPageId = "BET FN OUT RECADV List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

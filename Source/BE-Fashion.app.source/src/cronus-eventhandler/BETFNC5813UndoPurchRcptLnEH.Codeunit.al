@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnAfterCopyItemJnlLineFromPurchRcpt, '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromPurchRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line")
     var

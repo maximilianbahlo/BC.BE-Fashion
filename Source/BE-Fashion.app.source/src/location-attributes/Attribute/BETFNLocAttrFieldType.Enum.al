@@ -1,6 +1,7 @@
 enum 5079227 "BET FN Loc Attr Field Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Option)
     {

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407753 "BET FN T5772RegdWhseActivHdrEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Registered Whse. Activity Hdr.", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "Registered Whse. Activity Hdr."; RunTrigger: Boolean)
     var

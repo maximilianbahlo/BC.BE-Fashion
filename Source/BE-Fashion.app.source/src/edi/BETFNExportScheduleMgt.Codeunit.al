@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407706 "BET FN Export Schedule Mgt"
 {
-
+    Access = Public;
 
     trigger OnRun()
     var

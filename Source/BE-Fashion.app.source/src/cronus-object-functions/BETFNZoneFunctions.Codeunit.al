@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232573 "BET FN Zone Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// BinIsMultiPicking_FN.

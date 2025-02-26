@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calculation"
 {
+    Access = Public;
 
     /// <summary>
     /// CalcVendorConsignmentCondition.

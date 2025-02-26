@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407755 "BET FN C7312CreatePickEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", OnCreateTempActivityLineOnAfterTransferFrom, '', false, false)]
     local procedure OnCreateTempActivityLineOnAfterTransferFrom_FN(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var

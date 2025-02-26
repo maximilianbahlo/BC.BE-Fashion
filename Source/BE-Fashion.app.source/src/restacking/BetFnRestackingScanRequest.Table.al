@@ -7,6 +7,7 @@ table 5594115 "BET FN Restacking Scan Request"
     DrillDownPageId = "BET FN Restacking Scan Reqs.";
     LookupPageId = "BET FN Restacking Scan Reqs.";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

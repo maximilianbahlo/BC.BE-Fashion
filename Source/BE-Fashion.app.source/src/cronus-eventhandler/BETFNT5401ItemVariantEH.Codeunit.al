@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407824 "BET FN T5401ItemVariantEH"
 {
+    Access = Public;
+
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Item Variant"; RunTrigger: Boolean)

@@ -8,6 +8,7 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
     DrillDownPageId = "BET FN Cust Blk Chglog Entrs";
     LookupPageId = "BET FN Cust Blk Chglog Entrs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

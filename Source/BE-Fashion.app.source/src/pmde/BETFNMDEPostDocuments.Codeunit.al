@@ -6,6 +6,7 @@
 codeunit 5407671 "BET FN MDE Post Documents"
 {
     TableNo = "BET FN MDE Process";
+    Access = Public;
 
     trigger OnRun()
     begin

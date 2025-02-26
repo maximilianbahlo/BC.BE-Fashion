@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079416 "BET FN User Mgt Functions"
 {
-
+    Access = Public;
 
     var
         CompanyInformation_GT: Record "Company Information";

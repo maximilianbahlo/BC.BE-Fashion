@@ -9,6 +9,7 @@ table 5079281 "BET FN Main Waregroup"
     DrillDownPageId = "BET FN Main Waregroup";
     LookupPageId = "BET FN Main Waregroup";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,6 +4,7 @@
 codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 {
     EventSubscriberInstance = Manual;
+    Access = Public;
 
     /// <summary>
     /// SetCreateInvoice.

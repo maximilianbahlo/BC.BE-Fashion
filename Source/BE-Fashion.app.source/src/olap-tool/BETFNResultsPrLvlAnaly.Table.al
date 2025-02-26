@@ -7,6 +7,8 @@ table 5407661 "BET FN Results Pr Lvl Analy"
 
     Caption = 'Results Price Level Analysis';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

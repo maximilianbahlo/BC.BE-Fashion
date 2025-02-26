@@ -5,6 +5,7 @@
 /// </summary>
 interface "BET FN Fashion Doc Storage"
 {
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by interface "BET FN Fashion Doc Storage Ex"';
     ObsoleteTag = '23.0';

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079202 "BET FN Matrix Mgt"
 {
-
+    Access = Public;
 
     var
         TempColourEntryBuffer_GTT: Record "BET FN Colour Entry Buffer" temporary;

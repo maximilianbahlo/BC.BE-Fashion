@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Item No.", false, false)]
     local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var

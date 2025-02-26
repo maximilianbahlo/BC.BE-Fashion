@@ -1,5 +1,7 @@
 codeunit 5581063 "BET FN Package Pre. Mgt."
 {
+    Access = Public;
+
     procedure AssignPurchaseOrders(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
         BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";

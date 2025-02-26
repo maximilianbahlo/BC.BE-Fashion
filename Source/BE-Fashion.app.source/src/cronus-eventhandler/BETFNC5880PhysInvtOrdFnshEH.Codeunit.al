@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407898 "BET FN C5880PhysInvtOrdFnshEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", OnAfterOnRun, '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var

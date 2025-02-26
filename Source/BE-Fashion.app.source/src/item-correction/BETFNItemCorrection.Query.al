@@ -4,6 +4,7 @@
 /// </summary>
 query 5407554 "BET FN Item Correction"
 {
+    Access = Public;
 
     elements
     {

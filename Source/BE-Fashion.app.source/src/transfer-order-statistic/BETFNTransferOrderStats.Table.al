@@ -7,6 +7,7 @@ table 5407540 "BET FN Transfer Order Stats"
 
     Caption = 'Transfer Order Statistic';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

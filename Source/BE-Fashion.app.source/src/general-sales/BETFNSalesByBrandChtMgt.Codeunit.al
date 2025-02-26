@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
 {
+    Access = Public;
+
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

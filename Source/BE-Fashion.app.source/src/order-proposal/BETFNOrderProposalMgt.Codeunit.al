@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232710 "BET FN Order Proposal Mgt"
 {
-
+    Access = Public;
 
     var
         AllItemsInSalesOrdersLbl: Label 'All Items in Sales Orders';

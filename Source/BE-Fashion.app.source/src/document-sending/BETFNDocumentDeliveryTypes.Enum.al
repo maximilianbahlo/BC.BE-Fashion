@@ -5,6 +5,7 @@
 enum 5079224 "BET FN Document Delivery Types"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// 

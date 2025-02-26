@@ -3,8 +3,8 @@
 /// </summary>
 codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
 {
+    Access = Public;
     SingleInstance = true;
-
 
     /// <summary>
     /// ClearBuffer.

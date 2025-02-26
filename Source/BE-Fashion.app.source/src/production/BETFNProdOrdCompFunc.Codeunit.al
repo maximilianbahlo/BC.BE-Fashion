@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138726 "BET FN Prod Ord Comp Func"
 {
-
+    Access = Public;
 
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Component")
     var

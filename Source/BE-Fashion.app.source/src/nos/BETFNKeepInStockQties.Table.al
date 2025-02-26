@@ -12,6 +12,7 @@ table 5079395 "BET FN Keep In Stock Qties"
     DrillDownPageId = "BET FN Keep In Stock Qty Lt";
     LookupPageId = "BET FN Keep In Stock Qty Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

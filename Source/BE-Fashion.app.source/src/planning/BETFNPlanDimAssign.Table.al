@@ -4,6 +4,7 @@ table 5079371 "BET FN Plan. Dim. Assign."
     DataClassification = CustomerContent;
     DrillDownPageId = "BET FN Plan. Dim. Assign.";
     LookupPageId = "BET FN Plan. Dim. Assign.";
+    Access = Public;
 
     fields
     {

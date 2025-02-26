@@ -6,6 +6,8 @@ table 5407615 "BET FN Results Sales Analy Dyn"
 {
     Caption = 'Results Sales Analysis Dynamic';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

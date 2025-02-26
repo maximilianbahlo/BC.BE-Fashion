@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 {
-
+    Access = Public;
     TableNo = "BET FN Post Consumptions";
     Permissions = tabledata "BET FN Post Consumptions" = rm;
 

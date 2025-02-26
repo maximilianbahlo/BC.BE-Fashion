@@ -4,7 +4,7 @@
 /// </summary>
 query 5407656 "BET FN In Seas Item Colr Desc"
 {
-
+    Access = Public;
     OrderBy = descending(Year), descending(Calendar_Week);
 
     elements

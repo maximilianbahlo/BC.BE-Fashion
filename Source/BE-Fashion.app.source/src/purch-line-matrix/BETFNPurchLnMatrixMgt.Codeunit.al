@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 {
+    Access = Public;
 
     var
         TempOldPurchLine_GT: Record "Purchase Line" temporary;

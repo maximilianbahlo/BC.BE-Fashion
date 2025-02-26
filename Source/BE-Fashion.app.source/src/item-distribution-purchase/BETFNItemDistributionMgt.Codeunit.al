@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079320 "BET FN Item Distribution Mgt"
 {
+    Access = Public;
+
     /// <summary>
     /// CreateDistribHeaderFromPurchOrder.
     /// </summary>

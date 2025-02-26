@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407636 "BET FN T44SalesCommentLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Comment Line", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Sales Comment Line"; RunTrigger: Boolean)
     var

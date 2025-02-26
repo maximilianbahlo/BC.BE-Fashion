@@ -4,6 +4,7 @@ table 5581076 "BET FN Whse. Receipt P. Header"
     DataClassification = CustomerContent;
     DrillDownPageId = "BET FN Whse. Receipt Packages";
     LookupPageId = "BET FN Whse. Receipt Packages";
+    Access = Public;
 
     fields
     {

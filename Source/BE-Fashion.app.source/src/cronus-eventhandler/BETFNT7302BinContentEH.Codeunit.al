@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407787 "BET FN T7302BinContentEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Bin Content"; RunTrigger: Boolean)
     var

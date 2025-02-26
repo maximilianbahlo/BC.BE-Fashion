@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079255 "BET FN FileDropManagement"
 {
+    Access = Public;
+
     var
         CurrentFileName: Text;
         DataString: TextBuilder;

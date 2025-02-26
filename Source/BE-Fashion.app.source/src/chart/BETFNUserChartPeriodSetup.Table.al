@@ -4,6 +4,7 @@
 /// </summary>
 table 5407512 "BET FN User Chart Period Setup"
 {
+    Access = Public;
 
     Caption = 'User Chart Period Setup';
     DataClassification = CustomerContent;

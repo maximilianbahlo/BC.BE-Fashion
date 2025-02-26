@@ -6,6 +6,8 @@ table 5407619 "BET FN Results Short Term Pft"
 {
     Caption = 'Results Short Term Profit';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

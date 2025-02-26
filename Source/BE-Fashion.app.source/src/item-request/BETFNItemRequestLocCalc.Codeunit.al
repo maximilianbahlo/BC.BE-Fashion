@@ -1,5 +1,6 @@
 codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request Location"
 {
+    Access = Public;
 
     /// <summary>
     /// Gets the Location from where the item will be transferred.

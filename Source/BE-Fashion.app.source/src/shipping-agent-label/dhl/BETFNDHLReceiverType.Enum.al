@@ -4,6 +4,7 @@
 enum 5079218 "BET FN DHL Receiver Type"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

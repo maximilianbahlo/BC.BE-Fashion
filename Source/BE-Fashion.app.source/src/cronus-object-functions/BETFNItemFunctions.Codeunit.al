@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079410 "BET FN Item Functions"
 {
+    Access = Public;
 
     /// <summary>
     /// OpenItemDetailsPage.

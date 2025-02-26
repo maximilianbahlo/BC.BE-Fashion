@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407633 "BET FN T6CustomerPriceGroupEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Customer Price Group", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record "Customer Price Group"; RunTrigger: Boolean)
     var

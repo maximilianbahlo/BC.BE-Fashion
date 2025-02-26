@@ -3,6 +3,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
     Caption = 'Package Preacquisition Matrix';
     DataClassification = CustomerContent;
     TableType = Temporary;
+    Access = Public;
 
     fields
     {

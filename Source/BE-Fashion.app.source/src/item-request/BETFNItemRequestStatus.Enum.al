@@ -4,7 +4,7 @@
 /// </summary>
 enum 5079236 "BET FN Item Request Status"
 {
-
+    Access = Public;
     Extensible = true;
     AssignmentCompatibility = true;
 

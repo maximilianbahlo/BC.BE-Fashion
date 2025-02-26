@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 {
-
+    Access = Public;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

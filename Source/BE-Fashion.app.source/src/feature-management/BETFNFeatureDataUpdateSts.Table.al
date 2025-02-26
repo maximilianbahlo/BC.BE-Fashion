@@ -6,6 +6,7 @@ table 5079376 "BET FN Feature Data Update Sts"
 {
     DataPerCompany = false;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

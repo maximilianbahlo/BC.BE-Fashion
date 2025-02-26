@@ -7,6 +7,7 @@ table 5138710 "BET FN Required Components"
 
     Caption = 'Required Components for Manufactoring';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5407526 "BET FN Customer Search"
 
     Caption = 'Customer Search';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

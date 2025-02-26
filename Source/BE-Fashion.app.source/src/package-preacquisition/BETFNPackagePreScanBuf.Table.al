@@ -2,6 +2,7 @@ table 5581071 "BET FN Package Pre. Scan Buf."
 {
     Caption = 'Package Preacquisition Scan Buffer';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

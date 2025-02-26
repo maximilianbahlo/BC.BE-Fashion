@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138690 "BET FN Warehouse Receipt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetOrderLines_FN.

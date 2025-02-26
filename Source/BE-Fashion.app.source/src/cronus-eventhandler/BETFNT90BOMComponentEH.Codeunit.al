@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407637 "BET FN T90BOMComponentEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"BOM Component", OnBeforeCopyFromItem, '', false, false)]
     local procedure OnBeforeCopyFromItem(var BOMComponent: Record "BOM Component"; xBOMComponent: Record "BOM Component"; Item: Record Item; CallingFieldNo: Integer)
     var

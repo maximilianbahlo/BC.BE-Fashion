@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// InitMDEProcessForReceipt.

@@ -7,6 +7,7 @@ table 5079424 "BET FN Package Line Archive"
 
     Caption = 'Package Line Archive';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

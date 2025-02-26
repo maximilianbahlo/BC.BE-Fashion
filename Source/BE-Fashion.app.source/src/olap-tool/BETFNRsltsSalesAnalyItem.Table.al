@@ -7,6 +7,7 @@ table 5407613 "BET FN Rslts Sales Analy Item"
 
     Caption = 'Results Sales Analysis Artikel';
     DataClassification = CustomerContent;
+    Access = Public;
     Permissions =
         tabledata "BET FN Rslts Sales Analy Item" = R;
 

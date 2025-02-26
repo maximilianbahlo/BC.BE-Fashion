@@ -1,5 +1,6 @@
 enum 5079245 "BET FN Rest. Stat. Grouping"
 {
+    Access = Public;
     Caption = 'Restacking Statistics Grouping';
 
     value(0; "")

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407649 "BET FN T115SalesCrMemoLineEH"
 {
+    Access = Public;
+
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Line", OnBeforeDeleteEvent, '', false, false)]

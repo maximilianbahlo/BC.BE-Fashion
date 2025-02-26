@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
 {
+    Access = Public;
+
     trigger OnRun()
     var
         PriceCalculationSetup: Record "Price Calculation Setup";

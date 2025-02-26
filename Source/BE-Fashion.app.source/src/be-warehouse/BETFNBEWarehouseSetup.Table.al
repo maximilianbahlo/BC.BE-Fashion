@@ -8,6 +8,7 @@ table 5232650 "BET FN BE Warehouse Setup"
     Caption = 'BE-Warehouse Setup';
     LookupPageId = "BET FN BE Warehouse Setup";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

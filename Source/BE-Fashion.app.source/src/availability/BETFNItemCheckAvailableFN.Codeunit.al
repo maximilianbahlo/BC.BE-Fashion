@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079218 "BET FN Item Check Available FN"
 {
+    Access = Public;
+
     [Obsolete('#32253 Pending removal - Parameter IsWarning useless', '24.2')]
     procedure SalesLineShowWarning2(SalesLine: Record "Sales Line"; OldSalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean)
     var
@@ -12,6 +14,7 @@ codeunit 5079218 "BET FN Item Check Available FN"
         IsHandled := true;
         BETFNItemJnlLineFuncs2.CheckSalesLineAvailability_FN(SalesLine, OldSalesLine, true);
     end;
+
     /// <summary>
     /// Replace cronus warning with fashion warning.
     /// </summary>

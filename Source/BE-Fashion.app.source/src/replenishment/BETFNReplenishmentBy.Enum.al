@@ -1,6 +1,7 @@
 enum 5079258 "BET FN Replenishment By"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

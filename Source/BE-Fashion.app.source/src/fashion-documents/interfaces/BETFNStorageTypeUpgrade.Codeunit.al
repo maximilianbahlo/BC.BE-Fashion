@@ -1,6 +1,7 @@
 codeunit 5079314 "BET FN Storage Type Upgrade"
 {
     Subtype = Upgrade;
+    Access = Public;
 
     trigger OnUpgradePerCompany()
     var

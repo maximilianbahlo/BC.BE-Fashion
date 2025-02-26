@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079429 "BET FN Caption Mgt Funcs"
 {
+    Access = Public;
+
     procedure GetCaptionFromCaptionArea(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         case CaptionArea of

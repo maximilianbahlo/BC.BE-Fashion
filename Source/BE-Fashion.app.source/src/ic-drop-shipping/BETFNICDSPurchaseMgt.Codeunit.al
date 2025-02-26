@@ -1,5 +1,6 @@
 codeunit 5079371 "BET FN ICDS Purchase Mgt."
 {
+    Access = Public;
     procedure SynchICDropShippingPurchase(SalesHeader: Record "Sales Header")
     var
         PurchaseHeader: Record "Purchase Header";

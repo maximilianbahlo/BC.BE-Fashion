@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079344 "BET FN Item Req. Source Mgt."
 {
+    Access = Public;
+
     /// <summary>
     /// Handles the source document changes after an update of the "Quantity Received".
     /// </summary>

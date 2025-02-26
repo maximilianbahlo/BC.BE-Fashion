@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079404 "BET FN Global Dimension Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// UpdateLocationGlobalDimCode_FN.

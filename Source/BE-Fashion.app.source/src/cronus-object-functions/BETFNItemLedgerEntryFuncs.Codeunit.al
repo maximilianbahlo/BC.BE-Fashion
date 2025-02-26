@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232557 "BET FN Item Ledger Entry Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckIfItemVariantHasInventory.

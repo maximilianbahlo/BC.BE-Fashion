@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407709 "BET FN EDI Partner Mgt"
 {
+    Access = Public;
+
     procedure GetEDIPartnerSeason(EDIPartnerCode_P: Code[10]; SeasonCodeInternal_P: Code[10]): Text[30]
     var
         EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";

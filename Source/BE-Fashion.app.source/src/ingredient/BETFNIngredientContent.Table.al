@@ -8,6 +8,7 @@ table 5138712 "BET FN Ingredient Content"
     DrillDownPageId = "BET FN Ingredient Content";
     LookupPageId = "BET FN Ingredient Content";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

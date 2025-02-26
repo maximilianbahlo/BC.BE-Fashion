@@ -5,6 +5,7 @@
 permissionset 5079200 "BET FN Admin"
 {
     Caption = 'BE-terna Fashion Admin';
+    Access = Public;
     Assignable = true;
     Permissions =
                 tabledata "BET FN BE Warehouse Setup" = RIMD,

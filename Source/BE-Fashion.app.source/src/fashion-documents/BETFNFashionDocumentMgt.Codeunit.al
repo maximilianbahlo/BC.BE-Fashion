@@ -6,7 +6,7 @@
 
 codeunit 5232724 "BET FN Fashion Document Mgt"
 {
-
+    Access = Public;
 
     var
         CalledFromItemDelete_G: Boolean;

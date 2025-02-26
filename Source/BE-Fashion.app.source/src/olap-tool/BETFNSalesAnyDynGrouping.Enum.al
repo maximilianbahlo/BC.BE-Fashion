@@ -4,6 +4,8 @@
 /// </summary>
 enum 5079260 "BET FN Sales Any Dyn Grouping"
 {
+    Access = Public;
+
     /// <summary>
     /// Value Number.
     /// </summary>

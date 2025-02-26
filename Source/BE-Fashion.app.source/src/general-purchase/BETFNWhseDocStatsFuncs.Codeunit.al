@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138691 "BET FN Whse Doc Stats Funcs"
 {
-
+    Access = Public;
 
     procedure ShowStatistics(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var

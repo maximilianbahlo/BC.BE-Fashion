@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079474 "BET FN Production BOM Hd Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// OnAfterValidateStatus_FN.

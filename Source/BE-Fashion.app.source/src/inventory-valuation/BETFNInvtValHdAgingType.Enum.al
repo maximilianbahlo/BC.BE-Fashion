@@ -6,6 +6,7 @@
 enum 5594082 "BET FN Invt Val Hd Aging Type"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// Season.

@@ -9,6 +9,7 @@ table 5407643 "BET FN BI Test Tool Parameter"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN BI Test Tool List";
     DrillDownPageId = "BET FN BI Test Tool List";
+    Access = Public;
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = R,
         tabledata "BET FN BI Test Tool Results" = RD;

@@ -8,6 +8,7 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
 
     Caption = 'Admeasurement Template Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

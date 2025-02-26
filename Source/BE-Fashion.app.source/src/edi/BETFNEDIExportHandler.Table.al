@@ -9,6 +9,7 @@ table 5407710 "BET FN EDI Export Handler"
     DrillDownPageId = "BET FN EDI Export Handler List";
     LookupPageId = "BET FN EDI Export Handler List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

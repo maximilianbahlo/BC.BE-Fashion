@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079454 "BET FN T8510 OverRecCode EH"
 {
+    Access = Public;
+
     trigger OnRun()
     begin
     end;

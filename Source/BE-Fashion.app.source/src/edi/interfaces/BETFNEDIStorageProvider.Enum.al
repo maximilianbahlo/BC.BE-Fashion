@@ -5,6 +5,7 @@
 /// </summary>
 enum 5079221 "BET FN EDI Storage Provider" implements "BET FN EDI Storage"
 {
+    Access = Public;
     Extensible = true;
     DefaultImplementation = "BET FN EDI Storage" = "BET FN EDI Az Blob Storage";
     UnknownValueImplementation = "BET FN EDI Storage" = "BET FN EDI Unknown Storage";

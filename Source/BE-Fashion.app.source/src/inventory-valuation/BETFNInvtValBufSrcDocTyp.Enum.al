@@ -5,6 +5,7 @@
 enum 5594083 "BET FN Invt Val Buf SrcDoc Typ"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// Inventory Valuation.

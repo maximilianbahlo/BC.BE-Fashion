@@ -10,6 +10,7 @@ table 5079292 "BET FN Distribution Line Sale"
     DrillDownPageId = "BET FN Distribution Ln Ord Lt";
     LookupPageId = "BET FN Distribution Ln Ord Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {
@@ -184,7 +185,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     CalculateQtyProposal(Rec);
             end;
         }
-        field(22; Sorting; Integer)
+        field(22; "Sorting"; Integer)
         {
             Caption = 'Sorting';
             ToolTip = 'Specifies the Sorting.';

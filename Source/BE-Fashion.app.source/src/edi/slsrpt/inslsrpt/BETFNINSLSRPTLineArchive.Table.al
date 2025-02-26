@@ -8,6 +8,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
 
     Caption = 'IN SLSRPT Line Archive';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

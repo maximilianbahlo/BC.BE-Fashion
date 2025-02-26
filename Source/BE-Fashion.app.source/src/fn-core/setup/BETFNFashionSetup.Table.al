@@ -7,6 +7,7 @@ table 5079200 "BET FN Fashion Setup"
     Caption = 'BE-terna Fashion Setup';
     DataCaptionFields = "Key";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

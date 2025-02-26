@@ -9,6 +9,7 @@ table 5079416 "BET FN Package Line"
     DrillDownPageId = "BET FN Package Line List";
     LookupPageId = "BET FN Package Line List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

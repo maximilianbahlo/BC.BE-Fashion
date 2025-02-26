@@ -6,6 +6,7 @@ table 5232720 "BET FN Picking Prop Qty Buf"
 {
     Caption = 'Picking Prop. Qty. Buffer';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

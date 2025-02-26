@@ -6,6 +6,7 @@ table 5407654 "BET FN Logistic Correction Ln"
 {
     Caption = 'Logistic Correction Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

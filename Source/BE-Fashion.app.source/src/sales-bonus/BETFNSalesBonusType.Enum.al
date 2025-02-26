@@ -5,6 +5,7 @@
 enum 5079234 "BET FN Sales Bonus Type"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; Amount) { Caption = 'Amount'; }

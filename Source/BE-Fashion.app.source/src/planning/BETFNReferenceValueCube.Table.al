@@ -5,6 +5,7 @@
 table 5138651 "BET FN Reference Value Cube"
 {
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

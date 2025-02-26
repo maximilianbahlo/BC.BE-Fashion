@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407609 "BET FN OLAP Mgt"
 {
-
+    Access = Public;
 
     var
         DialogMgt: Codeunit "BET FN Dialog Mgt";

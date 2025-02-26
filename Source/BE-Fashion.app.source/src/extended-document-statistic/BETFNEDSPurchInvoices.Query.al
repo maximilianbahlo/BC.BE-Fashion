@@ -1,6 +1,7 @@
 query 5594136 "BET FN EDS Purch. Invoices"
 {
     // version FN,EDS
+    Access = Public;
 
     elements
     {

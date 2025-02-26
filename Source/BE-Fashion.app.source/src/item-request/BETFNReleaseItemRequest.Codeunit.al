@@ -6,6 +6,7 @@ codeunit 5079296 "BET FN Release Item Request"
 {
 
     TableNo = "BET FN Item Request Header";
+    Access = Public;
 
     var
         BETFNItemRequestHeaderGlobal: Record "BET FN Item Request Header";

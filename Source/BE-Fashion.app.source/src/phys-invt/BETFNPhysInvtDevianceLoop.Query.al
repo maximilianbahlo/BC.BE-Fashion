@@ -4,7 +4,7 @@
 /// </summary>
 query 5407543 "BET FN Phys Invt Deviance Loop"
 {
-
+    Access = Public;
     OrderBy = ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
 
     elements

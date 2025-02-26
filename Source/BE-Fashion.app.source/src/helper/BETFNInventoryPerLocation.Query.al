@@ -6,6 +6,7 @@ query 5232711 "BET FN Inventory Per Location"
 {
 
     Caption = 'Item Inventory per Location';
+    Access = Public;
 
     elements
     {

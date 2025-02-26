@@ -7,6 +7,7 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Admeas Prod Rec Txt";
     DrillDownPageId = "BET FN Admeas Prod Rec Txt";
+    Access = Public;
 
     fields
     {

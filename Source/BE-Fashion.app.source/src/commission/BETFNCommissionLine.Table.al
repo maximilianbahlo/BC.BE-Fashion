@@ -10,6 +10,7 @@ table 5079325 "BET FN Commission Line"
     DrillDownPageId = "BET FN Commission Lines";
     LookupPageId = "BET FN Commission Lines";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

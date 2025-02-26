@@ -7,6 +7,7 @@ table 5079334 "BET FN Price Notif. Buffer"
     Caption = 'Price Notification Entry';
     DataClassification = CustomerContent;
     TableType = Temporary;
+    Access = Public;
 
     fields
     {

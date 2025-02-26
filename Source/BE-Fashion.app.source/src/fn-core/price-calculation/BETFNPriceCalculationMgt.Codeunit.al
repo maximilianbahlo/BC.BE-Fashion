@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079244 "BET FN Price Calculation Mgt"
 {
+    Access = Public;
 
     // SKe 24.08.2021 - #15228 added calculation.
 

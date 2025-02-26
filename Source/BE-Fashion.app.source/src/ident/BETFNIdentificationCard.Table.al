@@ -11,6 +11,7 @@ table 5079201 "BET FN Identification Card"
     DrillDownPageId = "BET FN Identification Nos Lt";
     LookupPageId = "BET FN Identification Nos Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

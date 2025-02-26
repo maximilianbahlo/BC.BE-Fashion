@@ -7,6 +7,8 @@ table 5407658 "BET FN Param Dly Sales Cmpsn"
 
     Caption = 'Param. Daily Sales Comparison';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

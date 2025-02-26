@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079263 "BET FN C7020 Sls Line Price EH"
 {
+    Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", OnAfterSetPrice, '', false, false)]
     local procedure OnAfterFillBestLine_FN(var SalesLine: Record "Sales Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")

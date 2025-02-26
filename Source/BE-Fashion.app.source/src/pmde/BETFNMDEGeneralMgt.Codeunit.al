@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407666 "BET FN MDE General Mgt"
 {
+    Access = Public;
+
     /// <summary>
     /// Determines the corresponding value of Enum "BET FN MDE Scanned Value" for a scanned barcode
     /// </summary>

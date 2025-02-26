@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FindAndSetWhsShipFromCustLedgerEntry.

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232699 "BET FN OLAP Setup Wizard"
 {
+    Access = Public;
+
     var
         BETFNWizardNotif: Notification;
         SetupTxt: Label 'Set up BE-OLAP';

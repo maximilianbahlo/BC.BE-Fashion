@@ -7,6 +7,7 @@ table 5079316 "BET FN Mobile Item Sizes"
     DataClassification = CustomerContent;
     TableType = Temporary;
     Caption = 'Sizes';
+    Access = Public;
 
     fields
     {

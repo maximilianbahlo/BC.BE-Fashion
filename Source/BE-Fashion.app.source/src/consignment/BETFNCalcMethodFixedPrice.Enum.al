@@ -5,7 +5,7 @@
 enum 5079263 "BET FN Calc Method Fixed Price"
 {
     Extensible = true;
-
+    Access = Public;
 
     value(0; " ")
     {

@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5138662 "BET FN Warehouse Post Shpt"
 {
+    Access = Public;
     Permissions = tabledata "Whse. Item Tracking Line" = r,
                   tabledata "Posted Whse. Shipment Header" = im,
                   tabledata "Posted Whse. Shipment Line" = i;

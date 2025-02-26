@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407704 "BET FN EDI Import Message"
 {
+    Access = Public;
 
     trigger OnRun()
     var

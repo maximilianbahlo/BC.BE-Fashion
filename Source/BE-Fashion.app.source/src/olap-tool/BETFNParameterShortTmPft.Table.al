@@ -6,6 +6,8 @@ table 5407618 "BET FN Parameter Short Tm Pft"
 {
     Caption = 'Parameter Short Term Profit';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

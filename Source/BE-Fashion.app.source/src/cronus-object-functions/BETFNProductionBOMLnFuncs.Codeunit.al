@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232585 "BET FN Production BOM Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// DeleteAssignedData.

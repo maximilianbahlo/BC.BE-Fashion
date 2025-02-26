@@ -5,6 +5,7 @@
 codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 {
     TableNo = "Transfer Header";
+    Access = Public;
 
     trigger OnRun()
     begin
@@ -161,7 +162,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                 // buffer modified item request lines to create new transfer order(s) and forward the canceled quantities
                 if BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Canceled Quantity" then begin
                     BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
-                    
+
                     BETFNItemRequestLine."Transfer-from Code" := NewTransferFromLocationCode;
                     BETFNItemRequestLine."Cancel Reason Code" := '';
                     BETFNItemRequestLine."Canceled Quantity" := 0;

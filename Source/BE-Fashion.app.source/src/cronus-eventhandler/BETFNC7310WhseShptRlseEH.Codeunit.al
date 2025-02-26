@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 7310 "Whse.-Shipment Release".
+/// Codeunit contains event subscribers for codeunit 7310 "BET FN Whse.-Shipment Release".
 /// Modules: [cronus-object-functions] [customer-block] [prepayment] [edi] [pmde]
 /// </summary>
 codeunit 5407806 "BET FN C7310WhseShptRlseEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", OnBeforeRelease, '', false, false)]
     local procedure OnBeforeRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var

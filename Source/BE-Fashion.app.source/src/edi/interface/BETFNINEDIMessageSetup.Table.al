@@ -4,6 +4,7 @@ table 5079343 "BET FN IN EDI Message Setup"
     Caption = 'IN EDI Message Setup';
     LookupPageId = "BET FN IN EDI Message Setup";
     DrillDownPageId = "BET FN IN EDI Message Setup";
+    Access = Public;
 
     fields
     {

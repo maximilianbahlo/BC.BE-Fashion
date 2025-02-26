@@ -10,6 +10,7 @@ table 5079239 "BET FN Agent"
     DrillDownPageId = "BET FN Agent List";
     LookupPageId = "BET FN Agent List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

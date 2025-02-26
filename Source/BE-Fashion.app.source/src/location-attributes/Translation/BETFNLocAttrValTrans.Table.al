@@ -4,6 +4,7 @@ table 5079272 "BET FN Loc Attr Val Trans"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Loc Attr Val Trans";
     DrillDownPageId = "BET FN Loc Attr Val Trans";
+    Access = Public;
 
     fields
     {

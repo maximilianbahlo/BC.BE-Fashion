@@ -8,6 +8,7 @@ table 5079358 "BET FN Fashion Dimension 2"
     DrillDownPageId = "BET FN Fashion Dimension 2";
     LookupPageId = "BET FN Fashion Dimension 2";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

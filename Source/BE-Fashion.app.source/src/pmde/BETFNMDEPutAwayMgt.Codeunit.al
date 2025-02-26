@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5407668 "BET FN MDE Put Away Mgt"
 {
-
+    Access = Public;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

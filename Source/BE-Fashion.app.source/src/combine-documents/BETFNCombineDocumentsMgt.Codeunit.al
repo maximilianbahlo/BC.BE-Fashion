@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079283 "BET FN Combine Documents Mgt."
 {
+    Access = Public;
+
     trigger OnRun()
     begin
         BatchCombineDocuments();

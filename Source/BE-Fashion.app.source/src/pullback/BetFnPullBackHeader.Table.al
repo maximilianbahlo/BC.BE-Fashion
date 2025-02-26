@@ -7,6 +7,7 @@ table 5594100 "BET FN Pull Back Header"
     DrillDownPageId = "BET FN Pull Back List";
     LookupPageId = "BET FN Pull Back List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

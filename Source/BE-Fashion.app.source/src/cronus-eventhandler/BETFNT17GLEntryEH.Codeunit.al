@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407800 "BET FN T17GLEntryEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"G/L Entry", OnAfterCopyGLEntryFromGenJnlLine, '', false, false)]
     local procedure OnAfterCopyGLEntryFromGenJnlLine_FN(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
     var

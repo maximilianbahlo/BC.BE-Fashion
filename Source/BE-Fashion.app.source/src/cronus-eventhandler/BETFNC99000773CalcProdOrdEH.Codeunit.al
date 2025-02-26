@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 99000773 "Calculate Prod. Order".
+/// Codeunit contains event subscribers for codeunit 99000773 "BET FN Calculate Prod. Order".
 /// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407905 "BET FN C99000773CalcProdOrdEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Calculate Prod. Order", OnTransferBOMOnAfterSetFiltersProdBOMLine, '', false, false)]
     local procedure OnTransferBOMOnAfterSetFiltersProdBOMLine_FN(var ProdBOMLine: Record "Production BOM Line"; ProdOrderLine: Record "Prod. Order Line")
     var

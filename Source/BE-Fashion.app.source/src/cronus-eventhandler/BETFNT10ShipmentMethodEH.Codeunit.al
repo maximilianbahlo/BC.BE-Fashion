@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407635 "BET FN T10ShipmentMethodEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Shipment Method", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record "Shipment Method"; RunTrigger: Boolean)
     var

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// InsertRegistWhseActivityRequest.

@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232588 "BET FN Return Shpt Ln Funcs"
 {
+    Access = Public;
 
     /// <summary>
     /// SetVendorItemNoToUppercase.

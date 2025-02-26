@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079463 "BET FN IN INVRPT Mgt"
 {
+    Access = Public;
+
     var
         HideDialog_G: Boolean;
 

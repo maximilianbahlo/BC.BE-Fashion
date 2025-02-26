@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5138683 "BET FN Archive Mgt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. fakt.).

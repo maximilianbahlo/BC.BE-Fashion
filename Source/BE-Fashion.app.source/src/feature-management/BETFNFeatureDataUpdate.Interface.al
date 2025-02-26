@@ -1,9 +1,11 @@
 /// <summary>
 /// [feature-management]
-/// Interface defines methods for feature data update task management.
+/// Interface_"defines methods for feature data update task management."
 /// </summary>
 interface "BET FN Feature Data Update"
 {
+    Access = Public;
+
     /// <summary>
     /// Searches the database for data that must be updated before the feature can be enabled. 
     /// </summary>

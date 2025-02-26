@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079402 "BET FN Purchase Header Funcs"
 {
+    Access = Public;
+
     //                          "SetExpRecptDateStyle_FN" aus TAB38 ausgelagert
     //                          "OnAfterValidateLeadTimeCalculation_FN", "OnBeforeValidateDocumentDate_FN",
     //                          "OnUpdatePurchLinesByChangedFieldName_FN", "RecreateCommissionLines_FN",

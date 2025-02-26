@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138709 "BET FN Sales Cr Memo Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// DeletePstdDocCommissionLines_FN.

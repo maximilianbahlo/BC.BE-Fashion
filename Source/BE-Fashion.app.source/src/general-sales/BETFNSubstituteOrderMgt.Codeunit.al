@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079393 "BET FN Substitute Order Mgt"
 {
-
+    Access = Public;
 
     procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var

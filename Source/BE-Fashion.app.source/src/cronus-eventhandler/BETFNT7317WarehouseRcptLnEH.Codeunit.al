@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeValidateEvent, "Variant Code", false, false)]
     local procedure OnBeforeValidateVariantCode(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var

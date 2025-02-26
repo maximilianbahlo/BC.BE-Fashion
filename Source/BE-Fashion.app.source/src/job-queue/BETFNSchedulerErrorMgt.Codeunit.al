@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232538 "BET FN Scheduler Error Mgt"
 {
+    Access = Public;
 
     trigger OnRun()
     var

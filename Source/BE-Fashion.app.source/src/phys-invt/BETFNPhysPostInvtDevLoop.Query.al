@@ -4,6 +4,7 @@
 /// </summary>
 query 5407544 "BET FN Phys Post Invt Dev Loop"
 {
+    Access = Public;
     OrderBy = ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
 
     elements

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetSingleOutboundDoc_FN.

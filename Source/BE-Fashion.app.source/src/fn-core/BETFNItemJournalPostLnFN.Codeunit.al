@@ -6,6 +6,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 {
 
     TableNo = "Item Journal Line";
+    Access = Public;
 
     trigger OnRun()
     var

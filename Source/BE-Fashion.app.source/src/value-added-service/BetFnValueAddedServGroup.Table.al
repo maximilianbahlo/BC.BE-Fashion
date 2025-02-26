@@ -10,6 +10,7 @@ table 5594072 "BET FN Value Added Serv. Group"
     DrillDownPageId = "BET FN Value Added Serv. Group";
     LookupPageId = "BET FN Value Added Serv. Group";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

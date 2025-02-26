@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079449 "BET FN Purchase Post Prt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetPostingFlagsForICPurchaseOrder.

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407654 "BET FN Posting Logistic Cor"
 {
+    Access = Public;
+
     procedure PostCorrectionDoc(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
     var
         LogisticCorrectionLine: Record "BET FN Logistic Correction Ln";

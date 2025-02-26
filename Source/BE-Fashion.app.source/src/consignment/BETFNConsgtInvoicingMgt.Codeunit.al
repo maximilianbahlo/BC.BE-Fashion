@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment Invoicing"
 {
+    Access = Public;
+
     /// <summary>
     /// FindPurchRcptLinesFromEDIExportEntry.
     /// </summary>

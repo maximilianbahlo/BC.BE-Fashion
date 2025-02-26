@@ -6,6 +6,7 @@ table 5079303 "BET FN IC Inbox Item Chrg"
 {
     Caption = 'IC Inbox Item Charge Assignment';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

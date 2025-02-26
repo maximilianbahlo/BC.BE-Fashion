@@ -8,6 +8,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
     DrillDownPageId = "BET FN Planning Doc Lvl Buf";
     LookupPageId = "BET FN Planning Doc Lvl Buf";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

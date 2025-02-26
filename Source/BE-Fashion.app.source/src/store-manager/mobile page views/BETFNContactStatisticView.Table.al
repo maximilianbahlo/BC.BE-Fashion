@@ -5,6 +5,7 @@ table 5079429 "BET FN Contact Statistic View"
 {
     TableType = Temporary;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407674 "BET FN Picking Carriage Funcs"
 {
+    Access = Public;
+
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 

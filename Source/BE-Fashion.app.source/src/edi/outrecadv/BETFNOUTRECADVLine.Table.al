@@ -7,6 +7,7 @@ table 5232663 "BET FN OUT RECADV Line"
 
     Caption = 'OUT RECADV Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

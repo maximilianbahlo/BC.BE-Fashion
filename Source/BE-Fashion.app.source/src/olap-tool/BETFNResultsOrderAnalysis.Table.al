@@ -7,6 +7,8 @@ table 5407657 "BET FN Results Order Analysis"
 
     Caption = 'Results Order Analysis';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

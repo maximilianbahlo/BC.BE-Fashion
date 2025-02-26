@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
 {
-
+    Access = Public;
 
     var
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";

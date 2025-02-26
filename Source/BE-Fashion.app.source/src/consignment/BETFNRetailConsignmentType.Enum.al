@@ -1,6 +1,7 @@
 enum 5079239 "BET FN Retail Consignment Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 {
-
+    Access = Public;
 
     var
         SizeCode_G: Code[10];

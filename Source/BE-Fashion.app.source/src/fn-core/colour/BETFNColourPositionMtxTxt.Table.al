@@ -9,6 +9,7 @@ table 5138674 "BET FN Colour Position Mtx Txt"
     DrillDownPageId = "BET FN Colour Position Mtx Txt";
     LookupPageId = "BET FN Colour Position Mtx Txt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

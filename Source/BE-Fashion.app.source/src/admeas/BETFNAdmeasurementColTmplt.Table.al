@@ -8,6 +8,7 @@ table 5138695 "BET FN Admeasurement Col Tmplt"
     DrillDownPageId = "BET FN Admeasurement Col Tmplt";
     LookupPageId = "BET FN Admeasurement Col Tmplt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

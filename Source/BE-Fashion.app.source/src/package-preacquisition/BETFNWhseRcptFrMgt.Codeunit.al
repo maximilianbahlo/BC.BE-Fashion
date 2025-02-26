@@ -1,5 +1,6 @@
 codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 {
+    Access = Public;
     procedure SelectWhseRcptPackages(BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H.")
     var
         BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";

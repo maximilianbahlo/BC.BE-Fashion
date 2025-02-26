@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407708 "BET FN Create Consgt Diff Ord"
 {
+    Access = Public;
 
     trigger OnRun()
     var

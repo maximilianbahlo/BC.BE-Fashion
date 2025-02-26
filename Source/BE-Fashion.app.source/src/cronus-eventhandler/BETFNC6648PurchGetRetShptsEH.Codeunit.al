@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407895 "BET FN C6648PurchGetRetShptsEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Return Shipments", OnRunOnAfterSetReturnShptLineFilters, '', false, false)]
     local procedure OnRunOnAfterSetReturnShptLineFilters_FN(var ReturnShipmentLine: Record "Return Shipment Line"; PurchaseHeader: Record "Purchase Header")
     var

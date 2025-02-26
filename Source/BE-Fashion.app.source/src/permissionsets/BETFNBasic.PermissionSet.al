@@ -2,6 +2,7 @@ permissionset 5079201 "BET FN Basic"
 {
     Caption = 'Fashion Basic';
     Assignable = true;
+    Access = Public;
     Permissions =
                 tabledata "BET FN Accessory" = RIMD,
                 tabledata "BET FN Accessory Class" = RIMD,

@@ -8,6 +8,7 @@ table 5407597 "BET FN Quality Check Rating"
     DrillDownPageId = "BET FN Quality Check Ratings";
     LookupPageId = "BET FN Quality Check Ratings";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

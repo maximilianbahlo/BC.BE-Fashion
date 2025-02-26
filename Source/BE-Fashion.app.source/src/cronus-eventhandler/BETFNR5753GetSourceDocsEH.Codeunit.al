@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232615 "BET FN R5753GetSourceDocsEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnSalesLineOnAfterGetRecordOnBeforeCreateRcptHeader, '', false, false)]
     local procedure OnSalesLineOnAfterGetRecordOnBeforeCreateRcptHeader_FN(SalesLine: Record "Sales Line"; var WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WhseHeaderCreated: Boolean; var OneHeaderCreated: Boolean)
     var

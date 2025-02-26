@@ -11,6 +11,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Physical Inventory Mgt";
     DrillDownPageId = "BET FN Physical Inventory Mgt";
+    Access = Public;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5407834 "BET FN Component Prov Dtl Ln"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Comp.Prov.Detail.Lines";
     DrillDownPageId = "BET FN Comp.Prov.Detail.Lines";
+    Access = Public;
 
     fields
     {

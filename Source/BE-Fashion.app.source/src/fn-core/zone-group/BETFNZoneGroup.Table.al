@@ -8,6 +8,7 @@ table 5232654 "BET FN Zone Group"
     DrillDownPageId = "BET FN Zone Group";
     LookupPageId = "BET FN Zone Group";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079284 "BET FN C1990GuidedExperienceEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", OnRegisterAssistedSetup, '', false, false)]
     local procedure OnRegisterAssistedSetup()
     var

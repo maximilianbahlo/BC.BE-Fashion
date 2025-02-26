@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079403 "BET FN Purchase Line Functions"
 {
+    Access = Public;
 
     Permissions = tabledata "Purch. Rcpt. Line" = rm,
                   tabledata "Return Shipment Line" = rm;

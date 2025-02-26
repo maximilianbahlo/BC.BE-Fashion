@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138652 "BET FN IN REMADV Mgt"
 {
-
+    Access = Public;
 
     [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
     procedure ImportFromFile(FileName_P: Text[250])

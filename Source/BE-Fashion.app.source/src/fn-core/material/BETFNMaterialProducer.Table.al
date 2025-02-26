@@ -8,6 +8,7 @@ table 5138705 "BET FN Material Producer"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Material Producer";
     DrillDownPageId = "BET FN Material Producer";
+    Access = Public;
 
     fields
     {

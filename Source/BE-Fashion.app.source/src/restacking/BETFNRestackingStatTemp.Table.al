@@ -6,6 +6,7 @@ table 5079370 "BET FN Restacking Stat. Temp"
     Caption = 'Restacking Quantity Statistic';
     DataClassification = CustomerContent;
     TableType = Temporary;
+    Access = Public;
 
     fields
     {

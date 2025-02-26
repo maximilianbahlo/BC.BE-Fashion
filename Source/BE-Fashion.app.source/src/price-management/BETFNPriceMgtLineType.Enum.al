@@ -1,6 +1,7 @@
 enum 5079242 "BET FN Price Mgt Line Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Location)
     {

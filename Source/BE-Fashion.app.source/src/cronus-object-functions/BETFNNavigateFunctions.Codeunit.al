@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079227 "BET FN Navigate Functions"
 {
+    Access = Public;
 
     /// <summary>
     /// FindPostedLogCorrHeader.

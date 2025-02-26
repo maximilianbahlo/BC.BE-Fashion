@@ -3,7 +3,7 @@
 /// </summary>
 codeunit 5079232 "BET FN Item Search Mgt."
 {
-
+    Access = Public;
 
     var
         OnlyWithInventory_G: Boolean;

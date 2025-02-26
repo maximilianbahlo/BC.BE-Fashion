@@ -7,6 +7,8 @@ table 5407647 "BET FN Param Chief Exectv Info"
 
     Caption = 'Param. Chief Executive Info';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

@@ -5,7 +5,7 @@
 /// // TODO: Anpassung für Gutschriftssuche
 codeunit 5407520 "BET FN Document Search Mgt."
 {
-
+    Access = Public;
 
     var
         InclArchiv_G: Boolean;

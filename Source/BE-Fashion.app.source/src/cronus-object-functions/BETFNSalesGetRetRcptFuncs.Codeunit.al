@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138675 "BET FN Sales Get RetRcpt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetFNFilters.

@@ -1,6 +1,7 @@
 query 5594139 "BET FN EDS Sales Invoices"
 {
     // version FN,EDS
+    Access = Public;
 
     elements
     {

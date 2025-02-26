@@ -7,6 +7,7 @@ table 5079301 "BET FN Mobile Item Inf Scn"
     DataClassification = CustomerContent;
     TableType = Temporary;
     Caption = 'Item Information';
+    Access = Public;
 
     fields
     {

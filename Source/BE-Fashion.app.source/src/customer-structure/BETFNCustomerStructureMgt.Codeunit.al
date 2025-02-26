@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407529 "BET FN Customer Structure Mgt"
 {
+    Access = Public;
+
     var
         CompanyFilter_GT: Record Company;
         ShowCompleteStructure_G: Boolean;

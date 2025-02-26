@@ -9,6 +9,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
     DrillDownPageId = "BET FN Collective Inv Lt Lt";
     LookupPageId = "BET FN Collective Inv Lt Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

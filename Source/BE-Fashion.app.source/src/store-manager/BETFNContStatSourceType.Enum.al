@@ -4,6 +4,7 @@
 enum 5594150 "BET FN Cont Stat Source Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Contact)
     {

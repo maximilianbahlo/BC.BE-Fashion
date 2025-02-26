@@ -9,6 +9,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
     DrillDownPageId = "BET FN Posted Price Mgt Lt";
     LookupPageId = "BET FN Posted Price Mgt Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

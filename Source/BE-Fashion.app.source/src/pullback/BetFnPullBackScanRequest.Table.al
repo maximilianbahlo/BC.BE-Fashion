@@ -7,6 +7,7 @@ table 5594104 "BET FN Pull Back Scan Request"
     DrillDownPageId = "BET FN Pull Back Scan Req.s";
     LookupPageId = "BET FN Pull Back Scan Req.s";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232551 "BET FN Purchase Inv Hdr Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// OnAfterDelete_FN.

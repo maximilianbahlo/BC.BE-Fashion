@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillFNFieldsInLineBuffer.

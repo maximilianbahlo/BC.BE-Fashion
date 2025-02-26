@@ -3,7 +3,7 @@
 /// </summary>
 codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetDocuments.

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079436 "BET FN Sales Get Shpt Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetSalesShpLineFilters_FN.

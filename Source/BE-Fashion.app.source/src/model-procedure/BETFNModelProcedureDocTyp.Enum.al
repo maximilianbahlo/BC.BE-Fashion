@@ -5,6 +5,7 @@
 enum 5079204 "BET FN Model Procedure Doc Typ"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; Quote) { Caption = 'Quote'; }

@@ -13,6 +13,7 @@ table 5079211 "BET FN Lot Header"
     DrillDownPageId = "BET FN Lot List";
     LookupPageId = "BET FN Lot List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

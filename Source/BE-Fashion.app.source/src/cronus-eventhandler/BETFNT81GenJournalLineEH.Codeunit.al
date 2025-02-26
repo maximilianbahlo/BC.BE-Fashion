@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407630 "BET FN T81GenJournalLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnAfterCopyGenJnlLineFromPurchHeader, '', false, false)]
     local procedure OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader: Record "Purchase Header"; var GenJournalLine: Record "Gen. Journal Line")
     var

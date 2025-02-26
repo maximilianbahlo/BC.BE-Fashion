@@ -7,6 +7,7 @@ table 5594121 "BET FN Last Receipt Date"
     DrillDownPageId = "BET FN Last Receipt Date";
     LookupPageId = "BET FN Last Receipt Date";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -6,6 +6,8 @@ table 5407617 "BET FN Results Brief Info Dyn"
 {
     Caption = 'Results Brief Info Dynamic';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079369 "BET FN Fashion Checklist"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", OnAfterLogin, '', false, false)]
     local procedure OnAfterLogIn()
     var

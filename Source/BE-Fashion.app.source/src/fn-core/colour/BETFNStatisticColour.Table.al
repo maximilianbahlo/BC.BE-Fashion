@@ -9,6 +9,7 @@ table 5079218 "BET FN Statistic Colour"
     DrillDownPageId = "BET FN Statistic Colours";
     LookupPageId = "BET FN Statistic Colours";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

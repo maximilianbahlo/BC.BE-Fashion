@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407858 "BET FN Barcode Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Creates a base64 image string that works for rdlc layouts with removed mime types.

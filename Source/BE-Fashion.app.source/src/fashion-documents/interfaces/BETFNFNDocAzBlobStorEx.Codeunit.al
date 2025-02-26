@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc Storage Ex"
 {
+    Access = Public;
+
     var
         BlobStorageBaseUrlLbl: Label 'https://%1.blob.core.windows.net', Comment = '%1 = Storage Account Name', Locked = true;
         BETFNFashionDocTypAssgdNotFoundErr: Label 'Fashion document type assignment not found for source table %1 and attachment type %2.', Comment = '%1: Source Table, %2: Attachment Type';

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407684 "BET FN Fashion Purchase Mgt"
 {   
+    Access = Public;
+
    internal procedure ShowOrCountVendorForAgencyOrFactory(ActionType1: Option Show1,Count1; Vendor: Record Vendor) NoOfVendors: Integer;
     var
         BETFNAgenciesAssigned: Record "BET FN Agencies Assigned";

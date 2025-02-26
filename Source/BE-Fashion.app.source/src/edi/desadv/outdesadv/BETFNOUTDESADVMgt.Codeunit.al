@@ -8,7 +8,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     //                   AddBom hinzugefügt
     //                   Use UTF-8 Files ergänzt
     //                         Gewicht - Korrekte Variable verwenden
-
+    Access = Public;
     Permissions = tabledata "Sales Shipment Header" = rm,
                   tabledata "Posted Whse. Shipment Header" = rm;
 

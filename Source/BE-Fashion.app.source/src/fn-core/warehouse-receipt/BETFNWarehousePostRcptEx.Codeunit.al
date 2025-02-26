@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
 {
+    Access = Public;
+
     Permissions = tabledata "Whse. Item Entry Relation" = i,
                   tabledata "Posted Whse. Receipt Header" = i,
                   tabledata "Posted Whse. Receipt Line" = i;

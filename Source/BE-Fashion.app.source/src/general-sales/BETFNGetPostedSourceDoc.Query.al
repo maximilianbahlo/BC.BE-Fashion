@@ -4,7 +4,7 @@
 /// </summary>
 query 5407547 "BET FN Get Posted Source Doc"
 {
-
+    Access = Public;
 
     elements
     {

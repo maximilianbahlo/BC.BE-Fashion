@@ -11,6 +11,8 @@ table 5079396 "BET FN Replenishment Header"
     DrillDownPageId = "BET FN Replenishment List";
     LookupPageId = "BET FN Replenishment List";
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "No."; Code[20])

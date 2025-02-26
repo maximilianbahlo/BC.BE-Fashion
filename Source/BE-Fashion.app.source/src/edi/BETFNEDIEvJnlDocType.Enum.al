@@ -2,8 +2,7 @@ enum 5079270 "BET FN EDI Ev. Jnl. Doc. Type"
 {
     Caption = 'EDI Event Journal Document Type';
     Extensible = true;
-    // Original option
-    // OptionMembers = " ","IN PRICAT","IN ORDERS","IN ORDRSP","IN DESADV","IN SLSRPT","IN INVRPT","OUT PRICAT","OUT ORDERS","OUT ORDRSP","OUT DESADV","OUT SLSRPT","OUT INVRPT","IN INVOIC","OUT INVOIC","IN REM ADV","OUT REC ADV";
+    Access = Public;
 
     value(0; " ")
     {

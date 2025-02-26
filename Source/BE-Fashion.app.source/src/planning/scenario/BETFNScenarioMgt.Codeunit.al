@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138641 "BET FN Scenario Mgt"
 {
-
+    Access = Public;
 
     var
         CurrentMonth_G: Date;

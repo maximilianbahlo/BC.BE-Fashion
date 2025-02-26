@@ -8,6 +8,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
     DrillDownPageId = "BET FN Calculation Templates";
     LookupPageId = "BET FN Calculation Templates";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

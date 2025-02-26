@@ -1,5 +1,6 @@
 codeunit 5079370 "BET FN IC Drop Shipping Mgt."
 {
+    Access = Public;
     procedure CheckWarehouseSetupForLocation(Location: Record Location)
     var
 

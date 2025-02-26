@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillFNFieldsInPostItemJnlLine.

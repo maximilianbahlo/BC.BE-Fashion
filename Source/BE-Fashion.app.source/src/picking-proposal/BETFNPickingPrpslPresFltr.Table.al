@@ -7,6 +7,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
 
     Caption = 'Picking Proposal Pres. Filter';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

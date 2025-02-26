@@ -8,6 +8,7 @@ table 5079294 "BET FN Trans Order Rejection"
     DataClassification = CustomerContent;
     DrillDownPageId = "BET FN Trans Order Rejections";
     LookupPageId = "BET FN Trans Order Rejections";
+    Access = Public;
 
     fields
     {

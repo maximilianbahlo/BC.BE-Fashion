@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079476 "BET FN C8510 OverReceiptMgt EH"
 {
+    Access = Public;
     trigger OnRun()
     begin
     end;

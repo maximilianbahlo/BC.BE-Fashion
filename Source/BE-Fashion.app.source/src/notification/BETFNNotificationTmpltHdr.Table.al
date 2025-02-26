@@ -9,6 +9,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     DrillDownPageId = "BET FN Notification Tmplt View";
     LookupPageId = "BET FN Notification Tmplt View";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

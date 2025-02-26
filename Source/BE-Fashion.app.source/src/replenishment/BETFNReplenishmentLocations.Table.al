@@ -10,6 +10,7 @@ table 5079373 "BET FN Replenishment Locations"
     DrillDownPageId = "BET FN Replenishment Locations";
     LookupPageId = "BET FN Replenishment Locations";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

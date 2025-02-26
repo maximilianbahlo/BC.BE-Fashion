@@ -4,6 +4,7 @@
 /// </summary>
 query 5407662 "BET FN Get Whse Shpt For Stats"
 {
+    Access = Public;
 
     elements
     {

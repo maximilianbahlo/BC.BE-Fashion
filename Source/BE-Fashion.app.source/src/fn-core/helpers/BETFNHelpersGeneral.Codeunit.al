@@ -3,12 +3,16 @@
 /// </summary>
 codeunit 5079362 "BET FN Helpers General"
 {
+    Access = Public;
+
     /// <summary>
     /// Gets the default location set up in the Warehouse Employee table. Optionally throws an error, if no definite default location can be found.
     /// </summary>
     /// <param name="UserId">User ID referenced in the Warehouse Employee table.</param>
     /// <param name="ThrowErrors">If true, throws errors if no definite location code is found. If false, the procedure returns an empty code instead.</param>
     /// <returns>Location code.</returns>
+
+
     procedure GetDefaultLocation(UserId: Code[50]; ThrowErrors: Boolean): Code[10]
     var
         WarehouseEmployee: Record "Warehouse Employee";

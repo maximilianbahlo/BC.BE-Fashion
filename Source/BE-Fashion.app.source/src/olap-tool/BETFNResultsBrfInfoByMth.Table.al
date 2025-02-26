@@ -7,6 +7,7 @@ table 5407611 "BET FN Results Brf Info By Mth"
 
     Caption = 'Results Brief Info by Months';
     DataClassification = CustomerContent;
+    Access = Public;
     Permissions =
         tabledata "BET FN Results Brf Info By Mth" = R;
     fields

@@ -4,6 +4,7 @@
 /// </summary>
 query 5407703 "BET FN Rtl Consgt Purch Ln Chk"
 {
+    Access = Public;
 
     elements
     {

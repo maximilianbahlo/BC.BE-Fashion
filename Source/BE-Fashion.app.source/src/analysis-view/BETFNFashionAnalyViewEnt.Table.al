@@ -6,6 +6,7 @@ table 5079340 "BET FN Fashion Analy View Ent"
 {
     Caption = 'Analysis View Entry';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

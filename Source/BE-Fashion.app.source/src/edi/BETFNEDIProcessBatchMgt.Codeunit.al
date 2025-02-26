@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5407701 "BET FN EDI Process Batch Mgt"
 {
+    Access = Public;
 
     trigger OnRun()
     var

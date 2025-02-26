@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407673 "BET FN Scan Check Mgt"
 {
+    Access = Public;
+
     var
         TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
         BETFNScanCheckProcessType: Enum "BET FN Scan Check Process Type";

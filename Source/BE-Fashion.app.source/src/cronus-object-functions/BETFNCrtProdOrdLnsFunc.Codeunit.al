@@ -8,6 +8,8 @@
 /// </summary>
 codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 {
+    Access = Public;
+
     Permissions = tabledata Item = r,
                   tabledata "Sales Header" = r,
                   tabledata "Sales Line" = r,

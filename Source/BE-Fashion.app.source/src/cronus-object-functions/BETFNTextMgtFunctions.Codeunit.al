@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079428 "BET FN Text Mgt Functions"
 {
+    Access = Public;
+
     /// <summary>
     /// CreateDateFilter_FN.
     /// </summary>

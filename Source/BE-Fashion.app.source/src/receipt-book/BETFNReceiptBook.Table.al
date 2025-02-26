@@ -11,6 +11,7 @@ table 5079390 "BET FN Receipt Book"
     DrillDownPageId = "BET FN Receipt Book List";
     LookupPageId = "BET FN Receipt Book List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

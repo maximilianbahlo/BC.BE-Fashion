@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232661 "BET FN OUT RECADV Mgt"
 {
-
+    Access = Public;
 
     trigger OnRun()
     var

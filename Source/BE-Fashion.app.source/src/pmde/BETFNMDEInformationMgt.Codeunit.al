@@ -4,8 +4,7 @@
 /// </summary>
 codeunit 5407680 "BET FN MDE Information Mgt"
 {
-
-
+    Access = Public;
 
     /// <summary>
     /// GetMDEScanTitle.

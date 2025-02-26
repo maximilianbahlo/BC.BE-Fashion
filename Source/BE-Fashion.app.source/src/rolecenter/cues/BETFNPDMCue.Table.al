@@ -7,6 +7,8 @@ table 5232582 "BET FN PDM Cue"
 
     Caption = 'PDM Cue';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Primary Key"; Code[10])

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407749 "BET FN C311ItemCheckAvailEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", OnAfterItemJnlLineShowWarning, '', false, false)]
     local procedure OnAfterItemJnlLineShowWarning_FN(var ItemJournalLine: Record "Item Journal Line"; var ItemNetChange: Decimal; var IsHandled: Boolean)
     var

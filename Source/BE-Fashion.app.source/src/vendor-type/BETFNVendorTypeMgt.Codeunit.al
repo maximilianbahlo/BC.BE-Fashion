@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407718 "BET FN Vendor Type Mgt"
 {
-
+    Access = Public;
 
     procedure CheckIfChangeOfVendorTypeIsAllowed(var Vendor: Record Vendor; var xVendor: Record Vendor)
     var

@@ -8,6 +8,7 @@ table 5407708 "BET FN Export Schedule"
     DrillDownPageId = "BET FN Export Schedule List";
     LookupPageId = "BET FN Export Schedule List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

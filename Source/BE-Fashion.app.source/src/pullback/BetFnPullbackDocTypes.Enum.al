@@ -5,6 +5,7 @@
 enum 5079257 "BET FN Pull Back Doc Types"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; "Pull back-to Location")
     {

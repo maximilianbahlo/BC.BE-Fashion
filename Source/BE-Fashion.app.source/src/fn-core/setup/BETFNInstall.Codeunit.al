@@ -7,6 +7,7 @@
 codeunit 5079258 "BET FN Install"
 {
     Subtype = Install;
+    Access = Public;
 
     trigger OnInstallAppPerDatabase();
     var

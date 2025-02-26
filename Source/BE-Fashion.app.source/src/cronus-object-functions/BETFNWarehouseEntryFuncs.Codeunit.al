@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138667 "BET FN Warehouse Entry Funcs"
 {
-
+    Access = Public;
     Permissions = tabledata "Warehouse Entry" = rm;
 
 

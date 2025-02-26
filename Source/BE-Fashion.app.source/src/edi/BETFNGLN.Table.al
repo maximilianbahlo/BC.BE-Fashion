@@ -8,6 +8,7 @@ table 5407701 "BET FN GLN"
     DrillDownPageId = "BET FN GLN List";
     LookupPageId = "BET FN GLN List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

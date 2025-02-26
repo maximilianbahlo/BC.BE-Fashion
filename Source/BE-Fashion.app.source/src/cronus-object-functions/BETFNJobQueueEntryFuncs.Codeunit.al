@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232553 "BET FN Job Queue Entry Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillFNFieldsInInsertLogEntry.

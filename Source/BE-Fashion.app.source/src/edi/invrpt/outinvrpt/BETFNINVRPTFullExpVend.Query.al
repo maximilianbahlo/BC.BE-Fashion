@@ -2,6 +2,7 @@ query 5079204 "BET FN INVRPT Full Exp. Vend."
 {
     QueryType = Normal;
     Caption = 'OUT INVRPT Full Exp. Vendors';
+    Access = Public;
 
     elements
     {

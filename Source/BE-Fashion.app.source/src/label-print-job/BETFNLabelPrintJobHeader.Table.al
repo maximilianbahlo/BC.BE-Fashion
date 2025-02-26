@@ -8,6 +8,7 @@ table 5079320 "BET FN Label Print Job Header"
     DrillDownPageId = "BET FN Label Print Jobs";
     LookupPageId = "BET FN Label Print Jobs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

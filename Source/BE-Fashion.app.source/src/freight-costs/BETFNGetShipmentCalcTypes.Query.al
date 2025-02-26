@@ -4,6 +4,7 @@
 /// </summary>
 query 5407551 "BET FN Get Shipment Calc Types"
 {
+    Access = Public;
 
     elements
     {

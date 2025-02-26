@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5079326 "BET FN Commission Mgt"
 {
-    // [commission] Provisionsabrechnung
-    // 
-    //                      - Währungsfaktor vom Beleg
+    Access = Public;
 
     Permissions = tabledata "Sales Invoice Header" = rm;
 

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 {
-
+    Access = Public;
 
     var
         SalesBonus_LT: Record "BET FN Sales Bonus";

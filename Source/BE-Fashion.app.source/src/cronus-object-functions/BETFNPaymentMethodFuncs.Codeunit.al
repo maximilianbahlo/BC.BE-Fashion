@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232549 "BET FN Payment Method Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckIfDeletionIsAllowed.

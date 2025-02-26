@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407872 "BET FN T5741TransferLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterGetTransHeader, '', false, false)]
     local procedure OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
     var

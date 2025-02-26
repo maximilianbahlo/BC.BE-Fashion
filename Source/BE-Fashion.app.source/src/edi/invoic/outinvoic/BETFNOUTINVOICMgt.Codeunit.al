@@ -7,7 +7,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     //                   GetFileName um Parameter erweitert
     //                   AddBom hinzugefügt
     //                   Use UTF-8 Files ergänzt
-
+    Access = Public;
 
     trigger OnRun()
     var

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138707 "BET FN Requisition Line Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetVariant_FN.

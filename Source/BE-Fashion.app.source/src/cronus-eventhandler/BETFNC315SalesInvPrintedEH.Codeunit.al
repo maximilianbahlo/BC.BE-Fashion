@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407857 "BET FN C315SalesInvPrintedEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Inv.-Printed", OnBeforeModify, '', false, false)]
     local procedure OnBeforeModify(var SalesInvoiceHeader: Record "Sales Invoice Header")
     var

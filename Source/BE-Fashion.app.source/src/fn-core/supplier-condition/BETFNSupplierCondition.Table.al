@@ -10,6 +10,7 @@ table 5079255 "BET FN Supplier Condition"
     DrillDownPageId = "BET FN Supplier Conditions";
     LookupPageId = "BET FN Supplier Conditions";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

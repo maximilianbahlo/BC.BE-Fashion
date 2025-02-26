@@ -8,6 +8,7 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
 
     Caption = 'IN ORDERS Line Archive';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

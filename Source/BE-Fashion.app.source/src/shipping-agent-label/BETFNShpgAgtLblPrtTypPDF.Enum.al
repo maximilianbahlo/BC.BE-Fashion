@@ -6,6 +6,7 @@
 enum 5079213 "BET FN Shpg Agt Lbl PrtTyp PDF"
 {
     Extensible = true;
+    Access = Public;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
     ObsoleteTag = '23.0';

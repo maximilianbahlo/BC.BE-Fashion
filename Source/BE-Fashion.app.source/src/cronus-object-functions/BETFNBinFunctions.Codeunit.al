@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232574 "BET FN Bin Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// OnBeforeValidateCode_FN.

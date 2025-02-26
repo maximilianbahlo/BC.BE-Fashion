@@ -54,8 +54,8 @@
         },
         {
             "id": "LC0011",
-            "action": "None",
-            "justification": "[modified] Every object needs to specify a value for the Access property. Either true or false. Optionally this can also be activated for table fields with the setting enableRule0011ForTableFields."
+            "action": "Warning",
+            "justification": "Every object needs to specify a value for the Access property. Either true or false. Optionally this can also be activated for table fields with the setting enableRule0011ForTableFields."
         },
         {
             "id": "LC0012",

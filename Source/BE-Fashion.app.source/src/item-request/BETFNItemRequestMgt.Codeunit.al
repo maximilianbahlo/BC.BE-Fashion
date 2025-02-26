@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079295 "BET FN Item Request Mgt"
 {
+    Access = Public;
+
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         OpenMatrix: Boolean;

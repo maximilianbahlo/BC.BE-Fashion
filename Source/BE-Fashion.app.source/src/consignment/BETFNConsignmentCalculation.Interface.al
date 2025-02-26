@@ -1,8 +1,10 @@
 /// <summary>
-/// Interface BET FN Consignment Calculation.
+/// Interface_"BET FN Consignment Calculation."
 /// </summary>
 interface "BET FN Consignment Calculation"
 {
+    Access = Public;
+
     /// <summary>
     /// Calculates Vendor Consignment Condition.
     /// </summary>

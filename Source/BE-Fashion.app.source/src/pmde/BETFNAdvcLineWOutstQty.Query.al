@@ -3,6 +3,7 @@
 /// </summary>
 query 5407682 "BET FN Advc Line W Outst Qty"
 {
+    Access = Public;
     OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Buy_from_Vendor_No);
 
     elements

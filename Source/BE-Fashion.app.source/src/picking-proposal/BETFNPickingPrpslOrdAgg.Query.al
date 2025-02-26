@@ -5,6 +5,7 @@
 query 5232713 "BET FN Picking Prpsl Ord Agg"
 {
     Caption = 'Picking Proposal Order Aggr';
+    Access = Public;
 
     elements
     {

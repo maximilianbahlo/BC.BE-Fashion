@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407539 "BET FN Import Export Itf Mgt"
 {
-
+    Access = Public;
 
     procedure GetPathFromInterfaceCode(Code_P: Code[10]): Text
     var

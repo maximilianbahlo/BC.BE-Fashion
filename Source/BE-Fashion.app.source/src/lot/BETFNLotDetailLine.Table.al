@@ -7,6 +7,7 @@ table 5079210 "BET FN Lot Detail Line"
 
     Caption = 'Lot Detail Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

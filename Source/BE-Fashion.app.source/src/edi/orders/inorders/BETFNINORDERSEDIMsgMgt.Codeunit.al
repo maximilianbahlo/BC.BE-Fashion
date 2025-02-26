@@ -1,5 +1,7 @@
 codeunit 5079491 "BET FN IN ORDERS EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
+    Access = Public;
+
     procedure Import(FileName: Text; HideDialog: Boolean)
     var
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";

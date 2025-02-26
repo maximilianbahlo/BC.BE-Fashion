@@ -8,6 +8,7 @@ table 5138636 "BET FN Financial Year"
     DrillDownPageId = "BET FN Financial Year";
     LookupPageId = "BET FN Financial Year";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

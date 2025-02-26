@@ -4,6 +4,8 @@
 /// </summary>
 enum 5079249 "BET FN Param Chief Exec Inf SK"
 {
+    Access = Public;
+
     /// <summary>
     /// Sort Key Value Item Number.
     /// </summary>

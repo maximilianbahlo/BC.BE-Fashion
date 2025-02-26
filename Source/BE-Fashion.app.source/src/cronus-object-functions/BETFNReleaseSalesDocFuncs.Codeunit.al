@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138669 "BET FN Release Sales Doc Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GeneralFNChecks.

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
 {
-
+    Access = Public;
 
     var
         AllOtherItemsTxt: Label 'All Other Customers';
@@ -61,7 +61,6 @@ codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
                 ColumnIndex_L := ColumnIndex_L + 1;
             until Item_LT.Next() = 0;
         ItemDescription_P[11] := AllOtherItemsTxt;
-
     end;
 
     local procedure DrillDownItem(DrillDownDescription_P: Text[50])

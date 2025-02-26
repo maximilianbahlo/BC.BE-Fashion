@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232714 "BET FN Picking Proposal Mgt"
 {
-
+    Access = Public;
 
     var
         SkipAskConfirm_G: Boolean;

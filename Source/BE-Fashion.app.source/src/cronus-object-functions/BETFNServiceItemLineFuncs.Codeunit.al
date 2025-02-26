@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5232560 "BET FN Service Item Line Funcs"
 {
+    Access = Public;
 
     /// <summary>
     /// SetVendorItemNoToUppercase.

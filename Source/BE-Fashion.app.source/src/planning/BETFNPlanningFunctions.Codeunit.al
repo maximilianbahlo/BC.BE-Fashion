@@ -5,7 +5,7 @@
 #pragma warning disable AL0432
 codeunit 5138647 "BET FN Planning Functions"
 {
-
+    Access = Public;
 
     var
         CancelFixationQst: Label 'Cancel fixation for %1?', Comment = '%1';

@@ -1,5 +1,6 @@
 codeunit 5079386 "BET FN Feature Key Mgt"
 {
+    Access = Public;
 
     var
         BETFNFeatureMgtFacade: Codeunit "BET FN Feature Mgt Facade";
@@ -47,7 +48,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetShippingStationFeatureKey());
         OnIsShippingStationEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
-#endregion [enabled functions]
+    #endregion [enabled functions]
 
     #region [create feature key functions]
     internal procedure CreateCronusWhseShipmentPostingFeatureKey()
@@ -146,12 +147,12 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey."Data Update Required" := false;
         BETFNFeatureKey.Insert();
     end;
-    
+
     internal procedure CreateShippingStationFeatureKey()
-     var
+    var
         BETFNFeatureKey: Record "BET FN Feature Key";
         FeatureKeyLbl: Text[50];
-     begin
+    begin
         FeatureKeyLbl := GetShippingStationFeatureKey();
         if BETFNFeatureKey.Get(FeatureKeyLbl) then
             exit;
@@ -164,7 +165,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey."Data Update Required" := false;
         BETFNFeatureKey.Insert();
     end;
-        
+
     #endregion
 
     #region [get feature key functions]
@@ -192,7 +193,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     begin
         exit(ShippingStationLbl);
     end;
-    
+
     internal procedure GetPurchasingBlockedFeatureKey(): Text[50]
     begin
         exit(this.PurchasingBlockedLbl);
@@ -356,7 +357,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     local procedure OnIsPurchasingBlockedEnabled(var Result: Boolean)
     begin
     end;
-    
+
     [IntegrationEvent(false, false)]
     local procedure OnIsShippingStationEnabled(var Result: Boolean)
     begin

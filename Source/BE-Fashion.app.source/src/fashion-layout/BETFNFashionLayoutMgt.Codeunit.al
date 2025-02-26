@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407727 "BET FN Fashion Layout Mgt"
 {
-
+    Access = Public;
 
     var
         PurchaserTxt: Label 'Purchaser';

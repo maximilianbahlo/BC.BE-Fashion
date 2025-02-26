@@ -4,6 +4,7 @@ table 5581067 "BET FN Package Preacqu. Unit"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Package Pre. Units";
     DrillDownPageId = "BET FN Package Pre. Units";
+    Access = Public;
 
     fields
     {

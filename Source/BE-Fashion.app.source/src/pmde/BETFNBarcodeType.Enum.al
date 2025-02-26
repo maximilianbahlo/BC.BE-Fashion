@@ -6,6 +6,7 @@
 enum 5079225 "BET FN Barcode Type"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// No Barcode.

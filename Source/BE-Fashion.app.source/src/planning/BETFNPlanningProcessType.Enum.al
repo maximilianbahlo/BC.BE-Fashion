@@ -1,6 +1,7 @@
 enum 5079281 "BET FN Planning Process Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

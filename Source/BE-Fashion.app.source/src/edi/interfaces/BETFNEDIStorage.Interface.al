@@ -5,6 +5,8 @@
 /// </summary>
 interface "BET FN EDI Storage"
 {
+    Access = Public;
+
     /// <summary>
     /// Downloads the given file.
     /// </summary>

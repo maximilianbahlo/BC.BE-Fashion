@@ -9,6 +9,7 @@ table 5232711 "BET FN Order Proposal Line"
     DrillDownPageId = "BET FN Order Proposal Lines";
     LookupPageId = "BET FN Order Proposal Lines";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

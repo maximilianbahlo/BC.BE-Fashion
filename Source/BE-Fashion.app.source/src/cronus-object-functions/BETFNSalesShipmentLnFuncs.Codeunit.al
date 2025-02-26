@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// PostedWhseShpmtShown_FN.

@@ -5,6 +5,7 @@
 codeunit 5079350 "BET FN Update Feature Data"
 {
     TableNo = "BET FN Feature Data Update Sts";
+    Access = Public;
 
     trigger OnRun()
     var

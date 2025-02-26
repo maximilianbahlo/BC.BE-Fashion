@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5079276 "BET FN Brand Management"
 {
-
+    Access = Public;
 
     /// <summary>
     /// DownloadBrandPictures.

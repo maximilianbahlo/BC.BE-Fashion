@@ -6,6 +6,7 @@ codeunit 5079247 "BET FN Posting Gratification"
 {
 
     TableNo = "BET FN Gratification Header";
+    Access = Public;
 
     trigger OnRun()
     begin

@@ -5,6 +5,7 @@
 query 5407540 "BET FN Transfer Order Stats"
 {
     Caption = 'Transfer Order Statistic';
+    Access = Public;
 
     elements
     {

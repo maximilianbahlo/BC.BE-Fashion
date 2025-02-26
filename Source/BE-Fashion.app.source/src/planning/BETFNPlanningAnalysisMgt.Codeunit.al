@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138642 "BET FN Planning Analysis Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CreateTempPlanningEntryTable.

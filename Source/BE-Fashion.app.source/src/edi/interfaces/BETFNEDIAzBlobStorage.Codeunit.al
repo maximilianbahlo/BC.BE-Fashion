@@ -1,5 +1,6 @@
 codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
 {
+    Access = Public;
 
     var
         BETFNEDISetup: Record "BET FN EDI Setup";

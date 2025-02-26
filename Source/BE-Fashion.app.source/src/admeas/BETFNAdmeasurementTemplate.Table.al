@@ -10,6 +10,7 @@ table 5138697 "BET FN Admeasurement Template"
     DrillDownPageId = "BET FN Admeasurement Tmplt Lt";
     LookupPageId = "BET FN Admeasurement Tmplt Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

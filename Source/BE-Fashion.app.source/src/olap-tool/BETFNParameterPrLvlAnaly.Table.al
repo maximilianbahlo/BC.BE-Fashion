@@ -7,6 +7,8 @@ table 5407660 "BET FN Parameter Pr Lvl Analy"
 
     Caption = 'Param. Price Level Analysis';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

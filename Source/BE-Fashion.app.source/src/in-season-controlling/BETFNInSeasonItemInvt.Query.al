@@ -4,7 +4,7 @@
 /// </summary>
 query 5407659 "BET FN In Season Item Invt"
 {
-
+    Access = Public;
 
     elements
     {

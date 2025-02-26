@@ -1,5 +1,6 @@
 codeunit 5079240 "BET FN Upgrade Mgt"
 {
+    Access = Public;
     Subtype = Upgrade;
     Permissions = tabledata "Phys. Inventory Ledger Entry" = m,
                   tabledata "Warehouse Entry" = m,

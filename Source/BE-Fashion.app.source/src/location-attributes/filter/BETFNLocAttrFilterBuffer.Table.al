@@ -3,6 +3,7 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
     Caption = 'Location Attributes Filter Buffer';
     ReplicateData = false;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

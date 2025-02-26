@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079419 "BET FN Format Address Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// WhsShipmentAddr_FN.

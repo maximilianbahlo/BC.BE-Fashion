@@ -1,6 +1,7 @@
 query 5079205 "BET FN Purch Comp Ord Prps"
 {
     QueryType = Normal;
+    Access = Public;
 
     elements
     {

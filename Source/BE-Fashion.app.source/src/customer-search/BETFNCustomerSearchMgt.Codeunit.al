@@ -1,5 +1,6 @@
 codeunit 5079233 "BET FN Customer Search Mgt."
 {
+    Access = Public;
 
     var
         ParaTallSmall_G: Code[10];

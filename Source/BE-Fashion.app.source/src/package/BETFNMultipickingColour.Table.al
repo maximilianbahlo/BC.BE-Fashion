@@ -10,6 +10,7 @@ table 5407676 "BET FN Multipicking Colour"
     DrillDownPageId = "BET FN Multipicking Colours";
     LookupPageId = "BET FN Multipicking Colours";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -6,6 +6,7 @@ table 5079482 "BET FN IN DESADV Line"
 {
     Caption = 'IN DESADV Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

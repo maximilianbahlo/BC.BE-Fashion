@@ -9,6 +9,7 @@ table 5232609 "BET FN Control Line"
 
     Caption = 'Control Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

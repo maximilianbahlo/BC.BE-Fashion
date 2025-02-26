@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 {
-
+    Access = Public;
 
     trigger OnRun()
     var

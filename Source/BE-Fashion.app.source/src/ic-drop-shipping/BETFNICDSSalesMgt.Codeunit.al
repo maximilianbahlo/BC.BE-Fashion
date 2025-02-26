@@ -1,5 +1,6 @@
 codeunit 5079373 "BET FN ICDS Sales Mgt."
 {
+    Access = Public;
     procedure CallSetSalesHeaderFieldsFromSourceSalesHeader(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header")
     var
         ModifySalesHeader: Boolean;

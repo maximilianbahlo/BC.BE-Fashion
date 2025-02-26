@@ -14,6 +14,7 @@ table 5079215 "BET FN Colour"
     DrillDownPageId = "BET FN Colours";
     LookupPageId = "BET FN Colours";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

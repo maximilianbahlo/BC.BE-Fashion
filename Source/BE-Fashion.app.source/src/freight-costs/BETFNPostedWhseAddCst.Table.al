@@ -8,6 +8,7 @@ table 5407699 "BET FN Posted Whse Add Cst"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Posted Whse Add Cst";
     DrillDownPageId = "BET FN Posted Whse Add Cst";
+    Access = Public;
 
     fields
     {

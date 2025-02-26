@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079330 "BET FN Create Inventory Matrix"
 {
+    Access = Public;
+
     var
         ItemsWithInventoryOnly_G: Boolean;
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";

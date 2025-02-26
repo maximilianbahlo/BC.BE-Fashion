@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407510 "BET FN Top Five Items Cht Mgt"
 {
-
+    Access = Public;
 
     var
         AllOtherItemsTxt: Label 'All Other Items';

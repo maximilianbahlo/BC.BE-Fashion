@@ -1,5 +1,7 @@
 codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 {
+    Access = Public;
+
     var
         TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
 

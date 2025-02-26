@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
 {
-
+    Access = Public;
 
     procedure SetDefaultFilterOnMatrix(var Item_PT: Record Item; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; CalcSales_P: Boolean; CalcPurch_P: Boolean)
     begin

@@ -7,6 +7,7 @@ table 5138662 "BET FN Prod BOM Colour Mtx"
 
     Caption = 'Production BOM Colour Matrix';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

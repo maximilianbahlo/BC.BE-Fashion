@@ -9,6 +9,7 @@ table 5079348 "BET FN Sales Bonus Item"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Sales Bonus Item";
     DrillDownPageId = "BET FN Sales Bonus Item";
+    Access = Public;
 
     fields
     {

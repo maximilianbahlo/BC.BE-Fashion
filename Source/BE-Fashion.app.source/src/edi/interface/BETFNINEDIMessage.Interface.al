@@ -1,5 +1,7 @@
 interface "BET FN IN EDI Message"
 {
+    Access = Public;
+
     /// <summary>
     /// Imports an EDI CSV file
     /// </summary>

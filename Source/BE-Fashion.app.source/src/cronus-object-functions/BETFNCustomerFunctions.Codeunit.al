@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232554 "BET FN Customer Functions"
 {
+    Access = Public;
+
     /// <summary>
     /// Check if deletion is allowed (Customer hierarchy).
     /// </summary>

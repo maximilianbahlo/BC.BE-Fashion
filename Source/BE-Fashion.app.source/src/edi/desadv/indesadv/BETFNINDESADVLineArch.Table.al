@@ -8,6 +8,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
 
     Caption = 'IN DESADV Line Archive';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

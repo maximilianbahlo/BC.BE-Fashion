@@ -11,6 +11,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     Caption = 'Warehouse Receipt Line Matrix';
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

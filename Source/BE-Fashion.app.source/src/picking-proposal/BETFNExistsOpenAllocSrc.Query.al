@@ -4,6 +4,7 @@
 /// </summary>
 query 5407695 "BET FN Exists Open Alloc Src"
 {
+    Access = Public;
 
     elements
     {

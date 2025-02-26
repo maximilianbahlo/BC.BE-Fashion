@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079328 "BET FN Consgt Calc Mgt Def"
 {
+    Access = Public;
 
     /// <summary>
     /// CalcVendorConsignmentCondition.

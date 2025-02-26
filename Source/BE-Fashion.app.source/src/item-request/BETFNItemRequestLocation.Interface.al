@@ -1,5 +1,7 @@
 interface "BET FN Item Request Location"
 {
+    Access = Public;
+
     /// <summary>
     /// Gets the Location from where the item will be transferred.
     /// </summary>

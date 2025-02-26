@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079216 "BET FN T414ICOutboxTransacEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"IC Outbox Transaction", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "IC Outbox Transaction"; RunTrigger: Boolean)
     var

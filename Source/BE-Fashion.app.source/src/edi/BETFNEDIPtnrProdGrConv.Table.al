@@ -9,6 +9,7 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
     LookupPageId = "BET FN EDI Ptnr Prod Gr Convs";
     DrillDownPageId = "BET FN EDI Ptnr Prod Gr Convs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

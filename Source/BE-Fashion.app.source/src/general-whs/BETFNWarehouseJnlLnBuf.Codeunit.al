@@ -6,6 +6,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 {
     // Single Instance Lagerplatzbuchung
     SingleInstance = true;
+    Access = Public;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

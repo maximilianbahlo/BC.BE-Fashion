@@ -8,6 +8,7 @@ table 5232604 "BET FN Adv Txt Mgt Tab Cat"
     DrillDownPageId = "BET FN Adv Txt Mgt Tabs Assgd";
     LookupPageId = "BET FN Adv Txt Mgt Tabs Assgd";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

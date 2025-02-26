@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407888 "BET FN C900AssemblyPostEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", OnBeforePostItemConsumption, '', false, false)]
     local procedure OnBeforePostItemConsumption_FN(var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ItemJournalLine: Record "Item Journal Line")
     var

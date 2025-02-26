@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138711 "BET FN Currency Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckCurrency_FN.

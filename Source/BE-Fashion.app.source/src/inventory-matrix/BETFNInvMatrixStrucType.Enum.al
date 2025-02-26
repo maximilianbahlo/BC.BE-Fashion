@@ -1,6 +1,7 @@
 enum 5079279 "BET FN Inv. Matrix Struc. Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079206 "BET FN Picture Mgt"
 {
+    Access = Public;
+
     procedure GetColourPicture(var RecordRef: RecordRef)
     var
         BETFNColour: Record "BET FN Colour";

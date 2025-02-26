@@ -9,6 +9,7 @@ table 5407831 "BET FN Purchase Component Line"
     DrillDownPageId = "BET FN Purchase Comp Lns Lt";
     LookupPageId = "BET FN Purchase Comp Lns Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -3,7 +3,7 @@
 /// </summary>
 codeunit 5594111 "BET FN Restacking Mgt."
 {
-
+    Access = Public;
 
     var
         ChangeNotAllowed_Err: Label 'You can not change %1 %2 because %3 is present.', Comment = '%1 = RestackingInboundQuantity_PT.TableCaption; %2 = RestackingInboundQuantity_PT.GetPosition; %3 = RestackingScanRequest_LT.TableCaption';

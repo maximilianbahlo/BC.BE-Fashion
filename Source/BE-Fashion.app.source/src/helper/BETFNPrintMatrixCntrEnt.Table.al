@@ -6,6 +6,7 @@ table 5079401 "BET FN Print Matrix Cntr Ent"
 {
     Caption = 'Print Matrix Container Entry';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

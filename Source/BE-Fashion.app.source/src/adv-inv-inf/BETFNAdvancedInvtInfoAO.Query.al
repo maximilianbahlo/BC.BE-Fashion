@@ -6,6 +6,7 @@ query 5407633 "BET FN Advanced Invt Info AO"
 {
 
     Caption = 'Advanced Inv. Information Assembly Output';
+    Access = Public;
     OrderBy = ascending(Location_Code), ascending(Due_Date), ascending(Document_No);
 
     elements

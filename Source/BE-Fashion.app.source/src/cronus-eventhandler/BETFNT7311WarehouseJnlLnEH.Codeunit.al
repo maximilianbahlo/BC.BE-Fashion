@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, 'Whse. Document Type', false, false)]
     local procedure OnBeforeValidateWhseDocumentType(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var

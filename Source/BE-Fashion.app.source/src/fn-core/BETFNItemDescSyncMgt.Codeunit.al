@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079270 "BET FN Item Desc Sync Mgt"
 {
+    Access = Public;
 
     var
         CopyDescQst: Label 'Do you want to copy the item description to %1 item variants?', Comment = '%2: No. of item variants"';

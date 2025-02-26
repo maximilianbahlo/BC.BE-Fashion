@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079210 "BET FN Lot Mgt"
 {
-
+    Access = Public;
 
     procedure DisbandLotLine(var LotLine_PT: Record "BET FN Lot Line"; var LotSizeLine_PT: Record "BET FN Lot Line"; FieldNo_P: Integer)
     var

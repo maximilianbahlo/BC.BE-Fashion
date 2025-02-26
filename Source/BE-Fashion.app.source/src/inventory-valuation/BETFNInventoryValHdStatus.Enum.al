@@ -4,6 +4,7 @@
 /// </summary>
 enum 5594081 "BET FN Inventory Val Hd Status"
 {
+    Access = Public;
     Extensible = true;
 
     /// <summary>

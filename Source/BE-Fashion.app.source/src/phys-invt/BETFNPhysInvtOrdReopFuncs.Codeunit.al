@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138698 "BET FN Phys Invt OrdReop Funcs"
 {
-
+    Access = Public;
 
     procedure UpdatePhysInventoryManagement(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header")
     var

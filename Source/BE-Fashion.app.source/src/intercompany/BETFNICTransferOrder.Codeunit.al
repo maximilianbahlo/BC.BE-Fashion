@@ -5,6 +5,8 @@
 
 codeunit 5079254 "BET FN IC Transfer Order"
 {
+    Access = Public;
+
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";

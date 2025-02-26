@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5138727 "BET FN Production Ord Ln Funcs"
 {
+    Access = Public;
+
     /// <summary>
     /// GetVariant_FN.
     /// </summary>

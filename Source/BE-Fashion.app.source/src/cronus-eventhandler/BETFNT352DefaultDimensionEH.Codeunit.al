@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407832 "BET FN T352DefaultDimensionEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Default Dimension", OnAfterUpdateGlobalDimCode, '', false, false)]
     local procedure OnAfterUpdateGlobalDimCode_FN(GlobalDimCodeNo: Integer; TableID: Integer; AccNo: Code[20]; NewDimValue: Code[20])
     var

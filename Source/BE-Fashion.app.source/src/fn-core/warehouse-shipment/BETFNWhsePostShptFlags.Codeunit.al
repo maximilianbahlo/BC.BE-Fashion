@@ -5,6 +5,7 @@
 codeunit 5079398 "BET FN Whse Post Shpt Flags"
 {
     SingleInstance = true;
+    Access = Public;
 
     /// <summary>
     /// ClearBufferAndFlags.

@@ -1,6 +1,7 @@
 query 5594138 "BET FN EDS Sales Orders"
 {
     // version FN,EDS
+    Access = Public;
 
     elements
     {

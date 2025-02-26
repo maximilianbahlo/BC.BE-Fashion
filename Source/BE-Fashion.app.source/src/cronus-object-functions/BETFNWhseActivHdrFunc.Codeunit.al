@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138725 "BET FN Whse Activ Hdr Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// UpdateLines_FN.

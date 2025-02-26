@@ -9,6 +9,7 @@ table 5079336 "BET FN Document Commission Ln"
     DrillDownPageId = "BET FN Document Commission Lns";
     LookupPageId = "BET FN Document Commission Lns";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

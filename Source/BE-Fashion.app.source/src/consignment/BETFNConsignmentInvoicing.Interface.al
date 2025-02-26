@@ -1,8 +1,10 @@
 /// <summary>
-/// Interface BET FN Consignment Invoicing.
+/// Interface_"BET FN Consignment Invoicing."
 /// </summary>
 interface "BET FN Consignment Invoicing"
 {
+    Access = Public;
+
     /// <summary>
     /// Finds Purchase Receipt Lines from EDI Export Entry
     /// </summary>

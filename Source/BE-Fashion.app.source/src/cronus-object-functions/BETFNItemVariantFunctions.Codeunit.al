@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138731 "BET FN Item Variant Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CheckAttribChangeOK_FN.

@@ -5,6 +5,7 @@
 query 5594081 "BET FN Inventory Val. Buffer"
 {
     // version FN,LB
+    Access = Public;
 
     elements
     {

@@ -9,6 +9,7 @@ table 5079282 "BET FN Advanced Inventory Info"
     DrillDownPageId = "BET FN Advanced Invt Info";
     LookupPageId = "BET FN Advanced Invt Info";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {
@@ -77,7 +78,7 @@ table 5079282 "BET FN Advanced Inventory Info"
             Caption = 'CW To Date';
             ToolTip = 'Specifies the Ending Date.';
         }
-        field(15; Text; Text[150])
+        field(15; "Text"; Text[150])
         {
             Caption = 'Text';
             ToolTip = 'Specifies the Text.';

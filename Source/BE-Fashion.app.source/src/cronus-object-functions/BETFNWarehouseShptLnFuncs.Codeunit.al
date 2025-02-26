@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillFNFieldsFromSalesLine.

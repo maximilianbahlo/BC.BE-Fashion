@@ -5,6 +5,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
 {
     Caption = 'Pull Back SKU per Location';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

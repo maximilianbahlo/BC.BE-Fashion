@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138720 "BET FN PstdPhysInvtOrdHdr Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FindFirstAllowedRec_FN.

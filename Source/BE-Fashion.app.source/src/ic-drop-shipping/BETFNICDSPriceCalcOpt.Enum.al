@@ -1,6 +1,7 @@
 enum 5079272 "BET FN ICDS Price Calc. Opt."
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Default)
     {

@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 6620 "Copy Document Mgt.".
+/// Codeunit contains event subscribers for codeunit 6620 "BET FN Copy Document Mgt.".
 /// Modules: [cronus-object-functions] [commission] 
 /// </summary>
 codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterInitSalesLineFields, '', false, false)]
     local procedure OnAfterInitSalesLineFields_FN(var SalesLine: Record "Sales Line")
     var

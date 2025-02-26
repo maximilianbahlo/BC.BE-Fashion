@@ -3,6 +3,8 @@
 /// </summary>
 query 5594102 "BET FN Pull Back Doc. Count"
 {
+    Access = Public;
+
     elements
     {
         dataitem(BETFNPullBackHeader; "BET FN Pull Back Header")

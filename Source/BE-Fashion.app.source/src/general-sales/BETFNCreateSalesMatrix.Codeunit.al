@@ -5,6 +5,7 @@
 codeunit 5079331 "BET FN Create Sales Matrix"
 {
     TableNo = Item;
+    Access = Public;
 
     trigger OnRun()
     begin

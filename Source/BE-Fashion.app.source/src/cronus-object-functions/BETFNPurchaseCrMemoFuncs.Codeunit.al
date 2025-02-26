@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138689 "BET FN Purchase Cr Memo Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// GetReturnShipmentHeaders.

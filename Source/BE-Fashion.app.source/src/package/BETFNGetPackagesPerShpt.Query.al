@@ -4,6 +4,7 @@
 /// </summary>
 query 5407550 "BET FN Get Packages Per Shpt"
 {
+    Access = Public;
 
     elements
     {

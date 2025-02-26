@@ -1,6 +1,7 @@
 enum 5079262 "BET FN Order Correction Type"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; Substitute)
     {

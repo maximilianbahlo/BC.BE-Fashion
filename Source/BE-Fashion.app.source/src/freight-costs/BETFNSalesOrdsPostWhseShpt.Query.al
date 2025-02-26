@@ -4,7 +4,7 @@
 /// </summary>
 query 5407548 "BET FN SalesOrds Post WhseShpt"
 {
-
+    Access = Public;
 
     elements
     {

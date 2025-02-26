@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079252 "BET FN Price Mgt"
 {
-
+    Access = Public;
 
     var
         HideDialog_G: Boolean;

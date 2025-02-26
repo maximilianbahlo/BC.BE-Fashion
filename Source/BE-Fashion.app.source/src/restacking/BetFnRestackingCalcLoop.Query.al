@@ -3,6 +3,8 @@
 /// </summary>
 query 5594111 "BET FN Restacking Calc Loop"
 {
+    Access = Public;
+
     elements
     {
         dataitem(BETFNRestackingItemColour; "BET FN Restacking Item Colour")

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 {
-
+    Access = Public;
 
     /// <summary>
     /// OnItemJnlLineBeforeItemNetChange_FN.

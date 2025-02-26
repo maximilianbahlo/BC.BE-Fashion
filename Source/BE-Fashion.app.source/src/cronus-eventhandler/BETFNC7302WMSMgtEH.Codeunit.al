@@ -1,9 +1,11 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 7302 "WMS Management".
+/// Codeunit contains event subscribers for codeunit 7302 "BET FN WMS Management".
 /// Modules: [cronus-object-functions] [advice] [transfer-customer] [innercompany-posting]
 /// </summary>
 codeunit 5407790 "BET FN C7302WMSMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnBeforeCheckItemJnlLineFieldChange, '', false, false)]
     local procedure OnBeforeCheckItemJnlLineFieldChange(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrentFieldCaption: Text[30]; var IsHandled: Boolean)
     var

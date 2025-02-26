@@ -5,6 +5,7 @@
 enum 5079232 "BET FN Price Class Rngs Sign"
 {
     Extensible = true;
+    Access = Public;
     AssignmentCompatibility = true;
 
     value(0; low) { Caption = 'low'; }

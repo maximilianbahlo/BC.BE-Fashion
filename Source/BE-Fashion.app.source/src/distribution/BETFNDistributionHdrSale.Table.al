@@ -10,6 +10,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
     DrillDownPageId = "BET FN Distribution Order List";
     LookupPageId = "BET FN Distribution Order List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

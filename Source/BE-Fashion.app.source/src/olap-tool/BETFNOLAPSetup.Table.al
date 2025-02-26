@@ -8,6 +8,7 @@ table 5407609 "BET FN OLAP Setup"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN OLAP Setup List";
     DrillDownPageId = "BET FN OLAP Setup List";
+    Access = Public;
 
     fields
     {

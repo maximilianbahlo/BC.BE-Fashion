@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5594080 "BET FN Inventory Val. Mgt."
 {
-
+    Access = Public;
 
     var
         HideValidationDialog_G: Boolean;

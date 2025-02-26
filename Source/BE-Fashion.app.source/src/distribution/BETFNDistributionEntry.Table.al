@@ -10,6 +10,7 @@ table 5079293 "BET FN Distribution Entry"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Distribution Entry List";
     DrillDownPageId = "BET FN Distribution Entry List";
+    Access = Public;
 
     fields
     {

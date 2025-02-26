@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079316 "BET FN Package Scan Mgt."
 {
+    Access = Public;
+
     /// <summary>
     /// Creates a new Package Scan Header of the specified Document Type and opens it in a Scan Page.
     /// </summary>

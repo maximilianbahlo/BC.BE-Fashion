@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407831 "BET FN T111SalesShipmentLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnBeforeInsertInvLineFromShptLine, '', false, false)]
     local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)
     var

@@ -4,6 +4,7 @@
 /// </summary>
 query 5407666 "BET FN GetQtyFrmRegWhseActivLn"
 {
+    Access = Public;
 
     elements
     {

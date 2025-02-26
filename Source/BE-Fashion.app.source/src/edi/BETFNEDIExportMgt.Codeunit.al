@@ -5,7 +5,7 @@
 codeunit 5407707 "BET FN EDI Export Mgt"
 {
     //                       CreateExportDocumentForOutPricat - Variablenverwendung korrigiert (#761)
-
+    Access = Public;
 
     trigger OnRun()
     var

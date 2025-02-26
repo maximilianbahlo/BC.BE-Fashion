@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079407 "BET FN Item Jnl Line Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillFNFieldsInItemJrnlLineFromSalesLine.

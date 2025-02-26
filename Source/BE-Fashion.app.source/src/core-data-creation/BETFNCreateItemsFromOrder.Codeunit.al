@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079300 "BET FN Create Items From Order"
 {
+    Access = Public;
     TableNo = "Purchase Header";
 
     trigger OnRun()

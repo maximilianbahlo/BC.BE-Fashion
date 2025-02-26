@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407628 "BET FN T246RequisitionLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnAfterCopyFromItem, '', false, false)]
     local procedure OnAfterCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item)
     var

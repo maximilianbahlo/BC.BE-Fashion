@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232642 "BET FN T7354BinEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::Bin, OnBeforeValidateEvent, Code, false, false)]
     local procedure OnBeforeValidateCode(var Rec: Record Bin; var xRec: Record Bin; CurrFieldNo: Integer)
     var

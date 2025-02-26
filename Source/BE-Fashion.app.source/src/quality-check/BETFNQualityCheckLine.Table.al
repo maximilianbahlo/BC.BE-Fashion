@@ -7,6 +7,7 @@ table 5407591 "BET FN Quality Check Line"
 
     Caption = 'Quality Check Line';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407779 "BET FN T5875PhysInvtOrdHdrEH"
 {
+    Access = Public;
+
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", OnBeforeDeleteEvent, '', false, false)]

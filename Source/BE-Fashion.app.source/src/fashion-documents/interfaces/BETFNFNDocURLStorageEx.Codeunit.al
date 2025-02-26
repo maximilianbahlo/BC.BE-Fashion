@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc Storage Ex"
 {
+    Access = Public;
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
         BETFNFashionDocument.TestField("Storage Pointer");

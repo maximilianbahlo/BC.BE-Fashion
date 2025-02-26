@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407765 "BET FN C92PurchPostPrintEH"
 {
+    Access = Public;
+
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", OnBeforeSelectPostReturnOrderOption, '', false, false)]
     local procedure OnBeforeSelectPostReturnOrderOption(var PurchaseHeader: Record "Purchase Header"; DefaultOption: Integer; var Result: Boolean; var IsHandled: Boolean)

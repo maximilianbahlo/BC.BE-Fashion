@@ -10,6 +10,7 @@ table 5138666 "BET FN Calculation Header"
     DrillDownPageId = "BET FN Calculation List";
     LookupPageId = "BET FN Calculation List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

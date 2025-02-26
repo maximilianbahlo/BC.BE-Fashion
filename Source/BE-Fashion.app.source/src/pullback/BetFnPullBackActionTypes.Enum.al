@@ -5,6 +5,8 @@
 enum 5079255 "BET FN Pull Back Action Types"
 {
     Extensible = true;
+    Access = Public;
+
     value(0; "")
     {
         Caption = '', Locked = true;

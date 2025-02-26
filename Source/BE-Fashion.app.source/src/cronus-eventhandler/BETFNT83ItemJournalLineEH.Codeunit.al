@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407850 "BET FN T83ItemJournalLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterCopyItemJnlLineFromSalesLine, '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromSalesLine(var ItemJnlLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     var

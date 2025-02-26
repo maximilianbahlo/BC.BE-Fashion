@@ -8,6 +8,7 @@ table 5407698 "BET FN Shipping Unit"
     DrillDownPageId = "BET FN Shipping Units";
     LookupPageId = "BET FN Shipping Units";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

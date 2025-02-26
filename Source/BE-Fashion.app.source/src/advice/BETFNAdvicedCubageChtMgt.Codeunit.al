@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 {
-
+    Access = Public;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";

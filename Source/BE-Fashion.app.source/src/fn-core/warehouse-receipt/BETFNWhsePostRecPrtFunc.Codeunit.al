@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print.

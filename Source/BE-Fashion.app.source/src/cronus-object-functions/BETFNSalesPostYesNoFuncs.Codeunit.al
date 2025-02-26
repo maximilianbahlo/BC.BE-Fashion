@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079430 "BET FN Sales Post Yes No Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SalesPostYesNo_FN.

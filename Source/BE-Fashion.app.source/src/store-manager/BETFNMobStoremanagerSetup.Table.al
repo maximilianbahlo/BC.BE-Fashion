@@ -6,6 +6,7 @@ table 5079317 "BET FN Mob Storemanager Setup"
 {
     DataClassification = CustomerContent;
     Caption = 'Mobile Storemanager Setup';
+    Access = Public;
 
     fields
     {

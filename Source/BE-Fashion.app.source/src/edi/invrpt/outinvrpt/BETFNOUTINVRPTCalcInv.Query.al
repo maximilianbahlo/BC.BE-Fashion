@@ -2,6 +2,7 @@ query 5079203 "BET FN OUT INVRPT Calc. Inv."
 {
     QueryType = Normal;
     Caption = 'OUT INVRPT Calc. Inv.';
+    Access = Public;
 
     elements
     {

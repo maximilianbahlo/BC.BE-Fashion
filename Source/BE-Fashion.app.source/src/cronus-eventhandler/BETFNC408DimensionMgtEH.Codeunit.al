@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407842 "BET FN C408DimensionMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnAfterSetupObjectNoList, '', false, false)]
     local procedure OnAfterSetupObjectNoList_FN(var TempAllObjWithCaption: Record AllObjWithCaption temporary)
     var

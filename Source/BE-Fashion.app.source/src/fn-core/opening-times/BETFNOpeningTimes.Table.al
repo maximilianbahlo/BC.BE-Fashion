@@ -9,6 +9,7 @@ table 5079265 "BET FN Opening Times"
     DrillDownPageId = "BET FN Opening Times";
     LookupPageId = "BET FN Opening Times";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

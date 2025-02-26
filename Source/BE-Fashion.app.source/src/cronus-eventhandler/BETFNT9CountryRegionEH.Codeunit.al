@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407634 "BET FN T9CountryRegionEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Country/Region", OnAfterValidateEvent, "ISO Code", false, false)]
     local procedure OnAfterValidate_ISOCode(var Rec: Record "Country/Region"; var xRec: Record "Country/Region"; CurrFieldNo: Integer)
     var

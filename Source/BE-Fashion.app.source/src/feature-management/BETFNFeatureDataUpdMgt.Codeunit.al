@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5079347 "BET FN Feature Data Upd. Mgt."
 {
+    Access = Public;
+
     local procedure ShowTaskLog(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts")
     var
         JobQueueLogEntry: Record "Job Queue Log Entry";

@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5138676 "BET FN Complete IC Inbx Funcs"
 {
+    Access = Public;
 
     /// <summary>
     /// ProcessICInboxTransaction.

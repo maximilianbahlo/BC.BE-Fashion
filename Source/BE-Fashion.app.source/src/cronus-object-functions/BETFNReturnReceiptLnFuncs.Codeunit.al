@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232587 "BET FN Return Receipt Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// CopyFNFieldsOnInvLineFromRetRcptLine.

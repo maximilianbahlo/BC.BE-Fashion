@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138729 "BET FN Contact Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// SetCustNoOnContact.

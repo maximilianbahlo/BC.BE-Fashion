@@ -10,6 +10,7 @@ table 5079355 "BET FN Stock Depr Div"
     DrillDownPageId = "BET FN Stocktaking Depr Div Lt";
     LookupPageId = "BET FN Stocktaking Depr Div Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

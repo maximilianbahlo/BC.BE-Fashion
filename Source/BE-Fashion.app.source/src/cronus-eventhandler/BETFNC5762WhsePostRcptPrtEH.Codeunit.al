@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407865 "BET FN C5762WhsePostRcptPrtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt + Print", OnBeforeCode, '', false, false)]
     local procedure OnBeforeCode(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     var

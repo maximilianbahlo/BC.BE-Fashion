@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079406 "BET FN Transfer Line Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillGenBusPostGroupOnTransLine.

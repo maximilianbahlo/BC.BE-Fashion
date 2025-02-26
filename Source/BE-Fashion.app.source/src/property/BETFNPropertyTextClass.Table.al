@@ -9,6 +9,7 @@ table 5138682 "BET FN Property Text Class"
     DrillDownPageId = "BET FN Property Text Class";
     LookupPageId = "BET FN Property Text Class";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

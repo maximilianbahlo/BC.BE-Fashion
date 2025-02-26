@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407799 "BET FN P344NavigateEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterNavigateFindRecords, '', false, false)]
     local procedure OnAfterNavigateFindRecords_FN(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     var

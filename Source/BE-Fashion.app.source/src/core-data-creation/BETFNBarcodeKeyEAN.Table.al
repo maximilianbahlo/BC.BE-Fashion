@@ -6,6 +6,7 @@ table 5079345 "BET FN Barcode Key EAN"
 {
     Caption = 'Fashion Bar Code Key';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

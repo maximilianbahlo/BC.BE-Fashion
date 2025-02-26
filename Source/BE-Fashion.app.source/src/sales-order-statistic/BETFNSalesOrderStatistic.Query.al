@@ -5,6 +5,7 @@
 query 5407542 "BET FN Sales Order Statistic"
 {
     Caption = 'Sales Order Statistic';
+    Access = Public;
 
     elements
     {

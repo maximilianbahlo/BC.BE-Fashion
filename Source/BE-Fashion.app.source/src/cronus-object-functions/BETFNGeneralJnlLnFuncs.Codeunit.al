@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079434 "BET FN General Jnl Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// FillExtDocNo.

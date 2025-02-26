@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 {
+    Access = Public;
+
     var
         IsAutomaticPosting_G: Boolean;
 

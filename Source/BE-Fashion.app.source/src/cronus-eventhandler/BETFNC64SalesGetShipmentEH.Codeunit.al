@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407738 "BET FN C64SalesGetShipmentEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Shipment", OnRunAfterFilterSalesShpLine, '', false, false)]
     local procedure OnRunAfterFilterSalesShpLine(var SalesShptLine: Record "Sales Shipment Line"; SalesHeader: Record "Sales Header")
     var

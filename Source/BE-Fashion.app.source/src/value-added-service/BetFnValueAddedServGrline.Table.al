@@ -10,6 +10,7 @@ table 5594073 "BET FN Value Added Serv.GrLine"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Value Added Serv.GrServ";
     DrillDownPageId = "BET FN Value Added Serv.GrServ";
+    Access = Public;
 
     fields
     {

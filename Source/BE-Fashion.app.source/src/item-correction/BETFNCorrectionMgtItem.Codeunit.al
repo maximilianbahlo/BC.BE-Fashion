@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079311 "BET FN Correction Mgt Item"
 {
+    Access = Public;
+
     Permissions = tabledata "Item Ledger Entry" = rm,
                   tabledata "Sales Shipment Line" = rm,
                   tabledata "Sales Invoice Line" = rm,

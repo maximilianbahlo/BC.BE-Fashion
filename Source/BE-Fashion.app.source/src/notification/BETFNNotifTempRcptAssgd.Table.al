@@ -8,6 +8,7 @@ table 5232611 "BET FN Notif Temp Rcpt Assgd"
     DrillDownPageId = "BET FN Notif Temp Rcpt Assgd";
     LookupPageId = "BET FN Notif Temp Rcpt Assgd";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

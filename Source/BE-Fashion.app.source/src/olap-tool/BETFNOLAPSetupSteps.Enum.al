@@ -3,6 +3,8 @@
 /// </summary>
 enum 5079247 "BET FN OLAP Setup Steps"
 {
+    Access = Public;
+
     /// <summary>
     /// Value Start for Start Window.
     /// </summary>

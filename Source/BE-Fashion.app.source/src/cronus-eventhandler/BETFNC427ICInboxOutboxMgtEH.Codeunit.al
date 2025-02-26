@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407793 "BET FN C427ICInboxOutboxMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, OnBeforeCreateOutboxSalesInvTrans, '', false, false)]
     local procedure OnBeforeCreateOutboxSalesInvTrans_FN(SalesInvoiceHeader: Record "Sales Invoice Header"; var IsHandled: Boolean)
     var

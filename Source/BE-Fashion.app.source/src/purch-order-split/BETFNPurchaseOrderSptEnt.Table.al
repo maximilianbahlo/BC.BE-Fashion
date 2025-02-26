@@ -6,6 +6,7 @@ table 5407652 "BET FN Purchase Order Spt Ent"
 {
     Caption = 'Purchase Order Split Entry';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

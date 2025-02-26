@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079355 "BET FN T36 SalesHead Manual EH"
 {
+    Access = Public;
     EventSubscriberInstance = Manual;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterGetNoSeriesCode, '', false, false)]

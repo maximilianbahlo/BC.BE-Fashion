@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079356 "BET FN Block Order Mgt"
 {
+    Access = Public;
 
     /// <summary>
     /// [distribution]

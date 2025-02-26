@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407826 "BET FN T37SalesLineEH"
 {
-
+    Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterInsertEvent, '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)

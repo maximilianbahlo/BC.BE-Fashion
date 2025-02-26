@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079299 "BET FN Generic Matrix Mgt"
 {
+    Access = Public;
+
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNColourAssigned: Record "BET FN Colours Assigned";

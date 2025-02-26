@@ -10,6 +10,7 @@ table 5079418 "BET FN Advice Header"
     DrillDownPageId = "BET FN Advice List";
     LookupPageId = "BET FN Advice List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
 {
+    Access = Public;
+
     trigger OnRun()
     begin
         ShowMessage();

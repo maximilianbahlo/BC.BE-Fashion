@@ -3,6 +3,7 @@ table 5079387 "BET FN Item Variant Structure"
     DataClassification = CustomerContent;
     Caption = 'Item Variant Structure', Locked = true;
     TableType = Temporary;
+    Access = Public;
 
     fields
     {

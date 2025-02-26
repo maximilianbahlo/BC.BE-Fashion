@@ -8,6 +8,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
     DrillDownPageId = "BET FN Deficiency Tmplt List";
     LookupPageId = "BET FN Deficiency Tmplt List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

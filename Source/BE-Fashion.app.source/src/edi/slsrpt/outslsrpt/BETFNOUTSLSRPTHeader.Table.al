@@ -9,6 +9,7 @@ table 5079462 "BET FN OUT SLSRPT Header"
     DrillDownPageId = "BET FN OUT SLSRPT List";
     LookupPageId = "BET FN OUT SLSRPT List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

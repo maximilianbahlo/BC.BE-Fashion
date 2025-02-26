@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079376 "BET FN Document Lines Check"
 {
+    Access = Public;
+
     /// <summary>
     /// Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
     /// Background (#27691): In cronus item variant codes can be changed even after e.g. invoicing the document line.

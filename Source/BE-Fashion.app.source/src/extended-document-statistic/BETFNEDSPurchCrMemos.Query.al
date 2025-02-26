@@ -4,6 +4,7 @@
 query 5594137 "BET FN EDS Purch. Cr. Memos"
 {
     // version FN,EDS
+    Access = Public;
 
     elements
     {

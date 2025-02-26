@@ -7,6 +7,7 @@ query 5138635 "BET FN Plan. Dim. Assign."
     QueryType = Normal;
     ReadState = ReadUncommitted;
     DataAccessIntent = ReadOnly;
+    Access = Public;
 
     elements
     {

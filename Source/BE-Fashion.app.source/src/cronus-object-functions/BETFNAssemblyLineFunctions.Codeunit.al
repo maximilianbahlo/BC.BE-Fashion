@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5079418 "BET FN Assembly Line Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Check the unit cost for an assembly header.

@@ -10,6 +10,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
     DrillDownPageId = "BET FN Inventory Rstkg Lns";
     LookupPageId = "BET FN Inventory Rstkg Lns";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

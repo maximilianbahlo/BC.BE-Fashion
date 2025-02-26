@@ -1,5 +1,6 @@
 codeunit 5079480 "BET FN EMail Document SI"
 {
+    Access = Public;
     SingleInstance = true;
 
     var

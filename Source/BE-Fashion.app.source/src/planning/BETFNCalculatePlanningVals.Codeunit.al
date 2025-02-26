@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5138636 "BET FN Calculate Planning Vals"
 {
+    Access = Public;
+
     /// <summary>
     /// EnterFromViewTable.
     /// </summary>

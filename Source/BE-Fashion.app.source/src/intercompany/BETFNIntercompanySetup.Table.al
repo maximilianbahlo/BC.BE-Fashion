@@ -7,6 +7,7 @@ table 5232605 "BET FN Intercompany Setup"
 
     Caption = 'IC Setup';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

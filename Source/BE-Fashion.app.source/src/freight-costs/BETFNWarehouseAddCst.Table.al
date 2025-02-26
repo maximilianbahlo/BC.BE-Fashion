@@ -8,6 +8,7 @@ table 5079269 "BET FN Warehouse Add Cst"
     DrillDownPageId = "BET FN Warehouse Add Cst";
     LookupPageId = "BET FN Warehouse Add Cst";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

@@ -6,6 +6,7 @@ table 5079413 "BET FN Sales Ords Shp Stats"
 {
     Caption = 'Sales Orders To Ship Statistic';
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

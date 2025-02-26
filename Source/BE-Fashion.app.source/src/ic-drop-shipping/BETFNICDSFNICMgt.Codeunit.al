@@ -1,5 +1,6 @@
 codeunit 5079380 "BET FN ICDS FN IC Mgt."
 {
+    Access = Public;
     Permissions = tabledata "Return Receipt Line" = rm;
     procedure SendICPurchaseReturnOrder(PurchaseHeader: Record "Purchase Header"; IsDelete: Boolean)
     var

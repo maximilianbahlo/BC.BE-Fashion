@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407903 "BET FN C5752GetSrcDocOutbndEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Get Source Doc. Outbound", OnBeforeGetSingleOutboundDoc, '', false, false)]
     local procedure OnBeforeGetSingleOutboundDoc_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     var

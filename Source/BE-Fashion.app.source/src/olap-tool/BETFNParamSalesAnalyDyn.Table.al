@@ -6,6 +6,8 @@ table 5407614 "BET FN Param Sales Analy Dyn"
 {
     Caption = 'Parameter Sales Analysis Dynamic';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Request ID"; Integer)

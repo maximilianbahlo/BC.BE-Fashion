@@ -9,6 +9,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
     DrillDownPageId = "BET FN PickgPrpsl Bat Setup Lt";
     LookupPageId = "BET FN PickgPrpsl Bat Setup Lt";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

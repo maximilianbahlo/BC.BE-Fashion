@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
 {
-
+    Access = Public;
 
     procedure FindFirstAllowedRec_FN(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header"; Which_P: Text[1024]): Boolean
     var

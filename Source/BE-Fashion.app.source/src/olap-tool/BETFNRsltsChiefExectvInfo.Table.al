@@ -7,6 +7,8 @@ table 5407648 "BET FN Rslts Chief Exectv Info"
 
     Caption = 'Results Chief Executive Info';
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Rec ID"; Integer)

@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079405 "BET FN Transfer Header Funcs"
 {
+    Access = Public;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";

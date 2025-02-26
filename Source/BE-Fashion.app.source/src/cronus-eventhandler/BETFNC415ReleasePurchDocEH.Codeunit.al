@@ -5,6 +5,8 @@
 
 codeunit 5407843 "BET FN C415ReleasePurchDocEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeReleasePurchaseDoc, '', false, false)]
     local procedure OnBeforeReleasePurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
     var

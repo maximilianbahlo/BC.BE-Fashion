@@ -6,6 +6,7 @@
 enum 5079223 "BET FN Picking Type"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// Single Order.

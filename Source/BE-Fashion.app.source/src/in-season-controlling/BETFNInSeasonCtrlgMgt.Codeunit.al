@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 {
-
+    Access = Public;
 
     var
         CalcNoOfBranches_G: Boolean;

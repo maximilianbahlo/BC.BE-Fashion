@@ -3,6 +3,8 @@
 /// </summary>
 enum 5079250 "BET FN Brief Inf Dyn Filt Typ"
 {
+    Access = Public;
+
     /// <summary>
     /// Value Detail for Grouping Options.
     /// </summary>

@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnFromPurchLine2ShptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnFromPurchLine2ShptLineOnAfterInitNewLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseLine: Record "Purchase Line")
     var

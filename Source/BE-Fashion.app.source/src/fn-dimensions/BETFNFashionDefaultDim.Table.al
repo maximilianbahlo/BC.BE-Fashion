@@ -8,6 +8,7 @@ table 5079368 "BET FN Fashion Default Dim"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Fashion Default Dims";
     DrillDownPageId = "BET FN Fashion Default Dims";
+    Access = Public;
 
     fields
     {

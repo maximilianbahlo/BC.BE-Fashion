@@ -9,6 +9,7 @@ table 5079207 "BET FN Sizes Total"
     DrillDownPageId = "BET FN Size List";
     LookupPageId = "BET FN Size List";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

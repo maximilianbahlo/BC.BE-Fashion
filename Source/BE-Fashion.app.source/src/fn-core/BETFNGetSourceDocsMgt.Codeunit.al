@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232563 "BET FN Get Source Docs Mgt"
 {
+    Access = Public;
+
     /// <summary>
     /// Fill FN fields from warehouse request.
     /// </summary>

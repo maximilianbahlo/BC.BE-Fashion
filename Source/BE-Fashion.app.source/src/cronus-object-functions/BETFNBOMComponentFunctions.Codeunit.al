@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138710 "BET FN BOM Component Functions"
 {
-
+    Access = Public;
 
     /// <summary>
     /// VerifyFashionAttributes_FN.

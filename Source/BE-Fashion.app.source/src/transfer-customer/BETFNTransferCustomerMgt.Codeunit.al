@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232621 "BET FN Transfer Customer Mgt"
 {
-
+    Access = Public;
 
     /// <summary>
     /// Clears the Buffer in the single instance codeunit that ist used to store global values from cod80.

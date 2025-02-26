@@ -1,6 +1,7 @@
 codeunit 5079257 "BET FN Phys Invt Order-P YN"
 {
     TableNo = "Phys. Invt. Order Header";
+    Access = Public;
 
     trigger OnRun()
     var

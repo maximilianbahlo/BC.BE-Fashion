@@ -1,5 +1,7 @@
 interface "BET FN Over Receipt Check"
 {
+    Access = Public;
+
     /// <summary>
     /// Check if the Percent value is allowed for over-receipt according to an Over-Receipt Code. This Method is called when the field "Over-Receipt Tolerance %"
     /// is set with an Over-Receipt code.

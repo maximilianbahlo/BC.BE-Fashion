@@ -4,6 +4,7 @@
 /// </summary>
 query 5407545 "BET FN Phys Invt Item Location"
 {
+    Access = Public;
 
     elements
     {

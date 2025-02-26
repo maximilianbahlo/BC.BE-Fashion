@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 {
-
+    Access = Public;
 
     /// <summary>
     /// InsertFashionAttributes_FN.

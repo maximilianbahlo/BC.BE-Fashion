@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeReleaseTransferDoc, '', true, true)]
     local procedure OnBeforeReleaseTransferDoc_FN(var TransferHeader: Record "Transfer Header")
     var

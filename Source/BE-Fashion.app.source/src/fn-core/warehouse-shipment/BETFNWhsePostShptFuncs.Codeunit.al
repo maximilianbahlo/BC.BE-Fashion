@@ -4,6 +4,7 @@
 /// </summary>
 codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 {
+    Access = Public;
 
     var
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";

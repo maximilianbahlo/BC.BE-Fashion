@@ -3,6 +3,7 @@
 /// </summary>
 codeunit 5079323 "BET FN C7017PrLiManagemManEH"
 {
+    Access = Public;
     EventSubscriberInstance = Manual;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price List Management", OnActivateDraftLinesOnAfterPriceListLineModifyAll, '', true, true)]

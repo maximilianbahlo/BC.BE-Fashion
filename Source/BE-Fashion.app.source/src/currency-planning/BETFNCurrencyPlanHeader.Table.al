@@ -8,6 +8,8 @@ table 5079380 "BET FN Currency Plan Header"
     DrillDownPageId = "BET FN Currency Plan Documents";
     LookupPageId = "BET FN Currency Plan Documents";
     DataClassification = CustomerContent;
+    Access = Public;
+
     fields
     {
         field(1; "Document No."; Code[20])

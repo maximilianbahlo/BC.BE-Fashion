@@ -6,6 +6,8 @@
 /// </summary>
 enum 5079254 "BET FN Sales Any Dyn Sort Key"
 {
+    Access = Public;
+
     /// <summary>
     /// Sort Key Value Item Number.
     /// </summary>

@@ -1,9 +1,10 @@
 /// <summary>
-/// Enum BET FN Procs End Cust Rets as (ID 5079240).
+/// Enum_BET FN Procs End Cust Rets as (ID 5079240).
 /// </summary>
 enum 5079240 "BET FN Procs End Cust Rets as"
 {
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

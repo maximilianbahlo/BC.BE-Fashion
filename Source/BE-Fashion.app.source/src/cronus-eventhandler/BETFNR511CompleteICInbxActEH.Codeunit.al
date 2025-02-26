@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407879 "BET FN R511CompleteICInbxActEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Report, Report::"Complete IC Inbox Action", OnBeforeHandledInboxTransactionInsert, '', false, false)]
     local procedure OnBeforeHandledInboxTransactionInsert_FN(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
     var

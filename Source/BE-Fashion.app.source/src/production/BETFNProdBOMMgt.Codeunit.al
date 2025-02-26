@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5138650 "BET FN Prod BOM Mgt"
 {
+    Access = Public;
+
     var
         NoSizeFoundToSizeRunErr: Label 'No size %1 found to size run %2.', Comment = '%1 %2';
 

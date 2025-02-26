@@ -3,6 +3,8 @@
 /// </summary>
 codeunit 5232644 "BET FN T901AssemblyLineEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Assembly Line", OnAfterCopyFromItem, '', false, false)]
     local procedure OnAfterCopyFromItem(var AssemblyLine: Record "Assembly Line"; Item: Record Item; AssemblyHeader: Record "Assembly Header")
     var

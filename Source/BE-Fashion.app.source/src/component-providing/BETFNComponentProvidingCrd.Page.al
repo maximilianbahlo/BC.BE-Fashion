@@ -4,7 +4,6 @@
 /// </summary>
 page 5407834 "BET FN Component Providing Crd"
 {
-
     Caption = 'Component Providing Card';
     PageType = Card;
     SourceTable = "BET FN Component Providing Hdr";
@@ -74,7 +73,7 @@ page 5407834 "BET FN Component Providing Crd"
     {
         area(Processing)
         {
-            group("Function")
+            group(Function)
             {
                 Caption = 'Function';
                 action(GetLines)

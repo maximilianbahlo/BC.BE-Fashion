@@ -3,6 +3,8 @@
 /// </summary>
 query 5594112 "BET FN Restack. To Loc. Count"
 {
+    Access = Public;
+
     elements
     {
         dataitem(BETFNRestackingInbound; "BET FN Restacking Inbound")

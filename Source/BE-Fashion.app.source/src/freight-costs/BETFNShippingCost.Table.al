@@ -8,6 +8,7 @@ table 5079268 "BET FN Shipping Cost"
     DrillDownPageId = "BET FN Shipping Costs";
     LookupPageId = "BET FN Shipping Costs";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

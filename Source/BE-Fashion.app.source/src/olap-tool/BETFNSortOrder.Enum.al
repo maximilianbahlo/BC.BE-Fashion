@@ -4,6 +4,7 @@
 enum 5079261 "BET FN Sort Order"
 {
     Extensible = true;
+    Access = Public;
 
     /// <summary>
     /// Sets the Sorting Order from least to highest.

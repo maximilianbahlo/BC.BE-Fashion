@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5594070 "BET FN Value Added Serv. Mgt."
 {
-
+    Access = Public;
 
     procedure CustomerOnAfterValidateValueAddedServiceGroup(var Customer_PT: Record Customer; var xCustomer_PT: Record Customer; CurrFieldNo_P: Integer)
     var

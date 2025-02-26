@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
 {
+    Access = Public;
+
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert_FN(var Rec: Record "Phys. Invt. Record Line"; RunTrigger: Boolean)
     var

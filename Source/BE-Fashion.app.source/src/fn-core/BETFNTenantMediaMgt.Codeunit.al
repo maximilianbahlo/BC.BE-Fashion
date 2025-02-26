@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079241 "BET FN Tenant Media Mgt"
 {
+    Access = Public;
+
     Permissions = tabledata "Tenant Media" = rm,
                   tabledata "Tenant Media Set" = rm;
     /// <summary>

@@ -1,10 +1,11 @@
 /// <summary>
-/// Codeunit contains additional functions for Cronus codeunit 730 "Copy Item".
+/// Codeunit contains additional functions for Cronus codeunit 730 "BET FN Copy Item".
 /// [copy-item]
 /// Modules: [fashion-documents]
 /// </summary>
 codeunit 5079222 "BET FN Copy Item Mgt"
 {
+    Access = Public;
 
     /// <summary>
     /// Copy assigned colours from source item to target item.

@@ -5,6 +5,7 @@
 /// </summary>
 codeunit 5079207 "BET FN Email Document Mgt"
 {
+    Access = Public;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

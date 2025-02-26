@@ -4,6 +4,7 @@ table 5079274 "BET FN Location Attr Category"
     LookupPageId = "BET FN Loc Attr Categories";
     DrillDownPageId = "BET FN Loc Attr Categories";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

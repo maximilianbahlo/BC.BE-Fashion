@@ -6,6 +6,7 @@ table 5407616 "BET FN Parameter Brf Info Dyn"
 {
     Caption = 'Parameter Brief Info Dynamic';
     DataClassification = CustomerContent;
+    Access = Public;
     Permissions =
         tabledata "BET FN OLAP Setup" = R;
     fields

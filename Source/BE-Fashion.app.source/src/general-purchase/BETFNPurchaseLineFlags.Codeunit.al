@@ -8,6 +8,7 @@ codeunit 5232637 "BET FN Purchase Line Flags"
     // 
 
     SingleInstance = true;
+    Access = Public;
 
 
     procedure SetWhseAllowOvership(WhseAllowOvership_P: Boolean)

@@ -10,6 +10,7 @@ table 5079246 "BET FN Gratification"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Gratification";
     DrillDownPageId = "BET FN Gratification";
+    Access = Public;
 
     fields
     {

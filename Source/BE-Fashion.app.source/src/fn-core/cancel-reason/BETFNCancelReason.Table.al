@@ -8,6 +8,7 @@ table 5079404 "BET FN Cancel Reason"
     DrillDownPageId = "BET FN Cancel Reason";
     LookupPageId = "BET FN Cancel Reason";
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

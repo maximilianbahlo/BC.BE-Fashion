@@ -4,6 +4,7 @@
 /// </summary>
 table 5079400 "BET FN Print Container Setup"
 {
+    Access = Public;
 
     Caption = 'Print Container Setup';
     DataClassification = CustomerContent;

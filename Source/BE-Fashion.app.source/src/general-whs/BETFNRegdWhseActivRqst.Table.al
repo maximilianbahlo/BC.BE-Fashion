@@ -9,6 +9,7 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
     LookupPageId = "BET FN Regd Whse Activ Rqsts";
     PasteIsValid = false;
     DataClassification = CustomerContent;
+    Access = Public;
 
     fields
     {

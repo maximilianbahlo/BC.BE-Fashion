@@ -4,7 +4,7 @@
 /// </summary>
 query 5407657 "BET FN In Season Item Desc"
 {
-
+    Access = Public;
     OrderBy = descending(Year), descending(Calendar_Week);
 
     elements

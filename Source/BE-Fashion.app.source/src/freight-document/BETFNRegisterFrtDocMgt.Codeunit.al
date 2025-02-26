@@ -5,6 +5,7 @@
 codeunit 5407717 "BET FN Register Frt Doc Mgt"
 {
     TableNo = "BET FN Freight Document Header";
+    Access = Public;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
