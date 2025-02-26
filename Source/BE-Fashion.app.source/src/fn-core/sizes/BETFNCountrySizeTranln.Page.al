@@ -10,6 +10,7 @@ page 5079464 "BET FN Country Size Tranln"
     PageType = List;
     SourceTable = "BET FN Country Size Tranln";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

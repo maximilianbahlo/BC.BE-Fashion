@@ -14,6 +14,7 @@ page 5079485 "BET FN Required Components"
     PageType = Worksheet;
     SourceTable = "BET FN Required Components";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

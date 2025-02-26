@@ -5,6 +5,7 @@ table 5581070 "BET FN Package Preacqu. Header"
     DrillDownPageId = "BET FN Package Preacquisitions";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

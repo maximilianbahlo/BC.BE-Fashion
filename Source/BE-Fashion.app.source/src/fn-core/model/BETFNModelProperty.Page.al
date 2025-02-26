@@ -10,6 +10,7 @@ page 5138708 "BET FN Model Property"
     Caption = 'Model Property';
     PageType = List;
     SourceTable = "BET FN Model Property";
+    Extensible = true;
 
     layout
     {

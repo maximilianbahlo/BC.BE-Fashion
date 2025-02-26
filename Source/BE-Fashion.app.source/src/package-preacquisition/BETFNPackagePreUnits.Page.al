@@ -7,6 +7,7 @@ page 5581074 "BET FN Package Pre. Units"
     UsageCategory = Lists;
     InsertAllowed = false;
     DeleteAllowed = false;
+    Extensible = true;
 
     layout
     {

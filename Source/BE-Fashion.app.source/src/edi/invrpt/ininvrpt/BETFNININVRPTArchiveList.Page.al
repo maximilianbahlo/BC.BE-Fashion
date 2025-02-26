@@ -15,6 +15,7 @@ page 5407782 "BET FN IN INVRPT Archive List"
     PageType = List;
     SourceTable = "BET FN IN INVRPT Header Arch";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

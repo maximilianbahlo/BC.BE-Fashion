@@ -9,6 +9,7 @@ report 5079234 "BET FN Copy Document Transfer"
     UsageCategory = None;
     Caption = 'Copy Document Transfer';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

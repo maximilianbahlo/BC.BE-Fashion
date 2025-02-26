@@ -11,6 +11,7 @@ report 5407610 "BET FN Sales Analysis Item"
     RDLCLayout = 'layout/SalesAnalysisItem.rdlc';
 
     Caption = 'Sales Analysis Item';
+    Extensible = true;
 
     dataset
     {

@@ -9,6 +9,7 @@ page 5407533 "BET FN Inventory Control"
     Caption = 'Inventory Control';
     PageType = Worksheet;
     SourceTable = "BET FN Inventory Control";
+    Extensible = true;
 
     layout
     {

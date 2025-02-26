@@ -8,6 +8,7 @@ table 5407521 "BET FN Related Customers Buf"
     Caption = 'Related Customers';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

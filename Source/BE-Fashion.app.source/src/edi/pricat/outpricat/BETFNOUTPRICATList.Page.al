@@ -14,6 +14,7 @@ page 5079455 "BET FN OUT PRICAT List"
     PageType = List;
     SourceTable = "BET FN OUT PRICAT Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

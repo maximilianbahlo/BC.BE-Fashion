@@ -11,6 +11,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
     PageType = List;
     SourceTable = "BET FN Physical Inventory Mgt";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

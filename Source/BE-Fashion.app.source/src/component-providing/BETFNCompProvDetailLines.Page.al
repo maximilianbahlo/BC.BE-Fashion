@@ -9,6 +9,7 @@ page 5407612 "BET FN Comp.Prov.Detail.Lines"
     DeleteAllowed = false;
     InsertAllowed = false;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

@@ -5,6 +5,7 @@ table 5079369 "BET FN Post Consumptions"
     LookupPageId = "BET FN Post Consumptions";
     DrillDownPageId = "BET FN Post Consumptions";
     Access = Public;
+    Extensible = true;
 
     fields
     {

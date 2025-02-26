@@ -8,6 +8,7 @@ table 5079252 "BET FN Price Mgt Line"
     Caption = 'Price Management Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

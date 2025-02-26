@@ -9,6 +9,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
     SourceTable = "BET FN MDE Cue";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

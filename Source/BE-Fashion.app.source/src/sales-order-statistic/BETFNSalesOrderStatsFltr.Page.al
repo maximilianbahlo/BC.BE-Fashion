@@ -10,6 +10,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
     PageType = Card;
     SourceTable = "BET FN Sales Order Statistic";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

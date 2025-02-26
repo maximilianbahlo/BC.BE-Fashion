@@ -20,6 +20,7 @@ page 5407627 "BET FN Item CategoryTree List2"
     SourceTable = "Item Category";
     SourceTableTemporary = true;
     SourceTableView = sorting("Presentation Order");
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
     Caption = 'Document Footer Setup';
     PageType = Card;
     SourceTable = "BET FN Document Footer Setup";
+    Extensible = true;
 
     layout
     {

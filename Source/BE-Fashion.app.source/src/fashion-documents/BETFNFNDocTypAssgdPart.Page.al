@@ -8,6 +8,7 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
     PageType = ListPart;
     SourceTable = "BET FN Fashion Doc Typ Assgd";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

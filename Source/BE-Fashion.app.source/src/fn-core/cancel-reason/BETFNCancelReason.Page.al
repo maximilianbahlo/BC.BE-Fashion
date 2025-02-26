@@ -9,6 +9,7 @@ page 5232532 "BET FN Cancel Reason"
     PageType = List;
     SourceTable = "BET FN Cancel Reason";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

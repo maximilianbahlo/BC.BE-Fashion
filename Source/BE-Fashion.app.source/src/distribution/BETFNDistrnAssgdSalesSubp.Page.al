@@ -9,6 +9,7 @@ page 5079297 "BET FN Distrn Assgd Sales Subp"
     PageType = ListPart;
     SourceTable = "Sales Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

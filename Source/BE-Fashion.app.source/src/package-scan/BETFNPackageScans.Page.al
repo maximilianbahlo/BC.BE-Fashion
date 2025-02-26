@@ -11,6 +11,7 @@ page 5232682 "BET FN Package Scans"
     UsageCategory = Tasks;
     Editable = false;
     CardPageId = "BET FN Package Scan";
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
     PageType = CardPart;
     SourceTable = "BET FN Picking Proposal Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

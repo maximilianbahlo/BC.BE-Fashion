@@ -11,6 +11,7 @@ page 5594084 "BET FN Inventory Val. Levels"
     SourceTable = "BET FN Inventory Val. Level";
     UsageCategory = Administration;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

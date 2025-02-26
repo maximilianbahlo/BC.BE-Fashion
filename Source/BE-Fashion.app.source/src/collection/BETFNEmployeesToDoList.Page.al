@@ -10,6 +10,7 @@ page 5079439 "BET FN Employees To Do List"
     SaveValues = true;
     SourceTable = "Salesperson/Purchaser";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

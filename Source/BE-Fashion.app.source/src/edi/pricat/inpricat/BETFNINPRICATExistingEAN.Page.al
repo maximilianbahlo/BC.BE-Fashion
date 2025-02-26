@@ -8,6 +8,7 @@ page 5079465 "BET FN IN PRICAT Existing EAN"
     Caption = 'IN PRICAT Existing EAN';
     DeleteAllowed = false;
     Editable = false;
+    Extensible = true;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;

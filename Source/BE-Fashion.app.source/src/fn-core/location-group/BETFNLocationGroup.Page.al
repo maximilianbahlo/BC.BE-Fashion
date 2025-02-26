@@ -9,6 +9,7 @@ page 5232546 "BET FN Location Group"
     PageType = List;
     SourceTable = "BET FN Location Group";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5232608 "BET FN Sales Agent Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "Sales Cue";
+    Extensible = true;
 
     layout
     {

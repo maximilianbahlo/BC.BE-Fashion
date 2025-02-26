@@ -11,6 +11,7 @@ page 5079334 "BET FN Freight Documents"
     PageType = List;
     SourceTable = "BET FN Freight Document Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

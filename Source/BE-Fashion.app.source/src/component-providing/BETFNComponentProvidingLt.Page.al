@@ -15,6 +15,7 @@ page 5407833 "BET FN Component Providing Lt"
     PageType = List;
     SourceTable = "BET FN Component Providing Hdr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

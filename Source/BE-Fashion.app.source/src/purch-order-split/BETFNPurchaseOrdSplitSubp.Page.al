@@ -13,6 +13,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
     ShowFilter = false;
     SourceTable = "BET FN Purchase Order Split Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

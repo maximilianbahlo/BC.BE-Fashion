@@ -2,6 +2,7 @@ table 5079394 "BET FN Shipping Station"
 {
     Caption = 'Shipping Stations';
     Access = Public;
+    Extensible = true;
 
     fields
     {

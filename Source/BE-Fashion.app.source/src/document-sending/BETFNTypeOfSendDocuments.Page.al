@@ -9,6 +9,7 @@ page 5232690 "BET FN Type Of Send Documents"
     PageType = List;
     SourceTable = "BET FN Type Of Send Document";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

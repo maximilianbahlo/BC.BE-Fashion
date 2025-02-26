@@ -11,6 +11,7 @@ table 5079326 "BET FN Commission"
     DrillDownPageId = "BET FN Commission List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -7,6 +7,7 @@ page 5407508 "BET FN Scanpage Create Package"
     Caption = 'Scanpage Create Package';
     PageType = CardPart;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079268 "BET FN Shipping Costs"
     PageType = List;
     SourceTable = "BET FN Shipping Cost";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

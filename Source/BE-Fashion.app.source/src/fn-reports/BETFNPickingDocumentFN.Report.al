@@ -12,6 +12,7 @@ report 5079409 "BET FN Picking Document FN"
     RDLCLayout = 'layout/PickingDocumentFN.rdlc';
     Caption = 'Picking Document';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

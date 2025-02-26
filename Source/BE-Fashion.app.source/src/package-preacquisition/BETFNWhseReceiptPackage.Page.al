@@ -6,6 +6,7 @@ page 5581082 "BET FN Whse. Receipt Package"
     InsertAllowed = false;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

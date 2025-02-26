@@ -12,6 +12,7 @@ page 5232560 "BET FN Posted Advice"
     SourceTable = "BET FN Posted Advice Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

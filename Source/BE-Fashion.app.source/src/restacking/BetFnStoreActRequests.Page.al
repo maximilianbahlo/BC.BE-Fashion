@@ -7,6 +7,7 @@ page 5594125 "BET FN Store Act. Requests"
     PageType = CardPart;
     SourceTable = "BET FN Sales Area Mgt Cue";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

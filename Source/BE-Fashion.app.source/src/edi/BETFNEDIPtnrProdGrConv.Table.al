@@ -10,6 +10,7 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
     DrillDownPageId = "BET FN EDI Ptnr Prod Gr Convs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

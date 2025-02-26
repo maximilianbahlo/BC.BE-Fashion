@@ -11,6 +11,7 @@ page 5407685 "BET FN Scan Check Brick"
     SourceTable = "BET FN Scan Check Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

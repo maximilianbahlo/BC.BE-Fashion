@@ -11,6 +11,7 @@ report 5079205 "BET FN Package Claim Document"
 
     Caption = 'Package Claim confirmation';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

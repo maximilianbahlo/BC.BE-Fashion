@@ -12,6 +12,7 @@ report 5079415 "BET FN Package Content Label"
 
     Caption = 'Package Content Label';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

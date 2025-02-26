@@ -9,6 +9,7 @@ page 5138726 "BET FN Collection"
     Caption = 'Collection';
     PageType = ListPlus;
     SourceTable = "BET FN Collection Header";
+    Extensible = true;
 
     layout
     {

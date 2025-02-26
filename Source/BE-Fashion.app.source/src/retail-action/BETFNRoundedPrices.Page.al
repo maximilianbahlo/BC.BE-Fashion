@@ -10,6 +10,7 @@ page 5079235 "BET FN Rounded Prices"
     DataCaptionFields = "Code";
     PageType = ListPlus;
     SourceTable = "BET FN Rounded Prices Header";
+    Extensible = true;
 
     layout
     {

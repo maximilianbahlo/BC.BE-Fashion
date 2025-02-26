@@ -14,6 +14,7 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
     PageType = List;
     SourceTable = "BET FN EDI Export Entry";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
     LookupPageId = "BET FN Stock Depr Item Cat Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

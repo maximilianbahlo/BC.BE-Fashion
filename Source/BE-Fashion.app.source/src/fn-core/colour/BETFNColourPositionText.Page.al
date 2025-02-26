@@ -12,6 +12,7 @@ page 5138681 "BET FN Colour Position Text"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Colour Position Text";
+    Extensible = true;
 
     layout
     {

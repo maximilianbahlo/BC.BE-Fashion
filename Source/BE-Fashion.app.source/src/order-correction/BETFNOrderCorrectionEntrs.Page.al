@@ -10,6 +10,7 @@ page 5079264 "BET FN Order Correction Entrs"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Posting Order Cor Ent";
+    Extensible = true;
 
     layout
     {

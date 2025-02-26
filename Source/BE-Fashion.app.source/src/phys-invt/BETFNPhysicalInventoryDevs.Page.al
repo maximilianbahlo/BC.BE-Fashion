@@ -14,6 +14,7 @@ page 5407534 "BET FN Physical Inventory Devs"
     PageType = Worksheet;
     SourceTable = "BET FN Temporary Phys Invt Dev";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

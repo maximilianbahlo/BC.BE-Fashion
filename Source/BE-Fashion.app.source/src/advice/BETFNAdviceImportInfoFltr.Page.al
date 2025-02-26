@@ -12,6 +12,7 @@ page 5407740 "BET FN Advice Import Info Fltr"
     PageType = Card;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

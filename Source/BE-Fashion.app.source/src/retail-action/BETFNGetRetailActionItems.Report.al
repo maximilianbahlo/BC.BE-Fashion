@@ -9,6 +9,7 @@ report 5407835 "BET FN Get Retail Action Items"
     UsageCategory = None;
     Caption = 'Item Action Get Items';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

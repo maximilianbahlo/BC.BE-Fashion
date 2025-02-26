@@ -9,6 +9,7 @@ report 5138643 "BET FN BOM Selctor"
     UsageCategory = None;
     Caption = 'BOM Selector';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

@@ -12,6 +12,7 @@ table 5079396 "BET FN Replenishment Header"
     LookupPageId = "BET FN Replenishment List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

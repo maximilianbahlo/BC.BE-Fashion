@@ -10,6 +10,7 @@ page 5079282 "BET FN Main Waregroup"
     PageType = List;
     SourceTable = "BET FN Main Waregroup";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

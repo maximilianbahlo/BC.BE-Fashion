@@ -14,6 +14,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

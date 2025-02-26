@@ -9,6 +9,7 @@ page 5232646 "BET FN Item Request Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Item Request Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

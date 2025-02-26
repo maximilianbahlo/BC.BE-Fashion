@@ -7,6 +7,7 @@ page 5581064 "BET FN Package Pre. Setup"
     DeleteAllowed = false;
     UsageCategory = Administration;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

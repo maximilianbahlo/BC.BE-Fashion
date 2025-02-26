@@ -10,6 +10,7 @@ page 5138678 "BET FN Calculation BOM Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Calcu BOM";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

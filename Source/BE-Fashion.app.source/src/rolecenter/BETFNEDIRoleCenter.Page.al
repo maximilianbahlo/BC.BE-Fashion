@@ -9,6 +9,7 @@ page 5232615 "BET FN EDI Role Center"
     Caption = 'EDI Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

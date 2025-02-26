@@ -9,6 +9,7 @@ table 5407677 "BET FN MDE Process"
     LookupPageId = "BET FN MDE Scans";
     DrillDownPageId = "BET FN MDE Scans";
     Access = Public;
+    Extensible = true;
 
     fields
     {

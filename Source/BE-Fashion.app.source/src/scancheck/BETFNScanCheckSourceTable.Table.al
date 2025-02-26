@@ -9,6 +9,7 @@ table 5407680 "BET FN Scan Check Source Table"
     LookupPageId = "BET FN Scan Check Source Tabs";
     DrillDownPageId = "BET FN Scan Check Source Tabs";
     Access = Public;
+    Extensible = true;
 
     fields
     {

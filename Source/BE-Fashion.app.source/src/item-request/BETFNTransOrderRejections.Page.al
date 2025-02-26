@@ -11,6 +11,7 @@ page 5232659 "BET FN Trans Order Rejections"
     DeleteAllowed = false;
     InsertAllowed = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

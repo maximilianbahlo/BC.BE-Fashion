@@ -9,6 +9,7 @@ page 5232611 "BET FN Accountant Activs FN"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN Fashion Cue";
+    Extensible = true;
 
     layout
     {

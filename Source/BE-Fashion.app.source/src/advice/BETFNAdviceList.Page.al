@@ -12,6 +12,7 @@ page 5232559 "BET FN Advice List"
     PageType = List;
     SourceTable = "BET FN Advice Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ report 5079202 "BET FN Add Seq To Item Vrnt"
     UsageCategory = None;
     ApplicationArea = All;
     ProcessingOnly = true;
+    Extensible = true;
 
 
     dataset

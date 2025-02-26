@@ -4,6 +4,7 @@ page 5407641 "BET FN Value Add Serv Ass FB"
     ApplicationArea = All;
     PageType = ListPart;
     SourceTable = "BET FN Value Added Serv. Ass.";
+    Extensible = true;
 
     layout
     {

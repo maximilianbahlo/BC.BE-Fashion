@@ -14,6 +14,7 @@ page 5407784 "BET FN IN ORDERS Archive"
     SourceTable = "BET FN IN ORDERS Header Arch";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

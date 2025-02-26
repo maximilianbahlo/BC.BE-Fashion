@@ -8,6 +8,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Sizes Assigned";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

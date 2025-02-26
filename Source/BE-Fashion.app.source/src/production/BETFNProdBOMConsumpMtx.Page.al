@@ -15,6 +15,7 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
     UsageCategory = None;
     SourceTableView = where("Line Type" = const(Component));
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

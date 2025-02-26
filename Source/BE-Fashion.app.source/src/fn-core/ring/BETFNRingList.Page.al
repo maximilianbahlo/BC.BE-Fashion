@@ -9,6 +9,7 @@ page 5079238 "BET FN Ring List"
     PageType = List;
     SourceTable = "BET FN Ring";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

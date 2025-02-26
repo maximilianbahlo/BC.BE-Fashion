@@ -10,6 +10,7 @@ page 5407790 "BET FN EDI Ptnr INVRPT Doc Typ"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN EDI Ptnr INVRPT Doc Typ";
+    Extensible = true;
 
     layout
     {

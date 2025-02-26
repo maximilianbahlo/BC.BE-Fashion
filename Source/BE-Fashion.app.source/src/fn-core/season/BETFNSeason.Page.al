@@ -11,6 +11,7 @@ page 5079230 "BET FN Season"
     PageType = List;
     SourceTable = "BET FN Season";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

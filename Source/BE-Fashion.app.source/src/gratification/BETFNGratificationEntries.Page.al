@@ -12,6 +12,7 @@ page 5232702 "BET FN Gratification Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Gratification Entry";
+    Extensible = true;
 
     layout
     {

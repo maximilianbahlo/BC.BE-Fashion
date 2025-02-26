@@ -11,6 +11,7 @@ page 5138674 "BET FN Calculation Lines Subp"
     PageType = ListPart;
     SourceTable = "BET FN Calculation Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

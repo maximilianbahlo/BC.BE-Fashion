@@ -11,6 +11,7 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
     LookupPageId = "BET FN Stock Shlf Prot Ent";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

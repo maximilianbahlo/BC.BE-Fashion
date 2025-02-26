@@ -12,6 +12,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
 
     Caption = 'Print Reg. Inv. Rest. Line';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

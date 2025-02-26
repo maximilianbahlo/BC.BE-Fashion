@@ -11,6 +11,7 @@ page 5079244 "BET FN Gratification Document"
     SourceTable = "BET FN Gratification Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

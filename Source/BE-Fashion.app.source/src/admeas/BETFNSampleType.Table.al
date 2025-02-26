@@ -10,6 +10,7 @@ table 5138718 "BET FN Sample Type"
     LookupPageId = "BET FN Sample Type";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5407725 "BET FN EDI Charge Sign"
     LookupPageId = "BET FN EDI Charge Signs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

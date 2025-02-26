@@ -14,6 +14,7 @@ page 5079431 "BET FN IN DESADV Archive"
     SourceTable = "BET FN IN DESADV Header Arch";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

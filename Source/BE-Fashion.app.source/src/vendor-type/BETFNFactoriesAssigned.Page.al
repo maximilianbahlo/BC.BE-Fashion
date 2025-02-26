@@ -10,6 +10,7 @@ page 5407793 "BET FN Factories Assigned"
     Caption = 'Factories Assigned';
     PageType = List;
     SourceTable = "BET FN Factories Assigned";
+    Extensible = true;
 
     layout
     {

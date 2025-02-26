@@ -10,6 +10,7 @@ page 5079243 "BET FN Division"
     PageType = List;
     SourceTable = "BET FN Division";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

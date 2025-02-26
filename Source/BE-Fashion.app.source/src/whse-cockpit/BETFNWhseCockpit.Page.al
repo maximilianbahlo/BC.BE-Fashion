@@ -5,6 +5,7 @@ page 5594062 "BET FN Whse. Cockpit"
     RefreshOnActivate = true;
     UsageCategory = Tasks;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

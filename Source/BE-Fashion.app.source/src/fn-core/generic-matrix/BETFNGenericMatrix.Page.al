@@ -10,6 +10,7 @@ page 5232667 "BET FN Generic Matrix"
     PageType = Worksheet;
     SourceTable = "BET FN Generic Matrix";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

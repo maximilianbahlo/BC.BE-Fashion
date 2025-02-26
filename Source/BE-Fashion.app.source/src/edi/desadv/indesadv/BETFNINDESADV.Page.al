@@ -13,6 +13,7 @@ page 5079493 "BET FN IN DESADV"
     SourceTable = "BET FN IN DESADV Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

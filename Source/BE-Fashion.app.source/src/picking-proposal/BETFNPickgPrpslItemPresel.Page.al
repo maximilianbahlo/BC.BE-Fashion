@@ -10,6 +10,7 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
     Caption = 'Picking Proposal Item Presel.';
     PageType = List;
     SourceTable = "BET FN Pickg Prpsl Item Presel";
+    Extensible = true;
 
     layout
     {

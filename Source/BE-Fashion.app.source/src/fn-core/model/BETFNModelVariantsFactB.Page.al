@@ -9,6 +9,7 @@ page 5232577 "BET FN Model Variants FactB"
     PageType = CardPart;
     SourceTable = Item;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

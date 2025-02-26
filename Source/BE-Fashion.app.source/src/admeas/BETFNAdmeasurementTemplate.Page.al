@@ -10,6 +10,7 @@ page 5138702 "BET FN Admeasurement Template"
     Caption = 'Admeasurement Template';
     PageType = ListPlus;
     SourceTable = "BET FN Admeasurement Template";
+    Extensible = true;
 
     layout
     {

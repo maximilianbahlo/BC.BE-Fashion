@@ -9,6 +9,7 @@ page 5079338 "BET FN IN SLSRPT Stat Ent List"
     PageType = List;
     SourceTable = "BET FN IN SLSRPT Statistic Ent";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

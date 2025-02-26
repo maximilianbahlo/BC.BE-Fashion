@@ -9,6 +9,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
     Caption = 'Inventory Valuation Buffer';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

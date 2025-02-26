@@ -8,6 +8,7 @@ table 5138649 "BET FN Planning View"
     DrillDownPageId = "BET FN Planning View";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

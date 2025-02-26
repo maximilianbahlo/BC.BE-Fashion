@@ -9,6 +9,7 @@ table 5079446 "BET FN EDI Season Conversion"
     LookupPageId = "BET FN EDI Season Conversion";
     DrillDownPageId = "BET FN EDI Season Conversion";
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079301 "BET FN Mobile Item Inf Scn"
     TableType = Temporary;
     Caption = 'Item Information';
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -13,6 +13,7 @@ page 5079345 "BET FN Assigned Washing Labels"
     PageType = List;
     SourceTable = "BET FN Washing Labels Assigned";
     SourceTableView = sorting(Sequence);
+    Extensible = true;
 
     layout
     {

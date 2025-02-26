@@ -13,6 +13,7 @@ page 5407702 "BET FN MDE Packages"
     SourceTable = "BET FN Package Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

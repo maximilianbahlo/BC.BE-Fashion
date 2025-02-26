@@ -9,6 +9,7 @@ page 5079400 "BET FN Fibre"
     Caption = 'Fibre';
     PageType = List;
     SourceTable = "BET FN Fibre";
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ table 5138685 "BET FN Property Text Line"
     LookupPageId = "BET FN Property Text Line";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

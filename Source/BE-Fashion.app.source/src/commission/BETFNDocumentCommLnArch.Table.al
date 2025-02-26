@@ -9,6 +9,7 @@ table 5079337 "BET FN Document Comm Ln Arch"
     LookupPageId = "BET FN Document Comm Lns Arch";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

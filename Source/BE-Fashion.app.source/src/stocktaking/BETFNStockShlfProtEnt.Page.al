@@ -11,6 +11,7 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Stock Shlf Prot Ent";
+    Extensible = true;
 
     layout
     {

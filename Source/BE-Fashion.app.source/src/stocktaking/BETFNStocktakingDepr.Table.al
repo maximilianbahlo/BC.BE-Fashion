@@ -12,6 +12,7 @@ table 5079350 "BET FN Stocktaking Depr"
     LookupPageId = "BET FN Stocktaking Depr Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

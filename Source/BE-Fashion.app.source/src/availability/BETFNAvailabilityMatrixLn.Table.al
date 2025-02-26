@@ -11,6 +11,7 @@ table 5079313 "BET FN Availability Matrix Ln"
     LookupPageId = "BET FN Availability List";
     DrillDownPageId = "BET FN Availability List";
     Access = Public;
+    Extensible = true;
 
     fields
     {

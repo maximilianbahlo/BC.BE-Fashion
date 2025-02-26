@@ -7,6 +7,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     Caption = 'Set up a BE-terna Fashion company';
     PageType = NavigatePage;
     ApplicationArea = Basic, Suite;
+    Extensible = true;
 
     layout
     {

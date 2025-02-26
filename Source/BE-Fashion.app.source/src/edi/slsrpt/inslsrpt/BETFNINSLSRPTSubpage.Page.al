@@ -13,6 +13,7 @@ page 5079468 "BET FN IN SLSRPT Subpage"
     PageType = ListPart;
     SourceTable = "BET FN IN SLSRPT Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

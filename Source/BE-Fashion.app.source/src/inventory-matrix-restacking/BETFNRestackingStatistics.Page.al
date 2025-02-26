@@ -8,6 +8,7 @@ page 5407807 "BET FN Restacking Statistics"
     UsageCategory = Lists;
     Caption = 'Restacking Statistics';
     Editable = false;
+    Extensible = true;
 
     layout
     {

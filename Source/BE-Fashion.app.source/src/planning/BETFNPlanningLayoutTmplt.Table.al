@@ -9,6 +9,7 @@ table 5138639 "BET FN Planning Layout Tmplt"
     LookupPageId = "BET FN Planning Layout Tmplts";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

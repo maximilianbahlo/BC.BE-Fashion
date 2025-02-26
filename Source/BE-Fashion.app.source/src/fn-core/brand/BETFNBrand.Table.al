@@ -10,6 +10,7 @@ table 5079226 "BET FN Brand"
     LookupPageId = "BET FN Brands List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -13,6 +13,7 @@ report 5079399 "BET FN Transfer Receipt FN"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferReceiptFN.rdlc';
     Caption = 'Transfer Receipt';
+    Extensible = true;
 
     dataset
     {

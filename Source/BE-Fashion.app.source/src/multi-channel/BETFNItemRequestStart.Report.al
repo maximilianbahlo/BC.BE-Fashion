@@ -8,6 +8,7 @@ report 5079209 "BET FN Item Request Start"
     UsageCategory = None;
     DefaultLayout = Word;
     WordLayout = 'layout/ItemRequestStart.docx';
+    Extensible = true;
 
     dataset
     {

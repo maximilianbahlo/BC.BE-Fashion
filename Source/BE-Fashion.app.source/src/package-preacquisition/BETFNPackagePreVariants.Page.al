@@ -6,6 +6,7 @@ page 5581075 "BET FN Package Pre. Variants"
     SourceTable = "BET FN Package Pre. Variant";
     UsageCategory = Lists;
     Editable = false;
+    Extensible = true;
 
     layout
     {

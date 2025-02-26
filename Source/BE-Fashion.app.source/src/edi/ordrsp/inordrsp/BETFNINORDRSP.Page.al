@@ -13,6 +13,7 @@ page 5079478 "BET FN IN ORDRSP"
     SourceTable = "BET FN IN ORDRSP Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

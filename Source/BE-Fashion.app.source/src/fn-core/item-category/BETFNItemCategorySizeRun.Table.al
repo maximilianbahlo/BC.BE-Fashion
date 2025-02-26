@@ -11,6 +11,7 @@ table 5079209 "BET FN Item Category Size Run"
     LookupPageId = "BET FN Item Category Size Runs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

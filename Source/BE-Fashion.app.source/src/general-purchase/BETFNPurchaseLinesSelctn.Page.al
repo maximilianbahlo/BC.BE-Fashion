@@ -12,6 +12,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
     PageType = Worksheet;
     SourceTable = "Purchase Line";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

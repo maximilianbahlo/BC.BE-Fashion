@@ -11,6 +11,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

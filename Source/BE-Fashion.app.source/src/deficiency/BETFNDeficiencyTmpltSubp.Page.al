@@ -9,6 +9,7 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
     PageType = ListPart;
     SourceTable = "BET FN Deficiency Tmplt Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

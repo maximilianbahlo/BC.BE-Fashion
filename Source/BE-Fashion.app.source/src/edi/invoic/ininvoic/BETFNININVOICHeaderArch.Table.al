@@ -10,6 +10,7 @@ table 5079477 "BET FN IN INVOIC Header Arch"
     LookupPageId = "BET FN IN INVOIC Archive List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

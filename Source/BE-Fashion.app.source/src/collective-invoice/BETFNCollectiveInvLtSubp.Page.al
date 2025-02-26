@@ -13,6 +13,7 @@ page 5407841 "BET FN Collective Inv Lt Subp"
     PageType = ListPart;
     SourceTable = "BET FN Collective Inv Lt Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

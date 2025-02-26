@@ -13,6 +13,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
     RDLCLayout = 'layout/WhseReceiptFN.rdlc';
 
     Caption = 'Warehouse Receipt';
+    Extensible = true;
 
     dataset
     {

@@ -13,6 +13,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
     RDLCLayout = 'layout/PurchaseReturnShipmentFN.rdlc';
     Caption = 'Purchase - Return Shipment';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

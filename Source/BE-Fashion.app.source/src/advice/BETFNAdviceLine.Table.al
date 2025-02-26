@@ -9,6 +9,7 @@ table 5079407 "BET FN Advice Line"
     LookupPageId = "BET FN Advice Lines";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

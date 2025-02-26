@@ -10,6 +10,7 @@ page 5407830 "BET FN Providing Setup"
     PageType = Card;
     SourceTable = "BET FN Providing Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

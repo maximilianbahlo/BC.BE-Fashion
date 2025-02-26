@@ -8,6 +8,7 @@ page 5232686 "BET FN Package Scan Activities"
     PageType = CardPart;
     SourceTable = "BET FN Store Mgt Cue";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

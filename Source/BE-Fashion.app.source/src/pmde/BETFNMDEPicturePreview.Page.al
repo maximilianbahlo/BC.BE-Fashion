@@ -11,6 +11,7 @@ page 5407688 "BET FN MDE Picture Preview"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

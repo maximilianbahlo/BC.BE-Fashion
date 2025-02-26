@@ -25,6 +25,7 @@ page 5079307 "BET FN Whole Sale Availability"
     PageType = ListPlus;
     SourceTable = "BET FN Colours Assigned";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
     PageType = Card;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

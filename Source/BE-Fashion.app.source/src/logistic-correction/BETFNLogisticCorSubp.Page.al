@@ -9,6 +9,7 @@ page 5407659 "BET FN Logistic Cor Subp"
     PageType = ListPart;
     SourceTable = "BET FN Logistic Correction Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

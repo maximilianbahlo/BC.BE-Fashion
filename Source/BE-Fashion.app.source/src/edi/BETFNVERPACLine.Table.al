@@ -9,6 +9,7 @@ table 5079492 "BET FN VERPAC Line"
     LookupPageId = "BET FN VERPAC";
     DrillDownPageId = "BET FN VERPAC";
     Access = Public;
+    Extensible = true;
 
     fields
     {

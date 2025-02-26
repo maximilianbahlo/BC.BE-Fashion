@@ -11,6 +11,7 @@ page 5079246 "BET FN Gratification"
     Caption = 'Gratification';
     PageType = List;
     SourceTable = "BET FN Gratification";
+    Extensible = true;
 
     layout
     {

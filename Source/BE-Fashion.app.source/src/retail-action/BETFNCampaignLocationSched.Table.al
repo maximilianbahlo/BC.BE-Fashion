@@ -10,6 +10,7 @@ table 5407732 "BET FN Campaign Location Sched"
     DrillDownPageId = "BET FN Campaign Location Sched";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

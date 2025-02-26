@@ -9,6 +9,7 @@ page 5079341 "BET FN Material Description"
     PageType = ListPart;
     SourceTable = "BET FN Material Description";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

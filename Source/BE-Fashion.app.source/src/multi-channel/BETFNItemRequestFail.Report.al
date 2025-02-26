@@ -8,6 +8,7 @@ report 5079210 "BET FN Item Request Fail"
     UsageCategory = None;
     DefaultLayout = Word;
     WordLayout = 'layout/ItemRequestFail.docx';
+    Extensible = true;
 
     dataset
     {

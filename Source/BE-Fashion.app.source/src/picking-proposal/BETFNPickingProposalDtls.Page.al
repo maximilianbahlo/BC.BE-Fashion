@@ -8,6 +8,7 @@ page 5232721 "BET FN Picking Proposal Dtls"
     PageType = CardPart;
     SourceTable = "BET FN Picking Proposal Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

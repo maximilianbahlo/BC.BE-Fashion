@@ -13,6 +13,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     RDLCLayout = 'layout/PurchaseCreditMemoFN.rdlc';
     Caption = 'Purchase - Credit Memo';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

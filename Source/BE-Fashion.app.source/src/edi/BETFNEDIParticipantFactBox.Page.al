@@ -9,6 +9,7 @@ page 5407760 "BET FN EDI Participant FactBox"
     PageType = CardPart;
     SourceTable = "BET FN GLN Participants";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

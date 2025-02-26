@@ -8,6 +8,7 @@ table 5079219 "BET FN Event Subscription Buf"
     Caption = 'Event Subscription Buffer';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

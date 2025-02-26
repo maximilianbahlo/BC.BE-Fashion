@@ -10,6 +10,7 @@ page 5407527 "BET FN Related Items FactBox"
     SourceTable = "BET FN Related Items Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ page 5138694 "BET FN Admeas Prod Dvlpmt Lt"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Admeas Prod Dvlpmt";
+    Extensible = true;
 
     layout
     {

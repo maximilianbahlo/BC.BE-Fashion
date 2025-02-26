@@ -9,6 +9,7 @@ page 5407658 "BET FN Logistic Correction"
     Caption = 'Logistic Correction';
     PageType = Card;
     SourceTable = "BET FN Logistic Correction Hdr";
+    Extensible = true;
 
     layout
     {

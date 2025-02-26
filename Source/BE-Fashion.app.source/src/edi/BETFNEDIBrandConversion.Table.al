@@ -9,6 +9,7 @@ table 5079449 "BET FN EDI Brand Conversion"
     LookupPageId = "BET FN EDI Brand Conversion";
     DrillDownPageId = "BET FN EDI Brand Conversion";
     Access = Public;
+    Extensible = true;
 
     fields
     {

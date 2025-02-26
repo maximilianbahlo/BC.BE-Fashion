@@ -9,6 +9,7 @@ report 5079246 "BET FN Create Grat Ent"
     UsageCategory = None;
     Caption = 'Create Gratification Entry';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

@@ -9,6 +9,7 @@ page 5407700 "BET FN Picking Carriage Sub"
     DelayedInsert = true;
     PageType = ListPart;
     SourceTable = "BET FN Picking Carriage Line";
+    Extensible = true;
 
     layout
     {

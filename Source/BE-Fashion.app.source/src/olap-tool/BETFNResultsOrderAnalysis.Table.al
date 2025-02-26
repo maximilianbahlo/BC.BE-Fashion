@@ -9,6 +9,8 @@ table 5407657 "BET FN Results Order Analysis"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Rec ID"; Integer)

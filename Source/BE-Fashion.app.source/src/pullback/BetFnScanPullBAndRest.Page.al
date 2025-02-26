@@ -6,6 +6,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     Caption = 'Scan Page Pull Back and Restacking Request';
     UsageCategory = Tasks;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

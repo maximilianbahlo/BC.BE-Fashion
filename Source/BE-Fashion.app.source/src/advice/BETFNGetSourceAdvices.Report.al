@@ -10,6 +10,7 @@ report 5079201 "BET FN Get Source Advices"
     Caption = 'Get Source Advices';
     ProcessingOnly = true;
     UsageCategory = None;
+    Extensible = true;
 
     dataset
     {

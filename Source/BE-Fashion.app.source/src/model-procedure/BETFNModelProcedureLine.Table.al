@@ -9,6 +9,7 @@ table 5138678 "BET FN Model Procedure Line"
     LookupPageId = "BET FN Model Procedure Line";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

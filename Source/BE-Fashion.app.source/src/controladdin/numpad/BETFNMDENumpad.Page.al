@@ -12,6 +12,7 @@ page 5407675 "BET FN MDE Numpad"
     Editable = false;
     DataCaptionExpression = '';
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

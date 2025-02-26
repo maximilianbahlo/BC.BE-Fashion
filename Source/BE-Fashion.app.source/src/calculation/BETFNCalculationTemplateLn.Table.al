@@ -9,6 +9,7 @@ table 5138669 "BET FN Calculation Template Ln"
     Caption = 'Calculation Template Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

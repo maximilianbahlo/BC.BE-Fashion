@@ -9,6 +9,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
     PageType = ListPart;
     SourceTable = "BET FN EAN";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

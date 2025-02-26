@@ -10,6 +10,7 @@ page 5407766 "BET FN OUT SLSRPT Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN EDI Export Entry";
+    Extensible = true;
 
     layout
     {

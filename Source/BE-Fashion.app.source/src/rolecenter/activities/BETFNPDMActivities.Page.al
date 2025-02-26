@@ -8,6 +8,7 @@ page 5232619 "BET FN PDM Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN PDM Cue";
+    Extensible = true;
 
     layout
     {

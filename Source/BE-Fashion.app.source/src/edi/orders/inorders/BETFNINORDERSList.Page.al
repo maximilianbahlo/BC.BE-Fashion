@@ -15,6 +15,7 @@ page 5079460 "BET FN IN ORDERS List"
     PageType = List;
     SourceTable = "BET FN IN ORDERS Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

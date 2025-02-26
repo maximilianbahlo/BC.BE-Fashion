@@ -9,6 +9,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
     LookupPageId = "BET FN Deficiency Tmplt List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

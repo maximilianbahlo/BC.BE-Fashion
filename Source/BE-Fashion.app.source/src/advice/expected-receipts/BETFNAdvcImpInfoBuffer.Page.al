@@ -13,6 +13,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     SourceTableView = sorting("Expected Receipt Date");
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

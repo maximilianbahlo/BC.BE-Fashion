@@ -21,6 +21,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     RDLCLayout = 'layout/SalesOrderConfirmationFN.rdlc';
     Caption = 'Order Confirmation';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

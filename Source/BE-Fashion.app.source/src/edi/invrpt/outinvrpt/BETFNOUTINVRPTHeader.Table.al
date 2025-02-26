@@ -10,6 +10,7 @@ table 5079467 "BET FN OUT INVRPT Header"
     LookupPageId = "BET FN OUT INVRPT List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079461 "BET FN IN SLSRPT Line"
     Caption = 'IN SLSRPT Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ report 5079366 "BET FN Purchase Invt Per Vend"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseInventoryperVendor.rdlc';
     Caption = 'Purchase Inventory per Vendor';
+    Extensible = true;
 
     dataset
     {

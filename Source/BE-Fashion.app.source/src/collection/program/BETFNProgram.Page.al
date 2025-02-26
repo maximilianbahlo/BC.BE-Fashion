@@ -10,6 +10,7 @@ page 5079228 "BET FN Program"
     PageType = List;
     SourceTable = "BET FN Program";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

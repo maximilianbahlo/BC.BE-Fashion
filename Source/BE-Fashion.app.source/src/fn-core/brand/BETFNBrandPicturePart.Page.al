@@ -12,6 +12,7 @@ page 5232614 "BET FN Brand Picture Part"
     PageType = CardPart;
     SourceTable = "BET FN Brand";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

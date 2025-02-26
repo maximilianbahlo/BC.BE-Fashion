@@ -9,6 +9,7 @@ page 5079325 "BET FN Commission List"
     Caption = 'Commission List';
     PageType = List;
     SourceTable = "BET FN Commission";
+    Extensible = true;
 
     layout
     {

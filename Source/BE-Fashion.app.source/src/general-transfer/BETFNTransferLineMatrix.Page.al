@@ -13,6 +13,7 @@ page 5079368 "BET FN Transfer Line Matrix"
     SourceTable = "BET FN Matrix Buffer";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

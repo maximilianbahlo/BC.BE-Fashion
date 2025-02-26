@@ -9,6 +9,7 @@ table 5138640 "BET FN Planning Export Fld Ref"
     LookupPageId = "BET FN Planning Export Fld Ref";
     DrillDownPageId = "BET FN Planning Export Fld Ref";
     Access = Public;
+    Extensible = true;
 
     fields
     {

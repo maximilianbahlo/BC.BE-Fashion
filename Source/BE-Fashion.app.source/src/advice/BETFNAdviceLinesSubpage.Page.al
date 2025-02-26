@@ -11,6 +11,7 @@ page 5232558 "BET FN Advice Lines Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Advice Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

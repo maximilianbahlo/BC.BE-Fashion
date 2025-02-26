@@ -9,6 +9,7 @@ page 5232676 "BET FN Quality Check Criterias"
     PageType = List;
     SourceTable = "BET FN Quality Check Criteria";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

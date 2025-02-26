@@ -9,6 +9,7 @@ table 5079430 "BET FN Type Of Send Document"
     LookupPageId = "BET FN Type Of Send Documents";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

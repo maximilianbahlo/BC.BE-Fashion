@@ -13,6 +13,7 @@ page 5407838 "BET FN Purchase Comp Lns Lt"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Purchase Component Line";
+    Extensible = true;
 
     layout
     {

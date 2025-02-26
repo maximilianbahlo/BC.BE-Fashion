@@ -14,6 +14,7 @@ page 5079435 "BET FN Distribution Entry List"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Distribution Entry";
+    Extensible = true;
 
     layout
     {

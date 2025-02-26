@@ -12,6 +12,7 @@ table 5138689 "BET FN Admeasurement Scale"
     LookupPageId = "BET FN Admeasurement Scale Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

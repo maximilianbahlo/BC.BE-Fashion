@@ -9,6 +9,7 @@ page 5407771 "BET FN EDI Export Subpage"
     PageType = ListPart;
     SourceTable = "BET FN EDI Export Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

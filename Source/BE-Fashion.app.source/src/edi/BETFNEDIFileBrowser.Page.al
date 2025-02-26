@@ -13,6 +13,7 @@ page 5079441 "BET FN EDI File Browser"
     SourceTable = "BET FN EDI File Browser";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
     DrillDownPageId = "BET FN IN ORDRSP Archive List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

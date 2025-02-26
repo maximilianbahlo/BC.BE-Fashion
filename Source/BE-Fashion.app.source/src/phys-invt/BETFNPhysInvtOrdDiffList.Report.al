@@ -11,6 +11,7 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
     ApplicationArea = Warehouse;
     Caption = 'Phys. Invt. Order Diff. List';
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     dataset
     {

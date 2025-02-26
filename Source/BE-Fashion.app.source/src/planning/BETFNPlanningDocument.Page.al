@@ -13,6 +13,7 @@ page 5138640 "BET FN Planning Document"
     PageType = Card;
     SourceTable = "BET FN Planning Document";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

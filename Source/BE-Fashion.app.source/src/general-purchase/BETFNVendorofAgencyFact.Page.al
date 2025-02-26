@@ -7,6 +7,8 @@ page 5407630 "BET FN Vendor of Agency Fact."
     UsageCategory = Lists;
     Editable = false;
     CardPageId = "Vendor Card";
+    Extensible = true;
+
     layout
     {
         area(Content)

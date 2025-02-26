@@ -12,6 +12,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Card;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ table 5594070 "BET FN Value Added Service"
     LookupPageId = "BET FN Value Added Services";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

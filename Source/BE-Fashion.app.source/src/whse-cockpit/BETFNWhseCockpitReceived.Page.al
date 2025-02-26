@@ -5,6 +5,7 @@ page 5594076 "BET FN Whse. Cockpit Received"
     PageType = ListPart;
     SourceTable = "BET FN Receipt Book";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

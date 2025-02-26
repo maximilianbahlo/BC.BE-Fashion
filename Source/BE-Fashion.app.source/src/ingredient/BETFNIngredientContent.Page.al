@@ -10,6 +10,7 @@ page 5138716 "BET FN Ingredient Content"
     SourceTable = "BET FN Ingredient Content";
     UsageCategory = Lists;
     CardPageId = "BET FN Ingredient Content Card";
+    Extensible = true;
 
     layout
     {

@@ -13,6 +13,7 @@ page 5138673 "BET FN Calculation"
     SourceTable = "BET FN Calculation Header";
     SourceTableView = sorting("Item No.", Season);
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

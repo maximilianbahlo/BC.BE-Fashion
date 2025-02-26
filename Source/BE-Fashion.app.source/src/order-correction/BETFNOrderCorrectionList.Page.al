@@ -11,6 +11,7 @@ page 5079263 "BET FN Order Correction List"
     PageType = List;
     SourceTable = "BET FN Order Correction Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

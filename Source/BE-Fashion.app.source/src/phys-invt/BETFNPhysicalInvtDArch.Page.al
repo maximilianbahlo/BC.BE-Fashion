@@ -13,6 +13,7 @@ page 5407532 "BET FN Physical Invt D Arch"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Physical Invt D Arch";
+    Extensible = true;
 
     layout
     {

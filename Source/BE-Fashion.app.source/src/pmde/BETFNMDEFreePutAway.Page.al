@@ -10,6 +10,7 @@ page 5407678 "BET FN MDE Free Put Away"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

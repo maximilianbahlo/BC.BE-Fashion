@@ -14,6 +14,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
     SourceTableView = where("Document Type" = filter(Order));
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079342 "BET FN Material Card"
     Caption = 'Material Card';
     PageType = ListPlus;
     SourceTable = "BET FN Material";
+    Extensible = true;
 
     layout
     {

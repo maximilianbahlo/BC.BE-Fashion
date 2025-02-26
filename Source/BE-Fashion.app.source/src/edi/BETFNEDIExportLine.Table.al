@@ -7,6 +7,7 @@ table 5407712 "BET FN EDI Export Line"
     Caption = 'EDI Export Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

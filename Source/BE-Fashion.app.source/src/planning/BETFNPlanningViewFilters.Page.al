@@ -14,6 +14,7 @@ page 5138650 "BET FN Planning View Filters"
     SourceTable = "BET FN Planning View";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079210 "BET FN Item Category Size Runs"
     DataCaptionFields = "Item Category Code", "Size Run";
     PageType = List;
     SourceTable = "BET FN Item Category Size Run";
+    Extensible = true;
 
     layout
     {

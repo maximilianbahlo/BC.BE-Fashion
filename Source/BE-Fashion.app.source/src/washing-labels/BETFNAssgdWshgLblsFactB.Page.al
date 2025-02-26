@@ -13,6 +13,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
     SourceTable = "BET FN Washing Labels Assigned";
     ApplicationArea = All;
     SourceTableView = sorting(Sequence);
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079346 "BET FN Stocktaking Age Group"
     PageType = List;
     SourceTable = "BET FN Stock Depr Age Group";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

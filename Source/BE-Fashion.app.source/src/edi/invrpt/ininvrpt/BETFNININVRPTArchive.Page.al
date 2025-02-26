@@ -14,6 +14,7 @@ page 5407780 "BET FN IN INVRPT Archive"
     SourceTable = "BET FN IN INVRPT Header Arch";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

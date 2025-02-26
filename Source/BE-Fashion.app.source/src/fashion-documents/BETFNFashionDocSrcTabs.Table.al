@@ -9,6 +9,7 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     LookupPageId = "BET FN Fashion Documents Setup";
     DrillDownPageId = "BET FN Fashion Documents Setup";
     Access = Public;
+    Extensible = true;
 
     fields
     {

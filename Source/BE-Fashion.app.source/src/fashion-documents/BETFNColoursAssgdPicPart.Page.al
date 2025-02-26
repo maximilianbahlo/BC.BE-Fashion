@@ -15,6 +15,7 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     PageType = CardPart;
     SourceTable = "BET FN Colours Assigned";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

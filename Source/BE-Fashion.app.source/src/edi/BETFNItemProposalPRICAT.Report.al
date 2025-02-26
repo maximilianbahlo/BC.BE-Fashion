@@ -13,6 +13,7 @@ report 5079468 "BET FN Item Proposal PRICAT"
     UsageCategory = None;
     Caption = 'Item Proposal PRICAT';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

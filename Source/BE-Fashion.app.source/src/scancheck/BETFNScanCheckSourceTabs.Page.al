@@ -9,6 +9,7 @@ page 5407684 "BET FN Scan Check Source Tabs"
     SourceTable = "BET FN Scan Check Source Table";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

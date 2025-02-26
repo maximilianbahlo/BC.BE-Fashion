@@ -8,6 +8,7 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     LookupPageId = "BET FN Admeas Prod Rec Txt";
     DrillDownPageId = "BET FN Admeas Prod Rec Txt";
     Access = Public;
+    Extensible = true;
 
     fields
     {

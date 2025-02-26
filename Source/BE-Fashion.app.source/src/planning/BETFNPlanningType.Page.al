@@ -9,6 +9,7 @@ page 5138649 "BET FN Planning Type"
     Caption = 'Planning Type';
     PageType = List;
     SourceTable = "BET FN Planning Type";
+    Extensible = true;
 
     layout
     {

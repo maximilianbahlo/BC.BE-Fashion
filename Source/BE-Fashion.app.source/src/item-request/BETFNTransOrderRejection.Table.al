@@ -9,6 +9,7 @@ table 5079294 "BET FN Trans Order Rejection"
     DrillDownPageId = "BET FN Trans Order Rejections";
     LookupPageId = "BET FN Trans Order Rejections";
     Access = Public;
+    Extensible = true;
 
     fields
     {

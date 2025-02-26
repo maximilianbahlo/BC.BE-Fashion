@@ -7,6 +7,7 @@ page 5594108 "BET FN Pull Back Stat. Detail"
     PageType = ListPart;
     SourceTable = "BET FN Pull Back Scan Request";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079321 "BET FN Label Print Job"
     SourceTable = "BET FN Label Print Job Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN EDI Ptnr Prod Gr Conv";
+    Extensible = true;
 
     layout
     {

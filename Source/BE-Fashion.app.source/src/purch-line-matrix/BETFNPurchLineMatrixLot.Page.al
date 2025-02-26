@@ -14,6 +14,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

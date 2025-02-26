@@ -9,6 +9,7 @@ page 5079372 "BET FN Size Run Groups"
     Caption = 'Size Run Groups';
     PageType = List;
     SourceTable = "BET FN Size Run Group";
+    Extensible = true;
 
     layout
     {

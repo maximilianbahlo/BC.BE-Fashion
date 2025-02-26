@@ -9,6 +9,7 @@ page 5407792 "BET FN Agencies Assigned"
     SourceTable = "BET FN Agencies Assigned";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

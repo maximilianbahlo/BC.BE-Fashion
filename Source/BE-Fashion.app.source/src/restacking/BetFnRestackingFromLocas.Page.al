@@ -7,6 +7,7 @@ page 5594113 "BET FN Restacking From-Locas"
     PageType = ListPart;
     SourceTable = "BET FN Restacking From-Loc.";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

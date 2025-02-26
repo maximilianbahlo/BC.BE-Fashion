@@ -9,6 +9,7 @@ report 5407616 "BET FN Chief Executive Info"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ChiefExecutiveInfo.rdlc';
     Caption = 'Chief Executive Info';
+    Extensible = true;
 
     dataset
     {

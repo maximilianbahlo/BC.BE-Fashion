@@ -16,6 +16,7 @@ page 5407694 "BET FN MDE Package Statistic"
     SourceTableView = where(Number = const(1));
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -6,6 +6,7 @@ table 5594112 "BET FN Restacking Item Colour"
     Caption = 'Restacking Item Colour';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

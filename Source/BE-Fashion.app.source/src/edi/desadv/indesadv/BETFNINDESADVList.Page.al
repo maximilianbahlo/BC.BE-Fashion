@@ -15,6 +15,7 @@ page 5079495 "BET FN IN DESADV List"
     PageType = List;
     SourceTable = "BET FN IN DESADV Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

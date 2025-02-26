@@ -9,6 +9,7 @@ table 5079315 "BET FN Inventory Matrix"
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

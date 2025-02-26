@@ -9,6 +9,7 @@ page 5138717 "BET FN Sample Type"
     PageType = List;
     SourceTable = "BET FN Sample Type";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

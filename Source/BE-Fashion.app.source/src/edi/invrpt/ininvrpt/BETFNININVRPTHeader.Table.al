@@ -11,6 +11,7 @@ table 5079465 "BET FN IN INVRPT Header"
     LookupPageId = "BET FN IN INVRPT List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

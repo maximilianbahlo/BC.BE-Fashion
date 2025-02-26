@@ -9,6 +9,7 @@ page 5079258 "BET FN Retail Action Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Retail Action Assigned";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

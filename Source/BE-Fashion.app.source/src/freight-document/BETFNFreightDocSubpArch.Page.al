@@ -11,6 +11,7 @@ page 5407857 "BET FN Freight Doc Subp Arch"
     PageType = ListPart;
     SourceTable = "BET FN Freight Doc Ln Arch";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PlanningDocumentComparison.rdlc';
     Caption = 'Planning Document Comparison';
+    Extensible = true;
 
     dataset
     {

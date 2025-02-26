@@ -8,6 +8,7 @@ page 5232601 "BET FN Sales Agent Role Center"
 
     Caption = 'Sales Agent Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

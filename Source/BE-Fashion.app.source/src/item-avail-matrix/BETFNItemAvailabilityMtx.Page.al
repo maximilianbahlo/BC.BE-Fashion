@@ -15,6 +15,7 @@ page 5232545 "BET FN Item Availability Mtx"
     SourceTableView = sorting("Line No.");
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

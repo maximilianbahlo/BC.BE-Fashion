@@ -10,6 +10,7 @@ table 5232532 "BET FN IN REMADV Header"
     LookupPageId = "BET FN IN REMADV List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

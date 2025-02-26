@@ -13,6 +13,7 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
     DeleteAllowed = false;
     InsertAllowed = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

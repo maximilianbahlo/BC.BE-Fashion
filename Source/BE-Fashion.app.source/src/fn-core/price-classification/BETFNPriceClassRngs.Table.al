@@ -10,6 +10,7 @@ table 5079240 "BET FN Price Class Rngs"
     LookupPageId = "BET FN Price Class Rngs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -12,6 +12,7 @@ table 5138680 "BET FN Model Property"
     LookupPageId = "BET FN Model Property";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

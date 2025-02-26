@@ -7,6 +7,7 @@ page 5407628 "BET FN Document Foo Set Prev"
     LinksAllowed = false;
     ModifyAllowed = false;
     PageType = CardPart;
+    Extensible = true;
 
     SourceTable = "BET FN Document Footer Setup";
 

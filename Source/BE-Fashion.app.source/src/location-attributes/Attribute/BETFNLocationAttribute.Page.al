@@ -6,6 +6,7 @@ page 5079398 "BET FN Location Attribute"
     SourceTable = "BET FN Location Attribute";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

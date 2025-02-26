@@ -14,6 +14,7 @@ page 5138644 "BET FN Planning Document Lvls"
     ShowFilter = false;
     SourceTable = "BET FN Planning Document Level";
     SourceTableView = sorting("Planning Document No.", "Planning Document Level Index");
+    Extensible = true;
 
     layout
     {

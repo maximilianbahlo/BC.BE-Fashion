@@ -11,6 +11,7 @@ page 5138642 "BET FN Planning Document D Ref"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Document D Ref";
+    Extensible = true;
 
     layout
     {

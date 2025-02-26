@@ -8,6 +8,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
     Caption = 'Whse.-Shipment - Create Pick';
     ProcessingOnly = true;
     UsageCategory = None;
+    Extensible = true;
 
     dataset
     {

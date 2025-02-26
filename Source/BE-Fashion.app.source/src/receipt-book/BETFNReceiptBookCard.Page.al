@@ -10,6 +10,7 @@ page 5079393 "BET FN Receipt Book Card"
     PageType = Card;
     SourceTable = "BET FN Receipt Book";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

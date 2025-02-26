@@ -9,6 +9,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
     LookupPageId = "BET FN IN SLSRPT Stat Ent List";
     DrillDownPageId = "BET FN IN SLSRPT Stat Ent List";
     Access = Public;
+    Extensible = true;
 
     fields
     {

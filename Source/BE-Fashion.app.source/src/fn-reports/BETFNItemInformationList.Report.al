@@ -11,6 +11,7 @@ report 5079370 "BET FN Item Information List"
     RDLCLayout = 'layout/ItemInformationList.rdlc';
 
     Caption = 'Item Infos List';
+    Extensible = true;
 
     dataset
     {

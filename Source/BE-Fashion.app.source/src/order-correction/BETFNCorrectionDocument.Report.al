@@ -9,6 +9,7 @@ report 5079261 "BET FN Correction Document"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CorrectionDocument.rdlc';
     Caption = 'Correction Document';
+    Extensible = true;
 
     dataset
     {

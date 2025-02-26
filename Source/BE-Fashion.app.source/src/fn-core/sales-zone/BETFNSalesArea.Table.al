@@ -9,6 +9,7 @@ table 5079389 "BET FN Sales Area"
     LookupPageId = "BET FN Sales Area";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

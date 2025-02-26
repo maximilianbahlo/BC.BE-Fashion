@@ -6,6 +6,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
     Caption = 'Scan Page Pull Back and Restacking Request';
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

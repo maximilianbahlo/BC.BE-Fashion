@@ -14,6 +14,7 @@ page 5079424 "BET FN OUT SLSRPT"
     SourceTable = "BET FN OUT SLSRPT Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079207 "BET FN Size Run Card"
     Caption = 'Size Run Card';
     PageType = ListPlus;
     SourceTable = "BET FN Size Runs Total";
+    Extensible = true;
 
     layout
     {

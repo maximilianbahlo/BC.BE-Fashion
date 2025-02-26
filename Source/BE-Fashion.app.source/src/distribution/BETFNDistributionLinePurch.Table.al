@@ -11,6 +11,7 @@ table 5079310 "BET FN Distribution Line Purch"
     DataCaptionFields = "Allocation Type", "Distribution No.";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

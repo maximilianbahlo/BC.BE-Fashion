@@ -10,6 +10,7 @@ table 5232608 "BET FN Control Line Co Setup"
     LookupPageId = "BET FN Control Line Co Setup";
     DrillDownPageId = "BET FN Control Line Co Setup";
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -12,6 +12,7 @@ page 5232706 "BET FN Control Lines WWS"
     SourceTable = "BET FN Control Line";
     UsageCategory = Lists;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

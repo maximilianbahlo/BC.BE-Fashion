@@ -13,6 +13,7 @@ table 5079395 "BET FN Keep In Stock Qties"
     LookupPageId = "BET FN Keep In Stock Qty Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

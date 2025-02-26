@@ -12,6 +12,7 @@ page 5232672 "BET FN Quality Check Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Quality Check Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

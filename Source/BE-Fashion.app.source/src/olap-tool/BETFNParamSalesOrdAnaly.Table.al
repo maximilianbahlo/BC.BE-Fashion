@@ -9,6 +9,8 @@ table 5407645 "BET FN Param Sales Ord Analy"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

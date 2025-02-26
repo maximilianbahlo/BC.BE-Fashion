@@ -9,6 +9,7 @@ page 5407754 "BET FN EDI Error Codes"
     Caption = 'EDI Error Codes';
     PageType = List;
     SourceTable = "BET FN EDI Error Codes";
+    Extensible = true;
 
     layout
     {

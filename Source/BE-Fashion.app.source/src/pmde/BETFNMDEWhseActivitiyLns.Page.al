@@ -13,6 +13,7 @@ page 5407727 "BET FN MDE Whse Activitiy Lns"
     SourceTable = "Warehouse Activity Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

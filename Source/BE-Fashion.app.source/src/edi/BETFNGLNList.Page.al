@@ -9,6 +9,7 @@ page 5407752 "BET FN GLN List"
     PageType = List;
     SourceTable = "BET FN GLN";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

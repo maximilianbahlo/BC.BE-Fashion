@@ -14,6 +14,7 @@ page 5079475 "BET FN OUT INVRPT"
     SourceTable = "BET FN OUT INVRPT Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

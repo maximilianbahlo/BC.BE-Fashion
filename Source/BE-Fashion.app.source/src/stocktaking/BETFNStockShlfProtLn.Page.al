@@ -9,6 +9,7 @@ page 5079286 "BET FN Stock Shlf Prot Ln"
     PageType = ListPart;
     SourceTable = "BET FN Stock Shlf Prot Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

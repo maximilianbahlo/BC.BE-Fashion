@@ -14,6 +14,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
     SourceTableView = sorting("Warehouse Receipt No.", "Skip Line")
                       where("Skip Line" = const(false));
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {
@@ -52,7 +53,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                     Editable = false;
                     Visible = false;
                 }
-                field(Date; Rec.Date)
+                field("Date"; Rec.Date)
                 {
                     Editable = false;
                 }

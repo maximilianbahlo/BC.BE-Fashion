@@ -8,6 +8,7 @@ table 5232580 "BET FN Fashion Cue"
     Caption = 'Fashion Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

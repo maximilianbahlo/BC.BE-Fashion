@@ -9,6 +9,7 @@ page 5232554 "BET FN Location Assigned"
     Caption = 'Location Assigned';
     PageType = List;
     SourceTable = "BET FN Location Assigned";
+    Extensible = true;
 
     layout
     {

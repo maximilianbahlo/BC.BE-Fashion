@@ -6,6 +6,7 @@ table 5138650 "BET FN Planning Value Cube"
 {
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

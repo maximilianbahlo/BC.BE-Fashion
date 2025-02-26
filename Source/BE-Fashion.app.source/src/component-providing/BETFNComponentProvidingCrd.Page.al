@@ -8,6 +8,7 @@ page 5407834 "BET FN Component Providing Crd"
     PageType = Card;
     SourceTable = "BET FN Component Providing Hdr";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

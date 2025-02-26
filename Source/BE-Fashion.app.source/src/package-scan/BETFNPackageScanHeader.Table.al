@@ -9,6 +9,7 @@ table 5079298 "BET FN Package Scan Header"
     LookupPageId = "BET FN Package Scans";
     DrillDownPageId = "BET FN Package Scans";
     Access = Public;
+    Extensible = true;
 
     fields
     {

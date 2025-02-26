@@ -6,6 +6,7 @@ table 5594101 "BET FN Pull Back Item Colour"
     Caption = 'Pull Back Item Colour';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

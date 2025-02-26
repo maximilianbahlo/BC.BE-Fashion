@@ -12,6 +12,7 @@ page 5594082 "BET FN Inventory Val. Sub"
     PageType = ListPart;
     SourceTable = "BET FN Inventory Val. Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

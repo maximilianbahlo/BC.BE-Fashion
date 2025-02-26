@@ -9,6 +9,7 @@ table 5138712 "BET FN Ingredient Content"
     LookupPageId = "BET FN Ingredient Content";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ page 5079267 "BET FN Customer Group List"
     PageType = List;
     SourceTable = "BET FN Customer Group";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

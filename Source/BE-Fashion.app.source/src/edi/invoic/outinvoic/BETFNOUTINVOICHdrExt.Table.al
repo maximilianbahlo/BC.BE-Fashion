@@ -10,6 +10,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
     Caption = 'OUT INVOIC Header Extension';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

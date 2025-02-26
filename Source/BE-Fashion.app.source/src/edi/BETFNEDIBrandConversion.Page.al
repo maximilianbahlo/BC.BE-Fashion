@@ -9,6 +9,7 @@ page 5079449 "BET FN EDI Brand Conversion"
     PageType = List;
     SourceTable = "BET FN EDI Brand Conversion";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

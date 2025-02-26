@@ -11,6 +11,7 @@ page 5232593 "BET FN Item Requests"
     SourceTable = "BET FN Item Request Header";
     UsageCategory = Lists;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

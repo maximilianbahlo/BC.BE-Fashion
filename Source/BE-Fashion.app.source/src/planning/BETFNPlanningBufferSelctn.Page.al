@@ -13,6 +13,7 @@ page 5138651 "BET FN Planning Buffer Selctn"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Doc Lvl Buf";
+    Extensible = true;
 
     layout
     {

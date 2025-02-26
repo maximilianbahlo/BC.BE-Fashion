@@ -11,6 +11,7 @@ table 5138666 "BET FN Calculation Header"
     LookupPageId = "BET FN Calculation List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

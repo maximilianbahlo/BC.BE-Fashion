@@ -11,6 +11,7 @@ page 5232636 "BET FN Commission Setup"
     PageType = Card;
     SourceTable = "BET FN Commission Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

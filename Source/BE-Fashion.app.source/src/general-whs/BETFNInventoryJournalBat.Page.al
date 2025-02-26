@@ -11,6 +11,7 @@ page 5407535 "BET FN Inventory Journal Bat"
     PageType = List;
     SourceTable = "Item Journal Batch";
     SourceTableView = where("Template Type" = const("Phys. Inventory"));
+    Extensible = true;
 
     layout
     {

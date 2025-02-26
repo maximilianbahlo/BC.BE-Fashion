@@ -11,6 +11,7 @@ page 5407511 "BET FN Scanpage Package Weight"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Card;
+    Extensible = true;
 
     layout
     {

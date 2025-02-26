@@ -8,6 +8,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
     Caption = 'Admeas. Prod. Recording Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

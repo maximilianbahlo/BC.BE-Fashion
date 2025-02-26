@@ -11,6 +11,7 @@ page 5594072 "BET FN Value Added Serv. Group"
     SourceTable = "BET FN Value Added Serv. Group";
     UsageCategory = Administration;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

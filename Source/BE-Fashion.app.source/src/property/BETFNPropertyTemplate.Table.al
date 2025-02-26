@@ -9,6 +9,7 @@ table 5138686 "BET FN Property Template"
     LookupPageId = "BET FN Property Template";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

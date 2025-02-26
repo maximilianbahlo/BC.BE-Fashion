@@ -9,6 +9,7 @@ table 5407592 "BET FN Quality Check Setup"
     Caption = 'Quality Check Setup';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

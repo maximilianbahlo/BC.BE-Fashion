@@ -11,6 +11,7 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Admeas Prod Rec Txt";
+    Extensible = true;
 
     layout
     {

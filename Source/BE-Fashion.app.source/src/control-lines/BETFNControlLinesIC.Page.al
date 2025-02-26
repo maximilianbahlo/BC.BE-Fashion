@@ -12,6 +12,7 @@ page 5232709 "BET FN Control Lines IC"
     SourceTable = "BET FN Control Line";
     UsageCategory = Lists;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

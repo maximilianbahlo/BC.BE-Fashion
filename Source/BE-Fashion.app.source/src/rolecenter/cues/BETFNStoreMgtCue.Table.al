@@ -7,6 +7,7 @@ table 5079234 "BET FN Store Mgt Cue"
     Caption = 'Store Management Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

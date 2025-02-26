@@ -10,6 +10,7 @@ report 5079332 "BET FN Freight Document List"
     RDLCLayout = 'layout/FreightDocumentList.rdlc';
     Caption = 'Load List';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

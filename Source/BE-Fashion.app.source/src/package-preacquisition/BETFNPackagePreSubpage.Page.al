@@ -5,6 +5,7 @@ page 5581073 "BET FN Package Pre. Subpage"
     SourceTable = "BET FN Package Preacqu. Line";
     Editable = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

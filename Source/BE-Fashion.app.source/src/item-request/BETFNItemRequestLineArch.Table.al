@@ -3,6 +3,7 @@ table 5079290 "BET FN Item Request Line Arch"
     Caption = 'Item Request Line Archive';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ page 5407698 "BET FN Shipping Units"
     PageType = List;
     SourceTable = "BET FN Shipping Unit";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

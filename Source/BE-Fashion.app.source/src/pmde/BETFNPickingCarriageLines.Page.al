@@ -10,6 +10,7 @@ page 5407709 "BET FN Picking Carriage Lines"
     PageType = List;
     SourceTable = "BET FN Picking Carriage Line";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

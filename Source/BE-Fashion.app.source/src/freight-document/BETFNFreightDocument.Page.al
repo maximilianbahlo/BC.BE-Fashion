@@ -8,6 +8,7 @@ page 5079332 "BET FN Freight Document"
     PageType = Document;
     SourceTable = "BET FN Freight Document Header";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     Caption = 'Posted Logistic Correction Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

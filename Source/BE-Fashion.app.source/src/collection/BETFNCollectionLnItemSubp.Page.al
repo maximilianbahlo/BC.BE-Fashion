@@ -8,6 +8,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
     PageType = ListPart;
     SourceTable = Item;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

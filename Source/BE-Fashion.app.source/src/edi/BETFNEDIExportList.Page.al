@@ -11,6 +11,7 @@ page 5407769 "BET FN EDI Export List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN EDI Export Header";
+    Extensible = true;
 
     layout
     {

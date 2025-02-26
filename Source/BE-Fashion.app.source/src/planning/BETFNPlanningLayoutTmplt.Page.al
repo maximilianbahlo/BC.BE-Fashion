@@ -10,6 +10,7 @@ page 5138639 "BET FN Planning Layout Tmplt"
     PageType = Card;
     SourceTable = "BET FN Planning Layout Tmplt";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5232573 "BET FN Sales Channels"
     PageType = List;
     SourceTable = "BET FN Sales Channel";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5138670 "BET FN PDM Setup"
     PageType = Card;
     SourceTable = "BET FN PDM Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

@@ -15,6 +15,7 @@ page 5079484 "BET FN IN INVOIC Archive List"
     PageType = List;
     SourceTable = "BET FN IN INVOIC Header Arch";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

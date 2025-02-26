@@ -7,6 +7,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     DrillDownPageId = "BET FN Locations Attributes";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

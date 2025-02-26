@@ -12,6 +12,7 @@ table 5079214 "BET FN Vendor Colour"
     LookupPageId = "BET FN Vendor Colours";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

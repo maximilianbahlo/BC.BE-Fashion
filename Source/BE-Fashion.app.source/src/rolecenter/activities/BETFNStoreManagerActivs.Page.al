@@ -10,6 +10,7 @@ page 5232607 "BET FN Store Manager Activs"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN Store Mgt Cue";
+    Extensible = true;
 
     layout
     {

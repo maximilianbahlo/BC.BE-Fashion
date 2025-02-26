@@ -9,6 +9,7 @@ table 5407701 "BET FN GLN"
     LookupPageId = "BET FN GLN List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

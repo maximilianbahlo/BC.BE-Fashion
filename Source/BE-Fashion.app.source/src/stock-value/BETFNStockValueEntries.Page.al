@@ -13,6 +13,7 @@ page 5232589 "BET FN Stock Value Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Stock Value Entry";
+    Extensible = true;
 
     layout
     {

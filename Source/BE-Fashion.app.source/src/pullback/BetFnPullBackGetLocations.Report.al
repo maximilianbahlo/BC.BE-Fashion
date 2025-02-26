@@ -6,6 +6,7 @@ report 5594103 "BET FN Pull Back Get Locations"
     UsageCategory = None;
     Caption = 'Get Locations';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

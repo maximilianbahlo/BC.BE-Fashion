@@ -9,6 +9,7 @@ page 5407751 "BET FN EDI Partner Card"
     UsageCategory = None;
     Caption = 'EDI Partner Card';
     SourceTable = "BET FN EDI Partner";
+    Extensible = true;
 
     layout
     {

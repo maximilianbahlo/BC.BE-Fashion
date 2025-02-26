@@ -14,6 +14,7 @@ page 5079488 "BET FN OUT ORDRSP List"
     PageType = List;
     SourceTable = "BET FN OUT ORDRSP Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -13,6 +13,7 @@ page 5079432 "BET FN IN DESADV Archive Subp"
     PageType = ListPart;
     SourceTable = "BET FN IN DESADV Line Arch";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

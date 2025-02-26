@@ -10,6 +10,7 @@ table 5407700 "BET FN EDI Partner"
     LookupPageId = "BET FN EDI Partner List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

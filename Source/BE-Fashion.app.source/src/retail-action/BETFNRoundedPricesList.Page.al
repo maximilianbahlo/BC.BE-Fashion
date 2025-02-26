@@ -12,6 +12,7 @@ page 5079237 "BET FN Rounded Prices List"
     PageType = List;
     SourceTable = "BET FN Rounded Prices Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {
@@ -23,7 +24,7 @@ page 5079237 "BET FN Rounded Prices List"
                 field("Code"; Rec.Code)
                 {
                 }
-                field(Date; Rec.Date)
+                field("Date"; Rec.Date)
                 {
                 }
                 field(Description; Rec.Description)

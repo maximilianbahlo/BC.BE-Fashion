@@ -11,6 +11,7 @@ page 5407765 "BET FN Export Schedule Card"
     SourceTable = "BET FN Export Schedule";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

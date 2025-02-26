@@ -11,6 +11,7 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     PopulateAllFields = true;
     SourceTable = "BET FN Admeasurement Scale Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

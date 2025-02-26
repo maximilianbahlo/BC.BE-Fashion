@@ -8,6 +8,8 @@ table 5079381 "BET FN Currency Plan Line"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Document No."; Code[20])

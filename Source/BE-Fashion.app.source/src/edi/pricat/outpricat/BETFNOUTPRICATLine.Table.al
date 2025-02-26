@@ -10,6 +10,7 @@ table 5079455 "BET FN OUT PRICAT Line"
     LookupPageId = "BET FN OUT PRICAT Subpage";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

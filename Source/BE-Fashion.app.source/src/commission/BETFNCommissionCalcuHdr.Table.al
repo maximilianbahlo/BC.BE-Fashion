@@ -11,6 +11,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
     LookupPageId = "BET FN Commission Calcu Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

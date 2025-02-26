@@ -10,6 +10,7 @@ page 5407772 "BET FN OUT INVRPT Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN EDI Export Entry";
+    Extensible = true;
 
     layout
     {

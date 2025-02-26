@@ -7,6 +7,7 @@ table 5079468 "BET FN OUT INVRPT Line"
     Caption = 'OUT INVRPT Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

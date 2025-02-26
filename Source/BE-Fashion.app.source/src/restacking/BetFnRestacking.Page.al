@@ -16,6 +16,7 @@ page 5594111 "BET FN Restacking"
     SourceTable = "BET FN Restacking Header";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ page 5232639 "BET FN Advanced Text Mgt Lns"
     PageType = ListPart;
     SourceTable = "BET FN Advanced Text Mgt Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

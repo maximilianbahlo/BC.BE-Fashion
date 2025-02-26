@@ -14,6 +14,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     PageType = CardPart;
     SourceTable = "BET FN Fashion Document";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

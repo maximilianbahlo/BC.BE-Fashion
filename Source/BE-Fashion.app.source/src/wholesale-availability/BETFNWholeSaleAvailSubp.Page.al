@@ -10,6 +10,7 @@ page 5079308 "BET FN Whole Sale Avail Subp"
     PageType = ListPart;
     SourceTable = "BET FN Whole Sale Availability";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {
@@ -75,7 +76,7 @@ page 5079308 "BET FN Whole Sale Avail Subp"
                 {
                     Visible = DestinationNoVisible;
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Editable = false;
                 }

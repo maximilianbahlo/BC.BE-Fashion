@@ -14,6 +14,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
     PopulateAllFields = true;
     RefreshOnActivate = true;
     SourceTable = "BET FN Admeas Prod Dvlpmt";
+    Extensible = true;
 
     layout
     {

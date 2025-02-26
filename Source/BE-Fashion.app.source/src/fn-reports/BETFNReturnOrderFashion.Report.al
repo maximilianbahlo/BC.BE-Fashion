@@ -15,6 +15,7 @@ report 5079321 "BET FN Return Order Fashion"
     RDLCLayout = 'layout/ReturnOrderFN.rdlc';
     Caption = 'Return Order';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

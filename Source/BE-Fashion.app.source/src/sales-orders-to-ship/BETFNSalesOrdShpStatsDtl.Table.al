@@ -8,6 +8,7 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
     Caption = 'SalesOrdersToShipStatiDetail';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5407703 "BET FN EDI Error Codes"
     LookupPageId = "BET FN EDI Error Codes";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ page 5138699 "BET FN Admeas Col Tmplt Ln"
     Caption = 'Admeas. Column Template Line';
     PageType = List;
     SourceTable = "BET FN Admeas Col Tmplt Ln";
+    Extensible = true;
 
     layout
     {

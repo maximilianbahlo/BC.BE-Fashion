@@ -8,6 +8,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
     LookupPageId = "BET FN Restacking Col. To-Loca";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

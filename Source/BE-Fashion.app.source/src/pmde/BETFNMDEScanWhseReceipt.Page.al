@@ -9,6 +9,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

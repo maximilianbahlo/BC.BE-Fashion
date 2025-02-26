@@ -14,6 +14,7 @@ report 5079398 "BET FN Transfer Shipment FN"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferShipmentFN.rdlc';
     Caption = 'Transfer Shipment';
+    Extensible = true;
 
     dataset
     {

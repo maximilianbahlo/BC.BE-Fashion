@@ -8,6 +8,7 @@ page 5594114 "BET FN Restacking Item Colour"
     PageType = ListPart;
     SourceTable = "BET FN Restacking Item Colour";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

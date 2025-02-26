@@ -12,6 +12,7 @@ page 5079487 "BET FN OUT ORDRSP Subpage"
     PageType = ListPart;
     SourceTable = "BET FN OUT ORDRSP Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

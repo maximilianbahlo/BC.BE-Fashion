@@ -10,6 +10,7 @@ table 5079330 "BET FN Purchase Line Matrix"
     LookupPageId = "BET FN Purchase Line Matrix";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {
@@ -105,7 +106,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             Caption = 'Transmitted';
             Editable = false;
         }
-        field(10; Text; Text[50])
+        field(10; "Text"; Text[50])
         {
             Caption = 'Text';
             Editable = false;

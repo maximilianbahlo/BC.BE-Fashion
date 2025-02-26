@@ -10,6 +10,7 @@ page 5407548 "BET FN Mob. Transf. Order Sub"
     SourceTable = "Transfer Line";
     Caption = 'Transfer Lines';
     Editable = false;
+    Extensible = true;
 
     layout
     {

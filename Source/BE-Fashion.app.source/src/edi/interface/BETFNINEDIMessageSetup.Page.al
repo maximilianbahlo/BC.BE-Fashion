@@ -4,6 +4,7 @@ page 5407566 "BET FN IN EDI Message Setup"
     ApplicationArea = All;
     UsageCategory = None;
     SourceTable = "BET FN IN EDI Message Setup";
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079331 "BET FN Sales Line Matrix"
     DataCaptionFields = "Document Type", "Document No.";
     PageType = Worksheet;
     SourceTable = "BET FN Sales Line Matrix";
+    Extensible = true;
 
     layout
     {

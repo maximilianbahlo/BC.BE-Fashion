@@ -9,6 +9,7 @@ report 5407619 "BET FN Price Level Analysis"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PriceLevelAnalysis.rdlc';
     Caption = 'Price Level Analysis';
+    Extensible = true;
 
     dataset
     {

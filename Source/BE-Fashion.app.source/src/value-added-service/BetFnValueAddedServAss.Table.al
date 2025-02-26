@@ -11,6 +11,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
     LookupPageId = "BET FN Value Added Serv. Ass.";
     DrillDownPageId = "BET FN Value Added Serv. Ass.";
     Access = Public;
+    Extensible = true;
 
     fields
     {

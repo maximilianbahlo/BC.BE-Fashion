@@ -12,6 +12,7 @@ page 5079203 "BET FN Event Subscription Ovv"
     PageType = Worksheet;
     SourceTable = "BET FN Event Subscription Buf";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

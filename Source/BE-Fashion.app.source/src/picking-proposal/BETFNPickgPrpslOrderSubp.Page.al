@@ -12,6 +12,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
     SourceTable = "BET FN Picking Proposal Presel";
     SourceTableView = sorting("Document No.", "Line No.", "Line Type");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

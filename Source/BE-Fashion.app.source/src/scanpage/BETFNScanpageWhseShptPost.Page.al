@@ -7,6 +7,7 @@ page 5407516 "BET FN Scanpage Whse Shpt Post"
     Caption = 'Scanpage Whse. Ship. Posting';
     PageType = CardPart;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
     SourceTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size")
                       order(ascending);
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

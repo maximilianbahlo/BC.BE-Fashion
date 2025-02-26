@@ -12,6 +12,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {
@@ -39,7 +40,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             OptionMembers = Size,Receipt,Outstanding,Ordered,"To Receive";
             ToolTip = 'Specifies the Line Type.';
         }
-        field(5; Date; Date)
+        field(5; "Date"; Date)
         {
             Caption = 'Date';
             ToolTip = 'Specifies the Date.';
@@ -61,7 +62,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         {
             Caption = 'Item Description';
         }
-        field(10; Text; Text[50])
+        field(10; "Text"; Text[50])
         {
             Caption = 'Text';
         }

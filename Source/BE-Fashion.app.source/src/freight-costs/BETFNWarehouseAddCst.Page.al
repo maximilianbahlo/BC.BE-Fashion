@@ -10,6 +10,7 @@ page 5079269 "BET FN Warehouse Add Cst"
     Caption = 'Whse. Additional Costs';
     PageType = List;
     SourceTable = "BET FN Warehouse Add Cst";
+    Extensible = true;
 
     layout
     {

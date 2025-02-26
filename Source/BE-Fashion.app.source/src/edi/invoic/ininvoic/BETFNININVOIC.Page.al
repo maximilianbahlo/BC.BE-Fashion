@@ -15,6 +15,7 @@ page 5079489 "BET FN IN INVOIC"
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN INVOIC Header";
+    Extensible = true;
 
     layout
     {

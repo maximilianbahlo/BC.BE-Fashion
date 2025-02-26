@@ -11,6 +11,7 @@ report 5079395 "BET FN NOS Order Matrix"
     RDLCLayout = 'layout/NOSOrderMatrix.rdlc';
 
     Caption = 'NOS Order Matrix';
+    Extensible = true;
 
     dataset
     {

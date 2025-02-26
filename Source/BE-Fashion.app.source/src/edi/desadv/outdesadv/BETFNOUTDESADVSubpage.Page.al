@@ -13,6 +13,7 @@ page 5079497 "BET FN OUT DESADV Subpage"
     PageType = ListPart;
     SourceTable = "BET FN OUT DESADV Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

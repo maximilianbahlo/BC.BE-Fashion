@@ -11,6 +11,7 @@ page 5079208 "BET FN Sizes Assigned"
     PageType = List;
     SourceTable = "BET FN Sizes Assigned";
     SourceTableView = sorting("Size Run", Sequence, Size);
+    Extensible = true;
 
     layout
     {

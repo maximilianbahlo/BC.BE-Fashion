@@ -9,6 +9,7 @@ page 5138654 "BET FN Scenario"
     PageType = Card;
     SourceTable = "BET FN Scenario";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ report 5079285 "BET FN Area Difference List"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AreaDifferenceList.rdlc';
     Caption = 'Area Difference List';
+    Extensible = true;
 
     dataset
     {

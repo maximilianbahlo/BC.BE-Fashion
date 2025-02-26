@@ -4,6 +4,7 @@ report 5079206 "BET FN Package Scan Received"
     UsageCategory = None;
     DefaultLayout = Word;
     WordLayout = 'layout/PackageScanReceived.docx';
+    Extensible = true;
 
     dataset
     {

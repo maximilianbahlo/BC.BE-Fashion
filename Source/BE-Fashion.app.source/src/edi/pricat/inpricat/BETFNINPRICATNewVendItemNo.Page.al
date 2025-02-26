@@ -9,6 +9,7 @@ page 5079456 "BET FN IN PRICAT NewVendItemNo"
     Caption = 'IN PRICAT New Vendor Item No.';
     DeleteAllowed = false;
     Editable = false;
+    Extensible = true;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;

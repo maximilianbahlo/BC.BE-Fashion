@@ -9,6 +9,7 @@ report 5079354 "BET FN Stocktaking Transfer"
     UsageCategory = None;
     Caption = 'Stocktaking Transfer';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

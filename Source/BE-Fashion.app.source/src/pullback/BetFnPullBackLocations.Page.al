@@ -7,6 +7,7 @@ page 5594102 "BET FN Pull Back Locations"
     PageType = ListPart;
     SourceTable = "BET FN Pull Back From Location";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

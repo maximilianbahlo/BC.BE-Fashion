@@ -5,6 +5,7 @@ page 5594069 "BET FN Whse. Cockpit Entries"
     PageType = ListPart;
     SourceTable = "Warehouse Entry";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

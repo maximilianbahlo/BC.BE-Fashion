@@ -11,6 +11,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
     RDLCLayout = 'layout/ReturnOrderConfirmationFN.rdlc';
     Caption = 'Return Order Confirmation';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

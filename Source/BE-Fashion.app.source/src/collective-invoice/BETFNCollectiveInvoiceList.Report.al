@@ -10,6 +10,7 @@ report 5407830 "BET FN Collective Invoice List"
     //                      - Layout angepasst
 
     ApplicationArea = All;
+    Extensible = true;
     UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CollectiveInvoiceList.rdlc';

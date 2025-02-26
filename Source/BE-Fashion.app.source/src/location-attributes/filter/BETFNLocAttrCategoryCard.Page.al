@@ -7,6 +7,7 @@ page 5079408 "BET FN Loc Attr Category Card"
     SourceTable = "BET FN Location Attr Category";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

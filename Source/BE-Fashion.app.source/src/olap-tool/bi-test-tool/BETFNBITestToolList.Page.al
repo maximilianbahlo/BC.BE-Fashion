@@ -11,6 +11,7 @@ page 5407663 "BET FN BI Test Tool List"
     CardPageId = "BET FN BI Test Tool";
     PageType = List;
     SourceTable = "BET FN BI Test Tool Parameter";
+    Extensible = true;
 
     layout
     {

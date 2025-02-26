@@ -9,6 +9,7 @@ table 5079378 "BET FN Fibre"
     DrillDownPageId = "BET FN Fibre";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -4,6 +4,7 @@ page 5079392 "BET FN Loc Attr Value Editor"
     PageType = StandardDialog;
     SourceTable = Location;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
     PageType = CardPart;
     RefreshOnActivate = true;
     SourceTable = "BET FN Store Mgt Cue";
+    Extensible = true;
 
     layout
     {

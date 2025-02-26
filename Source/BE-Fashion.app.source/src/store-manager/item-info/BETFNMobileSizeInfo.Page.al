@@ -12,6 +12,7 @@ page 5232694 "BET FN Mobile Size Info"
     InsertAllowed = false;
     Caption = 'Sizes';
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

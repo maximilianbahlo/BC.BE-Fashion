@@ -12,6 +12,7 @@ page 5232715 "BET FN Picking Proposal List"
     PageType = List;
     SourceTable = "BET FN Picking Proposal Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
     LookupPageId = "BET FN IN ORDERS Archive List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

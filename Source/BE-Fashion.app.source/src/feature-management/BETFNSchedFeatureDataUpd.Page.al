@@ -14,6 +14,7 @@ page 5407577 "BET FN Sched Feature Data Upd"
     SourceTableTemporary = true;
     Permissions = tabledata "BET FN Feature Data Update Sts" = rim;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

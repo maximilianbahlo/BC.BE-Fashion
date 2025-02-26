@@ -10,6 +10,7 @@ table 5079282 "BET FN Advanced Inventory Info"
     LookupPageId = "BET FN Advanced Invt Info";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

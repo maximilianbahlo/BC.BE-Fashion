@@ -8,6 +8,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
     Caption = 'Sales Area Managment Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

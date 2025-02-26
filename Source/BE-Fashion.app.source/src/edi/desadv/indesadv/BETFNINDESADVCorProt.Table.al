@@ -9,6 +9,7 @@ table 5079490 "BET FN IN DESADV Cor Prot"
     LookupPageId = "BET FN IN DESADV Cor Prot";
     DrillDownPageId = "BET FN IN DESADV Cor Prot";
     Access = Public;
+    Extensible = true;
 
     fields
     {

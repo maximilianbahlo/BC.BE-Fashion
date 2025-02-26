@@ -8,6 +8,7 @@ table 5138661 "BET FN PDM Setup"
     Caption = 'PDM Setup';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

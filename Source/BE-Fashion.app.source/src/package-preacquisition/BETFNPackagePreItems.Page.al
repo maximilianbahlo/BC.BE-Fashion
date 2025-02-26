@@ -6,6 +6,7 @@ page 5581066 "BET FN Package Pre. Items"
     Editable = false;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

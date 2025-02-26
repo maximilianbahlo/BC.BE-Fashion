@@ -8,6 +8,8 @@ table 5407619 "BET FN Results Short Term Pft"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Rec ID"; Integer)

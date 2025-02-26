@@ -7,6 +7,7 @@ page 5407559 "BET FN Rejected Items"
     Editable = false;
     DeleteAllowed = false;
     ModifyAllowed = false;
+    Extensible = true;
 
     layout
     {

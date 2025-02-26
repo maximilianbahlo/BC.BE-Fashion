@@ -11,6 +11,7 @@ page 5079447 "BET FN Calendar"
     PageType = ListPlus;
     SourceTable = "Company Information";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

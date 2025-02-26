@@ -10,6 +10,7 @@ page 5079240 "BET FN Price Classification"
     PageType = List;
     SourceTable = "BET FN Price Classification";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

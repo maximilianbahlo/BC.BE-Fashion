@@ -13,6 +13,7 @@ page 5079213 "BET FN Lot List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Lot Header";
+    Extensible = true;
 
     layout
     {

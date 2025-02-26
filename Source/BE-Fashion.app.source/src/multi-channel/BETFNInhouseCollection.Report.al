@@ -8,6 +8,7 @@ report 5079211 "BET FN In-house Collection"
     UsageCategory = None;
     DefaultLayout = Word;
     WordLayout = 'layout/InHouseCollection.docx';
+    Extensible = true;
 
     dataset
     {

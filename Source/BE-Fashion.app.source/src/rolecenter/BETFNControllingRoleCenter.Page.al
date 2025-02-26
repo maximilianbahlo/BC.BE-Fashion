@@ -7,6 +7,7 @@ page 5232605 "BET FN Controlling Role Center"
     Caption = 'Controlling Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

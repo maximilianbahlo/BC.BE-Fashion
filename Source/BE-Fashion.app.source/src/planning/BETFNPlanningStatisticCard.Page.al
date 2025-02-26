@@ -12,6 +12,7 @@ page 5138664 "BET FN Planning Statistic Card"
     PageType = Card;
     SourceTable = "BET FN Planning Statistic";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

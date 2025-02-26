@@ -12,6 +12,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
     RDLCLayout = 'layout/SalesShipmentFN.rdlc';
     Caption = 'Sales - Shipment';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

@@ -9,6 +9,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
     Caption = 'Price Notification Worksheet';
     PageType = Worksheet;
     SourceTable = "BET FN Price Notif. Buffer";
+    Extensible = true;
 
     layout
     {

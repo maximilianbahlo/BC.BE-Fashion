@@ -9,6 +9,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
     PageType = Card;
     SourceTable = "BET FN Sales Ords Shp Stats";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

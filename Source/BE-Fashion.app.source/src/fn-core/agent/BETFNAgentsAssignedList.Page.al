@@ -9,6 +9,7 @@ page 5232633 "BET FN Agents Assigned List"
     Caption = 'Agents Assigned';
     PageType = List;
     SourceTable = "BET FN Agents Assigned";
+    Extensible = true;
 
     layout
     {

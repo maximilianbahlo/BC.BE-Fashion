@@ -10,6 +10,7 @@ page 5407787 "BET FN VERPAC"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN VERPAC Line";
+    Extensible = true;
 
     layout
     {

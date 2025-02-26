@@ -9,6 +9,7 @@ report 5594111 "BET FN Restacking Scan Req."
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = 'layout/BETFNRestackingScanReq.rdlc';
+    Extensible = true;
 
     dataset
     {

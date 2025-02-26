@@ -12,6 +12,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
     PageType = ListPart;
     SourceTable = "BET FN OTB Statistic Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

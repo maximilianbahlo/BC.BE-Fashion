@@ -9,6 +9,7 @@ page 5407542 "BET FN Mob Storemanager Setup"
     UsageCategory = Administration;
     SourceTable = "BET FN Mob Storemanager Setup";
     Caption = 'Mobile Storemanager Setup';
+    Extensible = true;
 
     layout
     {

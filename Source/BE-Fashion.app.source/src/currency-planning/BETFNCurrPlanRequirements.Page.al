@@ -14,6 +14,7 @@ page 5407620 "BET FN Curr Plan Requirements"
     ShowFilter = true;
     SourceTable = Vendor;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

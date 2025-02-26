@@ -9,6 +9,7 @@ table 5079283 "BET FN Item Request Header"
     DrillDownPageId = "BET FN Item Requests";
     LookupPageId = "BET FN Item Requests";
     Access = Public;
+    Extensible = true;
 
     fields
     {

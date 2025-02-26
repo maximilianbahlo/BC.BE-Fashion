@@ -11,6 +11,7 @@ page 5232572 "BET FN Posted Order Cor Lt"
     PageType = List;
     SourceTable = "BET FN Posting Order Cor Hdr";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

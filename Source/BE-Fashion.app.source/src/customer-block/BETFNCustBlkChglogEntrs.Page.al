@@ -13,6 +13,7 @@ page 5232580 "BET FN Cust Blk Chglog Entrs"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Customer Blk Chglog Ent";
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ table 5079335 "BET FN Consignment Invoice Ent"
     LookupPageId = "BET FN Consignment Invoice Ent";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

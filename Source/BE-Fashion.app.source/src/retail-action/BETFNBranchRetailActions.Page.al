@@ -11,6 +11,7 @@ page 5407860 "BET FN Branch Retail Actions"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Campaign Location Sched";
+    Extensible = true;
 
     layout
     {

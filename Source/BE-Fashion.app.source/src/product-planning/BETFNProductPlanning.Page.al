@@ -10,6 +10,7 @@ page 5079305 "BET FN Product Planning"
     SourceTable = "BET FN Product Planning";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -7,6 +7,7 @@ table 5079370 "BET FN Restacking Stat. Temp"
     DataClassification = CustomerContent;
     TableType = Temporary;
     Access = Public;
+    Extensible = true;
 
     fields
     {

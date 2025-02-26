@@ -8,6 +8,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
     Caption = 'Stockt. Shelf Protocol Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

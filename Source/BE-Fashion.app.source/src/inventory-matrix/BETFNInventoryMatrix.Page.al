@@ -10,6 +10,7 @@ page 5079316 "BET FN Inventory Matrix"
     PageType = ListPlus;
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
 
     layout

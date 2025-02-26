@@ -9,6 +9,7 @@ table 5079384 "BET FN CurrPlanPurchWithdr Ent"
     LookupPageId = "BET FN CurrPlanPurchWithdEntrs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

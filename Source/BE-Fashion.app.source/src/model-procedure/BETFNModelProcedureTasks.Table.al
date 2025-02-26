@@ -11,6 +11,7 @@ table 5138677 "BET FN Model Procedure Tasks"
     LookupPageId = "BET FN Model Procedure Tasks";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

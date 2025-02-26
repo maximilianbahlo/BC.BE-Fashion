@@ -15,6 +15,7 @@ page 5232626 "BET FN Posted Pr Mgt Dtl Lns"
     SourceTable = "BET FN Posted Price Mgt Dtl Ln";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

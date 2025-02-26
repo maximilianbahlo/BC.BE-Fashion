@@ -11,6 +11,7 @@ page 5079234 "BET FN ID No Rem Qty"
     Editable = false;
     PageType = List;
     SourceTable = "Item Ledger Entry";
+    Extensible = true;
 
     layout
     {

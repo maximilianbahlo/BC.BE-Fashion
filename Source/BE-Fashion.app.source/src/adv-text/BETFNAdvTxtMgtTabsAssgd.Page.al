@@ -12,6 +12,7 @@ page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Adv Txt Mgt Tab Cat";
+    Extensible = true;
 
     layout
     {

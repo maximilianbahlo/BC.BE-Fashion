@@ -13,6 +13,7 @@ page 5407528 "BET FN Reld Sales Ords FactB"
     SourceTable = "BET FN Related Sales Order Buf";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

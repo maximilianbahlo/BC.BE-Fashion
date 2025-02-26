@@ -15,6 +15,7 @@ page 5079474 "BET FN IN INVRPT List"
     PageType = List;
     SourceTable = "BET FN IN INVRPT Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

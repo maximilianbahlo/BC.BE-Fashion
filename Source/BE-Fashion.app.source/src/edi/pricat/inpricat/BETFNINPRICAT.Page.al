@@ -13,6 +13,7 @@ page 5079450 "BET FN IN PRICAT"
     SourceTable = "BET FN IN PRICAT Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

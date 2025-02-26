@@ -15,6 +15,7 @@ page 5079483 "BET FN IN ORDRSP Archive List"
     PageType = List;
     SourceTable = "BET FN IN ORDRSP Hdr Archive";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

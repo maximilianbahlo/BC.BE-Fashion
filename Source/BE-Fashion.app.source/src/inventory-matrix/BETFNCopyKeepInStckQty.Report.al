@@ -9,6 +9,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
     Caption = 'Copy Keep in Stock Quantity';
     ProcessingOnly = true;
     UseRequestPage = true;
+    Extensible = true;
 
     requestpage
     {

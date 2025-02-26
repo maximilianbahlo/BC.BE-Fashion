@@ -15,6 +15,7 @@ page 5079216 "BET FN Assigned Colours"
     PageType = List;
     SourceTable = "BET FN Colours Assigned";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

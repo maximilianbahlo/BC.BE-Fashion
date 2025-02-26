@@ -10,6 +10,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
     LookupPageId = "BET FN Posted Price Mgt Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

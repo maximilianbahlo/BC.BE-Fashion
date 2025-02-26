@@ -5,6 +5,7 @@ page 5581062 "BET FN Package Preacquisition"
     SourceTable = "BET FN Package Preacqu. Header";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

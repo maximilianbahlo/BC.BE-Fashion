@@ -10,6 +10,7 @@ table 5138706 "BET FN Material Classification"
     LookupPageId = "BET FN Material Classification";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

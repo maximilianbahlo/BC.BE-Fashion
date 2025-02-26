@@ -12,6 +12,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
     SourceTable = "Integer";
     SourceTableView = where(Number = const(1));
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

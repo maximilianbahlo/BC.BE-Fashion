@@ -11,6 +11,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

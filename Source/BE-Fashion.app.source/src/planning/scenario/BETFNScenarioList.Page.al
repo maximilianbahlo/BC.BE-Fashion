@@ -6,6 +6,7 @@ page 5407640 "BET FN Scenario List"
     SourceTable = "BET FN Scenario";
     UsageCategory = Lists;
     CardPageId = "BET FN Scenario";
+    Extensible = true;
 
     layout
     {

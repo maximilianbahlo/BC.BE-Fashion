@@ -17,6 +17,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
     Caption = 'Sales - Invoice';
     Permissions = tabledata "Sales Shipment Buffer" = rimd;
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

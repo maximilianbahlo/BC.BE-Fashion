@@ -10,6 +10,7 @@ page 5232657 "BET FN Zone Assigned"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Zone Assigned";
+    Extensible = true;
 
     layout
     {

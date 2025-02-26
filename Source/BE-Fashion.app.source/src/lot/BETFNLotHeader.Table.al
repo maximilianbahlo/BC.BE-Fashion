@@ -14,6 +14,7 @@ table 5079211 "BET FN Lot Header"
     LookupPageId = "BET FN Lot List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -11,6 +11,7 @@ page 5594070 "BET FN Value Added Services"
     SourceTable = "BET FN Value Added Service";
     UsageCategory = Administration;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

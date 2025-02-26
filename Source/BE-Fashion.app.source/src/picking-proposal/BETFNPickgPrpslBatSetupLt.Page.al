@@ -13,6 +13,7 @@ page 5407853 "BET FN PickgPrpsl Bat Setup Lt"
     PageType = List;
     SourceTable = "BET FN Picking Prpsl Bat Setup";
     SourceTableView = sorting(Sequence);
+    Extensible = true;
 
     layout
     {

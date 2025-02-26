@@ -15,6 +15,7 @@ page 5079470 "BET FN IN INVOIC Archive"
     SourceTable = "BET FN IN INVOIC Header Arch";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {
@@ -284,7 +285,7 @@ page 5079470 "BET FN IN INVOIC Archive"
                     Visible = false;
                 }
             }
-            group("Sum")
+            group(Sum)
             {
                 Caption = 'Sum';
                 Editable = false;

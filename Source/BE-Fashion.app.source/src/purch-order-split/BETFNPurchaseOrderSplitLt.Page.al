@@ -16,6 +16,7 @@ page 5407538 "BET FN Purchase Order Split Lt"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Purchase Order Spt Hdr";
+    Extensible = true;
 
     layout
     {

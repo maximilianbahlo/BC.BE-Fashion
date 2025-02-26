@@ -10,6 +10,7 @@ page 5232675 "BET FN Quality Check Typ Crits"
     Caption = 'Quality Check Type Criterias';
     PageType = List;
     SourceTable = "BET FN Quality Check Type Crit";
+    Extensible = true;
 
     layout
     {

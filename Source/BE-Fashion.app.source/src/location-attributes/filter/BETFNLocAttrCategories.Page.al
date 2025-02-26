@@ -10,6 +10,7 @@ page 5079403 "BET FN Loc Attr Categories"
     SourceTable = "BET FN Location Attr Category";
     SourceTableView = sorting("Presentation Order");
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

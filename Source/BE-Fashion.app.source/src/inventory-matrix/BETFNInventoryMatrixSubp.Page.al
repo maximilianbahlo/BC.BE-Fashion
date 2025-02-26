@@ -13,6 +13,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
     SourceTable = "BET FN Inventory Matrix";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

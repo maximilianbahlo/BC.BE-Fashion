@@ -11,6 +11,7 @@ page 5079226 "BET FN Brands List"
     PageType = List;
     SourceTable = "BET FN Brand";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

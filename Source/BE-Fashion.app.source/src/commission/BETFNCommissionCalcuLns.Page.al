@@ -13,6 +13,7 @@ page 5232635 "BET FN Commission Calcu Lns"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Commission Calcu Ln";
+    Extensible = true;
 
     layout
     {

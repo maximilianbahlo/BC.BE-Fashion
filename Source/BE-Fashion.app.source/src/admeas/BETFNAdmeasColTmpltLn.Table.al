@@ -10,6 +10,7 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
     LookupPageId = "BET FN Admeas Col Tmplt Ln";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

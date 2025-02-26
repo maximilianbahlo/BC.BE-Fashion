@@ -8,6 +8,7 @@ table 5232581 "BET FN Logistician Cue"
     Caption = 'Logistician Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

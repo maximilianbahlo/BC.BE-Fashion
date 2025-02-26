@@ -10,6 +10,7 @@ page 5138715 "BET FN Property Template Line"
     Caption = 'Property Template Line';
     PageType = List;
     SourceTable = "BET FN Property Template Line";
+    Extensible = true;
 
     layout
     {

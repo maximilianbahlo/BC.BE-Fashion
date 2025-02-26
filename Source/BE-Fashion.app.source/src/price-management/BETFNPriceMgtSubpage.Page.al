@@ -10,6 +10,7 @@ page 5079253 "BET FN Price Mgt Subpage"
     DelayedInsert = true;
     MultipleNewLines = true;
     PageType = ListPart;
+    Extensible = true;
     SourceTable = "BET FN Price Mgt Line";
     SourceTableView = sorting("Item Category Code")
                       order(ascending);

@@ -10,6 +10,7 @@ page 5079343 "BET FN Material Season Colours"
     DataCaptionFields = "Material Code";
     PageType = List;
     SourceTable = "BET FN Material Season Colours";
+    Extensible = true;
 
     layout
     {

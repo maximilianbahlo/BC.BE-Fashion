@@ -12,6 +12,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
     RDLCLayout = 'layout/NetSalesDailyAnalysis.rdlc';
 
     Caption = 'Net Sales Daily Analysis';
+    Extensible = true;
 
     dataset
     {

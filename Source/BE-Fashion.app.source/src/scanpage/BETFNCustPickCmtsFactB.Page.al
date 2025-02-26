@@ -13,6 +13,7 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
     PageType = ListPart;
     SourceTable = "Comment Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

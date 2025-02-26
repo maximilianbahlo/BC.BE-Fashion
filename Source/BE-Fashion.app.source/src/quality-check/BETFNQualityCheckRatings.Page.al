@@ -9,6 +9,7 @@ page 5232679 "BET FN Quality Check Ratings"
     PageType = List;
     SourceTable = "BET FN Quality Check Rating";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

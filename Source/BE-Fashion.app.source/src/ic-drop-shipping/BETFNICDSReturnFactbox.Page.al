@@ -4,6 +4,7 @@ page 5407600 "BET FN ICDS Return Factbox"
     ApplicationArea = All;
     Caption = 'IC Drop Shipping';
     Editable = false;
+    Extensible = true;
 
     layout
     {

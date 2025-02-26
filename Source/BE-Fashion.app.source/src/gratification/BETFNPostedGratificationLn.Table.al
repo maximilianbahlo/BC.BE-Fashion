@@ -11,6 +11,7 @@ table 5079243 "BET FN Posted Gratification Ln"
     LookupPageId = "BET FN Posted Grat Lns Subp";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

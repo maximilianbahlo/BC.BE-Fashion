@@ -12,6 +12,7 @@ page 5407768 "BET FN EDI Export Handler List"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN EDI Export Handler";
+    Extensible = true;
 
     layout
     {

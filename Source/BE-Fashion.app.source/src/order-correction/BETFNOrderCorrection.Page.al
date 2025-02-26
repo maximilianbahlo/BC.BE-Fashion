@@ -9,6 +9,7 @@ page 5079261 "BET FN Order Correction"
     SourceTable = "BET FN Order Correction Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

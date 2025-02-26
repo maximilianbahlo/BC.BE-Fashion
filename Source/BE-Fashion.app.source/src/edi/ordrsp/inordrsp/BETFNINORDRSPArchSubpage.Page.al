@@ -13,6 +13,7 @@ page 5079482 "BET FN IN ORDRSP Arch Subpage"
     PageType = ListPart;
     SourceTable = "BET FN IN ORDRSP Line Archive";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

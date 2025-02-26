@@ -10,6 +10,7 @@ table 5138720 "BET FN Target Group"
     LookupPageId = "BET FN Target Group";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

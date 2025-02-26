@@ -10,6 +10,7 @@ page 5594091 "BET FN Deficiency Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Deficiency Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

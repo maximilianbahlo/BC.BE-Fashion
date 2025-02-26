@@ -12,6 +12,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

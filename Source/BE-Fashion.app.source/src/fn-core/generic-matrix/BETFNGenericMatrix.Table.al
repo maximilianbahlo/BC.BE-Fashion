@@ -8,6 +8,7 @@ table 5079295 "BET FN Generic Matrix"
     DataCaptionFields = "Item No.";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -11,6 +11,7 @@ report 5407609 "BET FN Brief Info By Mth"
     RDLCLayout = 'layout/BriefInfobyMonth.rdlc';
 
     Caption = 'Brief Info by Months';
+    Extensible = true;
 
     dataset
     {

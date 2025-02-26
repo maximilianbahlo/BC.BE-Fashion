@@ -10,6 +10,7 @@ page 5407713 "BET FN MDE Phys Invt Rcdgs"
     SourceTable = "Phys. Invt. Record Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

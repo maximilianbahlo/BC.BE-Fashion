@@ -13,6 +13,7 @@ page 5079312 "BET FN Item Distribution List"
     PageType = List;
     SourceTable = "BET FN Distribution Hdr Purch";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

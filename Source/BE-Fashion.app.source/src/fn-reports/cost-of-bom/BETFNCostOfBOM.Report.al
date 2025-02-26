@@ -9,6 +9,7 @@ report 5138644 "BET FN Cost Of BOM"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CostofBOM.rdlc';
     Caption = 'Cost of BOM';
+    Extensible = true;
 
     dataset
     {

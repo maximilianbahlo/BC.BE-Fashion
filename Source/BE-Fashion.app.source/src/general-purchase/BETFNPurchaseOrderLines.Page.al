@@ -11,6 +11,7 @@ page 5232582 "BET FN Purchase Order Lines"
     PageType = List;
     SourceTable = "Purchase Line";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

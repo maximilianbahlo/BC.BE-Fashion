@@ -9,6 +9,7 @@ page 5138709 "BET FN Property Template"
     PageType = List;
     SourceTable = "BET FN Property Template";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

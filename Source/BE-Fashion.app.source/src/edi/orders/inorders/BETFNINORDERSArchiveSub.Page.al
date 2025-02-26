@@ -13,6 +13,7 @@ page 5407624 "BET FN IN ORDERS Archive Sub"
     PageType = ListPart;
     SourceTable = "BET FN IN ORDERS Line Archive2";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5079401 "BET FN Ingredient Content Card"
     Caption = 'Ingredient Content Card';
     PageType = Card;
     SourceTable = "BET FN Ingredient Content";
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5407755 "BET FN EDI Error Codes Setup"
     Caption = 'EDI Error Codes Setup';
     PageType = Card;
     SourceTable = "BET FN EDI Error Codes Setup";
+    Extensible = true;
 
     layout
     {

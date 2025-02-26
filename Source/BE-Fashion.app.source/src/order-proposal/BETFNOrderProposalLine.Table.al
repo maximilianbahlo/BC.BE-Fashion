@@ -10,6 +10,7 @@ table 5232711 "BET FN Order Proposal Line"
     LookupPageId = "BET FN Order Proposal Lines";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

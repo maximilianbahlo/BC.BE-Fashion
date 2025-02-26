@@ -12,6 +12,7 @@ page 5594081 "BET FN Inventory Val."
     SourceTable = "BET FN Inventory Val. Header";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

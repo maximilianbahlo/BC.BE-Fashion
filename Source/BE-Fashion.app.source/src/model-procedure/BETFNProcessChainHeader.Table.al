@@ -12,6 +12,7 @@ table 5138688 "BET FN Process Chain Header"
     LookupPageId = "BET FN Process Chain List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

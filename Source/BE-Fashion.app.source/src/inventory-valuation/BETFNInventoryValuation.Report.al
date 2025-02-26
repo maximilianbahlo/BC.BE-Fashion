@@ -12,6 +12,7 @@ report 5594080 "BET FN Inventory Valuation"
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = 'layout/BETFNInventoryValuation.rdlc';
+    Extensible = true;
 
     dataset
     {

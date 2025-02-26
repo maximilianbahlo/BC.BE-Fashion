@@ -11,6 +11,7 @@ page 5079294 "BET FN Distribution Order Subp"
     PageType = ListPart;
     SourceTable = "BET FN Distribution Line Sale";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

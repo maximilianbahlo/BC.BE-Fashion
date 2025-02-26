@@ -15,6 +15,7 @@ page 5232594 "BET FN IN REMADV List"
     PageType = List;
     SourceTable = "BET FN IN REMADV Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

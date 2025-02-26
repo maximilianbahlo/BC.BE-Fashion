@@ -8,6 +8,7 @@ table 5079457 "BET FN IN Orders Line"
     Caption = 'IN ORDERS Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -3,6 +3,7 @@ table 5079421 "BET FN Shpg Stations Rel Rpt"
     Caption = 'Shpg Stations Rel Rpt';
     DataClassification = ToBeClassified;
     Access = Public;
+    Extensible = true;
 
     fields
     {

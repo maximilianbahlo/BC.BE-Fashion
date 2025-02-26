@@ -8,6 +8,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
 
     Caption = 'Store Manager Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

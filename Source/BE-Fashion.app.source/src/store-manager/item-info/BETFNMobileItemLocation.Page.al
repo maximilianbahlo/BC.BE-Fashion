@@ -12,7 +12,7 @@ page 5232698 "BET FN Mobile Item Location"
     DeleteAllowed = false;
     Caption = 'Locations';
     ApplicationArea = All;
-
+    Extensible = true;
 
     layout
     {

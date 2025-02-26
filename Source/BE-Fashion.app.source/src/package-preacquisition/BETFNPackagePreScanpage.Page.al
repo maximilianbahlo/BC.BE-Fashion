@@ -8,6 +8,7 @@ page 5581071 "BET FN Package Pre. Scanpage"
     DeleteAllowed = false;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

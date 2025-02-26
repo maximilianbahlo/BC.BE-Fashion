@@ -10,6 +10,7 @@ page 5232718 "BET FN Pickg Prpsl Presel Dtl"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Pickg Prpsl Presel Dtl";
+    Extensible = true;
 
     layout
     {

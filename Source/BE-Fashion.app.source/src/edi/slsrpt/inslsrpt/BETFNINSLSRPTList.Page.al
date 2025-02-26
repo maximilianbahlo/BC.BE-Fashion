@@ -15,6 +15,7 @@ page 5079469 "BET FN IN SLSRPT List"
     PageType = List;
     SourceTable = "BET FN IN SLSRPT Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

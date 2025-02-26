@@ -9,6 +9,7 @@ table 5232722 "BET FN Fashion Document"
     LookupPageId = "BET FN Fashion Documents";
     DrillDownPageId = "BET FN Fashion Documents";
     Access = Public;
+    Extensible = true;
 
     fields
     {

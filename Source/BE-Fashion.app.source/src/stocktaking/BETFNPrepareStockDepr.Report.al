@@ -9,6 +9,7 @@ report 5079350 "BET FN Prepare Stock Depr"
     UsageCategory = None;
     Caption = 'Prepare Stockt. Depreciation';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

@@ -15,6 +15,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
     SourceTableView = where(Type = const(Pick));
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

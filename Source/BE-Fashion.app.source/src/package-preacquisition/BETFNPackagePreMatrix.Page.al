@@ -8,6 +8,7 @@ page 5581068 "BET FN Package Pre. Matrix"
     SourceTableTemporary = true;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5138718 "BET FN Material Producer"
     Caption = 'Material Producer';
     PageType = List;
     SourceTable = "BET FN Material Producer";
+    Extensible = true;
 
     layout
     {

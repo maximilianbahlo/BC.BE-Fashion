@@ -7,6 +7,7 @@ table 5079309 "BET FN Posting Order Cor Ln"
     Caption = 'Post. Order Correction Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

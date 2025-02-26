@@ -10,6 +10,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     SourceTable = Location;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

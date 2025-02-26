@@ -14,6 +14,7 @@ page 5079496 "BET FN OUT DESADV"
     SourceTable = "BET FN OUT DESADV Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

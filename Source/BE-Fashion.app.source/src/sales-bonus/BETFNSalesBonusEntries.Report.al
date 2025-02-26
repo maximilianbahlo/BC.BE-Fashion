@@ -9,6 +9,7 @@ report 5079349 "BET FN Sales Bonus Entries"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesBonusEntries.rdlc';
     Caption = 'Sales Bonus Entries';
+    Extensible = true;
 
     dataset
     {

@@ -13,6 +13,7 @@ page 5079404 "BET FN Item Journal Sale"
     SaveValues = true;
     SourceTable = "Item Journal Line";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

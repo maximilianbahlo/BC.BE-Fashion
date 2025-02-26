@@ -10,6 +10,7 @@ table 5138681 "BET FN Material"
     DrillDownPageId = "BET FN Material Card";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

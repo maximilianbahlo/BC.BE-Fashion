@@ -7,6 +7,7 @@ page 5079406 "BET FN Loc Attr Filter Phone"
     SourceTableTemporary = true;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

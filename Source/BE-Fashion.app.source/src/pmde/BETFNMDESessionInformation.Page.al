@@ -10,6 +10,7 @@ page 5407724 "BET FN MDE Session Information"
     SourceTable = Session;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

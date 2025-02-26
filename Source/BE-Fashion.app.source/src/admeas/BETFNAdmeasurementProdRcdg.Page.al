@@ -12,6 +12,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
     SourceTable = "BET FN Admeas Prod Rcdg Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

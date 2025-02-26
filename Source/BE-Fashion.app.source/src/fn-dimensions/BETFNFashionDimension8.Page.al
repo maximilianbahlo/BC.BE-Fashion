@@ -10,6 +10,7 @@ page 5079384 "BET FN Fashion Dimension 8"
     PageType = List;
     SourceTable = "BET FN Fashion Dimension 8";
     AdditionalSearchTerms = 'Fashion Property 8';
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5138677 "BET FN Calculation Template Ln"
     PageType = ListPart;
     SourceTable = "BET FN Calculation Template Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

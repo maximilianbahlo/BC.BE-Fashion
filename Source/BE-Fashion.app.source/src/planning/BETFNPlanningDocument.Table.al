@@ -10,6 +10,7 @@ table 5138642 "BET FN Planning Document"
     LookupPageId = "BET FN Planning Documents";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

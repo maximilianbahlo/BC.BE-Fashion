@@ -8,6 +8,7 @@ table 5079316 "BET FN Mobile Item Sizes"
     TableType = Temporary;
     Caption = 'Sizes';
     Access = Public;
+    Extensible = true;
 
     fields
     {

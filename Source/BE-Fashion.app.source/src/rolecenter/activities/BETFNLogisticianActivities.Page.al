@@ -9,6 +9,7 @@ page 5232610 "BET FN Logistician Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN Logistician Cue";
+    Extensible = true;
 
     layout
     {

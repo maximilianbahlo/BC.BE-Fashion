@@ -7,6 +7,7 @@ table 5079302 "BET FN IC Outbx Item Chrg"
     Caption = 'IC Outbox Item Charge Assignment';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

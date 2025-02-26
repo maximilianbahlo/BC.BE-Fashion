@@ -11,6 +11,7 @@ page 5594096 "BET FN Deficiency Tmplt List"
     PageType = List;
     SourceTable = "BET FN Deficiency Tmplt Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ page 5079217 "BET FN Bundle Card"
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = Item;
+    Extensible = true;
 
     layout
     {

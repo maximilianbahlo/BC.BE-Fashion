@@ -11,6 +11,7 @@ table 5407590 "BET FN Quality Check Header"
     LookupPageId = "BET FN Quality Checksum";
     DrillDownPageId = "BET FN Quality Checksum";
     Access = Public;
+    Extensible = true;
 
     fields
     {

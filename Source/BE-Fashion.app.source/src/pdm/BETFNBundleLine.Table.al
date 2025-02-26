@@ -9,6 +9,7 @@ table 5138700 "BET FN Bundle Line"
     DataCaptionFields = "Bundle No.", "Item No.";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

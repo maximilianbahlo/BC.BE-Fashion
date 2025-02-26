@@ -9,6 +9,7 @@ page 5407619 "BET FN BI Test Tool ListPart"
     PageType = ListPart;
     SourceTable = "BET FN BI Test Tool Results";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

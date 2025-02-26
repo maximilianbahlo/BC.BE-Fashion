@@ -9,6 +9,7 @@ page 5407547 "BET FN Notif Use Setup View"
     PageType = List;
     SourceTable = "BET FN Notification Use Setup";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

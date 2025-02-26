@@ -11,6 +11,7 @@ page 5407794 "BET FN Admeas Prod Rcdg Lt"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Admeas Prod Rcdg Hdr";
+    Extensible = true;
 
     layout
     {

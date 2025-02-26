@@ -11,6 +11,7 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Doc Lvl Buf";
+    Extensible = true;
 
     layout
     {

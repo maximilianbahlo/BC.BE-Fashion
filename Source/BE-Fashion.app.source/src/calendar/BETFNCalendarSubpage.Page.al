@@ -11,6 +11,7 @@ page 5079448 "BET FN Calendar Subpage"
     PageType = ListPart;
     SourceTable = Date;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

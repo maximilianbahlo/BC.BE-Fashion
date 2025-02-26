@@ -9,6 +9,7 @@ table 5079499 "BET FN Country Size Tranln"
     LookupPageId = "BET FN Country Size Tranln";
     DrillDownPageId = "BET FN Country Size Tranln";
     Access = Public;
+    Extensible = true;
 
     fields
     {

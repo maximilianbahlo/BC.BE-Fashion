@@ -11,6 +11,7 @@ page 5079279 "BET FN ID Crd Stats"
     SourceTable = "BET FN Identification Card";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

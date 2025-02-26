@@ -9,6 +9,7 @@ page 5232652 "BET FN Item Req Arch Subpage"
     ModifyAllowed = false;
     SourceTable = "BET FN Item Request Line Arch";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

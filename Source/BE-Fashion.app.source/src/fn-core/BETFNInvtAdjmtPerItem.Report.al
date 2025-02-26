@@ -9,6 +9,7 @@ report 5079339 "BET FN Invt Adjmt Per Item"
     UsageCategory = None;
     Caption = 'Inventory Adjustment per Item';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

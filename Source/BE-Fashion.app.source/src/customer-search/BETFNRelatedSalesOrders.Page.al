@@ -14,6 +14,7 @@ page 5407523 "BET FN Related Sales Orders"
     PageType = List;
     SourceTable = "BET FN Related Sales Order Buf";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,8 @@ table 5407659 "BET FN Results Dly Sales Cmpsn"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Rec ID"; Integer)

@@ -9,6 +9,7 @@ page 5594118 "BET FN Restacking Inbound"
     SourceTable = "BET FN Restacking Inbound";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

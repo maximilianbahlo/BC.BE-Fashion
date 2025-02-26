@@ -9,6 +9,7 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
     LookupPageId = "BET FN EDI Partner IN Ords Typ";
     DrillDownPageId = "BET FN EDI Partner IN Ords Typ";
     Access = Public;
+    Extensible = true;
 
     fields
     {

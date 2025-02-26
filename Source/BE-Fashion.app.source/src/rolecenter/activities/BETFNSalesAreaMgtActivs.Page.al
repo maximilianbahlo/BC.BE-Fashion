@@ -9,6 +9,7 @@ page 5232729 "BET FN Sales Area Mgt Activs"
     PageType = CardPart;
     SourceTable = "BET FN Sales Area Mgt Cue";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079349 "BET FN Sales Bonus Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Sales Bonus Entry";
+    Extensible = true;
 
     layout
     {

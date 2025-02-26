@@ -11,6 +11,7 @@ page 5407596 "BET FN Store S. Return Order"
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
     SourceTableView = where("Document Type" = filter("Return Order"));
+    Extensible = true;
 
     layout
     {

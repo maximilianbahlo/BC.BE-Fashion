@@ -8,6 +8,7 @@ report 5581062 "BET FN Whse Rcpt Freight List"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhseRcptFreightListFN.rdlc';
     Caption = 'Whse. Receipt Freight List';
+    Extensible = true;
 
     dataset
     {

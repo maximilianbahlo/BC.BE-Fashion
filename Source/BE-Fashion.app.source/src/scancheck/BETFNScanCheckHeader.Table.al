@@ -9,6 +9,7 @@ table 5407678 "BET FN Scan Check Header"
     LookupPageId = "BET FN Scan Check List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

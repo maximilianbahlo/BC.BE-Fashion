@@ -16,6 +16,7 @@ page 5079466 "BET FN IN PRICAT Line Archive"
     SourceTable = "BET FN IN PRICAT Line Archive";
     SourceTableView = sorting("Date Archived", "Time Archived");
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

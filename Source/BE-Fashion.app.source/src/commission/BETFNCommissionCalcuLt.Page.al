@@ -11,6 +11,7 @@ page 5079327 "BET FN Commission Calcu Lt"
     PageType = List;
     SourceTable = "BET FN Commission Calcu Hdr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

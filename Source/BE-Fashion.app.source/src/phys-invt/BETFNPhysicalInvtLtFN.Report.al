@@ -11,6 +11,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
     RDLCLayout = 'layout/PhysInventoryListFashion.rdlc';
 
     Caption = 'Phys. Inventory List Fashion';
+    Extensible = true;
 
     dataset
     {

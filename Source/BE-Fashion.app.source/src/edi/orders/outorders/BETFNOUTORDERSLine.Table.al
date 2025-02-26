@@ -7,6 +7,7 @@ table 5079459 "BET FN OUT ORDERS Line"
     Caption = 'OUT ORDERS Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

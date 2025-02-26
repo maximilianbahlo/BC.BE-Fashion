@@ -11,6 +11,7 @@ table 5407682 "BET FN Picking Carriage Header"
     LookupPageId = "BET FN Picking Carriages";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

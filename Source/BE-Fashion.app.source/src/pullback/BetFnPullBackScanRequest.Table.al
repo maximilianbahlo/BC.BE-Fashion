@@ -8,6 +8,7 @@ table 5594104 "BET FN Pull Back Scan Request"
     LookupPageId = "BET FN Pull Back Scan Req.s";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

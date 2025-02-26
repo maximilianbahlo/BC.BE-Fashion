@@ -8,6 +8,7 @@ page 5407680 "BET FN MDE Information"
     DataCaptionExpression = DataCaptionExpr_G;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -14,6 +14,7 @@ page 5232711 "BET FN Order Proposal Lines"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Order Proposal Line";
+    Extensible = true;
 
     layout
     {

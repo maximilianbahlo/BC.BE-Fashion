@@ -10,6 +10,7 @@ page 5232609 "BET FN Purchaser Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "Purchase Cue";
+    Extensible = true;
 
     layout
     {

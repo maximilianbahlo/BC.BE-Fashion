@@ -12,6 +12,7 @@ page 5232621 "BET FN Posted Price Mgt Lt"
     PageType = List;
     SourceTable = "BET FN Posted Price Mgt Header";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

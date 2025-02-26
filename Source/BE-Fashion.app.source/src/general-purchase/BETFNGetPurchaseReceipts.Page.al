@@ -13,6 +13,7 @@ page 5232564 "BET FN Get Purchase Receipts"
     PageType = List;
     Permissions = tabledata "Purch. Rcpt. Header" = rm;
     SourceTable = "Purch. Rcpt. Header";
+    Extensible = true;
 
     layout
     {

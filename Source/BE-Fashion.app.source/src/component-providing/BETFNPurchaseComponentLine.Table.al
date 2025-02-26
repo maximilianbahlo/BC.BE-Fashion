@@ -10,6 +10,7 @@ table 5407831 "BET FN Purchase Component Line"
     LookupPageId = "BET FN Purchase Comp Lns Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

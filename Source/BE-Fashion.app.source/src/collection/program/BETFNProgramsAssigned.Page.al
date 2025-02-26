@@ -10,6 +10,7 @@ page 5079229 "BET FN Programs Assigned"
     DataCaptionFields = "Vendor No.", Brand;
     PageType = List;
     SourceTable = "BET FN Programs Assigned";
+    Extensible = true;
 
     layout
     {

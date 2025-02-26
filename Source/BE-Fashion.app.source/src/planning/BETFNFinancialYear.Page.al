@@ -9,6 +9,7 @@ page 5138648 "BET FN Financial Year"
     Caption = 'Financial Year';
     PageType = List;
     SourceTable = "BET FN Financial Year";
+    Extensible = true;
 
     layout
     {

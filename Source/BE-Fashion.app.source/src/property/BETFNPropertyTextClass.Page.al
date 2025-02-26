@@ -11,6 +11,7 @@ page 5138713 "BET FN Property Text Class"
     PopulateAllFields = true;
     SourceTable = "BET FN Property Text Class";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

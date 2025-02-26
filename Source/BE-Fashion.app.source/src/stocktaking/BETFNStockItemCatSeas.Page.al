@@ -11,6 +11,7 @@ page 5079358 "BET FN Stock Item Cat Seas"
     DataCaptionFields = "No.";
     PageType = List;
     SourceTable = "BET FN Stock Depr Item Cat Prd";
+    Extensible = true;
 
     layout
     {

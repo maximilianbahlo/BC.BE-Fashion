@@ -9,6 +9,7 @@ table 5138684 "BET FN Property Text Header"
     LookupPageId = "BET FN Property Text Header";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

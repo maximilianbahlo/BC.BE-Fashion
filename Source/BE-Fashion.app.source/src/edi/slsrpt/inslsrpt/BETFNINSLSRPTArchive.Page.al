@@ -14,6 +14,7 @@ page 5407777 "BET FN IN SLSRPT Archive"
     SourceTable = "BET FN IN SLSRPT Header Arch";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5407605 "BET FN Curr Plan Bal by Period"
     SourceTable = Date;
     ApplicationArea = All;
     UsageCategory = Documents;
+    Extensible = true;
 
     layout
     {

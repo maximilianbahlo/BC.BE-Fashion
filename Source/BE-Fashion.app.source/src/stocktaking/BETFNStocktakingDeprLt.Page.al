@@ -14,6 +14,7 @@ page 5079350 "BET FN Stocktaking Depr Lt"
     RefreshOnActivate = true;
     SourceTable = "BET FN Stocktaking Depr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

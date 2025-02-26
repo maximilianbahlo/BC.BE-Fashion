@@ -9,6 +9,7 @@ page 5079326 "BET FN Commission Lines"
     Caption = 'Commission Lines';
     PageType = List;
     SourceTable = "BET FN Commission Line";
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5407774 "BET FN EDI Partner Seas Convs"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN EDI Partner Season Conv";
+    Extensible = true;
 
     layout
     {

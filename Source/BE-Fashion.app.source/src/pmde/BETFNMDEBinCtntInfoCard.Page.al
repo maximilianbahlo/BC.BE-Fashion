@@ -11,6 +11,7 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
     SourceTable = "Bin Content";
     Editable = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

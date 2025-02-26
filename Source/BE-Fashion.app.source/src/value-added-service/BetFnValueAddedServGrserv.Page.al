@@ -12,6 +12,7 @@ page 5594073 "BET FN Value Added Serv.GrServ"
     SourceTableView = sorting(Sequence);
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

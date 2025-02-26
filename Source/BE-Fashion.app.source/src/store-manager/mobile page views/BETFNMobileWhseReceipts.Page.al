@@ -12,6 +12,7 @@ page 5407557 "BET FN Mobile Whse Receipts"
     CardPageId = "Warehouse Receipt";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

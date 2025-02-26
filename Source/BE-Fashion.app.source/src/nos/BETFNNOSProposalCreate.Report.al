@@ -8,6 +8,7 @@ report 5079387 "BET FN NOS Proposal Create"
     UsageCategory = None;
     Caption = 'NOS Proposal Create';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

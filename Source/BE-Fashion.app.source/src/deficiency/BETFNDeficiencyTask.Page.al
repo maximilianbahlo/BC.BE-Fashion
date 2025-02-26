@@ -9,6 +9,7 @@ page 5594095 "BET FN Deficiency Task"
     PageType = List;
     SourceTable = "BET FN Deficiency Task";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

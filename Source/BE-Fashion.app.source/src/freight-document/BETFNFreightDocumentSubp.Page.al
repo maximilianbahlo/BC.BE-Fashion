@@ -10,6 +10,7 @@ page 5079333 "BET FN Freight Document Subp"
     PageType = ListPart;
     SourceTable = "BET FN Freight Document Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

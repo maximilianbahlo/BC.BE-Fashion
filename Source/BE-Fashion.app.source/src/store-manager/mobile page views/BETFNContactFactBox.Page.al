@@ -7,6 +7,8 @@ page 5594150 "BET FN Contact FactBox"
     PageType = CardPart;
     SourceTable = Contact;
     UsageCategory = None;
+    Extensible = true;
+
     layout
     {
         area(Content)

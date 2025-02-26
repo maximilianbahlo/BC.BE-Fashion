@@ -7,6 +7,7 @@ table 5079289 "BET FN Item Request Head Arch"
     LookupPageId = "BET FN Item Request Archives";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

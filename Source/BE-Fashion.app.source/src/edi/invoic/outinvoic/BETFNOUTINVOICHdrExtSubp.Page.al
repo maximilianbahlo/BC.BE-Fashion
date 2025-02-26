@@ -13,6 +13,7 @@ page 5407789 "BET FN OUT INVOIC Hdr Ext Subp"
     PageType = CardPart;
     SourceTable = "BET FN OUT INVOIC Hdr Ext";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

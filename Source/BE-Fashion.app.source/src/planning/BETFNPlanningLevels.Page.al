@@ -11,6 +11,7 @@ page 5138658 "BET FN Planning Levels"
     SourceTable = "BET FN Planning Level";
     SourceTableView = sorting("Index Code");
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5407859 "BET FN Campaign Location Sched"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Campaign Location Sched";
+    Extensible = true;
 
     layout
     {

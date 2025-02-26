@@ -11,6 +11,7 @@ page 5407805 "BET FN Inventory Rstkg Lns"
     PageType = List;
     SourceTable = "BET FN Inventory Rstkg Lns";
     SourceTableView = sorting("From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
+    Extensible = true;
 
     layout
     {

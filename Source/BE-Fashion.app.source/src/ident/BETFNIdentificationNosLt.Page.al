@@ -12,6 +12,7 @@ page 5079202 "BET FN Identification Nos Lt"
     PageType = List;
     SourceTable = "BET FN Identification Card";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -7,6 +7,7 @@ table 5232651 "BET FN BE Warehouse Cue"
     Caption = 'BE-Warehouse Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

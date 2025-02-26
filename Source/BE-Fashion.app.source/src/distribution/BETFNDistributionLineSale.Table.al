@@ -11,6 +11,7 @@ table 5079292 "BET FN Distribution Line Sale"
     LookupPageId = "BET FN Distribution Ln Ord Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

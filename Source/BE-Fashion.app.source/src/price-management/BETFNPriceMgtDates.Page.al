@@ -11,6 +11,7 @@ page 5232627 "BET FN Price Mgt Dates"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Price Mgt Date";
+    Extensible = true;
 
     layout
     {

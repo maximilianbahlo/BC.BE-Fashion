@@ -11,6 +11,7 @@ page 5079248 "BET FN Gratification Lns Subp"
     PageType = ListPart;
     SourceTable = "BET FN Gratification Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5079205 "BET FN Size Run List"
     PageType = List;
     SourceTable = "BET FN Size Runs Total";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

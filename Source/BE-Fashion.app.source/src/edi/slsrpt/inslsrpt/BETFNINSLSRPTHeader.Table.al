@@ -10,6 +10,7 @@ table 5079460 "BET FN IN SLSRPT Header"
     LookupPageId = "BET FN IN SLSRPT List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

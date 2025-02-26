@@ -10,6 +10,7 @@ table 5079207 "BET FN Sizes Total"
     LookupPageId = "BET FN Size List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

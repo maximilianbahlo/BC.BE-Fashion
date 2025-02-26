@@ -12,6 +12,7 @@ page 5079364 "BET FN Replenishment Line Subp"
     PageType = ListPart;
     SourceTable = "BET FN Replenishment Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

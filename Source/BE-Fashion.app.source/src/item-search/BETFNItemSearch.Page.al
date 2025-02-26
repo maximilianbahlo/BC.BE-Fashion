@@ -15,6 +15,7 @@ page 5407520 "BET FN Item Search"
     SourceTable = "BET FN Item Search";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

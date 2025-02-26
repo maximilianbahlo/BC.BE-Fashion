@@ -10,6 +10,7 @@ page 5079328 "BET FN Commission Calculation"
     SourceTable = "BET FN Commission Calcu Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

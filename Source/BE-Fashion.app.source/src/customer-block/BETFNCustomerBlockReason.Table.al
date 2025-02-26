@@ -10,6 +10,7 @@ table 5407716 "BET FN Customer Block Reason"
     LookupPageId = "BET FN Customer Block Reasons";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

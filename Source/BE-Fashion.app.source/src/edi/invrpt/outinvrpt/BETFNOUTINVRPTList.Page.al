@@ -14,6 +14,7 @@ page 5079477 "BET FN OUT INVRPT List"
     PageType = List;
     SourceTable = "BET FN OUT INVRPT Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ report 5138646 "BET FN Component Usage"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ComponentUsage.rdlc';
     Caption = 'Component Usage';
+    Extensible = true;
 
     dataset
     {

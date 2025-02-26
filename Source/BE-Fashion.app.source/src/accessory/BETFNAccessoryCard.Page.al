@@ -9,6 +9,7 @@ page 5138721 "BET FN Accessory Card"
     SourceTable = "BET FN Accessory";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

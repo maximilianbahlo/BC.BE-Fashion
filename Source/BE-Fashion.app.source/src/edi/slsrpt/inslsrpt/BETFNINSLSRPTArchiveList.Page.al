@@ -15,6 +15,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
     PageType = List;
     SourceTable = "BET FN IN SLSRPT Header Arch";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

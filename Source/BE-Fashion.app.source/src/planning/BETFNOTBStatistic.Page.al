@@ -12,6 +12,7 @@ page 5138634 "BET FN OTB Statistic"
     SourceTable = "Purchase Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

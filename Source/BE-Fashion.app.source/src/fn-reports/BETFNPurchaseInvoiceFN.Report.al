@@ -18,6 +18,7 @@ report 5079405 "BET FN Purchase Invoice FN"
     RDLCLayout = 'layout/PurchaseInvoiceFN.rdlc';
     Caption = 'Purchase - Invoice';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

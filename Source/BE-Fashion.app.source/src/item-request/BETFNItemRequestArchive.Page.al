@@ -8,6 +8,7 @@ page 5232654 "BET FN Item Request Archive"
     SourceTable = "BET FN Item Request Head Arch";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

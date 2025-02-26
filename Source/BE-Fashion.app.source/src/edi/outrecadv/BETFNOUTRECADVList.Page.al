@@ -8,6 +8,7 @@ page 5232663 "BET FN OUT RECADV List"
     UsageCategory = Lists;
     PageType = List;
     SourceTable = "BET FN OUT RECADV Header";
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5079411 "BET FN Advc Imp Info Filter"
     PageType = Card;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

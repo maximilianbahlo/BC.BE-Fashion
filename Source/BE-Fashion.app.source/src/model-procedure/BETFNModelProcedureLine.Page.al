@@ -12,6 +12,7 @@ page 5138686 "BET FN Model Procedure Line"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Model Procedure Line";
+    Extensible = true;
 
     layout
     {

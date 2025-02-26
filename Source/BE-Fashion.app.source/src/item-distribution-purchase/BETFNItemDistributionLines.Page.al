@@ -14,6 +14,7 @@ page 5079311 "BET FN Item Distribution Lines"
     SourceTable = "BET FN Distribution Line Purch";
     SourceTableView = sorting("Allocation Type", "Distribution No.", "Line No.", "Line Type");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -5,6 +5,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     PageType = ListPart;
     SourceTable = "Warehouse Shipment Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

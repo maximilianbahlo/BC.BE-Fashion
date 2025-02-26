@@ -9,6 +9,7 @@ page 5079340 "BET FN Material Classification"
     PageType = List;
     SourceTable = "BET FN Material Classification";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -17,6 +17,7 @@ page 5079429 "BET FN Prod BOM Variant Subp"
     SaveValues = true;
     SourceTable = "Production BOM Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

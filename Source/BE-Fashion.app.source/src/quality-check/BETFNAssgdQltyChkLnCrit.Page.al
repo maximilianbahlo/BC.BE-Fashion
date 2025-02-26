@@ -11,6 +11,7 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
     PageType = ListPart;
     SourceTable = "BET FN Quality Check Line Crit";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

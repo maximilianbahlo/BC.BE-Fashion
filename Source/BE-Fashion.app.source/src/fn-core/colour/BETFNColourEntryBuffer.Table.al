@@ -13,6 +13,7 @@ table 5079329 "BET FN Colour Entry Buffer"
     LookupPageId = "BET FN Colour Entry Buffer Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

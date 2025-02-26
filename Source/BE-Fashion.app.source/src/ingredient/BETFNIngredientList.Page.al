@@ -12,6 +12,7 @@ page 5232585 "BET FN Ingredient List"
     SourceTable = Item;
     SourceTableView = where("BET FN Ingredient" = const(true));
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

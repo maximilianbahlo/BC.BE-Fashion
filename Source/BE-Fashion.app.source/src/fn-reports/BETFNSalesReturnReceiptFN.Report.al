@@ -10,6 +10,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesReturnReceiptFN.rdlc';
     Caption = 'Sales - Return Receipt';
+    Extensible = true;
 
     dataset
     {

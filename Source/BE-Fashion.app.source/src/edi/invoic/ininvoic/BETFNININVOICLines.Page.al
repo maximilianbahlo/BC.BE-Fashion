@@ -14,6 +14,7 @@ page 5079492 "BET FN IN INVOIC Lines"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN IN INVOIC Line";
+    Extensible = true;
 
     layout
     {

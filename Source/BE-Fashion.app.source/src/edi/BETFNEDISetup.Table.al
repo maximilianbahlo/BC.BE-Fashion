@@ -7,6 +7,7 @@ table 5079440 "BET FN EDI Setup"
     Caption = 'EDI Setup';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ page 5407776 "BET FN Customer Block Reasons"
     PageType = List;
     SourceTable = "BET FN Customer Block Reason";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

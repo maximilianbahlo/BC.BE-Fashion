@@ -10,6 +10,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
     RefreshOnActivate = true;
     SourceTable = "Production BOM Header";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

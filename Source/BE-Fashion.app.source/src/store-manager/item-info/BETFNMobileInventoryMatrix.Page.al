@@ -11,6 +11,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     PromotedActionCategories = 'New,Process,Report,Keep in Stock Qty.';
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

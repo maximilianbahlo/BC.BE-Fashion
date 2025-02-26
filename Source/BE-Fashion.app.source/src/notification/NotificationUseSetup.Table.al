@@ -13,6 +13,7 @@ table 5232612 "BET FN Notification Use Setup"
     LookupPageId = "BET FN Notif Use Setup View";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

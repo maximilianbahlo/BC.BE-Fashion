@@ -10,6 +10,7 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
     Caption = 'Label Print Job Tracking Lines';
     PageType = Worksheet;
     SourceTable = "BET FN Label Print Job Trkg Ln";
+    Extensible = true;
 
     layout
     {

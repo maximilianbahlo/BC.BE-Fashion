@@ -11,6 +11,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
     PageType = ListPart;
     SourceTable = "BET FN Admeas Prod Rcdg Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

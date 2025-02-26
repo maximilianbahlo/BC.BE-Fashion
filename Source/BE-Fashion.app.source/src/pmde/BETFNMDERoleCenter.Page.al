@@ -7,6 +7,7 @@ page 5407672 "BET FN MDE Role Center"
     Caption = 'MDE Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

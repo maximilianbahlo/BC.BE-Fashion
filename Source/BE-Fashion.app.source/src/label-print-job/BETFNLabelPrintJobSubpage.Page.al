@@ -10,6 +10,7 @@ page 5079322 "BET FN Label Print Job Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Label Print Job Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

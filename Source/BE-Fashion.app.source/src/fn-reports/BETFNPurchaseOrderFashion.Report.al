@@ -11,6 +11,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     RDLCLayout = 'layout/PurchaseOrderFN.rdlc';
     Caption = 'Purchase Order';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

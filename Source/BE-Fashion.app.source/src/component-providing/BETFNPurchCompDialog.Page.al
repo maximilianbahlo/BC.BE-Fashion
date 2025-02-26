@@ -6,6 +6,7 @@ page 5407613 "BET FN Purch.Comp.Dialog"
     ApplicationArea = All;
     Caption = 'Purch.Comp.Dialog';
     PageType = StandardDialog;
+    Extensible = true;
 
     layout
     {

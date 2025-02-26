@@ -9,6 +9,7 @@ table 5079495 "BET FN IN INVOIC Header Ext"
     Caption = 'IN INVOIC Header Extension';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

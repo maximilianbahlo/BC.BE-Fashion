@@ -17,6 +17,7 @@ page 5407717 "BET FN MDE Warehouse Receipts"
     PageType = List;
     SourceTable = "Warehouse Receipt Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

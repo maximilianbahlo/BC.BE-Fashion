@@ -10,6 +10,7 @@ page 5232680 "BET FN Quality Check Comments"
     Caption = 'Quality Check Comments';
     SourceTable = "BET FN Quality Check Cmt Ln";
     PageType = List;
+    Extensible = true;
 
     layout
     {

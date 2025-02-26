@@ -7,6 +7,7 @@ table 5079379 "BET FN Ingredient Content Line"
     Caption = 'Fibre';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

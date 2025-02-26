@@ -9,6 +9,7 @@ table 5079296 "BET FN Sales Channel"
     LookupPageId = "BET FN Sales Channels";
     DrillDownPageId = "BET FN Sales Channels";
     Access = Public;
+    Extensible = true;
 
     fields
     {

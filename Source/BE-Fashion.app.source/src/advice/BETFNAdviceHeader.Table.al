@@ -11,6 +11,7 @@ table 5079418 "BET FN Advice Header"
     LookupPageId = "BET FN Advice List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

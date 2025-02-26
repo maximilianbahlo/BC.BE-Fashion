@@ -9,6 +9,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
     TableType = Temporary;
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

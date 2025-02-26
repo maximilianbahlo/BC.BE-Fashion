@@ -13,6 +13,7 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Regd Whse Activ Rqst";
+    Extensible = true;
 
     layout
     {

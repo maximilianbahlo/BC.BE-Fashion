@@ -6,6 +6,7 @@ report 5594102 "BET FN Pull Back Scan Request"
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Pull Back Scan Request';
+    Extensible = true;
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = 'layout/BETFNPullBackScanRequest.rdlc';

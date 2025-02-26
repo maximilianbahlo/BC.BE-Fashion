@@ -13,6 +13,7 @@ page 5407781 "BET FN IN INVRPT Archive Subp"
     PageType = ListPart;
     SourceTable = "BET FN IN INVRPT Line Archive";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

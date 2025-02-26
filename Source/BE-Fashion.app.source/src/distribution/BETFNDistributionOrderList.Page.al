@@ -11,6 +11,7 @@ page 5079291 "BET FN Distribution Order List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Distribution Hdr Sale";
+    Extensible = true;
 
     layout
     {

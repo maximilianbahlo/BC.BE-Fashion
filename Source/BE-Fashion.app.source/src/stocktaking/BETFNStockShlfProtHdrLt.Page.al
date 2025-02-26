@@ -12,6 +12,7 @@ page 5079287 "BET FN Stock Shlf Prot Hdr Lt"
     PageType = List;
     SourceTable = "BET FN Stock Shlf Prot Hdr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

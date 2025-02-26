@@ -6,6 +6,7 @@ page 5594075 "BET FN Whse. Cockpit QM"
     SourceTable = "BET FN Quality Check Header";
     SourceTableView = where(Finished = const(false));
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

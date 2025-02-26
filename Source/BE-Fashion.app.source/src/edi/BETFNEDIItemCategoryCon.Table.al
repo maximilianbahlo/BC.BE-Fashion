@@ -8,6 +8,7 @@ table 5079377 "BET FN EDI Item Category Con"
     LookupPageId = "BET FN EDI Item Category Con";
     DrillDownPageId = "BET FN EDI Item Category Con";
     Access = Public;
+    Extensible = true;
 
     fields
     {

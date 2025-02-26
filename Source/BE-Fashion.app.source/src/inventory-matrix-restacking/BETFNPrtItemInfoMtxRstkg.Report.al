@@ -11,6 +11,7 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
 
     Caption = 'Print Item Infomatrix Restacking';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

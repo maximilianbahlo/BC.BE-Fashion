@@ -8,6 +8,7 @@ table 5138670 "BET FN Calcu BOM"
     Caption = 'Calculation BOM';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

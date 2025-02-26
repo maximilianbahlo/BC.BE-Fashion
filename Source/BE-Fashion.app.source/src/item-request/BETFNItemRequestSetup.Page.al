@@ -7,6 +7,7 @@ page 5232651 "BET FN Item Request Setup"
     SourceTable = "BET FN Item Request Setup";
     UsageCategory = Administration;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

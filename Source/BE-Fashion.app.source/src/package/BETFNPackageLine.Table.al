@@ -10,6 +10,7 @@ table 5079416 "BET FN Package Line"
     LookupPageId = "BET FN Package Line List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

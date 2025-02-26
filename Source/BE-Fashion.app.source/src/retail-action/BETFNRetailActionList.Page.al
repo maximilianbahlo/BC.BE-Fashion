@@ -11,6 +11,7 @@ page 5079289 "BET FN Retail Action List"
     PageType = List;
     SourceTable = Campaign;
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

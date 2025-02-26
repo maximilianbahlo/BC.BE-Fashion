@@ -8,6 +8,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
     Caption = 'Purchase Component Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

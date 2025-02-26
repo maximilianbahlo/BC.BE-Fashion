@@ -13,6 +13,7 @@ page 5232648 "BET FN Process Chain Subpage"
     SourceTable = "BET FN Model Procedure Line";
     SourceTableView = sorting("Process Chain No.", "Item No.", "Line No.");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {
@@ -53,7 +54,7 @@ page 5232648 "BET FN Process Chain Subpage"
                 {
                     StyleExpr = StyleStartDate_G;
                 }
-                field(Duration; Rec.Duration)
+                field("Duration"; Rec.Duration)
                 {
                     Editable = false;
                 }

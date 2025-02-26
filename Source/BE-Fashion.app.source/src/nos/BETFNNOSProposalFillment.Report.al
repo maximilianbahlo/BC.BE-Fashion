@@ -8,6 +8,7 @@ report 5079284 "BET FN NOS Proposal Fillment"
     UsageCategory = None;
     Caption = 'NOS Proposal Fillment';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

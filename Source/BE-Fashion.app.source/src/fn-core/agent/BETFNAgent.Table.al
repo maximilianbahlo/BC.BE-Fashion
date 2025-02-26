@@ -11,6 +11,7 @@ table 5079239 "BET FN Agent"
     LookupPageId = "BET FN Agent List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

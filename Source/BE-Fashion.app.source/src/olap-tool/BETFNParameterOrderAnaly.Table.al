@@ -9,6 +9,8 @@ table 5407649 "BET FN Parameter Order Analy"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

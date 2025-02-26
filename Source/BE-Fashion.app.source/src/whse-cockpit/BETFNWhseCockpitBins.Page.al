@@ -5,6 +5,7 @@ page 5594067 "BET FN Whse. Cockpit Bins"
     PageType = ListPart;
     SourceTable = Bin;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

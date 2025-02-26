@@ -14,6 +14,7 @@ page 5138637 "BET FN Planning Layout Tmplts"
     PageType = List;
     SourceTable = "BET FN Planning Layout Tmplt";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

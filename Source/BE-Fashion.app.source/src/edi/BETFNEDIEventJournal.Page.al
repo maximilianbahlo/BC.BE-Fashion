@@ -14,6 +14,7 @@ page 5079499 "BET FN EDI Event Journal"
     PageType = List;
     SourceTable = "BET FN EDI Event Journal";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

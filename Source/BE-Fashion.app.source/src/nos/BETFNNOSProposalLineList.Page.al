@@ -10,6 +10,7 @@ page 5079377 "BET FN NOS Proposal Line List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN NOS Proposal Line";
+    Extensible = true;
 
     layout
     {

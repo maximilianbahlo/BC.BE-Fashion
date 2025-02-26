@@ -13,6 +13,7 @@ page 5407837 "BET FN Component Providing Lns"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Component Providing Ln";
+    Extensible = true;
 
     layout
     {

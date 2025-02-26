@@ -11,6 +11,7 @@ table 5079373 "BET FN Replenishment Locations"
     LookupPageId = "BET FN Replenishment Locations";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -15,6 +15,7 @@ page 5407526 "BET FN Customer Search"
     SourceTable = "BET FN Customer Search";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ page 5407762 "BET FN EDI Item Information"
     PageType = CardPart;
     SourceTable = "BET FN EAN";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

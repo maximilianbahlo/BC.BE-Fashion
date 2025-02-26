@@ -11,6 +11,7 @@ table 5079212 "BET FN Lot Line"
     LookupPageId = "BET FN Lot Line Subpage";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

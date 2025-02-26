@@ -13,6 +13,7 @@ page 5138633 "BET FN Planning Entries DWH"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Entry (DWH)";
+    Extensible = true;
 
     layout
     {

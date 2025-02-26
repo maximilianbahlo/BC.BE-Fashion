@@ -8,6 +8,7 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
     Caption = 'Picking Proposal Line Archive';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

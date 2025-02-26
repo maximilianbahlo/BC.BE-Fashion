@@ -9,6 +9,7 @@ report 5079362 "BET FN Item Variant Info"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemVariantInformation.rdlc';
     Caption = 'Item Overview';
+    Extensible = true;
 
     dataset
     {

@@ -11,6 +11,7 @@ page 5138730 "BET FN Collection Delivery Tms"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Collection Delivery Tms";
+    Extensible = true;
 
     layout
     {

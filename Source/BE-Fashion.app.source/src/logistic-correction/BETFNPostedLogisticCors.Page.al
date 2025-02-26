@@ -14,6 +14,7 @@ page 5407660 "BET FN Posted Logistic Cors"
     PageType = List;
     SourceTable = "BET FN Posted Logistic Cor Hdr";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

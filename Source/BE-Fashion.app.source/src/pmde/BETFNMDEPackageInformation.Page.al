@@ -10,6 +10,7 @@ page 5407723 "BET FN MDE Package Information"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

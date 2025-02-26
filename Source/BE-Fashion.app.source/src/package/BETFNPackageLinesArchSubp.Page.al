@@ -9,6 +9,7 @@ page 5232568 "BET FN Package Lines Arch Subp"
     PageType = ListPart;
     SourceTable = "BET FN Package Line Archive";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

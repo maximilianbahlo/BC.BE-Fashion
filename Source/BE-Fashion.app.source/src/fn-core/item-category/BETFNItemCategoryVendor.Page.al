@@ -10,6 +10,7 @@ page 5079250 "BET FN Item Category Vendor"
     DataCaptionFields = "Item Category Code";
     PageType = List;
     SourceTable = "BET FN Item Category Vendor";
+    Extensible = true;
 
     layout
     {

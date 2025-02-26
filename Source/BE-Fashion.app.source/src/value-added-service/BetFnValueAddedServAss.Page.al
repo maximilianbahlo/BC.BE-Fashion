@@ -12,6 +12,7 @@ page 5594071 "BET FN Value Added Serv. Ass."
     SourceTableView = sorting(Sequence);
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

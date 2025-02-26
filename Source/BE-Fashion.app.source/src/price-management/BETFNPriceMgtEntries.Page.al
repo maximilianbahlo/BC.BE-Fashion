@@ -10,6 +10,7 @@ page 5232624 "BET FN Price Mgt Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Price Mgt Entry";
+    Extensible = true;
 
     layout
     {

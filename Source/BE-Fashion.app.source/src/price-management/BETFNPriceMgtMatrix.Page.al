@@ -14,6 +14,7 @@ page 5232625 "BET FN Price Mgt Matrix"
     SourceTable = "BET FN Matrix Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

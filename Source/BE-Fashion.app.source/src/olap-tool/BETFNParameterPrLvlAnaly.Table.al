@@ -9,6 +9,8 @@ table 5407660 "BET FN Parameter Pr Lvl Analy"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

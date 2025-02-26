@@ -11,6 +11,7 @@ page 5138697 "BET FN Admeasurement Col Tmplt"
     PageType = List;
     SourceTable = "BET FN Admeasurement Col Tmplt";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

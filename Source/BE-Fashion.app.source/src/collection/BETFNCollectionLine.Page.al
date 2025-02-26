@@ -9,6 +9,7 @@ page 5138725 "BET FN Collection Line"
     Caption = 'Collection Line';
     PageType = List;
     SourceTable = "BET FN Collection Line";
+    Extensible = true;
 
     layout
     {

@@ -13,6 +13,7 @@ page 5079274 "BET FN Combine Doc. Plan. List"
     PageType = List;
     SourceTable = "BET FN Combine Documents Plan.";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

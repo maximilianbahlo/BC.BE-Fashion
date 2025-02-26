@@ -7,6 +7,7 @@ page 5079402 "BET FN Loc Attr Val Trans"
     SourceTable = "BET FN Loc Attr Val Trans";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

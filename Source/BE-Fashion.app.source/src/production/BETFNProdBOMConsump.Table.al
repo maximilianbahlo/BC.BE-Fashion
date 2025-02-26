@@ -8,6 +8,7 @@ table 5138665 "BET FN Prod BOM Consump"
     Caption = 'Production BOM Consumption';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

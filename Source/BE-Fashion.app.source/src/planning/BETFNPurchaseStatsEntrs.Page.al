@@ -10,6 +10,7 @@ page 5138636 "BET FN Purchase Stats Entrs"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Purchase Statistic Ent";
+    Extensible = true;
 
     layout
     {

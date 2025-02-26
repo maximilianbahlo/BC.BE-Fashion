@@ -9,6 +9,7 @@ page 5232641 "BET FN Advanced Text Mgt Cats"
     Caption = 'Text Management Categories';
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Cat";
+    Extensible = true;
 
     layout
     {

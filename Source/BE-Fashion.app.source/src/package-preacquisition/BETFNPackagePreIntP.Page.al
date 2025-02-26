@@ -6,6 +6,7 @@ page 5581065 "BET FN Package Pre. Int. P."
     SourceTable = "BET FN Package Pre. Int. P.";
     UsageCategory = Lists;
     Editable = false;
+    Extensible = true;
 
     layout
     {

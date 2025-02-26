@@ -9,6 +9,7 @@ table 5232655 "BET FN Zone Assigned"
     LookupPageId = "BET FN Zone Assigned";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

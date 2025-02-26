@@ -12,6 +12,7 @@ page 5232537 "BET FN Availability List"
     SourceTable = "BET FN Availability Matrix Ln";
     SourceTableView = sorting("Line No.");
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

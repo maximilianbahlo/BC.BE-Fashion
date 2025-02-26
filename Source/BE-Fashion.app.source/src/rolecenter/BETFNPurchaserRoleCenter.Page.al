@@ -8,6 +8,7 @@ page 5232602 "BET FN Purchaser Role Center"
 
     Caption = 'Purchaser Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ report 5079462 "BET FN Package Archive Label"
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
     Caption = 'Package Label';
+    Extensible = true;
 
     dataset
     {

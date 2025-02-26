@@ -12,6 +12,7 @@ page 5232555 "BET FN Data Exchange Procs Sts"
     ModifyAllowed = false;
     PageType = Card;
     SourceTable = "BET FN EDI Cue";
+    Extensible = true;
 
     layout
     {

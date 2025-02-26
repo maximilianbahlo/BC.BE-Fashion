@@ -11,6 +11,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
     PageType = List;
     SourceTable = "Return Shipment Header";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

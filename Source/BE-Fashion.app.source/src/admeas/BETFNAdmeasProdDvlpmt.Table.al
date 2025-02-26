@@ -14,6 +14,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     LookupPageId = "BET FN Admeas Prod Dvlpmt Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

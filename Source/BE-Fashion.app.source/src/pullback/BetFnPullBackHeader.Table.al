@@ -8,6 +8,7 @@ table 5594100 "BET FN Pull Back Header"
     LookupPageId = "BET FN Pull Back List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

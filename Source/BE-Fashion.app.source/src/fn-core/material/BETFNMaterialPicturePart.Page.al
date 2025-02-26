@@ -13,6 +13,7 @@ page 5079232 "BET FN Material Picture Part"
     PageType = CardPart;
     SourceTable = "BET FN Material";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

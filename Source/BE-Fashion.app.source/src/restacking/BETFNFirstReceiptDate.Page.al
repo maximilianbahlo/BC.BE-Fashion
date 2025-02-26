@@ -8,6 +8,7 @@ page 5594126 "BET FN First Receipt Date"
     UsageCategory = Lists;
     SourceTable = "BET FN First Receipt Date";
     Caption = 'First Receipt Date';
+    Extensible = true;
 
     layout
     {

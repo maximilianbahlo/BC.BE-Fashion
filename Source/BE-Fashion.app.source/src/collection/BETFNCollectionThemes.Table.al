@@ -10,6 +10,7 @@ table 5138707 "BET FN Collection Themes"
     LookupPageId = "BET FN Collection Themes";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

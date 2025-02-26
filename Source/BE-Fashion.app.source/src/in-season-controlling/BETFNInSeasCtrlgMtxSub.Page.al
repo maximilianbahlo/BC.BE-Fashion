@@ -13,6 +13,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
     SourceTable = "BET FN In Season Ctrlg Mtx";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

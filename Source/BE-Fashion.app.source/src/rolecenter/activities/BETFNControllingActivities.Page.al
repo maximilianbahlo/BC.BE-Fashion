@@ -10,6 +10,7 @@ page 5232612 "BET FN Controlling Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN Fashion Cue";
+    Extensible = true;
 
     layout
     {

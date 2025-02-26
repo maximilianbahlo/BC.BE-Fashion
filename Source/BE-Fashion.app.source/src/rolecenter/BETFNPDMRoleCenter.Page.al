@@ -9,6 +9,7 @@ page 5232618 "BET FN PDM Role Center"
 
     Caption = 'Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ report 5232714 "BET FN Picking Proposal Presel"
     UsageCategory = None;
     Caption = 'Picking Proposal Preselection';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

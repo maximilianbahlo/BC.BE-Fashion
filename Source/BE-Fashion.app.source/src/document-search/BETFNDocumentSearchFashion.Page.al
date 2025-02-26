@@ -15,6 +15,7 @@ page 5407525 "BET FN Document Search Fashion"
     PageType = List;
     SourceTable = "BET FN Document Search";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

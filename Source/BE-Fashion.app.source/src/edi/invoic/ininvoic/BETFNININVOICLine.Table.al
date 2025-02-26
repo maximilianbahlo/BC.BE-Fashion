@@ -10,6 +10,7 @@ table 5079476 "BET FN IN INVOIC Line"
     DrillDownPageId = "BET FN IN INVOIC Lines";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

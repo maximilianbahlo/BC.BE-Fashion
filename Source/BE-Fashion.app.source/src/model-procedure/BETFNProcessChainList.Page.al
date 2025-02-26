@@ -11,6 +11,7 @@ page 5232649 "BET FN Process Chain List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Process Chain Header";
+    Extensible = true;
 
     layout
     {

@@ -15,6 +15,7 @@ page 5079433 "BET FN IN DESADV Archive List"
     PageType = List;
     SourceTable = "BET FN IN DESADV Header Arch";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

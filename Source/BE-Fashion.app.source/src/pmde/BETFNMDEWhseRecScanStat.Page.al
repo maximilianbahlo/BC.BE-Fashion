@@ -13,6 +13,7 @@ page 5407686 "BET FN MDE Whse Rec Scan Stat"
     SourceTable = "BET FN Scan Check Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

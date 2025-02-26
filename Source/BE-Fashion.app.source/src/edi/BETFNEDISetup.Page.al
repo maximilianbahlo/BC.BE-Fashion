@@ -9,6 +9,7 @@ page 5079440 "BET FN EDI Setup"
     PageType = Card;
     SourceTable = "BET FN EDI Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

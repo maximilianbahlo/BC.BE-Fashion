@@ -11,6 +11,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
     RDLCLayout = 'layout/WhsShipDeliveryInfFN.rdlc';
 
     Caption = 'Whs.Ship. Delivery Information';
+    Extensible = true;
 
     dataset
     {

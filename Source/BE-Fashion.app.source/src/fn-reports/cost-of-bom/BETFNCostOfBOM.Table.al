@@ -7,6 +7,7 @@ table 5138679 "BET FN Cost Of BOM"
     Caption = 'Cost of BOM';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

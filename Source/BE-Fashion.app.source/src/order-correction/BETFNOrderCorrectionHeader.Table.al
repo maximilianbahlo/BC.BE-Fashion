@@ -9,6 +9,7 @@ table 5079261 "BET FN Order Correction Header"
     LookupPageId = "BET FN Order Correction List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

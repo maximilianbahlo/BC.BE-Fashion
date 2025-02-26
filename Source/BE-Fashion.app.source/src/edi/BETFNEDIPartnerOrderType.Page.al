@@ -10,6 +10,7 @@ page 5407759 "BET FN EDI Partner Order Type"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN EDI Partner Order Type";
+    Extensible = true;
 
     layout
     {

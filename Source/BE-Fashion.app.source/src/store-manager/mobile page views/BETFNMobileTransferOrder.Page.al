@@ -9,6 +9,7 @@ page 5407574 "BET FN Mobile Transfer Order"
     RefreshOnActivate = true;
     SourceTable = "Transfer Header";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

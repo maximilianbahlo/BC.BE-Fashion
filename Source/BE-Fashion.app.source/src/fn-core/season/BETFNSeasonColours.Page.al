@@ -10,6 +10,7 @@ page 5232535 "BET FN Season Colours"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Season Colour";
+    Extensible = true;
 
     layout
     {

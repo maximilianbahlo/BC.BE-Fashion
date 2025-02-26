@@ -8,6 +8,7 @@ page 5232662 "BET FN OUT RECADV Subpage"
     PageType = ListPart;
     SourceTable = "BET FN OUT RECADV Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

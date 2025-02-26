@@ -7,6 +7,7 @@ page 5079337 "BET FN Color Picker"
     UsageCategory = None;
     SourceTable = "BET FN Colour";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

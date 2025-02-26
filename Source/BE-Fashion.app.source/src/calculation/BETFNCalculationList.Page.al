@@ -11,6 +11,7 @@ page 5138675 "BET FN Calculation List"
     PageType = List;
     SourceTable = "BET FN Calculation Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

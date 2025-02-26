@@ -5,6 +5,7 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
     PageType = Card;
     SourceTable = "BET FN Whse. Rcpt. Freight H.";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

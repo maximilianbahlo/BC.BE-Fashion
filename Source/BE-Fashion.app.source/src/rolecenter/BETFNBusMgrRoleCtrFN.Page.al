@@ -7,6 +7,7 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
     Caption = 'Business Manager Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

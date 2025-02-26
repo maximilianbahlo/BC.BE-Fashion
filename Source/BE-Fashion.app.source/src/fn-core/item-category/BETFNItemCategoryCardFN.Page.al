@@ -11,6 +11,7 @@ page 5079410 "BET FN Item Category Card FN"
     SourceTable = "Item Category";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

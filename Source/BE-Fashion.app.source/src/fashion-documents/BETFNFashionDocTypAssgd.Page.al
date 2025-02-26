@@ -9,6 +9,7 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
     Caption = 'External Document Assigned Attachment Types';
     PageType = List;
     SourceTable = "BET FN Fashion Doc Typ Assgd";
+    Extensible = true;
 
     layout
     {

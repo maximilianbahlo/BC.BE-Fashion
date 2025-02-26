@@ -9,6 +9,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
     SourceTable = "BET FN OLAP Setup";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

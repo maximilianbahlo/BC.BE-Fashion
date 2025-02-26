@@ -5,6 +5,7 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
     PageType = ListPart;
     SourceTable = "Warehouse Receipt Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

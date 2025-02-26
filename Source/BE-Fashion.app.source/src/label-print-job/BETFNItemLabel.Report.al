@@ -9,6 +9,7 @@ report 5079340 "BET FN Item Label"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemLabel.rdlc';
     Caption = 'Item Label';
+    Extensible = true;
 
     dataset
     {

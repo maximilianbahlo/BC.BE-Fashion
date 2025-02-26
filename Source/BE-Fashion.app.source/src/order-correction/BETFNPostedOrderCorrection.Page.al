@@ -11,6 +11,7 @@ page 5232570 "BET FN Posted Order Correction"
     SourceTable = "BET FN Posting Order Cor Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

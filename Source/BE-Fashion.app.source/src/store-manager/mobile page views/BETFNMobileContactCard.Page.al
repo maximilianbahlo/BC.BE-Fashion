@@ -11,6 +11,7 @@ page 5407562 "BET FN Mobile Contact Card"
     DeleteAllowed = true;
     Caption = 'Contact';
     DataCaptionFields = "No.", Name;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5232701 "BET FN Posted Grat Lns Subp"
     PageType = ListPart;
     SourceTable = "BET FN Posted Gratification Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

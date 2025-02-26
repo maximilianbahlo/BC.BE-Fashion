@@ -14,6 +14,7 @@ page 5407554 "BET FN Col Assi Picture Part"
     PageType = CardPart;
     SourceTable = "BET FN Colours Assigned";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

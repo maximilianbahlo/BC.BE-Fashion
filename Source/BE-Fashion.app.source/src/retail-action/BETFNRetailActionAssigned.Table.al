@@ -11,6 +11,7 @@ table 5079257 "BET FN Retail Action Assigned"
     LookupPageId = "BET FN Retail Actions";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079230 "BET FN Season"
     DrillDownPageId = "BET FN Season";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

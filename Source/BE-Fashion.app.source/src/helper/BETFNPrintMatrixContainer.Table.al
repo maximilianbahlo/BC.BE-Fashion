@@ -14,6 +14,7 @@ table 5079403 "BET FN Print Matrix Container"
     Caption = 'Print Matrix Container';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

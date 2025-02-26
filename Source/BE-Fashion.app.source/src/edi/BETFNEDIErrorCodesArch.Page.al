@@ -12,6 +12,7 @@ page 5407757 "BET FN EDI Error Codes  Arch"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN EDI Error Codes  Arch";
+    Extensible = true;
 
     layout
     {

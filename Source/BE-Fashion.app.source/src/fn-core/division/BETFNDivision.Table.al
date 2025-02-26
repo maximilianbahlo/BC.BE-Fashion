@@ -10,6 +10,7 @@ table 5079224 "BET FN Division"
     LookupPageId = "BET FN Division";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ report 5079390 "BET FN Receipt Book"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReceiptBook.rdlc';
     Caption = 'Receipt Book';
+    Extensible = true;
 
     dataset
     {

@@ -9,6 +9,8 @@ table 5407647 "BET FN Param Chief Exectv Info"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

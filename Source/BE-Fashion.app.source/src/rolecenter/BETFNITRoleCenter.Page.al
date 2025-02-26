@@ -17,6 +17,7 @@ page 5407550 "BET FN IT Role Center"
     Caption = 'IT Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

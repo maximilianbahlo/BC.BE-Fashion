@@ -8,6 +8,7 @@ table 5079200 "BET FN Fashion Setup"
     DataCaptionFields = "Key";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -10,6 +10,7 @@ page 5079219 "BET FN Statistic Colours"
     PageType = List;
     SourceTable = "BET FN Statistic Colour";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

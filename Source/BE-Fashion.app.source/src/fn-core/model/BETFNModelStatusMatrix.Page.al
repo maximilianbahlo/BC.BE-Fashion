@@ -12,6 +12,7 @@ page 5138690 "BET FN Model Status Matrix"
     PageType = Worksheet;
     SourceTable = "BET FN Model Proc Tmplt Ln";
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

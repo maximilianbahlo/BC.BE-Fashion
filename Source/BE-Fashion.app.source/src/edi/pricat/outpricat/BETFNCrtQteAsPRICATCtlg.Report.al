@@ -9,6 +9,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
     UsageCategory = None;
     Caption = 'Create Quote as PRICAT Catalog';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

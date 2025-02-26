@@ -10,6 +10,7 @@ page 5138688 "BET FN Model Procedure Cal"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Model Procedure Line";
+    Extensible = true;
 
     layout
     {

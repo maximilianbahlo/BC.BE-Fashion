@@ -11,6 +11,7 @@ page 5407722 "BET FN MDE Bin Content Info"
     UsageCategory = None;
     CardPageId = "BET FN MDE Bin Ctnt Info Card";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

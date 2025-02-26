@@ -10,6 +10,7 @@ page 5407721 "BET FN MDE Bin Information"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

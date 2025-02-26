@@ -11,6 +11,7 @@ table 5079483 "BET FN IN DESADV Header Arch"
     LookupPageId = "BET FN IN DESADV Archive List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

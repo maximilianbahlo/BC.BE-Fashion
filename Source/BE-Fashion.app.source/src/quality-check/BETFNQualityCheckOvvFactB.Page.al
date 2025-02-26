@@ -9,6 +9,7 @@ page 5232678 "BET FN Quality Check Ovv FactB"
     PageType = ListPart;
     SourceTable = "BET FN Quality Check Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

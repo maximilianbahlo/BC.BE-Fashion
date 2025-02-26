@@ -7,6 +7,7 @@ page 5594103 "BET FN Pull Back Item Colour"
     PageType = ListPart;
     SourceTable = "BET FN Pull Back Item Colour";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

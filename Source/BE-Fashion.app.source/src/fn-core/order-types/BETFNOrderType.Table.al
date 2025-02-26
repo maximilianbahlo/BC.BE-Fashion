@@ -9,6 +9,7 @@ table 5079204 "BET FN Order Type"
     LookupPageId = "BET FN Order Types";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ page 5407763 "BET FN EDI Unmapped Info"
     PageType = ListPart;
     SourceTable = "BET FN GLN Participants";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5407539 "BET FN Import Export Paths"
     PageType = List;
     SourceTable = "BET FN Import Export Path";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

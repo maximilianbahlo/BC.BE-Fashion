@@ -13,6 +13,7 @@ page 5079451 "BET FN IN PRICAT Subpage"
     SourceTable = "BET FN IN PRICAT Line";
     SourceTableView = sorting("Document No.", "Line No.");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

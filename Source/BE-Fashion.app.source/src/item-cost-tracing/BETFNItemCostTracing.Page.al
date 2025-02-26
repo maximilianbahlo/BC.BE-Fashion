@@ -13,6 +13,7 @@ page 5407749 "BET FN Item Cost Tracing"
     PageType = Worksheet;
     SourceTable = "Average Cost Calc. Overview";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

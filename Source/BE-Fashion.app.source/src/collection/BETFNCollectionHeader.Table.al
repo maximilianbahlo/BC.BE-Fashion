@@ -10,6 +10,7 @@ table 5138708 "BET FN Collection Header"
     LookupPageId = "BET FN Collections List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

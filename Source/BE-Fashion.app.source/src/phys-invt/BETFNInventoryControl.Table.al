@@ -7,6 +7,7 @@ table 5407533 "BET FN Inventory Control"
     Caption = 'Inventory Control';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -14,6 +14,7 @@ page 5079458 "BET FN IN ORDERS"
     SourceTable = "BET FN IN ORDERS Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

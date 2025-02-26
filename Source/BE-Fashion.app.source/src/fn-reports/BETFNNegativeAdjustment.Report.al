@@ -9,6 +9,7 @@ report 5079383 "BET FN Negative Adjustment"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NegativeAdjmt.rdlc';
     Caption = 'Negative Adjustments';
+    Extensible = true;
 
     dataset
     {

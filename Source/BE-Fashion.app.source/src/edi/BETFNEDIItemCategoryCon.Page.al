@@ -10,6 +10,7 @@ page 5407629 "BET FN EDI Item Category Con"
     PageType = List;
     SourceTable = "BET FN EDI Item Category Con";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

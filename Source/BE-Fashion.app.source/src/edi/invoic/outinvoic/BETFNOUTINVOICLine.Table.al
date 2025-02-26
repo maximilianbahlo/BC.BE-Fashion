@@ -7,6 +7,7 @@ table 5079480 "BET FN OUT INVOIC Line"
     Caption = 'OUT INVOIC Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

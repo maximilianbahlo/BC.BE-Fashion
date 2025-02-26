@@ -11,6 +11,7 @@ page 5079239 "BET FN Agent List"
     PageType = List;
     SourceTable = "BET FN Agent";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

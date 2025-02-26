@@ -10,6 +10,7 @@ table 5232664 "BET FN RECADV Diff IN Qty Rsn"
     LookupPageId = "BET FN RECADV Diff IN Qty Rsn";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

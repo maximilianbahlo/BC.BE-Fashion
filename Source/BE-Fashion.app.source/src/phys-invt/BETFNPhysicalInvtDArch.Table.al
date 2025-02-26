@@ -12,6 +12,7 @@ table 5407532 "BET FN Physical Invt D Arch"
     LookupPageId = "BET FN Physical Invt D Arch";
     DrillDownPageId = "BET FN Physical Invt D Arch";
     Access = Public;
+    Extensible = true;
 
     fields
     {

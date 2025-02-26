@@ -8,6 +8,7 @@ page 5232617 "BET FN EDI Whole Sale Activs"
     Caption = 'EDI Whole Sale Activities';
     PageType = CardPart;
     SourceTable = "BET FN EDI Cue";
+    Extensible = true;
 
     layout
     {

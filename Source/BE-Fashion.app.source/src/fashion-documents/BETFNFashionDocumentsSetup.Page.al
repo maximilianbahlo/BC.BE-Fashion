@@ -11,6 +11,7 @@ page 5079272 "BET FN Fashion Documents Setup"
     UsageCategory = Administration;
     DataCaptionExpression = Caption;
     SourceTable = "BET FN Fashion Doc Src Tabs";
+    Extensible = true;
 
     layout
     {

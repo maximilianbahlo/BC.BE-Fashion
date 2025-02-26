@@ -8,6 +8,7 @@ page 5407551 "BET FN IT Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN Fashion Cue";
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
     RDLCLayout = 'layout/TransferReceiptBarcode.rdlc';
     Caption = 'Transfer Order';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

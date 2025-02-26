@@ -8,6 +8,8 @@ table 5407617 "BET FN Results Brief Info Dyn"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Rec ID"; Integer)

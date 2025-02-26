@@ -10,6 +10,7 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
     Editable = false;
     PageType = Worksheet;
     SourceTable = "Warehouse Shipment Line";
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5407614 "BET FN OLAP Setup Card"
     Caption = 'OLAP Setup Card';
     PageType = Card;
     SourceTable = "BET FN OLAP Setup";
+    Extensible = true;
 
     layout
     {

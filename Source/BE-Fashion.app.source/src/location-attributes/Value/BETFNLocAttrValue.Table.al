@@ -6,6 +6,7 @@ table 5079225 "BET FN Loc Attr Value"
     DrillDownPageId = "BET FN Loc Attr Values";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

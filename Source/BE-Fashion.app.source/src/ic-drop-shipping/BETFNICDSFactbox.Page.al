@@ -4,6 +4,7 @@ page 5407599 "BET FN ICDS Factbox"
     ApplicationArea = All;
     Caption = 'IC Drop Shipping';
     Editable = false;
+    Extensible = true;
 
     layout
     {

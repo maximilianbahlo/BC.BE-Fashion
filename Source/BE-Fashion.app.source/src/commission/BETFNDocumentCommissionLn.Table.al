@@ -10,6 +10,7 @@ table 5079336 "BET FN Document Commission Ln"
     LookupPageId = "BET FN Document Commission Lns";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

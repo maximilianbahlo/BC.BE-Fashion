@@ -9,6 +9,7 @@ page 5407831 "BET FN Purchase Component Subp"
     PageType = ListPart;
     SourceTable = "BET FN Purchase Component Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -13,6 +13,7 @@ report 5407507 "BET FN Package Label"
     RDLCLayout = 'layout/PackageLabel.rdlc';
 
     Caption = 'Package Label';
+    Extensible = true;
 
     dataset
     {

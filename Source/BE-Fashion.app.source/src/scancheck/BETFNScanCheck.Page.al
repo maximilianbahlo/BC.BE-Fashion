@@ -10,6 +10,7 @@ page 5407682 "BET FN Scan Check"
     SourceTable = "BET FN Scan Check Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

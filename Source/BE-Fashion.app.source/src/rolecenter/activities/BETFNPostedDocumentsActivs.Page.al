@@ -6,6 +6,7 @@ page 5407594 "BET FN Posted Documents Activs"
     SourceTable = "BET FN Store Mgt Cue";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

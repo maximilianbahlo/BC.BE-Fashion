@@ -9,6 +9,7 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
     UsageCategory = Lists;
     Caption = 'Picking Proposal Batch Setup';
     SourceTable = "BET FN Picking Prpsl Bat Setup";
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN EDI Ptnr ItemHrchy Conv";
+    Extensible = true;
 
     layout
     {

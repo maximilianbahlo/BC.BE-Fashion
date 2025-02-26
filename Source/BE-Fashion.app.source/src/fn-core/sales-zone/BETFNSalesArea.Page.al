@@ -9,6 +9,7 @@ page 5079389 "BET FN Sales Area"
     Caption = 'Sales Area';
     PageType = List;
     SourceTable = "BET FN Sales Area";
+    Extensible = true;
 
     layout
     {

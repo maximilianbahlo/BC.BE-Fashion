@@ -13,6 +13,7 @@ page 5594107 "BET FN Pull Back Scan Req.s"
     SourceTableView = sorting("Document No.", "From Location Code");
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ table 5407651 "BET FN Purchase Order Split Ln"
     Caption = 'Purchase Order Split Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

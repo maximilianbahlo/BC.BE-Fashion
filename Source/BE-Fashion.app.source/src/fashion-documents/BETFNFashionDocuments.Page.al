@@ -18,6 +18,7 @@ page 5138707 "BET FN Fashion Documents"
     PopulateAllFields = true;
     PromotedActionCategories = 'New,Process,Report,Attachment';
     SourceTable = "BET FN Fashion Document";
+    Extensible = true;
 
     layout
     {

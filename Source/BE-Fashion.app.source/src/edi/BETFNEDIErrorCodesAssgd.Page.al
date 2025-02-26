@@ -11,6 +11,7 @@ page 5407756 "BET FN EDI Error Codes Assgd"
     PageType = ListPart;
     SourceTable = "BET FN EDI Error Codes Assgd";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

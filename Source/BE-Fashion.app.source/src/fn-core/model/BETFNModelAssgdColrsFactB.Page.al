@@ -11,6 +11,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
     PageType = ListPart;
     SourceTable = "BET FN Colours Assigned";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

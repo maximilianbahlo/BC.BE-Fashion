@@ -11,6 +11,7 @@ page 5232716 "BET FN Picking Proposal Stats"
     SourceTable = "BET FN Picking Proposal Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

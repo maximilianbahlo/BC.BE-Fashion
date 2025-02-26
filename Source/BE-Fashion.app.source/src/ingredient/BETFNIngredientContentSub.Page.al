@@ -8,6 +8,7 @@ page 5079409 "BET FN Ingredient Content Sub"
     Caption = 'Fibres';
     PageType = ListPart;
     SourceTable = "BET FN Ingredient Content Line";
+    Extensible = true;
 
     layout
     {

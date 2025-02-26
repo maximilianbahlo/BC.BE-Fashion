@@ -7,6 +7,7 @@ page 5232603 "BET FN Logistician Role Center"
 
     Caption = 'Logistician Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

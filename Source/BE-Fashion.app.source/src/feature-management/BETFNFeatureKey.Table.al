@@ -9,6 +9,7 @@ table 5079372 "BET FN Feature Key"
     LookupPageId = "BET FN Feature Management";
     DrillDownPageId = "BET FN Feature Management";
     Access = Public;
+    Extensible = true;
 
     fields
     {

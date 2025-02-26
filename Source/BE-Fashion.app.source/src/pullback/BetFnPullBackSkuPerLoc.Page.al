@@ -9,6 +9,7 @@ page 5594104 "BET FN Pull Back SKU per Loc."
     PageType = ListPart;
     SourceTable = "BET FN Pull Back SKU per Loc.";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

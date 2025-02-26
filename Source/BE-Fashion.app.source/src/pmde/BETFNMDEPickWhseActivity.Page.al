@@ -15,6 +15,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

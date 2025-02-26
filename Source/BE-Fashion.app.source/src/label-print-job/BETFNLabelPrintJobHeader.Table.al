@@ -9,6 +9,7 @@ table 5079320 "BET FN Label Print Job Header"
     LookupPageId = "BET FN Label Print Jobs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -8,6 +8,8 @@ table 5407618 "BET FN Parameter Short Tm Pft"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

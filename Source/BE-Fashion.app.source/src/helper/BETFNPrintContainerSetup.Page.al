@@ -11,6 +11,7 @@ page 5232533 "BET FN Print Container Setup"
     PageType = Card;
     SourceTable = "BET FN Print Container Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

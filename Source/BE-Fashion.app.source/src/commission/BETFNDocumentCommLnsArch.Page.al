@@ -10,6 +10,7 @@ page 5232631 "BET FN Document Comm Lns Arch"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Document Comm Ln Arch";
+    Extensible = true;
 
     layout
     {

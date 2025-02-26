@@ -13,6 +13,7 @@ page 5138693 "BET FN Admeasurement Scale Txt"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Admeasurement Scale Txt";
+    Extensible = true;
 
     layout
     {

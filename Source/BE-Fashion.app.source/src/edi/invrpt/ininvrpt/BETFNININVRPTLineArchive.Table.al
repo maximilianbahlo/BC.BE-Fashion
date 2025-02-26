@@ -9,6 +9,7 @@ table 5407720 "BET FN IN INVRPT Line Archive"
     Caption = 'IN INVRPT Line Archive';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

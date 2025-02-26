@@ -5,6 +5,7 @@ page 5594079 "BET FN Whse. Cockpit Advices"
     PageType = ListPart;
     SourceTable = "BET FN Advice Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

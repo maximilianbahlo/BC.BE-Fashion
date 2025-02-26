@@ -11,6 +11,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
     DrillDownPageId = "BET FN Stock Shlf Prot Hdr Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

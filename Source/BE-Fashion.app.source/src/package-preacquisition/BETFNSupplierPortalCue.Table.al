@@ -3,6 +3,7 @@ table 5581073 "BET FN Supplier Portal Cue"
     DataClassification = CustomerContent;
     Caption = 'Supplier Portal Cue';
     Access = Public;
+    Extensible = true;
 
     fields
     {

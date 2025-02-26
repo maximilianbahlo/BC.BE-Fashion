@@ -9,6 +9,7 @@ page 5407677 "BET FN MDE Free Take"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

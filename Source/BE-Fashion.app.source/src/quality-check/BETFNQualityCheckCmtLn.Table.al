@@ -10,6 +10,7 @@ table 5407598 "BET FN Quality Check Cmt Ln"
     LookupPageId = "BET FN Quality Check Comments";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -8,6 +8,8 @@ table 5407662 "BET FN Parameter Net Sales Dly"
     Caption = 'Param. Net Sales Daily';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

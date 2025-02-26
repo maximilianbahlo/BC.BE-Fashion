@@ -12,6 +12,7 @@ page 5407681 "BET FN Scan Check List"
     UsageCategory = Lists;
     ApplicationArea = All;
     SourceTableView = sorting("Creation Date", "Source No.") order(ascending);
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ page 5138704 "BET FN Copy Values"
     PageType = Card;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -3,6 +3,7 @@ page 5079418 "BET FN DragDrop Area"
     PageType = Card;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

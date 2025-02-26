@@ -11,6 +11,7 @@ page 5232681 "BET FN Package Scan Archives"
     UsageCategory = History;
     Editable = false;
     CardPageId = "BET FN Package Scan Archive";
+    Extensible = true;
 
     layout
     {

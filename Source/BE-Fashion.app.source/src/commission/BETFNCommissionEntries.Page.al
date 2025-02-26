@@ -14,6 +14,7 @@ page 5232634 "BET FN Commission Entries"
     MultipleNewLines = false;
     PageType = List;
     SourceTable = "BET FN Commission Entry";
+    Extensible = true;
 
     layout
     {

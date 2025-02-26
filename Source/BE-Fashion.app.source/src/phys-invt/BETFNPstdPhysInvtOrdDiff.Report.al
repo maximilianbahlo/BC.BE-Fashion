@@ -10,6 +10,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
     ApplicationArea = Warehouse;
     Caption = 'Posted Phys. Invt. Order Diff.';
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     dataset
     {

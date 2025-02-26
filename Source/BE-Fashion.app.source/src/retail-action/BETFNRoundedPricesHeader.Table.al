@@ -10,6 +10,7 @@ table 5079235 "BET FN Rounded Prices Header"
     LookupPageId = "BET FN Rounded Prices List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

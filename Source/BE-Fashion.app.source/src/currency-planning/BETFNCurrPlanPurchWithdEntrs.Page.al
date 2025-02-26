@@ -13,6 +13,7 @@ page 5407622 "BET FN CurrPlanPurchWithdEntrs"
     SourceTable = "BET FN CurrPlanPurchWithdr Ent";
     ApplicationArea = All;
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

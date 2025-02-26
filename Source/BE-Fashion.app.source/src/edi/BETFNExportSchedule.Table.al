@@ -9,6 +9,7 @@ table 5407708 "BET FN Export Schedule"
     LookupPageId = "BET FN Export Schedule List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

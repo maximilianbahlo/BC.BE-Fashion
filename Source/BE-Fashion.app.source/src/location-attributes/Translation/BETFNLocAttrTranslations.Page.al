@@ -6,6 +6,7 @@ page 5079399 "BET FN Loc Attr Translations"
     SourceTable = "BET FN Loc Attr Translation";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

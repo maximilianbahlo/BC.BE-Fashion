@@ -10,6 +10,7 @@ table 5079422 "BET FN Email Document Entry"
     LookupPageId = "BET FN Email Document Entries";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

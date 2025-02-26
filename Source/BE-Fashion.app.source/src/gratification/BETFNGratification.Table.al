@@ -11,6 +11,7 @@ table 5079246 "BET FN Gratification"
     LookupPageId = "BET FN Gratification";
     DrillDownPageId = "BET FN Gratification";
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -3,6 +3,7 @@ table 5079271 "BET FN Loc Attr Value Select"
     Caption = 'Location Attribute Value Selection';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

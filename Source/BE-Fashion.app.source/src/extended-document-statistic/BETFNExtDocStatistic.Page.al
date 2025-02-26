@@ -15,6 +15,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
     SourceTableTemporary = true;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

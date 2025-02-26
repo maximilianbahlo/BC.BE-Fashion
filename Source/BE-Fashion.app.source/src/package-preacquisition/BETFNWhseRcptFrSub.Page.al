@@ -6,6 +6,7 @@ page 5581080 "BET FN Whse. Rcpt. Fr. Sub"
     InsertAllowed = false;
     ModifyAllowed = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

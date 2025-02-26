@@ -13,6 +13,7 @@ page 5079438 "BET FN Identification Card"
     SourceTable = "BET FN Identification Card";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

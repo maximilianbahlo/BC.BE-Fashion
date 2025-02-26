@@ -10,6 +10,7 @@ page 5407615 "BET FN OLAP Setup List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN OLAP Setup";
+    Extensible = true;
 
     layout
     {

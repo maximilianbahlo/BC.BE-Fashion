@@ -14,6 +14,7 @@ page 5079314 "BET FN Availability Info"
     SourceTable = "BET FN Availability Matrix Ln";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

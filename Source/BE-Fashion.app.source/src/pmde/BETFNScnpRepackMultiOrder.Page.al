@@ -7,6 +7,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     Caption = 'Scan Page Repack Multi Order';
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ table 5138672 "BET FN Colour Position Matrix"
     LookupPageId = "BET FN Colour Position Matrix";
     DrillDownPageId = "BET FN Colour Position Matrix";
     Access = Public;
+    Extensible = true;
 
     fields
     {

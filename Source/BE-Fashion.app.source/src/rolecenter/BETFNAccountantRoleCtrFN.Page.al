@@ -7,6 +7,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
     Caption = 'Accountant Role Center';
     PageType = RoleCenter;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

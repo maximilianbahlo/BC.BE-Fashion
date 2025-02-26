@@ -10,6 +10,7 @@ page 5079214 "BET FN Vendor Colours"
     Caption = 'Vendor Colours';
     PageType = List;
     SourceTable = "BET FN Vendor Colour";
+    Extensible = true;
 
     layout
     {

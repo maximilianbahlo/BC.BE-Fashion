@@ -10,6 +10,7 @@ page 5079266 "BET FN Shop Classification"
     SourceTable = "BET FN Shop Classification";
     UsageCategory = Lists;
     SourceTableView = sorting(Sequence);
+    Extensible = true;
 
     layout
     {

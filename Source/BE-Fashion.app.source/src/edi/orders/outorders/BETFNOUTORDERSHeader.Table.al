@@ -10,6 +10,7 @@ table 5079458 "BET FN OUT ORDERS Header"
     LookupPageId = "BET FN OUT ORDERS List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

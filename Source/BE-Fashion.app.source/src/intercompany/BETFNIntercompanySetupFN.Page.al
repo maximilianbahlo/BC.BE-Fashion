@@ -12,6 +12,7 @@ page 5232645 "BET FN Intercompany Setup FN"
     PageType = Card;
     SourceTable = "BET FN Intercompany Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

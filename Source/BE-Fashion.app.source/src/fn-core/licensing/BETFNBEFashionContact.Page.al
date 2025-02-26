@@ -6,6 +6,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 {
     Caption = 'BE-terna Fashion Contact Information';
     PageType = NavigatePage;
+    Extensible = true;
 
     layout
     {

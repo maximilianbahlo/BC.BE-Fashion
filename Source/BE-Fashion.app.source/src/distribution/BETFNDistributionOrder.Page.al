@@ -12,6 +12,7 @@ page 5079293 "BET FN Distribution Order"
     SourceTable = "BET FN Distribution Hdr Sale";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

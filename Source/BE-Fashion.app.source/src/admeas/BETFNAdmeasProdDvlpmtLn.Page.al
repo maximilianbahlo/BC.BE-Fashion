@@ -11,6 +11,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
     PopulateAllFields = true;
     SourceTable = "BET FN Admeas Prod Dvlpmt Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

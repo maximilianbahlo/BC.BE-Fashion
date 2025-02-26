@@ -12,6 +12,7 @@ table 5079399 "BET FN NOS Correction Factor"
     LookupPageId = "BET FN NOS Correction Factor";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

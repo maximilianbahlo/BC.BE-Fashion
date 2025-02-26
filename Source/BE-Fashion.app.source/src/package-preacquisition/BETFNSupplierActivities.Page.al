@@ -5,6 +5,7 @@ page 5581076 "BET FN Supplier Activities"
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "BET FN Supplier Portal Cue";
+    Extensible = true;
 
     layout
     {

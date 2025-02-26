@@ -12,6 +12,7 @@ page 5079220 "BET FN EAN Card"
     SourceTable = "BET FN EAN";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -15,6 +15,7 @@ page 5079472 "BET FN IN INVRPT"
     SourceTable = "BET FN IN INVRPT Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

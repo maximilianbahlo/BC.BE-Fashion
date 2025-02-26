@@ -11,6 +11,7 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
     SourceTableTemporary = true;
     UsageCategory = None;
     Editable = false;
+    Extensible = true;
 
     layout
     {

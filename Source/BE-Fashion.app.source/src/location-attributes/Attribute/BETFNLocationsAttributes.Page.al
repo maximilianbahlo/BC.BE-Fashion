@@ -8,6 +8,7 @@ page 5138668 "BET FN Locations Attributes"
     CardPageId = "BET FN Location Attribute";
     UsageCategory = Lists;
     Editable = false;
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ page 5232697 "BET FN Mobile Assigned Colors"
     InsertAllowed = false;
     DeleteAllowed = false;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

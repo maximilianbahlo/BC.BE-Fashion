@@ -11,6 +11,7 @@ page 5407580 "BET FN Status Colours Pic Part"
     PageType = CardPart;
     SourceTable = "BET FN Status Colours";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

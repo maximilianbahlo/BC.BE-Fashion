@@ -9,6 +9,7 @@ report 5079351 "BET FN Calculate Stock Depr"
     UsageCategory = None;
     Caption = 'Calculate Stockt. Depreciation';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

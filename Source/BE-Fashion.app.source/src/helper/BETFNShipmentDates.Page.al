@@ -9,6 +9,7 @@ page 5232536 "BET FN Shipment Dates"
     PageType = List;
     SourceTable = "BET FN Shipment Date";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

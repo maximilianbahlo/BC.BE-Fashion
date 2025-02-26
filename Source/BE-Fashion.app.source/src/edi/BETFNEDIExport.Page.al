@@ -13,6 +13,7 @@ page 5407770 "BET FN EDI Export"
     SourceTable = "BET FN EDI Export Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

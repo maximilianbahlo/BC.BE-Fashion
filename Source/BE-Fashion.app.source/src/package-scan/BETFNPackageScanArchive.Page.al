@@ -10,6 +10,7 @@ page 5232669 "BET FN Package Scan Archive"
     Editable = false;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

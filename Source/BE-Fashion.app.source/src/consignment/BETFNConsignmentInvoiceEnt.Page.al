@@ -10,6 +10,7 @@ page 5079390 "BET FN Consignment Invoice Ent"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Consignment Invoice Ent";
+    Extensible = true;
 
     layout
     {

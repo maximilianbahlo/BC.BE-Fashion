@@ -11,6 +11,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
     RDLCLayout = 'layout/PhysInventoryDiffList.rdlc';
 
     Caption = 'Phys. Inventory Diff. List';
+    Extensible = true;
 
     dataset
     {

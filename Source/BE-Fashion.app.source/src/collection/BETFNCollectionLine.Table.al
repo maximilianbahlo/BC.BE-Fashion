@@ -10,6 +10,7 @@ table 5138709 "BET FN Collection Line"
     LookupPageId = "BET FN Collection Line";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

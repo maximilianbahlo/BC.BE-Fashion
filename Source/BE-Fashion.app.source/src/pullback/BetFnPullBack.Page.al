@@ -8,6 +8,7 @@ page 5594100 "BET FN Pull Back"
     SourceTable = "BET FN Pull Back Header";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

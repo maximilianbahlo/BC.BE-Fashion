@@ -12,6 +12,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
     SourceTable = "BET FN Restacking Scan Request";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5138676 "BET FN Calculation Templates"
     PageType = List;
     SourceTable = "BET FN Calculation Tmplt Hdr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

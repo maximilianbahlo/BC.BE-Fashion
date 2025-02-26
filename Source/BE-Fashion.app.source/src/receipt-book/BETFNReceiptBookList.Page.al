@@ -12,6 +12,7 @@ page 5079394 "BET FN Receipt Book List"
     PageType = List;
     SourceTable = "BET FN Receipt Book";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
     Editable = false;
     PageType = Worksheet;
     SourceTable = "BET FN Package Line";
+    Extensible = true;
 
     layout
     {

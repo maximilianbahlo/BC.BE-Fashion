@@ -10,6 +10,7 @@ table 5079415 "BET FN Package Header"
     LookupPageId = "BET FN Package List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

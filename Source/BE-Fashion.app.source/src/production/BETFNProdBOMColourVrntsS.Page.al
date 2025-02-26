@@ -11,6 +11,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
     RefreshOnActivate = true;
     SourceTable = "BET FN Colours Assigned";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

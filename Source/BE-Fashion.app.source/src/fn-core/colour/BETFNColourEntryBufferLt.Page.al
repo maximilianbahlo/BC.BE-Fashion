@@ -16,6 +16,7 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
     ShowFilter = false;
     SourceTable = "BET FN Colour Entry Buffer";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

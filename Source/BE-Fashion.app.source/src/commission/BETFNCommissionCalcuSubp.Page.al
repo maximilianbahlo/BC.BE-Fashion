@@ -13,6 +13,7 @@ page 5079329 "BET FN Commission Calcu Subp"
     SourceTable = "BET FN Commission Calcu Ln";
     SourceTableView = sorting("Source Document Type", "Source Document No.", "Source Document Line No.");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -6,6 +6,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
 {
     PageType = RoleCenter;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

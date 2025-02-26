@@ -5,6 +5,7 @@ table 5079273 "BET FN Loc Attr Translation"
     LookupPageId = "BET FN Loc Attr Translations";
     DrillDownPageId = "BET FN Loc Attr Translations";
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     Caption = 'Admeasurement Scale Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

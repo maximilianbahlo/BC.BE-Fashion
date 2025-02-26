@@ -11,6 +11,7 @@ report 5407612 "BET FN Brief InFormation Dyn"
     RDLCLayout = 'layout/BriefInfoDynamic.rdlc';
 
     Caption = 'Dynamic Brief Info';
+    Extensible = true;
 
     dataset
     {

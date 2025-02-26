@@ -12,6 +12,7 @@ page 5407567 "BET FN Contact Statistic View"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

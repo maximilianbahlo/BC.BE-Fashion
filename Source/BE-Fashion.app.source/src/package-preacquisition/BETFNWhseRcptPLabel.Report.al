@@ -5,6 +5,7 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
     ApplicationArea = All;
     DefaultLayout = RDLC;
     RDLCLayout = './layout/BETFNWhseRcptPackageLabel.rdlc';
+    Extensible = true;
 
     dataset
     {

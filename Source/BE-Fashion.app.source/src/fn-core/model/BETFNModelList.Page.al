@@ -13,6 +13,7 @@ page 5138689 "BET FN Model List"
     SourceTableView = where("BET FN Ingredient" = const(false),
                             "BET FN Item Type" = const(Production));
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

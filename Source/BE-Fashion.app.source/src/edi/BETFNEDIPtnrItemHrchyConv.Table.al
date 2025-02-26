@@ -10,6 +10,7 @@ table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
     LookupPageId = "BET FN EDI Ptnr ItemHrchy Conv";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

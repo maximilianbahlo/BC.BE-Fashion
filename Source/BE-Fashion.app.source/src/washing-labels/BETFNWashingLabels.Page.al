@@ -13,6 +13,7 @@ page 5079344 "BET FN Washing Labels"
     PageType = List;
     SourceTable = "BET FN Washing Labels";
     SourceTableView = sorting(Sequence);
+    Extensible = true;
 #pragma warning disable AL0432
     layout
     {

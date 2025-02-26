@@ -13,6 +13,7 @@ page 5079473 "BET FN IN INVRPT Subpage"
     PageType = ListPart;
     SourceTable = "BET FN IN INVRPT Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

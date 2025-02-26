@@ -9,6 +9,7 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
     Caption = 'Text Management Tables';
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Tab";
+    Extensible = true;
 
     layout
     {

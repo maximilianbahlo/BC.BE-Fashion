@@ -9,6 +9,7 @@ page 5138727 "BET FN Target Group"
     PageType = List;
     SourceTable = "BET FN Target Group";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

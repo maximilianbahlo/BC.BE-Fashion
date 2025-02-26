@@ -9,6 +9,7 @@ report 5407617 "BET FN Order Analysis"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/OrderAnalysis.rdlc';
     Caption = 'Orders by Vendors';
+    Extensible = true;
 
     dataset
     {

@@ -11,6 +11,7 @@ page 5407657 "BET FN Logistic Corrections"
     PageType = List;
     SourceTable = "BET FN Logistic Correction Hdr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -14,6 +14,7 @@ page 5079498 "BET FN OUT DESADV List"
     PageType = List;
     SourceTable = "BET FN OUT DESADV Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

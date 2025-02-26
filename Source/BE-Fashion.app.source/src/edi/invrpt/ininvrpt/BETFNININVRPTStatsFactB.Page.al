@@ -9,6 +9,7 @@ page 5407791 "BET FN IN INVRPT Stats FactB"
     PageType = CardPart;
     SourceTable = "BET FN IN INVRPT Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

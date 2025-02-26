@@ -11,6 +11,7 @@ page 5407696 "BET FN Picking Carriages"
     SourceTable = "BET FN Picking Carriage Header";
     UsageCategory = Lists;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

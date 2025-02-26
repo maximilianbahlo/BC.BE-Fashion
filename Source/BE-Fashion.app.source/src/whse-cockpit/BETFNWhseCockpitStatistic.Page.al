@@ -4,6 +4,7 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
     Editable = false;
     PageType = CardPart;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

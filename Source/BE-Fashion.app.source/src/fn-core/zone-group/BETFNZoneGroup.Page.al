@@ -9,6 +9,7 @@ page 5232656 "BET FN Zone Group"
     Caption = 'Zone Group';
     PageType = List;
     SourceTable = "BET FN Zone Group";
+    Extensible = true;
 
     layout
     {

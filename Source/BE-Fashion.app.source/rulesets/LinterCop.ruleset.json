@@ -54,8 +54,8 @@
         },
         {
             "id": "LC0011",
-            "action": "Warning",
-            "justification": "Every object needs to specify a value for the Access property. Either true or false. Optionally this can also be activated for table fields with the setting enableRule0011ForTableFields."
+            "action": "None",
+            "justification": "[modified] Every object needs to specify a value for the Access property. Either true or false. Optionally this can also be activated for table fields with the setting enableRule0011ForTableFields."
         },
         {
             "id": "LC0012",
@@ -169,7 +169,7 @@
         },
         {
             "id": "LC0034",
-            "action": "None",
+            "action": "Warning",
             "justification": "[modified] The property Extensible should be explicitly set for public objects."
         },
         {

@@ -7,6 +7,7 @@ report 5079207 "BET FN Package Archive List"
 
     Caption = 'Package Archive List';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

@@ -8,6 +8,7 @@ table 5079463 "BET FN OUT SLSRPT Line"
     LookupPageId = "BET FN OUT SLSRPT Subpage";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -11,6 +11,7 @@ page 5407607 "BET FN Currency Plan Documents"
     SourceTable = "BET FN Currency Plan Header";
     ApplicationArea = All;
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

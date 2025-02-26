@@ -9,6 +9,7 @@ table 5138648 "BET FN Planning Type"
     LookupPageId = "BET FN Planning Type";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

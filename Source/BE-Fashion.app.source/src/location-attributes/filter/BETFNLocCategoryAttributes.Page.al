@@ -9,6 +9,7 @@ page 5079407 "BET FN Loc Category Attributes"
     SourceTableView = sorting("Inheritance Level", "Attribute Name")
                       order(ascending);
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

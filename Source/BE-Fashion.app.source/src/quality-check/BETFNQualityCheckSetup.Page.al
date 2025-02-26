@@ -9,6 +9,7 @@ page 5232673 "BET FN Quality Check Setup"
     PageType = Card;
     SourceTable = "BET FN Quality Check Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

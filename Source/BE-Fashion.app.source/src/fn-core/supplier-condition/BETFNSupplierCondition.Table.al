@@ -11,6 +11,7 @@ table 5079255 "BET FN Supplier Condition"
     LookupPageId = "BET FN Supplier Conditions";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -10,6 +10,7 @@ page 5138728 "BET FN Collection Line Gr Subp"
     PopulateAllFields = true;
     SourceTable = "BET FN Collection Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

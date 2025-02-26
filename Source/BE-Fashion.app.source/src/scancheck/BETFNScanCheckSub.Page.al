@@ -8,6 +8,7 @@ page 5407683 "BET FN Scan Check Sub"
     PageType = ListPart;
     SourceTable = "BET FN Scan Check Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

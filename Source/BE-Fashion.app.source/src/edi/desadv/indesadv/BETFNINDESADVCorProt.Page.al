@@ -13,6 +13,7 @@ page 5079430 "BET FN IN DESADV Cor Prot"
     PageType = List;
     SourceTable = "BET FN IN DESADV Cor Prot";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

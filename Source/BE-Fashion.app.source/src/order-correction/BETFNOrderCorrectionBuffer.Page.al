@@ -11,6 +11,7 @@ page 5079233 "BET FN Order Correction Buffer"
     PageType = List;
     SourceTable = "BET FN Order Correction Buffer";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ report 5407613 "BET FN Short Term Profit"
     RDLCLayout = 'layout/ShortTermProfit.rdlc';
 
     Caption = 'Short Term Profit';
+    Extensible = true;
 
     dataset
     {

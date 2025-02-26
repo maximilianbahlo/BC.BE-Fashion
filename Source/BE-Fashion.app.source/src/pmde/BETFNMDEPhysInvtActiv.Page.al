@@ -9,6 +9,7 @@ page 5407707 "BET FN MDE Phys Invt Activ"
     Editable = false;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

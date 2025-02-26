@@ -10,6 +10,7 @@ table 5079218 "BET FN Statistic Colour"
     LookupPageId = "BET FN Statistic Colours";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

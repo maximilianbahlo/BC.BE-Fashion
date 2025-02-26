@@ -9,6 +9,7 @@ page 5407788 "BET FN EDI Charge Signs"
     Caption = 'EDI Charge Signs';
     PageType = List;
     SourceTable = "BET FN EDI Charge Sign";
+    Extensible = true;
 
     layout
     {

@@ -14,6 +14,7 @@ page 5407626 "BET FN Customer Struct List"
     SourceTable = "BET FN Customer Structure Buf";
     UsageCategory = Documents;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

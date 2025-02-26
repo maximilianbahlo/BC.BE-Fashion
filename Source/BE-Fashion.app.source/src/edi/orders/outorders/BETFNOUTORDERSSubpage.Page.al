@@ -12,6 +12,7 @@ page 5079462 "BET FN OUT ORDERS Subpage"
     PageType = ListPart;
     SourceTable = "BET FN OUT ORDERS Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

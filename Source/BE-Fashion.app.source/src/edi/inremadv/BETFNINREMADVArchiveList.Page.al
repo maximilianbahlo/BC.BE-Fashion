@@ -15,6 +15,7 @@ page 5232598 "BET FN IN REMADV Archive List"
     PageType = List;
     SourceTable = "BET FN IN REMADV Header Arch";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

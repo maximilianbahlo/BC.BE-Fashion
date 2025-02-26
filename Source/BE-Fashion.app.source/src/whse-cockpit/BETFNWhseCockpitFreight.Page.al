@@ -5,6 +5,7 @@ page 5594078 "BET FN Whse. Cockpit Freight"
     PageType = ListPart;
     SourceTable = "BET FN Freight Document Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -14,6 +14,7 @@ page 5407738 "BET FN Regd WhseMvmt Rqst Subp"
     SourceTable = "BET FN Regd Whse Activ Rqst";
     SourceTableView = sorting("Activity Type", "No.", "Line No.");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

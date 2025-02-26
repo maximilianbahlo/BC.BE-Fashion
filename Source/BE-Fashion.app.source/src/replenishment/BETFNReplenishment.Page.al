@@ -11,6 +11,7 @@ page 5079363 "BET FN Replenishment"
     SourceTable = "BET FN Replenishment Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

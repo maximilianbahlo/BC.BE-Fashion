@@ -9,6 +9,7 @@ table 5079368 "BET FN Fashion Default Dim"
     LookupPageId = "BET FN Fashion Default Dims";
     DrillDownPageId = "BET FN Fashion Default Dims";
     Access = Public;
+    Extensible = true;
 
     fields
     {

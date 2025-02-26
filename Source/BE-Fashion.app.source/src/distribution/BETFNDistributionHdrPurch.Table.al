@@ -10,6 +10,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
     LookupPageId = "BET FN Item Distribution List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

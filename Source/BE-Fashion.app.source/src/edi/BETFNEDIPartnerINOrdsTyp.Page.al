@@ -11,6 +11,7 @@ page 5407783 "BET FN EDI Partner IN Ords Typ"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN EDI Partner IN Ord Typ";
+    Extensible = true;
 
     layout
     {

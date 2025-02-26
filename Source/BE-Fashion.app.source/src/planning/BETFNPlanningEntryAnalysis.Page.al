@@ -13,6 +13,7 @@ page 5138666 "BET FN Planning Entry Analysis"
     SourceTable = "BET FN Planning Ent Info Temp";
     SourceTableTemporary = true;
     SourceTableView = sorting(Level1, Level2, Level3, Level4);
+    Extensible = true;
 
     layout
     {

@@ -15,6 +15,7 @@ page 5079480 "BET FN IN ORDRSP List"
     PageType = List;
     SourceTable = "BET FN IN ORDRSP Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

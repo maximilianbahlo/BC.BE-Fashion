@@ -10,6 +10,7 @@ page 5079300 "BET FN Warehouse Activ Rqsts"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Warehouse Activity Rqst";
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079277 "BET FN Branch Ranking"
     PageType = List;
     SourceTable = "BET FN Branch Ranking";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

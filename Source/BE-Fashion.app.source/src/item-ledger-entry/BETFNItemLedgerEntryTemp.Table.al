@@ -3,6 +3,7 @@ table 5079344 "BET FN Item Ledger Entry Temp"
     DataClassification = CustomerContent;
     TableType = Temporary;
     Access = Public;
+    Extensible = true;
 
     fields
     {

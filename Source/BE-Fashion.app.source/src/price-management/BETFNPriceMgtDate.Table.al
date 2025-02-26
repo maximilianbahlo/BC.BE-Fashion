@@ -10,6 +10,7 @@ table 5079264 "BET FN Price Mgt Date"
     LookupPageId = "BET FN Price Mgt Dates";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

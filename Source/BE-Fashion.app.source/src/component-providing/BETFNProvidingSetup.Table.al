@@ -8,6 +8,7 @@ table 5407830 "BET FN Providing Setup"
     Caption = 'Providing Setup';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

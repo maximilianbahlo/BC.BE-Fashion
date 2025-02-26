@@ -14,6 +14,7 @@ page 5138691 "BET FN Admeasurement Scale"
     PopulateAllFields = true;
     RefreshOnActivate = true;
     SourceTable = "BET FN Admeasurement Scale";
+    Extensible = true;
 
     layout
     {

@@ -12,6 +12,7 @@ page 5138722 "BET FN Calculation Template"
     SourceTable = "BET FN Calculation Tmplt Hdr";
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

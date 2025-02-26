@@ -11,6 +11,7 @@ page 5232643 "BET FN Replenishment Locations"
     Caption = 'Replenishment Locations';
     PageType = List;
     SourceTable = "BET FN Replenishment Locations";
+    Extensible = true;
 
     layout
     {

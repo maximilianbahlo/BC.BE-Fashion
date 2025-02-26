@@ -9,6 +9,7 @@ page 5232683 "BET FN Package Scan Sub"
     PageType = ListPart;
     SourceTable = "BET FN Package Scan Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

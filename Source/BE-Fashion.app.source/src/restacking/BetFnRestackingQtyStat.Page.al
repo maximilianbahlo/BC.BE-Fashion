@@ -13,6 +13,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
     SourceTableTemporary = true;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

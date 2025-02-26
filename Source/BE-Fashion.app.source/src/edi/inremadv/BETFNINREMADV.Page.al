@@ -15,6 +15,7 @@ page 5232586 "BET FN IN REMADV"
     SourceTable = "BET FN IN REMADV Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

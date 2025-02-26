@@ -9,6 +9,7 @@ page 5079262 "BET FN Order Correction Subp"
     PageType = ListPart;
     SourceTable = "BET FN Order Correction Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

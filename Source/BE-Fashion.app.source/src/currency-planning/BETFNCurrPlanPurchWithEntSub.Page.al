@@ -12,6 +12,7 @@ page 5407623 "BET FN CurrPlanPurchWithEntSub"
     PageType = ListPart;
     SourceTable = "BET FN CurrPlanPurchWithdr Ent";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

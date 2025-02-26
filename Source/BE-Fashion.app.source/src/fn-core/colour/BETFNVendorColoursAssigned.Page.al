@@ -10,6 +10,7 @@ page 5407656 "BET FN Vendor Colours Assigned"
     Caption = 'Assigned Vendor Colours';
     PageType = List;
     SourceTable = "BET FN Vendor Colours Assigned";
+    Extensible = true;
 
     layout
     {

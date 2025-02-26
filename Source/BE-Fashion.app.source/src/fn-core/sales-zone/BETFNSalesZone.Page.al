@@ -9,6 +9,7 @@ page 5079388 "BET FN Sales Zone"
     PageType = List;
     SourceTable = "BET FN Sales Zone";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

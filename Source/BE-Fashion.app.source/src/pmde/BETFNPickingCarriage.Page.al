@@ -8,6 +8,7 @@ page 5407697 "BET FN Picking Carriage"
     PageType = Document;
     SourceTable = "BET FN Picking Carriage Header";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

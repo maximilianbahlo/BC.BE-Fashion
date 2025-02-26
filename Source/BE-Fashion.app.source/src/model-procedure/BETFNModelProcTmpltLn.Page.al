@@ -11,6 +11,7 @@ page 5138684 "BET FN Model Proc Tmplt Ln"
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN Model Proc Tmplt Ln";
+    Extensible = true;
 
     layout
     {

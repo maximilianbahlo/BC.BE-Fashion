@@ -11,6 +11,7 @@ page 5079204 "BET FN Size List"
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN Sizes Total";
+    Extensible = true;
 
     layout
     {

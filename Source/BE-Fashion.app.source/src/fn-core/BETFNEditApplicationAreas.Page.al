@@ -8,6 +8,7 @@ page 5232565 "BET FN Edit Application Areas"
     SourceTable = "Application Area Setup";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -13,6 +13,7 @@ table 5407529 "BET FN Customer Structure Buf"
 
     Caption = 'Customer Structure Buffer';
     DataClassification = CustomerContent;
+    Extensible = true;
 
     fields
     {

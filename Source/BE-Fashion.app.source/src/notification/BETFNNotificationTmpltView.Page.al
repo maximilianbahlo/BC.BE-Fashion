@@ -13,6 +13,7 @@ page 5407544 "BET FN Notification Tmplt View"
     PageType = List;
     SourceTable = "BET FN Notification Tmplt Hdr";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

@@ -15,6 +15,7 @@ page 5407555 "BET FN Item Search Mobile"
     SourceTable = "BET FN Item Search";
     UsageCategory = None;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

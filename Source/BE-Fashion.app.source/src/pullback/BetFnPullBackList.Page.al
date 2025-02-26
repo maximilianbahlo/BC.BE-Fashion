@@ -10,6 +10,7 @@ page 5594101 "BET FN Pull Back List"
     SourceTable = "BET FN Pull Back Header";
     UsageCategory = Lists;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

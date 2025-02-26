@@ -11,6 +11,7 @@ page 5079252 "BET FN Price Mgt"
     SourceTableView = sorting("No.");
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

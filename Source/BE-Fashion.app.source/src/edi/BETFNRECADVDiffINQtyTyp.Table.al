@@ -10,6 +10,7 @@ table 5232665 "BET FN RECADV Diff IN Qty Typ"
     LookupPageId = "BET FN RECADV Diff IN Qty Typ";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

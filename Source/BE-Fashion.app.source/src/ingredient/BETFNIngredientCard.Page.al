@@ -12,6 +12,7 @@ page 5138672 "BET FN Ingredient Card"
     RefreshOnActivate = true;
     SourceTable = Item;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

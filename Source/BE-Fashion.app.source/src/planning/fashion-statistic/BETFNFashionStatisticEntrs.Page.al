@@ -15,6 +15,7 @@ page 5138632 "BET FN Fashion Statistic Entrs"
     PageType = List;
     SourceTable = "BET FN Fashion Statistic Entry";
     SourceTableView = sorting("Entry No.");
+    Extensible = true;
 
     layout
     {

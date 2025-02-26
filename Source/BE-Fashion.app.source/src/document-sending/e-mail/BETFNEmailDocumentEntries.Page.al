@@ -12,6 +12,7 @@ page 5232566 "BET FN Email Document Entries"
     InsertAllowed = false;
     ModifyAllowed = false;
     DeleteAllowed = false;
+    Extensible = true;
 
     layout
     {

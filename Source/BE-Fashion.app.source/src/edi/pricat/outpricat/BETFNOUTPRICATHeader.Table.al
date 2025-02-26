@@ -10,6 +10,7 @@ table 5079454 "BET FN OUT PRICAT Header"
     LookupPageId = "BET FN OUT PRICAT List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

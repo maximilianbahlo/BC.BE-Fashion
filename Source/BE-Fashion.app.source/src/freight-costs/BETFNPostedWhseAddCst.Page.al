@@ -13,6 +13,7 @@ page 5407699 "BET FN Posted Whse Add Cst"
     ModifyAllowed = false;
     SourceTable = "BET FN Posted Whse Add Cst";
     PageType = List;
+    Extensible = true;
 
     layout
     {

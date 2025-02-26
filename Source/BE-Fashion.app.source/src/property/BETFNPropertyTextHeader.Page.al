@@ -10,6 +10,7 @@ page 5138706 "BET FN Property Text Header"
     PopulateAllFields = true;
     SourceTable = "BET FN Property Text Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

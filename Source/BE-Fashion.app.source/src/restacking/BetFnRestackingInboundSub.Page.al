@@ -8,6 +8,7 @@ page 5594123 "BET FN Restacking Inbound Sub"
     PageType = ListPart;
     SourceTable = "BET FN Restacking Inbound";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

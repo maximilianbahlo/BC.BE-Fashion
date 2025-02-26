@@ -11,6 +11,7 @@ page 5407507 "BET FN Scanpage"
     PageType = Card;
     SourceTable = "Company Information";
     UsageCategory = Tasks;
+    Extensible = true;
 
     layout
     {

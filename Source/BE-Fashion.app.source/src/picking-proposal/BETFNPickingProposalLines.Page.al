@@ -11,6 +11,7 @@ page 5232714 "BET FN Picking Proposal Lines"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Picking Proposal Line";
+    Extensible = true;
 
     layout
     {

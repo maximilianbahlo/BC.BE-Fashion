@@ -17,6 +17,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     SourceTableView = where("BET FN Active" = const(true));
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

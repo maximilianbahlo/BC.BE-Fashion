@@ -10,6 +10,7 @@ page 5407711 "BET FN MDE Bin Content PI"
     SourceTable = "Bin Content";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

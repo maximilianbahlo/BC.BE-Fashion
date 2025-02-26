@@ -7,6 +7,7 @@ table 5079382 "BET FN Currency Plan Purchase"
     Caption = 'Currency Purchase';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
     Permissions =
         tabledata "BET FN CurrPlanPurchWithdr Ent" = R,
         tabledata Currency = R,

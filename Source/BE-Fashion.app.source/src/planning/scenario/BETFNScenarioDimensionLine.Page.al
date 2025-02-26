@@ -12,6 +12,7 @@ page 5138656 "BET FN Scenario Dimension Line"
     PageType = List;
     SourceTable = "BET FN Scenario Dimension Line";
     SourceTableView = sorting("Sorting No.");
+    Extensible = true;
 
     layout
     {

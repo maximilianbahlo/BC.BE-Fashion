@@ -15,6 +15,7 @@ page 5232687 "BET FN Item View Matrix"
     SourceTable = "BET FN In Season Ctrlg Mtx";
     SourceTableTemporary = true;
     UsageCategory = ReportsAndAnalysis;
+    Extensible = true;
 
     layout
     {

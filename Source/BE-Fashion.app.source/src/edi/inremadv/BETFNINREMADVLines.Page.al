@@ -14,6 +14,7 @@ page 5232595 "BET FN IN REMADV Lines"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN IN REMADV Line";
+    Extensible = true;
 
     layout
     {

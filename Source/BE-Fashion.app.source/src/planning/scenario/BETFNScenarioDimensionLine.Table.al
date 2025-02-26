@@ -9,6 +9,7 @@ table 5138658 "BET FN Scenario Dimension Line"
     LookupPageId = "BET FN Scenario Dimension Line";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

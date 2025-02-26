@@ -9,6 +9,7 @@ table 5407593 "BET FN Quality Check Type"
     LookupPageId = "BET FN Quality Check Types";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -8,6 +8,7 @@ report 5079335 "BET FN Create Consignment Inv"
     UsageCategory = None;
     Caption = 'Create Consignment Invoice';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

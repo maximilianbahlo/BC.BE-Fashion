@@ -10,6 +10,7 @@ table 5079229 "BET FN Programs Assigned"
     LookupPageId = "BET FN Programs Assigned";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5138687 "BET FN Property Template Line"
     LookupPageId = "BET FN Property Template Line";
     DrillDownPageId = "BET FN Property Template Line";
     Access = Public;
+    Extensible = true;
 
     fields
     {

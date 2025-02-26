@@ -10,6 +10,7 @@ page 5079222 "BET FN Vendor Oversizes"
     DataCaptionFields = "Vendor No.", "Size Run";
     PageType = List;
     SourceTable = "BET FN Vendor Oversizes";
+    Extensible = true;
 
     layout
     {

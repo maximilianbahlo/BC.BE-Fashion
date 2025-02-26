@@ -12,6 +12,7 @@ page 5079249 "BET FN Gratification Dtl Lns"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Gratification Dtl Lns";
+    Extensible = true;
 
     layout
     {

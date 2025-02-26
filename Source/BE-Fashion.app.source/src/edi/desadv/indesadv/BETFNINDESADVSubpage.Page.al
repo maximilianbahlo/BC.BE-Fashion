@@ -11,6 +11,7 @@ page 5079494 "BET FN IN DESADV Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN IN DESADV Line";
+    Extensible = true;
 
     layout
     {

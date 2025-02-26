@@ -3,6 +3,7 @@ table 5581075 "BET FN Whse. Rcpt. Freight L."
     Caption = 'Warehouse Receipt Freight Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

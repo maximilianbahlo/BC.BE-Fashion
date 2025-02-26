@@ -14,6 +14,7 @@ page 5407661 "BET FN Posted Logistic Cor"
     SourceTable = "BET FN Posted Logistic Cor Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

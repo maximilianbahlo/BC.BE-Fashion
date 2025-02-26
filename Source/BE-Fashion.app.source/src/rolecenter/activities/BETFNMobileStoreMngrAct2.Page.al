@@ -9,6 +9,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
     RefreshOnActivate = true;
     SourceTable = "BET FN Store Mgt Cue";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

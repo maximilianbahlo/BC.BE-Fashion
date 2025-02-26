@@ -9,6 +9,7 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
     LookupPageId = "BET FN Cust Blk Chglog Entrs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

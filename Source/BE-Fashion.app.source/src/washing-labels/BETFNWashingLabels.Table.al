@@ -11,6 +11,7 @@ table 5138713 "BET FN Washing Labels"
     LookupPageId = "BET FN Washing Labels";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

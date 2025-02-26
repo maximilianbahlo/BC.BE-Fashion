@@ -12,6 +12,7 @@ page 5079255 "BET FN Supplier Conditions"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Supplier Condition";
+    Extensible = true;
 
     layout
     {

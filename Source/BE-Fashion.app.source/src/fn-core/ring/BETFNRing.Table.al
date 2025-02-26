@@ -9,6 +9,7 @@ table 5079238 "BET FN Ring"
     LookupPageId = "BET FN Ring List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

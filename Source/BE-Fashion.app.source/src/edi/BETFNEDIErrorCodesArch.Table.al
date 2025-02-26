@@ -11,6 +11,7 @@ table 5407706 "BET FN EDI Error Codes  Arch"
     LookupPageId = "BET FN EDI Error Codes  Arch";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

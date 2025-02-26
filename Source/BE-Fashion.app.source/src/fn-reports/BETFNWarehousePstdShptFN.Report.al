@@ -11,6 +11,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     RDLCLayout = 'layout/WhsePostedShipmentFN.rdlc';
 
     Caption = 'Warehouse Posted Shipment';
+    Extensible = true;
 
     dataset
     {

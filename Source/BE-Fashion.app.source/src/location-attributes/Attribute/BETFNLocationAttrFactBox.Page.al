@@ -9,6 +9,7 @@ page 5079339 "BET FN Location Attr Factbox"
     SourceTable = "BET FN Loc Attr Value";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

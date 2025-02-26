@@ -11,6 +11,7 @@ table 5407676 "BET FN Multipicking Colour"
     LookupPageId = "BET FN Multipicking Colours";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

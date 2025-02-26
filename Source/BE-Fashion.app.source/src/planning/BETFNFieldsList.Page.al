@@ -13,6 +13,7 @@ page 5138667 "BET FN Fields List"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "Field";
+    Extensible = true;
 
     layout
     {

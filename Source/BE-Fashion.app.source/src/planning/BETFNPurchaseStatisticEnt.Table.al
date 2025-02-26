@@ -10,6 +10,7 @@ table 5138633 "BET FN Purchase Statistic Ent"
     LookupPageId = "BET FN Purchase Stats Entrs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

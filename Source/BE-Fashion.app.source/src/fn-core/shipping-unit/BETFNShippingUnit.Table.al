@@ -9,6 +9,7 @@ table 5407698 "BET FN Shipping Unit"
     LookupPageId = "BET FN Shipping Units";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5079213 "BET FN Size Run Group"
     LookupPageId = "BET FN Size Run Groups";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

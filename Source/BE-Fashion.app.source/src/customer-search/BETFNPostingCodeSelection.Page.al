@@ -11,6 +11,7 @@ page 5079301 "BET FN Posting Code Selection"
     PopulateAllFields = true;
     SourceTable = "Post Code";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

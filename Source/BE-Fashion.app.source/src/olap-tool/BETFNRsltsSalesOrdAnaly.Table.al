@@ -8,6 +8,7 @@ table 5407646 "BET FN Rslts Sales Ord Analy"
     Caption = 'Results Sales Order Analysis';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

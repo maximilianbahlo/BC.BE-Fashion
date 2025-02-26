@@ -11,6 +11,7 @@ table 5079293 "BET FN Distribution Entry"
     LookupPageId = "BET FN Distribution Entry List";
     DrillDownPageId = "BET FN Distribution Entry List";
     Access = Public;
+    Extensible = true;
 
     fields
     {

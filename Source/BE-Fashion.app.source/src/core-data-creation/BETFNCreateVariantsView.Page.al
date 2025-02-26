@@ -13,6 +13,7 @@ page 5079369 "BET FN Create Variants View"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Create Variants";
+    Extensible = true;
 
     layout
     {

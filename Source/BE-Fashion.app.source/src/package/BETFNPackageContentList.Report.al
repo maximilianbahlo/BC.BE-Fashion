@@ -13,6 +13,7 @@ report 5079414 "BET FN Package Content List"
 
     Caption = 'Package Content list';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

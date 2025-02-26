@@ -10,6 +10,7 @@ table 5232719 "BET FN Pickg Prpsl Presel Dtl"
     LookupPageId = "BET FN Pickg Prpsl Presel Dtl";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

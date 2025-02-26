@@ -8,6 +8,7 @@ table 5079400 "BET FN Print Container Setup"
 
     Caption = 'Print Container Setup';
     DataClassification = CustomerContent;
+    Extensible = true;
 
     fields
     {

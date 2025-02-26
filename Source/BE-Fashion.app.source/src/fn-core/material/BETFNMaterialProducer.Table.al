@@ -9,6 +9,7 @@ table 5138705 "BET FN Material Producer"
     LookupPageId = "BET FN Material Producer";
     DrillDownPageId = "BET FN Material Producer";
     Access = Public;
+    Extensible = true;
 
     fields
     {

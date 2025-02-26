@@ -12,6 +12,7 @@ page 5138700 "BET FN Admeasurement Scale Lt"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Admeasurement Scale";
+    Extensible = true;
 
     layout
     {

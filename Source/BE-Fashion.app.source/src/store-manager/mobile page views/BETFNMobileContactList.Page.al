@@ -11,6 +11,7 @@ page 5407563 "BET FN Mobile Contact List"
     SourceTable = Contact;
     SourceTableView = sorting("No.");
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

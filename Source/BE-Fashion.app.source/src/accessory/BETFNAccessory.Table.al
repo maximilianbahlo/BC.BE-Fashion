@@ -9,6 +9,7 @@ table 5138701 "BET FN Accessory"
     LookupPageId = "BET FN Accessory";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

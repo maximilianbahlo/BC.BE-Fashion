@@ -8,6 +8,7 @@ table 5079334 "BET FN Price Notif. Buffer"
     DataClassification = CustomerContent;
     TableType = Temporary;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -8,6 +8,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
     PageType = CardPart;
     SourceTable = "BET FN BI Test Tool Results";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5232712 "BET FN Order Proposal Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Order Proposal Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

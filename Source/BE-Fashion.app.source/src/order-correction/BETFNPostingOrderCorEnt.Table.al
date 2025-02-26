@@ -9,6 +9,7 @@ table 5079263 "BET FN Posting Order Cor Ent"
     LookupPageId = "BET FN Order Correction Entrs";
     DrillDownPageId = "BET FN Order Correction Entrs";
     Access = Public;
+    Extensible = true;
 
     fields
     {

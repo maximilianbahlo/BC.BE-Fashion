@@ -8,6 +8,7 @@ page 5407720 "BET FN MDE SKU Information"
     Editable = false;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

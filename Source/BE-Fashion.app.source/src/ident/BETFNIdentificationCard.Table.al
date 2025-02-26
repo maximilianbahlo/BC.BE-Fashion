@@ -12,6 +12,7 @@ table 5079201 "BET FN Identification Card"
     LookupPageId = "BET FN Identification Nos Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

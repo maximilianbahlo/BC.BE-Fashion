@@ -10,6 +10,7 @@ table 5407827 "BET FN Document Footer Setup"
     LookupPageId = "BET FN Document Foo Setup Lt";
     DrillDownPageId = "BET FN Document Foo Setup Lt";
     Access = Public;
+    Extensible = true;
 
     fields
     {

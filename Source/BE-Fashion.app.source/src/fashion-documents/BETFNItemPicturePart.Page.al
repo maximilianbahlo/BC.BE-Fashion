@@ -14,6 +14,7 @@ page 5232583 "BET FN Item Picture Part"
     PageType = CardPart;
     SourceTable = Item;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

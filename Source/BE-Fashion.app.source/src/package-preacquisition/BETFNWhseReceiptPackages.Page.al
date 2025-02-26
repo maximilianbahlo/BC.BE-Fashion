@@ -7,6 +7,7 @@ page 5581083 "BET FN Whse. Receipt Packages"
     UsageCategory = Lists;
     Editable = false;
     CardPageId = "BET FN Whse. Receipt Package";
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5407545 "BET FN Notif Temp Rcpt Assgd"
     PageType = ListPart;
     SourceTable = "BET FN Notif Temp Rcpt Assgd";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

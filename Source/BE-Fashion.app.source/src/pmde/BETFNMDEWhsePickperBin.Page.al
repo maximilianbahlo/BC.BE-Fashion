@@ -10,6 +10,7 @@ page 5407691 "BET FN MDE Whse Pick per Bin"
     SourceTableView = sorting("Activity Type", "No.", "Sorting Sequence No.");
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

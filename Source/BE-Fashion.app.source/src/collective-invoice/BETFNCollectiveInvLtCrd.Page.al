@@ -11,6 +11,7 @@ page 5407840 "BET FN Collective Inv Lt Crd"
     SourceTable = "BET FN Collective Inv Lt Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

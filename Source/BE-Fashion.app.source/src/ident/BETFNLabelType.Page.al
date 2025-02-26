@@ -10,6 +10,7 @@ page 5079245 "BET FN Label Type"
     PageType = List;
     SourceTable = "BET FN Label Type";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

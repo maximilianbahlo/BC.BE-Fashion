@@ -10,6 +10,7 @@ page 5232692 "BET FN Mobile Item Inf Scn"
     SourceTableTemporary = true;
     UsageCategory = Tasks;
     Caption = 'Item Information';
+    Extensible = true;
 
     layout
     {

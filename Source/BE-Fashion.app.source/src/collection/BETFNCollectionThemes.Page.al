@@ -9,6 +9,7 @@ page 5138723 "BET FN Collection Themes"
     PageType = List;
     SourceTable = "BET FN Collection Themes";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -3,6 +3,7 @@ table 5581072 "BET FN Package Pre. S. B. Line"
     Caption = 'Package Preacquisition Scan Buffer Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

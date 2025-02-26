@@ -11,6 +11,7 @@ page 5407861 "BET FN External Links"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN External Link";
+    Extensible = true;
 
     layout
     {

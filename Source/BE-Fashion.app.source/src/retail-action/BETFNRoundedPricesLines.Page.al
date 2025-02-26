@@ -10,6 +10,7 @@ page 5079236 "BET FN Rounded Prices Lines"
     PageType = ListPart;
     SourceTable = "BET FN Rounded Prices Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

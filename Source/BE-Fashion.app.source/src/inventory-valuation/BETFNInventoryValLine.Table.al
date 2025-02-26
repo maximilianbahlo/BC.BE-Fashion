@@ -9,6 +9,7 @@ table 5594081 "BET FN Inventory Val. Line"
     Caption = 'Inventory Valuation Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

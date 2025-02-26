@@ -8,6 +8,7 @@ table 5594115 "BET FN Restacking Scan Request"
     LookupPageId = "BET FN Restacking Scan Reqs.";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5407699 "BET FN Posted Whse Add Cst"
     LookupPageId = "BET FN Posted Whse Add Cst";
     DrillDownPageId = "BET FN Posted Whse Add Cst";
     Access = Public;
+    Extensible = true;
 
     fields
     {

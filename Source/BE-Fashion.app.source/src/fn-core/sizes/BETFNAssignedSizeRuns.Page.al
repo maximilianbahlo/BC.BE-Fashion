@@ -11,6 +11,7 @@ page 5079206 "BET FN Assigned Size Runs"
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;
     SourceTable = "BET FN Size Runs Assigned";
+    Extensible = true;
 
     layout
     {

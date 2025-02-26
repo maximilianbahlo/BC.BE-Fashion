@@ -9,6 +9,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
     SourceTable = Item;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

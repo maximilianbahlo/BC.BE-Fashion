@@ -9,6 +9,7 @@ page 5407621 "BET FN Curr Plan Purch Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Currency Plan Purchase";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

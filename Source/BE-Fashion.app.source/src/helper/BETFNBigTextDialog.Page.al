@@ -10,6 +10,7 @@ page 5232592 "BET FN BigText Dialog"
     LinksAllowed = false;
     PromotedActionCategories = 'New,Process,Report,Insert,Find Text';
     ShowFilter = false;
+    Extensible = true;
 
     layout
     {

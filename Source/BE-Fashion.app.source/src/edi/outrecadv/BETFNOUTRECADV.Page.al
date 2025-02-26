@@ -14,6 +14,7 @@ page 5232661 "BET FN OUT RECADV"
     SourceTable = "BET FN OUT RECADV Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079227 "BET FN Brands Assigned"
     DataCaptionFields = "Vendor No.", "Brand Code";
     PageType = List;
     SourceTable = "BET FN Brands Assigned";
+    Extensible = true;
 
     layout
     {

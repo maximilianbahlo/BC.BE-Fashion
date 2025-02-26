@@ -12,6 +12,7 @@ page 5079251 "BET FN Price Mgt List"
     PageType = List;
     SourceTable = "BET FN Price Mgt Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -7,6 +7,7 @@ page 5407576 "BET FN Click Collect Activs"
     PageType = CardPart;
     SourceTable = "BET FN Store Mgt Cue";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

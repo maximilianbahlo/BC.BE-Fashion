@@ -12,6 +12,7 @@ page 5079231 "BET FN Copy Item Subpage Ext"
     SourceTable = "Item Variant";
     SourceTableView = sorting("BET FN Sequence") order(ascending);
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {
@@ -19,7 +20,7 @@ page 5079231 "BET FN Copy Item Subpage Ext"
         {
             repeater(General)
             {
-                field(Code; Rec.Code)
+                field("Code"; Rec.Code)
                 {
                     ToolTip = 'Specifies the Code.';
                 }

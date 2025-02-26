@@ -11,6 +11,7 @@ page 5407568 "BET FN Temp Item List"
     SourceTable = Item;
     SourceTableTemporary = true;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

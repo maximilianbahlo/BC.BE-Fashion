@@ -12,6 +12,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Reservation Entry";
+    Extensible = true;
 
     layout
     {

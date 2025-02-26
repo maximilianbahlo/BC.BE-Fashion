@@ -13,6 +13,7 @@ page 5079318 "BET FN Bundle List"
     SourceTableView = where("BET FN Ingredient" = const(false),
                             "BET FN Item Type" = const(Bundle));
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

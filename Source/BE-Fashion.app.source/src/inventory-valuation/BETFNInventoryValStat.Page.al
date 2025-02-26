@@ -11,6 +11,7 @@ page 5594083 "BET FN Inventory Val. Stat."
     PageType = CardPart;
     SourceTable = "BET FN Inventory Val. Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

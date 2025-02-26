@@ -5,6 +5,7 @@ page 5407637 "BET FN Shipping Stations"
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "BET FN Shipping Station";
+    Extensible = true;
 
     layout
     {

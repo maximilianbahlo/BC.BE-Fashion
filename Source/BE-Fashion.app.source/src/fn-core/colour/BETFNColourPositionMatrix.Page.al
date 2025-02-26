@@ -17,6 +17,7 @@ page 5138680 "BET FN Colour Position Matrix"
     PageType = List;
     SourceTable = "BET FN Colour Position Matrix";
     SourceTableView = where("Line Type" = filter(<> Code & <> Position));
+    Extensible = true;
 
     layout
     {

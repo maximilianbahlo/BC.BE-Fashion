@@ -10,6 +10,7 @@ page 5407828 "BET FN Document Foo Setup Lt"
     CardPageId = "BET FN Document Foo Setup Crd";
     PageType = List;
     SourceTable = "BET FN Document Footer Setup";
+    Extensible = true;
 
     layout
     {

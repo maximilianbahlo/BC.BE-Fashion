@@ -13,6 +13,7 @@ page 5407570 "BET FN Mobile Assigned Colours"
     SourceTable = "BET FN Colours Assigned";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

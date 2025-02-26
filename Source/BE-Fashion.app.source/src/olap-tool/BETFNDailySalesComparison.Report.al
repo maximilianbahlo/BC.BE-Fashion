@@ -9,6 +9,7 @@ report 5407618 "BET FN Daily Sales Comparison"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DailySalesComparison.rdlc';
     Caption = 'Daily Sales Comparison';
+    Extensible = true;
 
     dataset
     {

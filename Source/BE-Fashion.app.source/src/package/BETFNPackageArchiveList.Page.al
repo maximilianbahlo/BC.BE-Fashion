@@ -11,6 +11,7 @@ page 5232569 "BET FN Package Archive List"
     PageType = List;
     SourceTable = "BET FN Package Header Archive";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

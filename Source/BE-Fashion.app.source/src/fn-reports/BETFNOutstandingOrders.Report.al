@@ -10,6 +10,7 @@ report 5079360 "BET FN Outstanding Orders"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/OutstandingOrders.rdlc';
     Caption = 'Outstanding Orders';
+    Extensible = true;
 
     dataset
     {

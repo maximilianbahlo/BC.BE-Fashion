@@ -10,6 +10,7 @@ page 5407835 "BET FN Component Prov Subp"
     PageType = ListPart;
     SourceTable = "BET FN Component Providing Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

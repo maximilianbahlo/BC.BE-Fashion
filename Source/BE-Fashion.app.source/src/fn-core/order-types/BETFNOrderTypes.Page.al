@@ -10,6 +10,7 @@ page 5079370 "BET FN Order Types"
     PageType = List;
     SourceTable = "BET FN Order Type";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

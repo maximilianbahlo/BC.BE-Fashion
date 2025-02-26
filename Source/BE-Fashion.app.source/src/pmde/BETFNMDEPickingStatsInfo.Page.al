@@ -8,6 +8,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
     Editable = false;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

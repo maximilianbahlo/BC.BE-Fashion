@@ -11,6 +11,7 @@ page 5079254 "BET FN Price Mgt Dtl Lns"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Price Mgt Detail Line";
+    Extensible = true;
 
     layout
     {

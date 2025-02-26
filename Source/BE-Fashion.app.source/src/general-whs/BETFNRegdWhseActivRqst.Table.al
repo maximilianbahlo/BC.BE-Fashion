@@ -10,6 +10,7 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
     PasteIsValid = false;
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

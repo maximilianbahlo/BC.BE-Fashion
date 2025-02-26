@@ -8,6 +8,7 @@ page 5232551 "BET FN Package Lines Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Package Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

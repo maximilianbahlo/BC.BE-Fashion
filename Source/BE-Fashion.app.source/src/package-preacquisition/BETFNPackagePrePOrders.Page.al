@@ -6,6 +6,7 @@ page 5581069 "BET FN Package Pre. P. Orders"
     SourceTable = "BET FN Package Pre. Purch. O.";
     UsageCategory = Lists;
     Editable = false;
+    Extensible = true;
 
     layout
     {

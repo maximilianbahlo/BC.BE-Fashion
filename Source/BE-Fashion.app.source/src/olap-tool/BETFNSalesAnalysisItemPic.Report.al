@@ -12,6 +12,7 @@ report 5407614 "BET FN Sales Analysis Item Pic"
     RDLCLayout = 'layout/SalesAnalysisItemPicture.rdlc';
 
     Caption = 'Sales Analysis Item with Picture';
+    Extensible = true;
 
     dataset
     {

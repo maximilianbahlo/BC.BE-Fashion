@@ -13,6 +13,7 @@ page 5079247 "BET FN Gratification List"
     PageType = List;
     SourceTable = "BET FN Gratification Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

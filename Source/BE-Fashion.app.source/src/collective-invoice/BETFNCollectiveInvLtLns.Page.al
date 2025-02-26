@@ -10,6 +10,7 @@ page 5407842 "BET FN Collective Inv Lt Lns"
     Caption = 'Collective Invoice List Lines';
     PageType = List;
     SourceTable = "BET FN Collective Inv Lt Ln";
+    Extensible = true;
 
     layout
     {

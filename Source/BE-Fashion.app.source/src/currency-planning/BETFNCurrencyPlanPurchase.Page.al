@@ -9,6 +9,7 @@ page 5407609 "BET FN Currency Plan Purchase"
     SourceTable = "Bank Account";
     ApplicationArea = All;
     UsageCategory = Documents;
+    Extensible = true;
 
     layout
     {

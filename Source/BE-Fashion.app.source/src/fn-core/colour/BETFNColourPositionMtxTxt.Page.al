@@ -13,6 +13,7 @@ page 5138682 "BET FN Colour Position Mtx Txt"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Colour Position Mtx Txt";
+    Extensible = true;
 
     layout
     {

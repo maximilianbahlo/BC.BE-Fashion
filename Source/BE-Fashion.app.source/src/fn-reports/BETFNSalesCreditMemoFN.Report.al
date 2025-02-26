@@ -15,6 +15,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
     Caption = 'Sales - Credit Memo';
     Permissions = tabledata "Sales Shipment Buffer" = rimd;
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

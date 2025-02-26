@@ -10,6 +10,7 @@ report 5079353 "BET FN Stock Item Cat Seas"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/StocktakingItemCatSeason.rdlc';
     Caption = 'Stocktaking Item Cat/Season';
+    Extensible = true;
 
     dataset
     {

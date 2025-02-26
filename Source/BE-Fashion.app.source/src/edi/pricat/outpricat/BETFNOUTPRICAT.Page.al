@@ -14,6 +14,7 @@ page 5079453 "BET FN OUT PRICAT"
     SourceTable = "BET FN OUT PRICAT Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

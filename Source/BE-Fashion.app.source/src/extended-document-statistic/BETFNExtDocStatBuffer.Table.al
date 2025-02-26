@@ -6,6 +6,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
     Caption = 'Extended Document Statistics';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

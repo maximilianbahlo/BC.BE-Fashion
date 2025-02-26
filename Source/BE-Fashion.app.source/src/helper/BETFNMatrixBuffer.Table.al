@@ -8,6 +8,7 @@ table 5079202 "BET FN Matrix Buffer"
     Caption = 'Matrix Buffer';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

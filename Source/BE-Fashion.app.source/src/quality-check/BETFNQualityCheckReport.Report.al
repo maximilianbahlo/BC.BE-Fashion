@@ -10,6 +10,7 @@ report 5079301 "BET FN Quality Check Report"
     RDLCLayout = 'layout/QualityCheckReport.rdlc';
     Caption = 'Inspection Report';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

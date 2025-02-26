@@ -15,6 +15,7 @@ page 5079421 "BET FN OUT INVOIC"
     SourceTable = "BET FN OUT INVOIC Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

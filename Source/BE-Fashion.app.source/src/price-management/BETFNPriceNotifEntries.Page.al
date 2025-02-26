@@ -11,6 +11,7 @@ page 5407561 "BET FN Price Notif. Entries"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Price Notif. Entry";
+    Extensible = true;
 
     layout
     {

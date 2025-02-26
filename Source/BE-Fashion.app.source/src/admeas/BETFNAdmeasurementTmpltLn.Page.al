@@ -11,6 +11,7 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
     PopulateAllFields = true;
     SourceTable = "BET FN Admeasurement Tmplt Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

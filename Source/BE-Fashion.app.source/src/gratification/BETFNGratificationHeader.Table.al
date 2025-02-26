@@ -11,6 +11,7 @@ table 5079247 "BET FN Gratification Header"
     LookupPageId = "BET FN Gratification List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -9,6 +9,7 @@ report 5079386 "BET FN Create Stock Shlfs"
     UsageCategory = None;
     Caption = 'Create Stocktaking Shelfs';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

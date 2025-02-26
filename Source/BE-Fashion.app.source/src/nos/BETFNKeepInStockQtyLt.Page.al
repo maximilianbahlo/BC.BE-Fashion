@@ -13,6 +13,7 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
     DeleteAllowed = true;
     PageType = List;
     SourceTable = "BET FN Keep In Stock Qties";
+    Extensible = true;
 
     layout
     {

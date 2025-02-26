@@ -11,6 +11,7 @@ page 5079256 "BET FN Supplier Condition"
     SourceTable = "BET FN Supplier Condition";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

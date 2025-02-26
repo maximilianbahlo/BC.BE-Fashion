@@ -11,6 +11,7 @@ page 5079257 "BET FN Retail Action"
     UsageCategory = None;
     SourceTable = Campaign;
     PopulateAllFields = true;
+    Extensible = true;
 
     layout
     {

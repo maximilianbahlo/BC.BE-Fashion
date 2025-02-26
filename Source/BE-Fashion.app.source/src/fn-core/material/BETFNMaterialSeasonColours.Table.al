@@ -10,6 +10,7 @@ table 5138704 "BET FN Material Season Colours"
     LookupPageId = "BET FN Material Season Colours";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

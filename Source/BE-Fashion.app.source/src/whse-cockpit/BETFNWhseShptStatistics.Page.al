@@ -4,6 +4,7 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
     Editable = false;
     PageType = CardPart;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

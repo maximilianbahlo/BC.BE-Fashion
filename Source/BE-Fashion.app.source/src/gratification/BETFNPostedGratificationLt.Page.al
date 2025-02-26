@@ -14,6 +14,7 @@ page 5232703 "BET FN Posted Gratification Lt"
     PageType = List;
     SourceTable = "BET FN Posted Grat Hdr";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

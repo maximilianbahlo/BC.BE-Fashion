@@ -11,6 +11,7 @@ page 5407764 "BET FN Export Schedule List"
     PopulateAllFields = true;
     SourceTable = "BET FN Export Schedule";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

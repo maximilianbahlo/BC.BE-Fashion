@@ -9,6 +9,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
     PageType = List;
     SourceTable = "Warehouse Activity Header";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

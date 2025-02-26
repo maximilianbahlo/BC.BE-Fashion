@@ -10,6 +10,7 @@ table 5079220 "BET FN EAN"
     LookupPageId = "BET FN EAN List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

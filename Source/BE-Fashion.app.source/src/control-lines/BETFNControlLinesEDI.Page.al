@@ -12,6 +12,7 @@ page 5232707 "BET FN Control Lines EDI"
     SourceTable = "BET FN Control Line";
     UsageCategory = Lists;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5232632 "BET FN Posted Doc Comm Lns"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Posted Document Comm Ln";
+    Extensible = true;
 
     layout
     {

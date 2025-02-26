@@ -13,6 +13,7 @@ page 5079356 "BET FN Stocktaking Depr Div Lt"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Stock Depr Div";
+    Extensible = true;
 
     layout
     {

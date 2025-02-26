@@ -11,6 +11,7 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
     SourceTable = "Warehouse Shipment Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -17,6 +17,7 @@ page 5079212 "BET FN Lot Line Subpage"
     SourceTableView = sorting("Item No.", "Lot Code", "Line No.")
                       where("Line Type" = filter(<> Size));
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

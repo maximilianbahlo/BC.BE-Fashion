@@ -37,6 +37,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     UsageCategory = Tasks;
     SourceTableTemporary = true;
     DataCaptionExpression = '';
+    Extensible = true;
 
     layout
     {

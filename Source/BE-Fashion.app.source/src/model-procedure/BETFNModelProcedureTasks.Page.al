@@ -9,6 +9,7 @@ page 5138685 "BET FN Model Procedure Tasks"
     PageType = List;
     SourceTable = "BET FN Model Procedure Tasks";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

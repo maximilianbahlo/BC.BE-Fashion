@@ -9,6 +9,7 @@ page 5079225 "BET FN NOS Correction Factor"
     PageType = List;
     SourceTable = "BET FN NOS Correction Factor";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

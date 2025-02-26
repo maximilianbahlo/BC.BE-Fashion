@@ -10,6 +10,7 @@ page 5232563 "BET FN Advice Lines"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Advice Line";
+    Extensible = true;
 
     layout
     {

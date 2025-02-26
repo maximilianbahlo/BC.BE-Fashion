@@ -9,6 +9,7 @@ page 5407610 "BET FN Post Consumptions"
     Editable = false;
     SourceTable = "BET FN Post Consumptions";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

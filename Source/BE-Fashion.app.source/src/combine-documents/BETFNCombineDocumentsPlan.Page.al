@@ -10,6 +10,7 @@ page 5079275 "BET FN Combine Documents Plan."
     PageType = Card;
     SourceTable = "BET FN Combine Documents Plan.";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5079367 "BET FN BOM Subpage"
     PageType = ListPart;
     SourceTable = "BOM Component";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

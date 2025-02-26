@@ -9,6 +9,7 @@ page 5232534 "BET FN Warehouse Doc Stats"
     Caption = 'Whse. Doc. Statistics';
     Editable = false;
     PageType = Card;
+    Extensible = true;
 
     layout
     {

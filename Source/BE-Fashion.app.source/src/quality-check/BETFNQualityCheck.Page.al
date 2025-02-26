@@ -12,6 +12,7 @@ page 5232671 "BET FN Quality Check"
     SourceTable = "BET FN Quality Check Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

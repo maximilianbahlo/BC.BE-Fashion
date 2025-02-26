@@ -10,6 +10,7 @@ page 5232556 "BET FN Correction Entry Item"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Correction Entry Item";
+    Extensible = true;
 
     layout
     {

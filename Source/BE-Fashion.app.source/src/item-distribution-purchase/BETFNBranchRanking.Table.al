@@ -11,6 +11,7 @@ table 5079277 "BET FN Branch Ranking"
     LookupPageId = "BET FN Branch Ranking";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

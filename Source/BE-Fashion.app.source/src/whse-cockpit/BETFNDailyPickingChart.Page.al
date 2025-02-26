@@ -4,6 +4,7 @@ page 5594130 "BET FN Daily Picking Chart"
     PageType = CardPart;
     SourceTable = "Business Chart Buffer";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

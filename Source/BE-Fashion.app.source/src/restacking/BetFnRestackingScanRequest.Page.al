@@ -9,6 +9,7 @@ page 5594116 "BET FN Restacking Scan Request"
     PageType = ListPart;
     SourceTable = "BET FN Restacking Scan Request";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
     LookupPageId = "BET FN Advanced Text Mgt Tabs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

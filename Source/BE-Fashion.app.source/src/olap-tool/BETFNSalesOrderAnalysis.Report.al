@@ -11,6 +11,7 @@ report 5407615 "BET FN Sales Order Analysis"
     RDLCLayout = 'layout/SalesOrderAnalysis.rdlc';
 
     Caption = 'Order Statistic';
+    Extensible = true;
 
     dataset
     {

@@ -9,6 +9,7 @@ page 5407556 "BET FN Keep In Stock Qty FactB"
     InsertAllowed = false;
     ModifyAllowed = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

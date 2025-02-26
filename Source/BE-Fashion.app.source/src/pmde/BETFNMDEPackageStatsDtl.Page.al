@@ -11,6 +11,7 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     SourceTable = "BET FN Package Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -14,6 +14,7 @@ page 5079352 "BET FN Stock Depr Item Cat"
     ModifyAllowed = false;
     PageType = ListPlus;
     SourceTable = "BET FN Stock Depr Item Cat";
+    Extensible = true;
 
     layout
     {

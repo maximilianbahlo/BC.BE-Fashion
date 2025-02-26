@@ -14,6 +14,7 @@ page 5079454 "BET FN OUT PRICAT Subpage"
     SourceTable = "BET FN OUT PRICAT Line";
     SourceTableView = sorting("Document No.", "Line No.");
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

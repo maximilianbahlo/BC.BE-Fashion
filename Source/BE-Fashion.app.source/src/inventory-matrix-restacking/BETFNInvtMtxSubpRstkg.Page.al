@@ -10,6 +10,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     SourceTable = "BET FN Inventory Matrix Rstkg";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

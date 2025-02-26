@@ -9,6 +9,7 @@ table 5138717 "BET FN Property Groups"
     LookupPageId = "BET FN Property Groups";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

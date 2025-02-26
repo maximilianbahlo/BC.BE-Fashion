@@ -10,6 +10,7 @@ table 5407838 "BET FN Collective Inv Lt Ln"
     LookupPageId = "BET FN Collective Inv Lt Lns";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -6,6 +6,7 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
     SourceTable = "Warehouse Activity Header";
     SourceTableView = where(Type = const(Pick));
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

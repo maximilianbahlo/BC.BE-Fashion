@@ -13,6 +13,7 @@ page 5407710 "BET FN Receipt Difference"
     SourceTable = "BET FN Receipt Difference Buf";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

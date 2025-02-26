@@ -12,6 +12,7 @@ page 5138638 "BET FN Planning Setup"
     SourceTable = "BET FN Planning Setup";
     UsageCategory = Administration;
     DataCaptionExpression = '';
+    Extensible = true;
 
     layout
     {

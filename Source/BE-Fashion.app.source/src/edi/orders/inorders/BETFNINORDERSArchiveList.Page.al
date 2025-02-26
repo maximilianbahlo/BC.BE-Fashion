@@ -15,6 +15,7 @@ page 5407786 "BET FN IN ORDERS Archive List"
     PageType = List;
     SourceTable = "BET FN IN ORDERS Header Arch";
     UsageCategory = History;
+    Extensible = true;
 
     layout
     {

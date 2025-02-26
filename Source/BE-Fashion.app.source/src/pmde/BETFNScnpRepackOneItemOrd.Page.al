@@ -7,6 +7,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     Caption = 'Scan Page Repack One Item Order';
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

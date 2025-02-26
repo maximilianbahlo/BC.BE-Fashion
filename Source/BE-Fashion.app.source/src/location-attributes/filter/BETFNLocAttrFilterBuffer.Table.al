@@ -4,6 +4,7 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
     ReplicateData = false;
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

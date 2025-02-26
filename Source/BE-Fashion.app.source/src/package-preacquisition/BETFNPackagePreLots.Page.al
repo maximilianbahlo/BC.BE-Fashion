@@ -5,6 +5,7 @@ page 5581067 "BET FN Package Pre. Lots"
     PageType = List;
     SourceTable = "BET FN Package Preacqu. Lot";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

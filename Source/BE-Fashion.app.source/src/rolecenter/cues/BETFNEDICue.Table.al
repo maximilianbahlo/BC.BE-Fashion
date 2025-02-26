@@ -8,6 +8,7 @@ table 5079491 "BET FN EDI Cue"
     Caption = 'EDI Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

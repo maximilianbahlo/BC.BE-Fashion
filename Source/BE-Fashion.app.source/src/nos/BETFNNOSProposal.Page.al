@@ -10,6 +10,7 @@ page 5079374 "BET FN NOS Proposal"
     SourceTable = "BET FN NOS Proposal Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

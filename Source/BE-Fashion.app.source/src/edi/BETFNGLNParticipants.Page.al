@@ -11,6 +11,7 @@ page 5407753 "BET FN GLN Participants"
     PopulateAllFields = true;
     SourceTable = "BET FN GLN Participants";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -7,6 +7,7 @@ table 5407684 "BET FN MDE Control Line"
     Caption = 'MDE Control Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

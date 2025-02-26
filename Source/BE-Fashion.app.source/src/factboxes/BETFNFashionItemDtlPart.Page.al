@@ -12,6 +12,7 @@ page 5232584 "BET FN Fashion Item Dtl Part"
     PageType = CardPart;
     SourceTable = Item;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

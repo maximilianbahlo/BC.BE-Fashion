@@ -11,6 +11,7 @@ table 5079205 "BET FN Size Runs Total"
     DrillDownPageId = "BET FN Size Run List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

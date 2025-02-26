@@ -10,6 +10,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     PasteIsValid = false;
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

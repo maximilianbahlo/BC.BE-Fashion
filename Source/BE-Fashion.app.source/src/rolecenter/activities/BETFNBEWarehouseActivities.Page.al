@@ -9,6 +9,7 @@ page 5232653 "BET FN BE Warehouse Activities"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN BE Warehouse Cue";
+    Extensible = true;
 
     layout
     {

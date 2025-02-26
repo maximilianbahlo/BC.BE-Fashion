@@ -9,6 +9,7 @@ report 5079326 "BET FN Create Commission Calcu"
     UsageCategory = None;
     Caption = 'Create Commission Calculation';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

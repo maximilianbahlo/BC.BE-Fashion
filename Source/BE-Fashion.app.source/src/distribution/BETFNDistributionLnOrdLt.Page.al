@@ -9,6 +9,7 @@ page 5079292 "BET FN Distribution Ln Ord Lt"
     Caption = 'Distribution Line Order List';
     PageType = List;
     SourceTable = "BET FN Distribution Line Sale";
+    Extensible = true;
 
     layout
     {

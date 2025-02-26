@@ -3,6 +3,7 @@ page 5581077 "BET FN Supplier Portal RC"
     PageType = RoleCenter;
     Caption = 'Supplier Portal';
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

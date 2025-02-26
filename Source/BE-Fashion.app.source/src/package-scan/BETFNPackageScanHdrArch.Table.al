@@ -9,6 +9,7 @@ table 5079297 "BET FN Package Scan Hdr Arch"
     LookupPageId = "BET FN Package Scan Archives";
     DrillDownPageId = "BET FN Package Scan Archive";
     Access = Public;
+    Extensible = true;
 
     fields
     {

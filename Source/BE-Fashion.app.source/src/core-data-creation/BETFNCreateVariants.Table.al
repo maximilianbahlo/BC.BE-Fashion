@@ -10,6 +10,7 @@ table 5079203 "BET FN Create Variants"
     LookupPageId = "BET FN Create Variants View";
     DrillDownPageId = "BET FN Create Variants View";
     Access = Public;
+    Extensible = true;
 
     fields
     {

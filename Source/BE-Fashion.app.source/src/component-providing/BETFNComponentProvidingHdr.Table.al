@@ -10,6 +10,7 @@ table 5407832 "BET FN Component Providing Hdr"
     LookupPageId = "BET FN Component Providing Lt";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

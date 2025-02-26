@@ -8,6 +8,7 @@ table 5232582 "BET FN PDM Cue"
     Caption = 'PDM Cue';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

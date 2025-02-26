@@ -14,6 +14,7 @@ page 5079463 "BET FN OUT ORDERS List"
     PageType = List;
     SourceTable = "BET FN OUT ORDERS Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

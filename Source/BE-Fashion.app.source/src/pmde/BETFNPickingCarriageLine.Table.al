@@ -9,6 +9,7 @@ table 5407683 "BET FN Picking Carriage Line"
     LookupPageId = "BET FN Picking Carriage Lines";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

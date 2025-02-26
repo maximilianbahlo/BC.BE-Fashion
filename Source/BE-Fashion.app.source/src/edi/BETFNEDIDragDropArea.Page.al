@@ -10,6 +10,7 @@ page 5079471 "BET FN EDI DragDrop Area"
     SourceTable = "BET FN EDI File Browser";
     Caption = 'Local file import';
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

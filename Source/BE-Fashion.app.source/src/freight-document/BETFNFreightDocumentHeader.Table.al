@@ -9,6 +9,7 @@ table 5079332 "BET FN Freight Document Header"
     LookupPageId = "BET FN Freight Documents";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

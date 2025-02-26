@@ -11,6 +11,7 @@ page 5079376 "BET FN NOS Proposal List"
     PageType = List;
     SourceTable = "BET FN NOS Proposal Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

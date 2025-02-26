@@ -11,6 +11,7 @@ page 5138712 "BET FN Material List"
     PageType = List;
     SourceTable = "BET FN Material";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

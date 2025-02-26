@@ -15,6 +15,7 @@ page 5407602 "BET FN Order Cor Comments"
     PopulateAllFields = true;
     UsageCategory = None;
     ApplicationArea = Comments;
+    Extensible = true;
 
     layout
     {

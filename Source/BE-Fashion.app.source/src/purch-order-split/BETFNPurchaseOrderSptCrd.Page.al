@@ -10,6 +10,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
     InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "BET FN Purchase Order Spt Hdr";
+    Extensible = true;
 
     layout
     {

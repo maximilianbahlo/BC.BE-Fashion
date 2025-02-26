@@ -12,6 +12,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     SourceTable = "Warehouse Receipt Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

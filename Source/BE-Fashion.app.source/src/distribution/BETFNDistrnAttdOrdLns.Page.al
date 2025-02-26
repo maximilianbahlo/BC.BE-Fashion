@@ -12,6 +12,7 @@ page 5079298 "BET FN Distrn Attd Ord Lns"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "Sales Line";
+    Extensible = true;
 
     layout
     {

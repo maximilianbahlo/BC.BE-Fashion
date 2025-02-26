@@ -13,6 +13,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

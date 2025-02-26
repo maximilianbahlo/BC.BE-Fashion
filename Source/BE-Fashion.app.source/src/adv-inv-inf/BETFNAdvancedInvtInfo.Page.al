@@ -18,6 +18,7 @@ page 5407625 "BET FN Advanced Invt Info"
     PopulateAllFields = true;
     SourceTable = "BET FN Advanced Inventory Info";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

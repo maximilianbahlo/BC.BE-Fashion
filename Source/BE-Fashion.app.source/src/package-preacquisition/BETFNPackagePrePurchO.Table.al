@@ -5,6 +5,7 @@ table 5581065 "BET FN Package Pre. Purch. O."
     LookupPageId = "BET FN Package Pre. P. Orders";
     DrillDownPageId = "BET FN Package Pre. P. Orders";
     Access = Public;
+    Extensible = true;
 
     fields
     {

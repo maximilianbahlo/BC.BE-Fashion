@@ -9,6 +9,7 @@ table 5079406 "BET FN Shipment Date"
     LookupPageId = "BET FN Shipment Dates";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

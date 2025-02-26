@@ -9,6 +9,7 @@ page 5079317 "BET FN Shop Class Assgd"
     Caption = 'Shop Classes Assigned';
     PageType = List;
     SourceTable = "BET FN Shop Class Assgd";
+    Extensible = true;
 
     layout
     {

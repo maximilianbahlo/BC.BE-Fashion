@@ -9,6 +9,7 @@ page 5079348 "BET FN Sales Bonus Item"
     PageType = List;
     SourceTable = "BET FN Sales Bonus Item";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

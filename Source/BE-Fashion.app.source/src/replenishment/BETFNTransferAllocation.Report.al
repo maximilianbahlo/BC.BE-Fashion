@@ -12,6 +12,7 @@ report 5407804 "BET FN Transfer Allocation"
 
     Caption = 'Transfer Allocation';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

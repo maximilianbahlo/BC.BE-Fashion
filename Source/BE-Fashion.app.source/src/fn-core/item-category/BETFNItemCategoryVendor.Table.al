@@ -11,6 +11,7 @@ table 5079250 "BET FN Item Category Vendor"
     LookupPageId = "BET FN Item Category Vendor";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

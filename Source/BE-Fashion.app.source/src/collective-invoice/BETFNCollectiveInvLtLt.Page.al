@@ -12,6 +12,7 @@ page 5407839 "BET FN Collective Inv Lt Lt"
     PageType = List;
     SourceTable = "BET FN Collective Inv Lt Hdr";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

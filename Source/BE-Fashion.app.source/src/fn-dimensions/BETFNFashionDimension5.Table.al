@@ -9,6 +9,7 @@ table 5079361 "BET FN Fashion Dimension 5"
     LookupPageId = "BET FN Fashion Dimension 5";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

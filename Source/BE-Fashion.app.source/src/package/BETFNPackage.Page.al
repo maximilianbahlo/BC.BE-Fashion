@@ -9,6 +9,7 @@ page 5232550 "BET FN Package"
     PageType = ListPlus;
     SourceTable = "BET FN Package Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

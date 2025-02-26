@@ -6,6 +6,7 @@ page 5407579 "BET FN Standard Dialog"
     ApplicationArea = All;
     Caption = 'Standard Dialog Page';
     PageType = StandardDialog;
+    Extensible = true;
 
     layout
     {

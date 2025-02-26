@@ -8,6 +8,7 @@ page 5594068 "BET FN Whse. Cockpit Bin Conts"
     PageType = ListPart;
     SourceTable = "Bin Content";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

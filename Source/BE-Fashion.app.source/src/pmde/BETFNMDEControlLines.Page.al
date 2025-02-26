@@ -12,6 +12,7 @@ page 5407715 "BET FN MDE Control Lines"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

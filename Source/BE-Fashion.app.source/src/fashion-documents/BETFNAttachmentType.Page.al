@@ -10,6 +10,7 @@ page 5138705 "BET FN Attachment Type"
     PageType = List;
     SourceTable = "BET FN Attachment Type";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

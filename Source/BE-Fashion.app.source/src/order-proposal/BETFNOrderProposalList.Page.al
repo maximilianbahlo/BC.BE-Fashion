@@ -12,6 +12,7 @@ page 5232710 "BET FN Order Proposal List"
     PageType = List;
     SourceTable = "BET FN Order Proposal Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

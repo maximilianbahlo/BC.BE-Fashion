@@ -10,6 +10,7 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
     PageType = ListPart;
     SourceTable = "BET FN Stock Depr Item Cat Prd";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

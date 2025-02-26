@@ -11,6 +11,7 @@ page 5079295 "BET FN Distribution Shipment D"
     PageType = Worksheet;
     PopulateAllFields = true;
     SourceTable = "BET FN Distribution Hdr Sale";
+    Extensible = true;
 
     layout
     {

@@ -8,6 +8,7 @@ table 5407523 "BET FN Item Variant Stats Buf"
     Caption = 'Item Variants';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

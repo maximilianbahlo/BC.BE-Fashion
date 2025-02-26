@@ -10,6 +10,7 @@ page 5407608 "BET FN Currency Plan Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Currency Plan Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

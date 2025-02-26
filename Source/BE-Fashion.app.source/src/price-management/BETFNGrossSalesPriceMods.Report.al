@@ -12,6 +12,7 @@ report 5079252 "BET FN Gross Sales Price Mods"
 
     Caption = 'Gross Sales Price Modifications';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

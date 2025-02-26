@@ -12,6 +12,7 @@ page 5232623 "BET FN Posted Price Mgt Subp"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "BET FN Posted Price Mgt Ln";
+    Extensible = true;
 
     layout
     {

@@ -10,6 +10,7 @@ page 5232567 "BET FN Package Archive"
     PageType = List;
     SourceTable = "BET FN Package Header Archive";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

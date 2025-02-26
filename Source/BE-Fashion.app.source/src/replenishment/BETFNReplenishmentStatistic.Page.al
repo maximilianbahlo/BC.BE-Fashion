@@ -15,6 +15,7 @@ page 5232644 "BET FN Replenishment Statistic"
     ModifyAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Replenishment Header";
+    Extensible = true;
 
     layout
     {

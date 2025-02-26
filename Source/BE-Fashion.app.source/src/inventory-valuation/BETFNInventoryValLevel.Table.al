@@ -11,6 +11,7 @@ table 5594082 "BET FN Inventory Val. Level"
     LookupPageId = "BET FN Inventory Val. Levels";
     DrillDownPageId = "BET FN Inventory Val. Levels";
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -10,6 +10,7 @@ page 5407836 "BET FN Posted Purch Comp Subp"
     PageType = ListPart;
     SourceTable = "BET FN Posted Purchase Comp Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

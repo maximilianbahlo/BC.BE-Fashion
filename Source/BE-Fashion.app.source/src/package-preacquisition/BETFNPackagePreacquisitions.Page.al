@@ -7,6 +7,7 @@ page 5581063 "BET FN Package Preacquisitions"
     UsageCategory = Lists;
     Editable = false;
     CardPageId = "BET FN Package Preacquisition";
+    Extensible = true;
 
     layout
     {

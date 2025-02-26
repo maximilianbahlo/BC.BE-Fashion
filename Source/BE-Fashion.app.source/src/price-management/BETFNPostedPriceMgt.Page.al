@@ -14,6 +14,7 @@ page 5232622 "BET FN Posted Price Mgt"
     SourceTableView = sorting("No.");
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

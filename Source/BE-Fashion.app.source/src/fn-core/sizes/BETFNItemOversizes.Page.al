@@ -10,6 +10,7 @@ page 5079223 "BET FN Item Oversizes"
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;
     SourceTable = "BET FN Item Oversizes";
+    Extensible = true;
 
     layout
     {

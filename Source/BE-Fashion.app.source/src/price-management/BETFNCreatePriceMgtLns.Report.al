@@ -9,6 +9,7 @@ report 5079251 "BET FN Create Price Mgt Lns"
     UsageCategory = None;
     Caption = 'Create Price Management Lines';
     ProcessingOnly = true;
+    Extensible = true;
 
     dataset
     {

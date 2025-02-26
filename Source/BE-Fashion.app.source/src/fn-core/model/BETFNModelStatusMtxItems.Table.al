@@ -10,6 +10,7 @@ table 5138699 "BET FN Model Status Mtx Items"
     Permissions =;
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -11,6 +11,7 @@ report 5079440 "BET FN Init OUT SLSRPT Entrs"
     Caption = 'Intialize OUT SLSRPT Entries';
     ProcessingOnly = true;
     UseRequestPage = false;
+    Extensible = true;
 
     dataset
     {

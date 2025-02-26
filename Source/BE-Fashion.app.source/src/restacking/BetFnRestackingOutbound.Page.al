@@ -8,6 +8,7 @@ page 5594115 "BET FN Restacking Outbound"
     PageType = ListPart;
     SourceTable = "BET FN Restacking Outbound";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

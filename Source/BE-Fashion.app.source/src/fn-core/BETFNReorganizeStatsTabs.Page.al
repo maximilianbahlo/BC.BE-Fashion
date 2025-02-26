@@ -11,6 +11,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
     SourceTable = "BET FN Fashion Setup";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

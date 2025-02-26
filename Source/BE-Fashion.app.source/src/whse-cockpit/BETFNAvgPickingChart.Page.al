@@ -4,6 +4,7 @@ page 5594131 "BET FN Avg. Picking Chart"
     PageType = CardPart;
     SourceTable = "Business Chart Buffer";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

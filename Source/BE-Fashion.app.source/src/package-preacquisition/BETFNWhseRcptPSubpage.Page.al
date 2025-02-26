@@ -5,6 +5,7 @@ page 5581081 "BET FN Whse. Rcpt. P. Subpage"
     SourceTable = "BET FN Whse. Receipt P. Line";
     Editable = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

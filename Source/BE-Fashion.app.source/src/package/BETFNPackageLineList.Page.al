@@ -10,6 +10,7 @@ page 5232553 "BET FN Package Line List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Package Line";
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ page 5079446 "BET FN EDI Season Conversion"
     PageType = List;
     SourceTable = "BET FN EDI Season Conversion";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

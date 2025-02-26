@@ -8,6 +8,7 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
     Caption = 'Prod. BOM Matrix Buffer';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

@@ -11,6 +11,7 @@ page 5232613 "BET FN Business Manager Activs"
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "BET FN Fashion Cue";
+    Extensible = true;
 
     layout
     {

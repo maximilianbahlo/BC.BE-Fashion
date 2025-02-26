@@ -10,6 +10,7 @@ report 5079352 "BET FN Stocktaking By Valn"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/StocktakingbyValuation.rdlc';
     Caption = 'Stocktaking by Valuation';
+    Extensible = true;
 
     dataset
     {

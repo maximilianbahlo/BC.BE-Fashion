@@ -9,6 +9,7 @@ table 5138641 "BET FN Planning Level"
     LookupPageId = "BET FN Planning Levels List";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

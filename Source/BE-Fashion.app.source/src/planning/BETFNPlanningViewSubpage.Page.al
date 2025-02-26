@@ -15,6 +15,7 @@ page 5138659 "BET FN Planning View Subpage"
     SourceTable = "BET FN Planning View";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

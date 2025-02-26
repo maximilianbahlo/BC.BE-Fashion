@@ -10,6 +10,7 @@ page 5138641 "BET FN Planning Export Fld Ref"
     PageType = List;
     SourceTable = "BET FN Planning Export Fld Ref";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

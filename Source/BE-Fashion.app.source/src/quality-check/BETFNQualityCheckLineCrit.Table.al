@@ -8,6 +8,7 @@ table 5407595 "BET FN Quality Check Line Crit"
     Caption = 'Ass.Quality Check Line Criteria';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

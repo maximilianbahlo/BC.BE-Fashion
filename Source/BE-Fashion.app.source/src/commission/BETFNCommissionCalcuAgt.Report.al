@@ -10,6 +10,7 @@ report 5079327 "BET FN Commission Calcu Agt"
     RDLCLayout = 'layout/CommissionCalculationAgent.rdlc';
     Caption = 'Commission Calculation Agent';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

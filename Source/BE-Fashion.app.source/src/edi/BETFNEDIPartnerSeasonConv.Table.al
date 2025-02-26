@@ -10,6 +10,7 @@ table 5407714 "BET FN EDI Partner Season Conv"
     DrillDownPageId = "BET FN EDI Partner Seas Convs";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

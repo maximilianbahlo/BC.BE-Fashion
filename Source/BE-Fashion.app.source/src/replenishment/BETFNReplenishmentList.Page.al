@@ -13,6 +13,7 @@ page 5079290 "BET FN Replenishment List"
     PageType = List;
     SourceTable = "BET FN Replenishment Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

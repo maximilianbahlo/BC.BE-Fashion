@@ -10,6 +10,7 @@ table 5079260 "BET FN Combine Documents Plan."
     DrillDownPageId = "BET FN Combine Doc. Plan. List";
     LookupPageId = "BET FN Combine Doc. Plan. List";
     Access = Public;
+    Extensible = true;
 
     fields
     {

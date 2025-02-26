@@ -11,6 +11,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
     RDLCLayout = 'layout/SalesAnalysisDynamic.rdlc';
 
     Caption = 'Sales Analysis Dynamic';
+    Extensible = true;
 
     dataset
     {

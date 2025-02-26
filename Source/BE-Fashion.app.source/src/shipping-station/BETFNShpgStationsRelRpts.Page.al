@@ -5,6 +5,7 @@ page 5407638 "BET FN Shpg Stations Rel Rpts"
     ApplicationArea = All;
     UsageCategory = Lists;
     SourceTable = "BET FN Shpg Stations Rel Rpt";
+    Extensible = true;
 
     layout
     {

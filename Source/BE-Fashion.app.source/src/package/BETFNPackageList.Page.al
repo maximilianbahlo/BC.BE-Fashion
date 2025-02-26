@@ -12,6 +12,7 @@ page 5232552 "BET FN Package List"
     PageType = List;
     SourceTable = "BET FN Package Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

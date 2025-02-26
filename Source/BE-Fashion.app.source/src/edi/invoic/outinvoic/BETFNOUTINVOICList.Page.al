@@ -14,6 +14,7 @@ page 5079423 "BET FN OUT INVOIC List"
     PageType = List;
     SourceTable = "BET FN OUT INVOIC Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

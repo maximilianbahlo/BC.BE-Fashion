@@ -9,6 +9,7 @@ table 5594094 "BET FN Deficiency Task"
     LookupPageId = "BET FN Deficiency Task";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

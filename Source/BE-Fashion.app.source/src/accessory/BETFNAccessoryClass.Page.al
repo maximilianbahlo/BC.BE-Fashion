@@ -9,6 +9,7 @@ page 5138720 "BET FN Accessory Class"
     PageType = List;
     SourceTable = "BET FN Accessory Class";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

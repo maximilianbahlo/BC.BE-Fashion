@@ -12,6 +12,7 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
     PageType = List;
     SourceTable = "BET FN Admeasurement Template";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

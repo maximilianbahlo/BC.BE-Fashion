@@ -14,6 +14,7 @@ page 5079452 "BET FN IN PRICAT List"
     PageType = List;
     SourceTable = "BET FN IN PRICAT Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

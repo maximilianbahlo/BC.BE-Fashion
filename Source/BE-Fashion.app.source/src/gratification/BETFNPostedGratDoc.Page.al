@@ -14,6 +14,7 @@ page 5232700 "BET FN Posted Grat Doc"
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Posted Grat Hdr";
+    Extensible = true;
 
     layout
     {

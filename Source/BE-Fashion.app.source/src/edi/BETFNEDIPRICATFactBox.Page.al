@@ -9,6 +9,7 @@ page 5407761 "BET FN EDI PRICAT FactBox"
     PageType = CardPart;
     SourceTable = "BET FN IN PRICAT Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

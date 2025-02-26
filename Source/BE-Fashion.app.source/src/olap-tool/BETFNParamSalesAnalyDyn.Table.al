@@ -8,6 +8,8 @@ table 5407614 "BET FN Param Sales Analy Dyn"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Request ID"; Integer)

@@ -11,6 +11,7 @@ page 5079437 "BET FN Control Lines Fico"
     SourceTable = "BET FN Control Line";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ report 5079310 "BET FN Distribution List"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DistributionList.rdlc';
     Caption = 'Distribution List';
+    Extensible = true;
 
     dataset
     {

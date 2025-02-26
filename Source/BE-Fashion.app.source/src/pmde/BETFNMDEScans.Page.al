@@ -10,6 +10,7 @@ page 5407706 "BET FN MDE Scans"
     SourceTable = "BET FN MDE Process";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

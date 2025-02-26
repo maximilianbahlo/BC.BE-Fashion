@@ -14,6 +14,7 @@ page 5079486 "BET FN OUT ORDRSP"
     SourceTable = "BET FN OUT ORDRSP Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

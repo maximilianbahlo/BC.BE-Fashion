@@ -9,6 +9,7 @@ page 5594090 "BET FN Deficiency Card"
     Caption = 'Deficiency Card';
     PageType = Document;
     SourceTable = "BET FN Deficiency Header";
+    Extensible = true;
 
     layout
     {

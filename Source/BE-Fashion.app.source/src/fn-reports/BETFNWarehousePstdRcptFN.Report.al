@@ -12,6 +12,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsePostedReceiptFN.rdlc';
     Caption = 'Warehouse Posted Receipt';
+    Extensible = true;
 
     dataset
     {

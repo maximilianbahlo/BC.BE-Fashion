@@ -8,6 +8,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
     UsageCategory = None;
     Caption = 'Whs.Rec. Ins. not Ordered Pos.';
     ProcessingOnly = true;
+    Extensible = true;
 
     requestpage
     {

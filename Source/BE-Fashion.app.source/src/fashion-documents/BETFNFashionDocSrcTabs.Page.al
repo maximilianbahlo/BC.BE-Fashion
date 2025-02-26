@@ -9,6 +9,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
     PageType = List;
     SourceTable = "BET FN Fashion Doc Src Tabs";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

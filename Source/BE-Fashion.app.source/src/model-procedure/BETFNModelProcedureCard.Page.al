@@ -10,6 +10,7 @@ page 5138687 "BET FN Model Procedure Card"
     SourceTable = "BET FN Model Procedure Line";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

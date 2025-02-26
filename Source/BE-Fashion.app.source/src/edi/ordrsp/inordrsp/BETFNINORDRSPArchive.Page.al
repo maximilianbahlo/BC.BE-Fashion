@@ -14,6 +14,7 @@ page 5079481 "BET FN IN ORDRSP Archive"
     SourceTable = "BET FN IN ORDRSP Hdr Archive";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

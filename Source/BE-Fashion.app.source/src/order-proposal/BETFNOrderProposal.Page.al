@@ -10,6 +10,7 @@ page 5232713 "BET FN Order Proposal"
     SourceTable = "BET FN Order Proposal Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

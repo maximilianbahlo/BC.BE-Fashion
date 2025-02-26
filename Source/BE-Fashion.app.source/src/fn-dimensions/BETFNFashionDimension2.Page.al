@@ -10,6 +10,7 @@ page 5079378 "BET FN Fashion Dimension 2"
     PageType = List;
     SourceTable = "BET FN Fashion Dimension 2";
     AdditionalSearchTerms = 'Fashion Property 2';
+    Extensible = true;
 
     layout
     {

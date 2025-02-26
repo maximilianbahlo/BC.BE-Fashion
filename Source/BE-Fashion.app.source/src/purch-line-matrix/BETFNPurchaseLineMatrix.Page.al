@@ -22,6 +22,7 @@ page 5079330 "BET FN Purchase Line Matrix"
     SourceTable = "BET FN Purchase Line Matrix";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

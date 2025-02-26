@@ -14,6 +14,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

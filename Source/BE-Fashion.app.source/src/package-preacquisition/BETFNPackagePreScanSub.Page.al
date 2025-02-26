@@ -6,6 +6,7 @@ page 5581072 "BET FN Package Pre. Scan Sub."
     SourceTableTemporary = true;
     Editable = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ table 5138671 "BET FN Colour Position"
     LookupPageId = "BET FN Colour Position";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

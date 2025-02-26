@@ -9,6 +9,7 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     ApplicationArea = All;
     UsageCategory = Administration;
     Caption = 'File Upload';
+    Extensible = true;
 
     layout
     {

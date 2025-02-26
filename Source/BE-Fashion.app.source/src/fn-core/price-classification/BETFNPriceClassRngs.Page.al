@@ -10,6 +10,7 @@ page 5079241 "BET FN Price Class Rngs"
     DataCaptionFields = "Price Class Code";
     PageType = List;
     SourceTable = "BET FN Price Class Rngs";
+    Extensible = true;
 
     layout
     {

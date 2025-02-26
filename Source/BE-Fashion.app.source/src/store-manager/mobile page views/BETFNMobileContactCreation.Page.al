@@ -10,6 +10,7 @@ page 5232731 "BET FN Mobile Contact Creation"
     InsertAllowed = true;
     DeleteAllowed = true;
     Caption = 'New Contact';
+    Extensible = true;
 
     layout
     {

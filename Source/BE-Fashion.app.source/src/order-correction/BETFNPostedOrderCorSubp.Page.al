@@ -10,6 +10,7 @@ page 5232571 "BET FN Posted Order Cor Subp"
     PageType = ListPart;
     SourceTable = "BET FN Posting Order Cor Ln";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

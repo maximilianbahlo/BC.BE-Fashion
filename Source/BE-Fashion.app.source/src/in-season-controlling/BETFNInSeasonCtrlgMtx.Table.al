@@ -28,6 +28,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
     Caption = 'In-Season Controlling Matrix';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

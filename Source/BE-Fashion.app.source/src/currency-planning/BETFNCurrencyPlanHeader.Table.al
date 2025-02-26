@@ -10,6 +10,8 @@ table 5079380 "BET FN Currency Plan Header"
     DataClassification = CustomerContent;
     Access = Public;
 
+    Extensible = true;
+
     fields
     {
         field(1; "Document No."; Code[20])

@@ -8,6 +8,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
 
     Caption = 'Sales Area Management Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

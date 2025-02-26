@@ -9,6 +9,7 @@ page 5594105 "BET FN Pull Back Scan Request"
     PageType = ListPart;
     SourceTable = "BET FN Pull Back Scan Request";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

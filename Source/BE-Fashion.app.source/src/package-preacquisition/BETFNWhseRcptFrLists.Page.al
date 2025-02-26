@@ -7,6 +7,7 @@ page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
     UsageCategory = Lists;
     CardPageId = "BET FN Whse. Rcpt. Fr. List";
     Editable = false;
+    Extensible = true;
 
     layout
     {

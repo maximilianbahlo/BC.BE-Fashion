@@ -12,6 +12,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
     SourceTable = "BET FN Stock Shlf Prot Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

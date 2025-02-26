@@ -8,6 +8,7 @@ table 5232535 "BET FN IN REMADV Line Archive"
     Caption = 'IN REMADV Line Archive';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

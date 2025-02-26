@@ -11,6 +11,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
     PageType = Document;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

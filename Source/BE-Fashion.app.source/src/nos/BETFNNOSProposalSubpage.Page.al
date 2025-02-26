@@ -12,6 +12,7 @@ page 5079375 "BET FN NOS Proposal Subpage"
     PageType = ListPart;
     SourceTable = "BET FN NOS Proposal Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

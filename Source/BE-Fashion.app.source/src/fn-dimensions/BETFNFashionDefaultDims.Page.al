@@ -11,6 +11,7 @@ page 5079361 "BET FN Fashion Default Dims"
     SourceTable = "BET FN Fashion Default Dim";
     AdditionalSearchTerms = 'Fashion Default Properties';
     DataCaptionFields = "Table Name", "No.";
+    Extensible = true;
 
 
     layout

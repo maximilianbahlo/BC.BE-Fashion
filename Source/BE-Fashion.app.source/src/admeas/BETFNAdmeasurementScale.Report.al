@@ -10,6 +10,7 @@ report 5138645 "BET FN Admeasurement Scale"
     RDLCLayout = 'layout/AdmeasurementScale.rdlc';
     Caption = 'Admeasurement Scale';
     PreviewMode = PrintLayout;
+    Extensible = true;
 
     dataset
     {

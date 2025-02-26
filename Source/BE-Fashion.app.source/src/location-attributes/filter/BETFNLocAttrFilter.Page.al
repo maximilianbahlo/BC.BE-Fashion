@@ -7,6 +7,7 @@ page 5079405 "BET FN Loc Attr Filter"
     SourceTableTemporary = true;
     ApplicationArea = All;
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

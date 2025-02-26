@@ -7,6 +7,7 @@ table 5594091 "BET FN Deficiency Line"
     Caption = 'Deficiency Line';
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

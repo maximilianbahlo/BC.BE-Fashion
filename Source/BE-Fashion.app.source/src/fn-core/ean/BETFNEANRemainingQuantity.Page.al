@@ -11,6 +11,7 @@ page 5079224 "BET FN EAN Remaining Quantity"
     Editable = false;
     PageType = List;
     SourceTable = "Item Ledger Entry";
+    Extensible = true;
 
     layout
     {

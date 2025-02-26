@@ -4,6 +4,7 @@ page 5079415 "BET FN Filter Loc AssistEdit"
     PageType = StandardDialog;
     SourceTable = "BET FN Location Attribute";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

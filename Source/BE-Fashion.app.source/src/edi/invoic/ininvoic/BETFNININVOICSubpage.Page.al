@@ -12,6 +12,7 @@ page 5079490 "BET FN IN INVOIC Subpage"
     PageType = ListPart;
     SourceTable = "BET FN IN INVOIC Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

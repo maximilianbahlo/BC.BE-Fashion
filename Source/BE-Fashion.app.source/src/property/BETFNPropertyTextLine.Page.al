@@ -12,6 +12,7 @@ page 5138710 "BET FN Property Text Line"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Property Text Line";
+    Extensible = true;
 
     layout
     {

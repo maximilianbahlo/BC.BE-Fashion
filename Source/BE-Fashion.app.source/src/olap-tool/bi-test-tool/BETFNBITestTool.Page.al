@@ -10,6 +10,7 @@ page 5407618 "BET FN BI Test Tool"
     Caption = 'BI Test Tool';
     PageType = Card;
     SourceTable = "BET FN BI Test Tool Parameter";
+    Extensible = true;
 
     layout
     {

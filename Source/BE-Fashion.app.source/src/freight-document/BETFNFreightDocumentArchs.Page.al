@@ -13,6 +13,7 @@ page 5407855 "BET FN Freight Document Archs"
     PageType = List;
     SourceTable = "BET FN Freight Doc Hdr Arch";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

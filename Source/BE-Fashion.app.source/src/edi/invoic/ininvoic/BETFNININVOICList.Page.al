@@ -14,6 +14,7 @@ page 5079491 "BET FN IN INVOIC List"
     PageType = List;
     SourceTable = "BET FN IN INVOIC Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

@@ -13,6 +13,7 @@ page 5232620 "BET FN Fashion Role Center"
 
     Caption = 'Role Center';
     PageType = RoleCenter;
+    Extensible = true;
 
     layout
     {

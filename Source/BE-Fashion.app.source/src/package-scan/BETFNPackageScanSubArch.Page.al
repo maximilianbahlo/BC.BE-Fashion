@@ -9,6 +9,7 @@ page 5232685 "BET FN Package Scan Sub Arch"
     SourceTable = "BET FN Package Scan Line Arch";
     Editable = false;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

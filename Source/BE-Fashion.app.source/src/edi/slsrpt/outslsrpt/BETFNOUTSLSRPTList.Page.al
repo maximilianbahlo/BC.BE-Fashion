@@ -14,6 +14,7 @@ page 5079426 "BET FN OUT SLSRPT List"
     PageType = List;
     SourceTable = "BET FN OUT SLSRPT Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

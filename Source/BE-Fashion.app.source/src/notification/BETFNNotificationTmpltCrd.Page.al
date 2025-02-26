@@ -10,6 +10,7 @@ page 5407546 "BET FN Notification Tmplt Crd"
     SourceTable = "BET FN Notification Tmplt Hdr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

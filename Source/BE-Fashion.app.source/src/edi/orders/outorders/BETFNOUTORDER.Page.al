@@ -14,6 +14,7 @@ page 5079461 "BET FN OUT ORDER"
     SourceTable = "BET FN OUT ORDERS Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

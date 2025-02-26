@@ -12,6 +12,7 @@ page 5232693 "BET FN Mobile Item Info"
     Editable = false;
     InsertAllowed = false;
     DeleteAllowed = false;
+    Extensible = true;
 
 
     layout

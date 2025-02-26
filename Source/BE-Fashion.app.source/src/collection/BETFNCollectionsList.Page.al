@@ -12,6 +12,7 @@ page 5138724 "BET FN Collections List"
     PageType = List;
     SourceTable = "BET FN Collection Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

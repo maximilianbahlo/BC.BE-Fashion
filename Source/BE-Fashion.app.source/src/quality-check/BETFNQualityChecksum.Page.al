@@ -12,6 +12,7 @@ page 5232670 "BET FN Quality Checksum"
     PageType = List;
     SourceTable = "BET FN Quality Check Header";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

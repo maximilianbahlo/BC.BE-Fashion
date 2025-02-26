@@ -7,6 +7,7 @@ page 5407549 "BET FN Vendor Consgt Condition"
     DelayedInsert = true;
     UsageCategory = None;
     AutoSplitKey = true;
+    Extensible = true;
     SourceTableView = sorting("Vendor No.", "Starting Date", "Ending Date");
 
     layout

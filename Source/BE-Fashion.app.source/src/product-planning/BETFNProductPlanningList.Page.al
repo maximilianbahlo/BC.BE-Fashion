@@ -12,6 +12,7 @@ page 5079306 "BET FN Product Planning List"
     PageType = List;
     SourceTable = "BET FN Product Planning";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

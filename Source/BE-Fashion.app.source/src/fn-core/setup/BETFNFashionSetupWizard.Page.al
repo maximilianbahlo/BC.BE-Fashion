@@ -9,6 +9,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
     SourceTable = "BET FN Fashion Setup";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

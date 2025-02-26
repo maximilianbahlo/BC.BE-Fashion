@@ -11,6 +11,7 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
     LookupPageId = "BET FN In Season Loc Ctrlg Mtx";
     DrillDownPageId = "BET FN In Season Loc Ctrlg Mtx";
     Access = Public;
+    Extensible = true;
 
     fields
     {

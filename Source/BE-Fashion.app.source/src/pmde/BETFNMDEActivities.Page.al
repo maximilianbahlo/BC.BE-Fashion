@@ -7,6 +7,7 @@ page 5407673 "BET FN MDE Activities"
     Caption = 'Activities';
     PageType = CardPart;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

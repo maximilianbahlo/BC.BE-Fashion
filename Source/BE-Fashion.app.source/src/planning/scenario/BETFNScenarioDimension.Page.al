@@ -8,6 +8,7 @@ page 5138655 "BET FN Scenario Dimension"
     PageType = ListPart;
     SourceTable = "BET FN Scenario Dimension";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

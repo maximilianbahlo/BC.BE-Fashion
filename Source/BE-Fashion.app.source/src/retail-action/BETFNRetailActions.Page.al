@@ -10,6 +10,7 @@ page 5079259 "BET FN Retail Actions"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Retail Action Assigned";
+    Extensible = true;
 
     layout
     {

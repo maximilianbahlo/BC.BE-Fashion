@@ -7,6 +7,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
     SourceTable = "BET FN Loc Attr Value Select";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

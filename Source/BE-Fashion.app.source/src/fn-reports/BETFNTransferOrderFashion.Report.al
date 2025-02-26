@@ -12,6 +12,7 @@ report 5079397 "BET FN Transfer Order Fashion"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferOrderFN.rdlc';
     Caption = 'Transfer Order';
+    Extensible = true;
 
     dataset
     {

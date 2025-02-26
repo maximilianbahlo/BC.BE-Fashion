@@ -13,6 +13,7 @@ page 5079353 "BET FN Stocktaking Depr Invt"
     PageType = List;
     RefreshOnActivate = true;
     SourceTable = "BET FN Stocktaking Depr Invt";
+    Extensible = true;
 
     layout
     {

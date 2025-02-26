@@ -9,6 +9,7 @@ table 5079420 "BET FN Posted Advice Line"
     LookupPageId = "BET FN Posted Advice Lines";
     DrillDownPageId = "BET FN Posted Advice Lines";
     Access = Public;
+    Extensible = true;
 
     fields
     {

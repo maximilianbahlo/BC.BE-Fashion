@@ -15,6 +15,7 @@ page 5232578 "BET FN Model Assigned Colours"
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;
     SourceTable = "BET FN Colours Assigned";
+    Extensible = true;
 
     layout
     {

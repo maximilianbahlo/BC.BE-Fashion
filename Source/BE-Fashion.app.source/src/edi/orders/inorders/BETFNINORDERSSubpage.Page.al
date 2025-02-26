@@ -13,6 +13,7 @@ page 5079459 "BET FN IN ORDERS Subpage"
     PageType = ListPart;
     SourceTable = "BET FN IN Orders Line";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

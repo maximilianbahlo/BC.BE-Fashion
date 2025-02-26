@@ -14,6 +14,7 @@ page 5407524 "BET FN Related Customers"
     PageType = List;
     SourceTable = "BET FN Related Customers Buf";
     SourceTableTemporary = true;
+    Extensible = true;
 
     layout
     {

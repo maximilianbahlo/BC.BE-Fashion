@@ -8,6 +8,7 @@ page 5594093 "BET FN Deficiency Tmplt Card"
     UsageCategory = None;
     Caption = 'Deficiency Template Card';
     SourceTable = "BET FN Deficiency Tmplt Header";
+    Extensible = true;
 
     layout
     {

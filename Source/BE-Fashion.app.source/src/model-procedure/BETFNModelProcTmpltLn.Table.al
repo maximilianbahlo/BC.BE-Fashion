@@ -11,6 +11,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     LookupPageId = "BET FN Model Proc Tmplt Ln";
     DrillDownPageId = "BET FN Model Proc Tmplt Ln";
     Access = Public;
+    Extensible = true;
 
     fields
     {

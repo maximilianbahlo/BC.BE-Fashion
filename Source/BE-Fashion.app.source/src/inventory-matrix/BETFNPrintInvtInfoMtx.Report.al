@@ -9,6 +9,7 @@ report 5079316 "BET FN Print Invt Info Mtx"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintInventoryInformMatrix.rdlc';
     Caption = 'Print Inventory Inform. Matrix';
+    Extensible = true;
 
     dataset
     {

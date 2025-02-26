@@ -14,6 +14,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     SourceTableTemporary = true;
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

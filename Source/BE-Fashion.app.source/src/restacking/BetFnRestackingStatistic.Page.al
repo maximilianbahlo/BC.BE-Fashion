@@ -8,6 +8,7 @@ page 5594117 "BET FN Restacking Statistic"
     PageType = CardPart;
     SourceTable = "BET FN Restacking Header";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

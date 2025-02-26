@@ -10,6 +10,7 @@ page 5232630 "BET FN Document Commission Lns"
     Caption = 'Document Commission Lines';
     PageType = List;
     SourceTable = "BET FN Document Commission Ln";
+    Extensible = true;
 
     layout
     {

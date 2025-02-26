@@ -11,6 +11,7 @@ page 5138671 "BET FN Model Card"
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = Item;
+    Extensible = true;
 
     layout
     {

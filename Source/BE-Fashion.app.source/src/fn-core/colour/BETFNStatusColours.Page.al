@@ -11,6 +11,7 @@ page 5138731 "BET FN Status Colours"
     PageType = List;
     SourceTable = "BET FN Status Colours";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

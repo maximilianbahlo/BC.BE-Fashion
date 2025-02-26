@@ -12,6 +12,7 @@ page 5079200 "BET FN Fashion Setup"
     PageType = Card;
     SourceTable = "BET FN Fashion Setup";
     UsageCategory = Administration;
+    Extensible = true;
 
     layout
     {

@@ -9,6 +9,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
     LookupPageId = "BET FN Logistic Corrections";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

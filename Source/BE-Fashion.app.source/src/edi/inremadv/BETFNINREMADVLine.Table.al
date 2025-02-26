@@ -10,6 +10,7 @@ table 5232533 "BET FN IN REMADV Line"
     DrillDownPageId = "BET FN IN REMADV Lines";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

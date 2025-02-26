@@ -10,6 +10,7 @@ page 5079265 "BET FN Opening Times"
     DataCaptionFields = "Location Code";
     PageType = List;
     SourceTable = "BET FN Opening Times";
+    Extensible = true;
 
     layout
     {

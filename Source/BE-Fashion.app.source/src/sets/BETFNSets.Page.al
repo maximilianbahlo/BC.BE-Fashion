@@ -10,6 +10,7 @@ page 5079362 "BET FN Sets"
     DataCaptionFields = "No.";
     PageType = ListPlus;
     SourceTable = Item;
+    Extensible = true;
 
     layout
     {

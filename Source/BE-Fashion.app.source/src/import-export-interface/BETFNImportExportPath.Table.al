@@ -11,6 +11,7 @@ table 5407539 "BET FN Import Export Path"
     LookupPageId = "BET FN Import Export Paths";
     DataClassification = CustomerContent;
     Access = Public;
+    Extensible = true;
 
     fields
     {

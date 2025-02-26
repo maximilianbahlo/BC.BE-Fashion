@@ -9,6 +9,7 @@ table 5407679 "BET FN Scan Check Line"
     LookupPageId = "BET FN MDE Whse Rec Scan Stat";
     DrillDownPageId = "BET FN MDE Whse Rec Scan Stat";
     Access = Public;
+    Extensible = true;
 
     fields
     {

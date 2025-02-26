@@ -10,6 +10,7 @@ page 5079218 "BET FN Bundle Line"
     Caption = 'Bundle Line';
     PageType = Worksheet;
     SourceTable = "BET FN Bundle Line";
+    Extensible = true;
 
     layout
     {

@@ -11,6 +11,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
     SourceTable = "BET FN Stocktaking Depr";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

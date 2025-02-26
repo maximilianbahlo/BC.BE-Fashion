@@ -12,6 +12,7 @@ page 5407750 "BET FN EDI Partner List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN EDI Partner";
+    Extensible = true;
 
     layout
     {

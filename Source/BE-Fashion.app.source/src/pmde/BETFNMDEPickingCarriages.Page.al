@@ -9,6 +9,7 @@ page 5407719 "BET FN MDE Picking Carriages"
     PageType = List;
     SourceTable = "BET FN Picking Carriage Header";
     UsageCategory = None;
+    Extensible = true;
 
     layout
     {

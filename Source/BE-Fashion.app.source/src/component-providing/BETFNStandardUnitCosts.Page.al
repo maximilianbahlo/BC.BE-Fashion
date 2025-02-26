@@ -9,6 +9,7 @@ page 5407611 "BET FN Standard Unit Costs"
     SourceTable = "BET FN Standard Unit Cost";
     UsageCategory = Documents;
     DelayedInsert = true;
+    Extensible = true;
 
     layout
     {

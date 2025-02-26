@@ -13,6 +13,7 @@ page 5232597 "BET FN IN REMADV Archive Subp"
     PageType = ListPart;
     SourceTable = "BET FN IN REMADV Line Archive";
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {

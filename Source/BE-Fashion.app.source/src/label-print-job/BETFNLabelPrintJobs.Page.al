@@ -11,6 +11,7 @@ page 5079320 "BET FN Label Print Jobs"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Label Print Job Header";
+    Extensible = true;
 
     layout
     {

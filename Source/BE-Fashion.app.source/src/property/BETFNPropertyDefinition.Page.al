@@ -10,6 +10,7 @@ page 5138714 "BET FN Property Definition"
     PopulateAllFields = true;
     SourceTable = "BET FN Property Definition";
     UsageCategory = Lists;
+    Extensible = true;
 
     layout
     {

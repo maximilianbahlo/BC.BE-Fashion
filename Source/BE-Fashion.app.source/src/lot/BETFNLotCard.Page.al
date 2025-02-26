@@ -12,6 +12,7 @@ page 5079211 "BET FN Lot Card"
     SourceTable = "BET FN Lot Header";
     UsageCategory = None;
     ApplicationArea = All;
+    Extensible = true;
 
     layout
     {
