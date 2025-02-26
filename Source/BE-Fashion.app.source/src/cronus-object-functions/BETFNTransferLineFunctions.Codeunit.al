@@ -99,16 +99,18 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     procedure OnAfterValidateVariantCode_FN(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
         // Übernommen aus TAB5741 "Transfer Line" - Variant Code - OnValidate().
 
-        if Rec."Variant Code" <> '' then begin
-            ItemVariant_LT.Get(Rec."Item No.", Rec."Variant Code");
-            Rec."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-            Rec."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-            Rec."BET FN Size" := ItemVariant_LT."BET FN Size";
-        end;
-
+        OnBeforeSetFashionAtrributes(Rec, IsHandled);
+        if not IsHandled then
+            if Rec."Variant Code" <> '' then begin
+                ItemVariant_LT.Get(Rec."Item No.", Rec."Variant Code");
+                Rec."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                Rec."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                Rec."BET FN Size" := ItemVariant_LT."BET FN Size";
+            end;
         if Rec."Variant Code" <> xRec."Variant Code" then
             Rec."BET FN EAN Code" := '';
 
@@ -368,8 +370,8 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     /// ReservationIsDisabled_FN.
     /// </summary>
     /// <returns>Return value of type Boolean.</returns>
-   [Obsolete('#18447 FashionSetup."Disable Reservation --> removed', '25.1')]
-   procedure ReservationIsDisabled_FN(): Boolean
+    [Obsolete('#18447 FashionSetup."Disable Reservation --> removed', '25.1')]
+    procedure ReservationIsDisabled_FN(): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
@@ -558,6 +560,11 @@ codeunit 5079406 "BET FN Transfer Line Functions"
             Error(CancelledErr);
 
         exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetFashionAtrributes(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
