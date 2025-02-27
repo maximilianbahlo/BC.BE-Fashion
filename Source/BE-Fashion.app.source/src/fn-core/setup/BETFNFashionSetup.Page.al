@@ -33,9 +33,6 @@ page 5079200 "BET FN Fashion Setup"
                 field("Printjob One Piece One Line"; Rec."Printjob One Piece One Line")
                 {
                 }
-                field("Default Reduction Level"; Rec."Default Reduction Level")
-                {
-                }
                 field("Assembly Order with Produc.Bom"; Rec."Assembly Order with Produc.Bom")
                 {
                 }
@@ -677,6 +674,9 @@ page 5079200 "BET FN Fashion Setup"
                             if Rec."Use Price Notif. Entry" then
                                 UsePriceNotifEntryEnabled := false;
                         end;
+                    }
+                    field("Default Reduction Level"; Rec."Default Reduction Level")
+                    {
                     }
                 }
                 group(Migration)
