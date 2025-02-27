@@ -56,6 +56,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
                 Customer_LT: Record Customer;
                 Vendor_LT: Record Vendor;
                 ProvisionLinesExistingErr: Label 'Commission lines already exist for Agent "%1".', Comment = '%1';
+                IsHandled: Boolean;
             begin
                 TestField(Status, Status::open);
 
@@ -65,6 +66,11 @@ table 5079327 "BET FN Commission Calcu Hdr"
                     if not CommisionLine_LT.IsEmpty() then
                         Error(ProvisionLinesExistingErr, xRec."Agent No.");
                 end;
+
+                IsHandled := false;
+                OnAfterCheckLinesExisting_ValidateAgentNo(Rec, IsHandled);
+                if IsHandled then
+                    exit;
 
                 if "Agent No." <> '' then begin
                     Agent_LT.Get("Agent No.");
@@ -382,6 +388,11 @@ table 5079327 "BET FN Commission Calcu Hdr"
             Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckLinesExisting_ValidateAgentNo(var CommissionCalcuHdr: Record "BET FN Commission Calcu Hdr"; var IsHandled: Boolean)
+    begin
     end;
 }
 

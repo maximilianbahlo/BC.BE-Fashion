@@ -18,7 +18,13 @@ codeunit 5079326 "BET FN Commission Mgt"
         AmtVATLCY_L: Decimal;
         Commission_L: Decimal;
         MinAmtFilterUpperValue_L: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcCommissionFromDocComLine(DocCommissionLine_PT, DocAmt_P, DocAmtVAT_P, DocDiscPercent_P, IsHandled);
+        if IsHandled then
+            exit;
+
         AmtLCY_L := DocAmt_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
         AmtVATLCY_L := DocAmtVAT_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
 
@@ -577,6 +583,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
             GetCommissionFromPostedInvoice(DocumentCommissionLine_LT, SalesLine_PT);
 
+            OnBeforeDocumentCommissionLineInsert_CreateSalesCommissionLines(DocumentCommissionLine_LT, SalesLine_PT, Agent_LT);
+
             DocumentCommissionLine_LT.Insert();
 
             AgentsAssigned_LT.Reset();
@@ -697,6 +705,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 end;
             SalesLine_PT.FieldName("BET FN Agent No"):
                 CreateSalesCommissionLines(SalesLine_PT);
+
+            else
+                OnCaseChangedFieldNameElse_UpdateSalesCommissionLines(ChangedFieldName, SalesLine_PT);
         end;
     end;
 
@@ -1267,6 +1278,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Size := SalesInvLine_PT."BET FN Size";
                 CommissionEntry_LT.Colour := SalesInvLine_PT."BET FN Colour";
                 CommissionEntry_LT."Order Season" := SalesInvLine_PT."BET FN Order Season";
+
+                OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesInv(CommissionEntry_LT, DocumentCommissionLine_LT, SalesInvLine_PT, SalesInvHeader_PT, SalesLine_PT);
+
                 CommissionEntry_LT.Insert(true);
 
                 TransferDocCommToPstdDocComm(DocumentCommissionLine_LT, SalesInvLine_PT."Document No.", SalesInvLine_PT."Line No.");
@@ -1350,6 +1364,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Size := SalesCrMemoLine_PT."BET FN Size";
                 CommissionEntry_LT.Colour := SalesCrMemoLine_PT."BET FN Colour";
                 CommissionEntry_LT."Order Season" := SalesCrMemoLine_PT."BET FN Order Season";
+
+                OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesCrMemo(CommissionEntry_LT, DocumentCommissionLine_LT, SalesCrMemoLine_PT, SalesCrMemoHeader_PT, SalesLine_PT);
+
                 CommissionEntry_LT.Insert(true);
 
                 TransferDocCommToPstdDocComm(DocumentCommissionLine_LT, SalesCrMemoLine_PT."Document No.", SalesCrMemoLine_PT."Line No.");
@@ -1679,6 +1696,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
+
+        OnBeforeCommissionLineCalcSums_CreatePurchInvFromComDoc(CommissionLine_LT, CommCalculationHeader_PT);
+
         CommissionLine_LT.CalcSums("Commission (Agent)");
         if CommissionLine_LT."Commission (Agent)" <= 0 then
             CreateCreditMemo := true;
@@ -1708,6 +1728,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         PurchaseHeader_LT.Validate("Expected Receipt Date", WorkDate());
         PurchaseHeader_LT.Validate("Currency Code", CommCalculationHeader_PT."Currency Code (Agent)");
         PurchaseHeader_LT."BET FN Created From Commission" := true;
+
+        OnBeforeModifyPurchasHeader_CreatePurchInvFromComDoc(PurchaseHeader_LT, CommCalculationHeader_PT);
+
         PurchaseHeader_LT.Modify();
 
         NextNo_L := 10000;
@@ -1727,6 +1750,9 @@ codeunit 5079326 "BET FN Commission Mgt"
             else
                 PurchaseLine_LT.Validate("Direct Unit Cost", CommissionLine_LT."Commission (Agent)");
             PurchaseLine_LT.Description := Format(CommissionFromTxt + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
+
+            OnBeforeModifyPurchaseLine_CreatePurchInvFromComDoc(PurchaseLine_LT, CommCalculationHeader_PT);
+
             PurchaseLine_LT.Modify();
 
             if CreateCreditMemo then
@@ -2031,6 +2057,64 @@ codeunit 5079326 "BET FN Commission Mgt"
     local procedure OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader: Record "BET FN Commission Calcu Hdr";
                                                                          PurchaseHeader: Record "Purchase Header";
                                                                          var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesCrMemo(var CommissionEntry: Record "BET FN Commission Entry";
+                                                                                   DocumentCommissionLine: Record "BET FN Document Commission Ln";
+                                                                                   SalesCrMemoLine: Record "Sales Cr.Memo Line";
+                                                                                   SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+                                                                                   SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesInv(var CommissionEntry: Record "BET FN Commission Entry";
+                                                                                DocumentCommissionLine: Record "BET FN Document Commission Ln";
+                                                                                SalesInvLine: Record "Sales Invoice Line";
+                                                                                SalesInvHeader: Record "Sales Invoice Header";
+                                                                                SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCommissionLineCalcSums_CreatePurchInvFromComDoc(var CommissionLine: Record "BET FN Commission Calcu Ln";
+                                                                            var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchasHeader_CreatePurchInvFromComDoc(var PurchaseHeader: Record "Purchase Header";
+                                                                         var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseLine_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line";
+                                                                        var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCaseChangedFieldNameElse_UpdateSalesCommissionLines(ChangedFieldName: Text[100];
+                                                                          SalesLine_PT: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDocumentCommissionLineInsert_CreateSalesCommissionLines(var DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+                                                                                    var SalesLine_PT: Record "Sales Line";
+                                                                                    Agent_LT: Record "BET FN Agent")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcCommissionFromDocComLine(var DocCommissionLine: Record "BET FN Document Commission Ln";
+                                                         DocAmt: Decimal;
+                                                         DocAmtVAT: Decimal;
+                                                         DocDiscPercent: Decimal;
+                                                         var IsHandled: Boolean)
     begin
     end;
 }
