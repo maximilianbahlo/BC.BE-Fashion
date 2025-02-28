@@ -20,13 +20,16 @@ page 5232583 "BET FN Item Picture Part"
     {
         area(Content)
         {
-            field(Picture; Rec.Picture)
+            field(Picture; TempGlobalItem.Picture)  // use temporary record to show the picture and not to change the item record itself to avoid error´s if MDM is used
             {
+                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the item.';
+
             }
             field(NoOfPicturesText; NoOfPicturesText)
             {
+                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the number of pictures assigned to the item.';
 
@@ -79,6 +82,28 @@ page 5232583 "BET FN Item Picture Part"
                     BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
+            action(PreviousPicture)
+            {
+                Image = PreviousRecord;
+                Caption = 'Previous Picture';
+                ToolTip = 'Show the previous picture.';
+
+                trigger OnAction()
+                begin
+                    ShowPreviousPicture();
+                end;
+            }
+            action(NextPicture)
+            {
+                Image = NextRecord;
+                Caption = 'Next Picture';
+                ToolTip = 'Show the next picture.';
+
+                trigger OnAction()
+                begin
+                    ShowNextPicture();
+                end;
+            }
         }
     }
 
@@ -101,8 +126,13 @@ page 5232583 "BET FN Item Picture Part"
     end;
 
     var
-        UserHideAttachment: Boolean;
-        NoOfPicturesText: Text[30];
+        TempGlobalItem: Record Item temporary;
+        BETFNFashionDocumentGlob, BETFNFashionDocumentDefault : Record "BET FN Fashion Document";
+        UserHideAttachment, HasFnDocuments, HasPicOnRec, HasDefaultPic, ShowItemPic, ShowDefaultPic : Boolean;
+        NoOfPicturesText: Text[50];
+        LastItemNo: Code[20];
+        ShowFnDoc, FnDocCount : Integer;
+        PicType: Enum "BET FN Item Picture Part Type";
 
     procedure SetHideAttachment(HideAttachment: Boolean)
     begin
@@ -113,36 +143,151 @@ page 5232583 "BET FN Item Picture Part"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1: number of pictures';
+        ItemPictureLbl: Label ' (Item Picture)';
+        DefaultPictureLbl: Label ' (Default Picture)';
+        NewText: Text;
     begin
         // Get no. of pictures for current item
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", Database::Item);
         BETFNFashionDocument.SetRange("Source SystemId", Rec.SystemId);
         BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
-        exit(StrSubstNo(NoOfPicturesTextLbl, BETFNFashionDocument.Count()));
+        if BETFNFashionDocument.IsEmpty() then begin
+            NewText := StrSubstNo(NoOfPicturesTextLbl, 0);
+            FnDocCount := 0;
+        end else begin
+            FnDocCount := BETFNFashionDocument.Count();
+            NewText := StrSubstNo(NoOfPicturesTextLbl, FnDocCount);
+        end;
+
+        if ShowFnDoc > FnDocCount then
+            ShowFnDoc := 1;
+        if FnDocCount = 0 then
+            ShowFnDoc := 0;
+
+        case true of
+            ShowItemPic:
+                NewText += ItemPictureLbl;
+            ShowDefaultPic:
+                NewText += DefaultPictureLbl;
+            ShowFnDoc > 0:
+                if FnDocCount > 1 then
+                    NewText += ' (' + Format(ShowFnDoc) + '/' + Format(FnDocCount) + ')';
+        end;
+
+        exit(NewText);
     end;
 
     local procedure GetPicture()
-    var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
-        // Get image for item
+        // Get images for item
         if UserHideAttachment then
             exit;
 
-        // Show MediaSet field from item - bugged in bc16
-        if IsNullGuid(Rec.Picture.MediaId()) then begin
-            // Use fashion documents if item has no image on own record
-            Clear(Rec.Picture);
-
-            BETFNFashionDocument.Reset();
-            BETFNFashionDocument.SetRange("Source Table", Database::Item);
-            BETFNFashionDocument.SetRange("Source SystemId", Rec.SystemId);
-            BETFNFashionDocument.SetRange("Default Picture", true);
-
-            if BETFNFashionDocument.FindFirst() then
-                Rec.Picture := BETFNFashionDocument.Media;
+        // Reset variables if "Item No." has changed - if the page is reloaded we want to show the picture which was shown before and not jump back to the first one
+        if LastItemNo <> Rec."No." then begin
+            ShowItemPic := false;
+            ShowDefaultPic := false;
+            ShowFnDoc := 0;
+            FnDocCount := 0;
         end;
+
+        // Show MediaSet field from item - first priority
+        HasPicOnRec := not IsNullGuid(Rec.Picture.MediaId());
+        if not HasPicOnRec and ShowItemPic then // item picture was deleted
+            ShowItemPic := false;
+
+        // Show default picture - second priority
+        BETFNFashionDocumentDefault.Reset();
+        BETFNFashionDocumentDefault.SetRange("Source Table", Database::Item);
+        BETFNFashionDocumentDefault.SetRange("Source SystemId", Rec.SystemId);
+        BETFNFashionDocumentDefault.SetRange("Default Picture", true);
+        HasDefaultPic := not BETFNFashionDocumentDefault.IsEmpty;
+        if not HasDefaultPic and ShowDefaultPic then // default picture was deleted
+            ShowDefaultPic := false;
+
+        // Show fashion documents - third priority
+        BETFNFashionDocumentGlob.Reset();
+        BETFNFashionDocumentGlob.SetRange("Source Table", Database::Item);
+        BETFNFashionDocumentGlob.SetRange("Source SystemId", Rec.SystemId);
+        BETFNFashionDocumentGlob.SetRange("Use for Factbox Scrolling", true);
+        HasFnDocuments := not BETFNFashionDocumentGlob.IsEmpty;
+        if not HasFnDocuments and (ShowFnDoc > 0) then  // fashion documents were deleted
+            ShowFnDoc := 0;
+
+        case true of                // check wich pictures are attached to this item
+            HasPicOnRec:            // item picture
+                begin
+                    TempGlobalItem.Picture := Rec.Picture; // use temporary record to show the picture and not change the item record itself to avoid error´s if MDM is used
+                    PicType := PicType::"Item Picture";
+                    if HasDefaultPic then
+                        BETFNFashionDocumentDefault.FindFirst();
+                end;
+            HasDefaultPic:          // default picture
+                begin
+                    BETFNFashionDocumentDefault.FindFirst();
+                    TempGlobalItem.Picture := BETFNFashionDocumentDefault.Media;
+                    PicType := PicType::"Default Picture";
+                end;
+            HasFnDocuments:        // fashion documents
+                begin
+                    FnDocCount := BETFNFashionDocumentGlob.Count;
+                    if ShowFnDoc > 0 then
+                        if FnDocCount < ShowFnDoc then
+                            ShowFnDoc := 0;
+                    BETFNFashionDocumentGlob.FindFirst();
+                    TempGlobalItem.Picture := BETFNFashionDocumentGlob.Media;
+                    PicType := PicType::"Fashion Documents";
+                end;
+            else
+                Clear(BETFNFashionDocumentGlob);
+                Clear(BETFNFashionDocumentDefault);
+                Clear(TempGlobalItem);
+                PicType := PicType::"No picture";
+        end;
+
+        case true of                // find the picture which was shown before if the item no. hasn´t changed
+            ShowItemPic:            // item picture was shown before
+                begin
+                    TempGlobalItem.Picture := Rec.Picture;
+                    PicType := PicType::"Item Picture";
+                end;
+            ShowDefaultPic:         // default picture was shown before
+                begin
+                    TempGlobalItem.Picture := BETFNFashionDocumentDefault.Media;
+                    PicType := PicType::"Default Picture";
+                end;
+            ShowFnDoc > 0:         // fashion documents were shown before
+                begin
+                    BETFNFashionDocumentGlob.FindSet();
+                    BETFNFashionDocumentGlob.Next(ShowFnDoc - 1);
+                    TempGlobalItem.Picture := BETFNFashionDocumentGlob.Media;
+                    PicType := PicType::"Fashion Documents";
+                end;
+            else                    // no picture was shown before
+                case true of
+                    HasPicOnRec:    // show item picture
+                        begin
+                            ShowItemPic := true;
+                            ShowDefaultPic := false;
+                            ShowFnDoc := 0;
+                        end;
+                    HasDefaultPic:  // show default picture
+                        begin
+                            ShowItemPic := false;
+                            ShowDefaultPic := true;
+                            ShowFnDoc := 0;
+                        end;
+                    HasFnDocuments: // show first fashion document
+                        begin
+                            ShowItemPic := false;
+                            ShowDefaultPic := false;
+                            ShowFnDoc := 1;
+                        end;
+                end;
+        end;
+
+        LastItemNo := Rec."No.";    // save the current item no. to compare to the item no the next time this function is called
     end;
 
     local procedure OpenFashionDocumentsForColoursAssigned()
@@ -206,6 +351,81 @@ page 5232583 "BET FN Item Picture Part"
         BETFNFashionDocumentsPics.SetTableView(BETFNFashionDocument);
         BETFNFashionDocumentsPics.SetShowColour(false);
         BETFNFashionDocumentsPics.Run();
+    end;
+
+    local procedure ShowNextPicture()
+    begin
+        case PicType of
+            PicType::"Item Picture":     // MediaSet of item rec
+                if HasDefaultPic then begin
+                    PicType := PicType::"Default Picture";
+                    TempGlobalItem.Picture := BETFNFashionDocumentDefault.Media;
+                    ShowItemPic := false;
+                    ShowDefaultPic := true;
+                    ShowFnDoc := 0;
+                end else
+                    if HasFnDocuments then begin
+                        BETFNFashionDocumentGlob.FindFirst();
+                        TempGlobalItem.Picture := BETFNFashionDocumentGlob.Media;
+                        PicType := PicType::"Fashion Documents";
+                        ShowItemPic := false;
+                        ShowDefaultPic := false;
+                        ShowFnDoc := 1;
+                    end;
+            PicType::"Default Picture": // Default Picture
+                if HasFnDocuments then begin
+                    BETFNFashionDocumentGlob.FindFirst();
+                    TempGlobalItem.Picture := BETFNFashionDocumentGlob.Media;
+                    PicType := PicType::"Fashion Documents";
+                    ShowItemPic := false;
+                    ShowDefaultPic := false;
+                    ShowFnDoc := 1;
+                end;
+            PicType::"Fashion Documents": // Fashion Documents
+                if BETFNFashionDocumentGlob.Next() = 1 then begin
+                    TempGlobalItem.Picture := BETFNFashionDocumentGlob.Media;
+                    ShowItemPic := false;
+                    ShowDefaultPic := false;
+                    ShowFnDoc += 1;
+                end;
+        end;
+    end;
+
+    local procedure ShowPreviousPicture()
+    begin
+        case PicType of
+            PicType::"Item Picture":
+                ;   // no action because it's the first picture
+            PicType::"Default Picture":
+                if HasPicOnRec then begin
+                    PicType := PicType::"Item Picture";
+                    TempGlobalItem.Picture := Rec.Picture;
+                    ShowItemPic := true;
+                    ShowDefaultPic := false;
+                    ShowFnDoc := 0;
+                end;
+            PicType::"Fashion Documents":
+                if BETFNFashionDocumentGlob.Next(-1) = -1 then begin
+                    TempGlobalItem.Picture := BETFNFashionDocumentGlob.Media;
+                    ShowItemPic := false;
+                    ShowDefaultPic := false;
+                    ShowFnDoc -= 1;
+                end else
+                    if HasDefaultPic then begin
+                        PicType := PicType::"Default Picture";
+                        TempGlobalItem.Picture := BETFNFashionDocumentDefault.Media;
+                        ShowItemPic := false;
+                        ShowDefaultPic := true;
+                        ShowFnDoc := 0;
+                    end else
+                        if HasPicOnRec then begin
+                            PicType := PicType::"Item Picture";
+                            TempGlobalItem.Picture := Rec.Picture;
+                            ShowItemPic := true;
+                            ShowDefaultPic := false;
+                            ShowFnDoc := 0;
+                        end;
+        end;
     end;
 
     [IntegrationEvent(false, false)]
