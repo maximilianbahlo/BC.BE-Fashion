@@ -14,7 +14,7 @@
         },
         {
             "id": "LC0003",
-            "action": "None",
+            "action": "Warning",
             "justification": "[modified] Do not use an Object ID for properties or variable declarations."
         },
         {
