@@ -311,6 +311,10 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                 StartScanReturnOrder();
             ActionType_G::"Finish Document":
                 FinishScan();
+            else begin
+                OnStartActionElseCase(ActionType_G, SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT, ToLocation_GT);
+                CurrPage.Close();
+            end;
         end;
     end;
 
@@ -378,6 +382,8 @@ page 5594109 "BET FN Scan Pull B. and Rest."
             end;
         end;
 
+        OnValidateSourceDocumentNoOnBeforeStartAction(ActionType_G, RestackingScanRequest_GT, PullBackScanRequest_GT, FromLocation_GT, ToLocation_GT);
+
         if not ToLocation_GT.Get(ToLocation_GT.Code) then
             Clear(ToLocation_GT);
 
@@ -397,6 +403,16 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateSourcDocumentNo(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnStartActionElseCase(ActionType: Enum "BET FN Pull Back Action Types"; SourceDocumentType: Option; SourceDocumentNo: Code[35]; FromLocation: Record Location; ToLocation: Record Location)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateSourceDocumentNoOnBeforeStartAction(var ActionType: Enum "BET FN Pull Back Action Types"; RestackingScanRequest: Record "BET FN Restacking Scan Request"; PullBackScanRequest: Record "BET FN Pull Back Scan Request"; FromLocation: Record Location; ToLocation: Record Location)
     begin
     end;
 }
