@@ -382,10 +382,10 @@ page 5594109 "BET FN Scan Pull B. and Rest."
             end;
         end;
 
-        OnValidateSourceDocumentNoOnBeforeStartAction(ActionType_G, RestackingScanRequest_GT, PullBackScanRequest_GT, FromLocation_GT, ToLocation_GT);
-
         if not ToLocation_GT.Get(ToLocation_GT.Code) then
             Clear(ToLocation_GT);
+
+        OnValidateSourceDocumentNoOnBeforeStartAction(ActionType_G, RestackingScanRequest_GT, PullBackScanRequest_GT, FromLocation_GT, ToLocation_GT);
 
         StartAction();
     end;
