@@ -29333,7 +29333,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 196504308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create OUT SLSRPT</source>
-          <target state="translated">Errichte OUT SLSRPT </target>
+          <target state="translated">Errichte OUT SLSRPT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Create OUT SLSRPT - Property Caption</note>
         </trans-unit>
@@ -39935,7 +39935,7 @@
         </trans-unit>
         <trans-unit id="Table 171533787 - Field 2376959225 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size 14</source>
-          <target state="translated">Größe 14 </target>
+          <target state="translated">Größe 14</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Generic Matrix - Field Field 14 - Property Caption</note>
         </trans-unit>
@@ -40031,7 +40031,7 @@
         </trans-unit>
         <trans-unit id="Table 171533787 - Field 787094243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size 21</source>
-          <target state="translated">Größe 21 </target>
+          <target state="translated">Größe 21</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Generic Matrix - Field Field 21 - Property Caption</note>
         </trans-unit>
@@ -40139,7 +40139,7 @@
         </trans-unit>
         <trans-unit id="Table 171533787 - Field 3176760587 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size 3</source>
-          <target state="translated">Größe 3 </target>
+          <target state="translated">Größe 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Generic Matrix - Field Field 3 - Property Caption</note>
         </trans-unit>
@@ -40151,7 +40151,7 @@
         </trans-unit>
         <trans-unit id="Table 171533787 - Field 1169046939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size 30</source>
-          <target state="translated">Größe 30 </target>
+          <target state="translated">Größe 30</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Generic Matrix - Field Field 30 - Property Caption</note>
         </trans-unit>
@@ -80933,7 +80933,7 @@
         </trans-unit>
         <trans-unit id="Table 2961328428 - Field 2693391589 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Info Code</source>
-          <target state="translated">Informationscode </target>
+          <target state="translated">Informationscode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mobile Item Info - Field Info Code - Property Caption</note>
         </trans-unit>
@@ -140633,7 +140633,7 @@
         </trans-unit>
         <trans-unit id="Table 173334313 - Field 3524145780 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size 14</source>
-          <target state="translated">Größe 14 </target>
+          <target state="translated">Größe 14</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Rslts Chief Exectv Info - Field Size 14 - Property Caption</note>
         </trans-unit>
@@ -140681,7 +140681,7 @@
         </trans-unit>
         <trans-unit id="Table 173334313 - Field 4203508458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size 3</source>
-          <target state="translated">Größe 3 </target>
+          <target state="translated">Größe 3</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Rslts Chief Exectv Info - Field Size 3 - Property Caption</note>
         </trans-unit>
@@ -158636,6 +158636,12 @@
           <target state="translated">Bitte prüfen Sie, ob BI-Reports angepasst werden müssen, da nun die Eingangsüberschussfelder in den Einkaufszeilentabellen verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Feature Key Mgt - Method ShowOverReceiptBIMessage - NamedType OverReceiptBIMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544170922 - Method 2607590604 - NamedType 3195214015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Before Scanning, please define Shipping Stations and assign printers on pages 'Shipping Stations' and 'Shpg Stat Rel Rpts'.</source>
+          <target state="translated">Bitte richten Sie vor dem Scannen die Versandplätze und Drucker auf den Seiten "Versandplätze" und "Vers.-plätze zugeh. Ber." ein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Feature Key Mgt - Method ShowShippingStationHint - NamedType ShipingStationEnabledTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2788602145 - NamedType 1943873903" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must sign out and then sign in again to make the changes take effect.</source>
@@ -183105,6 +183111,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EAN List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2981069949 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EAN; GTIN; UPC; EAN Code; GTIN Code; UPC Code; EAN Codes; GTIN Codes; UPC Codes</source>
+          <target state="translated">EAN; GTIN; UPC; EAN Code; GTIN Code; UPC Code; EAN Codes; GTIN Codes; UPC Codes</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EAN List - Property AdditionalSearchTerms</note>
+        </trans-unit>
         <trans-unit id="Page 2981069949 - Control 2512543841 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
           <target state="translated">Gibt 'Beschreibung' an.</target>
@@ -204153,6 +204165,18 @@
           <note from="Developer" annotates="general" priority="2">%1: number of pictures</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
+        <trans-unit id="Page 2032218999 - Method 2917400936 - NamedType 4180034541" size-unit="char" translate="yes" xml:space="preserve">
+          <source> (Item Picture)</source>
+          <target state="translated"> (Artikelbild)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType ItemPictureLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 2032218999 - Method 2917400936 - NamedType 2613029319" size-unit="char" translate="yes" xml:space="preserve">
+          <source> (Default Picture)</source>
+          <target state="translated"> (Standardbild)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType DefaultPictureLbl</note>
+        </trans-unit>
         <trans-unit id="Page 2032218999 - Control 1138001662 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of pictures assigned to the item.</source>
           <target state="translated">Gibt die Anzahl der Bilder an, die dem Artikel zugeordnet sind.</target>
@@ -204177,6 +204201,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action EditFashionDocuments - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2032218999 - Action 4141466445 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show the next picture.</source>
+          <target state="translated">Zeigt das nächste Bild an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action NextPicture - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2032218999 - Action 4141466445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next Picture</source>
+          <target state="translated">Nächstes Bild</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action NextPicture - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2032218999 - Action 2577764062 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show all pictures for colours that are assigned to this item.</source>
           <target state="translated">Alle Bilder anzeigen für Farben, die diesem Artikel zugeordnet sind.</target>
@@ -204200,6 +204236,18 @@
           <target state="translated">Artikelbilder anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action OpenFashionDocumentsForItemAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2032218999 - Action 2821552751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show the previous picture.</source>
+          <target state="translated">Zeig das vorhergehende Bild.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action PreviousPicture - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2032218999 - Action 2821552751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Previous Picture</source>
+          <target state="translated">Vorhergehendes Bild</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action PreviousPicture - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1877309369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line</source>
@@ -255941,7 +255989,7 @@
         </trans-unit>
         <trans-unit id="Report 4231811759 - ReportDataItem 1994964448 - Method 72583909 - NamedType 772514402" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating PRICAT Catalog</source>
-          <target state="translated">Errichte PRICAT Katalog </target>
+          <target state="translated">Errichte PRICAT Katalog</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Crt Qte As PRICAT Ctlg - ReportDataItem Customer - Method OnPreDataItem - NamedType CreatingPricatLbl</note>
         </trans-unit>
@@ -282155,7 +282203,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 778660209 - Field 962574211 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1487222247">
           <source>Manage Fashion Dimensions on this Category.</source>
-          <target state="needs-adaptation">Zulässige Fashion Dimensionen dieser Kategorie</target>
+          <target state="translated">Zulässige Fashion Dimensionen dieser Kategorie.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Category Ext - Field BET FN Manage Dims - Property ToolTip</note>
         </trans-unit>
@@ -307814,6 +307862,36 @@
           <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Picture Level - EnumValue Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 613266703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Picture Part Type</source>
+          <target state="translated">Artikelbild</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Picture Part Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 613266703 - EnumValue 3277431561 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Picture</source>
+          <target state="translated">Standardbild</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Picture Part Type - EnumValue Default Picture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 613266703 - EnumValue 286947900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Documents</source>
+          <target state="translated">Fashion Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Picture Part Type - EnumValue Fashion Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 613266703 - EnumValue 2078872523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Picture</source>
+          <target state="translated">Artikelbild</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Picture Part Type - EnumValue Item Picture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 613266703 - EnumValue 2356526983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>no picture</source>
+          <target state="translated">kein Bild</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Picture Part Type - EnumValue No picture - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 602967262 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default</source>
