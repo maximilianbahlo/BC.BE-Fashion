@@ -44,12 +44,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             case CommissionCode_LT.Type of
                 CommissionCode_LT.Type::"Gross Turnover":
                     begin
-                        DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT.Amount;
+                        DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT."Amount Including VAT";
                         CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, AmtVATLCY_L);
                     end;
                 CommissionCode_LT.Type::"Net Turnover":
                     begin
-                        DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT."Amount Including VAT";
+                        DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT.Amount;
                         CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, AmtLCY_L);
                     end;
             end;
