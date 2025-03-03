@@ -85949,7 +85949,7 @@
         </trans-unit>
         <trans-unit id="Table 1381184914 - Field 2890127198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Orders until Shipment Date</source>
-          <target state="translated">Aufträge bis Warenausgangsdatum</target>
+          <target state="translated">Aufträge bis Lieferungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Proposal Header - Field Sales Orders until Ship.-Date - Property Caption</note>
         </trans-unit>
