@@ -2115,7 +2115,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         SizeLine_LT: Record "BET FN Distribution Line Purch";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        SizeArray_L: array[20] of Code[10];
+        SizeArray_L: array[40] of Code[10];
         OrderNo_L: Code[20];
         Qty_L: Decimal;
         i: Integer;
@@ -2139,7 +2139,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         RecordRef_LRR.GetTable(SizeLine_LT);
 
-        for i := 1 to 20 do begin
+        for i := 1 to 40 do begin
             Clear(Size_L);
             FieldRef_LFR := RecordRef_LRR.Field(i + 199);
 
@@ -2160,7 +2160,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                 RecordRef_LRR.GetTable(DistributionLine_LT);
 
-                for i := 1 to 20 do begin
+                for i := 1 to 40 do begin
                     Clear(QtyTxt_L);
                     Clear(Qty_L);
 
@@ -2352,8 +2352,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         TransferHeader_LT.SetCurrentKey("Transfer-from Code", TransferHeader_LT."Transfer-to Code");
         TransferHeader_LT.SetRange("Transfer-from Code", DistributionLine_PT."Distribute from Location Code");
         TransferHeader_LT.SetRange("Transfer-to Code", DistributionLine_PT."Location Code");
-        TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN Item Request Header");
-        TransferHeader_LT.SetRange("BET FN Source No", DistributionLine_PT."Document No.");
+        TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN Distribution Hdr Purch");
+        TransferHeader_LT.SetRange("BET FN Source No", DistributionLine_PT."Distribution No.");
 
         if not TransferHeader_LT.Find('-') then begin
             TransferHeader_LT.Init();
@@ -2362,8 +2362,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             TransferHeader_LT.Validate("Transfer-from Code", DistributionLine_PT."Distribute from Location Code");
             TransferHeader_LT.Validate("Transfer-to Code", DistributionLine_PT."Location Code");
             TransferHeader_LT."Shipment Date" := WorkDate();
-            TransferHeader_LT."BET FN Source Type" := Database::"BET FN Item Request Header";
-            TransferHeader_LT."BET FN Source No" := DistributionLine_PT."Document No.";
+            TransferHeader_LT."BET FN Source Type" := Database::"BET FN Distribution Hdr Purch";
+            TransferHeader_LT."BET FN Source No" := DistributionLine_PT."Distribution No.";
             TransferHeader_LT.Modify();
         end;
 
