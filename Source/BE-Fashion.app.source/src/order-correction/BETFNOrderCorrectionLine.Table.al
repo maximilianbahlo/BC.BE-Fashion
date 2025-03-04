@@ -355,6 +355,7 @@ table 5079262 "BET FN Order Correction Line"
     trigger OnDelete()
     begin
         CorrectionDoc_GT.Get("Document No.");
+        CorrectionDoc_GT.TestField(Status, CorrectionDoc_GT.Status::Open);
         CorrectionDoc_GT.TestField("Posting Date", 0D);
     end;
 
@@ -371,6 +372,7 @@ table 5079262 "BET FN Order Correction Line"
         OrderCorrectionMgt_LC: Codeunit "BET FN Order Correction Mgt";
     begin
         CorrectionDoc_GT.Get("Document No.");
+        CorrectionDoc_GT.TestField(Status, CorrectionDoc_GT.Status::Open);
         CorrectionDoc_GT.TestField("Posting Date", 0D);
 
         OrderCorrectionMgt_LC.CorrLineTextDelete(Rec);
