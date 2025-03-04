@@ -1,4 +1,6 @@
 # BE-terna Fashion
+[![Board Status](https://dev.azure.com/BE-terna-Development/c61ba0e0-eb01-4746-ae5c-76ccb44da3d3/740dc888-ff13-4cde-89ea-58c1a10cd86a/_apis/work/boardbadge/f59972f0-3782-4ea8-b996-8f206b49273d?columnOptions=1)](https://dev.azure.com/BE-terna-Development/c61ba0e0-eb01-4746-ae5c-76ccb44da3d3/_boards/board/t/740dc888-ff13-4cde-89ea-58c1a10cd86a/Requirements/)
+
 [![CI/CD](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/CICD.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/CICD.yaml)
 [![Publish To Environment](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment.yaml)
 [![Test Next Major](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/NextMajor.yaml/badge.svg)](https://github.com/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/NextMajor.yaml)
