@@ -129,25 +129,27 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
     var
         SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
-        SalesShipmentLine_LT.ReadIsolation := SalesShipmentLine_LT.ReadIsolation::UpdLock;
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."Shipment No." <> '') and (SalesLine_PT."Shipment Line No." <> 0) then begin
+            SalesShipmentLine_LT.ReadIsolation := SalesShipmentLine_LT.ReadIsolation::UpdLock;
 
-        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."Shipment No." <> '') and (SalesLine_PT."Shipment Line No." <> 0) and SalesShipmentLine_LT.Get(SalesLine_PT."Shipment No.", SalesLine_PT."Shipment Line No.") then begin
-            if SalesShipmentLine_LT.Quantity < 0 then begin
-                if SalesLine_PT.Quantity > 0 then
-                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBeNegativeErr);
+            if SalesShipmentLine_LT.Get(SalesLine_PT."Shipment No.", SalesLine_PT."Shipment Line No.") then begin
+                if SalesShipmentLine_LT.Quantity < 0 then begin
+                    if SalesLine_PT.Quantity > 0 then
+                        SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBeNegativeErr);
 
-                if (SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 then
-                    Error(YouCannotChargeLessThanErr, SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity));
-            end else begin
-                if SalesLine_PT.Quantity < 0 then
-                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBePositiveErr);
+                    if (SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 then
+                        Error(YouCannotChargeLessThanErr, SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity));
+                end else begin
+                    if SalesLine_PT.Quantity < 0 then
+                        SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBePositiveErr);
 
-                if (SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 then
-                    Error(YouCannotChargeMoreThanErr, SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity));
+                    if (SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 then
+                        Error(YouCannotChargeMoreThanErr, SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity));
+                end;
+
+                SalesShipmentLine_LT.Validate("BET FN Quantity In Invoice", SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity);
+                SalesShipmentLine_LT.Modify();
             end;
-
-            SalesShipmentLine_LT.Validate("BET FN Quantity In Invoice", SalesShipmentLine_LT."BET FN Quantity In Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity);
-            SalesShipmentLine_LT.Modify();
         end;
     end;
 
@@ -182,25 +184,27 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
     var
         ReturnReceiptLine_LT: Record "Return Receipt Line";
     begin
-        ReturnReceiptLine_LT.ReadIsolation := ReturnReceiptLine_LT.ReadIsolation::UpdLock;
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Credit Memo") and (SalesLine_PT."Return Receipt No." <> '') and (SalesLine_PT."Return Receipt Line No." <> 0) then begin
+            ReturnReceiptLine_LT.ReadIsolation := ReturnReceiptLine_LT.ReadIsolation::UpdLock;
 
-        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Credit Memo") and (SalesLine_PT."Return Receipt No." <> '') and (SalesLine_PT."Return Receipt Line No." <> 0) and ReturnReceiptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.") then begin
-            if ReturnReceiptLine_LT.Quantity < 0 then begin
-                if SalesLine_PT.Quantity > 0 then
-                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBeNegativeErr);
+            if ReturnReceiptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.") then begin
+                if ReturnReceiptLine_LT.Quantity < 0 then begin
+                    if SalesLine_PT.Quantity > 0 then
+                        SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBeNegativeErr);
 
-                if (ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 then
-                    Error(YouCannotChargeLessThanErr, ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity));
-            end else begin
-                if SalesLine_PT.Quantity < 0 then
-                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBePositiveErr);
+                    if (ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 then
+                        Error(YouCannotChargeLessThanErr, ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity));
+                end else begin
+                    if SalesLine_PT.Quantity < 0 then
+                        SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBePositiveErr);
 
-                if (ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 then
-                    Error(YouCannotChargeMoreThanErr, ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity));
+                    if (ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 then
+                        Error(YouCannotChargeMoreThanErr, ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity));
+                end;
+
+                ReturnReceiptLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity);
+                ReturnReceiptLine_LT.Modify();
             end;
-
-            ReturnReceiptLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity);
-            ReturnReceiptLine_LT.Modify();
         end;
     end;
 
@@ -237,25 +241,27 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         CannotChargeLessErr: Label 'You can''t charge less than %1 units.', Comment = '%1';
         CannotChargeMoreErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
     begin
-        PurchaseReceiptLine_LT.ReadIsolation := PurchaseReceiptLine_LT.ReadIsolation::UpdLock;
+        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) then begin
+            PurchaseReceiptLine_LT.ReadIsolation := PurchaseReceiptLine_LT.ReadIsolation::UpdLock;
 
-        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) and PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
-            if PurchaseReceiptLine_LT.Quantity < 0 then begin
-                if PurchaseLine_PT.Quantity > 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
+            if PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
+                if PurchaseReceiptLine_LT.Quantity < 0 then begin
+                    if PurchaseLine_PT.Quantity > 0 then
+                        PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
 
-                if (PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
-                    Error(CannotChargeLessErr, PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity));
-            end else begin
-                if PurchaseLine_PT.Quantity < 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
+                    if (PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
+                        Error(CannotChargeLessErr, PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity));
+                end else begin
+                    if PurchaseLine_PT.Quantity < 0 then
+                        PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
 
-                if (PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
-                    Error(CannotChargeMoreErr, PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity));
+                    if (PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
+                        Error(CannotChargeMoreErr, PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity));
+                end;
+
+                PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
+                PurchaseReceiptLine_LT.Modify();
             end;
-
-            PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
-            PurchaseReceiptLine_LT.Modify();
         end;
     end;
 
@@ -290,25 +296,27 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";
     begin
-        ReturnShipmentLine_LT.ReadIsolation := ReturnShipmentLine_LT.ReadIsolation::UpdLock;
+        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) then begin
+            ReturnShipmentLine_LT.ReadIsolation := ReturnShipmentLine_LT.ReadIsolation::UpdLock;
 
-        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) and ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
-            if ReturnShipmentLine_LT.Quantity < 0 then begin
-                if PurchaseLine_PT.Quantity > 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
+            if ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
+                if ReturnShipmentLine_LT.Quantity < 0 then begin
+                    if PurchaseLine_PT.Quantity > 0 then
+                        PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
 
-                if (ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
-                    Error(YouCannotChargeLessThanErr, ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity));
-            end else begin
-                if PurchaseLine_PT.Quantity < 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
+                    if (ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
+                        Error(YouCannotChargeLessThanErr, ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity));
+                end else begin
+                    if PurchaseLine_PT.Quantity < 0 then
+                        PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
 
-                if (ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
-                    Error(YouCannotChargeMoreThanErr, ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity));
+                    if (ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
+                        Error(YouCannotChargeMoreThanErr, ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity));
+                end;
+
+                ReturnShipmentLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
+                ReturnShipmentLine_LT.Modify();
             end;
-
-            ReturnShipmentLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
-            ReturnShipmentLine_LT.Modify();
         end;
     end;
 
