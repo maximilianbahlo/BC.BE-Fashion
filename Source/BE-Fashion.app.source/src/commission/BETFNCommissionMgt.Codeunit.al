@@ -1751,7 +1751,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 PurchaseLine_LT.Validate("Direct Unit Cost", CommissionLine_LT."Commission (Agent)");
             PurchaseLine_LT.Description := Format(CommissionFromTxt + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
 
-            OnBeforeModifyPurchaseLine_CreatePurchInvFromComDoc(PurchaseLine_LT, CommCalculationHeader_PT);
+            OnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(PurchaseLine_LT, CommissionLine_LT);
 
             PurchaseLine_LT.Modify();
 
@@ -2090,9 +2090,17 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('#37250 Pending removal - event will be removed in future updates, use OnBeforeModifyPuchaseLn_CreatePurchInvFromComDoc', '25.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseLine_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line";
                                                                         var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
+
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line";
+                                                                     var CommissionLine: Record "BET FN Commission Calcu Ln")
     begin
     end;
 
