@@ -39,15 +39,16 @@ codeunit 5079357 "BET FN Ingredient Mgt"
     /// <param name="BETFNIngredientContent"></param>
     procedure GenerateIngredientContentDescription(var BETFNIngredientContent: Record "BET FN Ingredient Content")
     var
+        BETFNIngredientContentLocal: Record "BET FN Ingredient Content";
         BETFNIngredientContentLine: Record "BET FN Ingredient Content Line";
         BETFNFibre: Record "BET FN Fibre";
         IsHandled: Boolean;
         IngredientText: Text;
     begin
-        if BETFNIngredientContent.Code = '' then
+        if not BETFNIngredientContentLocal.Get(BETFNIngredientContent.Code) then
             exit;
 
-        OnBeforeGenerateIngredientContentDescription(BETFNIngredientContent, BETFNIngredientContent, IsHandled);
+        OnBeforeGenerateIngredientContentDescription2(BETFNIngredientContent, BETFNIngredientContentLine, IsHandled);
         if IsHandled then
             exit;
 
@@ -64,10 +65,12 @@ codeunit 5079357 "BET FN Ingredient Mgt"
                     IngredientText := IngredientText + ', ' + Format(BETFNIngredientContentLine."Fibre %") + '% ' + BETFNFibre.Description;
             until BETFNIngredientContentLine.Next() = 0;
 
-        BETFNIngredientContent.Description := CopyStr(IngredientText, 1, MaxStrLen(BETFNIngredientContent.Description));
-        BETFNIngredientContent.Modify();
+        if BETFNIngredientContent.Description <> IngredientText then begin
+            BETFNIngredientContent.Description := CopyStr(IngredientText, 1, MaxStrLen(BETFNIngredientContent.Description));
+            BETFNIngredientContent.Modify();
+        end;
 
-        OnAfterGenerateIngredientContentDescription(BETFNIngredientContent, IngredientText, BETFNIngredientContent);
+        OnAfterGenerateIngredientContentDescription2(BETFNIngredientContent, IngredientText, BETFNIngredientContentLine);
     end;
 
     procedure CheckIngredientContentExist(BETFNIngredientContent: Record "BET FN Ingredient Content"): Text;
@@ -85,13 +88,25 @@ codeunit 5079357 "BET FN Ingredient Mgt"
             exit(StrSubstNo(InformationTextLbl, BETFNIngredientContentLocal.Code));
     end;
 
+    [Obsolete('Replaced by OnBeforeGenerateIngredientContentDescription2. Second Variable is false', '25.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGenerateIngredientContentDescription(var Rec: Record "BET FN Ingredient Content"; var BETFNIngredientContent: Record "BET FN Ingredient Content"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Replaced by OnAfterGenerateIngredientContentDescription2. Second Variable is false', '25.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterGenerateIngredientContentDescription(var Rec: Record "BET FN Ingredient Content"; IngredientText: Text; var BETFNIngredientContent: Record "BET FN Ingredient Content")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGenerateIngredientContentDescription2(var Rec: Record "BET FN Ingredient Content"; var BETFNIngredientContentLine: Record "BET FN Ingredient Content Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGenerateIngredientContentDescription2(var Rec: Record "BET FN Ingredient Content"; IngredientText: Text; var BETFNIngredientContentLine: Record "BET FN Ingredient Content Line")
     begin
     end;
 
