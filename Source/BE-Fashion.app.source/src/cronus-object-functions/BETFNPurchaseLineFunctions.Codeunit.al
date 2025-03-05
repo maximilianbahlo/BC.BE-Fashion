@@ -1159,10 +1159,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// SetGLQty.
     /// </summary>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    [Obsolete('#37216 Pending removal - replaced by Default G/L Account Quantity in  Purchases & Payables Setup', '25.4')]
     procedure SetGLQty(var PurchaseLine_PT: Record "Purchase Line")
     begin
         // Set qty = 1     
-        PurchaseLine_PT.Validate(Quantity, 1);
     end;
 
     /// <summary>

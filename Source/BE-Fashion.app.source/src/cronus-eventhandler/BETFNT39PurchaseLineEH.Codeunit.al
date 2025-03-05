@@ -335,6 +335,8 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             PurchaseLineFunctions_LC.ValidateItemCategoryCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
+    
+    [Obsolete('#37216 Pending removal - replaced by Default G/L Account Quantity in  Purchases & Payables Setup', '25.4')]
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignGLAccountValues, '', false, false)]
     local procedure OnAfterAssignGLAccountValues_FN(var PurchLine: Record "Purchase Line"; GLAccount: Record "G/L Account")
     var
@@ -342,7 +344,9 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     begin
         if not PurchLine.IsTemporary() then
             // [cronus-object-functions] Set qty = 1.
+#pragma warning disable AL0432
             PurchaseLineFunctions_LC.SetGLQty(PurchLine);
+#pragma warning restore AL0432
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateBaseAmounts, '', false, false)]
