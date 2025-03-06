@@ -248,6 +248,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                         SrcPurchaseLine_LT.SetFilter(Quantity, '>%1', 0);
                         SrcPurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
                         SrcPurchaseLine_LT.SetRange("BET FN Lot Code", '');
+                        OnCreateOrderSplitLinesOnAfterSetSrcFilters(SrcPurchaseLine_LT, SrcPurchaseHeader_LT);
                         if SrcPurchaseLine_LT.FindSet(true) then
                             repeat
                                 DstPurchaseLine_LT.Init();
@@ -600,6 +601,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
         //PurchaseLine_LT.SetRange("Quantity Received",0);
         PurchaseLine_LT.SetRange("BET FN Lot Code", '');
+        OnAfterSetPurchaseLineFilters(PurchaseLine_LT, PurchaseHeader_LT);
         if PurchaseLine_LT.FindSet(true) then
             repeat
                 TempPurchaseLine_LTT.Reset();
@@ -861,6 +863,16 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitDstPurchaseLine(var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOrderSplitLinesOnAfterSetSrcFilters(var SrcPurchaseLine: Record "Purchase Line"; var SrcPurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetPurchaseLineFilters(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }
