@@ -988,6 +988,10 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     end;
 
     trigger OnAfterGetRecord()
+    var
+        PictureMGT_LC: Codeunit "BET FN Picture Mgt";
+        RecRef_TRR: RecordRef;
+
     begin
         SetFieldsEditable();
         CheckIfLineTypeBold(Rec);
@@ -996,7 +1000,10 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
         Description2StyleExpr_G := Rec."Line Type" = Rec."Line Type"::Space;
         LotCountEditable_G := (Rec."Lot Code" <> '') and (Rec."Line Type" = Rec."Line Type"::Quantity);
-
+        //Fill Picture Blobs
+        RecRef_TRR.GetTable(Rec);
+        PictureMGT_LC.GetColourPicture(RecRef_TRR);
+        RecRef_TRR.SetTable(Rec);
     end;
 
     trigger OnClosePage()

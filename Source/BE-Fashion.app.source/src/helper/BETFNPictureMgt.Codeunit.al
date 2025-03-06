@@ -11,12 +11,9 @@ codeunit 5079206 "BET FN Picture Mgt"
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         TenantMedia: Record "Tenant Media";
-        TempBlob: Codeunit "Temp Blob";
         FieldRefColourCode: FieldRef;
         FieldRefItemNo: FieldRef;
         FieldRefPicture: FieldRef;
-        PictureInStream: InStream;
-        PictureOutStream: OutStream;
     begin
         case RecordRef.Number() of
             Database::"BET FN Colour Entry Buffer":  // Colour Entry Buffer
@@ -37,26 +34,17 @@ codeunit 5079206 "BET FN Picture Mgt"
                     FieldRefColourCode := RecordRef.Field(3);
                     FieldRefPicture := RecordRef.Field(14);
 
-                    if BETFNColoursAssigned.Get(Format(FieldRefItemNo.Value()), Format(FieldRefColourCode.Value())) and (BETFNColoursAssigned."Picture (Media)".Count > 0) then begin
-                        TenantMedia.Get(BETFNColoursAssigned.Picture.MediaId);
-                        TenantMedia.CalcFields(Content);
-                        if TenantMedia.Content.HasValue then begin
-                            TenantMedia.Content.CreateInStream(PictureInStream);
-                            TempBlob.CreateOutStream(PictureOutStream);
-                            CopyStream(PictureOutStream, PictureInStream);
-                            TempBlob.ToFieldRef(FieldRefPicture);
+                    if BETFNColoursAssigned.Get(Format(FieldRefItemNo), Format(FieldRefColourCode)) and (BETFNColoursAssigned.Picture.HasValue()) then begin
+                        if TenantMedia.Get(BETFNColoursAssigned.Picture.MediaId) then begin
+                            TenantMedia.CalcFields(Content);
+                            FieldRefPicture.Value(TenantMedia.Content);
                         end;
                     end else
-                        if BETFNColour.Get(Format(FieldRefColourCode.Value())) then begin
-                            TenantMedia.Get(BETFNColour.Picture.MediaId);
-                            TenantMedia.CalcFields(Content);
-                            if TenantMedia.Content.HasValue then begin
-                                TenantMedia.Content.CreateInStream(PictureInStream);
-                                TempBlob.CreateOutStream(PictureOutStream);
-                                CopyStream(PictureOutStream, PictureInStream);
-                                TempBlob.ToFieldRef(FieldRefPicture);
+                        if BETFNColour.Get(Format(FieldRefColourCode)) then
+                            if TenantMedia.Get(BETFNColour.Picture.MediaId) then begin
+                                TenantMedia.CalcFields(Content);
+                                FieldRefPicture.Value(TenantMedia.Content);
                             end;
-                        end;
                 end;
         end;
     end;
