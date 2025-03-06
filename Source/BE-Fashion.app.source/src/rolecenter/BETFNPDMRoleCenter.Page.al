@@ -417,6 +417,13 @@ page 5232618 "BET FN PDM Role Center"
                     RunObject = page "Base Calendar List";
                     ToolTip = 'Base Calendar';
                 }
+                action("External Documents Setup")
+                {
+                    ApplicationArea = All;
+                    Caption = 'External Documents Setup';
+                    RunObject = page "BET FN Fashion Documents Setup";
+                    ToolTip = 'Definition of Source Tables and Document Types';
+                }
             }
             group("PDM Product Development")
             {
@@ -595,7 +602,7 @@ page 5232618 "BET FN PDM Role Center"
                     RunObject = page "BET FN Collection Themes";
                     ToolTip = 'Collection Themes';
                 }
-                action("Program")
+                action(Program)
                 {
                     ApplicationArea = All;
                     Caption = 'Program';
