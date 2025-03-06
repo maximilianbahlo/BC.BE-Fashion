@@ -552,6 +552,28 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             exit('');
     end;
 
+    internal procedure ErrorIfScanCheckDocumentCreated(Variant: Variant)
+    var
+        TransferLine: Record "Transfer Line";
+        RecordRef: RecordRef;
+        InputNoTValidErr: Label 'You can only use tables for input.';
+        ScanDocExistErr: Label 'Activity not possible. An assigned Scan Document exists.';
+    begin
+        if not Variant.IsRecord() then
+            Error(InputNoTValidErr);
+
+        RecordRef.GetTable(Variant);
+
+        case RecordRef.Number of
+            Database::"Transfer Line":
+                begin
+                    RecordRef.SetTable(TransferLine);
+                    if CheckHeaderCreated(Database::"Transfer Header", 0, TransferLine."Document No.", '') <> '' then
+                        Error(ScanDocExistErr);
+                end;
+        end;
+    end;
+
     local procedure CreateDocumentHeader(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; SourceType: Integer; SourceSubtype: Option; SourceID: Code[20]; SourceBatchName: Code[10])
     var
         ScanCheckSourceTable: Record "BET FN Scan Check Source Table";

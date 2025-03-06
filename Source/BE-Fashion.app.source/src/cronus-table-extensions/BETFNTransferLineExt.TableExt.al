@@ -395,6 +395,13 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         }
     }
 
+    trigger OnDelete()
+    var
+        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+    begin
+        BETFNScanCheckMgt.ErrorIfScanCheckDocumentCreated(Rec);
+    end;
+
     local procedure TestStatusOpen_BETFN(TransferLine_PT: Record "Transfer Line")
     var
         TransferHeader_LT: Record "Transfer Header";
