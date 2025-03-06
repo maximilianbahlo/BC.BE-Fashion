@@ -21,6 +21,8 @@ table 5407680 "BET FN Scan Check Source Table"
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
             ToolTip = 'Specifies the value of the Source Table No. field.';
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 case "Source Table No." of
                     Database::"Warehouse Receipt Header":
@@ -52,10 +54,13 @@ table 5407680 "BET FN Scan Check Source Table"
                             Validate("Info Field No. 4", 0);
                         end;
                     else begin
-                        Validate("Info Field No. 1", 0);
-                        Validate("Info Field No. 2", 0);
-                        Validate("Info Field No. 3", 0);
-                        Validate("Info Field No. 4", 0);
+                        OnBeforeSetInfoFieldsElse(Rec, IsHandled);
+                        if not IsHandled then begin
+                            Validate("Info Field No. 1", 0);
+                            Validate("Info Field No. 2", 0);
+                            Validate("Info Field No. 3", 0);
+                            Validate("Info Field No. 4", 0);
+                        end;
                     end;
                 end;
             end;
@@ -243,6 +248,11 @@ table 5407680 "BET FN Scan Check Source Table"
         Caption_L := FieldRef_LFR.Caption;
         if Caption_L <> '' then
             exit(CopyStr(Caption_L, 1, MaxStrLen("Info Field Name 1")));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetInfoFieldsElse(var Rec: Record "BET FN Scan Check Source Table"; var IsHandled: Boolean)
+    begin
     end;
 }
 

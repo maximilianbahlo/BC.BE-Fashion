@@ -166,6 +166,8 @@ page 5407681 "BET FN Scan Check List"
                                 PhysInvtRecordHeader.SetRecFilter();
                                 Page.Run(Page::"Phys. Inventory Recording");
                             end;
+                        else
+                            OnOpenSourceDocumentElse(Rec);
                     end;
                 end;
             }
@@ -289,6 +291,11 @@ page 5407681 "BET FN Scan Check List"
             RecordRef_LRR.Open(SourceTable_L);
             CurrPage.Caption(RecordRef_LRR.Caption);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnOpenSourceDocumentElse(Rec: Record "BET FN Scan Check Header")
+    begin
     end;
 }
 

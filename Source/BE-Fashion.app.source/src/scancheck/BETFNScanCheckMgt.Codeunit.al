@@ -24,6 +24,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanDocumentNo: Code[20];
         InputNoTValidErr: Label 'You can only use tables for input.';
         TableNotValidErr: Label 'Table %1 has to be implemented.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         if not Variant.IsRecord() then
             Error(InputNoTValidErr);
@@ -75,8 +76,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         if ScanDocumentNo = '' then
                             ScanDocumentNo := CreateDocumentFromPurchaseHeader(PurchaseHeader);
                 end;
-            else
-                Error(TableNotValidErr, RecordRef.Number);
+            else begin
+                OnCreateScanDocumentBySourceTableElse(BETFNScanCheckProcessType, RecordRef, ScanDocumentNo, OpenPage, IsHandled);
+                if not IsHandled then
+                    Error(TableNotValidErr, RecordRef.Number);
+            end;
         end;
 
         if OpenPage then
@@ -987,6 +991,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Quantity: Decimal;
         ItemHasNoInvErr: Label 'Item %1 (Variant Code %2) has no inventory on location %3', Comment = '%1, %2, %3';
         ItemNotFromVendorMsg: Label 'Item No. %1 is connected with Vendor %2 Vendor Item %3. Current Vendor is %4', Comment = '%1, %2, %3, %4';
+        UnhandledCaseErr: Label 'Source Type %1 is not implemented', Comment = '%1';
+        IsHandled: Boolean;
     begin
         case BETFNScanCheckHeader."Source Type" of
             Database::"Transfer Header":
@@ -1012,6 +1018,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         Notification.Scope := NotificationScope::LocalScope;
                         Notification.Send()
                     end;
+            else begin
+                OnChecksOnScanningBySourceTypeElse(BETFNScanCheckHeader, BETFNScanCheckLine, ItemNo, VarCode, IsHandled);
+                if not IsHandled then
+                    Error(UnhandledCaseErr, BETFNScanCheckHeader."Source Type");
+            end;
         end;
     end;
 
@@ -1150,6 +1161,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
         ScanAlreadyFinishedErr: Label 'Scan is finished already.';
+        UnhandledCaseErr: Label 'Source Type %1 is not implemented', Comment = '%1';
+        IsHandled: Boolean;
     begin
         //Finish scan and check if approval is nessessary
         if BETFNScanCheckHeader."Scan Finished" then begin
@@ -1176,6 +1189,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 CheckApprovalPhysInvRecording(BETFNScanCheckHeader);
             Database::"Purchase Header":
                 CheckApprovalPurchaseHeader(BETFNScanCheckHeader);
+            else begin
+                OnFinishScanCheckBySourceTypeElse(BETFNScanCheckHeader, IsHandled);
+                if not IsHandled then
+                    Error(UnhandledCaseErr, BETFNScanCheckHeader."Source Type");
+            end;
         end;
         BETFNScanCheckHeader.Validate("Scan Finished", true);
         BETFNScanCheckHeader.Modify();
@@ -1393,6 +1411,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         DocPostedErr: Label 'Document already posted.';
         FinishQst: Label 'Do You really want to post document %1 "%2" with %3 "%4"?', Comment = '%1 %2 %3 %4';
         ScanFinishedErr: Label 'Scan must be finished.';
+        UnhandledCaseErr: Label 'Source Type %1 is not implemented', Comment = '%1';
         IsHandled: Boolean;
     begin
         OnBeforePostScanCheck(BETFNScanCheckHeader, ShowDialog, IsHandled);
@@ -1451,6 +1470,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     5: // Return Order
                         PostScanDocPurchaseHeaderReturnOrder(BETFNScanCheckHeader);
                 end;
+            else begin
+                OnPostScanCheckBySourceTypeElse(BETFNScanCheckHeader, IsHandled);
+                if not IsHandled then
+                    Error(UnhandledCaseErr, BETFNScanCheckHeader."Source Type");
+            end;
         end;
         BETFNScanCheckHeader.Validate("Document Posted", true);
         BETFNScanCheckHeader.Modify();
@@ -2013,6 +2037,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferOrderPostPrint: Codeunit "TransferOrder-Post + Print";
         PurchPostPrint: Codeunit "Purch.-Post + Print";
         WarehouseDocumentPrint: Codeunit "Warehouse Document-Print";
+        UnhandledErr: Label 'Source Type %1 not implemented', Comment = '%1';
+        IsHandled: Boolean;
     begin
         if BETFNScanCheckSourceTable.Get(TempBETFNScanCheckHeader."Source Type")
             and not BETFNScanCheckSourceTable."Auto. Print after Posting" then
@@ -2078,6 +2104,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             end;
                         end;
                 end;
+            else begin
+                OnPrintPostedSourceDocumentBySourceTypeElse(TempBETFNScanCheckHeader, IsHandled);
+                if not IsHandled then
+                    Error(UnhandledErr, TempBETFNScanCheckHeader."Source Type");
+            end;
         end;
     end;
     #endregion Posting
@@ -2772,7 +2803,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     end;
                 end;
             else
-                exit(false); // NOT IMPLEMENTED
+                exit(false); // Not implemented yet!
         end;
         exit(true);
     end;
@@ -2897,6 +2928,31 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterWarehouseReceiptLineOnPostScanDocWarehouseReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateScanDocumentBySourceTableElse(var BETFNScanCheckProcessType: Enum "BET FN Scan Check Process Type"; var RecordRef: RecordRef; var ScanDocumentNo: Code[20]; var OpenPage: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnChecksOnScanningBySourceTypeElse(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; BETFNScanCheckLine: Record "BET FN Scan Check Line"; ItemNo: Code[20]; VarCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFinishScanCheckBySourceTypeElse(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostScanCheckBySourceTypeElse(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPrintPostedSourceDocumentBySourceTypeElse(var TempBETFNScanCheckHeader: Record "BET FN Scan Check Header"; var IsHandled: Boolean)
     begin
     end;
 
