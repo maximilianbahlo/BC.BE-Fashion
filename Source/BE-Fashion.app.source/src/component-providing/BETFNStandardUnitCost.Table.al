@@ -7,8 +7,12 @@ table 5079356 "BET FN Standard Unit Cost"
     DataClassification = CustomerContent;
     LookupPageId = "BET FN Standard Unit Costs";
     DrillDownPageId = "BET FN Standard Unit Costs";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page is not used anymore. Please use "BET FN Std Unit Cost" instead.';
+    ObsoleteTag = '25.3';
     Access = Public;
     Extensible = true;
+
 
 
     fields

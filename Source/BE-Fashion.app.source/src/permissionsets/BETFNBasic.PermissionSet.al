@@ -554,7 +554,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Feature Key" = RIDM,
                 tabledata "BET FN Whse. Rcpt. Freight L." = RIDM,
                 tabledata "BET FN Plan. Dim. Assign." = RIDM,
+#pragma warning disable AL0432
                 tabledata "BET FN Standard Unit Cost" = RIDM,
+#pragma warning restore AL0432
+                tabledata "BET FN Std Unit Cost" = RIDM,
                 tabledata "BET FN Currency Plan Purchase" = RIMD,
                 tabledata "BET FN Curr Plan Purch Withdr" = RIMD,
                 tabledata "BET FN CurrPlanPurchWithdr Ent" = RIMD,

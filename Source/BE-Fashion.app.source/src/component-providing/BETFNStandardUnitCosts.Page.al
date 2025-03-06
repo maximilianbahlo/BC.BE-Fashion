@@ -10,6 +10,9 @@ page 5407611 "BET FN Standard Unit Costs"
     UsageCategory = Documents;
     DelayedInsert = true;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This page was replaced by page "BET FN Std Unit Costs" (ID 5407644).';
+    ObsoleteTag = '25.3';
 
     layout
     {

@@ -305,6 +305,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetIngredientContentTag());
         end;
 
+        //Change Code length of fields "Colour Code" and "Variant Code" in Standard Unit Cost
+        //Copy existing Table in new, adjusted one
+        if not UpgradeTagMgt.HasUpgradeTag(GetAdjustCodeLengthStandardUnitCostTag()) then begin
+            CopyStandardUnitCostIntoNewTable();
+            UpgradeTagMgt.SetUpgradeTag(GetAdjustCodeLengthStandardUnitCostTag());
+        end;
+
         // Use field "Purchasing Blocked" on Item Variant instead of "BET FN Blocked for Purchase"
         if not UpgradeTagMgt.HasUpgradeTag(GetBlockedForPurchaseTag()) then begin
             CreatePurchasingBlockedFeatureKey();
@@ -2779,6 +2786,37 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Washing-Labels
 
+
+    #region AdjustCodeLengthStandardUnitCost
+    local procedure GetAdjustCodeLengthStandardUnitCostTag(): Code[250]
+    begin
+        // #5079356
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-5079356-AdjustCodeLengthStandardUnitCost-20250213');
+    end;
+
+    internal procedure CopyStandardUnitCostIntoNewTable()
+    var
+        BETFNStandardUnitCost: Record "BET FN Standard Unit Cost";
+        BETFNStdUnitCost: Record "BET FN Std Unit Cost";
+    begin
+        if BETFNStandardUnitCost.FindSet() then
+            repeat
+                BETFNStdUnitCost.Init();
+                BETFNStdUnitCost.Type := BETFNStandardUnitCost.Type;
+                BETFNStdUnitCost."Season Code" := BETFNStandardUnitCost."Season Code";
+                BETFNStdUnitCost."Start Date" := BETFNStandardUnitCost."Start Date";
+                BETFNStdUnitCost."Item No." := BETFNStandardUnitCost."Item No.";
+                BETFNStdUnitCost."Colour Code" := BETFNStandardUnitCost."Colour Code";
+                BETFNStdUnitCost."Variant Code" := CopyStr(BETFNStandardUnitCost."Variant Code", 1, 10);
+                BETFNStdUnitCost."Size Run Code" := BETFNStandardUnitCost."Size Run Code";
+                BETFNStdUnitCost."Size Code" := BETFNStandardUnitCost."Size Code";
+                BETFNStdUnitCost."Unit Cost (LCY)" := BETFNStandardUnitCost."Unit Cost (LCY)";
+                BETFNStdUnitCost.Insert(false);
+            until BETFNStandardUnitCost.Next() = 0;
+    end;
+    #endregion AdjustCodeLengthStandardUnitCost
+
     #region ShippingStation
     local procedure CreateShippingStationFeatureKey()
     var
@@ -2846,6 +2884,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
         PerCompanyUpgradeTags.Add(GetCronusEDIFieldLengthTag());
         PerCompanyUpgradeTags.Add(GetIngredientContentTag());
+        PerCompanyUpgradeTags.Add(GetAdjustCodeLengthStandardUnitCostTag());
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
         PerCompanyUpgradeTags.Add(GetShippingStationTag());
     end;

@@ -463,11 +463,11 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
     local procedure OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY_FN(var PurchaseLine: Record "Purchase Line")
     var
-        BETFNStandardUnitCost: Record "BET FN Standard Unit Cost";
+        BETFNStandardUnitCost: Record "BET FN Std Unit Cost";
         BETFNUnitCostMgt: Codeunit "BET FN Unit Cost Mgt.";
     begin
-        if BETFNUnitCostMgt.GetFNUnitCost(PurchaseLine."No.",
-                                        CopyStr(PurchaseLine."BET FN Colour", 1, 20),
+        if BETFNUnitCostMgt.GetFNUnitCosts(PurchaseLine."No.",
+                                        PurchaseLine."BET FN Colour",
                                         PurchaseLine."Variant Code",
                                         PurchaseLine."Order Date",
                                         PurchaseLine."BET FN Order Season",
