@@ -18,12 +18,13 @@ codeunit 5079326 "BET FN Commission Mgt"
         AmtVATLCY_L: Decimal;
         Commission_L: Decimal;
         MinAmtFilterUpperValue_L: Decimal;
+        IsHandledExitValue: Decimal;
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCalcCommissionFromDocComLine(DocCommissionLine_PT, DocAmt_P, DocAmtVAT_P, DocDiscPercent_P, IsHandled);
+        OnBeforeCalcCommission_CalcCommissionFromDocComLine(DocCommissionLine_PT, DocAmt_P, DocAmtVAT_P, DocDiscPercent_P, IsHandled, IsHandledExitValue);
         if IsHandled then
-            exit;
+            exit(IsHandledExitValue);
 
         AmtLCY_L := DocAmt_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
         AmtVATLCY_L := DocAmtVAT_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
@@ -2117,12 +2118,23 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('#37250 Pending removal - event will be removed in future updates, use OnBeforeCalcCommission_CalcCommissionFromDocComLine', '25.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcCommissionFromDocComLine(var DocCommissionLine: Record "BET FN Document Commission Ln";
+                                                             DocAmt: Decimal;
+                                                             DocAmtVAT: Decimal;
+                                                             DocDiscPercent: Decimal;
+                                                             var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcCommission_CalcCommissionFromDocComLine(var DocCommissionLine: Record "BET FN Document Commission Ln";
                                                          DocAmt: Decimal;
                                                          DocAmtVAT: Decimal;
                                                          DocDiscPercent: Decimal;
-                                                         var IsHandled: Boolean)
+                                                         var IsHandled: Boolean;
+                                                         var IsHandledExitValue: Decimal)
     begin
     end;
 }
