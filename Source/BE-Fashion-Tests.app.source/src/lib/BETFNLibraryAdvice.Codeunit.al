@@ -33,4 +33,14 @@ codeunit 92015 "BET FN Library - Advice"
         Vendor."Location Code" := Location.Code;
         Vendor.Modify();
     end;
+
+    procedure SetupAdviceProcess()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Dif. AdviceGenB. Posting Group" := 'INLAND';
+        BETFNFashionSetup."Dif. Advice Reason Code" := 'AVISDIFF';
+        BETFNFashionSetup.Modify();
+    end;
 }

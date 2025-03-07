@@ -15,6 +15,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         LibraryRandom: Codeunit "Library - Random";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
         BETFNLibraryIntercompany: Codeunit "BET FN Library - Intercompany";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         IsInitialized: Boolean;
@@ -275,7 +276,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         Location."BET FN IC Drop Shipping" := true;
         Location.Modify();
 
-        BETFNLibraryPurchase.CreateOrderType_FN(BETFNOrderType, false);
+        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
 
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Use Fashion IC" := true;

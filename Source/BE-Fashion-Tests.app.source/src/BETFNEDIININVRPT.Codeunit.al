@@ -555,7 +555,6 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Location
@@ -705,7 +704,6 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Location
@@ -857,7 +855,6 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Item
@@ -1175,6 +1172,9 @@ codeunit 92065 "BET FN EDI IN INVRPT"
     var
         PurchaseHeader: Record "Purchase Header";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
+        BETFNOrderType: Record "BET FN Order Type";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -1211,6 +1211,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
+
+        // Set up EDI
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
+        BETFNEDISetup.Get();
+        BETFNEDISetup."Order Type Consignation" := BETFNOrderType.Code;
+        BETFNEDISetup.Modify();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

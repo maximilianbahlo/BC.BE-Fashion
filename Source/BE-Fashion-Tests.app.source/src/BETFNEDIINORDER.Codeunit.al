@@ -18,6 +18,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
         IsInitialized: Boolean;
 
     [Test]
@@ -40,6 +41,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -96,11 +99,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -213,6 +219,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         SalesLine: Record "Sales Line";
         BETFNEAN: Record "BET FN EAN";
         ItemJournalLine: Record "Item Journal Line";
+        BETFNOrderType: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -282,11 +289,13 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'SOFORT';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'SOFORT';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -396,6 +405,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -458,11 +468,13 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'SOFORT';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'SOFORT';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -546,6 +558,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -598,11 +612,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -682,6 +699,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -711,11 +730,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -796,6 +818,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -850,11 +874,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := true;
@@ -963,6 +990,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -1019,11 +1048,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -1107,6 +1139,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -1163,11 +1197,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;
@@ -1253,6 +1290,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         BETFNEAN: Record "BET FN EAN";
+        BETFNOrderType1: Record "BET FN Order Type";
+        BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
         CurrencyCode: Text[3];
@@ -1311,11 +1350,14 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
+        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerINOrdTyp."Order Type IN Orders" := '210';
-        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := 'PREORDER';
-        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := 'VORORDER';
+        BETFNEDIPartnerINOrdTyp."Order Type (variable)" := BETFNOrderType1.Code;
+        BETFNEDIPartnerINOrdTyp."Preorder Order Type (variable)" := BETFNOrderType2.Code;
         Evaluate(PreorderDateFormula, '<30D>');
         BETFNEDIPartnerINOrdTyp."Preorder Date Calculation" := PreorderDateFormula;
         BETFNEDIPartnerINOrdTyp."No Sales Order Relase" := false;

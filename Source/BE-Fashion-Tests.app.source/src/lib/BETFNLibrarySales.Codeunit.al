@@ -18,6 +18,7 @@ codeunit 92000 "BET FN Library - Sales"
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
 
     trigger OnRun()
     begin
@@ -43,7 +44,10 @@ codeunit 92000 "BET FN Library - Sales"
 
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerCode_P);
-        CreateOrderType_FN(BETFNOrderType, true);
+
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
+        BETFNLibSales.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("Location Code", LocationCode);
 
@@ -195,27 +199,6 @@ codeunit 92000 "BET FN Library - Sales"
     end;
 
     /// <summary>
-    /// Create Order Type
-    /// </summary>
-    procedure CreateOrderType_FN(var BETFNOrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNOrderType.Init();
-        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo(Code), Database::"BET FN Order Type");
-        BETFNOrderType.Type := BETFNOrderType.Type::Sale;
-        BETFNOrderType.Insert();
-
-        // Update FN Setup
-        if UpdateFashionSetup then begin
-            BETFNFashionSetup.Get();
-            BETFNFashionSetup."Sales Preorder Order Type" := BETFNOrderType.Code;
-            BETFNFashionSetup."Sales Reorder Order Type" := BETFNOrderType.Code;
-            BETFNFashionSetup.Modify();
-        end;
-    end;
-
-    /// <summary>
     /// Create Type of Send Document for Customer
     /// </summary>
     procedure CreateTypeOfSendDocument_FN(var BETFNTypeofSendDocument: Record "BET FN Type Of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage: Boolean; Letter: Boolean; EMail: Boolean; EDI: Boolean)
@@ -360,10 +343,10 @@ codeunit 92000 "BET FN Library - Sales"
         end;
 
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
-        BETFNOrderType.Reset();
-        BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Sale);
-        BETFNOrderType.SetRange("Check Availability", false);
-        CreateOrderType_FN(BETFNOrderType, true);
+
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
+        BETFNLibSales.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("Location Code", TransferFromLocation.Code);
 

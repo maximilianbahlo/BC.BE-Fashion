@@ -6,6 +6,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
     var
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
         Assert: Codeunit Assert;
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
@@ -52,7 +53,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'SOFORT', true, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Sales Order Release", BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
@@ -165,7 +166,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'SOFORT', true, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation", BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
@@ -221,7 +222,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'VORORDER', 'VORORDER', true, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation", BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
@@ -283,7 +284,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'SOFORT', true, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation", BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",

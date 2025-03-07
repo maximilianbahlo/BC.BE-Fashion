@@ -196,7 +196,6 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Location
@@ -353,7 +352,6 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Location
@@ -506,7 +504,6 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Location
@@ -875,7 +872,6 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ReturnReason.Insert();
         BETFNEDISetup.Get();
         BETFNEDISetup."Return Reason Consignation" := ReturnReason.Code;
-        BETFNEDISetup."Order Type Consignation" := 'VORORDER';
         BETFNEDISetup.Modify();
 
         // [GIVEN] Location
@@ -973,6 +969,9 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
     var
         PurchaseHeader: Record "Purchase Header";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNOrderType: Record "BET FN Order Type";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -1009,6 +1008,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
+
+        // Set up EDI
+        BETFNEDISetup.Get();
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
+        BETFNEDISetup."Order Type Consignation" := BETFNOrderType.Code;
+        BETFNEDISetup.Modify();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

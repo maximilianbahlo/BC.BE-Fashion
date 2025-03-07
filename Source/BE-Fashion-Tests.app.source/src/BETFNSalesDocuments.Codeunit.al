@@ -12,6 +12,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryPurchase: Codeunit "Library - Purchase";
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
@@ -2877,8 +2878,7 @@ codeunit 92003 "BET FN Sales Documents"
         Customer.Modify();
 
         // [GIVEN] Create sales order for given item and location. One sales line for each unit of measure (base and qty = 3)
-        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, OrderTypeCodeRandom, '', false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
         SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
@@ -3054,8 +3054,7 @@ codeunit 92003 "BET FN Sales Documents"
         Customer.Modify();
 
         // [GIVEN] Create sales order for given item and location. One sales line for each unit of measure (base and qty = 3)
-        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, OrderTypeCodeRandom, '', false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
         SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
@@ -3387,7 +3386,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
 
         // [GIVEN] Create Sales Order Header
         SalesHeader.SetHideValidationDialog(true);
@@ -3429,7 +3428,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
 
         // [GIVEN] Create Sales Order Header
         SalesHeader.SetHideValidationDialog(true);
@@ -3472,7 +3471,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
 
         // [GIVEN] Create Return Order Header
         SalesHeader.SetHideValidationDialog(true);
@@ -3513,7 +3512,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Order Type
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
 
         // [GIVEN] Create Return Order Header
         SalesHeader.SetHideValidationDialog(true);

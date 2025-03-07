@@ -9,6 +9,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibraryPurchase: Codeunit "Library - Purchase";
@@ -1759,8 +1760,8 @@ codeunit 92005 "BET FN Purchase Documents"
         // Vendor.Modify();
 
         // [GIVEN] Create purchase order for given item and location. One sales line for each unit of measure (base and qty = 3)
-        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, OrderTypeCodeRandom, '', false, false);
+        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, Vendor."No.");
         PurchaseHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
@@ -1902,8 +1903,8 @@ codeunit 92005 "BET FN Purchase Documents"
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
 
         // [GIVEN] Create purchase order for given item and location. One sales line for each unit of measure (base and qty = 3)
-        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
-        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, OrderTypeCodeRandom, '', false, false);
+        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, Vendor."No.");
         PurchaseHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);

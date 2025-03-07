@@ -9,6 +9,7 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryRandom: Codeunit "Library - Random";
         LibraryUtility: Codeunit "Library - Utility";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryERM: Codeunit "Library - ERM";
@@ -31,11 +32,10 @@ codeunit 92006 "BET FN Library - Purchase"
             VendorNo_P := CreateVendorNo();
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, VendorNo_P);
-        BETFNOrderType.Reset();
-        BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Purchase);
-        BETFNOrderType.SetRange("Check Availability", false);
-        if not BETFNOrderType.FindFirst() then
-            CreateOrderType_FN(BETFNOrderType, true);
+
+        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        BETFNLibPurchase.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Validate("Location Code", LocationCode);
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
@@ -106,29 +106,6 @@ codeunit 92006 "BET FN Library - Purchase"
         if UnitCost <> 0 then
             PurchaseLine.Validate("Unit Cost", UnitCost);
         PurchaseLine.Modify();
-    end;
-
-    /// <summary>
-    /// Create order type.
-    /// </summary>
-    /// <param name="BETFNOrderType"></param>
-    /// <param name="UpdateFashionSetup"></param>
-    procedure CreateOrderType_FN(var BETFNOrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNOrderType.Init();
-        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo(Code), Database::"BET FN Order Type");
-        BETFNOrderType.Type := BETFNOrderType.Type::Purchase;
-        BETFNOrderType.Insert();
-
-        // FN Setup aktualisieren
-        if UpdateFashionSetup then begin
-            BETFNFashionSetup.Get();
-            BETFNFashionSetup."Purch. Preorder Order Type" := BETFNOrderType.Code;
-            BETFNFashionSetup."Purch. Reorder Order Type" := BETFNOrderType.Code;
-            BETFNFashionSetup.Modify();
-        end;
     end;
 
     /// <summary>

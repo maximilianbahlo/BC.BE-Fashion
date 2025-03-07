@@ -851,28 +851,6 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Order Type.
-    /// </summary>
-    /// <param name="BETFNOrderType"></param>
-    /// <param name="OrderType"></param>
-    /// <param name="OrdTypeCode"></param>
-    /// <param name="Description"></param>
-    /// <param name="CheckAvail"></param>
-    /// <param name="CheckSeasCol"></param>
-    procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; OrderType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
-    begin
-        if not BETFNOrderType.Get(OrderType, OrdTypeCode) then begin
-            BETFNOrderType.Init();
-            BETFNOrderType.Code := OrdTypeCode;
-            BETFNOrderType.Description := Description;
-            BETFNOrderType.Type := OrderType;
-            BETFNOrderType."Check Availability" := CheckAvail;
-            BETFNOrderType."Check Season Colours" := CheckSeasCol;
-            BETFNOrderType.Insert();
-        end;
-    end;
-
-    /// <summary>
     /// Create Location.
     /// </summary>
     /// <param name="Location"></param>

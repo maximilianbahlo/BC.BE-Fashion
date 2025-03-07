@@ -853,6 +853,9 @@ codeunit 92014 "BET FN Advice"
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
 
+        // Setup Advice Process
+        BETFNLibraryAdvice.SetupAdviceProcess();
+
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();

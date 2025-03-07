@@ -7,5 +7,24 @@ codeunit 92074 "BET FN Lazy Setup"
         BETFNFixCronus: Codeunit "BET FN FIX Cronus";
     begin
         BETFNFixCronus.Run();
+
+        InsiertSetupTables(); // Test app will not Install product App on AL-GO Pipelines 
+        DisableSuppressCommit();
+    end;
+
+    local procedure DisableSuppressCommit()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Suppress Commit" := false;
+        BETFNFashionSetup.Modify();
+    end;
+
+    local procedure InsiertSetupTables()
+    var
+        BETFNOnInstall: Codeunit "BET FN OnInstall";
+    begin
+        BETFNOnInstall.FirstInsertAllSetups();
     end;
 }

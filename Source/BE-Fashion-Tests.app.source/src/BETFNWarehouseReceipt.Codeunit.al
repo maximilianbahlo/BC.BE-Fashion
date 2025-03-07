@@ -150,8 +150,8 @@ codeunit 92048 "BET FN Warehouse Receipt"
         WarehouseRequest: Record "Warehouse Request";
         WarehouseEmployee: Record "Warehouse Employee";
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
-        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         BETFNLibraryAdvice: Codeunit "BET FN Library - Advice";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         QuantityBeforeOverReceipt: Decimal;
         QuantityAfterOverReceipt: Decimal;
         OverreceiptTxt: Label 'Overreceipt quantity not updated in Purchase Order';
@@ -162,6 +162,7 @@ codeunit 92048 "BET FN Warehouse Receipt"
         Initialize();
         BETFNOverReceiptHelper.ClearBuffer();
         BETFNOverReceiptHelper.SetOverReceiptEnabled(false);
+        BETFNLibraryAdvice.SetupAdviceProcess();
 
         // [GIVEN] The code creates a vendor, purchase order, and warehouse employees, releases the purchase order, creates a warehouse receipt from the purchase order, 
         // processes the receipt lines, receives the warehouse document, creates and modifies warehouse receipt headers, sets and finds warehouse requests, and 

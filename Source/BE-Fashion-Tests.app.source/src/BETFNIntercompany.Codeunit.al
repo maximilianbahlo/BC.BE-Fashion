@@ -124,6 +124,7 @@ codeunit 92009 "BET FN Intercompany"
                 PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
                 PurchaseLine.SetRange("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
                 PurchaseLine.FindFirst();
+
                 PurchaseLine.TestField(Type, SalesLine.Type);
                 PurchaseLine.TestField("No.", SalesLine."No.");
                 PurchaseLine.TestField("Variant Code", SalesLine."Variant Code");
@@ -1200,17 +1201,6 @@ codeunit 92009 "BET FN Intercompany"
         ICPartner2.Modify();
     end;
 
-    // local procedure FindICOutboxTransaction(var ICOutboxTransaction: Record "IC Outbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
-    // begin
-    //     // beterna SKe 18.06.2019
-    //     // Intercompany Outbox
-    //     // DocumentType:  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
-    //     ICOutboxTransaction.SetRange("IC Partner Code", ICPartnerCode);
-    //     ICOutboxTransaction.SetRange("Document Type", DocumentType);
-    //     ICOutboxTransaction.SetRange("Document No.", DocumentNo);
-    //     exit(ICOutboxTransaction.FindFirst());
-    // end;
-
     local procedure FindICInboxTransaction(var ICInboxTransaction: Record "IC Inbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
     begin
         // beterna SKe 18.06.2019
@@ -1332,6 +1322,8 @@ codeunit 92009 "BET FN Intercompany"
 
     local procedure Initialize()
     var
+        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
+        BETFNOrderType: Record "BET FN Order Type";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -1357,6 +1349,9 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanySetup."Post Purchase Invoice" := true;
         BETFNIntercompanySetup."Post Purchase Credit Memo" := true;
         BETFNIntercompanySetup.Modify();
+
+        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        BETFNLibPurchase.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
