@@ -47,6 +47,15 @@ table 5079387 "BET FN Item Variant Structure"
             Caption = 'Variant Filter', Locked = true;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37147: Replaced by "Variant Filter Blob" field.';
+            ObsoleteTag = '25.4';
+        }
+
+        field(15; "Variant Filter Blob"; Blob)
+        {
+            Caption = 'Variant Filter Blob', Locked = true;
+            Subtype = Memo;
         }
     }
 
@@ -57,4 +66,28 @@ table 5079387 "BET FN Item Variant Structure"
             Clustered = true;
         }
     }
+
+    procedure SetVariantFilter(VariantFilter: Text)
+    var
+        OutStream: OutStream;
+    begin
+        Rec."Variant Filter Blob".CreateOutStream(OutStream);
+        OutStream.WriteText(VariantFilter);
+    end;
+
+    procedure GetVariantFilter(): Text
+    var
+        InStream: InStream;
+        VariantFilter: Text;
+    begin
+        Rec.CalcFields("Variant Filter Blob");
+        Rec."Variant Filter Blob".CreateInStream(InStream);
+        InStream.ReadText(VariantFilter);
+        exit(VariantFilter);
+    end;
+
+    procedure AddVariantFilter(VariantFilter: Text)
+    begin
+        Rec.SetVariantFilter(Rec.GetVariantFilter() + VariantFilter);
+    end;
 }

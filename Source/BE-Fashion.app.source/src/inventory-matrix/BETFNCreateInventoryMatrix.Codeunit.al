@@ -78,7 +78,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             Index_L := Index_L + 1;
             Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
 
-            if CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', '') then
+            if CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', '') then
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
                     CreateMatrixForStandardItem(
                         Item_LT,
@@ -327,7 +327,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                         if TempBETFNItemVariantStructureSizeRun.Find('-') then
                             repeat
-                                if CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', TempBETFNItemVariantStructureSizeRun."Variant Filter") then begin
+                                if CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', TempBETFNItemVariantStructureSizeRun.GetVariantFilter()) then begin
                                     TempBETFNItemVariantStructureColour.Reset();
                                     TempBETFNItemVariantStructureColour.SetRange("Item No.", TempBETFNItemVariantStructureSizeRun."Item No.");
                                     TempBETFNItemVariantStructureColour.SetRange("Size Run Code", TempBETFNItemVariantStructureSizeRun."Size Run Code");
@@ -339,7 +339,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                         CurrSizeLineNo_G := InventoryMatrix_PT."Line No.";
 
                                         repeat
-                                            if CheckIfItemHasInventory(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour."Variant Filter") then begin
+                                            if CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter()) then begin
                                                 // allgemein über alle Lagerorte
                                                 if InventoryMatrixFilter_PT.GetFilter("Location Filter") = '' then begin
                                                     if ShowPurchase_P then
@@ -418,13 +418,13 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                     // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
                                                     // D.h. inaktive Transitlager werden übersprungen
                                                     if CheckLocation(Location_LT) then
-                                                        if CheckIfItemHasInventory(
+                                                        if CheckIfItemHasInventoryEx(
                                                             InventoryMatrixFilter_PT,
                                                             Item_LT."No.",
                                                             '',
                                                             '',
                                                             Location_LT.Code,
-                                                            TempBETFNItemVariantStructureColour."Variant Filter")
+                                                            TempBETFNItemVariantStructureColour.GetVariantFilter())
                                                         then begin
                                                             if ShowPurchase_P then
                                                                 CreatePurchaseLine(
@@ -876,7 +876,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                                        ValueEntry.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                                        ValueEntry.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                                         DoCalculate := true;
                                     end;
                                 end;
@@ -1103,7 +1103,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                        ValueEntry.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                        ValueEntry.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                         DoCalculate := true;
                     end;
                 end;
@@ -1305,7 +1305,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                        ValueEntry.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                        ValueEntry.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                         DoCalculate := true;
                     end;
                 end;
@@ -1516,7 +1516,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                        SalesLine.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                        SalesLine.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                         DoCalculate := true;
                     end;
                 end;
@@ -1718,7 +1718,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                        PurchaseLine.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                        PurchaseLine.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                         DoCalculate := true;
                     end;
                 end;
@@ -1919,7 +1919,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                        WarehouseShipmentLine.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                        WarehouseShipmentLine.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                         DoCalculate := true;
                     end;
                 end;
@@ -2155,7 +2155,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     TempBETFNItemVariantStructureSize.SetRange(Type, TempBETFNItemVariantStructureSize.Type::Size);
 
                     if TempBETFNItemVariantStructureSize.FindFirst() then begin
-                        BETFNKeepInStockQties.SetFilter("Variant Code", TempBETFNItemVariantStructureSize."Variant Filter");
+                        BETFNKeepInStockQties.SetFilter("Variant Code", TempBETFNItemVariantStructureSize.GetVariantFilter());
                         DoCalculate := true;
                     end;
                 end;
@@ -2458,9 +2458,46 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             until Company_LT.Next() = 0;
         exit(false);
     end;
-#pragma warning restore AL0432    
 
+    [Obsolete('#37147: replaced by CheckIfItemHasInventoryEx with VariantFilter Text parameter', '25.4')]
     procedure CheckIfItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; VariantFilter: Code[2048]): Boolean
+    var
+        Company_LT: Record Company;
+        Location_LT: Record Location;
+        CheckCompanyInLocationFilter_L: Boolean;
+    begin
+        if not ItemsWithInventoryOnly_G then
+            exit(true);
+
+        CheckCompanyInLocationFilter_L := false;
+        if LocationCode_P = '' then begin
+            if InventoryMatrixFilter_PT.GetFilter("Location Filter") <> '' then begin
+                Location_LT.Reset();
+                Location_LT.SetCurrentKey("BET FN Attached To Company");
+                Location_LT.SetFilter(Code, InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+                Location_LT.SetRange("BET FN Attached To Company", '');
+                CheckCompanyInLocationFilter_L := Location_LT.IsEmpty();
+            end;
+            // else all Companies
+        end else
+            if Location_LT."BET FN Attached To Company" <> '' then
+                Company_LT.SetFilter(Name, Location_LT."BET FN Attached To Company");
+
+        if Company_LT.FindSet() then
+            repeat
+
+                if CalculateThisCompany(Company_LT.Name,
+                                        InventoryMatrixFilter_PT,
+                                        CheckCompanyInLocationFilter_L) then
+                    if CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name, VariantFilter) then
+                        exit(true);
+
+            until Company_LT.Next() = 0;
+        exit(false);
+    end;
+#pragma warning restore AL0432
+
+    procedure CheckIfItemHasInventoryEx(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; VariantFilter: Text): Boolean
     var
         Company_LT: Record Company;
         Location_LT: Record Location;
@@ -2622,7 +2659,44 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             end;
     end;
 
+    [Obsolete('#37147: replaced by CheckIfCompanyItemHasInventory with VariantFilter Text parameter', '25.4')]
     procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; VariantFilter: Code[2048]): Boolean
+    var
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+    begin
+        if not ItemsWithInventoryOnly_G then
+            exit(true);
+
+        if Company_P = '' then
+            exit(false);
+
+
+        if not ItemLedgerEntry_LT.ChangeCompany(Company_P) then
+            exit(false);
+
+        ItemLedgerEntry_LT.Reset();
+        ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
+        ItemLedgerEntry_LT.SetRange("Item No.", ItemNo_P);
+        ItemLedgerEntry_LT.SetRange(Open, true);
+        ItemLedgerEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+
+        if VariantFilter <> '' then
+            ItemLedgerEntry_LT.SetFilter("Variant Code", VariantFilter)
+        else begin
+            if Colour_P <> '' then
+                ItemLedgerEntry_LT.SetRange("BET FN Colour", Colour_P);
+
+            if SizeRun_P <> '' then
+                ItemLedgerEntry_LT.SetRange("BET FN Size Run", SizeRun_P);
+
+            if LocationCode_P <> '' then
+                ItemLedgerEntry_LT.SetRange("Location Code", LocationCode_P);
+        end;
+
+        exit(not ItemLedgerEntry_LT.IsEmpty());
+    end;
+
+    procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; VariantFilter: Text): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
@@ -2721,12 +2795,12 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 TempBETFNItemVariantStructure."Entry No." := EntryNoSizeRun;
                 TempBETFNItemVariantStructure."Item No." := ItemVariant."Item No.";
                 TempBETFNItemVariantStructure."Size Run Code" := ItemVariant."BET FN Size Run";
-                TempBETFNItemVariantStructure."Variant Filter" := ItemVariant.Code;
+                TempBETFNItemVariantStructure.SetVariantFilter(ItemVariant.Code);
                 TempBETFNItemVariantStructure.Insert();
 
                 EntryNoSizeRun += 1;
             end else begin
-                TempBETFNItemVariantStructure2."Variant Filter" += '|' + ItemVariant.Code;
+                TempBETFNItemVariantStructure2.AddVariantFilter('|' + ItemVariant.Code);
                 TempBETFNItemVariantStructure2.Modify();
             end;
 
@@ -2743,12 +2817,12 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 TempBETFNItemVariantStructure."Item No." := ItemVariant."Item No.";
                 TempBETFNItemVariantStructure."Size Run Code" := ItemVariant."BET FN Size Run";
                 TempBETFNItemVariantStructure."Colour Code" := ItemVariant."BET FN Colour";
-                TempBETFNItemVariantStructure."Variant Filter" := ItemVariant.Code;
+                TempBETFNItemVariantStructure.SetVariantFilter(ItemVariant.Code);
                 TempBETFNItemVariantStructure.Insert();
 
                 EntryNoColour += 1;
             end else begin
-                TempBETFNItemVariantStructure2."Variant Filter" += '|' + ItemVariant.Code;
+                TempBETFNItemVariantStructure2.AddVariantFilter('|' + ItemVariant.Code);
                 TempBETFNItemVariantStructure2.Modify();
             end;
 
@@ -2759,11 +2833,10 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             TempBETFNItemVariantStructure."Size Run Code" := ItemVariant."BET FN Size Run";
             TempBETFNItemVariantStructure."Colour Code" := ItemVariant."BET FN Colour";
             TempBETFNItemVariantStructure."Size Code" := ItemVariant."BET FN Size";
-            TempBETFNItemVariantStructure."Variant Filter" := ItemVariant.Code;
+            TempBETFNItemVariantStructure.SetVariantFilter(ItemVariant.Code);
             TempBETFNItemVariantStructure.Insert();
 
             EntryNoVariant += 1;
-
         until ItemVariant.Next() = 0;
     end;
 
