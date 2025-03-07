@@ -7,7 +7,7 @@ pageextension 5079253 "BET FN Warehouse Pick Ext" extends "Warehouse Pick"
     layout
     {
         #region [pmde]
-        addafter(General)
+        addafter(WhseActivityLines)
         {
             group("BET FN BEFashion")
             {

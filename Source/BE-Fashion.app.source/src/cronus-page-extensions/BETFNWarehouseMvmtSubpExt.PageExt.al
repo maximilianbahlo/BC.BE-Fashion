@@ -6,34 +6,52 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
 {
     layout
     {
+        modify(Description)
+        {
+            Visible = false;
+        }
+
+        modify("Due Date")
+        {
+            Visible = false;
+        }
+
         addafter("Item No.")
         {
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
+                Visible = false;
             }
         }
 
         addafter("Variant Code")
         {
+            field("BET FN EAN Code"; Rec."BET FN EAN Code")
+            {
+                Editable = false;
+                ApplicationArea = All;
+                Visible = false;
+            }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
+                Editable = false;
                 ApplicationArea = All;
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
+                Editable = false;
                 ApplicationArea = All;
+                Visible = false;
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
+                Editable = false;
                 ApplicationArea = All;
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
-                ApplicationArea = All;
-            }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
+                Editable = false;
                 ApplicationArea = All;
             }
         }

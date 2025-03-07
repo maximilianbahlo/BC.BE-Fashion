@@ -6,13 +6,11 @@ codeunit 5232624 "BET FN C448JobQueueDispatEH"
 {
     Access = Public;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Queue Dispatcher", OnBeforeCalcNextRunTimeForRecurringJob, '', false, false)]
-    local procedure OnBeforeCalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; var NewRunDateTime: DateTime; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Queue Dispatcher", OnCalcNextRunTimeForRecurringJobOnAfterCalcNewRunDateTime, '', false, false)]
+    local procedure OnCalcNextRunTimeForRecurringJobOnAfterCalcNewRunDateTimevar(JobQueueEntry: Record "Job Queue Entry"; var NewRunDateTime: DateTime; var IsHandled: Boolean; StartingDateTime: DateTime)
     var
-        JobQueueFunctions_LC: Codeunit "BET FN Job Queue Functions";
+        BETFNJobQueueFunctions: Codeunit "BET FN Job Queue Functions";
     begin
-        // [cronus-object-functions] Replacement for CalcNextRunTimeForRecurringJob().
-        JobQueueFunctions_LC.CalcNextRunTimeForRecurringJob_FN(JobQueueEntry, StartingDateTime, NewRunDateTime, IsHandled);
+        BETFNJobQueueFunctions.CalcNextRunTimeForRecurringJob_FN(JobQueueEntry, StartingDateTime, NewRunDateTime, IsHandled);
     end;
-
 }

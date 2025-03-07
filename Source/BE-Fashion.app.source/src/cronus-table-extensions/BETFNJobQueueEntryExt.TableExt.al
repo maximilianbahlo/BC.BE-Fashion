@@ -4,9 +4,6 @@
 /// </summary>
 tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
 {
-    // Fashion not (Benachrichtigung)
-    // 
-
     fields
     {
         field(5079300; "BET FN Error Notification"; Code[10])
@@ -32,7 +29,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
             var
                 EmptyDF_L: DateFormula;
             begin
-                // Fashion NOT...
                 if "BET FN Next Start Calculation" <> EmptyDF_L then begin
                     "Run on Mondays" := false;
                     "Run on Tuesdays" := false;
@@ -53,9 +49,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
             ToolTip = 'Specifies the Number of Seconds between Runs.';
             trigger OnValidate()
             begin
-                if "BET FN No of Sec betw Runs" <> 0 then
-                    TestField("No. of Minutes between Runs", 0);
-
                 SetRecurringField_BETFN();
             end;
         }
