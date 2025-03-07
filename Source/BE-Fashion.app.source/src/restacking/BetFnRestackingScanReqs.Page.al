@@ -177,8 +177,11 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 trigger OnAction()
                 var
                     BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+                    IsHandled: Boolean;
                 begin
-                    BETFNRestackingMgt.StartTransferScan(Rec);
+                    OnBeforeStartTransferScan(Rec, IsHandled);
+                    if not IsHandled then
+                        BETFNRestackingMgt.StartTransferScan(Rec);
                     CurrPage.Close();
                 end;
             }
@@ -281,6 +284,11 @@ page 5594122 "BET FN Restacking Scan Reqs."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnOpenPage(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStartTransferScan(var Rec: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean)
     begin
     end;
 }
