@@ -68063,7 +68063,7 @@
         </trans-unit>
         <trans-unit id="Table 2488649014 - Field 390917702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Name</source>
-          <target state="translated">Filialname</target>
+          <target state="translated">Lagerortname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Location Name - Property Caption</note>
         </trans-unit>
@@ -68189,7 +68189,7 @@
         </trans-unit>
         <trans-unit id="Table 2488649014 - Field 346344467 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Quantity</source>
-          <target state="translated">Gesamtmenge Einlagerung</target>
+          <target state="translated">Gesamtmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Total Quantity - Property Caption</note>
         </trans-unit>
@@ -146835,6 +146835,138 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Status Colours - Field Status - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 9864151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Unit Cost</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Method 3616092176 - NamedType 3119582619" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4, %5, %6, %7, %8</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Method CheckItemVariantExists - NamedType MultipleVariantsErr</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Method 107825255 - NamedType 341875956" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please use no different types in this setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Method CheckTypes - NamedType CheckTypesErr</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Colour field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Colour Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3397177271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Colour Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Item No. field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 1038849004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Typ field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Season Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 1038849004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Season Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3281431868 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Size Code field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Size Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3281431868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Size Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3386280827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Size Run Code field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Size Run Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3386280827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Size Run Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 474480784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Typ field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Start Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 474480784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>start date</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Start Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Typ field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season,Date</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 68186622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Unit Cost (LCY) field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 68186622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost (LCY)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Unit Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3450651614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Variant Code field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Variant Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 9864151 - Field 3450651614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Std Unit Cost - Field Variant Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3387977176 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Stockt. Depr. Age Group</source>
           <target state="translated">Inv.-Abschreibung Altersgruppe</target>
@@ -153449,7 +153581,7 @@
         </trans-unit>
         <trans-unit id="Table 2937337613 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The code is used to identify the washing label. W stands for Washing, B for Bleaching, D for Drying, I for Ironing and P for Professionell Dry Cleaning.</source>
-          <target state="needs-adaptation">Gibt den Code an.</target>
+          <target state="translated">Code der benutzt wird, um das Pflegesymbol zu identifizieren. W steht für Waschen, B für Bleichen, D für Trocken (Drying), I für Bügeln (Ironing) und P für Professionelle Textilpflege.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Washing Labels - Field Code - Property ToolTip</note>
         </trans-unit>
@@ -153515,19 +153647,19 @@
         </trans-unit>
         <trans-unit id="Table 2937337613 - Field 1594621544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Washing Label Symbol</source>
-          <target state="needs-adaptation">Pflegesymbol</target>
+          <target state="translated">Pflegesymbol</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Washing Labels - Field Picture - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2937337613 - Field 1316006700 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Media field for the Washing Label Symbol.</source>
-          <target state="needs-adaptation">Zeigt das Pflegesymbol.</target>
+          <target state="translated">Zeigt das Pflegesymbol.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Washing Labels - Field Picture Media - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2937337613 - Field 1316006700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Washing Label Symbol</source>
-          <target state="needs-adaptation">Pflegesymbol</target>
+          <target state="translated">Pflegesymbol Piktogramm</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Washing Labels - Field Picture Media - Property Caption</note>
         </trans-unit>
@@ -153611,7 +153743,7 @@
         </trans-unit>
         <trans-unit id="Table 1411780525 - Field 1594621544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Washing Symbol</source>
-          <target state="needs-adaptation">Bild</target>
+          <target state="translated">Pflegesymbol</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Washing Labels Assigned - Field Picture - Property Caption</note>
         </trans-unit>
@@ -166797,6 +166929,12 @@
           <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ChecksOnScanning - NamedType ItemNotFromVendorMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 1302709319 - NamedType 3456078984" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type %1 is not implemented</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ChecksOnScanning - NamedType UnhandledCaseErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 17461940 - NamedType 1813570776" size-unit="char" translate="yes" xml:space="preserve">
           <source>Not allowed to this:\item: %1\colour: %2\sizerun: %3\size: %4\EAN: %5\\In Line: %6</source>
           <target state="translated">Das ist nicht erlaubt:\item: %1\colour: %2\sizerun: %3\size: %4\EAN: %5\\In Line: %6</target>
@@ -166857,6 +166995,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method DeleteScanCheck - NamedType NoScanDocFoundMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 972266435 - NamedType 3676879204" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You can only use tables for input.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ErrorIfScanCheckDocumentCreated - NamedType InputNoTValidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 972266435 - NamedType 88446147" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activity not possible. An assigned Scan Document exists.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ErrorIfScanCheckDocumentCreated - NamedType ScanDocExistErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 4185975711 - NamedType 61394734" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is a scan document.</source>
           <target state="translated">Es gibt ein Scan-Dokument.</target>
@@ -166880,6 +167030,12 @@
           <target state="translated">Scan wurde bereits abgeschlossen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method FinishScanCheck - NamedType ScanAlreadyFinishedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 618566790 - NamedType 3456078984" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type %1 is not implemented</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method FinishScanCheck - NamedType UnhandledCaseErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 4137250110 - NamedType 1759018088" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to post the %1 "%2"?</source>
@@ -166928,6 +167084,12 @@
           <target state="translated">Scan muss abgeschlossen sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanCheck - NamedType ScanFinishedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 2817926923 - NamedType 3456078984" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type %1 is not implemented</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanCheck - NamedType UnhandledCaseErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3944794171 - NamedType 2420054254" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Barcode found in line %1</source>
@@ -167006,6 +167168,12 @@
           <target state="translated">Verarbeite Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocWarehouseReceipt - NamedType ProcessLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 1481503374 - NamedType 917953836" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type %1 not implemented</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PrintPostedSourceDocument - NamedType UnhandledErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3305499438 - NamedType 1746037662" size-unit="char" translate="yes" xml:space="preserve">
           <source>The scan page cannot be reopened because the document to scan for is already posted!</source>
@@ -173932,14 +174100,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Inventory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -175054,14 +175224,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Inventory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -180615,6 +180787,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Customer Struct List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 751321150 - Method 2599545535 - NamedType 35830405" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh?</source>
+          <target state="translated">Aktualisieren?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Customer Struct List - Method CustomerEntriesManagement - NamedType RefreshQst</note>
+        </trans-unit>
         <trans-unit id="Page 751321150 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
           <target state="translated">Allgemein</target>
@@ -180890,12 +181068,6 @@
           <target state="translated">Debitorenstrukturliste aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Customer Struct List - Action Refresh Cust. Struct. List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 751321150 - Action 1941898515 - Method 1377591017 - NamedType 35830405" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Refresh?</source>
-          <target state="translated">Aktualisieren?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Customer Struct List - Action Refresh Cust. Struct. List - Method OnAction - NamedType RefreshQst</note>
         </trans-unit>
         <trans-unit id="Page 751321150 - Action 733738656 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update inherited distribution center address.</source>
@@ -198436,14 +198608,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -199330,14 +199504,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -199863,12 +200039,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2488649014 - Control 1452270138 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Available Lines</source>
-          <target state="translated">Verfügbare Zeilen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control AvailLines - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2488649014 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
           <target state="translated">Allgemein</target>
@@ -200229,6 +200399,60 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Vendor Filter - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 3217673354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Visibility</source>
+          <target state="translated">Sichtbarkeit</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Visibility - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 50861839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Toggles the visibility of Field Item Description in lines.</source>
+          <target state="translated">Schaltet die Sichtbarkeit des Feldes Artikelbeschreibung in den Zeilen um.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control ItemDescriptionVisible - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 50861839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Description visible</source>
+          <target state="translated">Artikelbeschreibung sichtbar</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control ItemDescriptionVisible - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 3512508428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Toggles the visibility of Field Item No. 2 in lines.</source>
+          <target state="translated">Schaltet die Sichtbarkeit des Feldes Artikelnr. 2 in den Zeilen um.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control ItemNo2Visible - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 3512508428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. 2 visible</source>
+          <target state="translated">Artikelnr. 2 sichtbar</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control ItemNo2Visible - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 789987558 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Toggles the visibility of Field Item No. in lines.</source>
+          <target state="translated">Schaltet die Sichtbarkeit des Feldes Artikelnr. in den Zeilen um.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control ItemNoVisible - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 789987558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. visible</source>
+          <target state="translated">Artikelnr. sichtbar</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control ItemNoVisible - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 2917258256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Toggles the visibility of Field Location Name in lines.</source>
+          <target state="translated">Schaltet die Sichtbarkeit des Felds Lagerortname in den Zeilen um.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control LocationNameVisible - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 2917258256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Name visible</source>
+          <target state="translated">Lagerortname sichtbar</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control LocationNameVisible - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2488649014 - Action 1344672713 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Print</source>
           <target state="translated">Drucken</target>
@@ -200240,6 +200464,24 @@
           <target state="translated">Drucken</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Action &amp;Print - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Action 1755603854 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens Availability Matrix prefiltered with values on this page.</source>
+          <target state="translated">Öffnet die Verfügbarkeitsmatrix mit den vorausgefüllten Filterwerten von dieser Seite.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Action AvailabilityMatrix - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Action 1755603854 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Availability Matrix</source>
+          <target state="translated">Verfügbarkeitsmatrix</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Action AvailabilityMatrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Action 1755603854 - Method 1377591017 - NamedType 886539285" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Availability matrix needs one specific item. Empty filter or filter with multiple items not allowed.</source>
+          <target state="translated">Berechnung der Verfügbarkeitsmatrix benötigt einen bestimmten Artikel. Ein leerer Artikelfilter oder Filter mit mehreren Artikeln sind nicht erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Action AvailabilityMatrix - Method OnAction - NamedType MultipleItemsErr</note>
         </trans-unit>
         <trans-unit id="Page 2488649014 - Action 1494054957 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy Keep in Stock Qties.</source>
@@ -200266,8 +200508,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Action Copy Keep in Stock Qties. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2488649014 - Action 586592647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Inventory Matrix</source>
-          <target state="translated">Bestandsmatrix errichten</target>
+          <source>Calculates the lines corresponding to the entered filters and options.</source>
+          <target state="translated">Berechnet die Zeilen mit den eingegebenen Filterwerten und Optionen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Action Create Inventory Matrix - Property ToolTip</note>
         </trans-unit>
@@ -200632,20 +200875,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Rstkg - Action Preview - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4264248786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Inventory</source>
-          <target state="translated">Bestand</target>
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Subp - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4264248786 - Method 3461750827 - NamedType 672820709" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Type must be Sales Order or Purchase.</source>
-          <target state="translated">Zeilenart muss Auftrag oder Bestellung sein.</target>
+          <source>Line Type not implemented or there are no details.</source>
+          <target state="translated">Zeilenart  nicht implementiert oder es gibt keine Detailinformationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Subp - Method ShowDetails - NamedType LineTypeErr</note>
         </trans-unit>
         <trans-unit id="Page 4264248786 - Action 3773114875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Details</source>
-          <target state="translated">Details anzeigen</target>
+          <source>Show the lines which are the basis for the calculation. (Ctrl+Shift+D)</source>
+          <target state="translated">Zeigt die Zeilen, welche Berechnungsgrundlage für die Werte in der Matrix sind. (Strg+Alt+D)</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix Subp - Action Show Details - Property ToolTip</note>
         </trans-unit>
@@ -205162,14 +205408,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Action Customer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3284511844 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3284511844 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -205673,13 +205921,13 @@
         </trans-unit>
         <trans-unit id="Page 534604340 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <target state="translated">Bestandsanzeige Matrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 534604340 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <target state="translated">Bestandsanzeige Matrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -207868,14 +208116,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -217162,14 +217412,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3964816349 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Items by colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3964816349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Items by colours and sizes - Property Caption</note>
         </trans-unit>
@@ -218956,14 +219208,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Inventory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -224854,14 +225108,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Item Search - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by Colours and Sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by Colours and Sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -225248,6 +225504,18 @@
           <target state="translated">Basiskalender</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Base Calendar - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 216400383 - Action 1203319770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Definition of Source Tables and Document Types</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action External Documents Setup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 216400383 - Action 1203319770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>External Documents Setup</source>
+          <target state="translated">Externe Dokumente Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action External Documents Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 105083977 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location List</source>
@@ -235756,14 +236024,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Item Search - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -239404,14 +239674,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Item Search - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -240238,14 +240510,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action Item Search - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 918853509 - Action 1337060271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by Colours and Sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action Items b&amp;y Colours and Sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 918853509 - Action 1337060271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by Colours and Sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action Items b&amp;y Colours and Sizes - Property Caption</note>
         </trans-unit>
@@ -248517,6 +248791,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours Pic Part - Control Picture - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1641119522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Unit Costs</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Std Unit Costs - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4101072967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Stockt. Depr.% Division/Period</source>
           <target state="translated">Inv.-Abschr. % Abteilung/Periode</target>
@@ -249394,14 +249674,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Item Search - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3133068746 - Action 265829487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Items b&amp;y colours and sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3133068746 - Action 265829487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Items b&amp;y colours and sizes - Property Caption</note>
         </trans-unit>
@@ -272644,14 +272926,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3347424824 - Action 3106665026 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
-          <source>Inventory Information Matrix</source>
-          <target state="translated">Be&amp;standsanzeige Matrix</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN Inventory Information Matrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3347424824 - Action 3106665026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
-          <source>Inventory Information Matrix</source>
-          <target state="translated">Be&amp;standsanzeige Matrix</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN Inventory Information Matrix - Property Caption</note>
         </trans-unit>
@@ -273010,14 +273294,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 2656690090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Items b&amp;y Colours And Sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 2656690090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Items b&amp;y Colours And Sizes - Property Caption</note>
         </trans-unit>
@@ -273904,14 +274190,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 2656690090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Items b&amp;y Colours And Sizes - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 2656690090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
-          <source>Items by colours and sizes</source>
-          <target state="translated">Artikel nach Farben und Größen</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Items b&amp;y Colours And Sizes - Property Caption</note>
         </trans-unit>
@@ -279148,14 +279436,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Action BET FN Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 15040694 - Action 3106665026 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
-          <source>Inventory Information Matrix</source>
-          <target state="translated">Be&amp;standsanzeige Matrix</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Action BET FN Inventory Information Matrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 15040694 - Action 3106665026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
-          <source>Inventory Information Matrix</source>
-          <target state="translated">Be&amp;standsanzeige Matrix</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Action BET FN Inventory Information Matrix - Property Caption</note>
         </trans-unit>
@@ -279418,14 +279708,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor List Ext - Action BET FN Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1139915488 - Action 3106665026 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4194195770">
-          <source>Inventory Information Matrix</source>
-          <target state="translated">Be&amp;standsanzeige Matrix</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor List Ext - Action BET FN Inventory Information Matrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1139915488 - Action 3106665026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4194195770">
-          <source>Inventory Information Matrix</source>
-          <target state="translated">Be&amp;standsanzeige Matrix</target>
+          <source>Inventory Matrix</source>
+          <target state="translated">Bestandsanzeige Matrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor List Ext - Action BET FN Inventory Information Matrix - Property Caption</note>
         </trans-unit>
@@ -286631,7 +286923,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 4222150174 - Field 1671357510 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2338847983">
           <source>Specifies the Total Quantity.</source>
-          <target state="translated">Gibt 'Gesamt- menge' an.</target>
+          <target state="translated">Gibt 'Gesamtmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Rec Hd Ext - Field BET FN Total Quantity - Property ToolTip</note>
         </trans-unit>
