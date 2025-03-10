@@ -672,6 +672,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocCommissionLine_LT."Posting Date" := SalesHeader_PT."Posting Date";
 
                     DocCommissionLine_LT."Calculated Commission %" := CalcCommissionFromDocComLine(DocCommissionLine_LT, DocAmt_L, DocAmtinclVAT_L, SalesLine_LT."Line Discount %");
+                    OnAfterCalculateCommission_CalculateSalesCommissionLines(DocCommissionLine_LT, SalesHeader_PT, SalesLine_LT);
                     DocCommissionLine_LT."Commission Amount" := (DocCommissionLine_LT."Base Amount" / 100) * DocCommissionLine_LT."Calculated Commission %";
                     DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Released;
                     DocCommissionLine_LT.Modify();
@@ -2135,6 +2136,11 @@ codeunit 5079326 "BET FN Commission Mgt"
                                                          DocDiscPercent: Decimal;
                                                          var IsHandled: Boolean;
                                                          var IsHandledExitValue: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalculateCommission_CalculateSalesCommissionLines(var DocCommissionLine: Record "BET FN Document Commission Ln"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
     begin
     end;
 }
