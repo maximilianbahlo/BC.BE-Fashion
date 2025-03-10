@@ -566,8 +566,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Items b&y Colours And Sizes")
             {
                 ApplicationArea = All;
-                Caption = 'Items by colours and sizes';
-                ToolTip = 'Items by colours and sizes';
+                Caption = 'Inventory Matrix';
+                ToolTip = 'Inventory Matrix';
                 Image = ItemTrackingLines;
 
                 trigger OnAction()

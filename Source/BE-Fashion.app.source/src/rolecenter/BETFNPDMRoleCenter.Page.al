@@ -60,10 +60,10 @@ page 5232618 "BET FN PDM Role Center"
                 action("Items b&y colours and sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items by Colours and Sizes';
+                    Caption = 'Inventory Matrix';
                     Image = ItemTrackingLines;
                     RunObject = page "BET FN Inventory Matrix";
-                    ToolTip = 'Items by Colours and Sizes';
+                    ToolTip = 'Inventory Matrix';
                 }
                 action("Advanced Inventory Information")
                 {

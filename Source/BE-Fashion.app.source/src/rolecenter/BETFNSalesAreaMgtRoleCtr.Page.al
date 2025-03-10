@@ -63,10 +63,10 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 action("Items b&y Colours and Sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items by Colours and Sizes';
+                    Caption = 'Inventory Matrix';
                     Image = ItemTrackingLines;
                     RunObject = page "BET FN Inventory Matrix";
-                    ToolTip = 'Items by Colours and Sizes';
+                    ToolTip = 'Inventory Matrix';
                 }
                 action("Advanced Inventory Information")
                 {

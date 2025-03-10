@@ -82,10 +82,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Items b&y colours and sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items by colours and sizes';
+                    Caption = 'Inventory Matrix';
                     Image = ItemTrackingLines;
                     RunObject = page "BET FN Inventory Matrix";
-                    ToolTip = 'Items by colours and sizes';
+                    ToolTip = 'Inventory Matrix';
                 }
                 action("Advanced Inventory Information")
                 {

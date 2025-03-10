@@ -5,12 +5,14 @@
 report 5079316 "BET FN Print Invt Info Mtx"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintInventoryInformMatrix.rdlc';
     Caption = 'Print Inventory Inform. Matrix';
+    ObsoleteState = Pending;
+    ObsoleteReason = '#36962 Pending - Not used anymore';
+    ObsoleteTag = '25.3';
     Extensible = true;
-
     dataset
     {
         dataitem("Integer"; "Integer")

@@ -273,8 +273,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 action("BET FN Items b&y Colours And Sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items by colours and sizes';
-                    ToolTip = 'Items by colours and sizes';
+                    Caption = 'Inventory Matrix';
+                    ToolTip = 'Inventory Matrix';
                     Image = ItemTrackingLines;
 
                     trigger OnAction()

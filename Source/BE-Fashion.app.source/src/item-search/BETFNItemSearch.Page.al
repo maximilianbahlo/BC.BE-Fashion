@@ -401,8 +401,8 @@ page 5407520 "BET FN Item Search"
             }
             action("Items b&y colours and sizes")
             {
-                Caption = 'Items by colours and sizes';
-                ToolTip = 'Items by colours and sizes';
+                Caption = 'Inventory Matrix';
+                ToolTip = 'Inventory Matrix';
                 Image = ItemTrackingLines;
 
                 trigger OnAction()

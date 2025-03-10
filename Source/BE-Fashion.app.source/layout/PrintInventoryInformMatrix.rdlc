@@ -8,6 +8,7 @@
         <ConnectString />
       </ConnectionProperties>
       <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>1c047d19-c40b-455f-aa62-f6509bdd5509</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <ReportSections>
@@ -3116,31 +3117,6 @@
               <VerticalAlign>Bottom</VerticalAlign>
             </Style>
           </Textbox>
-          <Textbox Name="PageCaption">
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>=First(Fields!PageCaption.Value)</Value>
-                    <Style>
-                      <FontSize>7pt</FontSize>
-                      <FontWeight>Bold</FontWeight>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style />
-              </Paragraph>
-            </Paragraphs>
-            <Top>3.807cm</Top>
-            <Left>40.59cm</Left>
-            <Height>0.423cm</Height>
-            <Width>1.5cm</Width>
-            <ZIndex>13</ZIndex>
-            <Style>
-              <VerticalAlign>Middle</VerticalAlign>
-            </Style>
-          </Textbox>
           <Textbox Name="Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_Caption">
             <KeepTogether>true</KeepTogether>
             <Paragraphs>
@@ -3160,7 +3136,7 @@
             <Left>3.3cm</Left>
             <Height>0.423cm</Height>
             <Width>16.35cm</Width>
-            <ZIndex>14</ZIndex>
+            <ZIndex>13</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3184,7 +3160,7 @@
             <Left>3.3cm</Left>
             <Height>0.423cm</Height>
             <Width>16.35cm</Width>
-            <ZIndex>15</ZIndex>
+            <ZIndex>14</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3210,7 +3186,7 @@
             <Top>3.384cm</Top>
             <Height>0.423cm</Height>
             <Width>44.35cm</Width>
-            <ZIndex>16</ZIndex>
+            <ZIndex>15</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3236,7 +3212,7 @@
             <Top>0.423cm</Top>
             <Height>0.423cm</Height>
             <Width>44.35cm</Width>
-            <ZIndex>17</ZIndex>
+            <ZIndex>16</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3261,7 +3237,7 @@
             <Top>0.846cm</Top>
             <Height>0.423cm</Height>
             <Width>44.35cm</Width>
-            <ZIndex>18</ZIndex>
+            <ZIndex>17</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3286,7 +3262,7 @@
             <Left>1.35cm</Left>
             <Height>0.423cm</Height>
             <Width>18.3cm</Width>
-            <ZIndex>19</ZIndex>
+            <ZIndex>18</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3312,7 +3288,7 @@
             <Left>2.25cm</Left>
             <Height>0.423cm</Height>
             <Width>6.3cm</Width>
-            <ZIndex>20</ZIndex>
+            <ZIndex>19</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3338,7 +3314,7 @@
             <Left>2.25cm</Left>
             <Height>0.423cm</Height>
             <Width>6.3cm</Width>
-            <ZIndex>21</ZIndex>
+            <ZIndex>20</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3362,33 +3338,7 @@
             <Top>3.807cm</Top>
             <Height>0.423cm</Height>
             <Width>2.1cm</Width>
-            <ZIndex>22</ZIndex>
-            <Style>
-              <VerticalAlign>Middle</VerticalAlign>
-            </Style>
-          </Textbox>
-          <Textbox Name="CurrReport_PAGENO">
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>=First(Fields!CurrReport_PAGENO.Value)</Value>
-                    <Style>
-                      <FontSize>7pt</FontSize>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style>
-                  <TextAlign>Left</TextAlign>
-                </Style>
-              </Paragraph>
-            </Paragraphs>
-            <Top>3.807cm</Top>
-            <Left>42.1cm</Left>
-            <Height>0.423cm</Height>
-            <Width>2.25cm</Width>
-            <ZIndex>23</ZIndex>
+            <ZIndex>21</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3412,7 +3362,7 @@
             <Top>3.384cm</Top>
             <Height>0.423cm</Height>
             <Width>2.1cm</Width>
-            <ZIndex>24</ZIndex>
+            <ZIndex>22</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3438,7 +3388,7 @@
             <Left>42.1cm</Left>
             <Height>0.423cm</Height>
             <Width>2.25cm</Width>
-            <ZIndex>25</ZIndex>
+            <ZIndex>23</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3463,7 +3413,7 @@
             <Left>40.59cm</Left>
             <Height>0.423cm</Height>
             <Width>1.5cm</Width>
-            <ZIndex>26</ZIndex>
+            <ZIndex>24</ZIndex>
             <Style>
               <VerticalAlign>Middle</VerticalAlign>
             </Style>
@@ -3488,7 +3438,7 @@
             <Left>2.8675cm</Left>
             <Height>0.423cm</Height>
             <Width>1.05cm</Width>
-            <ZIndex>27</ZIndex>
+            <ZIndex>25</ZIndex>
             <Style>
               <VerticalAlign>Bottom</VerticalAlign>
             </Style>
@@ -3548,6 +3498,7 @@ End Function
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>f8a92ec8-5a80-42f2-b93a-0cc30fa03607</rd:ReportID>
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>

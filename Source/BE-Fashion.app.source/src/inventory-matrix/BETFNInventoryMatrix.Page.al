@@ -7,12 +7,11 @@ page 5079316 "BET FN Inventory Matrix"
     ApplicationArea = All;
     Caption = 'Inventory Matrix';
     DeleteAllowed = false;
+    InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = ReportsAndAnalysis;
     Extensible = true;
-
-
     layout
     {
         area(Content)
@@ -332,6 +331,10 @@ page 5079316 "BET FN Inventory Matrix"
                         ToolTip = 'Specifies if only items with inventory will be shown.';
                         Caption = 'Only show Items with Inventory';
                         QuickEntry = false;
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
                     }
                     field("Season Filter"; SeasonFilterGlobal)
                     {
@@ -357,6 +360,51 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnValidate()
                         begin
                             SeasonFilterGOnAfterValidate();
+                        end;
+                    }
+                }
+                group(Visibility)
+                {
+                    Caption = 'Visibility';
+
+                    field(ItemNoVisible; ItemNoVisible)
+                    {
+                        Caption = 'Item No. visible';
+                        ToolTip = 'Toggles the visibility of Field Item No. in lines.';
+                        QuickEntry = false;
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field(ItemNo2Visible; ItemNo2Visible)
+                    {
+                        Caption = 'Item No. 2 visible';
+                        ToolTip = 'Toggles the visibility of Field Item No. 2 in lines.';
+                        QuickEntry = false;
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field(ItemDescriptionVisible; ItemDescriptionVisible)
+                    {
+                        Caption = 'Item Description visible';
+                        ToolTip = 'Toggles the visibility of Field Item Description in lines.';
+                        QuickEntry = false;
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field(LocationNameVisible; LocationNameVisible)
+                    {
+                        Caption = 'Location Name visible';
+                        ToolTip = 'Toggles the visibility of Field Location Name in lines.';
+                        QuickEntry = false;
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
                         end;
                     }
                 }
@@ -577,7 +625,7 @@ page 5079316 "BET FN Inventory Matrix"
             }
             group(AvailLines)
             {
-                Caption = 'Available Lines';
+                ShowCaption = false;
                 part(SubForm; "BET FN Inventory Matrix Subp")
                 {
                 }
@@ -629,15 +677,20 @@ page 5079316 "BET FN Inventory Matrix"
             action("Create Inventory Matrix")
             {
                 Caption = 'Create Inventory Matrix';
-                ToolTip = 'Create Inventory Matrix';
+                ToolTip = 'Calculates the lines corresponding to the entered filters and options.';
                 Image = Refresh;
                 ShortcutKey = 'F7';
 
                 trigger OnAction()
+                var
+                    DateFilterInventory: Date;
                 begin
                     StartCalcualtion();
 
                     CurrPage.SubForm.Page.ActivateFirstLine();
+                    if Rec.GetFilter("Date Filter Inventory") <> '' then
+                        DateFilterInventory := Rec.GetRangeMax("Date Filter Inventory");
+                    CurrPage.SubForm.Page.SetGlobalFilterRec(DateFilterInventory, DateFilterSalesGlobal, DateFilterPurchaseGlobal, DateFilterSalesOrderGlobal, DateFilterWarehouseShipmentGlobal, DateFilterPurchaseOrderGlobal);
                 end;
             }
 #pragma warning disable AL0432
@@ -704,10 +757,48 @@ page 5079316 "BET FN Inventory Matrix"
                 ToolTip = 'Print';
                 Image = Print;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36962 Pending - Not used anymore';
+                ObsoleteTag = '25.3';
+
 
                 trigger OnAction()
                 begin
+#pragma warning disable AL0432
                     CurrPage.SubForm.Page.PrintInventoryMatrix();
+#pragma warning restore AL0432
+                end;
+            }
+            action(AvailabilityMatrix)
+            {
+                Caption = 'Availability Matrix';
+                ToolTip = 'Opens Availability Matrix prefiltered with values on this page.';
+                Image = ItemAvailability;
+                Visible = true;
+
+                trigger OnAction()
+                var
+                    Item: Record Item;
+                    Location: Record Location;
+                    BETFNColour: Record "BET FN Colour";
+                    BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+                    BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
+                    MultipleItemsErr: Label 'Availability matrix needs one specific item. Empty filter or filter with multiple items not allowed.';
+                begin
+                    if Item.Get(ItemNoFilterGlobal) then
+                        BETFNItemAvailabilityMtx.SetItemNoFilter(CopyStr(ItemNoFilterGlobal, 1, 20))
+                    else
+                        Error(MultipleItemsErr);
+                    if LocationFilterGlobal <> '' then
+                        if Location.Get(LocationFilterGlobal) then
+                            BETFNItemAvailabilityMtx.SetLocationFilter(CopyStr(LocationFilterGlobal, 1, 10));
+                    if ColourFilterGlobal <> '' then
+                        if BETFNColour.Get(ColourFilterGlobal) then
+                            BETFNItemAvailabilityMtx.SetColourFilter(CopyStr(ColourFilterGlobal, 1, 35));
+                    if SizeRunFilterGlobal <> '' then
+                        if BETFNSizeRunsTotal.Get(SizeRunFilterGlobal) then
+                            BETFNItemAvailabilityMtx.SetSizeRunFilter(CopyStr(SizeRunFilterGlobal, 1, 10));
+                    BETFNItemAvailabilityMtx.RunModal();
                 end;
             }
         }
@@ -735,8 +826,14 @@ page 5079316 "BET FN Inventory Matrix"
                 actionref("Copy Keep in Stock Qties._Promoted"; "Copy Keep in Stock Qties.")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Print_Promoted"; "&Print")
+#pragma warning restore AL0432
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36962 Pending - Not used anymore';
+                    ObsoleteTag = '25.3';
+                    Visible = false;
                 }
             }
             group(Category_Report)
@@ -857,11 +954,16 @@ page 5079316 "BET FN Inventory Matrix"
         DateFilterSalesGlobal: Text;
         DateFilterSalesOrderGlobal: Text;
         DateFilterWarehouseShipmentGlobal: Text;
+        ItemNoVisible: Boolean;
+        ItemNo2Visible: Boolean;
+        ItemDescriptionVisible: Boolean;
+        LocationNameVisible: Boolean;
 
     procedure StartCalcualtion()
     begin
         CurrPage.SaveRecord();
         CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnlyGlobal);
+        CurrPage.SubForm.Page.SetVisibility(ItemNoVisible, ItemNo2Visible, ItemDescriptionVisible, LocationNameVisible);
         CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec,
                                                           ShowInventoryGlobal,
                                                           ShowSaleGlobal,

@@ -230,8 +230,8 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 action("BET FN Inventory Information Matrix")
                 {
                     ApplicationArea = All;
-                    Caption = 'Inventory Information Matrix';
-                    ToolTip = 'Inventory Information Matrix';
+                    Caption = 'Inventory Matrix';
+                    ToolTip = 'Inventory Matrix';
                     Image = ItemTrackingLines;
                     RunObject = page "BET FN Inventory Matrix";
                     RunPageLink = "Vendor Filter" = field("No.");

@@ -707,8 +707,8 @@ page 5138672 "BET FN Ingredient Card"
                     action("Items b&y colours and sizes")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items by colours and sizes';
-                        ToolTip = 'Items by colours and sizes';
+                        Caption = 'Inventory Matrix';
+                        ToolTip = 'Inventory Matrix';
                         Image = ItemTrackingLines;
 
                         trigger OnAction()

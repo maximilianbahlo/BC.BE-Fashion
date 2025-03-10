@@ -299,10 +299,15 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                 PromotedOnly = true;
                 PromotedCategory = Process;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36962 Pending - Not used anymore';
+                ObsoleteTag = '25.3';
 
                 trigger OnAction()
                 begin
+#pragma warning disable AL0432
                     CurrPage.SubForm.Page.PrintInventoryMatrix();
+#pragma warning restore AL0432
                 end;
             }
             action("Clear Filters")

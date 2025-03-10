@@ -644,9 +644,12 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
     /// <summary>
     /// PrintInventoryMatrix.
     /// </summary>
+    [Obsolete('#36962 Pending removal - not used anymore', '25.3')]
     procedure PrintInventoryMatrix()
     var
+#pragma warning disable AL0432
         PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
+#pragma warning restore AL0432
     begin
         PrintItemInfomatrix_LR.TypeToShow(CopyStr(Rec.GetFilter("Line Type"), 1, 250), CopyStr(Rec.GetFilter(Colour), 1, 30), CopyStr(Rec.GetFilter("Size Run"), 1, 30));
         PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
@@ -657,6 +660,7 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
     /// ColourForLineType.
     /// </summary>
     /// <returns>Return value of type Integer.</returns>
+    [Obsolete('#36962 Pending removal - Not used anymore', '25.3')]
     procedure ColourForLineType(): Integer
     begin
         case Rec."Line Type" of
@@ -733,40 +737,9 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         SalesLines_LF: Page "Sales Lines";
         LineTypeErr: Label 'Line Type must be Sales Order or Purchase.';
     begin
-        // if "Line Type" = "Line Type"::"Sales Order" then begin
-        //     //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
-        //     //!!                             "Size Run","Sell-to Customer No.");
-        //     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-        //     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //     SalesLine_LT.SetRange("No.", "Item No.");
-        //     SalesLine_LT.SetRange(Colour, Colour);
-        //     SalesLine_LT.SetRange("Size Run", "Size Run");
-        //     SalesLine_LT.SetRange("Location Code", "Location Code");
-        //     SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        //     SalesLine_LT.SetFilter("Shipment Date", GetFilter("Date Filter Sales Order"));
-        //     SalesLines_LF.SetTableView(SalesLine_LT);
-        //     SalesLines_LF.RunModal();
-        // end else
-        //     if "Line Type" = "Line Type"::"Purch. Order" then begin
-        //         //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
-        //         //!!                                "Expected Receipt Date","Order Season","Size Run");
-        //         PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-        //         PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //         PurchaseLine_LT.SetRange("No.", "Item No.");
-        //         PurchaseLine_LT.SetRange(Colour, Colour);
-        //         PurchaseLine_LT.SetRange("Size Run", "Size Run");
-        //         PurchaseLine_LT.SetRange("Location Code", "Location Code");
-        //         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        //         PurchaseLine_LT.SetFilter(PurchaseLine_LT."Expected Receipt Date", GetFilter("Date Filter Sales Order"));
-        //         PurchaseLines_LF.SetTableView(PurchaseLine_LT);
-        //         PurchaseLines_LF.RunModal();
-        //     end else
-        //         Error(LineTypeErr);
         case Rec."Line Type" of
             Rec."Line Type"::"Sales Order":
                 begin
-                    //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
-                    //!!                             "Size Run","Sell-to Customer No.");
                     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                     SalesLine_LT.SetRange("No.", Rec."Item No.");
@@ -780,8 +753,6 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
                 end;
             Rec."Line Type"::"Purch. Order":
                 begin
-                    //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
-                    //!!                                "Expected Receipt Date","Order Season","Size Run");
                     PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                     PurchaseLine_LT.SetRange("No.", Rec."Item No.");

@@ -640,8 +640,8 @@ page 5138689 "BET FN Model List"
                     }
                     action("Items b&y colours and sizes")
                     {
-                        Caption = 'Items by colours and sizes';
-                        ToolTip = 'Items by colours and sizes';
+                        Caption = 'Inventory Matrix';
+                        ToolTip = 'Inventory Matrix';
                         Image = ItemTrackingLines;
                         RunObject = page "BET FN Inventory Matrix";
                         RunPageLink = "Item No. Filter" = field("No.");

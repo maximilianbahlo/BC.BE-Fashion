@@ -5,16 +5,16 @@
 page 5079315 "BET FN Inventory Matrix Subp"
 {
     AutoSplitKey = true;
-    Caption = 'Inventory';
+    Caption = 'Lines';
     DataCaptionFields = "Item No.";
     DeleteAllowed = false;
     InsertAllowed = false;
+    ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Inventory Matrix";
     SourceTableTemporary = true;
     ApplicationArea = All;
     Extensible = true;
-
     layout
     {
         area(Content)
@@ -26,17 +26,17 @@ page 5079315 "BET FN Inventory Matrix Subp"
                 field("Item No."; Rec."Item No.")
                 {
                     Editable = false;
-                    Visible = false;
+                    Visible = ItemNoVisible;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
                     Editable = false;
-                    Visible = false;
+                    Visible = ItemNo2Visible;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
                     Editable = false;
-                    Visible = false;
+                    Visible = ItemDescriptionVisible;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
@@ -60,13 +60,15 @@ page 5079315 "BET FN Inventory Matrix Subp"
                 }
                 field("Location Name"; Rec."Location Name")
                 {
+                    Editable = false;
+                    Visible = LocationNameVisible;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
                     Editable = false;
                     StyleExpr = StyleTxt_G;
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Editable = false;
                     Style = Strong;
@@ -408,9 +410,10 @@ page 5079315 "BET FN Inventory Matrix Subp"
             action("Show Details")
             {
                 Caption = 'Show Details';
-                ToolTip = 'Show Details';
+                ToolTip = 'Show the lines which are the basis for the calculation. (Ctrl+Shift+D)';
                 Image = ViewDetails;
-                Visible = false;
+                Visible = true;
+                ShortcutKey = 'Ctrl+Shift+D';
 
                 trigger OnAction()
                 begin
@@ -433,33 +436,32 @@ page 5079315 "BET FN Inventory Matrix Subp"
     trigger OnAfterGetRecord()
     begin
         Clear(SizeCaption_G);
-        // ShowSize(Rec);  // USC test
         SetFieldsEditable();
         StyleTxt_G := Rec.SetStyle(Rec);
     end;
 
     trigger OnInit()
     begin
-        Field20Editable_G := true;
-        Field19Editable_G := true;
-        Field18Editable_G := true;
-        Field17Editable_G := true;
-        Field16Editable_G := true;
-        Field15Editable_G := true;
-        Field14Editable_G := true;
-        Field13Editable_G := true;
-        Field12Editable_G := true;
-        Field11Editable_G := true;
-        Field10Editable_G := true;
-        Field9Editable_G := true;
-        Field8Editable_G := true;
-        Field7Editable_G := true;
-        Field6Editable_G := true;
-        Field5Editable_G := true;
-        Field4Editable_G := true;
-        Field3Editable_G := true;
-        Field2Editable_G := true;
         Field1Editable_G := true;
+        Field2Editable_G := true;
+        Field3Editable_G := true;
+        Field4Editable_G := true;
+        Field5Editable_G := true;
+        Field6Editable_G := true;
+        Field7Editable_G := true;
+        Field8Editable_G := true;
+        Field9Editable_G := true;
+        Field10Editable_G := true;
+        Field11Editable_G := true;
+        Field12Editable_G := true;
+        Field13Editable_G := true;
+        Field14Editable_G := true;
+        Field15Editable_G := true;
+        Field16Editable_G := true;
+        Field17Editable_G := true;
+        Field18Editable_G := true;
+        Field19Editable_G := true;
+        Field20Editable_G := true;
         Field21Editable_G := true;
         Field22Editable_G := true;
         Field23Editable_G := true;
@@ -528,11 +530,16 @@ page 5079315 "BET FN Inventory Matrix Subp"
         SizeCaption_G: array[40] of Code[20];
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
         StyleTxt_G: Text;
+        LocationNameVisible: Boolean;
+        ItemNoVisible: Boolean;
+        ItemNo2Visible: Boolean;
+        ItemDescriptionVisible: Boolean;
 
     /// <summary>
     /// #region [store-manager]
     /// </summary>
     /// <param name="BETFNTypeofSorting"></param>
+    [Obsolete('#36962 Pending removal - Not used', '25.3')]
     procedure SetStoremanagerLocationSorting(BETFNTypeofSorting: Enum "BET FN Type of Sorting")
     begin
         BETFNTypeofSortingGlobal := BETFNTypeofSorting;
@@ -587,6 +594,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
         InventoryMatrix_PT.Reset();
     end;
 
+    [Obsolete('#36962 Pending removal - Not used', '25.3')]
     procedure GetTmpRecSingle(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrix_PT.Reset();
@@ -607,15 +615,19 @@ page 5079315 "BET FN Inventory Matrix Subp"
         ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
     end;
 
+    [Obsolete('#36962 Pending removal - Not used anymore', '25.3')]
     procedure PrintInventoryMatrix()
     var
+#pragma warning disable AL0432
         PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
+#pragma warning restore AL0432
     begin
         PrintItemInfomatrix_LR.TypeToShow(CopyStr(Rec.GetFilter("Line Type"), 1, 250), CopyStr(Rec.GetFilter(Colour), 1, 30), CopyStr(Rec.GetFilter("Size Run"), 1, 30));
         PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
         PrintItemInfomatrix_LR.RunModal();
     end;
 
+    [Obsolete('#36962 Pending removal - procdure not used', '25.3')]
     procedure ColourForLineType(): Integer
     begin
         case Rec."Line Type" of
@@ -683,38 +695,110 @@ page 5079315 "BET FN Inventory Matrix Subp"
 
     procedure ShowDetails()
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        SalesLine_LT: Record "Sales Line";
-        PurchaseLines_LF: Page "Purchase Lines";
-        SalesLines_LF: Page "Sales Lines";
-        LineTypeErr: Label 'Line Type must be Sales Order or Purchase.';
+        PurchaseLine: Record "Purchase Line";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
+        ValueEntry: Record "Value Entry";
+        PurchaseLines: Page "Purchase Lines";
+        SalesLines: Page "Sales Lines";
+        WhseShipmentLines: Page "Whse. Shipment Lines";
+        ItemLedgerEntries: Page "Item Ledger Entries";
+        KeepInStockQtyLt: Page "BET FN Keep In Stock Qty Lt";
+        ValueEntries: Page "Value Entries";
+        LineTypeErr: Label 'Line Type not implemented or there are no details.';
     begin
         case Rec."Line Type" of
             Rec."Line Type"::"Sales Order":
                 begin
-                    SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetRange("No.", Rec."Item No.");
-                    SalesLine_LT.SetRange("BET FN Colour", Rec.Colour);
-                    SalesLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
-                    SalesLine_LT.SetRange("Location Code", Rec."Location Code");
-                    SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-                    SalesLine_LT.SetFilter("Shipment Date", Rec.GetFilter("Date Filter Sales Order"));
-                    SalesLines_LF.SetTableView(SalesLine_LT);
-                    SalesLines_LF.RunModal();
+                    SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
+                    SalesLine.SetRange(Type, SalesLine.Type::Item);
+                    SalesLine.SetRange("No.", Rec."Item No.");
+                    SalesLine.SetRange("BET FN Colour", Rec.Colour);
+                    SalesLine.SetRange("BET FN Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        SalesLine.SetRange("Location Code", Rec."Location Code");
+                    SalesLine.SetFilter("Outstanding Quantity", '>%1', 0);
+                    if DateFilterSalesOrder <> '' then
+                        SalesLine.SetFilter("Shipment Date", DateFilterSalesOrder);
+                    SalesLines.SetTableView(SalesLine);
+                    SalesLines.RunModal();
                 end;
             Rec."Line Type"::"Purch. Order":
                 begin
-                    PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-                    PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    PurchaseLine_LT.SetRange("No.", Rec."Item No.");
-                    PurchaseLine_LT.SetRange("BET FN Colour", Rec.Colour);
-                    PurchaseLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
-                    PurchaseLine_LT.SetRange("Location Code", Rec."Location Code");
-                    PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-                    PurchaseLine_LT.SetFilter(PurchaseLine_LT."Expected Receipt Date", Rec.GetFilter("Date Filter Sales Order"));
-                    PurchaseLines_LF.SetTableView(PurchaseLine_LT);
-                    PurchaseLines_LF.RunModal();
+                    PurchaseLine.SetRange("Document Type", SalesLine."Document Type"::Order);
+                    PurchaseLine.SetRange(Type, SalesLine.Type::Item);
+                    PurchaseLine.SetRange("No.", Rec."Item No.");
+                    PurchaseLine.SetRange("BET FN Colour", Rec.Colour);
+                    PurchaseLine.SetRange("BET FN Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        PurchaseLine.SetRange("Location Code", Rec."Location Code");
+                    PurchaseLine.SetFilter("Outstanding Quantity", '>%1', 0);
+                    if DateFilterPurchaseOrder <> '' then
+                        PurchaseLine.SetFilter("Expected Receipt Date", DateFilterPurchaseOrder);
+                    PurchaseLines.SetTableView(PurchaseLine);
+                    PurchaseLines.RunModal();
+                end;
+            Rec."Line Type"::"Keep in Stock Quantities":
+                begin
+                    BETFNKeepInStockQties.SetRange("Item No.", Rec."Item No.");
+                    BETFNKeepInStockQties.SetRange("Colour", Rec.Colour);
+                    BETFNKeepInStockQties.SetRange("Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        BETFNKeepInStockQties.SetRange("Location Code", Rec."Location Code");
+                    KeepInStockQtyLt.SetTableView(BETFNKeepInStockQties);
+                    KeepInStockQtyLt.RunModal();
+                end;
+            Rec."Line Type"::Inventory:
+                begin
+                    ItemLedgerEntry.SetRange("Item No.", Rec."Item No.");
+                    ItemLedgerEntry.SetRange("BET FN Colour", Rec.Colour);
+                    ItemLedgerEntry.SetRange("BET FN Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        ItemLedgerEntry.SetRange("Location Code", Rec."Location Code");
+                    if DateFilterInventory <> 0D then
+                        ItemLedgerEntry.SetFilter("Posting Date", '..%1', DateFilterInventory);
+                    ItemLedgerEntries.SetTableView(ItemLedgerEntry);
+                    ItemLedgerEntries.RunModal();
+                end;
+            Rec."Line Type"::Sale:
+                begin
+                    ValueEntry.SetRange("Item No.", Rec."Item No.");
+                    ValueEntry.SetRange("BET FN Colour", Rec.Colour);
+                    ValueEntry.SetRange("BET FN Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        ValueEntry.SetRange("Location Code", Rec."Location Code");
+                    ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
+                    if DateFilterSales <> '' then
+                        ValueEntry.SetFilter("Posting Date", DateFilterSales);
+                    ValueEntries.SetTableView(ValueEntry);
+                    ValueEntries.RunModal();
+                end;
+            Rec."Line Type"::Purchase:
+                begin
+                    ValueEntry.SetRange("Item No.", Rec."Item No.");
+                    ValueEntry.SetRange("BET FN Colour", Rec.Colour);
+                    ValueEntry.SetRange("BET FN Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        ValueEntry.SetRange("Location Code", Rec."Location Code");
+                    ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Purchase);
+                    if DateFilterPurchase <> '' then
+                        ValueEntry.SetFilter("Posting Date", DateFilterPurchase);
+                    ValueEntries.SetTableView(ValueEntry);
+                    ValueEntries.RunModal();
+                end;
+            Rec."Line Type"::"Whs.Shipment":
+                begin
+                    WarehouseShipmentLine.SetRange("Item No.", Rec."Item No.");
+                    WarehouseShipmentLine.SetRange("BET FN Colour", Rec.Colour);
+                    WarehouseShipmentLine.SetRange("BET FN Size Run", Rec."Size Run");
+                    if Rec."Location Code" <> '' then
+                        WarehouseShipmentLine.SetRange("Location Code", Rec."Location Code");
+                    if DateFilterWarehouseShipment <> '' then
+                        WarehouseShipmentLine.SetFilter("Shipment Date", DateFilterWarehouseShipment);
+                    WhseShipmentLines.SetTableView(WarehouseShipmentLine);
+                    WhseShipmentLines.RunModal();
                 end;
             else
                 Error(LineTypeErr);
@@ -733,6 +817,32 @@ page 5079315 "BET FN Inventory Matrix Subp"
     begin
         if Rec.FindFirst() then
             CurrPage.Activate();
+    end;
+
+    internal procedure SetGlobalFilterRec(DateFilterInventory_P: Date; DateFilterSales_P: Text; DateFilterPurchase_P: Text; DateFilterSalesOrder_P: Text; DateFilterWarehouseShipment_P: Text; DateFilterPurchaseOrder_P: Text)
+    begin
+        DateFilterInventory := DateFilterInventory_P;
+        DateFilterSales := DateFilterSales_P;
+        DateFilterPurchase := DateFilterPurchase_P;
+        DateFilterSalesOrder := DateFilterSalesOrder_P;
+        DateFilterWarehouseShipment := DateFilterWarehouseShipment_P;
+        DateFilterPurchaseOrder := DateFilterPurchaseOrder_P;
+    end;
+
+    var
+        DateFilterInventory: Date;
+        DateFilterSales: Text;
+        DateFilterPurchase: Text;
+        DateFilterSalesOrder: Text;
+        DateFilterWarehouseShipment: Text;
+        DateFilterPurchaseOrder: Text;
+
+    internal procedure SetVisibility(ItemNoVisible_P: Boolean; ItemNo2Visible_P: Boolean; ItemDescriptionVisible_P: Boolean; LocationNameVisible_P: Boolean)
+    begin
+        ItemNoVisible := ItemNoVisible_P;
+        ItemNo2Visible := ItemNo2Visible_P;
+        ItemDescriptionVisible := ItemDescriptionVisible_P;
+        LocationNameVisible := LocationNameVisible_P;
     end;
 
     [IntegrationEvent(false, false)]

@@ -2679,6 +2679,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemLedgerEntry_LT.SetRange("Item No.", ItemNo_P);
         ItemLedgerEntry_LT.SetRange(Open, true);
         ItemLedgerEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+        if LocationCode_P <> '' then
+            ItemLedgerEntry_LT.SetRange("Location Code", LocationCode_P);
 
         if VariantFilter <> '' then
             ItemLedgerEntry_LT.SetFilter("Variant Code", VariantFilter)
@@ -2688,9 +2690,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
             if SizeRun_P <> '' then
                 ItemLedgerEntry_LT.SetRange("BET FN Size Run", SizeRun_P);
-
-            if LocationCode_P <> '' then
-                ItemLedgerEntry_LT.SetRange("Location Code", LocationCode_P);
         end;
 
         exit(not ItemLedgerEntry_LT.IsEmpty());

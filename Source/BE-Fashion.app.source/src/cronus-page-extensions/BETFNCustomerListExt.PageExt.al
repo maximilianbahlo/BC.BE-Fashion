@@ -238,10 +238,24 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                 action("BET FN Inventory Information Matrix")
                 {
                     ApplicationArea = All;
-                    Caption = 'Inventory Information Matrix';
-                    ToolTip = 'Inventory Information Matrix';
+                    Caption = 'Inventory Matrix';
+                    ToolTip = 'Inventory Matrix';
                     Image = ItemTrackingLines;
-                    RunObject = page "BET FN Inventory Matrix";
+                    trigger OnAction()
+                    var
+                        BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
+                        LocationFilter: Code[250];
+                    begin
+                        if (Rec."BET FN Transfer Cust Loc Code" <> '') or (Rec."BET FN Transfer Cust Loc Code" <> '') then begin
+                            if (Rec."BET FN Transfer Cust Loc Code" <> '') then
+                                LocationFilter := Rec."BET FN Transfer Cust Loc Code";
+                            if (Rec."BET FN Shadow Location Code" <> '') then
+                                LocationFilter := Rec."BET FN Shadow Location Code";
+                            BETFNInventoryMatrix.SetLocationFilter(LocationFilter);
+                            BETFNInventoryMatrix.SetOnlyItemWithInv(true);
+                        end;
+                        BETFNInventoryMatrix.Run();
+                    end;
                 }
                 action("BET FN Item Availability Matrix")
                 {

@@ -199,7 +199,7 @@ page 5232545 "BET FN Item Availability Mtx"
                     ToolTip = 'Specifies the Week.';
 
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Caption = 'Text';
                     Editable = false;
@@ -516,9 +516,6 @@ page 5232545 "BET FN Item Availability Mtx"
                         InventoryMatrix_LP.SetColourFilter(Rec.Colour);
                         InventoryMatrix_LP.SetLocationFilter(Rec."Location Code");
                         InventoryMatrix_LP.SetSizeRunFilter(Rec."Size Run");
-                        // if IsServiceTier then
-                        //     InventoryMatrix_LP.Run
-                        // else
                         InventoryMatrix_LP.RunModal();
                     end;
                 }
