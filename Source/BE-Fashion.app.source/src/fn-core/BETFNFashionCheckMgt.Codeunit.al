@@ -70,14 +70,18 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             exit;
 
         if Rec."BET FN Identification Nos Type" <> Rec."BET FN Identification Nos Type"::Default then begin
-            Rec.TestField("Variant Code");
-            Rec.TestField("BET FN Colour");
-            Rec.TestField("BET FN Size Run");
-            Rec.TestField("BET FN Size");
-            ItemVariant.Get(Rec."Item No.", Rec."Variant Code");
-            Rec.TestField("BET FN Colour", ItemVariant."BET FN Colour");
-            Rec.TestField("BET FN Size Run", ItemVariant."BET FN Size Run");
-            Rec.TestField("BET FN Size", ItemVariant."BET FN Size");
+            IsHandled := false;
+            OnBeforeTestFNFields(Rec, IsHandled);
+            if not IsHandled then begin
+                Rec.TestField("Variant Code");
+                Rec.TestField("BET FN Colour");
+                Rec.TestField("BET FN Size Run");
+                Rec.TestField("BET FN Size");
+                ItemVariant.Get(Rec."Item No.", Rec."Variant Code");
+                Rec.TestField("BET FN Colour", ItemVariant."BET FN Colour");
+                Rec.TestField("BET FN Size Run", ItemVariant."BET FN Size Run");
+                Rec.TestField("BET FN Size", ItemVariant."BET FN Size");
+            end;
         end else begin
             ItemVariant.Reset();
             ItemVariant.SetCurrentKey("Item No.");
@@ -1536,6 +1540,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeShowMessage(var ShowMessage: Boolean; var MessageTxt: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestFNFields(ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 }

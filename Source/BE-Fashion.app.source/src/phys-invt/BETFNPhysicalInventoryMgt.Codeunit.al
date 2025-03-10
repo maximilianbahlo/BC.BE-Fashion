@@ -1003,7 +1003,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             InStream_L.ReadText(StringRead_L);
 
             if StringRead_L <> '' then begin
-                OnBeforeGetImportValues(PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT, PhysInvtRecordLine, StringRead_L, ConstSeparator_L, HeaderCreated_L, FileName_P, NextLineNo_L, IsHandled);
+                OnBeforePhysInvGetImportValues(PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT, PhysInvtRecordLine, StringRead_L, ConstSeparator_L, HeaderCreated_L, FileName_P, NextLineNo_L, IsHandled);
                 if not IsHandled then begin
                     StringReadSmall := CopyStr(StringRead_L, 1, 1024);
                     LocationCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordingHeader_LT."Location Code"));
@@ -1449,8 +1449,14 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
     end;
 
+    [Obsolete('#37291 Pending removal - change of signature', '25.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; HeaderCreated: Boolean; FileName: Text; NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePhysInvGetImportValues(PhysInventoryOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; StringRead: Text; ConstSeparator: Code[1]; var HeaderCreated: Boolean; FileName: Text; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
