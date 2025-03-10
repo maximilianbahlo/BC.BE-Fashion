@@ -325,7 +325,13 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     end;
 
     procedure CheckAssocPurchOrder(SalesLine_PT: Record "Sales Line"; var QtytoCancel_P: Decimal)
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeCheckAssocPurchOrder(SalesLine_PT, QtytoCancel_P, IsHandled);
+        if IsHandled then
+            exit;
+
         if (SalesLine_PT."Purch. Order Line No." <> 0) or
          (SalesLine_PT."Special Order Purch. Line No." <> 0) then
             QtytoCancel_P := 0;
@@ -1205,6 +1211,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertNewSalesLine(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; var SalesLine: Record "Sales Line"; var NewSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckAssocPurchOrder(SalesLine_PT: Record "Sales Line"; var QtytoCancel_P: Decimal; var IsHandled: Boolean)
     begin
     end;
 
