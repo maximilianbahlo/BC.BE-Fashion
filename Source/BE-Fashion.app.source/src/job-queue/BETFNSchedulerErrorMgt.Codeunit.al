@@ -30,6 +30,7 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
             until JobQueueLogEntry_LT.Next() = 0;
 
         // Nicht gesendete Erfolge versenden........................................................................
+        JobQueueLogEntry_LT.Reset();
         JobQueueLogEntry_LT.SetCurrentKey(Status, "BET FN Success Notification", "BET FN Succ Notification sent");
         JobQueueLogEntry_LT.SetRange(Status, JobQueueLogEntry_LT.Status::Success);
         JobQueueLogEntry_LT.SetFilter("BET FN Success Notification", '<>%1', '');
