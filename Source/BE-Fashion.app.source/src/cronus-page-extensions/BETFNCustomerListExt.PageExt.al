@@ -174,7 +174,14 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                 Caption = 'Customer Structure List';
                 ToolTip = 'Customer Structure List';
                 Image = Hierarchy;
-                RunObject = page "BET FN Customer Struct List";
+
+                trigger OnAction()
+                var
+                    BETFNCustomerStructList: Page "BET FN Customer Struct List";
+                begin
+                    BETFNCustomerStructList.SetCustomerNoFilter(Rec."No.");
+                    BETFNCustomerStructList.Run();
+                end;
             }
             action("BET FN &External Procedures")
             {

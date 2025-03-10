@@ -74,4 +74,3 @@ codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
     begin
     end;
 }
-

@@ -133,7 +133,14 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 Caption = 'Customer Structure List';
                 ToolTip = 'Customer Structure List';
                 Image = Hierarchy;
-                RunObject = page "BET FN Customer Struct List";
+
+                trigger OnAction()
+                var
+                    BETFNCustomerStructList: Page "BET FN Customer Struct List";
+                begin
+                    BETFNCustomerStructList.SetCustomerNoFilter(Rec."Sell-to Customer No.");
+                    BETFNCustomerStructList.Run();
+                end;
             }
         }
         addlast(Category_Category9)

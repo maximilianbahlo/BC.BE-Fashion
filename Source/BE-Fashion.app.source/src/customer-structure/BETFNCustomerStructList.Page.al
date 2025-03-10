@@ -334,34 +334,8 @@ page 5407626 "BET FN Customer Struct List"
                 ShortcutKey = 'F7';
 
                 trigger OnAction()
-                var
-                    CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    RefreshQst: Label 'Refresh?';
                 begin
-                    if ConfirmManagement.GetResponse(RefreshQst, false) then begin
-                        Rec.Reset();
-                        Rec.DeleteAll();
-                        CustomerStructureMgt_LC.SetFilters(CustNoFilter_G,
-                                                           CustNameFilter_G,
-                                                           CustSearchNameFilter_G,
-                                                           CustEDIPartnerCodeFilter_G,
-                                                           ShowCompleteStructure_G,
-                                                           ShowShipToAdresses_G,
-                                                           DivisionNoFilter_G,
-                                                           BranchNoFilter_G,
-                                                           PostCodeFilter_G,
-                                                           CountryRegionCodeFilter_G,
-                                                           InactiveFilter_G,
-                                                           ShowCase0InSingleLine_G,
-                                                           SearchOption_G,
-                                                           ParaTallSmall_G,
-                                                           CityFilter_G,
-                                                           CompanyFilter_GT);
-                        CustomerStructureMgt_LC.TraverseCustomers(Rec);
-                        InsertCounter_G := CustomerStructureMgt_LC.GetInsertCounter();
-                        CurrPage.Update(false);
-                    end;
+                    this.CustomerEntriesManagement(false);
                 end;
             }
             action("Insert new Customer in Structure")
@@ -482,6 +456,12 @@ page 5407626 "BET FN Customer Struct List"
         ShowShipToAdresses_G := true;
         ShowCompleteStructure_G := true;
         SetParaTallSmall();
+        this.CustomerEntriesManagement(true);
+    end;
+
+    trigger OnClosePage()
+    begin
+        Clear(this.CustNoFilter_G);
     end;
 
     var
@@ -559,6 +539,51 @@ page 5407626 "BET FN Customer Struct List"
                     CustomerStructureMgt_LC.UpdateDCAddress(ShipToAddress_LT);
                 until ShipToAddress_LT.Next() = 0;
         end;
+    end;
+
+    procedure SetCustomerEntries()
+    var
+        CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+    begin
+        Rec.Reset();
+        Rec.DeleteAll();
+        CustomerStructureMgt_LC.SetFilters(CustNoFilter_G,
+                                           CustNameFilter_G,
+                                           CustSearchNameFilter_G,
+                                           CustEDIPartnerCodeFilter_G,
+                                           ShowCompleteStructure_G,
+                                           ShowShipToAdresses_G,
+                                           DivisionNoFilter_G,
+                                           BranchNoFilter_G,
+                                           PostCodeFilter_G,
+                                           CountryRegionCodeFilter_G,
+                                           InactiveFilter_G,
+                                           ShowCase0InSingleLine_G,
+                                           SearchOption_G,
+                                           ParaTallSmall_G,
+                                           CityFilter_G,
+                                           CompanyFilter_GT);
+        CustomerStructureMgt_LC.TraverseCustomers(Rec);
+        InsertCounter_G := CustomerStructureMgt_LC.GetInsertCounter();
+        CurrPage.Update(false);
+    end;
+
+    procedure CustomerEntriesManagement(SkipConfirmManagement: Boolean)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        RefreshQst: Label 'Refresh?';
+    begin
+        if StrLen(this.CustNoFilter_G) <> 0 then
+            if not SkipConfirmManagement then begin
+                if ConfirmManagement.GetResponse(RefreshQst, false) then
+                    this.SetCustomerEntries();
+            end else
+                this.SetCustomerEntries();
+    end;
+
+    procedure SetCustomerNoFilter(CustomerNoFilter: Text[100])
+    begin
+        CustNoFilter_G := CustomerNoFilter;
     end;
 }
 
