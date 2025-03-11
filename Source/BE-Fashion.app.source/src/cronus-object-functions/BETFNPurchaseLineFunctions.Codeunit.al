@@ -1587,6 +1587,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
+            exit;
+
         if not BETFNFashionSetup.Get() then
             exit;
 

@@ -97,9 +97,9 @@ codeunit 92002 "BET FN Core Data Creation"
 
         //#29271
         BETFNEAN.FindFirst();
-        #pragma warning disable AL0432
+#pragma warning disable AL0432
         BETFNEAN.TestField("Vendor Item No.", Item."Vendor Item No.");
-        #pragma warning restore AL0432
+#pragma warning restore AL0432
         BETFNEAN.TestField("Vendor Item No. 50", Item."Vendor Item No.");
     end;
 

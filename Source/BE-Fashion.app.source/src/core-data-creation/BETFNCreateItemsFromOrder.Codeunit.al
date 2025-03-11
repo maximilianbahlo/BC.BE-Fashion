@@ -22,19 +22,15 @@ codeunit 5079300 "BET FN Create Items From Order"
     end;
 
     var
-        //DefaultDimension: Record "Default Dimension";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        BETFNVendorColour: Record "BET FN Vendor Colour";
         CurrencyExchangeRate: Record "Currency Exchange Rate";
         CustomerPriceGroup: Record "Customer Price Group";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        Item: Record Item;
         PurchaseHeader: Record "Purchase Header";
         xPurchaseLine: Record "Purchase Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         CalledFromEDI: Boolean;
         SkipPriceCreation: Boolean;
+        GotFashionSetup: Boolean;
         NewNoItemNo: Code[20];
         PriceListBETFNSourceNo: Code[20];
         PriceListBETFNSourceType: Enum "BET FN Price List Source Type";
@@ -48,210 +44,81 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="PurchaseLine"></param>
     procedure CreateItemFromOrderLine(var PurchaseLine: Record "Purchase Line")
     var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
         ItemCategory: Record "Item Category";
-        Vendor: Record Vendor;
+        Item: Record Item;
+        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         IsHandled: Boolean;
+        SkipOptional: Boolean;
         NoSeries: Code[20];
     begin
         IsHandled := false;
+        SkipOptional := false;
 #pragma warning disable AL0432
-        OnBeforeCreateItemFromOrderLine(PurchaseLine, IsHandled);
+        this.OnBeforeCreateItemFromOrderLine(PurchaseLine, IsHandled);
 #pragma warning restore AL0432
+        this.OnSkipOptionalFields(SkipOptional);
+
         if IsHandled then
             exit;
+
         IsHandled := false;
-        OnBeforeCreateItemFromOrderLine2(PurchaseLine, IsHandled, CalledFromEDI, SkipPriceCreation);
+        this.OnBeforeCreateItemFromOrderLine2(PurchaseLine, IsHandled, this.CalledFromEDI, this.SkipPriceCreation);
         if IsHandled then
             exit;
 
-        BETFNFashionSetup.Get();
+        this.GetFashionSetup();
 
-        PurchaseLine.TestField("Buy-from Vendor No.");
-        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
-        TestPurchLineFields(PurchaseLine, Vendor);
+        this.TestPurchLineFields(PurchaseLine, SkipOptional);
         ItemCategory.Get(PurchaseLine."Item Category Code");
 
-        if PurchaseLine."No." = '' then begin
-            PurchaseLine.TestField("Vendor Item No.");
-            NewNoItemNo := CreateNewItemNo(NoSeries);
-        end else
-            NewNoItemNo := PurchaseLine."No.";
+        this.OnBeforeAssignNewItemNo(PurchaseLine, IsHandled, this.NewNoItemNo);
 
-        OnBeforeCreateNewItemFromOrderLine(PurchaseLine);
+        if not IsHandled then
+            if PurchaseLine."No." = '' then
+                this.NewNoItemNo := this.CreateNewItemNo(NoSeries)
+            else
+                this.NewNoItemNo := PurchaseLine."No.";
 
-        if Item.Get(NewNoItemNo) then
-            Error(ItemAlreadyExistsErr, NewNoItemNo)
+        this.OnBeforeCreateNewItemFromOrderLine(PurchaseLine);
+
+        if Item.Get(this.NewNoItemNo) then
+            Error(this.ItemAlreadyExistsErr, this.NewNoItemNo)
         else begin
-            Item.Init();
-            Item."No." := NewNoItemNo;
-#pragma warning disable AL0432
-            OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
-#pragma warning restore AL0432
-            OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
-            Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");
-            Item.Validate(Description, PurchaseLine.Description);
-            Item.Validate("Item Category Code", PurchaseLine."Item Category Code");
-            Item.Validate(Description, PurchaseLine.Description);
-            Item."Description 2" := PurchaseLine."Description 2";
-            Item."Vendor Item No." := PurchaseLine."Vendor Item No.";
-            Item."BET FN Label Type" := PurchaseLine."BET FN Label Type";
-            Item."BET FN Identification Nos Type" := PurchaseLine."BET FN Identification Nos Type";
-            Item."BET FN Season" := PurchaseLine."BET FN Season";
-            Item."BET FN Brand" := PurchaseLine."BET FN Brand";
-            Item."BET FN Division" := PurchaseLine."BET FN Division";
-            Item."BET FN Main Waregroup" := PurchaseLine."BET FN Main Waregroup";
-            Item."Item Category Code" := PurchaseLine."Item Category Code";
-            if not CalledFromEDI then
-                Item."Inventory Posting Group" := PurchaseLine."Posting Group";
-            // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
-            Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
-            Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
-            if (PurchaseLine."BET FN Identification Nos Type" = PurchaseLine."BET FN Identification Nos Type"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
-                Item."Last Direct Cost" := 0;
-                Item."Unit Cost" := 0;
-                Item."Standard Cost" := 0;
-                Item."Unit Price" := 0;
-                Item."BET FN Label Price LCY" := 0;
-            end else begin
-                if PurchaseLine."Currency Code" = '' then
-                    Item."Last Direct Cost" := PurchaseLine."Direct Unit Cost"  // EK-Preis ohne Rabatt in Mandant-Währung
-                else begin
-                    PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
-                    Item."Last Direct Cost" := Round(
-                      CurrencyExchangeRate.ExchangeAmtFCYToLCY(
-                      PurchaseLine."Expected Receipt Date", PurchaseLine."Currency Code",
-                      PurchaseLine."Direct Unit Cost", PurchaseHeader."Currency Factor"), 0.00001);
-                end;
-                Item."Price Includes VAT" := true;
-                Item."Unit Cost" := PurchaseLine."Unit Cost (LCY)";
-                Item."Standard Cost" := PurchaseLine."Unit Cost (LCY)";
-                Item.Validate("Unit Price", PurchaseLine."BET FN Gross Sales Price LCY");
-                Item.Validate("BET FN Label Price LCY", PurchaseLine."BET FN Label Price LCY");
-            end;
-
-            Item."No. Series" := NoSeries;
-
-            OnBeforeInsertNewItemFromOrderLine(Item);
-            Item.Insert();
-            //DefaultDimension.Reset();
-            //DefaultDimension.SetRange("Table ID", Database::Item);
-            //DefaultDimension.SetRange("No.", Item."No.");
+            this.ItemCreationFromOrderline(PurchaseLine, Item, NoSeries);
 
             IsHandled := false;
 
-            OnBeforeCopyGlobalDimensionsFromPurchaseLine(Item, PurchaseLine, IsHandled);
+            this.OnBeforeCopyGlobalDimensionsFromPurchaseLine(Item, PurchaseLine, IsHandled);
 
             if not IsHandled then begin
                 Item.Validate("Global Dimension 1 Code", PurchaseLine."Shortcut Dimension 1 Code");
                 Item.Validate("Global Dimension 2 Code", PurchaseLine."Shortcut Dimension 2 Code");
             end;
 
-            Item."BET FN FDim1" := PurchaseLine."BET FN FDim1";
-            Item."BET FN FDim2" := PurchaseLine."BET FN FDim2";
-            Item."BET FN FDim3" := PurchaseLine."BET FN FDim3";
-            Item."BET FN FDim4" := PurchaseLine."BET FN FDim4";
-            Item."BET FN FDim5" := PurchaseLine."BET FN FDim5";
-            Item."BET FN FDim6" := PurchaseLine."BET FN FDim6";
-            Item."BET FN FDim7" := PurchaseLine."BET FN FDim7";
-            Item."BET FN FDim8" := PurchaseLine."BET FN FDim8";
-            Item."BET FN FDim9" := PurchaseLine."BET FN FDim9";
-            Item."BET FN FDim10" := PurchaseLine."BET FN FDim10";
-
-            OnBeforeModifyNewItem(Item, PurchaseLine);
-            Item.Modify();
-            OnAfterModifyNewItem(Item, PurchaseLine);
+            this.FashionDimensionTransferPurchaseLineToItem(PurchaseLine, Item);
         end;
+
 
         IsHandled := false;
-        OnBeforeSizeRunHandling(Item, PurchaseLine, IsHandled);
-
-        if (not IsHandled) and (PurchaseLine."BET FN Size Run" <> '') then
-            if not BETFNSizeRunsAssigned.Get(PurchaseLine."BET FN Size Run", NewNoItemNo) then begin
-                BETFNSizeRunsAssigned.Init();
-                BETFNSizeRunsAssigned."Size Run" := PurchaseLine."BET FN Size Run";
-                BETFNSizeRunsAssigned."Item No." := NewNoItemNo;
-                OnBeforeInsertSizeRunAssigned(BETFNSizeRunsAssigned, PurchaseLine);
-                BETFNSizeRunsAssigned.Insert();
-            end;
+        this.SizeRunsHandling(Item, PurchaseLine);
 
         IsHandled := false;
-        OnBeforeColourHandling(Item, PurchaseLine, IsHandled);
-        if (not IsHandled) and (PurchaseLine."BET FN Colour" <> '') then begin
-            // Farben zugeordnet
-            if not BETFNColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour") then begin
-                BETFNColoursAssigned.Init();
-                BETFNColoursAssigned.Validate("Item No.", Item."No.");
-                BETFNColoursAssigned.Validate("Colour Code", PurchaseLine."BET FN Colour");
-                if BETFNFashionSetup."Use Vendor Colour as Internal" then begin
-                    BETFNColoursAssigned."Colour Description" := PurchaseLine."BET FN Colour Description";
-                    BETFNColoursAssigned."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
-                end;
-                OnBeforeInsertColoursAssigned(BETFNColoursAssigned, PurchaseLine);
-                BETFNColoursAssigned.Insert(true);
-            end;
-            // ggf. Kreditorenfarben + zugeordnete Kreditorenfarben
-            if Vendor."BET FN Use Vendor Colours" then begin
-                if not BETFNVendorColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour", Item."Vendor No.", PurchaseLine."BET FN Vendor Colour Code") then begin
-                    BETFNVendorColoursAssigned.Init();
-                    BETFNVendorColoursAssigned."Item No." := Item."No.";
-                    BETFNVendorColoursAssigned."Colour Code" := BETFNColoursAssigned."Colour Code";
-                    BETFNVendorColoursAssigned."Vendor No." := Item."Vendor No.";
-                    BETFNVendorColoursAssigned."Vendor Colour Code" := PurchaseLine."BET FN Vendor Colour Code";
-                    BETFNVendorColoursAssigned."Vendor Colour Description" := PurchaseLine."BET FN Vendor Colour Desc";
-                    BETFNVendorColoursAssigned."Colour Description" := PurchaseLine."BET FN Colour Description";
-                    BETFNVendorColoursAssigned."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
-                    OnBeforeInsertVendorColoursAssigned(BETFNVendorColoursAssigned, PurchaseLine);
-                    BETFNVendorColoursAssigned.Insert();
-                end;
+        this.ColourHandling(Item, PurchaseLine);
 
-                if Vendor."BET FN Unified Vend Colour Lt" then
-                    if not BETFNVendorColour.Get(Vendor."No.", PurchaseLine."BET FN Vendor Colour Code") then begin
-                        BETFNVendorColour.Init();
-                        BETFNVendorColour."Vendor No." := Vendor."No.";
-                        BETFNVendorColour."Vendor Colour Code" := PurchaseLine."BET FN Vendor Colour Code";
-                        BETFNVendorColour."Vendor Colour Description 2" := PurchaseLine."BET FN Vendor Colour Desc";
-                        BETFNVendorColour."Colour Code" := PurchaseLine."BET FN Colour";
-                        BETFNVendorColour."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
-                        OnBeforeInsertVendorColour(BETFNVendorColour, PurchaseLine);
-                        BETFNVendorColour.Insert();
-                    end;
-            end;
-        end;
+        if PurchaseLine."BET FN Campaign No" <> '' then
+            this.SetRetailActionsAssigned(PurchaseLine, BETFNRetailActionAssigned);
 
-        if PurchaseLine."BET FN Campaign No" <> '' then begin
-            BETFNRetailActionAssigned.Init();
-            BETFNRetailActionAssigned."Item No." := NewNoItemNo;
-            BETFNRetailActionAssigned.Action := PurchaseLine."BET FN Campaign No";
-            OnBeforeInsertRetailActionAssigned(BETFNRetailActionAssigned, PurchaseLine);
-            BETFNRetailActionAssigned.Insert();
-        end;
+        if (PurchaseLine."No." <> this.NewNoItemNo) and not PurchaseLine.IsTemporary() then
+            this.ModifyPurchaseLine(PurchaseLine, BETFNPurchaseLineFunctions);
 
-        if (PurchaseLine."No." <> NewNoItemNo) and not PurchaseLine.IsTemporary() then begin
-            xPurchaseLine.TransferFields(PurchaseLine);
-            PurchaseLine.Validate("No.", NewNoItemNo); // triggers GetPurchHeader()
-            PurchaseLine."BET FN Campaign No" := xPurchaseLine."BET FN Campaign No";
-            PurchaseLine."BET FN Size Run" := xPurchaseLine."BET FN Size Run";
-            PurchaseLine."BET FN Size" := xPurchaseLine."BET FN Size";
-            PurchaseLine."BET FN Colour" := xPurchaseLine."BET FN Colour";
-            PurchaseLine."BET FN Statistic Colour Code" := xPurchaseLine."BET FN Statistic Colour Code";
-            PurchaseLine."BET FN Colour Description" := xPurchaseLine."BET FN Colour Description";
-            PurchaseLine."BET FN Vendor Colour Code" := xPurchaseLine."BET FN Vendor Colour Code";
-            PurchaseLine."BET FN Vendor Colour Desc" := xPurchaseLine."BET FN Vendor Colour Desc";
-            // PurchaseLine_PT.GetVariant_FN(PurchaseLine_PT);
-            BETFNPurchaseLineFunctions.GetVariant_FN(PurchaseLine, 0);
-            PurchaseLine.Modify();
-        end;
+        if this.CalledFromEDI or PurchaseLine.IsTemporary() then
+            PurchaseLine."No." := this.NewNoItemNo;
 
-        if CalledFromEDI or PurchaseLine.IsTemporary() then
-            PurchaseLine."No." := NewNoItemNo;
+        if not this.SkipPriceCreation then
+            this.CreatePrices(PurchaseLine);
 
-        if not SkipPriceCreation then
-            CreatePrices(PurchaseLine);
-
-        OnAfterCreateItemFromOrderLine(PurchaseLine, Item);
+        this.OnAfterCreateItemFromOrderLine(PurchaseLine, Item);
     end;
 
     procedure CreateNewItemNo(var NoSeriesCode: Code[20]) NewItemNo: Code[20]
@@ -269,6 +136,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         exit(NewItemNo);
     end;
 
+    [Obsolete('#34210 Pending removal - Not used.', '25.3')]
     procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
     var
         InventorySetup: Record "Inventory Setup";
@@ -286,13 +154,13 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     procedure SetCalledFromEDI(SetToValue: Boolean)
     begin
-        CalledFromEDI := SetToValue;
+        this.CalledFromEDI := SetToValue;
         SetSkipPriceCreation(true);
     end;
 
     procedure SetSkipPriceCreation(SetToValue: Boolean)
     begin
-        SkipPriceCreation := SetToValue;
+        this.SkipPriceCreation := SetToValue;
     end;
 
     /// <summary>
@@ -301,7 +169,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="NewValue"></param>
     procedure SetBETFNPriceListSourceType(NewValue: Enum "BET FN Price List Source Type")
     begin
-        PriceListBETFNSourceType := NewValue;
+        this.PriceListBETFNSourceType := NewValue;
     end;
 
     /// <summary>
@@ -310,7 +178,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="NewValue"></param>
     procedure SetBETFNPriceListSourceNo(NewValue: Code[20])
     begin
-        PriceListBETFNSourceNo := NewValue;
+        this.PriceListBETFNSourceNo := NewValue;
     end;
 
     /// <summary>
@@ -319,7 +187,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="NewValue"></param>
     procedure SetBETFNPriceListSourceLineNo(NewValue: Integer)
     begin
-        PriceListBETFNSourceLineNo := NewValue;
+        this.PriceListBETFNSourceLineNo := NewValue;
     end;
 
     /// <summary>
@@ -328,7 +196,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     /// <param name="NewValue"></param>
     procedure SetBETFNPriceListSourceID(NewValue: Guid)
     begin
-        PriceListBETFNSourceID := NewValue;
+        this.PriceListBETFNSourceID := NewValue;
     end;
 
     procedure CreatePrices(PurchaseLine: Record "Purchase Line")
@@ -343,7 +211,7 @@ codeunit 5079300 "BET FN Create Items From Order"
             exit;
 
         BETFNFashionSetup.TestField("Retail Price Group");
-        CustomerPriceGroup.Get(BETFNFashionSetup."Retail Price Group");
+        this.CustomerPriceGroup.Get(BETFNFashionSetup."Retail Price Group");
 
         // Sales price
         PriceListLine.Reset();
@@ -360,10 +228,10 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListLine.SetRange("BET FN Suggested Retail Price", PurchaseLine."BET FN Gross Sales Price LCY");
         PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
-        OnAfterSetPriceListLineFilter(PriceListLine, PriceListHeader, PurchaseLine);
+        this.OnAfterSetPriceListLineFilter(PriceListLine, PriceListHeader, PurchaseLine);
         if PriceListLine.IsEmpty() then begin
             CreateSalesPriceListHeader(PriceListHeader, PurchaseLine);
-            CreateSalesPriceListLine(PriceListHeader, PurchaseLine, CustomerPriceGroup."Price Includes VAT");
+            CreateSalesPriceListLine(PriceListHeader, PurchaseLine, this.CustomerPriceGroup."Price Includes VAT");
         end;
 
         // Purchase price
@@ -397,7 +265,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         Description: Text[250];
     begin
         IsHandled := false;
-        OnBeforeCreateSalesPriceListLine(PriceListLine, PriceListHeader, PurchaseLine, Description, IsHandled);
+        this.OnBeforeCreateSalesPriceListLine(PriceListLine, PriceListHeader, PurchaseLine, Description, IsHandled);
         if IsHandled then
             exit;
 
@@ -407,7 +275,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PriceListLine."Price Type"::Sale, // PriceType
                                     PriceListLine."Source Type"::"Customer Price Group", // SourceType
                                     '', // ParentSourceNo
-                                    BETFNFashionSetup."Retail Price Group", // SourceNo
+                                    this.BETFNFashionSetup."Retail Price Group", // SourceNo
                                     PriceListLine."Amount Type"::Price, // AmountType
                                     PriceListLine."Asset Type"::Item, // AssetType
                                     PurchaseLine."No.", // AssetNo
@@ -421,13 +289,13 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PurchaseLine."Unit of Measure Code", // Unit of Measure Code
                                     PurchaseLine."BET FN Gross Sales Price LCY", // Suggested Retail Price
                                     PriceIncludesVAT, // Price Including VAT
-                                    PriceListBETFNSourceType, // BET FN Source Type
-                                    PriceListBETFNSourceNo, // BET FN Source No
-                                    PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                    PriceListBETFNSourceID // BET FN Source ID
+                                    this.PriceListBETFNSourceType, // BET FN Source Type
+                                    this.PriceListBETFNSourceNo, // BET FN Source No
+                                    this.PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                    this.PriceListBETFNSourceID // BET FN Source ID
                                     );
         // end;
-        OnAfterInsertSalesPrice(PriceListHeader, PriceListLine, PurchaseLine);
+        this.OnAfterInsertSalesPrice(PriceListHeader, PriceListLine, PurchaseLine);
     end;
 
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
@@ -438,21 +306,21 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
         Description: Text[250];
     begin
-        OnBeforeCreateSalesPriceListHeader(PriceListHeader, PurchaseLine, Description);
+        this.OnBeforeCreateSalesPriceListHeader(PriceListHeader, PurchaseLine, Description);
 
         case BETFNFashionSetup."Item Creation Sales Price" of
-            BETFNFashionSetup."Item Creation Sales Price"::"Default Price List":
+            this.BETFNFashionSetup."Item Creation Sales Price"::"Default Price List":
                 begin
                     DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceListHeader."Price Type"::Sale, PriceListHeader."Source Group"::Customer, true);
                     if not PriceListHeader.Get(DefaultPriceListCode) then
                         Error(PriceListMissingErr)
                 end;
-            BETFNFashionSetup."Item Creation Sales Price"::"New Price List":
+            this.BETFNFashionSetup."Item Creation Sales Price"::"New Price List":
                 BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
                                                             Description,
                                                             Enum::"Price Source Group"::Customer,
                                                             Enum::"Price Source Type"::"Customer Price Group",
-                                                            BETFNFashionSetup."Retail Price Group",
+                                                            this.BETFNFashionSetup."Retail Price Group",
                                                             Enum::"Price Type"::Sale,
                                                             '', // always LCY
                                                             0D,
@@ -460,12 +328,12 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                             Enum::"Price Status"::Draft,
                                                             Enum::"Price Amount Type"::Price,
                                                             false,
-                                                            PriceListBETFNSourceType, // BET FN Source Type
-                                                            PriceListBETFNSourceNo, // BET FN Source No
-                                                            PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                            PriceListBETFNSourceID, // BET FN Source ID
+                                                            this.PriceListBETFNSourceType, // BET FN Source Type
+                                                            this.PriceListBETFNSourceNo, // BET FN Source No
+                                                            this.PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                            this.PriceListBETFNSourceID, // BET FN Source ID
                                                             false);
-            BETFNFashionSetup."Item Creation Sales Price"::"Existing Price List":
+            this.BETFNFashionSetup."Item Creation Sales Price"::"Existing Price List":
                 if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
                                         Enum::"Price Source Group"::Customer,
                                         Enum::"Price Source Type"::"Customer Price Group",
@@ -482,7 +350,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                 Description,
                                                                 Enum::"Price Source Group"::Customer,
                                                                 Enum::"Price Source Type"::"Customer Price Group",
-                                                                BETFNFashionSetup."Retail Price Group",
+                                                                this.BETFNFashionSetup."Retail Price Group",
                                                                 Enum::"Price Type"::Sale,
                                                                 '', // always LCY
                                                                 0D,
@@ -490,16 +358,16 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                 Enum::"Price Status"::Draft,
                                                                 Enum::"Price Amount Type"::Price,
                                                                 false,
-                                                                PriceListBETFNSourceType, // BET FN Source Type
-                                                                PriceListBETFNSourceNo, // BET FN Source No
-                                                                PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                                PriceListBETFNSourceID, // BET FN Source ID
+                                                                this.PriceListBETFNSourceType, // BET FN Source Type
+                                                                this.PriceListBETFNSourceNo, // BET FN Source No
+                                                                this.PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                this.PriceListBETFNSourceID, // BET FN Source ID
                                                                 false);
             else
-                OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
+                this.OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
         end;
 
-        OnAfterCreateSalesPriceListHeader(PriceListHeader, PurchaseLine);
+        this.OnAfterCreateSalesPriceListHeader(PriceListHeader, PurchaseLine);
     end;
 
     local procedure CreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
@@ -510,34 +378,34 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
         Description: Text[250];
     begin
-        OnBeforeCreatePurchasePriceListHeader(PriceListHeader, PurchaseLine, Description);
+        this.OnBeforeCreatePurchasePriceListHeader(PriceListHeader, PurchaseLine, Description);
 
         case BETFNFashionSetup."Item Creation Purchase Price" of
-            BETFNFashionSetup."Item Creation Purchase Price"::"Default Price List":
+            this.BETFNFashionSetup."Item Creation Purchase Price"::"Default Price List":
                 begin
                     DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor, true);
                     if not PriceListHeader.Get(DefaultPriceListCode) then
                         Error(PriceListMissingErr)
                 end;
-            BETFNFashionSetup."Item Creation Purchase Price"::"New Price List":
+            this.BETFNFashionSetup."Item Creation Purchase Price"::"New Price List":
                 BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
                                                                         Description,
                                                                         Enum::"Price Source Group"::Vendor,
                                                                         Enum::"Price Source Type"::Vendor,
                                                                         PurchaseLine."Buy-from Vendor No.",
                                                                         Enum::"Price Type"::Purchase,
-                                                                        GeneralLedgerSetup.GetCurrencyCode(PurchaseLine."Currency Code"),
+                                                                        this.GeneralLedgerSetup.GetCurrencyCode(PurchaseLine."Currency Code"),
                                                                         PurchaseLine."Order Date",
                                                                         0D,
                                                                         Enum::"Price Status"::Draft,
                                                                         Enum::"Price Amount Type"::Price,
                                                                         false,
-                                                                        PriceListBETFNSourceType, // BET FN Source Type
-                                                                        PriceListBETFNSourceNo, // BET FN Source No
-                                                                        PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                                        PriceListBETFNSourceID, // BET FN Source ID
+                                                                        this.PriceListBETFNSourceType, // BET FN Source Type
+                                                                        this.PriceListBETFNSourceNo, // BET FN Source No
+                                                                        this.PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                        this.PriceListBETFNSourceID, // BET FN Source ID
                                                                         false);
-            BETFNFashionSetup."Item Creation Purchase Price"::"Existing Price List":
+            this.BETFNFashionSetup."Item Creation Purchase Price"::"Existing Price List":
                 if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
                                          Enum::"Price Source Group"::Vendor,
                                         Enum::"Price Source Type"::Vendor,
@@ -556,22 +424,22 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                 Enum::"Price Source Type"::Vendor,
                                                                 PurchaseLine."Buy-from Vendor No.",
                                                                 Enum::"Price Type"::Purchase,
-                                                                GeneralLedgerSetup.GetCurrencyCode(PurchaseLine."Currency Code"),
+                                                                this.GeneralLedgerSetup.GetCurrencyCode(PurchaseLine."Currency Code"),
                                                                 PurchaseLine."Order Date",
                                                                 0D,
                                                                 Enum::"Price Status"::Draft,
                                                                 Enum::"Price Amount Type"::Price,
                                                                 false,
-                                                                PriceListBETFNSourceType, // BET FN Source Type
-                                                                PriceListBETFNSourceNo, // BET FN Source No
-                                                                PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                                PriceListBETFNSourceID, // BET FN Source ID
+                                                                this.PriceListBETFNSourceType, // BET FN Source Type
+                                                                this.PriceListBETFNSourceNo, // BET FN Source No
+                                                                this.PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                                                this.PriceListBETFNSourceID, // BET FN Source ID
                                                                 false);
             else
-                OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
+                this.OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
         end;
 
-        OnAfterCreatePurchasePriceListHeader(PriceListHeader, PurchaseLine);
+        this.OnAfterCreatePurchasePriceListHeader(PriceListHeader, PurchaseLine);
         PriceListHeader.Modify();
     end;
 
@@ -584,7 +452,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         Description: Text[250];
     begin
         IsHandled := false;
-        OnBeforeCreatePurchasePriceListLine(PriceListLine, PriceListHeader, PurchaseLine, Description, IsHandled);
+        this.OnBeforeCreatePurchasePriceListLine(PriceListLine, PriceListHeader, PurchaseLine, Description, IsHandled);
         if IsHandled then
             exit;
 
@@ -609,46 +477,323 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PurchaseLine."Unit of Measure Code", // Unit of Measure Code
                                     0, // Suggested Retail Price
                                     false, // Price Incl VAT
-                                    PriceListBETFNSourceType, // BET FN Source Type
-                                    PriceListBETFNSourceNo, // BET FN Source No
-                                    PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                    PriceListBETFNSourceID // BET FN Source ID
+                                    this.PriceListBETFNSourceType, // BET FN Source Type
+                                    this.PriceListBETFNSourceNo, // BET FN Source No
+                                    this.PriceListBETFNSourceLineNo, // BET FN Source Line No
+                                    this.PriceListBETFNSourceID // BET FN Source ID
                                     );
 
-        OnAfterInsertPurchasePrice(PriceListHeader, PriceListLine, PurchaseLine);
+        this.OnAfterInsertPurchasePrice(PriceListHeader, PriceListLine, PurchaseLine);
     end;
 
-    local procedure TestPurchLineFields(var PurchaseLine: Record "Purchase Line"; Vendor: Record Vendor)
+    local procedure TestPurchLineFields(var PurchaseLine: Record "Purchase Line"; SkipOptional: Boolean)
     var
+        Vendor: Record Vendor;
         IsHandled: Boolean;
     begin
-        OnBeforeTestPurchLineFields(PurchaseLine, Vendor, IsHandled);
+        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+
+        this.OnBeforeTestPurchLineFields(PurchaseLine, Vendor, IsHandled);
         if IsHandled then
             exit;
 
-        PurchaseLine.TestField(Description);
-        PurchaseLine.TestField("Item Category Code");
+        PurchaseLine.TestField("Description");
+        PurchaseLine.TestField("Buy-from Vendor No.");
 
-        if not CalledFromEDI then
+        if not this.BETFNFashionSetup."Use Item Category" then
+            PurchaseLine.TestField("Item Category Code");
+
+        this.OnBeforeTestItemNo(PurchaseLine, IsHandled);
+
+        if not IsHandled then
+            if PurchaseLine."No." = '' then
+                PurchaseLine.TestField("Vendor Item No.")
+            else
+                PurchaseLine.TestField("No.");
+
+        if not this.CalledFromEDI then
             PurchaseLine.TestField("Posting Group");
 
-        PurchaseLine.TestField("BET FN Season");
-        PurchaseLine.TestField("Unit Cost (LCY)");
-        PurchaseLine.TestField("BET FN Gross Sales Price LCY");
-        PurchaseLine.TestField("BET FN Label Price LCY");
+        if not SkipOptional then begin
+            PurchaseLine.TestField("BET FN Season");
+            PurchaseLine.TestField("Unit Cost (LCY)");
+            PurchaseLine.TestField("BET FN Gross Sales Price LCY");
+            PurchaseLine.TestField("BET FN Label Price LCY");
+        end;
+
         if Vendor."BET FN Use Vendor Colours" then begin
             PurchaseLine.TestField("BET FN Vendor Colour Code");
             PurchaseLine.TestField("BET FN Vendor Colour Desc");
         end;
 
-        if BETFNFashionSetup."Division used" then
+        if this.BETFNFashionSetup."Division used" then
             PurchaseLine.TestField("BET FN Division");
-        if BETFNFashionSetup."Main Waregroups used" then
+        if this.BETFNFashionSetup."Main Waregroups used" then
             PurchaseLine.TestField("BET FN Main Waregroup");
-        if BETFNFashionSetup."Brands used" then
+        if this.BETFNFashionSetup."Brands used" then
             PurchaseLine.TestField("BET FN Brand");
 
-        OnAfterTestPurchLineFields(PurchaseLine, Vendor);
+        this.OnAfterTestPurchLineFields(PurchaseLine, Vendor);
+    end;
+
+    /// <summary>
+    /// Creating Item from Purchase Line.
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="NoSeries"></param>
+    local procedure ItemCreationFromOrderline(var PurchaseLine: Record "Purchase Line"; var Item: Record Item; NoSeries: Code[20])
+    begin
+        Item.Init();
+        Item."No." := this.NewNoItemNo;
+#pragma warning disable AL0432
+        OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
+#pragma warning restore AL0432
+        OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
+        Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");
+        Item.Validate(Description, PurchaseLine.Description);
+        if PurchaseLine."Item Category Code" <> '' then
+            Item.Validate("Item Category Code", PurchaseLine."Item Category Code")
+        else begin
+            Item."BET FN Division" := PurchaseLine."BET FN Division";
+            Item."BET FN Main Waregroup" := PurchaseLine."BET FN Main Waregroup";
+            Item."Item Category Code" := PurchaseLine."Item Category Code";
+        end;
+
+        Item.Validate(Description, PurchaseLine.Description);
+        Item."Description 2" := PurchaseLine."Description 2";
+        Item."Vendor Item No." := PurchaseLine."Vendor Item No.";
+        Item."BET FN Label Type" := PurchaseLine."BET FN Label Type";
+        Item."BET FN Identification Nos Type" := PurchaseLine."BET FN Identification Nos Type";
+        Item."BET FN Season" := PurchaseLine."BET FN Season";
+        Item."BET FN Brand" := PurchaseLine."BET FN Brand";
+        if not this.CalledFromEDI then
+            Item."Inventory Posting Group" := PurchaseLine."Posting Group";
+        // Statt: Item_GT."Inventory Posting Group" := PurchaseLine_PT."Posting Group";
+        Item."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";
+        Item."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
+        if (PurchaseLine."BET FN Identification Nos Type" = PurchaseLine."BET FN Identification Nos Type"::Default) and (PurchaseLine."No." = PurchaseLine."Item Category Code") then begin
+            Item."Last Direct Cost" := 0;
+            Item."Unit Cost" := 0;
+            Item."Standard Cost" := 0;
+            Item."Unit Price" := 0;
+            Item."BET FN Label Price LCY" := 0;
+        end else begin
+            if PurchaseLine."Currency Code" = '' then
+                Item."Last Direct Cost" := PurchaseLine."Direct Unit Cost"  // EK-Preis ohne Rabatt in Mandant-Währung
+            else begin
+                PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+                Item."Last Direct Cost" := Round(
+                  CurrencyExchangeRate.ExchangeAmtFCYToLCY(
+                  PurchaseLine."Expected Receipt Date", PurchaseLine."Currency Code",
+                  PurchaseLine."Direct Unit Cost", PurchaseHeader."Currency Factor"), 0.00001);
+            end;
+            Item."Price Includes VAT" := true;
+            Item."Unit Cost" := PurchaseLine."Unit Cost (LCY)";
+            Item."Standard Cost" := PurchaseLine."Unit Cost (LCY)";
+            if PurchaseLine."BET FN Gross Sales Price LCY" <> 0 then
+                Item.Validate("Unit Price", PurchaseLine."BET FN Gross Sales Price LCY");
+            if PurchaseLine."BET FN Label Price LCY" <> 0 then
+                Item.Validate("BET FN Label Price LCY", PurchaseLine."BET FN Label Price LCY");
+        end;
+
+        Item."No. Series" := NoSeries;
+
+#pragma warning disable AL0432
+        OnBeforeInsertNewItemFromOrderLine(Item);
+#pragma warning restore AL0432 // Remove
+        OnBeforeInsertNewItemFromOrdLine(Item, PurchaseLine);
+        Item.Insert(true);
+    end;
+
+    /// <summary>
+    /// Tranfer of the fashion dimensions from the purchase line to the item.
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="PurchaseLine"></param>
+    local procedure FashionDimensionTransferPurchaseLineToItem(var PurchaseLine: Record "Purchase Line"; var Item: Record Item)
+    begin
+        Item."BET FN FDim1" := PurchaseLine."BET FN FDim1";
+        Item."BET FN FDim2" := PurchaseLine."BET FN FDim2";
+        Item."BET FN FDim3" := PurchaseLine."BET FN FDim3";
+        Item."BET FN FDim4" := PurchaseLine."BET FN FDim4";
+        Item."BET FN FDim5" := PurchaseLine."BET FN FDim5";
+        Item."BET FN FDim6" := PurchaseLine."BET FN FDim6";
+        Item."BET FN FDim7" := PurchaseLine."BET FN FDim7";
+        Item."BET FN FDim8" := PurchaseLine."BET FN FDim8";
+        Item."BET FN FDim9" := PurchaseLine."BET FN FDim9";
+        Item."BET FN FDim10" := PurchaseLine."BET FN FDim10";
+
+        OnBeforeModifyNewItem(Item, PurchaseLine);
+        Item.Modify();
+        OnAfterModifyNewItem(Item, PurchaseLine);
+    end;
+
+    /// <summary>
+    /// Is Handling the Size Runs from the purchase line to the item.
+    /// </summary>
+    local procedure SizeRunsHandling(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    var
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        this.OnBeforeSizeRunHandling(Item, PurchaseLine, IsHandled);
+
+        if (not IsHandled) and (PurchaseLine."BET FN Size Run" <> '') then
+            if not BETFNSizeRunsAssigned.Get(PurchaseLine."BET FN Size Run", this.NewNoItemNo) then
+                this.SetSizeRunsAssigned(PurchaseLine, BETFNSizeRunsAssigned);
+    end;
+
+    /// <summary>
+    /// Setting the size runs for the item.
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    local procedure SetSizeRunsAssigned(var PurchaseLine: Record "Purchase Line"; var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned")
+    begin
+        BETFNSizeRunsAssigned.Init();
+        BETFNSizeRunsAssigned."Size Run" := PurchaseLine."BET FN Size Run";
+        BETFNSizeRunsAssigned."Item No." := this.NewNoItemNo;
+        OnBeforeInsertSizeRunAssigned(BETFNSizeRunsAssigned, PurchaseLine);
+        BETFNSizeRunsAssigned.Insert(true);
+    end;
+
+    /// <summary>
+    /// Handles the colours of the purchase line to the item.
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="PurchaseLine"></param>
+    local procedure ColourHandling(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    var
+        Vendor: Record Vendor;
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        this.OnBeforeColourHandling(Item, PurchaseLine, IsHandled);
+        if (not IsHandled) and (PurchaseLine."BET FN Colour" <> '') then begin
+            // Assign Colours
+            if not BETFNColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour") then
+                this.SetColoursAssigned(PurchaseLine, BETFNColoursAssigned, Item);
+
+            Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+            // If applicable, vendor colours + assigned vendor colours
+            if Vendor."BET FN Use Vendor Colours" then begin
+                if not BETFNVendorColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour", Item."Vendor No.", PurchaseLine."BET FN Vendor Colour Code") then
+                    this.SetVendorColoursAssigned(BETFNVendorColoursAssigned, BETFNColoursAssigned, PurchaseLine, Item);
+
+                if Vendor."BET FN Unified Vend Colour Lt" then
+                    if not BETFNVendorColour.Get(Vendor."No.", PurchaseLine."BET FN Vendor Colour Code") then
+                        this.SetVendorColour(PurchaseLine, BETFNVendorColour);
+            end;
+        end;
+    end;
+
+    /// <summary>
+    /// Setting the assigned colours for the item.
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    local procedure SetColoursAssigned(var PurchaseLine: Record "Purchase Line"; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var Item: Record Item)
+    begin
+        if not BETFNColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour") then begin
+            BETFNColoursAssigned.Init();
+            BETFNColoursAssigned.Validate("Item No.", Item."No.");
+            BETFNColoursAssigned.Validate("Colour Code", PurchaseLine."BET FN Colour");
+            if BETFNFashionSetup."Use Vendor Colour as Internal" then begin
+                BETFNColoursAssigned."Colour Description" := PurchaseLine."BET FN Colour Description";
+                BETFNColoursAssigned."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
+            end;
+            this.OnBeforeInsertColoursAssigned(BETFNColoursAssigned, PurchaseLine);
+            BETFNColoursAssigned.Insert(true);
+        end;
+    end;
+
+    /// <summary>
+    /// Setting the Vendor Colours Assigned.
+    /// </summary>
+    /// <param name="BETFNVendorColoursAssigned"></param>
+    /// <param name="BETFNColoursAssigned"></param>
+    /// <param name="PurchaseLine"></param>
+    local procedure SetVendorColoursAssigned(var BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var PurchaseLine: Record "Purchase Line"; var Item: Record Item);
+    begin
+        BETFNVendorColoursAssigned.Init();
+        BETFNVendorColoursAssigned."Item No." := Item."No.";
+        BETFNVendorColoursAssigned."Colour Code" := BETFNColoursAssigned."Colour Code";
+        BETFNVendorColoursAssigned."Vendor No." := Item."Vendor No.";
+        BETFNVendorColoursAssigned."Vendor Colour Code" := PurchaseLine."BET FN Vendor Colour Code";
+        BETFNVendorColoursAssigned."Vendor Colour Description" := PurchaseLine."BET FN Vendor Colour Desc";
+        BETFNVendorColoursAssigned."Colour Description" := PurchaseLine."BET FN Colour Description";
+        BETFNVendorColoursAssigned."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
+        OnBeforeInsertVendorColoursAssigned(BETFNVendorColoursAssigned, PurchaseLine);
+        BETFNVendorColoursAssigned.Insert(true);
+    end;
+
+    /// <summary>
+    /// Setting the Vendor Colour.
+    /// </summary>
+    /// <param name="Vendor"></param>
+    /// <param name="PurchaseLine"></param>
+    local procedure SetVendorColour(var PurchaseLine: Record "Purchase Line"; var BETFNVendorColour: Record "BET FN Vendor Colour")
+    var
+        Vendor: Record Vendor;
+    begin
+        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+        BETFNVendorColour.Init();
+        BETFNVendorColour."Vendor No." := Vendor."No.";
+        BETFNVendorColour."Vendor Colour Code" := PurchaseLine."BET FN Vendor Colour Code";
+        BETFNVendorColour."Vendor Colour Description 2" := PurchaseLine."BET FN Vendor Colour Desc";
+        BETFNVendorColour."Colour Code" := PurchaseLine."BET FN Colour";
+        BETFNVendorColour."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
+        OnBeforeInsertVendorColour(BETFNVendorColour, PurchaseLine);
+        BETFNVendorColour.Insert(true);
+    end;
+
+    /// <summary>
+    /// Setting the Retail Action Assigned.
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    local procedure SetRetailActionsAssigned(var PurchaseLine: Record "Purchase Line"; var BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned")
+    begin
+        BETFNRetailActionAssigned.Init();
+        BETFNRetailActionAssigned."Item No." := this.NewNoItemNo;
+        BETFNRetailActionAssigned.Action := PurchaseLine."BET FN Campaign No";
+        OnBeforeInsertRetailActionAssigned(BETFNRetailActionAssigned, PurchaseLine);
+        BETFNRetailActionAssigned.Insert(true);
+    end;
+
+    /// <summary>
+    /// Setting the Purchase Line.
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="BETFNPurchaseLineFunctions"></param>
+    local procedure ModifyPurchaseLine(var PurchaseLine: Record "Purchase Line"; var BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions")
+    begin
+        xPurchaseLine.TransferFields(PurchaseLine);
+        PurchaseLine.Validate("No.", this.NewNoItemNo); // triggers GetPurchHeader()
+        PurchaseLine."BET FN Campaign No" := xPurchaseLine."BET FN Campaign No";
+        PurchaseLine."BET FN Size Run" := xPurchaseLine."BET FN Size Run";
+        PurchaseLine."BET FN Size" := xPurchaseLine."BET FN Size";
+        PurchaseLine."BET FN Colour" := xPurchaseLine."BET FN Colour";
+        PurchaseLine."BET FN Statistic Colour Code" := xPurchaseLine."BET FN Statistic Colour Code";
+        PurchaseLine."BET FN Colour Description" := xPurchaseLine."BET FN Colour Description";
+        PurchaseLine."BET FN Vendor Colour Code" := xPurchaseLine."BET FN Vendor Colour Code";
+        PurchaseLine."BET FN Vendor Colour Desc" := xPurchaseLine."BET FN Vendor Colour Desc";
+        BETFNPurchaseLineFunctions.GetVariant_FN(PurchaseLine, 0);
+        PurchaseLine.Modify(true);
+    end;
+
+    /// <summary>
+    /// Gets the Fashion Setup.
+    /// </summary>
+    local procedure GetFashionSetup()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        if not this.GotFashionSetup then begin
+            BETFNHelpersSetup.GetFashionSetup(this.BETFNFashionSetup);
+            this.GotFashionSetup := true;
+        end;
     end;
 
     [Obsolete('#4734 procedure will be removed in future updates', '25.0.')]
@@ -667,8 +812,24 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
     end;
 
+    [Obsolete('#34210. Pending removal - Replaced by OnBeforeInsertNewItemFromOrdLine', '25.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertNewItemFromOrderLine(var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertNewItemFromOrdLine(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestItemNo(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAssignNewItemNo(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var NewItemNo: Code[20])
     begin
     end;
 
@@ -704,6 +865,11 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateItemFromOrderLine(PurchaseLine: Record "Purchase Line"; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSkipOptionalFields(var SkipOptional: Boolean)
     begin
     end;
 
