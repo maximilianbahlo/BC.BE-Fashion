@@ -9,7 +9,7 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        BETFNChartMgtFunctions: Codeunit "BET FN Chart Mgt Functions";
         TotalBoxesTxt: Label 'Total No. of Boxes';
 
     /// <summary>
@@ -17,7 +17,7 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
     /// </summary>
     procedure OnInitPage()
     begin
-        GetChartSetupForCurrentUser();
+        BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
     end;
 
     /// <summary>
@@ -28,7 +28,7 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
     var
         NoOfPeriods_L: Integer;
     begin
-        GetChartSetupForCurrentUser();
+        BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
 
         BusChartBuf_PT.Initialize();
         BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
@@ -51,7 +51,7 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
         ToDate_L: Date;
         MeasureValueString_L: Text;
     begin
-        GetChartSetupForCurrentUser();
+        BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
 
         BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
         ToDate_L := BusChartBuf_PT.GetXValueAsDate(BusChartBuf_PT."Drill-Down X Index");
@@ -147,15 +147,5 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
         end;
     end;
 
-    local procedure GetChartSetupForCurrentUser()
-    begin
-        if not UserChartPeriodSetup_GT.Get(UserId()) then begin
-            UserChartPeriodSetup_GT.Init();
-            UserChartPeriodSetup_GT."User ID" := BETFNHelpersGeneral.ReturnUserId();
-            UserChartPeriodSetup_GT."Start Date" := WorkDate();
-            UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
-            UserChartPeriodSetup_GT.Insert();
-        end;
-    end;
 }
 
