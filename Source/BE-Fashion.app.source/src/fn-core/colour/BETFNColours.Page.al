@@ -77,11 +77,16 @@ page 5079215 "BET FN Colours"
             {
                 SubPageLink = "Source Table" = const(5079215),
                               "Source SystemId" = field(SystemId),
-                                "Default Picture" = const(true);
+                              "Default Picture" = const(true);
+                Visible = false;
+            }
+            part("BET FN Colour Picture Part"; "BET FN Colour Picture Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = SystemId = field(SystemId);
             }
         }
     }
-
     actions
     {
         area(Navigation)
