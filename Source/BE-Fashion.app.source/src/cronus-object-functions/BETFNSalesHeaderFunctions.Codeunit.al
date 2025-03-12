@@ -879,7 +879,24 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
     /// <param name="Customer_PT">Record Customer.</param>
+    [Obsolete('#37230 - replaced by ClearSupplierConditions()', '25.4')]
     procedure ClearSupplierCondition(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
+    begin
+        // Clear "Supplier Condition" - bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
+        if (SalesHeader_PT."Sell-to Customer No." <> xSalesHeader_PT."Sell-to Customer No.") and
+               (xSalesHeader_PT."Sell-to Customer No." <> '')
+            then
+            if SalesHeader_PT."BET FN Supplier Condition" <> '' then
+                SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", '');
+    end;
+
+    /// <summary>
+    /// ClearSupplierCondition.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
+    procedure ClearSupplierConditions(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // Clear "Supplier Condition" - bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
         if (SalesHeader_PT."Sell-to Customer No." <> xSalesHeader_PT."Sell-to Customer No.") and

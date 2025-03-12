@@ -262,7 +262,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
 
         // [cronus-object-functions] Clear "Supplier Condition"
         // Bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
-        SalesHeaderFunctions_LC.ClearSupplierCondition(SalesHeader, xSalesHeader, Customer);
+        SalesHeaderFunctions_LC.ClearSupplierConditions(SalesHeader, xSalesHeader, Customer);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeUpdateSalesLineAmounts, '', false, false)]
