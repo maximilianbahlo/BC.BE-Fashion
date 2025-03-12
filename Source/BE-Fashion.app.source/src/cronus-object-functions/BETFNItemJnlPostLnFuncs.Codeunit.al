@@ -576,16 +576,18 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         if ValueEntry_PT."Cost Amount (Actual)" + ValueEntry_PT."Cost Amount (Expected)" <> 0 then
             exit;
 
+        if ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type"::Transfer then
+            exit;
+
         if not Location_LT.Get(ValueEntry_PT."Location Code") then
             exit;
 
         if Location_LT."BET FN No Check Unit Cost Nec" then
             exit;
-        if ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type"::Transfer then
-            exit;
 
         if not Item_LT.Get(ValueEntry_PT."Item No.") then
             Clear(Item_LT);
+
         if Item_LT."BET FN No Check Unit Cost Nec" then
             exit;
 
@@ -607,7 +609,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                             ValueEntry_PT."BET FN Size Run",
                             ValueEntry_PT."BET FN Size");
     end;
-
 
     /// <summary>
     /// CheckPostingNotAllowed.

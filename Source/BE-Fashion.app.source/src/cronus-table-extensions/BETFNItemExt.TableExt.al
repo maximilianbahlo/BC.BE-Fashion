@@ -842,8 +842,10 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             ToolTip = 'Specifies if a check of the Unit Cost is not necessary.';
             trigger OnValidate()
+            var
+                BETFNItemFunctions: Codeunit "BET FN Item Functions";
             begin
-                OnAfterValidateNoCheckUnitCostNecessary(Rec, xRec, CurrFieldNo);
+                BETFNItemFunctions.ConfirmCheckUnitCostNecessary(Database::Item, "BET FN No Check Unit Cost Nec", CurrFieldNo);
             end;
         }
         #region [in-season-controlling]
@@ -1103,13 +1105,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         ItemFunctions_LC.OnAfterValidateDepositoryItem_FN(Item, xItem, CurrentFieldNo);
-    end;
-
-    local procedure OnAfterValidateNoCheckUnitCostNecessary(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
-    var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-    begin
-        ItemFunctions_LC.OnAfterValidateNoCheckUnitCostNecessary_FN(Item, xItem, CurrentFieldNo);
     end;
 
     local procedure OnAfterValidateRetailConsigmentType(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)

@@ -5,7 +5,7 @@
             "type": "al",
             "request": "launch",
             "name": "localhost",
-            "server": "http://localhost",
+            "server": "localhost",
             "port": 7049,
             "serverInstance": "BC",
             "authentication": "Windows",

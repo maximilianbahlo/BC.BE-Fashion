@@ -357,12 +357,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies if a check of the Unit Cost is not necessary, e.g. if you want to post a positive adjustment without unit costs.';
             trigger OnValidate()
             var
-                ConfirmManagement: Codeunit "Confirm Management";
-                PostWithoutUnitCostQst: Label 'Post any Pos. Adjustment without Unit Cost for Location %1. Continue?', Comment = '%1';
+                BETFNItemFunctions: Codeunit "BET FN Item Functions";
             begin
-                if "BET FN No Check Unit Cost Nec" and (CurrFieldNo = FieldNo("BET FN No Check Unit Cost Nec")) then
-                    if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostQst, Code), false) then
-                        Validate("BET FN No Check Unit Cost Nec", false);
+                BETFNItemFunctions.ConfirmCheckUnitCostNecessary(Database::Location, Rec."BET FN No Check Unit Cost Nec", CurrFieldNo)
             end;
         }
         field(5138632; "BET FN Global Dim 1 Code"; Code[20])
@@ -836,5 +833,4 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     local procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);
     begin
     end;
-
 }

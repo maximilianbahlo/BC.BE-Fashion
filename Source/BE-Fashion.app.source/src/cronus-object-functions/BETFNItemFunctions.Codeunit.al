@@ -712,6 +712,7 @@ codeunit 5079410 "BET FN Item Functions"
 
     end;
 
+    [Obsolete('This function is not used anymore. Use OnAfterValidateNoCheckUnitCostNec_FN instead.', '25.3')]
     /// <summary>
     /// OnAfterValidateNoCheckUnitCostNecessary_FN.
     /// </summary>
@@ -727,6 +728,33 @@ codeunit 5079410 "BET FN Item Functions"
         if Item."BET FN No Check Unit Cost Nec" and (CurrFieldNo = Item.FieldNo(Item."BET FN No Check Unit Cost Nec")) then
             if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostQst, Item."No."), false) then
                 Item.Validate(Item."BET FN No Check Unit Cost Nec", false);
+    end;
+
+    /// <summary>
+    /// Asks for confirmation, if Boolean field "BET FN No Check Unit Cost Nec" is set to true in Table Item / Location.
+    /// </summary>
+    /// <param name = "SrcTable"> Enum that determines the origin of function call</param>
+    /// <param name = "BETFNNoCheckUnitCostNec"> Boolean Value of the validated field </param>
+    /// <param name = "CurrFieldNo"> FieldNo of adjusted field </param>
+    procedure ConfirmCheckUnitCostNecessary(SrcTable: Integer; BETFNNoCheckUnitCostNec: Boolean; CurrFieldNo: Integer);
+    var
+        Item: Record Item;
+        Location: Record Location;
+        ConfirmManagement: Codeunit "Confirm Management";
+        PostWithoutUnitCostItemQst: Label 'Post any Pos. Adjustment without Unit Cost for Item %1. Continue?', Comment = '%1';
+        PostWithoutUnitCostLocationQst: Label 'Post any Pos. Adjustment without Unit Cost for Location %1. Continue?', Comment = '%1';
+        PostWithoutUnitCostErr: Label 'Cancellation by User';
+    begin
+        case SrcTable of
+            Database::Item:
+                if BETFNNoCheckUnitCostNec and (CurrFieldNo = Item.FieldNo("BET FN No Check Unit Cost Nec")) then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostItemQst, Item."No."), false) then
+                        Error(PostWithoutUnitCostErr);
+            Database::Location:
+                if BETFNNoCheckUnitCostNec and (CurrFieldNo = Location.FieldNo("BET FN No Check Unit Cost Nec")) then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostLocationQst, Location."Code"), false) then
+                        Error(PostWithoutUnitCostErr);
+        end;
     end;
 
     /// <summary>
