@@ -41,4 +41,15 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
         // [value-added-services]
         BETFNValueAddedServMgt.VASSalesLine2WhseShptLine(SalesLine, WarehouseShipmentLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnBeforeSalesLineVerifyChange, '', false, false)]
+    local procedure OnBeforeSalesLineVerifyChange(var NewSalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    var
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+    begin
+        BETFNSalesLineFunctions.QtyChangeCheckWhse_FN(OldSalesLine, NewSalesLine);
+        IsHandled := true;
+    end;
+
+
 }
