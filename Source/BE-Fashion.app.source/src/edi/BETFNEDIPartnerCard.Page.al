@@ -52,6 +52,13 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN PRICAT"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN PRICAT"; Rec."Process Type Enum IN PRICAT")
+                    {
                     }
                 }
                 group("Verarbeitung IN PRICAT")
@@ -77,6 +84,14 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN ORDRSP"; Rec."Process Type IN ORDRSP")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDRSP"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN ORDRSP"; Rec."Process Type Enum IN ORDRSP")
+                    {
+                        ToolTip = 'Specifies the IN ORDRSP Process Type.';
                     }
                 }
                 group("Verarbeitung IN ORDRSP")
@@ -102,6 +117,14 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN DESADV"; Rec."Process Type IN DESADV")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN DESADV"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN DESADV"; Rec."Process Type Enum IN DESADV")
+                    {
+                        ToolTip = 'Specifies the IN DESADV Process Type.';
                     }
                 }
                 group("Verarbeitung IN DESADV")
@@ -126,6 +149,14 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN INVOIC"; Rec."Process Type IN INVOIC")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVOIC"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN INVOIC"; Rec."Process Type Enum IN INVOIC")
+                    {
+                        ToolTip = 'Specifies the IN INVOIC Process Type.';
                     }
                 }
                 group("Verarbeitung IN INVOIC")
@@ -153,6 +184,14 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN ORDERS"; Rec."Process Type IN ORDERS")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDERS"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN ORDERS"; Rec."Process Type Enum IN ORDERS")
+                    {
+                        ToolTip = 'Specifies the IN ORDERS Process Type.';
                     }
                 }
                 group("Verarbeitung IN ORDERS")
@@ -174,6 +213,14 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN SLSRPT"; Rec."Process Type IN SLSRPT")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN SLSRPT"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN SLSRPT"; Rec."Process Type Enum IN SLSRPT")
+                    {
+                        ToolTip = 'Specifies the IN SLSRPT Process Type.';
                     }
                 }
                 group("Verarbeitung IN SLSRPT")
@@ -213,6 +260,14 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN INVRPT"; Rec."Process Type IN INVRPT")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVRPT"';
+                        ObsoleteTag = '25.4';
+                        Visible = false;
+                    }
+                    field("Process Type Enum IN INVRPT"; Rec."Process Type Enum IN INVRPT")
+                    {
+                        ToolTip = 'Specifies the IN INVRPT Process Type.';
                     }
                 }
                 group("Verarbeitung IN INVRPT")

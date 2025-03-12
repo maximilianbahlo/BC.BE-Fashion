@@ -258,21 +258,42 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 
         case SourceType_P of
             Database::"BET FN IN PRICAT Line":
-                exit(EDIPartner_LT."Process Type IN PRICAT" = EDIPartner_LT."Process Type IN PRICAT"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN PRICAT");
+                    exit(EDIPartner_LT."Process Type Enum IN PRICAT" = EDIPartner_LT."Process Type Enum IN PRICAT"::Automatic);
+                end;
             Database::"BET FN IN ORDRSP Header":
-                exit(EDIPartner_LT."Process Type IN ORDRSP" = EDIPartner_LT."Process Type IN ORDRSP"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN ORDRSP");
+                    exit(EDIPartner_LT."Process Type Enum IN ORDRSP" = EDIPartner_LT."Process Type Enum IN ORDRSP"::Automatic);
+                end;
             Database::"BET FN IN DESADV Header":
-                exit(EDIPartner_LT."Process Type IN DESADV" = EDIPartner_LT."Process Type IN DESADV"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN DESADV");
+                    exit(EDIPartner_LT."Process Type Enum IN DESADV" = EDIPartner_LT."Process Type Enum IN DESADV"::Automatic);
+                end;
             Database::"BET FN IN SLSRPT Header":
-                exit(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN SLSRPT"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN SLSRPT");
+                    exit(EDIPartner_LT."Process Type Enum IN SLSRPT" = EDIPartner_LT."Process Type Enum IN SLSRPT"::Automatic);
+                end;
             Database::"BET FN IN INVRPT Header":
-                exit(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN INVRPT"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN INVRPT");
+                    exit(EDIPartner_LT."Process Type Enum IN INVRPT" = EDIPartner_LT."Process Type Enum IN INVRPT"::Automatic);
+                end;
             Database::"BET FN IN REMADV Header":
                 Error('Verboten.');
             Database::"BET FN IN INVOIC Header":
-                exit(EDIPartner_LT."Process Type IN INVOIC" = EDIPartner_LT."Process Type IN INVOIC"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN INVOIC");
+                    exit(EDIPartner_LT."Process Type Enum IN INVOIC" = EDIPartner_LT."Process Type Enum IN INVOIC"::Automatic);
+                end;
             Database::"BET FN IN ORDERS Header":
-                exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Automatic);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN ORDERS");
+                    exit(EDIPartner_LT."Process Type Enum IN ORDERS" = EDIPartner_LT."Process Type Enum IN ORDERS"::Automatic);
+                end;
         end;
     end;
 
@@ -284,21 +305,42 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 
         case SourceType_P of
             Database::"BET FN IN PRICAT Line":
-                exit(EDIPartner_LT."Process Type IN PRICAT" = EDIPartner_LT."Process Type IN PRICAT"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN PRICAT");
+                    exit(EDIPartner_LT."Process Type Enum IN PRICAT" = EDIPartner_LT."Process Type Enum IN PRICAT"::Blocked);
+                end;
             Database::"BET FN IN ORDRSP Header":
-                exit(EDIPartner_LT."Process Type IN ORDRSP" = EDIPartner_LT."Process Type IN ORDRSP"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN ORDRSP");
+                    exit(EDIPartner_LT."Process Type Enum IN ORDRSP" = EDIPartner_LT."Process Type Enum IN ORDRSP"::Blocked);
+                end;
             Database::"BET FN IN DESADV Header":
-                exit(EDIPartner_LT."Process Type IN DESADV" = EDIPartner_LT."Process Type IN DESADV"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN DESADV");
+                    exit(EDIPartner_LT."Process Type Enum IN DESADV" = EDIPartner_LT."Process Type Enum IN DESADV"::Blocked);
+                end;
             Database::"BET FN IN SLSRPT Header":
-                exit(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN SLSRPT"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN SLSRPT");
+                    exit(EDIPartner_LT."Process Type Enum IN SLSRPT" = EDIPartner_LT."Process Type Enum IN SLSRPT"::Blocked);
+                end;
             Database::"BET FN IN INVRPT Header":
-                exit(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN INVRPT"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN INVRPT");
+                    exit(EDIPartner_LT."Process Type Enum IN INVRPT" = EDIPartner_LT."Process Type Enum IN INVRPT"::Blocked);
+                end;
             Database::"BET FN IN REMADV Header":
                 Error('Verboten.');
             Database::"BET FN IN INVOIC Header":
-                exit(EDIPartner_LT."Process Type IN INVOIC" = EDIPartner_LT."Process Type IN INVOIC"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN INVOIC");
+                    exit(EDIPartner_LT."Process Type Enum IN INVOIC" = EDIPartner_LT."Process Type Enum IN INVOIC"::Blocked);
+                end;
             Database::"BET FN IN ORDERS Header":
-                exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Blocked);
+                begin
+                    EDIPartner_LT.TestField("Process Type Enum IN ORDERS");
+                    exit(EDIPartner_LT."Process Type Enum IN ORDERS" = EDIPartner_LT."Process Type Enum IN ORDERS"::Blocked);
+                end;
         end;
     end;
 

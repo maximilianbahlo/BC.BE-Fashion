@@ -45,6 +45,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Process Type Enum IN DESADV" := BETFNEDIPartner."Process Type Enum IN DESADV"::Manual;
+        BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
@@ -156,6 +158,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Process Type Enum IN DESADV" := BETFNEDIPartner."Process Type Enum IN DESADV"::Manual;
+        BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
@@ -256,6 +260,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Process Type Enum IN DESADV" := BETFNEDIPartner."Process Type Enum IN DESADV"::Manual;
+        BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
@@ -379,6 +385,8 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Process Type Enum IN DESADV" := BETFNEDIPartner."Process Type Enum IN DESADV"::Manual;
+        BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
@@ -508,7 +516,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN DESADV" := BETFNEDIPartner."Process Type IN DESADV"::Manual;
+        BETFNEDIPartner."Process Type Enum IN DESADV" := BETFNEDIPartner."Process Type Enum IN DESADV"::Manual;
         BETFNEDIPartner."IN DESADV Cr. Purch. Order" := true;
         BETFNEDIPartner.Modify();
 
@@ -627,7 +635,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN DESADV" := BETFNEDIPartner."Process Type IN DESADV"::Manual;
+        BETFNEDIPartner."Process Type Enum IN DESADV" := BETFNEDIPartner."Process Type Enum IN DESADV"::Manual;
         BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());

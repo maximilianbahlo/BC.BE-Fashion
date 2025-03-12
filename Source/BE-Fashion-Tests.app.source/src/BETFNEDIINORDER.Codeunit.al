@@ -61,7 +61,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := false;
         BETFNEDIPartner."Use IN ORDERS Prices" := true;
         BETFNEDIPartner.Modify();
@@ -242,7 +242,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := true;
         BETFNEDIPartner."Use IN ORDERS Prices" := true;
         BETFNEDIPartner.Modify();
@@ -428,7 +428,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := true;
         BETFNEDIPartner."Use IN ORDERS Prices" := true;
         BETFNEDIPartner.Modify();
@@ -576,7 +576,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with blocked EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Blocked;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Blocked;
         BETFNEDIPartner.Modify();
 
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
@@ -716,7 +716,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := false;
         BETFNEDIPartner."Use IN ORDERS Prices" := true;
         BETFNEDIPartner.Modify();
@@ -836,7 +836,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := false;
         BETFNEDIPartner."Use IN ORDERS Prices" := true;
         BETFNEDIPartner.Modify();
@@ -1010,7 +1010,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := false;
         BETFNEDIPartner."Use IN ORDERS Prices" := true;
         BETFNEDIPartner.Modify();
@@ -1159,7 +1159,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := false;
         BETFNEDIPartner."Use IN ORDERS Prices" := false;
         BETFNEDIPartner.Modify();
@@ -1310,7 +1310,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN ORDERS" := BETFNEDIPartner."Process Type IN ORDERS"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDERS" := BETFNEDIPartner."Process Type Enum IN ORDERS"::Manual;
         BETFNEDIPartner."Check Availability IN ORDERS" := false;
         BETFNEDIPartner."Use IN ORDERS Prices" := false;
         BETFNEDIPartner.Modify();

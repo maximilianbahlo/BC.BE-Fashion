@@ -94,6 +94,9 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN PRICAT.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN PRICAT"';
+            ObsoleteTag = '25.4';
         }
         field(101; "No Check Fields IN PRICAT"; Boolean)
         {
@@ -110,12 +113,20 @@ table 5407700 "BET FN EDI Partner"
             Caption = 'IN PRICAT V.-Col. is int. Col.';
             ToolTip = 'Specifies if the IN PRICAT vendor colour is the internal colour';
         }
+        field(150; "Process Type Enum IN PRICAT"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN PRICAT (at Import)';
+            ToolTip = 'Specifies the Process Type IN PRICAT.';
+        }
         field(200; "Process Type IN ORDRSP"; Option)
         {
             Caption = 'Process Type IN ORDRSP (at Import)';
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN ORDRSP.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDRSP"';
+            ObsoleteTag = '25.4';
         }
         field(201; "Use Net Price from ORDRSP"; Boolean)
         {
@@ -132,12 +143,20 @@ table 5407700 "BET FN EDI Partner"
             Caption = 'IN ORDRSP Create Purch. Order';
             ToolTip = 'Specifies if purchase orders will be created based on IN ORDRSP documents.';
         }
+        field(250; "Process Type Enum IN ORDRSP"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN ORDRSP (at Import)';
+            ToolTip = 'Specifies the Process Type IN ORDRSP.';
+        }
         field(300; "Process Type IN DESADV"; Option)
         {
             Caption = 'Process Type IN DESADV (at Import)';
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN DESADV.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN DESADV"';
+            ObsoleteTag = '25.4';
         }
         field(301; "Fill Del. Qty. From IN DESADV"; Boolean)
         {
@@ -154,12 +173,20 @@ table 5407700 "BET FN EDI Partner"
             Caption = 'IN DESADV Post Whse. Rcpt.';
             ToolTip = 'Specifies whether the warehouse shipment created from IN DESADV documents should be posted when the DESADV document is processed.';
         }
+        field(350; "Process Type Enum IN DESADV"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN DESADV (at Import)';
+            ToolTip = 'Specifies the Process Type IN DESADV.';
+        }
         field(400; "Process Type IN INVOIC"; Option)
         {
             Caption = 'Process Type IN INVOIC (at Import)';
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN INVOIC.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVOIC"';
+            ObsoleteTag = '25.4';
         }
         field(401; "IN INVOIC Use Direct Unit Cost"; Boolean)
         {
@@ -180,6 +207,11 @@ table 5407700 "BET FN EDI Partner"
         {
             Caption = 'IN INVOIC Doc. Type Cr. Memo';
             ToolTip = 'Specifies the three-digit code that the system uses to decide whether to create a purchase invoice or purchase credit memo. This code is included in the IN INVOIC file..';
+        }
+        field(450; "Process Type Enum IN INVOIC"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN INVOIC (at Import)';
+            ToolTip = 'Specifies the Process Type IN INVOIC.';
         }
         field(500; "Create OUT INVRPT Transfer"; Boolean)
         {
@@ -313,6 +345,9 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN ORDERS.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN ORDERS"';
+            ObsoleteTag = '25.4';
         }
         field(901; "Check Availability IN ORDERS"; Boolean)
         {
@@ -323,6 +358,11 @@ table 5407700 "BET FN EDI Partner"
         {
             Caption = 'Use IN ORDERS Prices';
             ToolTip = 'Specifies if the "Net Price" of the IN ORDER document will be used as a "Unit Price" in the sales order line.';
+        }
+        field(950; "Process Type Enum IN ORDERS"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN ORDERS (at Import)';
+            ToolTip = 'Specifies the Process Type IN ORDERS.';
         }
         field(1000; "Create OUT ORDRSP"; Boolean)
         {
@@ -347,6 +387,9 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN SLSRPT.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN SLSRPT"';
+            ObsoleteTag = '25.4';
         }
         field(1201; "IN SLSRPT Proccesing Type"; Option)
         {
@@ -408,6 +451,11 @@ table 5407700 "BET FN EDI Partner"
             MinValue = 0;
             ToolTip = 'Specifies the SLSRPT Price Calculation %.';
         }
+        field(1250; "Process Type Enum IN SLSRPT"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN SLSRPT (at Import)';
+            ToolTip = 'Specifies the Process Type IN SLSRPT.';
+        }
         field(1300; "Create OUT INVOIC for Sls Inv"; Boolean)
         {
             Caption = 'Create OUT INVOIC for Sales Invoice';
@@ -444,6 +492,9 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Manual,Automatic,Blocked';
             OptionMembers = Manual,Automatic,Blocked;
             ToolTip = 'Specifies the Process Type IN INVRPT.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN INVRPT"';
+            ObsoleteTag = '25.4';
         }
         field(1401; "Post INVRPT Correction as Sale"; Boolean)
         {
@@ -500,6 +551,11 @@ table 5407700 "BET FN EDI Partner"
         field(1409; "Invoice No. is SLSRPT No."; Boolean)
         {
             Caption = 'Invoice No. is INVRPT / SLSRPT No.';
+        }
+        field(1450; "Process Type Enum IN INVRPT"; Enum "BET FN EDI Partner Proc. Type")
+        {
+            Caption = 'Process Type IN INVRPT (at Import)';
+            ToolTip = 'Specifies the Process Type IN INVRPT.';
         }
     }
 

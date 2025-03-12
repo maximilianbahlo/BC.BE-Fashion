@@ -323,6 +323,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             CreateShippingStationFeatureKey();
             UpgradeTagMgt.SetUpgradeTag(GetShippingStationTag());
         end;
+
+        // Change Process Type Option to Enum in "BET FN EDI Partner"
+        if not UpgradeTagMgt.HasUpgradeTag(GetEDIPartnerProcTypeToEnumTag()) then begin
+            ChangeEDIPartnerProcTypeToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetEDIPartnerProcTypeToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2832,6 +2838,42 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion ShippingStation
 
+
+    #region ProcessTypeEnum
+
+    /// <summary>
+    /// Update Sequence Size in Item Variants. #15565
+    /// </summary>
+    procedure ChangeEDIPartnerProcTypeToEnum()
+    var
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+    begin
+        BETFNEDIPartner.Reset();
+
+        if not BETFNEDIPartner.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDIPartner."Process Type Enum IN PRICAT" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN PRICAT" + 1);
+            BETFNEDIPartner."Process Type Enum IN ORDRSP" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN ORDRSP" + 1);
+            BETFNEDIPartner."Process Type Enum IN DESADV" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN DESADV" + 1);
+            BETFNEDIPartner."Process Type Enum IN SLSRPT" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN SLSRPT" + 1);
+            BETFNEDIPartner."Process Type Enum IN INVRPT" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN INVRPT" + 1);
+            BETFNEDIPartner."Process Type Enum IN INVOIC" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN INVOIC" + 1);
+            BETFNEDIPartner."Process Type Enum IN ORDERS" := Enum::"BET FN EDI Partner Proc. Type".FromInteger(BETFNEDIPartner."Process Type IN ORDERS" + 1);
+            BETFNEDIPartner.Modify();
+        until BETFNEDIPartner.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetEDIPartnerProcTypeToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-36313-ProcessTypeEnum-20250305');
+    end;
+
+    #endregion ProcessTypeEnum
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2887,6 +2929,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetAdjustCodeLengthStandardUnitCostTag());
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
         PerCompanyUpgradeTags.Add(GetShippingStationTag());
+        PerCompanyUpgradeTags.Add(GetEDIPartnerProcTypeToEnumTag());
     end;
 
 

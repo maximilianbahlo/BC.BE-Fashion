@@ -46,7 +46,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."IN ORDRSP Create Purch. Order" := true;
-        BETFNEDIPartner."Process Type IN ORDRSP" := BETFNEDIPartner."Process Type IN ORDRSP"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDRSP" := BETFNEDIPartner."Process Type Enum IN ORDRSP"::Manual;
         BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
@@ -214,7 +214,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         // [GIVEN] Vendor with blocked processing IN ORDRSPs EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."IN ORDRSP Create Purch. Order" := false;
-        BETFNEDIPartner."Process Type IN ORDRSP" := BETFNEDIPartner."Process Type IN ORDRSP"::Blocked;
+        BETFNEDIPartner."Process Type Enum IN ORDRSP" := BETFNEDIPartner."Process Type Enum IN ORDRSP"::Blocked;
         BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
@@ -357,7 +357,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."IN ORDRSP Create Purch. Order" := true;
-        BETFNEDIPartner."Process Type IN ORDRSP" := BETFNEDIPartner."Process Type IN ORDRSP"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDRSP" := BETFNEDIPartner."Process Type Enum IN ORDRSP"::Manual;
         BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
@@ -481,7 +481,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         // [GIVEN] Vendor with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."IN ORDRSP Create Purch. Order" := false;
-        BETFNEDIPartner."Process Type IN ORDRSP" := BETFNEDIPartner."Process Type IN ORDRSP"::Manual;
+        BETFNEDIPartner."Process Type Enum IN ORDRSP" := BETFNEDIPartner."Process Type Enum IN ORDRSP"::Manual;
         BETFNEDIPartner.Modify();
 
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());

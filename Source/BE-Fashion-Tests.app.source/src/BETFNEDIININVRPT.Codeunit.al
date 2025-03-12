@@ -59,7 +59,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner.Modify();
 
         BETFNEDIPtnrINVRPTDocTyp.Init();
@@ -180,7 +180,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner.Modify();
 
         BETFNEDIPtnrINVRPTDocTyp.Init();
@@ -308,7 +308,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner."Transit Location Code Branch" := Location.Code;
         BETFNEDIPartner."Transit Location Code Central" := Location2.Code;
         BETFNEDIPartner.Modify();
@@ -435,7 +435,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner.Modify();
 
         BETFNEDIPtnrINVRPTDocTyp.Init();
@@ -575,7 +575,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner."Post INVRPT Correction as Sale" := true;
         BETFNEDIPartner.Modify();
 
@@ -724,7 +724,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner.Modify();
 
         BETFNEDIPtnrINVRPTDocTyp.Init();
@@ -872,7 +872,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner."Post INVRPT Returned Qty Imm." := true;
         BETFNEDIPartner.Modify();
 
@@ -995,7 +995,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner.Modify();
 
         BETFNEDIPtnrINVRPTDocTyp.Init();
@@ -1094,7 +1094,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN INVRPT" := BETFNEDIPartner."Process Type IN INVRPT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN INVRPT" := BETFNEDIPartner."Process Type Enum IN INVRPT"::Manual;
         BETFNEDIPartner.Modify();
 
         BETFNEDIPtnrINVRPTDocTyp.Init();

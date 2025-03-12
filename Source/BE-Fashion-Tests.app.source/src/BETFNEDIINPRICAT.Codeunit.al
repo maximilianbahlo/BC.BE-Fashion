@@ -79,7 +79,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -344,7 +344,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -612,7 +612,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -888,7 +888,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -1170,7 +1170,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -1496,7 +1496,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -1819,7 +1819,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
@@ -2207,7 +2207,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor."BET FN Use Vendor Colours" := true;
         Vendor.Modify();
-        BETFNEDIPartner."Process Type IN PRICAT" := BETFNEDIPartner."Process Type IN PRICAT"::Manual;
+        BETFNEDIPartner."Process Type Enum IN PRICAT" := BETFNEDIPartner."Process Type Enum IN PRICAT"::Manual;
         BETFNEDIPartner.Modify();
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
