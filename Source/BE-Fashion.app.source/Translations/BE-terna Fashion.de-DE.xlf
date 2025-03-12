@@ -29757,6 +29757,90 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Post INVRPT Returned Qty Imm. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 611702914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN DESADV.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN DESADV - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 611702914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN DESADV (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN DESADV - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 1563915653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN INVOIC.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVOIC - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 1563915653 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN INVOIC (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVOIC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 1419215764 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN INVRPT.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVRPT - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 1419215764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN INVRPT (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVRPT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 3502980142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN ORDERS.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDERS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 3502980142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN ORDERS (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDERS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 1701687353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN ORDRSP.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDRSP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 1701687353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN ORDRSP (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDRSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 369546118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN PRICAT.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN PRICAT - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 369546118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN PRICAT (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN PRICAT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 4257101111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Process Type IN SLSRPT.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN SLSRPT - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 4257101111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Type IN SLSRPT (at Import)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN SLSRPT - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3122898935 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN DESADV.</source>
           <target state="translated">Gibt die Prozesstyp in DESADV an.</target>
@@ -161469,6 +161553,24 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Functions - Method CheckIfItemNo2IsUnique - NamedType IsUsedForErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1372730793 - Method 809555666 - NamedType 1067946014" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post any Pos. Adjustment without Unit Cost for Item %1. Continue?</source>
+          <target state="translated">Alle Zugangsbuchungen für den Artikel %1 können nun OHNE Einstandspreis gebucht werden. Wollen Sie wirklich fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Functions - Method ConfirmCheckUnitCostNecessary - NamedType PostWithoutUnitCostItemQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1372730793 - Method 809555666 - NamedType 3707668118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post any Pos. Adjustment without Unit Cost for Location %1. Continue?</source>
+          <target state="translated">Alle Zugangsbuchungen für den Lagerort %1 können nun OHNE Einstandspreis gebucht werden. Wollen Sie wirklich fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Functions - Method ConfirmCheckUnitCostNecessary - NamedType PostWithoutUnitCostLocationQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1372730793 - Method 809555666 - NamedType 923454712" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancellation by User</source>
+          <target state="translated">Abbruch durch Benutzer*in</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Functions - Method ConfirmCheckUnitCostNecessary - NamedType PostWithoutUnitCostErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1372730793 - Method 3043452855 - NamedType 50745918" size-unit="char" translate="yes" xml:space="preserve">
           <source>Documents / Postings already exist for Item %1.</source>
           <target state="translated">Es existieren bereits Buchungen / Belege für Artikel %1.</target>
@@ -170999,7 +171101,7 @@
         </trans-unit>
         <trans-unit id="Page 3995603886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
-          <target state="translated">Externe Dokumente Anhangsarten</target>
+          <target state="translated">Externe Dokumente Anhangstypen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Attachment Type - Property Caption</note>
         </trans-unit>
@@ -177735,6 +177837,78 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Entry Buffer Lt - Action Create New Colour - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3861233412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Picture</source>
+          <target state="translated">Externe Dokumente Farbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Method 2917400936 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pictures: %1</source>
+          <target state="translated">Bilder: %1</target>
+          <note from="Developer" annotates="general" priority="2">%1: number of pictures</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Method 2917400936 - NamedType 4180034541" size-unit="char" translate="yes" xml:space="preserve">
+          <source> (Item Picture)</source>
+          <target state="translated"> (Bild)</target>
+          <note from="Developer" annotates="general" priority="2">Item Picture</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Method GetNoOfPicturesText - NamedType ItemPictureLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Method 2917400936 - NamedType 2613029319" size-unit="char" translate="yes" xml:space="preserve">
+          <source> (Default Picture)</source>
+          <target state="translated"> (Standardbild)</target>
+          <note from="Developer" annotates="general" priority="2">Default Picture</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Method GetNoOfPicturesText - NamedType DefaultPictureLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Control 3252935640 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the media that is assigned to this record.</source>
+          <target state="translated">Zeigt die externen Dokumente, die diesem Eintrag zugeordnet sind.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Control Media - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Control 1457068175 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of assigned external documents.</source>
+          <target state="translated">Gibt die Anzahl der zugeordneten externen Dokumente an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Control NofPicturesText - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Action 4141466445 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show the next picture.</source>
+          <target state="translated">Weiter zum nächsten Bild.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Action NextPicture - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Action 4141466445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next Picture</source>
+          <target state="translated">Weiter</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Action NextPicture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Action 1437703936 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show all pictures for this item.</source>
+          <target state="translated">Zeige alle Bilder für diesen Eintrag.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Action OpenFashionDocuments - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Action 1437703936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Colour Pictures</source>
+          <target state="translated">Zeige externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Action OpenFashionDocuments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Action 2821552751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show the previous picture.</source>
+          <target state="translated">Zurück zum vorherigen Bild.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Action PreviousPicture - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3861233412 - Action 2821552751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Previous Picture</source>
+          <target state="translated">Zurück</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Picture Part - Action PreviousPicture - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2354075006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour Position</source>
           <target state="translated">Farbposition</target>
@@ -183861,6 +184035,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Allgemein IN DESADV - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 164279275 - Control 611702914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN DESADV Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN DESADV - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 164279275 - Control 4215826630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
           <target state="translated">Bearbeiten</target>
@@ -183878,6 +184058,12 @@
           <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Allgemein IN INVOIC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 164279275 - Control 1563915653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN INVOIC Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN INVOIC - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 3406851777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -183897,6 +184083,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Allgemein IN INVPRT - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 164279275 - Control 1419215764 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN INVRPT Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN INVRPT - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 164279275 - Control 2293336272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
           <target state="translated">Verarbeitung</target>
@@ -183915,6 +184107,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Allgemein IN ORDERS - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 164279275 - Control 3502980142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN ORDERS Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN ORDERS - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 164279275 - Control 2849604266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
           <target state="translated">Bearbeiten</target>
@@ -183932,6 +184130,12 @@
           <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Allgemein IN ORDRSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 164279275 - Control 1701687353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN ORDRSP Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN ORDRSP - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 948466557 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -183968,6 +184172,12 @@
           <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Allgemein IN SLSRPT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 164279275 - Control 4257101111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN SLSRPT Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN SLSRPT - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 198874619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -184238,6 +184448,30 @@
           <target state="translated">EDI Partner</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3188606361 - Control 611702914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN DESADV Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN DESADV - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3188606361 - Control 1563915653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN INVOIC Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN INVOIC - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3188606361 - Control 1701687353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN ORDRSP Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN ORDRSP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3188606361 - Control 369546118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the IN PRICAT Process Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN PRICAT - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 3122898935 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN DESADV Process Type.</source>
@@ -187649,13 +187883,13 @@
         </trans-unit>
         <trans-unit id="Page 2101958712 - Action 3361421147 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
-          <target state="translated">Externe Dokumente Anhangsarten</target>
+          <target state="translated">Externe Dokumente Anhangstypen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Fashion Document Attachment Types - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Action 3361421147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
-          <target state="translated">Externe Dokumente Anhangsarten</target>
+          <target state="translated">Externe Dokumente Anhangstypen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Fashion Document Attachment Types - Property Caption</note>
         </trans-unit>
@@ -189287,13 +189521,13 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 3361421147 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
-          <target state="translated">Externe Dokumente Anhangsarten</target>
+          <target state="translated">Externe Dokumente Anhangstypen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Document Attachment Types - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 3361421147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
-          <target state="translated">Externe Dokumente Anhangsarten</target>
+          <target state="translated">Externe Dokumente Anhangstypen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Document Attachment Types - Property Caption</note>
         </trans-unit>
@@ -248723,7 +248957,7 @@
         </trans-unit>
         <trans-unit id="Page 115630228 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Standard Dialog Page</source>
-          <target state="translated">Standarddialog</target>
+          <target state="translated">Dialogfeld Eingabe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Dialog - Property Caption</note>
         </trans-unit>
@@ -278267,7 +278501,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 3534211084" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
           <source>Please, give an new Warehouse Shipment Daten (No of. Lines %1):</source>
-          <target state="translated">Bitte geben Sie ein neues Warenausgangdatum an (Anzahl Zeilen %1):</target>
+          <target state="translated">Bitte geben Sie ein neues Lieferungsdatum an (Anzahl Zeilen %1):</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType EnterNewWHSShipmentDataTxt</note>
         </trans-unit>
@@ -278339,13 +278573,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 3123130105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Change Warehouse Shipment Dates</source>
-          <target state="translated">Warenausgangsdatum ändern</target>
+          <target state="translated">Lieferungsdatum ändern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Change Warehouse Shipment Dates - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 3123130105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Change Warehouse Shipment Dates</source>
-          <target state="translated">Warenausgangsdatum ändern</target>
+          <target state="translated">Lieferungsdatum ändern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Change Warehouse Shipment Dates - Property Caption</note>
         </trans-unit>
@@ -285380,12 +285614,6 @@
           <target state="translated">Keine Prüfung ob Einstandspreis in Zugängen notwendig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN No Check Unit Cost Nec - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2324853329 - Field 1507713411 - Method 2126772001 - NamedType 1126557193" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2324853329">
-          <source>Post any Pos. Adjustment without Unit Cost for Location %1. Continue?</source>
-          <target state="translated">Alle Zugangsbuchungen für den Lagerort %1 können nun OHNE Einstandspreis gebucht werden. Wollen Sie wirklich fortfahren?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN No Check Unit Cost Nec - Method OnValidate - NamedType PostWithoutUnitCostQst</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 2942347586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies the Number of attached GLN.</source>
@@ -307790,6 +308018,30 @@
           <target state="translated">OUT SLSRPT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ev. Jnl. Doc. Type - EnumValue OUT SLSRPT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2563942975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Partner Process Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2563942975 - EnumValue 683922871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Automatic</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - EnumValue Automatic - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2563942975 - EnumValue 3543129988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blocked</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - EnumValue Blocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2563942975 - EnumValue 1508634494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manual</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - EnumValue Manual - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 114545517 - EnumValue 3101111892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Azure Blob Storage</source>
