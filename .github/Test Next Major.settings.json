@@ -1,5 +1,8 @@
 {
   "artifact": "////nextmajor",
   "cacheImageName": "",
-  "versioningStrategy": 15
+  "versioningStrategy": 15,
+  "customCodeCops": [
+    "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.next.dll"
+  ]
 }
