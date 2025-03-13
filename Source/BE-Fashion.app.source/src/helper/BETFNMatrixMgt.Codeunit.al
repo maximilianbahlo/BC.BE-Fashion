@@ -1280,6 +1280,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PurchaseLineFunctions_LC.SetNOSInHeader_FN(PurchaseLine_LT);
                 PurchaseLine_LT.Modify();
             end;
+
+        OnAfterCreateOrModifyPurchaseLine(PurchaseLine_LT, MatrixBuffer_PT);
     end;
 
     procedure SetUpNewPurchMatrixLine(var NewMatrixBuffer_PT: Record "BET FN Matrix Buffer"; LastMatrixBuffer_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; ActiveFieldNo_P: Integer)
@@ -8412,6 +8414,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure CreateOrModifySalesLineOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; MatrixBuffer: Record "BET FN Matrix Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOrModifyPurchaseLine(PurchaseLine: Record "Purchase Line"; MatrixBuffer: Record "BET FN Matrix Buffer")
     begin
     end;
 
