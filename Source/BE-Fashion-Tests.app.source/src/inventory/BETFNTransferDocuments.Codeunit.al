@@ -33,7 +33,6 @@ codeunit 92011 "BET FN Transfer Documents"
         ToLocation: Record Location;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        // beterna CLI 04.07.19
         // [FEATURE] [Transfer]
         // [SCENARIO] Umlagerungsauftrag anlegen
 
@@ -69,7 +68,6 @@ codeunit 92011 "BET FN Transfer Documents"
         FromLocation: Record Location;
         ToLocation: Record Location;
     begin
-        // beterna CLI 04.07.19
         // [FEATURE] [Transfer]
         // [SCENARIO] Umlagerungsauftrag anlegen und freigeben
 
@@ -100,7 +98,6 @@ codeunit 92011 "BET FN Transfer Documents"
         TransferShipmentHeader: Record "Transfer Shipment Header";
         TransferShipmentLine: Record "Transfer Shipment Line";
     begin
-        // beterna CLI 04.07.19
         // [FEATURE] [Transfer]
         // [SCENARIO] Umlagerungsauftragsausgang buchen
 
@@ -177,7 +174,6 @@ codeunit 92011 "BET FN Transfer Documents"
         TransferReceiptHeader: Record "Transfer Receipt Header";
         TransferShipmentLine: Record "Transfer Shipment Line";
     begin
-        // beterna SKe 30.07.2019
         // [FEATURE] [Transfer]
         // [SCENARIO] Umlagerungsauftragseingang buchen
 
@@ -230,7 +226,6 @@ codeunit 92011 "BET FN Transfer Documents"
         TransferHeader: Record "Transfer Header";
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
     begin
-        // beterna SKe 30.07.2019
         // [FEATURE] [Transfer] [Innercompany]
         // [SCENARIO] Umlagerungsauftrag anlegen und als Einkauf-/Verkauf buchen
 
@@ -287,7 +282,6 @@ codeunit 92011 "BET FN Transfer Documents"
         ToLocation: Record Location;
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
     begin
-        // beterna CLI 04.07.19
         // [FEATURE] [Transfer]
         // [SCENARIO] Umlagerungsauftrag anlegen und Geshcäftsbuchungsgruppe ändern. Prüfen, ob Zeilen aktualisiert worden sind.
 
@@ -332,7 +326,6 @@ codeunit 92011 "BET FN Transfer Documents"
         ItemLedgerEntry: Record "Item Ledger Entry";
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 04.06.2020
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in both locations.
 
@@ -454,7 +447,6 @@ codeunit 92011 "BET FN Transfer Documents"
         ItemLedgerEntry: Record "Item Ledger Entry";
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 04.06.2020
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in transfer-from location.
 
@@ -574,7 +566,6 @@ codeunit 92011 "BET FN Transfer Documents"
         ItemLedgerEntry: Record "Item Ledger Entry";
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 04.06.2020
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in transfer-to location.
 
@@ -696,7 +687,6 @@ codeunit 92011 "BET FN Transfer Documents"
         WhseEntryCountAfterPosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 04.06.2020
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in transfer-to location. Ship only the first line.
         // [SCENARIO] Bug #15253

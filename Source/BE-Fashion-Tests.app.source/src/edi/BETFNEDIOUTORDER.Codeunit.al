@@ -26,7 +26,6 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
-        // beterna MTo 04.01.2024
         // [FEATURE] [edi]
         // [SCENARIO] Checks if EDI Export Handler has been created after releasing Purchase Order document (Purchase Order Release)
 
@@ -74,7 +73,6 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
-        // beterna MTo 04.01.2024
         // [FEATURE] [edi]
         // [SCENARIO] Checks if EDI Export Handler hasn't been created after releasing Purchase Order document (Manual)
 
@@ -122,7 +120,6 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
-        // beterna MTo 04.01.2024
         // [FEATURE] [edi]
         // [SCENARIO] Checks if EDI Export Handler hasn't been created after releasing Purchase Order document (Different EDI Partner Order Type)
 
@@ -181,7 +178,6 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
     begin
-        // beterna MTo 04.01.2024
         // [FEATURE] [edi]
         // [SCENARIO] Checks if OUT ORDER exists after exporting EDI Export Handler
 

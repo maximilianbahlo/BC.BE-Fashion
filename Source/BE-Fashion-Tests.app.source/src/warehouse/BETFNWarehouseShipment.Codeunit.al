@@ -24,7 +24,6 @@ codeunit 92060 "BET FN Warehouse Shipment"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
     begin
-        // beterna SKe 25.01.2024
         // [FEATURE] [Sales]
         // [SCENARIO] Post an open warehouse shipment and check if fashion throws an error.
 
@@ -57,7 +56,6 @@ codeunit 92060 "BET FN Warehouse Shipment"
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
-        // beterna KCv 07.02.2024
         // [FEATURE] [Sales]
         // [SCENARIO] Post warehouse shipment and check if sales invoice was posted as well
 
@@ -87,7 +85,6 @@ codeunit 92060 "BET FN Warehouse Shipment"
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
-        // beterna KCv 07.02.2024
         // [FEATURE] [Sales]
         // [SCENARIO] Post warehouse shipment and check if sales invoice was not posted
 

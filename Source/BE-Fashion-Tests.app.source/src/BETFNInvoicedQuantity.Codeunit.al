@@ -145,7 +145,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location: Record Location;
         ReturnShipmentLine: Record "Return Shipment Line";
     begin
-        // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Post purchase return order (ship & invoice). Check if return shipment lines have the "Complete in Cr. Memo-flag.
 
@@ -343,7 +342,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine: Record "Purchase Line";
         PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
-        // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [Invoice] [invoiced-qty]
         // [SCENARIO] Create purchase invoice for purchase receipt and check "BET FN Quantity In Invoice"
 
@@ -380,7 +378,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location: Record Location;
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 09.09.2019
         // [FEATURE] [Return] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Create sales credit memo for return receipt and check "BET FN Quantity In Cr Memo".
 
@@ -430,7 +427,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine: Record "Purchase Line";
         ReturnShipmentLine: Record "Return Shipment Line";
     begin
-        // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Create purchase credit memo for return shipment and check "BET FN Quantity In Cr Memo"
 
@@ -478,7 +474,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
-        // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice] [invoiced-qty]
         // [SCENARIO] Create sales invoice for sales shipment and check "BET FN Quantity In Invoice".
 
@@ -523,7 +518,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine: Record "Purchase Line";
         PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
-        // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [Invoice] [invoiced-qty]
         // [SCENARIO] Create purchase invoice for purchase receipt. Delete sales line and check "BET FN Quantity In Invoice" on sales shipment line.
 
@@ -568,7 +562,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location: Record Location;
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 10.09.2019
         // [FEATURE] [Return] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "BET FN Quantity In Cr Memo" on return receipt line.
 
@@ -624,7 +617,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine: Record "Purchase Line";
         ReturnShipmentLine: Record "Return Shipment Line";
     begin
-        // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Create purchase credit memo for return shipment and check "BET FN Quantity In Cr Memo"
 
@@ -662,7 +654,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location: Record Location;
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 10.09.2019
         // [FEATURE] [Return] [Credit Memo] [invoiced-qty]
         // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "BET FN Quantity In Cr Memo" on return receipt line.
 
@@ -721,7 +712,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
-        // beterna SKe 11.09.2019
         // [FEATURE] [Sales] [Invoice] [invoiced-qty]
         // [SCENARIO] Create sales invoice for sales shipment. Update qty in sales line and check "BET FN Quantity In Invoice" on sales shipment line.
 
@@ -776,7 +766,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         PostedSaleShipmentNo: Code[20];
     begin
-        // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice] [invoiced-qty]
         // [SCENARIO] Create sales invoice for sales shipment. Delete sales line and check "BET FN Quantity In Invoice" on sales shipment line.
 

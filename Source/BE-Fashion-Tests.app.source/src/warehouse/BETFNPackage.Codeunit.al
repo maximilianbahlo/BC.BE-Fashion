@@ -17,7 +17,6 @@ codeunit 92018 "BET FN Package"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         EmptyLbl: Label '%1 empty', Comment = '%1';
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
         // [SCENARIO] Create whse. shipment and propose quantites for manual package
 
@@ -52,7 +51,6 @@ codeunit 92018 "BET FN Package"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         EmptyLbl: Label '%1 empty', Comment = '%1';
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
         // [SCENARIO] Create whse. shipment and create manual package
 
@@ -88,7 +86,6 @@ codeunit 92018 "BET FN Package"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
         // [SCENARIO] Post whse. shipment and create manual package. Check if package archive does exist.
 

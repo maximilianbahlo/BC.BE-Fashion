@@ -22,7 +22,6 @@ codeunit 92028 "BET FN Item Desc Sync"
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
     begin
-        // beterna SKe 22.12.2021
         // [FEATURE] [item-desc-sync]
         // [SCENARIO] Check if item variant description is initialized on a new item variant.
 
@@ -47,7 +46,6 @@ codeunit 92028 "BET FN Item Desc Sync"
         Description: Text[100];
         Description2: Text[50];
     begin
-        // beterna SKe 22.12.2021
         // [FEATURE] [item-desc-sync]
         // [SCENARIO] Check if item variant description is changed when item description is changed.
 
@@ -80,7 +78,6 @@ codeunit 92028 "BET FN Item Desc Sync"
         OriginDescription: Text[100];
         OriginDescription2: Text[50];
     begin
-        // beterna SKe 22.12.2021
         // [FEATURE] [item-desc-sync]
         // [SCENARIO] Check if item variant description is changed when item description is changed. Do not changed manual descriptions
 
@@ -125,7 +122,6 @@ codeunit 92028 "BET FN Item Desc Sync"
         BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item";
         NoOfCorrectionEntriesOrigin: Integer;
     begin
-        // beterna SKe 22.12.2021
         // [FEATURE] [item-desc-sync] [item-correction]
         // [SCENARIO] Check if item correction entry is created if description on item variant changes.
 

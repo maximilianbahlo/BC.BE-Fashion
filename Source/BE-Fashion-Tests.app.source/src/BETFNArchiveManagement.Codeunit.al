@@ -26,7 +26,6 @@ codeunit 92016 "BET FN Archive Management"
         PurchaseLineArchive: Record "Purchase Line Archive";
         ArchiveManagement: Codeunit ArchiveManagement;
     begin
-        // beterna SKe 04.06.2019
         // [FEATURE] [Purchase] [Archive]
         // [SCENARIO] Einkaufsbestellung anlegen und archivieren
 
@@ -88,7 +87,6 @@ codeunit 92016 "BET FN Archive Management"
         SalesLineArchive: Record "Sales Line Archive";
         ArchiveManagement: Codeunit ArchiveManagement;
     begin
-        // beterna SKe 17.07.2019
         // [FEATURE] [Sales] [Archive]
         // [SCENARIO] Verkaufsauftrag anlegen und archivieren
 

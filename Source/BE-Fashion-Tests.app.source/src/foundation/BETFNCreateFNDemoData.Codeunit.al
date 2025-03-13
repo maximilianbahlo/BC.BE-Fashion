@@ -1,6 +1,6 @@
 codeunit 92019 "BET FN Create FN Demo Data"
 {
-
+    // TODO will be obsoleted!
     var
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryERM: Codeunit "Library - ERM";
@@ -37,7 +37,6 @@ codeunit 92019 "BET FN Create FN Demo Data"
         VATPostingSetup: Record "VAT Posting Setup";
         VATProductPostingGroup: Record "VAT Product Posting Group";
     begin
-        // beterna SKe 18.12.2019
         // Creates FN Posting Group Setup
 
         // update Fashion Setup
@@ -1034,7 +1033,6 @@ codeunit 92019 "BET FN Create FN Demo Data"
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 18.12.2019
         // Create FN Customer Price Groups
         // Code: Description_P: CurrencyCode: VATProdPostGrPrice_P:  AllowInvoiceDisc_P:AllowLineDisc_P: PriceInclVAT_P:
         BETFNLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);

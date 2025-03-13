@@ -1,4 +1,4 @@
-codeunit 92040 "BET FN Document Lines Check 2"
+codeunit 92040 "BET FN Document Lines Check T"
 {
     Subtype = Test;
     TestPermissions = Disabled;

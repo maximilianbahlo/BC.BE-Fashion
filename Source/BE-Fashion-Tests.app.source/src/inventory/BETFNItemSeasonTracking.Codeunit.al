@@ -27,7 +27,6 @@ codeunit 92034 "BET FN Item Season Tracking"
         PurchaseLine: Record "Purchase Line";
         Location: Record Location;
     begin
-        // beterna MTo 12.09.2023
         // [FEATURE] [in season item tracking]
         // [SCENARIO] Check InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry). 
         // Create item jnl line with purchase order and check if entries are inserted in In Season Item Tracking.
@@ -65,7 +64,6 @@ codeunit 92034 "BET FN Item Season Tracking"
         PurchaseLine: Record "Purchase Line";
         Location: Record Location;
     begin
-        // beterna MTo 12.09.2023
         // [FEATURE] [in season item tracking]
         // [SCENARIO] Check InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry). 
         // Create item jnl line with purchase order, modify Item field "BET FN In Seas Item Trkg Activ" to false, 
@@ -111,7 +109,6 @@ codeunit 92034 "BET FN Item Season Tracking"
         BETFNInSeasonItemTrkg: Record "BET FN In Season Item Trkg";
         BETFNInSeasonCtrlgMgt: Codeunit "BET FN In Season Ctrlg Mgt";
     begin
-        // beterna MTo 12.09.2023
         // [FEATURE] [in season item tracking]
         // [SCENARIO] Check validate trigger from Item field "BET FN In Seas Item Trkg Activ". 
         //Create and post item jnl line with positive adjustment, modify Item field "BET FN In Seas Item Trkg Activ" to true, 
@@ -157,7 +154,6 @@ codeunit 92034 "BET FN Item Season Tracking"
         Bin: Record Bin;
         BETFNInSeasonItemTrkg: Record "BET FN In Season Item Trkg";
     begin
-        // beterna MTo 12.09.2023
         // [FEATURE] [in season item tracking]
         // [SCENARIO] Check validate trigger from Item field "BET FN In Seas Item Trkg Activ". 
         //Create and post item jnl line with positive adjustment, modify Item field "BET FN In Seas Item Trkg Activ" to false, 

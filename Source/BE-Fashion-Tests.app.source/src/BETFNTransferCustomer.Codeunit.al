@@ -30,7 +30,6 @@ codeunit 92020 "BET FN Transfer Customer"
         Customer: Record Customer;
         Location: Record Location;
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer.
         Initialize();
@@ -56,7 +55,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create and post sales order for transfer customer.
         Initialize();
@@ -91,7 +89,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         Initialize();
@@ -137,7 +134,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use Qty. to ship = 1 instead of full quantity.
@@ -185,7 +181,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer with whse. shipment. Post whse. shipment.
         Initialize();
@@ -232,7 +227,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use warehouse shipment.
@@ -292,7 +286,6 @@ codeunit 92020 "BET FN Transfer Customer"
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales order for transfer customer with whse. shipment. Use bins.
         Initialize();
@@ -354,7 +347,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 23.06.2020
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Post a part delivery and use "Filter empty lines (Sales)" = true.
         // [SCENARIO] Check if sales lines with qty. to ship = 0 have been skipped in the sales shipment line.
@@ -400,7 +392,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesShipmentLine: Record "Sales Shipment Line";
         Location: Record Location;
     begin
-        // beterna SKe 23.06.2020
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Post a part delivery and use "Filter empty lines (Sales)" = false.
         // [SCENARIO] Check if sales lines with qty. to ship = 0 have not been skipped in the sales shipment line.
@@ -444,7 +435,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesHeader: Record "Sales Header";
         Customer: Record Customer;
     begin
-        // beterna SKe 10.06.2020
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer.
         Initialize();
@@ -469,7 +459,6 @@ codeunit 92020 "BET FN Transfer Customer"
         Location: Record Location;
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         Initialize();
@@ -519,7 +508,6 @@ codeunit 92020 "BET FN Transfer Customer"
         Location: Record Location;
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 18.06.2020
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use Qty. to receive = 1 instead of full quantity.
@@ -570,7 +558,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesLine: Record "Sales Line";
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer with whse. receipt. Post whse. receipt.
         Initialize();
@@ -619,7 +606,6 @@ codeunit 92020 "BET FN Transfer Customer"
         Location: Record Location;
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use warehouse receipt.
@@ -669,7 +655,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesLine: Record "Sales Line";
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer with whse. receive. Use Bins.
         Initialize();
@@ -717,7 +702,6 @@ codeunit 92020 "BET FN Transfer Customer"
         ItemLedgerEntry: Record "Item Ledger Entry";
         ReturnReceiptLine: Record "Return Receipt Line";
     begin
-        // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order that contains a higher quantity than there is inventory on the transfer customer location.
         // [SCENARIO] The difference between defined quantity and inventory should be posted via positive/negative adjustments instead of a regular transfer posting.
@@ -803,7 +787,6 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        // beterna SKe 19.03.2021
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check sales shipment and sales invoice.
         Initialize();
@@ -877,7 +860,6 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 19.03.2021
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check created entries. FN Ticket #1543 Bug #13297.
         Initialize();
@@ -993,7 +975,6 @@ codeunit 92020 "BET FN Transfer Customer"
     var
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
-        // beterna SKe 07.06.2019
         // Menge zu liefern füllen - FN initialisiert diese im Gegensatz zu CRONUS mit 0
         WarehouseShipmentLine.Reset();
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);

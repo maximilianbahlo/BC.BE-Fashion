@@ -36,7 +36,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create Fashion sales order with fashion items.
 
@@ -71,7 +70,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        // beterna SKe 02.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create Fashion sales order with fashion items and delete the sales order.
 
@@ -108,7 +106,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create and release sales order.
 
@@ -139,7 +136,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount: Integer;
         PostedSaleShipmentNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Ship sales order
 
@@ -175,7 +171,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Ship & invoice sales order
 
@@ -211,7 +206,6 @@ codeunit 92003 "BET FN Sales Documents"
         NoSeries: Codeunit "No. Series";
         PostedSaleShipmentNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Post a sales order with warehouse location (using warehouse shipment) and check posted sales shipment.
 
@@ -267,7 +261,6 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleInvoiceNo: Code[20];
         PostedSaleShipmentNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Test if post a sales order with warehouse location and generate posted sales shipment entry.
 
@@ -336,7 +329,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Return]
         // [SCENARIO] Create FN sales return order.
 
@@ -361,7 +353,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Return]
         // [SCENARIO] Create and release FN sales return order.
 
@@ -385,7 +376,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         Location: Record Location;
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Return] [Credit Memo]
         // [SCENARIO] Post FN sales return order (ship & invoice).
 
@@ -418,7 +408,6 @@ codeunit 92003 "BET FN Sales Documents"
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Verkaufsauftrag liefern mit nachgelagerter FN Whse Entry Buchung
 
@@ -503,7 +492,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Verkaufsauftrag per Warenausgang liefern mit nachgelagerter FN Whse Entry Buchung
 
@@ -595,7 +583,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 20.03.2024
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Ship Sales Order using a Warehouse Shipment. Use bin entry posting made subsequently.
         // Post warehouse journal lines after item journal lines have been posted, instead of in between (cronus).
@@ -698,7 +685,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLineCount3: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] 3 Verkaufsaufträge in einem Warenausgang liefern mit nachgelagerter FN Whse Entry Buchung
 
@@ -824,7 +810,6 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WhseShipNo: Code[20];
     begin
-        // beterna SKe 11.07.2019
         // [FEATURE] [Sales]
         // [SCENARIO] WA erstellen und freigeben. Div. Felder auf Zeilen müssen gefüllt sein.
 
@@ -868,7 +853,6 @@ codeunit 92003 "BET FN Sales Documents"
         ExpErrorMsgENLbl: Label 'Customer';
         ExpErrorMsgDELbl: Label 'Debitor';
     begin
-        // beterna SKe 11.07.2019
         // [FEATURE] [Sales]
         // [SCENARIO] WA erstellen für Debitor der für Lieferung gesperrt ist. Das darf nicht möglich sein.
 
@@ -916,7 +900,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         NoSeries: Codeunit "No. Series";
     begin
-        // beterna SKe 11.07.2019
         // [FEATURE] [Sales] [edi]
         // [SCENARIO] Prüfen, ob OUT ORDRSP für WA erstellt wird bei WA-Freigabe
 
@@ -968,7 +951,6 @@ codeunit 92003 "BET FN Sales Documents"
         PriceListLine: Record "Price List Line";
         CustomerNo: Code[20];
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Fashion Preisfindung prüfen
 
@@ -1011,7 +993,6 @@ codeunit 92003 "BET FN Sales Documents"
     var
         BinContent: Record "Bin Content";
     begin
-        // beterna SKe 06.06.2019
         // Bin und Bin
         LibraryWarehouse.CreateBin(Bin, LocationCode, LibraryUtility.GenerateGUID(), '', '');
         LibraryWarehouse.CreateBinContent(BinContent, Bin."Location Code", '', Bin.Code, ItemNo, '', UnitOfMeasure);
@@ -1030,7 +1011,6 @@ codeunit 92003 "BET FN Sales Documents"
         NoOfDocComLines: Decimal;
         NoOfSalesLines: Decimal;
     begin
-        // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [commission]
         // [SCENARIO] Create fashion sales order with agent and commission lines
 
@@ -1097,7 +1077,6 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNAgent: Record "BET FN Agent";
         BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
     begin
-        // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [commission]
         // [SCENARIO] Create fashion sales order with agent and commission lines. Reopen sales order to delete commission lines.
 
@@ -1160,7 +1139,6 @@ codeunit 92003 "BET FN Sales Documents"
         NoOfSalesLines: Decimal;
         NoOfDocComLines: Decimal;
     begin
-        // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [commission]
         // [SCENARIO] Create fashion sales order with commission lines. Trigger RecreateSalesLines() an check newly created commission lines.
 
@@ -1294,7 +1272,6 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNAgent: Record "BET FN Agent";
         BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
     begin
-        // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [commission]
         // [SCENARIO] Create fashion sales order with agent and commission lines. Change sales line data to see if com. lines get updated.
 
@@ -1416,7 +1393,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine2: Record "Sales Line";
         BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
         // [SCENARIO] Create substitute order.
 
@@ -1468,7 +1444,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
         // [SCENARIO] Create substitute order and delete it
 
@@ -1512,7 +1487,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
         // [SCENARIO] Create substitute order and delete source sales return order.
 
@@ -1556,7 +1530,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
     begin
-        // beterna SKe 10.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create Sales Order and check gross sales price calculation.
 
@@ -1588,7 +1561,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create Sales Order and check FN base amount fields.
 
@@ -1624,7 +1596,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create Sales Order and check FN base amount fields.
 
@@ -1663,7 +1634,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         AmountLCYBuffer: Decimal;
     begin
-        // beterna SKe 11.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales order and cancel all lines. Check if "canceled amount" equals former line amount.
 
@@ -1694,7 +1664,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
     begin
-        // beterna SKe 12.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales order and check "Realized Gross Sales Price (L." Calculation.
 
@@ -1721,7 +1690,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
-        // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [adv-text]
         // [SCENARIO] Create sales order for an item that has advanced texts (textbausteine). Check if texts are copied to sales order.
 
@@ -1754,7 +1722,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
-        // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [adv-text]
         // [SCENARIO] Create sales order for an item that has advanced texts (textbausteine). Delete sales line and check if adv text gets deleted.
 
@@ -1800,7 +1767,6 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
         ItemVariant: Record "Item Variant";
     begin
-        // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [adv-text]
         // [SCENARIO] Create sales order for an item that has advanced texts (textbausteine). Update sales line with new item.
 
@@ -1835,7 +1801,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         ItemVariant: Record "Item Variant";
     begin
-        // beterna SKe 18.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales order for items with weights and check calculated weights on sales line.
 
@@ -1871,7 +1836,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create Fashion sales order and check outstanding amount calculation.
 
@@ -1924,7 +1888,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesInvoiceLine: Record "Sales Invoice Line";
         AddToUnitPrice: Decimal;
     begin
-        // beterna SKe 19.09.2019
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales return order and get unit prices from last posted sales invoice instead of regular price finding
 
@@ -1987,7 +1950,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Discount: Decimal;
     begin
-        // beterna SKe 19.09.2019
         // [FEATURE] [Return]
         // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount is kept.
 
@@ -2041,7 +2003,6 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
-        // beterna SKe 11.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Test if warehouse shipment line with outstanding quantitiy is deleted after posting.
 
@@ -2094,7 +2055,6 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
-        // beterna SKe 11.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Test if warehouse shipment line with outstanding quantitiy is not deleted after posting.
 
@@ -2151,7 +2111,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
     begin
-        // beterna SKe 12.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Check if the FN fields are filled on a posted warehouse shipment line.
 
@@ -2205,7 +2164,6 @@ codeunit 92003 "BET FN Sales Documents"
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
     begin
-        // beterna SKe 12.05.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Check if the FN fields are filled on a posted warehouse shipment header.
 
@@ -2284,7 +2242,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 12.05.2020
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check the FN fields on the warehouse entries.
 
@@ -2340,7 +2297,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 12.05.2020
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment with FN Whse. Entry Posting and check the FN fields on the warehouse entries.
 
@@ -2396,7 +2352,6 @@ codeunit 92003 "BET FN Sales Documents"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
     begin
-        // beterna SKe 11.11.2020
         // [FEATURE] [Sales] [Purchase] [Drop Shipment]
         // [SCENARIO] Create sales order with direct shipment. Post the purchase order and check the fn fields on sales shipment header and line.
 
@@ -2445,7 +2400,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
     begin
-        // beterna SKe 16.11.2020
         // [FEATURE] [Sales]
         // [SCENARIO] Create sales order and do not use calendar. Check if shipment date has been transfered from header to lines.
 
@@ -2577,7 +2531,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        // beterna SKe 23.03.2021
         // [FEATURE] [Sales]
         // [SCENARIO] Check "Realized Gross Sales Price (L." on ILE posted by a sales order. FN Ticket #1544 #13337.
 
@@ -2625,7 +2578,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesShipmentLine: Record "Sales Shipment Line";
         PostedSalesInvoiceCode: Code[20];
     begin
-        // beterna SKe 23.03.2021
         // [FEATURE] [Sales]
         // [SCENARIO] Check "Realized Gross Sales Price (L." on ILE posted by a sales invoice. FN Ticket #1544 #13337.
 
@@ -2672,7 +2624,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         Item: Record Item;
     begin
-        // beterna SKe 07.07.2021
         // [FEATURE] [Return]
         // [SCENARIO] Check GetAverageUnitCostReturnOrders() --> avg unit cost is zero. 
         // [SCENARIO] Return Item with no existing avg unit cost and check that purchase price is used.
@@ -2711,7 +2662,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
     begin
-        // beterna SKe 07.07.2021
         // [FEATURE] [Return]
         // [SCENARIO] Check GetAverageUnitCostReturnOrders() --> avg unit cost is zero. 
         // [SCENARIO] Return Item with no existing avg unit cost and check that purchase price is used.
@@ -3542,7 +3492,6 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
-        // beterna SKe 20.06.2019
         // WA freigeben
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         WarehouseShipmentLine.FindFirst();

@@ -33,7 +33,6 @@ codeunit 92005 "BET FN Purchase Documents"
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
     begin
-        // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung anlegen
 
@@ -59,7 +58,6 @@ codeunit 92005 "BET FN Purchase Documents"
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
     begin
-        // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung anlegen & freigeben
 
@@ -93,7 +91,6 @@ codeunit 92005 "BET FN Purchase Documents"
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
     begin
-        // beterna SKe 05.07.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung anlegen & freigeben & Status zurücksetzen
 
@@ -138,7 +135,6 @@ codeunit 92005 "BET FN Purchase Documents"
         Location: Record Location;
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
-        // beterna SKe 04.09.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Ccreate Purchase order and delete it.
 
@@ -178,7 +174,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLineCount: Integer;
         PostedDocumentNo: Code[20];
     begin
-        // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung liefern
 
@@ -212,7 +207,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchInvHeader: Record "Purch. Inv. Header";
         PostedDocumentNo: Code[20];
     begin
-        // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung liefern & fakturieren
 
@@ -252,7 +246,6 @@ codeunit 92005 "BET FN Purchase Documents"
         NoSeries: Codeunit "No. Series";
         PostedDocumentNo: Code[20];
     begin
-        // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Test if Post a Purchase Order with Warehouse Location and verify Posted Purchase Receipt Entry.
 
@@ -362,7 +355,6 @@ codeunit 92005 "BET FN Purchase Documents"
         NoSeries: Codeunit "No. Series";
         PostedDocumentNo: Code[20];
     begin
-        // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Test if Post a Purchase Order with Warehouse Location and verify Posted Purchase Receipt Entry.
 
@@ -447,7 +439,6 @@ codeunit 92005 "BET FN Purchase Documents"
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 14.06.2019
         // [FEATURE] [Purchase] [FN WHS]
         // [SCENARIO] Wareneingang mit Lagerplätzen und FN nachgelagerter Whse Jnl Buchung
 
@@ -628,7 +619,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PostedDocumentNo: Code[20];
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 14.06.2019
         // [FEATURE] [Purchase] [FN WHS]
         // [SCENARIO] Wareneingang mit Lagerplätzen
 
@@ -792,7 +782,6 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
-        // beterna SKe 05.07.2019
         // [FEATURE] [Purchase] [edi]
         // [SCENARIO] Einkaufsbestellung anlegen & freigeben, OUT ORDER erstellen
 
@@ -840,7 +829,6 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin
-        // beterna SKe 05.07.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung anlegen & freigeben für EDI-Vendor. "Send as EDI" = false auf Purchase Header setzen -> EDI Beleg darf nicht erstellt werden.
 
@@ -894,7 +882,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PostedDocumentNo: Code[20];
         PurchaseLineCount: Integer;
     begin
-        // beterna SKe 12.07.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung liefern und anschließend Einkaufslieferung stornieren
 
@@ -951,7 +938,6 @@ codeunit 92005 "BET FN Purchase Documents"
     [Test]
     procedure UndoPurchaseReceiptAndCheckRecNotInvoiceFlag()
     begin
-        // beterna SKe 15.07.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Einkaufsbestellung liefern und anschließend Einkaufslieferung stornieren. Prüfung auf Kennzeichen "Received Not Invoiced"
         // [SCENARIO] Testfall für Programmierung in COD5813 "Undo Purchase Receipt Line". Allerdings können nur nicht fakturierte Lieferungen
@@ -994,7 +980,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
-        // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [adv-text]
         // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Check if texts are copied to purchase order.
 
@@ -1027,7 +1012,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
-        // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [adv-text]
         // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Delete purchase line and check if adv text gets deleted.
 
@@ -1074,7 +1058,6 @@ codeunit 92005 "BET FN Purchase Documents"
         ItemVariant: Record "Item Variant";
         Item: Record Item;
     begin
-        // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [adv-text]
         // [SCENARIO] Create purchase order for an item that has advanced texts (textbausteine). Update purchase line with new item.
 
@@ -1143,7 +1126,6 @@ codeunit 92005 "BET FN Purchase Documents"
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
     begin
-        // beterna SKe 02.01.2020
         // [FEATURE] [Purchase] [Invoice]
         // [SCENARIO] Create purchase invoice for purchase receipt and check if description line with order no. was created.
 
@@ -1179,7 +1161,6 @@ codeunit 92005 "BET FN Purchase Documents"
         NoOfDocComLines: Decimal;
         NoOfPurchLines: Decimal;
     begin
-        // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines
         // [GIVEN] Setup FN demonstration data
@@ -1238,7 +1219,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
     begin
-        // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Reopen purchase order to delete commission lines.
         // [GIVEN] Setup FN demonstration data
@@ -1297,7 +1277,6 @@ codeunit 92005 "BET FN Purchase Documents"
         NoOfDocComLines: Decimal;
         NoOfPurchLines: Decimal;
     begin
-        // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Trigger RecreateSalesLines() an check newly created commission lines.
 
@@ -1363,7 +1342,6 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
     begin
-        // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Change purchase line data to see if com. lines get updated.
         // [GIVEN] Setup FN demonstration data.
@@ -1409,7 +1387,6 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         NoSeries: Codeunit "No. Series";
     begin
-        // beterna SKe 22.04.2020
         // [FEATURE] [Purchase]
         // [SCENARIO] Test if warehouse receipt line with outstanding quantitiy is deleted after posting.
 
@@ -1470,7 +1447,6 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         NoSeries: Codeunit "No. Series";
     begin
-        // beterna SKe 22.04.2020
         // [FEATURE] [Purchase]
         // [SCENARIO] Test if warehouse receipt line with outstanding quantitiy is not deleted after posting.
 
@@ -1529,7 +1505,6 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseEmployee: Record "Warehouse Employee";
         NoSeries: Codeunit "No. Series";
     begin
-        // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Post warehouse receipt and check LCY Amounts
 
@@ -1579,7 +1554,6 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseEmployee: Record "Warehouse Employee";
         NoSeries: Codeunit "No. Series";
     begin
-        // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
         // [SCENARIO] Post warehouse receipt without direct unit cost and check if LCY Amounts are zero.
 

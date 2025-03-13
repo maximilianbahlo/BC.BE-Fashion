@@ -35,7 +35,6 @@ codeunit 92017 "BET FN Warehouse"
         Bin: Record Bin;
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 30.07.2019
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Zugang und Abgang auf lagerplatzgeführten Lagerort buchen und prüfen, ob der Lagerplatz durch die FN Funktionalität korrekt als "leer" markiert wurde.
 
@@ -87,7 +86,6 @@ codeunit 92017 "BET FN Warehouse"
         Bin: Record Bin;
         WarehouseEntry: Record "Warehouse Entry";
     begin
-        // beterna SKe 21.03.2020
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post pos. adj. on bin and check size run, size and colour on posted warehouse entry.
 
@@ -123,7 +121,6 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseEntry2: Record "Warehouse Entry";
     begin
-        // beterna SKe 12.08.2020
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post positive and negative adjustment for a bin and check if the warehouse entries are closed.
 
@@ -181,7 +178,6 @@ codeunit 92017 "BET FN Warehouse"
         Bin: Record Bin;
         BinContent: Record "Bin Content";
     begin
-        // beterna SKe 30.10.2020
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post pos. adj. on bin and check size run, size and colour on the created bin content.
 
@@ -217,7 +213,6 @@ codeunit 92017 "BET FN Warehouse"
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
     begin
-        // beterna SKe 27.04.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Use codeunit 5079440 "Item Jnl.-Post Line FN" to post a item jnl line with whse posting.
 
@@ -285,7 +280,6 @@ codeunit 92017 "BET FN Warehouse"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
     begin
-        // beterna SKe 26.04.2022
         // [FEATURE] [Sales]
         // [SCENARIO] Forbid cronus whse shipment posting codeunit (5673). #24
 
@@ -319,7 +313,6 @@ codeunit 92017 "BET FN Warehouse"
         PurchaseHeader: Record "Purchase Header";
         WarehouseEmployee: Record "Warehouse Employee";
     begin
-        // beterna SKe 26.04.2022
         // [FEATURE] [Purchase]
         // [SCENARIO] Forbid cronus whse receipt posting codeunit (5670). #24
 
@@ -405,7 +398,6 @@ codeunit 92017 "BET FN Warehouse"
     var
         ItemJournalLine: Record "Item Journal Line";
     begin
-        // beterna SKe 30.07.2019
         // Post Item Jnl Line with FN Posting codeunit.
         LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemNo, LocationCode, Bin, Quantity);
         ItemJournalLine.Validate("Entry Type", EntryType);

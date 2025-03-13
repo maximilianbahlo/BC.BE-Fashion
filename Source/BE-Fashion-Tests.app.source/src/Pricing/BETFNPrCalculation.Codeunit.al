@@ -28,7 +28,6 @@ codeunit 92058 "BET FN Pr Calculation"
         Currency: Record "Currency";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 17.03.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if default currency code of a customer price group is copied to a sales price list header.
 
@@ -55,7 +54,6 @@ codeunit 92058 "BET FN Pr Calculation"
         Currency2: Record "Currency";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 17.03.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if the currency code of the price list header corresponds to the currency code of the customer price group.
 
@@ -407,7 +405,6 @@ codeunit 92058 "BET FN Pr Calculation"
         PurchaseLine: Record "Purchase Line";
         Discount: Decimal;
     begin
-        // beterna SKe 03.03.2022
         // [FEATURE] [Purchase]
         // [SCENARIO] Create purchase order, add total discount, update unit prices and check if discount is kept.
         // related test: CheckWholeDiscountForSalesReturnOrderV16
@@ -896,7 +893,6 @@ codeunit 92058 "BET FN Pr Calculation"
         FirstSalesPrice: Decimal;
         SecondSalesPrice: Decimal;
     begin
-        // beterna SKe 15.07.2021
         // [FEATURE] [Sales]
         // [SCENARIO] Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
 
@@ -958,7 +954,6 @@ codeunit 92058 "BET FN Pr Calculation"
         SalesLine: Record "Sales Line";
         Discount: Decimal;
     begin
-        // beterna SKe 19.07.2021
         // [FEATURE] [Return]
         // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount is kept.
         // related test: CheckTotalDiscountForPurchaseOrderV16

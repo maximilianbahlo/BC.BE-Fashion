@@ -28,7 +28,6 @@ codeunit 92031 "BET FN Email"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        // beterna SKe 14.09.2021
         // [FEATURE] [email]
         // [SCENARIO] Ship & invoice sales order. Add 'Type of Send Invoice' = email to customer. Check that email entry does exist.
 
@@ -63,7 +62,6 @@ codeunit 92031 "BET FN Email"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        // beterna SKe 14.09.2021
         // [FEATURE] [email]
         // [SCENARIO] Ship & invoice sales order. Add 'Type of Send Invoice' = no email to customer. Check that email entry does not exist.
 
@@ -96,7 +94,6 @@ codeunit 92031 "BET FN Email"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedSaleInvoiceNo: Code[20];
     begin
-        // beterna SKe 14.09.2021
         // [FEATURE] [email]
         // [SCENARIO] Ship & invoice sales order. Do not add 'Type of Send Invoice' to customer. Check that email entry does not exist.
 
@@ -129,7 +126,6 @@ codeunit 92031 "BET FN Email"
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         PostedSalesCrMemoNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Credit Memo]
         // [SCENARIO] Ship & invoice sales return order. Add 'Type of Send Cr. Memo' = email to customer. Check that email entry does exist.
 
@@ -164,7 +160,6 @@ codeunit 92031 "BET FN Email"
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         PostedSalesCrMemoNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Credit Memo]
         // [SCENARIO] Ship & invoice sales return order. Do not add 'Type of Send Cr. Memo' = no email to customer. Check that email entry does not exist.
 
@@ -197,7 +192,6 @@ codeunit 92031 "BET FN Email"
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         PostedSalesCrMemoNo: Code[20];
     begin
-        // beterna SKe 29.05.2019
         // [FEATURE] [Credit Memo]
         // [SCENARIO] Ship & invoice sales return order. Do not add 'Type of Send Cr. Memo' to customer. Check that email entry does not exist.
 

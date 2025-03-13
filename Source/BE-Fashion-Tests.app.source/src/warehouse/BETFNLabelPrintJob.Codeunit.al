@@ -18,7 +18,6 @@ codeunit 92023 "BET FN Label Print Job"
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
-        // beterna THK 23.04.2020
         // [FEATURE] [label-print-job]
         // [SCENARIO] Create Label Print Job with fashion items
 
@@ -55,7 +54,6 @@ codeunit 92023 "BET FN Label Print Job"
         BETFNLabelPrintJobTrkgLn: Record "BET FN Label Print Job Trkg Ln";
         DelIncompleteErr: Label 'Deletion incomplete';
     begin
-        // beterna THK 23.04.2020
         // [FEATURE] [label-print-job]
         // [SCENARIO] Create and Delete Label Print Job
 
@@ -90,7 +88,6 @@ codeunit 92023 "BET FN Label Print Job"
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
-        // beterna THK 24.04.2020
         // [FEATURE] [label-print-job]
         // [SCENARIO] Create and Release Label Print Job
 
@@ -119,7 +116,6 @@ codeunit 92023 "BET FN Label Print Job"
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
-        // beterna THK 24.04.2020
         // [FEATURE] [label-print-job]
         // [SCENARIO] Create,Release and Reopen Label Print Job
 
@@ -152,7 +148,6 @@ codeunit 92023 "BET FN Label Print Job"
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
-        // beterna THK 24.04.2020
         // [FEATURE] [label-print-job]
         // [SCENARIO] Create,Release and Print Label Print Job
 

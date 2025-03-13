@@ -31,7 +31,6 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         PriceListLine: Record "Price List Line";
     begin
-        // beterna SKe 23.05.2019
         // [FEATURE] [Item]
         // [SCENARIO] Create full FN item with item variant.
 
@@ -113,7 +112,6 @@ codeunit 92002 "BET FN Core Data Creation"
         LibraryMarketing: Codeunit "Library - Marketing";
         LibraryTemplates: Codeunit "Library - Templates";
     begin
-        // beterna SKe 12.10.2020
         // [FEATURE] [Contact] [Customer]
         // [SCENARIO] Create contact and customer and check FN fields
 
@@ -146,7 +144,6 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         PriceListLine: Record "Price List Line";
     begin
-        // beterna CLI 25.02.2020
         // [FEATURE] [Item]
         // [SCENARIO] Create full FN item with different variants including sequence
 
@@ -234,7 +231,6 @@ codeunit 92002 "BET FN Core Data Creation"
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
     begin
-        // beterna SKe 07.05.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300.
 
@@ -350,7 +346,6 @@ codeunit 92002 "BET FN Core Data Creation"
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use new price list for the created sales price. 
 
@@ -455,7 +450,6 @@ codeunit 92002 "BET FN Core Data Creation"
         ItemDescription: Text[100];
         NullGuid: Guid;
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use existing price list for the created sales price. 
 
@@ -579,7 +573,6 @@ codeunit 92002 "BET FN Core Data Creation"
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use default price list for the created sales price. 
 
@@ -681,7 +674,6 @@ codeunit 92002 "BET FN Core Data Creation"
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use predefined item no. 
 
@@ -796,7 +788,6 @@ codeunit 92002 "BET FN Core Data Creation"
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use default price list for the created sales price. 
 
@@ -891,7 +882,6 @@ codeunit 92002 "BET FN Core Data Creation"
         UnitCostLCY: Decimal;
         ItemDescription: Text[100];
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use default price list for the created sales price. 
 
@@ -995,7 +985,6 @@ codeunit 92002 "BET FN Core Data Creation"
         ItemDescription: Text[100];
         NullGuid: Guid;
     begin
-        // beterna SKe 18.06.2021
         // [FEATURE] [core-data-creation]
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use existing price list for the created purch price. 
 
@@ -1133,7 +1122,6 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
-        // beterna SKe 23.05.2019
         // Lazy Setup.
         LibraryVariableStorage.Clear();
         if isInitialized_G then

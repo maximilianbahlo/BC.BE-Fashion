@@ -191,7 +191,6 @@ codeunit 92000 "BET FN Library - Sales"
     var
         GetSourceDocOutbound: Codeunit "Get Source Doc. Outbound";
     begin
-        // beterna SKe 13.06.2019
         LibraryVariableStorage.Enqueue(Database::"Sales Line");
         LibraryVariableStorage.Enqueue(SalesHeader."Document Type");
         LibraryVariableStorage.Enqueue(SalesHeader."No.");

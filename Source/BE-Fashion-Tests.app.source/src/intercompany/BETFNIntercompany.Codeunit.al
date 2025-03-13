@@ -30,7 +30,6 @@ codeunit 92009 "BET FN Intercompany"
         Location: Record Location;
         ICInboxTransaction: Record "IC Inbox Transaction";
     begin
-        // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Creation and release of a Sales Order. Check if IC Inbox is created in IC Target Company.
 
@@ -77,7 +76,6 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine: Record "Sales Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Creation and release of a Sales Order. Process IC Inbox in target company. Check if Purchase Order has been created.
 
@@ -150,7 +148,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         LastLineNo: Integer;
     begin
-        // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Creation and release of a Sales Order. Process IC Inbox in target company. Check if Purchase Order has been created.
         // [SCENARIO] Modify Sales Order -> Check if Purchase Order has been modified.
@@ -246,7 +243,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     // Text001Msg: Label 'Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.';
     begin
-        // beterna SKe 26.06.2019
         // [FEATURE] [Sales] [intercompany] [Invoice]
         // [SCENARIO] Post Sales Order (Ship/Invoice). Check if Purchase Receipt and Purchase Invoice have been posted.
 
@@ -304,7 +300,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         NoSeries: Codeunit "No. Series";
     begin
-        // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Create Sales Order with Warehouse Shipment. Post Warehouse Shipment. Check, if Warehouse Receipt is created.
 
@@ -397,7 +392,6 @@ codeunit 92009 "BET FN Intercompany"
         NoOfICInboxTransactions: Integer;
         NoOfICOutboxTransactions: Integer;
     begin
-        // beterna SKe 24.06.2019
         // [FEATURE] [Sales] [intercompany] [Invoice]
         // [SCENARIO] Create Sales Order with Warehouse Shipment. Post Warehouse Shipment. Create Sales Invoice and post it. Check, if Posted Purchase Invoice is correct.
 
@@ -499,7 +493,6 @@ codeunit 92009 "BET FN Intercompany"
         SalesHeader: Record "Sales Header";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, anschließend löschen. Prüfen, ob EK-Bestellung gelöscht wurde
 
@@ -579,7 +572,6 @@ codeunit 92009 "BET FN Intercompany"
         PurchaseHeader: Record "Purchase Header";
         ICInboxTransaction: Record "IC Inbox Transaction";
     begin
-        // beterna SKe 28.06.2019
         // [FEATURE] [Purchase] [intercompany]
         // [SCENARIO] Einkaufsbestellung anlegen und freigeben
 
@@ -627,7 +619,6 @@ codeunit 92009 "BET FN Intercompany"
         SalesHeader: Record "Sales Header";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsbestellung, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Auftrag erstellt wurde.
 
@@ -706,7 +697,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         LastLineNo: Integer;
     begin
-        // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsbestellung, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Auftrag erstellt wurde.
         // [SCENARIO] Ändern der Einkaufsbestellung -> Prüfen, ob VK-Auftrage aktualisiert wurde
@@ -810,7 +800,6 @@ codeunit 92009 "BET FN Intercompany"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] EK-Bestellung mit WE anlegen und WE buchen. Prüfen, ob Warenausgang erstellt wird
 
@@ -900,7 +889,6 @@ codeunit 92009 "BET FN Intercompany"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 01.07.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] EK-Bestellung mit WE anlegen und WE buchen. Prüfen, ob Warenausgang erstellt wird
 
@@ -1010,7 +998,6 @@ codeunit 92009 "BET FN Intercompany"
         SalesHeader: Record "Sales Header";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsbestellung, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Auftrag erstellt wurde.
         // [SCENARIO] Löschen der EK-Bestellung. Prüfen, ob Verkaufsauftrag auch gelöscht wurde.
@@ -1094,7 +1081,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         PostedDocumentNo: Code[20];
     begin
-        // beterna SKe 31.08.2020
         // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsreklamation, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Reklamation erstellt wurde.
 
@@ -1164,7 +1150,6 @@ codeunit 92009 "BET FN Intercompany"
     [ReportHandler]
     procedure HandleReportSalesInvoice(var BETFNSalesInvoiceFashion: Report "BET FN Sales Invoice Fashion")
     begin
-        // beterna SKe 24.06.2019
         // FN Verkaufsrechnung
     end;
 
@@ -1179,7 +1164,6 @@ codeunit 92009 "BET FN Intercompany"
         CustomerNo: Code[20];
         VendorNo: Code[20];
     begin
-        // beterna SKe 17.06.2019
         // 2 IC Partner erstellen & konfigurieren
         OwnICPartner := BETFNLibraryIntercompany.CreateICPartner();
         ExtICPartner := BETFNLibraryIntercompany.CreateICPartner();
@@ -1203,7 +1187,6 @@ codeunit 92009 "BET FN Intercompany"
 
     local procedure FindICInboxTransaction(var ICInboxTransaction: Record "IC Inbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
     begin
-        // beterna SKe 18.06.2019
         // Intercompany Inbox
         // DocumentType:  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
         ICInboxTransaction.Reset();
@@ -1220,7 +1203,6 @@ codeunit 92009 "BET FN Intercompany"
 
     local procedure FindHandledInboxTransaction(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
     begin
-        // beterna SKe 18.06.2019
         // Intercompany Inbox
         // DocumentType:  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
         HandledICInboxTrans.SetRange("IC Partner Code", ICPartnerCode);
@@ -1237,7 +1219,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
-        // beterna SKe 20.06.2019
         // Warenausgang buchen
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         if LineNo > 0 then
@@ -1266,7 +1247,6 @@ codeunit 92009 "BET FN Intercompany"
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
     begin
-        // beterna SKe 24.06.2019
         // Verkaufslieferungsnr. für VK-Auftrag
         SalesShipmentHeader.Reset();
         SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
@@ -1280,7 +1260,6 @@ codeunit 92009 "BET FN Intercompany"
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
     begin
-        // beterna SKe 24.06.2019
         // Verkaufsrechnungsnr. für VK-Auftrag
         SalesInvoiceLine.Reset();
         SalesInvoiceLine.SetRange("Order No.", SalesHeader."No.");
@@ -1294,7 +1273,6 @@ codeunit 92009 "BET FN Intercompany"
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
     begin
-        // beterna SKe 27.06.2019
         ICInboxTransaction.Reset();
         exit(ICInboxTransaction.Count());
     end;
@@ -1303,7 +1281,6 @@ codeunit 92009 "BET FN Intercompany"
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
     begin
-        // beterna SKe 27.06.2019
         ICOutboxTransaction.Reset();
         exit(ICOutboxTransaction.Count());
     end;
@@ -1330,7 +1307,6 @@ codeunit 92009 "BET FN Intercompany"
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
-        // beterna SKe 17.06.2019
         //ClearGlobalVariables;
         if IsInitialized then
             exit;

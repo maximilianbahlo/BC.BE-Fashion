@@ -30,7 +30,6 @@ codeunit 92030 "BET FN Item Journal Line"
         BETFNKeyDataCalculateMgt: Codeunit "BET FN Key Data Calculate Mgt";
         UnitCost: Decimal;
     begin
-        // beterna SKe 07.07.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check GetAverageUnitCostForItemJnlLine() --> avg unit cost is zero. 
         // [SCENARIO] Return item with no existing avg unit cost and check that purchase price is used.
@@ -73,7 +72,6 @@ codeunit 92030 "BET FN Item Journal Line"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
     begin
-        // beterna SKe 12.07.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check GetUnitAmount_FN(). Create item jnl line with positive adjustment and check if purchase price is used as average unit cost.
 
@@ -114,7 +112,6 @@ codeunit 92030 "BET FN Item Journal Line"
         PriceListLine: Record "Price List Line";
         Location: Record Location;
     begin
-        // beterna SKe 21.07.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if Gross Sales Price LCY fields on item journal line are filled when unit price includes VAT.
 

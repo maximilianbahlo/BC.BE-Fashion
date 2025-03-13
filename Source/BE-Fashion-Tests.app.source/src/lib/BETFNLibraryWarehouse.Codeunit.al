@@ -231,7 +231,6 @@ codeunit 92057 "BET FN Library - Warehouse"
         WarehouseJournalTemplate: Record "Warehouse Journal Template";
         WarehouseJournalBatch: Record "Warehouse Journal Batch";
     begin
-        // beterna SKe 29.05.2019
         // Vorgabelänge für Lagerplatzcode deaktivieren
         BETFNBEWarehouseSetup.Get();
         LibraryWarehouse.CreateWhseJournalTemplate(WarehouseJournalTemplate, WarehouseJournalTemplate.Type::Item);

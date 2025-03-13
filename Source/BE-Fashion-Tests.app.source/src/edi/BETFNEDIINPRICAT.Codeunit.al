@@ -60,7 +60,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         SalesPrice: Text[17];
         VendorItemDescription: Text[70];
     begin
-        // beterna SKe 24.06.2021
         // [FEATURE] [edi]
         // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
 
@@ -325,7 +324,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         SalesPrice: Text[17];
         VendorItemDescription: Text[70];
     begin
-        // beterna SKe 24.06.2021
         // [FEATURE] [edi]
         // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
 
@@ -593,7 +591,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         SalesPrice: Text[17];
         VendorItemDescription: Text[70];
     begin
-        // beterna SKe 24.06.2021
         // [FEATURE] [edi]
         // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
 
@@ -870,7 +867,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         SalesPrice: Text[17];
         VendorItemDescription: Text[70];
     begin
-        // beterna SKe 24.06.2021
         // [FEATURE] [edi]
         // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
         Initialize();
@@ -1151,7 +1147,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         VendorItemDescription: Text[70];
         NullGuid: Guid;
     begin
-        // beterna SKe 24.06.2021
         // [FEATURE] [edi]
         // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
 
@@ -1477,7 +1472,6 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         VendorItemDescription: Text[70];
         NullGuid: Guid;
     begin
-        // beterna SKe 24.06.2021
         // [FEATURE] [edi]
         // [SCENARIO] Process IN PRICAT that creates a new item. Use default sales and purchase price lists.
 

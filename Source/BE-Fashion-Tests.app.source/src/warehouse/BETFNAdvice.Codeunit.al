@@ -33,7 +33,6 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
     begin
-        // beterna JZw 02.07.2019
         // [FEATURE] [Purchase] [ADVICE]
         // [SCENARIO] Einkaufsbestellung für Avis-Lagerort anlegen, WE erstellen und prüfen ob Avis angelegt wurde.
 
@@ -101,7 +100,6 @@ codeunit 92014 "BET FN Advice"
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
-        // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
         // [SCENARIO] Einkaufsbestellung für Avis-Lagerort anlegen, WE erstellen, erstelltes Avis buchen.
 
@@ -242,7 +240,6 @@ codeunit 92014 "BET FN Advice"
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
-        // beterna SKe 27.05.2020
         // [FEATURE] [Purchase] [ADVICE]
         // [SCENARIO] Avis buchen, Avis-Ziellagerort nutzt Lagerpl´Š¢tze.
 
@@ -406,7 +403,6 @@ codeunit 92014 "BET FN Advice"
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
-        // beterna SKe 27.05.2020
         // [FEATURE] [Purchase] [ADVICE]
         // [SCENARIO] Avis mit nachgelagerter Lagerplatzpostenbuchung buchen.
 
@@ -561,7 +557,6 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         BETFNAdvicePage: TestPage "BET FN Advice";
     begin
-        // beterna SKe 10.08.2020
         // [FEATURE] [Purchase] [Advice]
         // [SCENARIO] Create a warehouse receipt from the advice card.
 
@@ -665,7 +660,6 @@ codeunit 92014 "BET FN Advice"
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
-        // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
         // [SCENARIO] Einkaufsbestellung mit abweichender Unit of Measure anlegen, WE erstellen, erstelltes Avis buchen.
         // [SCENARIO] Testet Bugfix #15221.
@@ -815,7 +809,6 @@ codeunit 92014 "BET FN Advice"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        // beterna SKe 06.06.2019
         // Nachgelagerte FN Whse Buchung aktivieren
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := true;

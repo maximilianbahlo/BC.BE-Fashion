@@ -31,7 +31,6 @@ codeunit 92022 "BET FN Price Management"
         ItemVariant: Record "Item Variant";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 06.04.2022
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post price management
 
@@ -92,7 +91,6 @@ codeunit 92022 "BET FN Price Management"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
     begin
-        // beterna SKe 13.03.2020
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Update reduction date on price management and check updated lines
 
@@ -155,7 +153,6 @@ codeunit 92022 "BET FN Price Management"
         ItemLedgerEntry: Record "Item Ledger Entry";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 06.04.2022
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post price management and check price management entries
 
@@ -229,7 +226,6 @@ codeunit 92022 "BET FN Price Management"
         ItemVariant: Record "Item Variant";
         PriceListLine: Record "Price List Line";
     begin
-        // beterna SKe 28.06.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item
 
@@ -271,7 +267,6 @@ codeunit 92022 "BET FN Price Management"
         ItemVariant2: Record "Item Variant";
         PriceListLine: Record "Price List Line";
     begin
-        // beterna SKe 30.06.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants
 
@@ -315,7 +310,6 @@ codeunit 92022 "BET FN Price Management"
         ItemVariant2: Record "Item Variant";
         PriceListLine: Record "Price List Line";
     begin
-        // beterna SKe 01.07.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants and check detail lines
         Initialize();
@@ -354,9 +348,9 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.TestField(Season, Item."BET FN Season");
             BETFNPriceMgtDetailLine.TestField("Size Code", ItemVariant."BET FN Size");
             BETFNPriceMgtDetailLine.TestField("Size Run", ItemVariant."BET FN Size Run");
-            #pragma warning disable AL0432
+#pragma warning disable AL0432
             BETFNPriceMgtDetailLine.TestField("Vendor Item No.", Item."Vendor Item No.");
-            #pragma warning restore AL0432
+#pragma warning restore AL0432
             BETFNPriceMgtDetailLine.TestField("Vendor Item No. 50", Item."Vendor Item No.");
             BETFNPriceMgtDetailLine.TestField("Vendor No.", Item."Vendor No.");
         until ItemVariant.Next() = 0;
@@ -377,7 +371,6 @@ codeunit 92022 "BET FN Price Management"
         PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 01.07.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants that have different sales prices
 
@@ -438,7 +431,6 @@ codeunit 92022 "BET FN Price Management"
         PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 01.07.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management. Reduce sales price by 10% and check detail lines. Do not use rounded prices table.
 
@@ -492,7 +484,6 @@ codeunit 92022 "BET FN Price Management"
         BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
         ReducedSalesPrice: Decimal;
     begin
-        // beterna SKe 01.07.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management. Reduce sales price by 10% and check detail lines. Use rounded prices table.
 
@@ -547,7 +538,6 @@ codeunit 92022 "BET FN Price Management"
         PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
     begin
-        // beterna SKe 01.07.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item and release. Check created price items.
 
@@ -627,7 +617,6 @@ codeunit 92022 "BET FN Price Management"
         OldValuationPrice: Decimal;
         NewValuationPrice: Decimal;
     begin
-        // beterna SKe 01.07.2021
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post price management and check stock value entries
 

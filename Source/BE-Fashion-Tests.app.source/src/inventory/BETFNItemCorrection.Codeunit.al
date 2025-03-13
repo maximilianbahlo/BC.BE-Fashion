@@ -28,7 +28,6 @@ codeunit 92029 "BET FN Item Correction"
         PurchaseLine: Record "Purchase Line";
         Item: Record Item;
     begin
-        // beterna SKe 22.12.2021
         // [FEATURE] [Purchase] [item-correction]
         // [SCENARIO] Create purchase order. Change item variant description. Process correction entry and check if purchase order has been updated.
 

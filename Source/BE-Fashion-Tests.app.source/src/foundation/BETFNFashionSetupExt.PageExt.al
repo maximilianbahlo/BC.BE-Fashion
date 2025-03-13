@@ -1,6 +1,6 @@
 pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
 {
-
+    // TODO will be obsoleted!
     actions
     {
         addlast(processing)
@@ -14,7 +14,6 @@ pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
 
                 trigger OnAction()
                 begin
-                    // beterna SKe 29.05.2019
                     // Grundlegende Fashion Einrichtung aktivieren
                     EnableFNChecks();
                 end;
@@ -28,7 +27,6 @@ pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
 
                 trigger OnAction()
                 begin
-                    // beterna SKe 29.05.2019
                     // Grundlegende Fashion Einrichtung deaktivieren
                     DisableNChecks();
                 end;
@@ -38,7 +36,6 @@ pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
 
     local procedure EnableFNChecks()
     begin
-        // beterna SKe 29.05.2019
         // Grundlegende Fashion Einrichtung aktivieren
         // FashionSetupMgt.EnableFNChecksForTestingWithConfirm;
         //
@@ -46,7 +43,6 @@ pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
 
     local procedure DisableNChecks()
     begin
-        // beterna SKe 29.05.2019
         // Grundlegende Fashion Einrichtung deaktivieren
         // FashionSetupMgt.DisableFNChecksForTestingWithConfirm;
     end;
