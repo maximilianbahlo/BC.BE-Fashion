@@ -291,8 +291,11 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                     PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
                                     PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
 
-                                    PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity));
                                     PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
+                                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                                        PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity))
+                                    else
+                                        PurchaseLine_LT.Validate("BET FN Qty. to Cancel", Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity));
 
                                     PurchaseLineBuffer_LT := PurchaseLine_LT;
                                     PurchaseLine_LT.Validate(Quantity, Rec.Quantity);

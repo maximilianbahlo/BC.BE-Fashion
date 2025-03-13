@@ -4,10 +4,6 @@
 /// </summary>
 tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archive"
 {
-
-    // [intercompany], KBS, [consignment], [commission]
-    // 
-
     fields
     {
         field(5079201; "BET FN Last Archived Version"; Boolean)
@@ -602,6 +598,23 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             DataClassification = CustomerContent;
         }
         #endregion FN KBS
+        field(5407835; "BET FN Quantity Canceled"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Quantity Canceled';
+            Editable = false;
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies how many units of the item on the line have been canceled.';
+        }
+        field(5407836; "BET FN Canceled Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = Rec."Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Canceled Amount';
+            Editable = false;
+            ToolTip = 'Specifies the value of the Canceled Amount field.';
+        }
     }
 
     keys

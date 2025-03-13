@@ -299,10 +299,16 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetCronusEDIFieldLengthTag());
         end;
 
-        // Create EDI field length feature
+        // Create Ingredient Content Fibre feature
         if not UpgradeTagMgt.HasUpgradeTag(GetIngredientContentTag()) then begin
             CreateIngredientContentFibreFeatureKey();
             UpgradeTagMgt.SetUpgradeTag(GetIngredientContentTag());
+        end;
+
+        // Create Cancel Entry feature
+        if not UpgradeTagMgt.HasUpgradeTag(GetCancelEntryTag()) then begin
+            CreateCancelEntryFeatureKey();
+            UpgradeTagMgt.SetUpgradeTag(GetCancelEntryTag());
         end;
 
         //Change Code length of fields "Colour Code" and "Variant Code" in Standard Unit Cost
@@ -1497,6 +1503,24 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNFeatureKeyMgt.CreateIngredientContentFibreFeatureKey();
     end;
     #endregion IngredientContentFibre
+
+    #region CancelEntry
+    local procedure GetCancelEntryTag(): Code[50]
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        // #21730
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit(BETFNFeatureKeyMgt.GetCancelEntryFeatureKey());
+    end;
+
+    local procedure CreateCancelEntryFeatureKey()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateCancelEntryFeatureKey();
+    end;
+    #endregion CancelEntry
 
     local procedure CreatePurchasingBlockedFeatureKey()
     var
@@ -2926,6 +2950,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
         PerCompanyUpgradeTags.Add(GetCronusEDIFieldLengthTag());
         PerCompanyUpgradeTags.Add(GetIngredientContentTag());
+        PerCompanyUpgradeTags.Add(GetCancelEntryTag());
         PerCompanyUpgradeTags.Add(GetAdjustCodeLengthStandardUnitCostTag());
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
         PerCompanyUpgradeTags.Add(GetShippingStationTag());

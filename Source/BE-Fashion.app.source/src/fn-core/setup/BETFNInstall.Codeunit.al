@@ -19,6 +19,6 @@ codeunit 5079258 "BET FN Install"
     procedure SetupReports()
     var
     begin
-        // moved to BETFN OnInstall CU 
+        // moved to BET FN OnInstall CU
     end;
 }

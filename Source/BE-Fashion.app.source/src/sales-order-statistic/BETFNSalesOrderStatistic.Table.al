@@ -425,6 +425,7 @@ table 5079411 "BET FN Sales Order Statistic"
     procedure CreateLinesWithQuery(var SalesOrderStatisticFilter_PT: Record "BET FN Sales Order Statistic"; var SalesOrderStatisticTemp_PT: Record "BET FN Sales Order Statistic")
     var
         SalesHeader_LT: Record "Sales Header";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         SalesOrderStatistic_LQ: Query "BET FN Sales Order Statistic";
         DecimalBuffer_L: Decimal;
         Nextcounter_L: Integer;
@@ -490,7 +491,10 @@ table 5079411 "BET FN Sales Order Statistic"
             // Mengenwerte.....
             SalesOrderStatisticTemp_PT.Quantity := SalesOrderStatistic_LQ.Sum_Quantity;
             SalesOrderStatisticTemp_PT."Quantity Outst. Order" := SalesOrderStatistic_LQ.Sum_Outstanding_Quantity;
-            SalesOrderStatisticTemp_PT."Quantity Canceled" := SalesOrderStatistic_LQ.Sum_Canceled_Quantity;
+            if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                SalesOrderStatisticTemp_PT."Quantity Canceled" := SalesOrderStatistic_LQ.Sum_Canceled_Quantity
+            else
+                SalesOrderStatisticTemp_PT."Quantity Canceled" := SalesOrderStatistic_LQ.Sum_Quantity_Canceled;
             SalesOrderStatisticTemp_PT."Quantity Shipped" := SalesOrderStatistic_LQ.Sum_Quantity_Shipped;
             SalesOrderStatisticTemp_PT."Quantity Invoiced" := SalesOrderStatistic_LQ.Sum_Quantity_Invoiced;
             SalesOrderStatisticTemp_PT."Quantity in Whs. Shipment" := CalcQtyInWhseShipment(Database::"Sales Line",
@@ -505,7 +509,10 @@ table 5079411 "BET FN Sales Order Statistic"
             SalesOrderStatisticTemp_PT."Amount (LCY)" := SalesOrderStatistic_LQ.Sum_Amount_LCY;
             SalesOrderStatisticTemp_PT."Amount (LCY) Outst. Order" := SalesOrderStatistic_LQ.Sum_Outstanding_Quantity * DecimalBuffer_L;
 
-            SalesOrderStatisticTemp_PT."Amount (LCY) Canceled" := SalesOrderStatistic_LQ.Sum_Canceled_Quantity * DecimalBuffer_L;
+            if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                SalesOrderStatisticTemp_PT."Amount (LCY) Canceled" := SalesOrderStatistic_LQ.Sum_Canceled_Quantity * DecimalBuffer_L
+            else
+                SalesOrderStatisticTemp_PT."Amount (LCY) Canceled" := SalesOrderStatistic_LQ.Sum_Quantity_Canceled * DecimalBuffer_L;
             SalesOrderStatisticTemp_PT."Amount (LCY) Shipped" := SalesOrderStatistic_LQ.Sum_Quantity_Shipped * DecimalBuffer_L;
             SalesOrderStatisticTemp_PT."Amount (LCY) Invoiced" := SalesOrderStatistic_LQ.Sum_Quantity_Invoiced * DecimalBuffer_L;
 

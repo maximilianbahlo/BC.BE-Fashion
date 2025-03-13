@@ -16,132 +16,132 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <summary>
     /// FillFNFieldsOnAfterInitSalesLine.
     /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
-    procedure FillFNFieldsOnAfterInitSalesLine(var SalesLine_PT: Record "Sales Line")
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    procedure FillFNFieldsOnAfterInitSalesLine(var SalesLine: Record "Sales Line")
     begin
-        SalesLine_PT."Prepmt. Amt. Incl. VAT" := 0;
+        SalesLine."Prepmt. Amt. Incl. VAT" := 0;
     end;
 
     /// <summary>
     /// ValidateAgentNoOnSalesLine.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    procedure ValidateAgentNoOnSalesLine(var ToSalesLine_PT: Record "Sales Line")
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    procedure ValidateAgentNoOnSalesLine(var ToSalesLine: Record "Sales Line")
     begin
         // [commission]
-        ToSalesLine_PT.Validate("BET FN Agent No");
+        ToSalesLine.Validate("BET FN Agent No");
     end;
 
     /// <summary>
     /// ValidateAgentNoOnPurchLine.
     /// </summary>
-    /// <param name="ToPurchLine_PT">VAR Record "Purchase Line".</param>
-    procedure ValidateAgentNoOnPurchLine(var ToPurchLine_PT: Record "Purchase Line")
+    /// <param name="ToPurchaseLine">VAR Record "Purchase Line".</param>
+    procedure ValidateAgentNoOnPurchLine(var ToPurchaseLine: Record "Purchase Line")
     begin
         // [commission]
-        ToPurchLine_PT.Validate("BET FN Agent No");
+        ToPurchaseLine.Validate("BET FN Agent No");
     end;
 
     /// <summary>
     /// CopySalesPstdDocCommToDocCommForBuffer.
     /// </summary>
-    /// <param name="FromSalesShptLine_PT">VAR Record "Sales Shipment Line".</param>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="RecalculateLines_P">Boolean.</param>
-    procedure CopySalesPstdDocCommToDocCommForBuffer(var FromSalesShptLine_PT: Record "Sales Shipment Line"; var ToSalesLine_PT: Record "Sales Line"; RecalculateLines_P: Boolean)
+    /// <param name="FromSalesShipmentLine">VAR Record "Sales Shipment Line".</param>
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    procedure CopySalesPstdDocCommToDocCommForBuffer(var FromSalesShipmentLine: Record "Sales Shipment Line"; var ToSalesLine: Record "Sales Line"; RecalculateLines: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
-        if not RecalculateLines_P then
-            CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
+        if not RecalculateLines then
+            BETFNCommissionMgt.CopySalesPstdDocCommToDocComm(FromSalesShipmentLine."Document No.", FromSalesShipmentLine."Line No.", ToSalesLine);
     end;
 
     /// <summary>
     /// CopySalesPstdDocCommToDocCommForSalesLineBuffer.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="FromSalesInvLine_PT">Record "Sales Invoice Line".</param>
-    /// <param name="RecalculateLines_P">Boolean.</param>
-    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
-    procedure CopySalesPstdDocCommToDocCommForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesInvoiceLine">Record "Sales Invoice Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="ToSalesHeader">Record "Sales Header".</param>
+    /// <param name="FromSalesLine">Record "Sales Line".</param>
+    procedure CopySalesPstdDocCommToDocCommForSalesLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesInvoiceLine: Record "Sales Invoice Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLine: Record "Sales Line")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission] 
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
-            if not RecalculateLines_P then begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", ToSalesLine_PT);
+        if (FromSalesLine.Type = FromSalesLine.Type::Item) and (FromSalesLine.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader) then
+            if not RecalculateLines then begin
+                Clear(BETFNCommissionMgt);
+                BETFNCommissionMgt.CopySalesPstdDocCommToDocComm(FromSalesInvoiceLine."Document No.", FromSalesInvoiceLine."Line No.", ToSalesLine);
             end;
     end;
 
     /// <summary>
     /// CopySalesCommentLineForSalesLineBuffer.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="FromSalesInvLine_PT">Record "Sales Invoice Line".</param>
-    /// <param name="RecalculateLines_P">Boolean.</param>
-    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
-    procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesInvoiceLine">Record "Sales Invoice Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="ToSalesHeader">Record "Sales Header".</param>
+    /// <param name="FromSalesLine">Record "Sales Line".</param>
+    procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesInvoiceLine: Record "Sales Invoice Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLine: Record "Sales Line")
     begin
         // [commission] 
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
-            CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+        if (FromSalesLine.Type = FromSalesLine.Type::Item) and (FromSalesLine.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader) then
+            CopySalesLineComment_FN(FromSalesInvoiceLine."Document No.", FromSalesInvoiceLine."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
     end;
 
     /// <summary>
     /// CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="FromSalesCrMemoLine_PT">Record "Sales Cr.Memo Line".</param>
-    /// <param name="RecalculateLines_P">Boolean.</param>
-    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
-    procedure CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesCrMemoLine">Record "Sales Cr.Memo Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="ToSalesHeader">Record "Sales Header".</param>
+    /// <param name="FromSalesLine">Record "Sales Line".</param>
+    procedure CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesCrMemoLine: Record "Sales Cr.Memo Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLine: Record "Sales Line")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
-            if not RecalculateLines_P then begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", ToSalesLine_PT);
+        if (FromSalesLine.Type = FromSalesLine.Type::Item) and (FromSalesLine.Quantity <> 0) then
+            if not RecalculateLines then begin
+                Clear(BETFNCommissionMgt);
+                BETFNCommissionMgt.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine."Document No.", FromSalesCrMemoLine."Line No.", ToSalesLine);
             end;
     end;
 
     /// <summary>
     /// CopySalesLineCommentForSalesCrMemoLineBuffer.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="FromSalesCrMemoLine_PT">Record "Sales Cr.Memo Line".</param>
-    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
-    procedure CopySalesLineCommentForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesCrMemoLine">Record "Sales Cr.Memo Line".</param>
+    /// <param name="ToSalesHeader">Record "Sales Header".</param>
+    /// <param name="FromSalesLine">Record "Sales Line".</param>
+    procedure CopySalesLineCommentForSalesCrMemoLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesCrMemoLine: Record "Sales Cr.Memo Line"; ToSalesHeader: Record "Sales Header"; FromSalesLine: Record "Sales Line")
     begin
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
-            CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+        if (FromSalesLine.Type = FromSalesLine.Type::Item) and (FromSalesLine.Quantity <> 0) then
+            CopySalesLineComment_FN(FromSalesCrMemoLine."Document No.", FromSalesCrMemoLine."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
     end;
 
     /// <summary>
     /// CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="FromReturnRcptLine_PT">Record "Return Receipt Line".</param>
-    /// <param name="RecalculateLines_P">Boolean.</param>
-    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="CopyItemTrkg_P">Boolean.</param>
-    procedure CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="FromReturnRceiptLine">Record "Return Receipt Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="ToSalesHeader">Record "Sales Header".</param>
+    /// <param name="CopyItemTrkg">Boolean.</param>
+    procedure CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer(var ToSalesLine: Record "Sales Line"; FromReturnRceiptLine: Record "Return Receipt Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; CopyItemTrkg: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
-        if CopyItemTrkg_P then
-            if not RecalculateLines_P then begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", ToSalesLine_PT);
+        if CopyItemTrkg then
+            if not RecalculateLines then begin
+                Clear(BETFNCommissionMgt);
+                BETFNCommissionMgt.CopySalesPstdDocCommToDocComm(FromReturnRceiptLine."Document No.", FromReturnRceiptLine."Line No.", ToSalesLine);
             end;
     end;
 
@@ -149,31 +149,31 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <summary>
     /// CopySalesLineCommentForReturnRcptLineBuffer.
     /// </summary>
-    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
-    /// <param name="FromReturnRcptLine_PT">Record "Return Receipt Line".</param>
-    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="CopyItemTrkg_P">Boolean.</param>
-    procedure CopySalesLineCommentForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
+    /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="FromReturnRceiptLine">Record "Return Receipt Line".</param>
+    /// <param name="ToSalesHeader">Record "Sales Header".</param>
+    /// <param name="CopyItemTrkg">Boolean.</param>
+    procedure CopySalesLineCommentForReturnRcptLineBuffer(var ToSalesLine: Record "Sales Line"; FromReturnRceiptLine: Record "Return Receipt Line"; ToSalesHeader: Record "Sales Header"; CopyItemTrkg: Boolean)
     begin
-        if CopyItemTrkg_P then
-            CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+        if CopyItemTrkg then
+            CopySalesLineComment_FN(FromReturnRceiptLine."Document No.", FromReturnRceiptLine."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
     end;
 
     /// <summary>
     /// CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer.
     /// </summary>
-    /// <param name="ToPurchLine_PT">VAR Record "Purchase Line".</param>
-    /// <param name="FromPurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
-    /// <param name="RecalculateLines_P">Boolean.</param>
-    /// <param name="CopyItemTrkg_P">Boolean.</param>
-    procedure CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer(var ToPurchLine_PT: Record "Purchase Line"; FromPurchRcptLine_PT: Record "Purch. Rcpt. Line"; RecalculateLines_P: Boolean; CopyItemTrkg_P: Boolean)
+    /// <param name="ToPurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="FromPurchRcptLine">Record "Purch. Rcpt. Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="CopyItemTrkg">Boolean.</param>
+    procedure CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer(var ToPurchaseLine: Record "Purchase Line"; FromPurchRcptLine: Record "Purch. Rcpt. Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
-        if CopyItemTrkg_P then
-            if not RecalculateLines_P then
-                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine_PT."Document No.", FromPurchRcptLine_PT."Line No.", ToPurchLine_PT);
+        if CopyItemTrkg then
+            if not RecalculateLines then
+                BETFNCommissionMgt.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine."Document No.", FromPurchRcptLine."Line No.", ToPurchaseLine);
     end;
 
     /// <summary>
@@ -186,15 +186,15 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromPurchLineBuf">Record "Purchase Line".</param>
     procedure CopyPurchPstdDocCommToDocCommFromPurchLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
               PurchaseDocCanReceiveTracking_FN(ToPurchHeader)
         then
             if not RecalculateLines then begin
-                Clear(CommissionMgt_LC);
-                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
+                Clear(BETFNCommissionMgt);
+                BETFNCommissionMgt.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
             end;
     end;
 
@@ -207,12 +207,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromPurchLineBuf">Record "Purchase Line".</param>
     procedure CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
             if not RecalculateLines then
-                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
+                BETFNCommissionMgt.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
     end;
 
     /// <summary>
@@ -221,15 +221,15 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="ToPurchLine">VAR Record "Purchase Line".</param>
     /// <param name="FromReturnShptLine">Record "Return Shipment Line".</param>
     /// <param name="RecalculateLines">Boolean.</param>
-    /// <param name="CopyItemTrkg_P">Boolean.</param>
-    procedure CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(var ToPurchLine: Record "Purchase Line"; FromReturnShptLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg_P: Boolean)
+    /// <param name="CopyItemTrkg">Boolean.</param>
+    procedure CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(var ToPurchLine: Record "Purchase Line"; FromReturnShptLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         // [commission]
-        if CopyItemTrkg_P then
+        if CopyItemTrkg then
             if not RecalculateLines then
-                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
+                BETFNCommissionMgt.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
     end;
 
     /// <summary>
@@ -263,8 +263,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Cancel Posting" := false;
         PurchLine_PT."BET FN Canceled" := false;
         PurchLine_PT."BET FN Cancel Date" := 0D;
-        PurchLine_PT."BET FN Canceled Quantity" := 0;
         PurchLine_PT."BET FN Cancel User" := '';
+        PurchLine_PT."BET FN Cancel Reason Code" := '';
+        PurchLine_PT."BET FN Canceled Quantity" := 0;
+        PurchLine_PT."BET FN Qty. to Cancel" := 0;
+        PurchLine_PT."BET FN Quantity Canceled" := 0;
+        PurchLine_PT."BET FN Canceled Amount LCY" := 0;
+        PurchLine_PT."BET FN Canceled Amount" := 0;
 
         // [commission]
         //PurchLine_PT."Agent No." := '';
@@ -284,8 +289,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Purchaser Code" := '';
         PurchLine_PT."BET FN Purchase Matrix" := false;
         PurchLine_PT."BET FN Due Date" := 0D;
-        PurchLine_PT."BET FN Cancel Reason Code" := '';
-        PurchLine_PT."BET FN Canceled Amount LCY" := 0;
         PurchLine_PT."BET FN Shipment Date Ex Work" := 0D;
         PurchLine_PT."BET FN Created From Advc Ln No" := 0;
         PurchLine_PT."BET FN Created From Advice No" := '';
@@ -332,7 +335,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN Created From Commission" := false;
 
         // [currency-planning]
-        PurchHeader_PT."BET FN Fixed Exchange Rate" := false;
+        //PurchHeader_PT."BET FN Fixed Exchange Rate" := false;
         PurchHeader_PT."BET FN IC Drop Shipping" := false;
 
     end;
@@ -340,81 +343,84 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <summary>
     /// ClearSalesHeadFashionFields_FN.
     /// </summary>
-    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
-    procedure ClearSalesHeadFashionFields_FN(var SalesHeader_PT: Record "Sales Header")
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    procedure ClearSalesHeadFashionFields_FN(var SalesHeader: Record "Sales Header")
     begin
-        SalesHeader_PT."BET FN Allocation Document No" := '';
+        SalesHeader."BET FN Allocation Document No" := '';
 
         // [distribution]
-        SalesHeader_PT."BET FN Block Order" := false;
-        SalesHeader_PT."BET FN Attached To Blk Ord No" := '';
-        SalesHeader_PT."BET FN From Return Order No" := '';
+        SalesHeader."BET FN Block Order" := false;
+        SalesHeader."BET FN Attached To Blk Ord No" := '';
+        SalesHeader."BET FN From Return Order No" := '';
 
-        SalesHeader_PT."BET FN Deleted Manually" := false;
+        SalesHeader."BET FN Deleted Manually" := false;
 
-        if SalesHeader_PT."BET FN Intercompany Source No" <> '' then
-            SalesHeader_PT."BET FN IC Drop Shipping" := false;
-        SalesHeader_PT."BET FN ICDS Company Name" := '';
-        SalesHeader_PT."BET FN ICDS Sales Doc. No." := '';
-        SalesHeader_PT."BET FN Final Customer No." := '';
+        if SalesHeader."BET FN Intercompany Source No" <> '' then
+            SalesHeader."BET FN IC Drop Shipping" := false;
+        SalesHeader."BET FN ICDS Company Name" := '';
+        SalesHeader."BET FN ICDS Sales Doc. No." := '';
+        SalesHeader."BET FN Final Customer No." := '';
 
         // [intercompany]
-        SalesHeader_PT."BET FN Intercompany Source Co" := '';
-        SalesHeader_PT."BET FN Intercompany Src Subt" := 0;
-        SalesHeader_PT."BET FN Intercompany Source No" := '';
-        SalesHeader_PT."BET FN Intercompany Transac No" := 0;
+        SalesHeader."BET FN Intercompany Source Co" := '';
+        SalesHeader."BET FN Intercompany Src Subt" := 0;
+        SalesHeader."BET FN Intercompany Source No" := '';
+        SalesHeader."BET FN Intercompany Transac No" := 0;
 
         // [commission]
-        SalesHeader_PT."BET FN Component Prov Doc No" := '';
-        SalesHeader_PT."BET FN Created From Commission" := false;
+        SalesHeader."BET FN Component Prov Doc No" := '';
+        SalesHeader."BET FN Created From Commission" := false;
     end;
 
     /// <summary>
     /// ClearSalesLineFashionFields_FN.
     /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
-    procedure ClearSalesLineFashionFields_FN(var SalesLine_PT: Record "Sales Line")
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    procedure ClearSalesLineFashionFields_FN(var SalesLine: Record "Sales Line")
     begin
-        SalesLine_PT."BET FN Amount LCY" := 0;
-        SalesLine_PT."BET FN Attached To Item Line" := 0;
-        //"Agent No." := '';     // [commission]
-        SalesLine_PT."BET FN Option Order" := false;
-        SalesLine_PT."BET FN Option Order End Date" := 0D;
-        SalesLine_PT."BET FN Canceled" := false;
-        SalesLine_PT."BET FN Cancel Date" := 0D;
-        SalesLine_PT."BET FN Canceled Quantity" := 0;
-        SalesLine_PT."BET FN Quantity To Package" := 0;
-        SalesLine_PT."BET FN Quantity To Pkg Base" := 0;
+        SalesLine."BET FN Amount LCY" := 0;
+        SalesLine."BET FN Attached To Item Line" := 0;
+        SalesLine."BET FN Option Order" := false;
+        SalesLine."BET FN Option Order End Date" := 0D;
+        SalesLine."BET FN Canceled" := false;
+        SalesLine."BET FN Cancel Date" := 0D;
+        SalesLine."BET FN Canceled Quantity" := 0;
+        SalesLine."BET FN Qty. to Cancel" := 0;
+        SalesLine."BET FN Quantity Canceled" := 0;
+        SalesLine."BET FN Cancel Reason Code" := '';
+        SalesLine."BET FN Canceled Amount LCY" := 0;
+        SalesLine."BET FN Canceled Amount" := 0;
+        SalesLine."BET FN Quantity To Package" := 0;
+        SalesLine."BET FN Quantity To Pkg Base" := 0;
 
         // [distribution]
-        SalesLine_PT."BET FN Block Order Quantity" := 0;
-        SalesLine_PT."BET FN Attached To Blk Ord No" := '';
-        SalesLine_PT."BET FN Attached To Blk Ord Ln" := 0;
+        SalesLine."BET FN Block Order Quantity" := 0;
+        SalesLine."BET FN Attached To Blk Ord No" := '';
+        SalesLine."BET FN Attached To Blk Ord Ln" := 0;
 
-        SalesLine_PT."BET FN Cancel Reason Code" := '';
-        SalesLine_PT."BET FN Canceled Amount LCY" := 0;
-        SalesLine_PT."BET FN Substitute Order No" := '';
-        SalesLine_PT."BET FN Substitute Order Ln No" := 0;
-        SalesLine_PT."BET FN From Return Order No" := '';
-        SalesLine_PT."BET FN From Return Order Ln No" := 0;
-        SalesLine_PT."BET FN Price From Sales Inv No" := '';
-        SalesLine_PT."BET FN Pr Frm Sales Inv Ln No" := 0;
-        SalesLine_PT."BET FN Net Outstanding Amount" := 0;
-        SalesLine_PT."BET FN Net Outstanding Amt LCY" := 0;
-        SalesLine_PT."BET FN Latest Shipment Date" := 0D;
-        SalesLine_PT."BET FN Invoice Disc Amt LCY" := 0;
-        SalesLine_PT."BET FN Component Prov Doc No" := '';
-        SalesLine_PT."BET FN Component Prov Line No" := 0;
+        SalesLine."BET FN Substitute Order No" := '';
+        SalesLine."BET FN Substitute Order Ln No" := 0;
+        SalesLine."BET FN From Return Order No" := '';
+        SalesLine."BET FN From Return Order Ln No" := 0;
+        SalesLine."BET FN Price From Sales Inv No" := '';
+        SalesLine."BET FN Pr Frm Sales Inv Ln No" := 0;
+        SalesLine."BET FN Net Outstanding Amount" := 0;
+        SalesLine."BET FN Net Outstanding Amt LCY" := 0;
+        SalesLine."BET FN Latest Shipment Date" := 0D;
+        SalesLine."BET FN Invoice Disc Amt LCY" := 0;
+        SalesLine."BET FN Component Prov Doc No" := '';
+        SalesLine."BET FN Component Prov Line No" := 0;
 
-        // [intercompany]
-        SalesLine_PT."BET FN Intercompany Source Co" := '';
-        SalesLine_PT."BET FN Intercompany Src Subt" := 0;
-        SalesLine_PT."BET FN Intercompany Source No" := '';
-        SalesLine_PT."BET FN Intercompany Src Ln No" := 0;
+        // [intercompany]...
+        SalesLine."BET FN Intercompany Source Co" := '';
+        SalesLine."BET FN Intercompany Src Subt" := 0;
+        SalesLine."BET FN Intercompany Source No" := '';
+        SalesLine."BET FN Intercompany Src Ln No" := 0;
+        // ...[intercompany]
 
-        SalesLine_PT."BET FN ICDS Company Name" := '';
-        SalesLine_PT."BET FN ICDS Sales Doc. No." := '';
-        SalesLine_PT."BET FN ICDS Sales Doc. L. No." := 0;
+        SalesLine."BET FN ICDS Company Name" := '';
+        SalesLine."BET FN ICDS Sales Doc. No." := '';
+        SalesLine."BET FN ICDS Sales Doc. L. No." := 0;
     end;
 
     /// <summary>
@@ -424,12 +430,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="DocType_P">Option "Transfer Order","Transfer Shpt","Transfer Rcpt.".</param>
     /// <param name="ToTransferHeader_PT">VAR Record "Transfer Header".</param>
     /// <param name="LinesWithoutQuantity_P">Boolean.</param>
-    procedure CopyTransferDocument_FN(FromDocNo: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt."; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
+    procedure CopyTransferDocument_FN(FromDocNo: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt.";
+    var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
     var
-        FromTransferHeader_LT: Record "Transfer Header";
+        FromTransferHeader: Record "Transfer Header";
         ToTransferLine_LT: Record "Transfer Line";
-        FromTransferRcptHeader_LT: Record "Transfer Receipt Header";
-        FromTransferShptHeader_LT: Record "Transfer Shipment Header";
+        FromTransferReceiptHeader: Record "Transfer Receipt Header";
+        FromTransferShipmentHeader: Record "Transfer Shipment Header";
         ConfirmManagement: Codeunit "Confirm Management";
     begin
         if not CreateToHeader then begin
@@ -460,24 +467,24 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             case DocType_P of
                 DocType_P::"Transfer Order":
                     begin
-                        FromTransferHeader_LT.Get(FromDocNo);
-                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferHeader_LT."Transfer-from Code");
-                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferHeader_LT."Transfer-to Code");
-                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferHeader_LT."In-Transit Code");
+                        FromTransferHeader.Get(FromDocNo);
+                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferHeader."Transfer-from Code");
+                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferHeader."Transfer-to Code");
+                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferHeader."In-Transit Code");
                     end;
                 DocType_P::"Transfer Shpt":
                     begin
-                        FromTransferShptHeader_LT.Get(FromDocNo);
-                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferShptHeader_LT."Transfer-from Code");
-                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferShptHeader_LT."Transfer-to Code");
-                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferShptHeader_LT."In-Transit Code");
+                        FromTransferShipmentHeader.Get(FromDocNo);
+                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferShipmentHeader."Transfer-from Code");
+                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferShipmentHeader."Transfer-to Code");
+                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferShipmentHeader."In-Transit Code");
                     end;
                 DocType_P::"Transfer Rcpt.":
                     begin
-                        FromTransferRcptHeader_LT.Get(FromDocNo);
-                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferRcptHeader_LT."Transfer-from Code");
-                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferRcptHeader_LT."Transfer-to Code");
-                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferRcptHeader_LT."In-Transit Code");
+                        FromTransferReceiptHeader.Get(FromDocNo);
+                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferReceiptHeader."Transfer-from Code");
+                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferReceiptHeader."Transfer-to Code");
+                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferReceiptHeader."In-Transit Code");
                     end;
             end;
 
@@ -498,18 +505,18 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <summary>
     /// CopySalesHeaderComment_FN.
     /// </summary>
-    /// <param name="FromSalesDocNo_P">Code[20].</param>
-    /// <param name="FromDocType_P">Enum "Sales Comment Document Type".</param>
-    /// <param name="ToSalesDocNo_P">Code[20].</param>
-    /// <param name="ToDocType_P">Enum "Sales Comment Document Type".</param>
-    procedure CopySalesHeaderComment_FN(FromSalesDocNo_P: Code[20]; FromDocType_P: Enum "Sales Comment Document Type"; ToSalesDocNo_P: Code[20]; ToDocType_P: Enum "Sales Comment Document Type")
+    /// <param name="FromSalesDocNo">Code[20].</param>
+    /// <param name="FromDocType">Enum "Sales Comment Document Type".</param>
+    /// <param name="ToSalesDocNo">Code[20].</param>
+    /// <param name="ToDocType">Enum "Sales Comment Document Type".</param>
+    procedure CopySalesHeaderComment_FN(FromSalesDocNo: Code[20]; FromDocType: Enum "Sales Comment Document Type"; ToSalesDocNo: Code[20]; ToDocType: Enum "Sales Comment Document Type")
     var
-        FromSalesCommentLine_LT: Record "Sales Comment Line";
-        ToSalesCommentLine_LT: Record "Sales Comment Line";
-        NextLineNo_L: Integer;
+        FromSalesCommentLine: Record "Sales Comment Line";
+        ToSalesCommentLine: Record "Sales Comment Line";
+        NextLineNo: Integer;
     begin
-        FromSalesCommentLine_LT.Reset();
-        FromSalesCommentLine_LT.SetRange("Document Type", FromDocType_P);
+        FromSalesCommentLine.Reset();
+        FromSalesCommentLine.SetRange("Document Type", FromDocType);
         /*
         case FromDocType_P of
           FromDocType_P::Order:FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: Order);
@@ -523,204 +530,205 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
           FromDocType_P::"Posted Return Receipt":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Return Receipt");
         end;
         */
-        FromSalesCommentLine_LT.SetRange("No.", FromSalesDocNo_P);
-        FromSalesCommentLine_LT.SetRange("Document Line No.", 0);
-        if FromSalesCommentLine_LT.IsEmpty() then
+        FromSalesCommentLine.SetRange("No.", FromSalesDocNo);
+        FromSalesCommentLine.SetRange("Document Line No.", 0);
+        if FromSalesCommentLine.IsEmpty() then
             exit;
 
-        ToSalesCommentLine_LT.Reset();
-        ToSalesCommentLine_LT.SetRange("Document Type", ToDocType_P);
-        ToSalesCommentLine_LT.SetRange("No.", ToSalesDocNo_P);
-        ToSalesCommentLine_LT.SetRange("Document Line No.", 0);
-        if ToSalesCommentLine_LT.FindLast() then
-            NextLineNo_L := ToSalesCommentLine_LT."Line No." + 10000
+        ToSalesCommentLine.Reset();
+        ToSalesCommentLine.SetRange("Document Type", ToDocType);
+        ToSalesCommentLine.SetRange("No.", ToSalesDocNo);
+        ToSalesCommentLine.SetRange("Document Line No.", 0);
+        if ToSalesCommentLine.FindLast() then
+            NextLineNo := ToSalesCommentLine."Line No." + 10000
         else
-            NextLineNo_L := 10000;
+            NextLineNo := 10000;
 
-        FromSalesCommentLine_LT.FindSet();
+        FromSalesCommentLine.FindSet();
         repeat
-            ToSalesCommentLine_LT.Reset();
-            ToSalesCommentLine_LT.Init();
-            ToSalesCommentLine_LT.TransferFields(FromSalesCommentLine_LT);
-            ToSalesCommentLine_LT."Document Type" := ToDocType_P;
-            ToSalesCommentLine_LT."No." := ToSalesDocNo_P;
-            ToSalesCommentLine_LT."Document Line No." := 0;
-            ToSalesCommentLine_LT."Line No." := NextLineNo_L;
-            ToSalesCommentLine_LT.Insert();
+            ToSalesCommentLine.Reset();
+            ToSalesCommentLine.Init();
+            ToSalesCommentLine.TransferFields(FromSalesCommentLine);
+            ToSalesCommentLine."Document Type" := ToDocType;
+            ToSalesCommentLine."No." := ToSalesDocNo;
+            ToSalesCommentLine."Document Line No." := 0;
+            ToSalesCommentLine."Line No." := NextLineNo;
+            ToSalesCommentLine.Insert();
 
-            NextLineNo_L += 10000;
-        until FromSalesCommentLine_LT.Next() = 0;
+            NextLineNo += 10000;
+        until FromSalesCommentLine.Next() = 0;
 
     end;
 
     /// <summary>
     /// CopySalesLineComment_FN.
     /// </summary>
-    /// <param name="FromSalesDocNo_P">Code[20].</param>
-    /// <param name="FromSalesDocLineNo_P">Integer.</param>
-    /// <param name="FromDocType_P">Enum "Sales Comment Document Type".</param>
-    /// <param name="ToSalesDocNo_P">Code[20].</param>
-    /// <param name="ToSalesDocLineNo_P">Integer.</param>
-    /// <param name="ToDocType_P">Enum "Sales Comment Document Type".</param>
-    procedure CopySalesLineComment_FN(FromSalesDocNo_P: Code[20]; FromSalesDocLineNo_P: Integer; FromDocType_P: Enum "Sales Comment Document Type"; ToSalesDocNo_P: Code[20]; ToSalesDocLineNo_P: Integer; ToDocType_P: Enum "Sales Comment Document Type")
+    /// <param name="FromSalesDocNo">Code[20].</param>
+    /// <param name="FromSalesDocLineNo">Integer.</param>
+    /// <param name="FromDocType">Enum "Sales Comment Document Type".</param>
+    /// <param name="ToSalesDocNo">Code[20].</param>
+    /// <param name="ToSalesDocLineNo">Integer.</param>
+    /// <param name="ToDocType">Enum "Sales Comment Document Type".</param>
+    procedure CopySalesLineComment_FN(FromSalesDocNo: Code[20]; FromSalesDocLineNo: Integer; FromDocType: Enum "Sales Comment Document Type"; ToSalesDocNo: Code[20]; ToSalesDocLineNo: Integer; ToDocType: Enum "Sales Comment Document Type")
     var
-        FromSalesCommentLine_LT: Record "Sales Comment Line";
-        ToSalesCommentLine_LT: Record "Sales Comment Line";
-        NextLineNo_L: Integer;
+        FromSalesCommentLine: Record "Sales Comment Line";
+        ToSalesCommentLine: Record "Sales Comment Line";
+        NextLineNo: Integer;
     begin
-        FromSalesCommentLine_LT.Reset();
+        FromSalesCommentLine.Reset();
 
         // Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Posted Invoice,Posted Credit Memo,Posted Return Receipt -->Comment Line
-        FromSalesCommentLine_LT.SetRange("Document Type", FromDocType_P); //FromDocType_P --> wird in Document Typ umgewandelt mit der neuen fkt DeferralTypeForSalesDoc vom Standard (deswegen direkt FIltern)
-        FromSalesCommentLine_LT.SetRange("No.", FromSalesDocNo_P);
-        FromSalesCommentLine_LT.SetRange("Document Line No.", FromSalesDocLineNo_P);
-        if FromSalesCommentLine_LT.IsEmpty() then
+        FromSalesCommentLine.SetRange("Document Type", FromDocType); //FromDocType_P --> wird in Document Typ umgewandelt mit der neuen fkt DeferralTypeForSalesDoc vom Standard (deswegen direkt FIltern)
+        FromSalesCommentLine.SetRange("No.", FromSalesDocNo);
+        FromSalesCommentLine.SetRange("Document Line No.", FromSalesDocLineNo);
+        if FromSalesCommentLine.IsEmpty() then
             exit;
 
-        ToSalesCommentLine_LT.Reset();
-        ToSalesCommentLine_LT.SetRange("Document Type", ToDocType_P);
-        ToSalesCommentLine_LT.SetRange("No.", ToSalesDocNo_P);
-        ToSalesCommentLine_LT.SetRange("Document Line No.", ToSalesDocLineNo_P);
-        if ToSalesCommentLine_LT.FindLast() then
-            NextLineNo_L := ToSalesCommentLine_LT."Line No." + 10000
+        ToSalesCommentLine.Reset();
+        ToSalesCommentLine.SetRange("Document Type", ToDocType);
+        ToSalesCommentLine.SetRange("No.", ToSalesDocNo);
+        ToSalesCommentLine.SetRange("Document Line No.", ToSalesDocLineNo);
+        if ToSalesCommentLine.FindLast() then
+            NextLineNo := ToSalesCommentLine."Line No." + 10000
         else
-            NextLineNo_L := 10000;
+            NextLineNo := 10000;
 
-        FromSalesCommentLine_LT.FindSet();
+        FromSalesCommentLine.FindSet();
         repeat
-            ToSalesCommentLine_LT.Reset();
-            ToSalesCommentLine_LT.Init();
-            ToSalesCommentLine_LT.TransferFields(FromSalesCommentLine_LT);
-            ToSalesCommentLine_LT."Document Type" := ToDocType_P;
-            ToSalesCommentLine_LT."No." := ToSalesDocNo_P;
-            ToSalesCommentLine_LT."Document Line No." := ToSalesDocLineNo_P;
-            ToSalesCommentLine_LT."Line No." := NextLineNo_L;
-            ToSalesCommentLine_LT.Insert();
+            ToSalesCommentLine.Reset();
+            ToSalesCommentLine.Init();
+            ToSalesCommentLine.TransferFields(FromSalesCommentLine);
+            ToSalesCommentLine."Document Type" := ToDocType;
+            ToSalesCommentLine."No." := ToSalesDocNo;
+            ToSalesCommentLine."Document Line No." := ToSalesDocLineNo;
+            ToSalesCommentLine."Line No." := NextLineNo;
+            ToSalesCommentLine.Insert();
 
-            NextLineNo_L += 10000;
-        until FromSalesCommentLine_LT.Next() = 0;
+            NextLineNo += 10000;
+        until FromSalesCommentLine.Next() = 0;
     end;
 
     /// <summary>
     /// InsertTransferLines_FN.
     /// </summary>
-    /// <param name="FromDocNo_P">Code[20].</param>
+    /// <param name="FromDocNo">Code[20].</param>
     /// <param name="DocType_P">Option "Transfer Order","Transfer Shpt","Transfer Rcpt".</param>
     /// <param name="ToTransferHeader_PT">VAR Record "Transfer Header".</param>
     /// <param name="LinesWithoutQuantity_P">Boolean.</param>
-    procedure InsertTransferLines_FN(FromDocNo_P: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt"; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
+    procedure InsertTransferLines_FN(FromDocNo: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt";
+    var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
     var
-        FromTransferLine_LT: Record "Transfer Line";
-        ToTransferLine_LT: Record "Transfer Line";
-        FromTransferRcptLine_LT: Record "Transfer Receipt Line";
-        FromTransferShptLine_LT: Record "Transfer Shipment Line";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        FromTransferLine: Record "Transfer Line";
+        ToTransferLine: Record "Transfer Line";
+        TransferReceiptLine: Record "Transfer Receipt Line";
+        TransferShipmentLine: Record "Transfer Shipment Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         CopyTransferOrderTxt: Label 'Kopiere Umlagerungsauftrag';
     begin
         case DocType_P of
             DocType_P::"Transfer Order":
                 begin
-                    FromTransferLine_LT.Reset();
-                    FromTransferLine_LT.SetRange("Document No.", FromDocNo_P);
-                    FromTransferLine_LT.SetFilter("Transfer-from Code", '<>%1', '');
-                    if FromTransferLine_LT.FindSet() then begin
-                        Clear(DialogMgt_LC);
-                        DialogMgt_LC.OpenDialog(FromTransferLine_LT.Count(), CopyTransferOrderTxt);
+                    FromTransferLine.Reset();
+                    FromTransferLine.SetRange("Document No.", FromDocNo);
+                    FromTransferLine.SetFilter("Transfer-from Code", '<>%1', '');
+                    if FromTransferLine.FindSet() then begin
+                        Clear(BETFNDialogMgt);
+                        BETFNDialogMgt.OpenDialog(FromTransferLine.Count(), CopyTransferOrderTxt);
                         repeat
-                            DialogMgt_LC.UpdateDialog(1);
+                            BETFNDialogMgt.UpdateDialog(1);
 
-                            ToTransferLine_LT.Init();
-                            ToTransferLine_LT."Document No." := ToTransferHeader_PT."No.";
-                            ToTransferLine_LT."Line No." := FromTransferLine_LT."Line No.";
-                            ToTransferLine_LT.Validate("Item No.", FromTransferLine_LT."Item No.");
-                            ToTransferLine_LT.Validate("Variant Code", FromTransferLine_LT."Variant Code");
+                            ToTransferLine.Init();
+                            ToTransferLine."Document No." := ToTransferHeader_PT."No.";
+                            ToTransferLine."Line No." := FromTransferLine."Line No.";
+                            ToTransferLine.Validate("Item No.", FromTransferLine."Item No.");
+                            ToTransferLine.Validate("Variant Code", FromTransferLine."Variant Code");
 
                             if not LinesWithoutQuantity_P then
-                                ToTransferLine_LT.Validate(ToTransferLine_LT.Quantity, 0)
+                                ToTransferLine.Validate(ToTransferLine.Quantity, 0)
                             else
-                                ToTransferLine_LT.Validate(Quantity, FromTransferLine_LT.Quantity);
+                                ToTransferLine.Validate(Quantity, FromTransferLine.Quantity);
 
-                            ToTransferLine_LT.Insert(true);
-                        until FromTransferLine_LT.Next() = 0;
-                        DialogMgt_LC.CloseDialog();
+                            ToTransferLine.Insert(true);
+                        until FromTransferLine.Next() = 0;
+                        BETFNDialogMgt.CloseDialog();
                     end;
                 end;
 
             DocType_P::"Transfer Shpt":
                 begin
-                    FromTransferShptLine_LT.Reset();
-                    FromTransferShptLine_LT.SetRange("Document No.", FromDocNo_P);
-                    FromTransferLine_LT.SetFilter("Transfer-from Code", '<>%1', '');
-                    if FromTransferShptLine_LT.FindSet() then begin
-                        Clear(DialogMgt_LC);
-                        DialogMgt_LC.OpenDialog(FromTransferShptLine_LT.Count(), CopyTransferOrderTxt);
+                    TransferShipmentLine.Reset();
+                    TransferShipmentLine.SetRange("Document No.", FromDocNo);
+                    FromTransferLine.SetFilter("Transfer-from Code", '<>%1', '');
+                    if TransferShipmentLine.FindSet() then begin
+                        Clear(BETFNDialogMgt);
+                        BETFNDialogMgt.OpenDialog(TransferShipmentLine.Count(), CopyTransferOrderTxt);
                         repeat
-                            DialogMgt_LC.UpdateDialog(1);
+                            BETFNDialogMgt.UpdateDialog(1);
 
-                            ToTransferLine_LT.Init();
-                            ToTransferLine_LT."Document No." := ToTransferHeader_PT."No.";
-                            ToTransferLine_LT."Line No." := FromTransferShptLine_LT."Line No.";
-                            ToTransferLine_LT.Validate("Item No.", FromTransferShptLine_LT."Item No.");
-                            ToTransferLine_LT.Validate("Variant Code", FromTransferShptLine_LT."Variant Code");
+                            ToTransferLine.Init();
+                            ToTransferLine."Document No." := ToTransferHeader_PT."No.";
+                            ToTransferLine."Line No." := TransferShipmentLine."Line No.";
+                            ToTransferLine.Validate("Item No.", TransferShipmentLine."Item No.");
+                            ToTransferLine.Validate("Variant Code", TransferShipmentLine."Variant Code");
 
                             if not LinesWithoutQuantity_P then
-                                ToTransferLine_LT.Validate(ToTransferLine_LT.Quantity, 0)
+                                ToTransferLine.Validate(ToTransferLine.Quantity, 0)
                             else
-                                ToTransferLine_LT.Validate(Quantity, FromTransferShptLine_LT.Quantity);
+                                ToTransferLine.Validate(Quantity, TransferShipmentLine.Quantity);
 
-                            ToTransferLine_LT.Insert(true);
-                        until FromTransferShptLine_LT.Next() = 0;
-                        DialogMgt_LC.CloseDialog();
+                            ToTransferLine.Insert(true);
+                        until TransferShipmentLine.Next() = 0;
+                        BETFNDialogMgt.CloseDialog();
                     end;
                 end;
 
             DocType_P::"Transfer Rcpt":
                 begin
-                    FromTransferRcptLine_LT.Reset();
-                    FromTransferRcptLine_LT.SetRange("Document No.", FromDocNo_P);
-                    FromTransferLine_LT.SetFilter("Transfer-from Code", '<>%1', '');
-                    if FromTransferRcptLine_LT.FindSet() then begin
-                        Clear(DialogMgt_LC);
-                        DialogMgt_LC.OpenDialog(FromTransferRcptLine_LT.Count(), CopyTransferOrderTxt);
+                    TransferReceiptLine.Reset();
+                    TransferReceiptLine.SetRange("Document No.", FromDocNo);
+                    FromTransferLine.SetFilter("Transfer-from Code", '<>%1', '');
+                    if TransferReceiptLine.FindSet() then begin
+                        Clear(BETFNDialogMgt);
+                        BETFNDialogMgt.OpenDialog(TransferReceiptLine.Count(), CopyTransferOrderTxt);
                         repeat
-                            DialogMgt_LC.UpdateDialog(1);
+                            BETFNDialogMgt.UpdateDialog(1);
 
-                            ToTransferLine_LT.Init();
-                            ToTransferLine_LT."Document No." := ToTransferHeader_PT."No.";
-                            ToTransferLine_LT."Line No." := FromTransferRcptLine_LT."Line No.";
-                            ToTransferLine_LT.Validate("Item No.", FromTransferRcptLine_LT."Item No.");
-                            ToTransferLine_LT.Validate("Variant Code", FromTransferRcptLine_LT."Variant Code");
+                            ToTransferLine.Init();
+                            ToTransferLine."Document No." := ToTransferHeader_PT."No.";
+                            ToTransferLine."Line No." := TransferReceiptLine."Line No.";
+                            ToTransferLine.Validate("Item No.", TransferReceiptLine."Item No.");
+                            ToTransferLine.Validate("Variant Code", TransferReceiptLine."Variant Code");
 
                             if not LinesWithoutQuantity_P then
-                                ToTransferLine_LT.Validate(ToTransferLine_LT.Quantity, 0)
+                                ToTransferLine.Validate(ToTransferLine.Quantity, 0)
                             else
-                                ToTransferLine_LT.Validate(Quantity, FromTransferRcptLine_LT.Quantity);
+                                ToTransferLine.Validate(Quantity, TransferReceiptLine.Quantity);
 
-                            ToTransferLine_LT.Insert(true);
-                        until FromTransferRcptLine_LT.Next() = 0;
-                        DialogMgt_LC.CloseDialog();
+                            ToTransferLine.Insert(true);
+                        until TransferReceiptLine.Next() = 0;
+                        BETFNDialogMgt.CloseDialog();
                     end;
                 end;
         end;
 
-        ToTransferLine_LT.Reset();
-        ToTransferLine_LT.SetRange("Document No.", ToTransferHeader_PT."No.");
-        ToTransferLine_LT.SetRange("Item No.", '');
-        ToTransferLine_LT.DeleteAll(true);
+        ToTransferLine.Reset();
+        ToTransferLine.SetRange("Document No.", ToTransferHeader_PT."No.");
+        ToTransferLine.SetRange("Item No.", '');
+        ToTransferLine.DeleteAll(true);
     end;
 
-    local procedure SalesDocCanReceiveTracking_FN(SalesHeader_PT: Record "Sales Header"): Boolean
+    local procedure SalesDocCanReceiveTracking_FN(SalesHeader: Record "Sales Header"): Boolean
     begin
         exit(
-          (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Quote) and
-          (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::"Blanket Order"));
+          (SalesHeader."Document Type" <> SalesHeader."Document Type"::Quote) and
+          (SalesHeader."Document Type" <> SalesHeader."Document Type"::"Blanket Order"));
     end;
 
-    local procedure PurchaseDocCanReceiveTracking_FN(PurchaseHeader_PT: Record "Purchase Header"): Boolean
+    local procedure PurchaseDocCanReceiveTracking_FN(PurchaseHeader: Record "Purchase Header"): Boolean
     begin
         exit(
-          (PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::Quote) and
-          (PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::"Blanket Order"));
+          (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Quote) and
+          (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::"Blanket Order"));
     end;
 }
 

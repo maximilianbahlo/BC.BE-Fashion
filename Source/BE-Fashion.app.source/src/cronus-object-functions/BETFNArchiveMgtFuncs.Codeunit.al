@@ -119,5 +119,6 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
                 SalesLineArchive_LT.ModifyAll("BET FN Last Archived Version", false);
         end;
     end;
+
 }
 

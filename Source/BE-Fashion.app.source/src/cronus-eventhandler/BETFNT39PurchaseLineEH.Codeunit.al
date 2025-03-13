@@ -33,16 +33,16 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
-        AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNAdviceMgt: Codeunit "BET FN Advice Mgt";
+        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [advice] Check if advice line exists.
-            AdviceMgt_LC.CheckIfDeleteOrderLine(Rec);
+            BETFNAdviceMgt.CheckIfDeleteOrderLine(Rec);
 
             // [intercompany] Check if action is allowed for linked IC document.
-            ICPostingMgt_LC.PurchLineCheckChange(Rec, 0);
+            BETFNIntercompanyPostMgt.PurchLineCheckChange(Rec, 0);
 
             // [[invoiced-qty] Reset "Quantity in Invoice" on purchase receipt line.
             BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
@@ -55,31 +55,35 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
-        FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-        ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
-        LotMgt_LC: Codeunit "BET FN Lot Mgt";
-        PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
-        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        BETFNLotMgt: Codeunit "BET FN Lot Mgt";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+        BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Delete sales commission lines for purchase line.
-            CommissionMgt_LC.DeletePurchaseDocCommissionLines(Rec);
+            BETFNCommissionMgt.DeletePurchaseDocCommissionLines(Rec);
 
             // [component-providing] Create or update Purchase Component Line.
-            PurchaseComponentMgt_LC.DeleteProductionCompLine(Rec, RunTrigger, RunTrigger);
+            BETFNPurchaseComponentMgt.DeleteProductionCompLine(Rec, RunTrigger, RunTrigger);
 
             // [adv-text] Adv Text Mgt delete.
-            FashionExtendedTextMgt_LC.TracePurchaseLineOnDelete(Rec);
+            BETFNAdvancedTextMgt.TracePurchaseLineOnDelete(Rec);
 
             // [consignment] Reset consignment entries.
-            ConsignmentMgt_LC.ResetConsigInvLine_FN(Rec);
+            BETFNConsignmentMgt.ResetConsigInvLine_FN(Rec);
 
             // [cronus-object-functions] Delete Reservation entries.
-            PurchaseLineFunctions_LC.DeleteReservEntryLine_FN(Rec);
+            BETFNPurchaseLineFunctions.DeleteReservEntryLine_FN(Rec);
 
             // [lot] Delete all purchase lines with same lot code.
-            LotMgt_LC.DeleteLotFromPurchaseLine_FN(Rec);
+            BETFNLotMgt.DeleteLotFromPurchaseLine_FN(Rec);
+
+            // [cancel-entry] Delete cancel entries.
+            BETFNCancelMgt.DeletePurchaseCancelEntries(Rec."Document Type", Rec."Document No.", Rec."Line No.");
         end;
     end;
 
@@ -363,10 +367,14 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnAfterUpdateAmountsDone_FN(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         if not PurchLine.IsTemporary() then
             // [cronus-object-functions] Calc "Canceled Amount (LCY).
-            PurchaseLineFunctions_LC.UpdCanceledAmountLCY_FN(PurchLine);
+            if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                PurchaseLineFunctions_LC.UpdateCanceledAmounts(PurchLine)
+            else
+                PurchaseLineFunctions_LC.UpdCanceledAmountLCY_FN(PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterInitHeaderDefaults, '', false, false)]

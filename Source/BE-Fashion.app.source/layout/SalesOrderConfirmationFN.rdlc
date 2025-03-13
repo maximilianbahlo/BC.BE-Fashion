@@ -32378,6 +32378,12 @@ End Function</Code>
         <Field Name="CanceledQuantity_CancelledSalesLineFormat">
           <DataField>CanceledQuantity_CancelledSalesLineFormat</DataField>
         </Field>
+        <Field Name="QuantityCanceled_CancelledSalesLine">
+          <DataField>QuantityCanceled_CancelledSalesLine</DataField>
+        </Field>
+        <Field Name="QuantityCanceled_CancelledSalesLineFormat">
+          <DataField>QuantityCanceled_CancelledSalesLineFormat</DataField>
+        </Field>
         <Field Name="CancelReasonCode_CancelledSalesLine">
           <DataField>CancelReasonCode_CancelledSalesLine</DataField>
         </Field>

@@ -364,6 +364,9 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     column(CanceledQuantity_CancelledSalesLine; CancelledSalesLine."BET FN Canceled Quantity")
                     {
                     }
+                    column(QuantityCanceled_CancelledSalesLine; CancelledSalesLine."BET FN Quantity Canceled")
+                    {
+                    }
                     column(CancelReasonCode_CancelledSalesLine; CancelledSalesLine."BET FN Cancel Reason Code")
                     {
                     }

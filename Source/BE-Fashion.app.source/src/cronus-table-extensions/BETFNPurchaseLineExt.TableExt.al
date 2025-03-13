@@ -264,7 +264,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 BETFNEAN: Record "BET FN EAN";
-                PurchaseLineBuffer: Record "Purchase Line";
+                PurchaseLine: Record "Purchase Line";
                 BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
@@ -278,11 +278,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                     case BETFNEAN."EAN Type" of
                         BETFNEAN."EAN Type"::"Item Variant":
                             begin
-                                PurchaseLineBuffer := Rec;
+                                PurchaseLine := Rec;
                                 Validate("No.", BETFNEAN."Item No.");
                                 Validate("Variant Code", BETFNEAN."Variant Code");
                                 UpdateDirectUnitCost(FieldNo("BET FN EAN Code"));
-                                "BET FN EAN Code" := PurchaseLineBuffer."BET FN EAN Code";
+                                "BET FN EAN Code" := PurchaseLine."BET FN EAN Code";
 
                             end;
                         BETFNEAN."EAN Type"::Lot:
@@ -326,16 +326,16 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the Qty. to overship.';
             trigger OnValidate()
             var
-                Diff: Decimal;
+                DifferenceQuantity: Decimal;
             begin
                 if CurrFieldNo = FieldNo("BET FN Quantity To Overship") then begin
-                    Diff := "BET FN Quantity To Overship" - xRec."BET FN Quantity To Overship";
-                    if Diff <> 0 then
-                        if (Quantity + Diff) < "Quantity Received" then begin
+                    DifferenceQuantity := "BET FN Quantity To Overship" - xRec."BET FN Quantity To Overship";
+                    if DifferenceQuantity <> 0 then
+                        if (Quantity + DifferenceQuantity) < "Quantity Received" then begin
                             "BET FN Quantity To Overship" := 0;
                             Validate(Quantity, "Outstanding Quantity" + "Quantity Received");
                         end else
-                            Validate(Quantity, Quantity + Diff);
+                            Validate(Quantity, Quantity + DifferenceQuantity);
                 end;
             end;
         }
@@ -401,11 +401,17 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies if the record is canceled.';
             trigger OnValidate()
             begin
-                if "BET FN Canceled" then begin
-                    CalcFields("BET FN Outstanding Qty In Whse");
-                    Validate("BET FN Canceled Quantity", "BET FN Canceled Quantity" + "Outstanding Quantity" - "BET FN Outstanding Qty In Whse");
+                if Rec."BET FN Canceled" then begin
+                    Rec.CalcFields("BET FN Outstanding Qty In Whse");
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        Rec.Validate("BET FN Canceled Quantity", Rec."BET FN Canceled Quantity" + Rec."Outstanding Quantity" - Rec."BET FN Outstanding Qty In Whse")
+                    else
+                        Rec.Validate("BET FN Qty. to Cancel", Rec."Outstanding Quantity" - Rec."BET FN Outstanding Qty In Whse");
                 end else
-                    Validate("BET FN Canceled Quantity", 0);
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        Rec.Validate("BET FN Canceled Quantity", 0)
+                    else
+                        Rec.Validate("BET FN Qty. to Cancel", -Rec."BET FN Quantity Canceled");
             end;
         }
         field(5079262; "BET FN Cancel Date"; Date)
@@ -423,7 +429,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ToolTip = 'Specifies the canceled quantity.';
             trigger OnValidate()
             var
-                PurchaseLineCopy: Record "Purchase Line";
+                PurchaseLine: Record "Purchase Line";
                 BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                 DecimalBuffer: Decimal;
                 InvalidErr: Label 'Invalid %1.', Comment = '%1';
@@ -431,23 +437,23 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 if ("BET FN Canceled Quantity" >= 0) and ("BET FN Canceled Quantity" <= ("Outstanding Quantity" + xRec."BET FN Canceled Quantity")) then begin
                     DecimalBuffer := "BET FN Canceled Quantity" - xRec."BET FN Canceled Quantity";
 
-                    PurchaseLineCopy := Rec;
+                    PurchaseLine := Rec;
                     Validate(Quantity, Quantity - DecimalBuffer);
 
-                    Validate("Direct Unit Cost", PurchaseLineCopy."Direct Unit Cost");
-                    Validate("Line Discount %", PurchaseLineCopy."Line Discount %");
+                    Validate("Direct Unit Cost", PurchaseLine."Direct Unit Cost");
+                    Validate("Line Discount %", PurchaseLine."Line Discount %");
 
                     if "BET FN Canceled Quantity" = 0 then begin
                         "BET FN Cancel Date" := 0D;
                         "BET FN Cancel User" := '';
                         "BET FN Canceled" := false;
                         "BET FN Cancel Reason Code" := '';
-                        "BET FN Canceled Amount LCY" := 0;
+                        BETFNPurchaseLineFunctions.UpdCanceledAmountLCY_FN(Rec);
                     end else begin
                         "BET FN Cancel Date" := WorkDate();
                         "BET FN Cancel User" := BETFNHelpersGeneral.ReturnUserId();
                         "BET FN Canceled" := true;
-                        "BET FN Canceled Amount LCY" := BETFNPurchaseLineFunctions.CalcCanceledAmountLCY_FN(PurchaseLineCopy);
+                        BETFNPurchaseLineFunctions.UpdCanceledAmountLCY_FN(Rec);
                     end;
                 end else
                     Error(InvalidErr, FieldCaption("BET FN Canceled Quantity"));
@@ -712,22 +718,22 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Currency2: Record Currency;
-                CurrExchRate: Record "Currency Exchange Rate";
+                Currency: Record Currency;
+                CurrencyExchangeRate: Record "Currency Exchange Rate";
                 PurchaseHeader: Record "Purchase Header";
             begin
                 GetPurchHeader_BETFN(PurchaseHeader, Rec);
-                Currency2.InitRoundingPrecision();
+                Currency.InitRoundingPrecision();
                 if PurchaseHeader."Currency Code" <> '' then
                     "BET FN Net Outstanding Amt LCY" :=
                       Round(
-                        CurrExchRate.ExchangeAmtFCYToLCY(
+                        CurrencyExchangeRate.ExchangeAmtFCYToLCY(
                           GetDate(), "Currency Code",
                           "BET FN Net Outstanding Amount", PurchaseHeader."Currency Factor"),
-                        Currency2."Amount Rounding Precision")
+                        Currency."Amount Rounding Precision")
                 else
                     "BET FN Net Outstanding Amt LCY" :=
-                      Round("BET FN Net Outstanding Amount", Currency2."Amount Rounding Precision");
+                      Round("BET FN Net Outstanding Amount", Currency."Amount Rounding Precision");
             end;
         }
         field(5079371; "BET FN Net Outstanding Amt LCY"; Decimal)
@@ -792,6 +798,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatType = 1;
             Caption = 'Canceled Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the value of the Canceled Amount (LCY) field.';
         }
         field(5079385; "BET FN Status"; Enum "Purchase Document Status")
         {
@@ -827,17 +834,22 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 Item: Record Item;
-                PurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
-                Item.Reset();
-                Item.SetCurrentKey("No. 2");
-                Item.SetRange("No. 2", "BET FN No 2");
-                if Item.FindFirst() and ("No." <> Item."No.") then begin
-                    Validate("No.", Item."No.");
-                    UpdateDirectUnitCost(FieldNo("BET FN No 2"));
+                if "BET FN No 2" <> '' then begin
+                    Item.Reset();
+                    Item.SetCurrentKey("No. 2");
+                    Item.SetRange("No. 2", "BET FN No 2");
+                    if Item.Find('-') and (Item.Next() = 0) then begin
+                        Validate("No.", Item."No.");
+                        UpdateDirectUnitCost(FieldNo("BET FN No 2"));
 
-                    if CurrFieldNo = FieldNo("BET FN No 2") then
-                        PurchaseLineFunctions.GetSingleFashionAttributes_FN(Rec);
+                        if CurrFieldNo = FieldNo("BET FN No 2") then
+                            BETFNPurchaseLineFunctions.GetSingleFashionAttributes_FN(Rec);
+
+                    end else
+                        Error(NoIsNotUniqueErr);
                 end;
             end;
         }
@@ -1223,6 +1235,77 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
         }
         #endregion FN KBS
+
+        field(5407834; "BET FN Qty. to Cancel"; Decimal)
+        {
+            Caption = 'Qty. to Cancel';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the quantity of items that remain to be canceled.';
+            trigger OnValidate()
+            var
+                PurchaseLine: Record "Purchase Line";
+                BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
+                BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+                IsHandled: Boolean;
+                InvalidDataErr: Label 'Invalid %1.', Comment = '%1: Rec.FieldCaption("BET FN Qty. to Cancel")';
+            begin
+                OnBeforeOnValidateQtytoCancel_BETFN(PurchaseLine, IsHandled);
+                if IsHandled then
+                    exit;
+
+                if Rec."BET FN Qty. to Cancel" <> 0 then begin
+                    if Rec."BET FN Qty. to Cancel" < 0 then begin
+                        if Abs(Rec."BET FN Qty. to Cancel") > Rec."BET FN Quantity Canceled" then
+                            Error(InvalidDataErr, Rec.FieldCaption("BET FN Qty. to Cancel"));
+                    end else
+                        if Rec."BET FN Qty. to Cancel" > Rec."Outstanding Quantity" - Rec."BET FN Outstanding Qty In Whse" then
+                            Error(InvalidDataErr, Rec.FieldCaption("BET FN Qty. to Cancel"));
+
+                    Rec.TestField(Type, Rec.Type::Item);
+                    Rec.TestField("BET FN Cancel Reason Code");
+
+                    PurchaseLine := Rec;
+
+                    BETFNCancelMgt.CreatePurchaseCancelEntry(Rec."Document Type",
+                                                             Rec."Document No.",
+                                                             Rec."Line No.",
+                                                             Rec."BET FN Qty. to Cancel",
+                                                             Rec."BET FN Cancel Reason Code");
+
+                    Rec.Validate(Quantity, Rec.Quantity - Rec."BET FN Qty. to Cancel");
+                    Rec.Validate("Direct Unit Cost", PurchaseLine."Direct Unit Cost");
+                    Rec.Validate("Line Discount %", PurchaseLine."Line Discount %");
+
+                    Rec."BET FN Quantity Canceled" := Rec."BET FN Quantity Canceled" + Rec."BET FN Qty. to Cancel";
+                    Rec."BET FN Canceled" := Rec."BET FN Quantity Canceled" <> 0;
+                    BETFNPurchaseLineFunctions.UpdateCanceledAmounts(Rec);
+
+                    Rec."BET FN Qty. to Cancel" := 0;
+                    Rec."BET FN Cancel Reason Code" := '';
+                end;
+
+                OnAfterOnValidateQtytoCancel_BETFN(PurchaseLine);
+            end;
+
+        }
+        field(5407835; "BET FN Quantity Canceled"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Quantity Canceled';
+            Editable = false;
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies how many units of the item on the line have been canceled.';
+        }
+        field(5407836; "BET FN Canceled Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = Rec."Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Canceled Amount';
+            Editable = false;
+            ToolTip = 'Specifies the value of the Canceled Amount field.';
+        }
         #region currency-planning
         field(5079225; "BET FN Currency Plan Document"; Code[20])
         {
@@ -1340,16 +1423,27 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
 
-    local procedure GetItem_BETFN(var Item_PT: Record Item; ItemNo_P: Code[20])
+    local procedure GetItem_BETFN(var Item: Record Item; ItemNo: Code[20])
     begin
-        if ItemNo_P <> '' then
-            Item_PT.Get(ItemNo_P);
+        if ItemNo <> '' then
+            Item.Get(ItemNo);
     end;
 
-    local procedure GetPurchHeader_BETFN(var PurchHeader_PT: Record "Purchase Header"; PurchaseLine_PT: Record "Purchase Line")
+    local procedure GetPurchHeader_BETFN(var PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
     begin
-        PurchHeader_PT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+        PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnValidateQtytoCancel_BETFN(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnValidateQtytoCancel_BETFN(PurchaseLine: Record "Purchase Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

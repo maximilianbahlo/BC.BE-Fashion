@@ -126,11 +126,17 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     /// <param name="SalesLine">Record "Sales Line".</param>
     local procedure UpdateSalesOrderFromLineCancel(SalesLine: Record "Sales Line"; BETFNItemRequestLine: Record "BET FN Item Request Line")
     var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         QuantityInRequest: Decimal;
     begin
         QuantityInRequest := BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Quantity Received" - BETFNItemRequestLine."Canceled Quantity";
 
-        SalesLine.Validate("BET FN Canceled Quantity", BETFNItemRequestLine."Canceled Quantity");
+        SalesLine."BET FN Cancel Reason Code" := BETFNItemRequestLine."Cancel Reason Code";
+
+        if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+            SalesLine.Validate("BET FN Canceled Quantity", BETFNItemRequestLine."Canceled Quantity")
+        else
+            SalesLine.Validate("BET FN Qty. to Cancel", BETFNItemRequestLine."Canceled Quantity");
         SalesLine."BET FN Quantity in Request" := QuantityInRequest;
         SalesLine.Modify();
     end;

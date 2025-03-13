@@ -107,11 +107,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
+                Visible = not UseCancelEntries;
+                Editable = not UseCancelEntries;
+                Enabled = not UseCancelEntries;
             }
             field("BET FN Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
                 BlankZero = true;
+                Visible = not UseCancelEntries;
+                Editable = not UseCancelEntries;
+                Enabled = not UseCancelEntries;
             }
             field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
             {
@@ -120,6 +126,25 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Canceled Amount LCY"; Rec."BET FN Canceled Amount LCY")
             {
                 ApplicationArea = All;
+            }
+            field("BET FN Canceled Amount"; Rec."BET FN Canceled Amount")
+            {
+                ApplicationArea = All;
+            }
+            field("BET FN Qty. to Cancel"; Rec."BET FN Qty. to Cancel")
+            {
+                ApplicationArea = All;
+                Visible = UseCancelEntries;
+                Editable = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                BlankZero = true;
+            }
+            field("BET FN Quantity Canceled"; Rec."BET FN Quantity Canceled")
+            {
+                ApplicationArea = All;
+                Visible = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                BlankZero = true;
             }
         }
 
@@ -321,6 +346,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 ApplicationArea = All;
                 Caption = 'Select Item Substitution';
                 ToolTip = 'Select Item Substitution';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#21730 Action will be removed in the Future because Action exists in the Base Application';
+                ObsoleteTag = '25.2';
                 Image = SelectItemSubstitution;
 
                 trigger OnAction()
@@ -338,8 +366,31 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 RunPageLink = "Source Table" = const(37),
                               "Source SystemId" = field(SystemId);
             }
+            action("BET FN Cancel Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Cancel Entries';
+                ToolTip = 'Cancel Entries';
+                Image = CancelledEntries;
+                Visible = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                RunObject = page "BET FN Sales Cancel Entries";
+                RunPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("Document No."),
+                              "Document Line No." = field("Line No.");
+                RunPageMode = View;
+            }
         }
     }
+
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        UseCancelEntries: Boolean;
+
+    trigger OnOpenPage()
+    begin
+        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
+    end;
 
     local procedure ItemReferenceNoOnAfterValidate()
     var
@@ -367,9 +418,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     begin
         CurrPage.SetSelectionFilter(SalesLine);
 
-        //if ManualCommissionChange_LP.RunModal() <> Action::OK then
-        //  exit;
-
         if (not Evaluate(CommissionValue, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine.Count())))) and
            (CommissionValue <= 0)
         then
@@ -390,25 +438,25 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// </summary>
     procedure BETFNChangeWhseShipmentDate()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-        WhsShipmentDate_L: Date;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+        WhsShipmentDate: Date;
         EnterNewWHSShipmentDataTxt: Label 'Please, give an new Warehouse Shipment Daten (No of. Lines %1):', Comment = '%1';
         OrderTypeRequiresInventoryCheckErr: Label 'The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.', Comment = '%1';
         WHSShipmentDateChangedMsg: Label 'Whse. Shipment Date was changed.';
     begin
-        CurrPage.SetSelectionFilter(SalesLine_LT);
-        if SalesLine_LT.FindSet() then begin
-            SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
-            if SalesHeaderFunctions_LC.IsReorder_FN(SalesHeader_LT) then
+        CurrPage.SetSelectionFilter(SalesLine);
+        if SalesLine.FindSet() then begin
+            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+            if BETFNSalesHeaderFunctions.IsReorder_FN(SalesHeader) then
                 Error(OrderTypeRequiresInventoryCheckErr, Rec."BET FN Order Type Variable");
 
-            if (Evaluate(WhsShipmentDate_L, InputDialog(StrSubstNo(EnterNewWHSShipmentDataTxt, SalesLine_LT.Count())))) and
-               (WhsShipmentDate_L <> 0D)
+            if (Evaluate(WhsShipmentDate, InputDialog(StrSubstNo(EnterNewWHSShipmentDataTxt, SalesLine.Count())))) and
+               (WhsShipmentDate <> 0D)
             then
-                SalesLineFunctions_LC.ChangeWhseShipmentDateOnSalesLines_FN(SalesLine_LT, WhsShipmentDate_L);
+                BETFNSalesLineFunctions.ChangeWhseShipmentDateOnSalesLines_FN(SalesLine, WhsShipmentDate);
             Message(WHSShipmentDateChangedMsg);
         end;
     end;
@@ -433,23 +481,23 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// </summary>
     procedure BETFNMatrixOpenPrefacing()
     var
-        MatrixLine_LT: Record "BET FN Sales Line Matrix";
-        SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
+        BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
+        BETFNSalesLineMatrixPage: Page "BET FN Sales Line Matrix";
     begin
         Rec.TestField(Type, Rec.Type::Item);
 
         Rec.TestField("No.");
-        MatrixLine_LT.CreateLines(Rec, true);
+        BETFNSalesLineMatrix.CreateLines(Rec, true);
         Commit();
-        MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Sale);
-        MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
-        MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2', MatrixLine_LT."Line Type"::"Unit Cost",
-                                                             MatrixLine_LT."Line Type"::"Gross S. Price");
+        BETFNSalesLineMatrix.SetRange("Document Class", BETFNSalesLineMatrix."Document Class"::Sale);
+        BETFNSalesLineMatrix.SetRange("Document Type", BETFNSalesLineMatrix."Document Type"::Order);
+        BETFNSalesLineMatrix.SetRange("Document No.", Rec."Document No.");
+        BETFNSalesLineMatrix.SetFilter("Line Type", '<>%1&<>%2', BETFNSalesLineMatrix."Line Type"::"Unit Cost",
+                                                             BETFNSalesLineMatrix."Line Type"::"Gross S. Price");
 
-        SalesLineMatrix_LP.DefPrefacing(Rec, true);
-        SalesLineMatrix_LP.RunModal();
-        Clear(SalesLineMatrix_LP);
+        BETFNSalesLineMatrixPage.DefPrefacing(Rec, true);
+        BETFNSalesLineMatrixPage.RunModal();
+        Clear(BETFNSalesLineMatrixPage);
     end;
 
     /// <summary>
@@ -457,94 +505,104 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// </summary>
     procedure BETFNMatrixOpenStockReceipt()
     var
-        MatrixLine_LT: Record "BET FN Sales Line Matrix";
-        SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
+        BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
+        BETFNSalesLineMatrixPage: Page "BET FN Sales Line Matrix";
     begin
         Rec.TestField(Type, Rec.Type::Item);
 
         Rec.TestField("No.");
-        MatrixLine_LT.CreateLines(Rec, false);
+        BETFNSalesLineMatrix.CreateLines(Rec, false);
         Commit();
-        MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Sale);
-        MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
-        MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2', MatrixLine_LT."Line Type"::"Unit Cost", MatrixLine_LT."Line Type"::"Gross S. Price");
+        BETFNSalesLineMatrix.SetRange("Document Class", BETFNSalesLineMatrix."Document Class"::Sale);
+        BETFNSalesLineMatrix.SetRange("Document Type", BETFNSalesLineMatrix."Document Type"::Order);
+        BETFNSalesLineMatrix.SetRange("Document No.", Rec."Document No.");
+        BETFNSalesLineMatrix.SetFilter("Line Type", '<>%1&<>%2', BETFNSalesLineMatrix."Line Type"::"Unit Cost", BETFNSalesLineMatrix."Line Type"::"Gross S. Price");
 
-        SalesLineMatrix_LP.DefPrefacing(Rec, false);
-        SalesLineMatrix_LP.RunModal();
-        Clear(SalesLineMatrix_LP);
+        BETFNSalesLineMatrixPage.DefPrefacing(Rec, false);
+        BETFNSalesLineMatrixPage.RunModal();
+        Clear(BETFNSalesLineMatrixPage);
     end;
 
     /// <summary>
     /// BETFNCancelSelectedLines.
     /// </summary>
-    /// <param name="IsCancel_P">Boolean.</param>
-    procedure BETFNCancelSelectedLines(IsCancel_P: Boolean)
+    /// <param name="IsCancel">Boolean.</param>
+    procedure BETFNCancelSelectedLines(IsCancel: Boolean)
     var
-        CancelReason_LT: Record "BET FN Cancel Reason";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine2_LT: Record "Sales Line";
-        SalesLine_LT: Record "Sales Line";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
+        SalesLineCount: Integer;
     begin
-        SalesLine_LT.Reset();
-        CurrPage.SetSelectionFilter(SalesLine_LT);
-        if SalesLine_LT.FindFirst() then begin
-            SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+        SalesLine.Reset();
+        CurrPage.SetSelectionFilter(SalesLine);
+        SalesLineCount := SalesLine.Count();
+        if SalesLine.FindFirst() then begin
+            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
 #pragma warning disable AL0432
-            OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine_LT, SalesHeader_LT, IsCancel_P);
+            OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
 #pragma warning restore AL0432
-            BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine_LT, SalesHeader_LT, IsCancel_P);
-            SalesHeader_LT.TestStatusOpen();
+            BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
+            SalesHeader.TestStatusOpen();
 
-            if IsCancel_P then
-                if not (Page.RunModal(Page::"BET FN Cancel Reason", CancelReason_LT) = Action::LookupOK) then
+            if IsCancel then begin
+                if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
                     exit;
 
-            if IsCancel_P then begin
-                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, SalesLine_LT.Count()), false) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, SalesLineCount), false) then
                     exit;
-            end else
-                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, SalesLine_LT.Count()), false) then
-                    exit;
+            end else begin
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+                        exit;
 
-            SalesLine_LT.FindSet(true);
-            Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(SalesLine_LT.Count(), CancelledTxt);
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, SalesLineCount), false) then
+                    exit;
+            end;
+
+            SalesLine.FindSet(true);
+            Clear(BETFNDialogMgt);
+            BETFNDialogMgt.OpenDialog(SalesLineCount, CancelledTxt);
             repeat
-                DialogMgt_LC.UpdateDialog(50);
-                SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader_LT, SalesLine2_LT, IsCancel_P);
-                if IsCancel_P then begin
-                    SalesLine2_LT.Validate("BET FN Canceled", true);
-                    if SalesLine2_LT."BET FN Canceled Quantity" > 0 then
-                        SalesLine2_LT."BET FN Cancel Reason Code" := CancelReason_LT.Code;
-                end else begin
-                    SalesLine2_LT.Validate("BET FN Canceled", false);
-                    SalesLine2_LT."BET FN Cancel Reason Code" := '';
-                end;
-                SalesLine2_LT.Modify();
-                BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader_LT, SalesLine2_LT, IsCancel_P);
-            until SalesLine_LT.Next() = 0;
-            DialogMgt_LC.CloseDialog();
+                BETFNDialogMgt.UpdateDialog(50);
+                SalesLine2 := SalesLine;
+                BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader, SalesLine2, IsCancel);
+
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+
+                if IsCancel then begin
+                    SalesLine2.Validate("BET FN Canceled", true);
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        if SalesLine2."BET FN Canceled Quantity" > 0 then
+                            SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+                end else
+                    SalesLine2.Validate("BET FN Canceled", false);
+
+                SalesLine2.Modify();
+                BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader, SalesLine2, IsCancel);
+            until SalesLine.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
         end;
     end;
 
     /// <summary>
     /// BETFNCallSalesLineMatrix.
     /// </summary>
-    /// <param name="IsCompleteDocument_P">Boolean.</param>
-    /// <param name="ShowAllColours_P">Boolean.</param>
-    procedure BETFNCallSalesLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
+    /// <param name="IsCompleteDocument">Boolean.</param>
+    /// <param name="ShowAllColours">Boolean.</param>
+    procedure BETFNCallSalesLineMatrix(IsCompleteDocument: Boolean; ShowAllColours: Boolean)
     var
-        SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
+        BETFNSalesLineMatrix2: Page "BET FN Sales Line Matrix 2";
     begin
-        SlsLineMatrix_LP.SetSalesLine(Rec, IsCompleteDocument_P, ShowAllColours_P);
-        SlsLineMatrix_LP.Run();
+        BETFNSalesLineMatrix2.SetSalesLine(Rec, IsCompleteDocument, ShowAllColours);
+        BETFNSalesLineMatrix2.Run();
     end;
 
     /// <summary>
@@ -552,45 +610,45 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     /// </summary>
     procedure BETFNCallDistribShipDate()
     var
-        DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
-        SalesLine_LT: Record "Sales Line";
-        DistribShipDate_LF: Page "BET FN Distribution Shipment D";
+        BETFNDistributionHdrSale: Record "BET FN Distribution Hdr Sale";
+        SalesLine: Record "Sales Line";
+        BETFNDistributionShipmentD: Page "BET FN Distribution Shipment D";
     begin
         // [distribution]
         Rec.TestField("BET FN Block Order");
-        Clear(DistribShipDate_LF);
-        Clear(DistribHeader_LT);
-        SalesLine_LT := Rec;
-        SalesLine_LT.TestField(Type, SalesLine_LT.Type::Item);
-        DistribHeader_LT.SetRange("Document Type", SalesLine_LT."Document Type");
-        DistribHeader_LT.SetRange("Document No.", SalesLine_LT."Document No.");
-        DistribHeader_LT.SetRange("Item No.", SalesLine_LT."No.");
-        if SalesLine_LT."BET FN Lot Code" = '' then begin
-            SalesLine_LT.TestField("BET FN Colour");
-            SalesLine_LT.TestField("BET FN Size Run");
-            DistribHeader_LT.SetRange("Size Run", SalesLine_LT."BET FN Size Run");
-            DistribHeader_LT.SetRange(Colour, SalesLine_LT."BET FN Colour");
+        Clear(BETFNDistributionShipmentD);
+        Clear(BETFNDistributionHdrSale);
+        SalesLine := Rec;
+        SalesLine.TestField(Type, SalesLine.Type::Item);
+        BETFNDistributionHdrSale.SetRange("Document Type", SalesLine."Document Type");
+        BETFNDistributionHdrSale.SetRange("Document No.", SalesLine."Document No.");
+        BETFNDistributionHdrSale.SetRange("Item No.", SalesLine."No.");
+        if SalesLine."BET FN Lot Code" = '' then begin
+            SalesLine.TestField("BET FN Colour");
+            SalesLine.TestField("BET FN Size Run");
+            BETFNDistributionHdrSale.SetRange("Size Run", SalesLine."BET FN Size Run");
+            BETFNDistributionHdrSale.SetRange(Colour, SalesLine."BET FN Colour");
         end;
-        DistribHeader_LT.SetRange("Allocation Type", DistribHeader_LT."Allocation Type"::Receivable);
-        DistribShipDate_LF.SetTableView(DistribHeader_LT);
-        DistribShipDate_LF.Editable(true);
-        DistribShipDate_LF.Run();
+        BETFNDistributionHdrSale.SetRange("Allocation Type", BETFNDistributionHdrSale."Allocation Type"::Receivable);
+        BETFNDistributionShipmentD.SetTableView(BETFNDistributionHdrSale);
+        BETFNDistributionShipmentD.Editable(true);
+        BETFNDistributionShipmentD.Run();
     end;
 
     /// <summary>
     /// BETFNGetNewLineNo.
     /// </summary>
-    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     /// <returns>Return value of type Integer.</returns>
-    procedure BETFNGetNewLineNo(SalesLine_PT: Record "Sales Line"): Integer
+    procedure BETFNGetNewLineNo(SalesLine: Record "Sales Line"): Integer
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLineLocal: Record "Sales Line";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
-        if SalesLine_LT.FindLast() then
-            exit(SalesLine_LT."Line No." + 10000)
+        SalesLineLocal.Reset();
+        SalesLineLocal.SetRange("Document Type", SalesLine."Document Type");
+        SalesLineLocal.SetRange("Document No.", SalesLine."Document No.");
+        if SalesLineLocal.FindLast() then
+            exit(SalesLineLocal."Line No." + 10000)
         else
             exit(10000);
     end;

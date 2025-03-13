@@ -4,7 +4,7 @@
 /// </summary>
 query 5407541 "BET FN Purchase Order Stats"
 {
-    Caption = 'Transfer Order Statistic';
+    Caption = 'Purchase Order Statistic';
     ObsoleteState = Pending;
     ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
     ObsoleteTag = '23.5';
@@ -149,6 +149,10 @@ query 5407541 "BET FN Purchase Order Stats"
                     Method = Sum;
                 }
                 column(Sum_Canceled_Quantity; "BET FN Canceled Quantity")
+                {
+                    Method = Sum;
+                }
+                column(Sum_Quantity_Canceled; "BET FN Quantity Canceled")
                 {
                     Method = Sum;
                 }

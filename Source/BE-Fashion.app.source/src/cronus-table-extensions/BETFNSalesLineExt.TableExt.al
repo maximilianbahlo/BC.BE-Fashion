@@ -4,20 +4,6 @@
 /// </summary>
 tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 {
-
-    // 
-    // FK,KBS,TB
-    // 
-    //       - Felder "Prepmt. Amount Inv. (LCY)" und "Prepmt. VAT Amount Inv. (LCY)" in VSift ergänzt
-    //       - Index "Document Type,Sell-to Customer No.,Shipment No." - Sift eingeschaltet
-    //       - Index "Attached to Line No.,Line No." ergänzt
-    //                   #745 "Amount (LCY)" leeren bei Menge 0
-    //                   #748 Felder 5079415 und 5079416 reaktiviert, benötigt u.a. für EDI
-    //                        - Fkt. "ExplodeLot_FN", "RemoveLotCode_FN", "UpdateLotQuantity_FN" in COD 5079401 ausgelagert
-    //                          "GetSingleFashionAttributes_FN", "ReservationIsDisabled_FN", "GetUnitCost_FN",
-    //                          "MatrixOpenPrefacing_FN", "CheckAvailabilityInSalesOrderLine_FN", "ProvManualChange_FN",
-    //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" in COD5079401 ausgelagert
-
     fields
     {
         field(5079202; "BET FN Amount LCY"; Decimal)
@@ -36,19 +22,17 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                ItemCat_LT: Record "Item Category";
+                Item: Record Item;
+                ItemCategory: Record "Item Category";
             begin
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
-                        // GetItem();
-                        // TestField("Ident Numbers Type",Item."Ident Numbers Type");
-                        GetItem(Item_LT);
-                        TestField("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
+                        GetItem(Item);
+                        TestField("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
                     end else
                         if "Item Category Code" <> '' then begin
-                            ItemCat_LT.Get("Item Category Code");
-                            TestField("BET FN Identification Nos Type", ItemCat_LT."BET FN Def Ident No Type");
+                            ItemCategory.Get("Item Category Code");
+                            TestField("BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
                         end;
             end;
         }
@@ -65,13 +49,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Size Run"));
 
                 // Set size run, size and colour or variant code
-                SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size Run"));
+                BETFNSalesLineFunctions.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size Run"));
             end;
         }
         field(5079207; "BET FN Size"; Code[10])
@@ -83,13 +67,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Size"));
 
                 // Set size run, size and colour or variant code
-                SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size"));
+                BETFNSalesLineFunctions.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size"));
             end;
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
@@ -111,13 +95,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Colour"));
 
                 // Set size run, size and colour or variant code
-                SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Colour"));
+                BETFNSalesLineFunctions.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Colour"));
             end;
         }
         field(5079217; "BET FN Lot Code"; Code[10])
@@ -128,7 +112,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the Lot Code.';
             trigger OnValidate()
             var
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                 LotCodeChangeNotAllowedErr: Label 'Changing Lot Code is not allowed.';
                 IsHandled: Boolean;
             begin
@@ -142,12 +126,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 if (xRec."BET FN Lot Code" <> '') and ("BET FN Lot Code" = '') then begin
                     "BET FN Lot Quantity" := 0;
                     "BET FN Lot Quantity Base" := 0;
-                    SalesLineFunctions_LC.RemoveLotCode_FN(Rec);
+                    BETFNSalesLineFunctions.RemoveLotCode_FN(Rec);
                 end;
 
                 if "BET FN Lot Code" <> '' then
                     if "BET FN Size" = '' then
-                        SalesLineFunctions_LC.ExplodeLot_FN(Rec)
+                        BETFNSalesLineFunctions.ExplodeLot_FN(Rec)
                     else
                         Error(LotCodeChangeNotAllowedErr);
             end;
@@ -160,16 +144,16 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the Lot Quantity.';
             trigger OnValidate()
             var
-                SalesLineCopy_LT: Record "Sales Line";
+                SalesLine: Record "Sales Line";
                 IsHandled: Boolean;
             begin
                 BETFNOnBeforeValidateLotQuantity(Rec, CurrFieldNo, IsHandled);
                 if IsHandled then
                     exit;
                 // lokale Variable, da sonst der Betrag nicht aktualisiert wird
-                SalesLineCopy_LT := Rec;
-                SalesLineCopy_LT.Validate(Quantity, "BET FN Lot Quantity Base" * "BET FN Lot Quantity");
-                Rec := SalesLineCopy_LT;
+                SalesLine := Rec;
+                SalesLine.Validate(Quantity, "BET FN Lot Quantity Base" * "BET FN Lot Quantity");
+                Rec := SalesLine;
             end;
         }
         field(5079219; "BET FN Lot Quantity Base"; Decimal)
@@ -193,9 +177,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
-                EAN_LT: Record "BET FN EAN";
-                SalesLineBuffer_LT: Record "Sales Line";
-                FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
+                BETFNEAN: Record "BET FN EAN";
+                SalesLine: Record "Sales Line";
+                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
@@ -203,14 +187,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
                 TestField(Type, Type::Item);
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-                    FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
-                    EAN_LT.Get("BET FN EAN Code");
-                    EAN_LT.TestField("EAN Type", EAN_LT."EAN Type"::"Item Variant");
-                    SalesLineBuffer_LT := Rec;
-                    Validate("No.", EAN_LT."Item No.");
-                    Validate("Variant Code", EAN_LT."Variant Code");
+                    BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
+                    BETFNEAN.Get("BET FN EAN Code");
+                    BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::"Item Variant");
+                    SalesLine := Rec;
+                    Validate("No.", BETFNEAN."Item No.");
+                    Validate("Variant Code", BETFNEAN."Variant Code");
 
-                    "BET FN EAN Code" := SalesLineBuffer_LT."BET FN EAN Code";
+                    "BET FN EAN Code" := SalesLine."BET FN EAN Code";
                     UpdateUnitPrice(FieldNo("BET FN EAN Code"));
                 end;
             end;
@@ -352,10 +336,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             var
-                CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
             begin
                 // [commission]
-                CommissionMgt_LC.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Agent No"), 1, 100), Rec);
+                BETFNCommissionMgt.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Agent No"), 1, 100), Rec);
             end;
         }
         #endregion [commission]
@@ -400,10 +384,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the Commission Code.';
             trigger OnValidate()
             var
-                CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
             begin
                 // [commission]
-                CommissionMgt_LC.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Commission Code"), 1, 100), Rec);
+                BETFNCommissionMgt.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Commission Code"), 1, 100), Rec);
             end;
         }
         field(5079368; "BET FN No Of Commission Lines"; Integer)
@@ -430,34 +414,18 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Canceled';
             ToolTip = 'Specifies if the record is canceled.';
             trigger OnValidate()
-            // var
-            // WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-            // Text001_L: Label 'Sales Line cannot be canceled, because there is an depending Warehouse Shipment Line (%1, Line No. %2).';
             begin
-                if "BET FN Canceled" then begin
-                    /*
-                    // statt:
-                    // CalcFields("Outst. Qty. in Warehouse");
-                    // Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity" - "Outst. Qty. in Warehouse");
-
-                    // wenn WA vorhanden, dann darf keine Stornierung möglich sein
-                    WarehouseShipmentLine_LT.Reset();
-                    WarehouseShipmentLine_LT.SetRange("Source Type",37);
-                    WarehouseShipmentLine_LT.SetRange("Source Subtype",1);
-                    WarehouseShipmentLine_LT.SetRange("Source No.","Document No.");
-                    WarehouseShipmentLine_LT.SetRange("Source Line No.","Line No.");
-                    if WarehouseShipmentLine_LT.FindFirst() then
-                      Error(Text001_L,WarehouseShipmentLine_LT."No.",WarehouseShipmentLine_LT."Line No.")
+                if Rec."BET FN Canceled" then begin
+                    Rec.CalcFields("Whse. Outstanding Qty.");
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        Rec.Validate("BET FN Canceled Quantity", Rec."BET FN Canceled Quantity" + Rec."Outstanding Quantity" - Rec."Whse. Outstanding Qty.")
                     else
-                      // wenn kein WA vorhanden, wird Restmenge storniert
-                      Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity");
-                    */
-
-                    CalcFields("Whse. Outstanding Qty.");
-                    Validate("BET FN Canceled Quantity", "BET FN Canceled Quantity" + "Outstanding Quantity" - "Whse. Outstanding Qty.");
+                        Rec.Validate("BET FN Qty. to Cancel", Rec."Outstanding Quantity" - Rec."Whse. Outstanding Qty.");
                 end else
-                    Validate("BET FN Canceled Quantity", 0);
-
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        Rec.Validate("BET FN Canceled Quantity", 0)
+                    else
+                        Rec.Validate("BET FN Qty. to Cancel", -Rec."BET FN Quantity Canceled");
             end;
         }
         field(5079378; "BET FN Cancel Date"; Date)
@@ -475,29 +443,29 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the canceled quantity.';
             trigger OnValidate()
             var
-                SalesLineSave_LT: Record "Sales Line";
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-                DecimalBuffer_L: Decimal;
+                SalesLine: Record "Sales Line";
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+                DecimalBuffer: Decimal;
                 InvalidDataErr: Label 'Invalid %1.', Comment = '%1';
             begin
-                if ("BET FN Canceled Quantity" >= 0) and ("BET FN Canceled Quantity" <= ("Outstanding Quantity" + xRec."BET FN Canceled Quantity")) then begin
-                    DecimalBuffer_L := "BET FN Canceled Quantity" - xRec."BET FN Canceled Quantity";
-                    SalesLineSave_LT := Rec;
-                    Validate(Quantity, Quantity - DecimalBuffer_L);
-                    Validate("Unit Price", SalesLineSave_LT."Unit Price");
-                    Validate("Line Discount %", SalesLineSave_LT."Line Discount %");
-                    if "BET FN Canceled Quantity" = 0 then begin
-                        "BET FN Cancel Date" := 0D;
-                        "BET FN Canceled" := false;
-                        "BET FN Cancel Reason Code" := '';
-                        "BET FN Canceled Amount LCY" := 0;
+                if (Rec."BET FN Canceled Quantity" >= 0) and (Rec."BET FN Canceled Quantity" <= (Rec."Outstanding Quantity" + xRec."BET FN Canceled Quantity")) then begin
+                    DecimalBuffer := Rec."BET FN Canceled Quantity" - xRec."BET FN Canceled Quantity";
+                    SalesLine := Rec;
+                    Rec.Validate(Quantity, Quantity - DecimalBuffer);
+                    Rec.Validate("Unit Price", SalesLine."Unit Price");
+                    Rec.Validate("Line Discount %", SalesLine."Line Discount %");
+                    if Rec."BET FN Canceled Quantity" = 0 then begin
+                        Rec."BET FN Cancel Date" := 0D;
+                        Rec."BET FN Canceled" := false;
+                        Rec."BET FN Cancel Reason Code" := '';
+                        BETFNSalesLineFunctions.UpdCanceledAmountLCY_FN(Rec);
                     end else begin
-                        "BET FN Cancel Date" := WorkDate();
-                        "BET FN Canceled" := true;
-                        "BET FN Canceled Amount LCY" := SalesLineFunctions_LC.CalcCanceledAmountLCY_FN(SalesLineSave_LT);
+                        Rec."BET FN Cancel Date" := WorkDate();
+                        Rec."BET FN Canceled" := true;
+                        BETFNSalesLineFunctions.UpdCanceledAmountLCY_FN(Rec);
                     end;
                 end else
-                    Error(InvalidDataErr, FieldCaption("BET FN Canceled Quantity"));
+                    Error(InvalidDataErr, FieldCaption(Rec."BET FN Canceled Quantity"));
             end;
         }
         field(5079380; "BET FN Due Date"; Date)
@@ -513,7 +481,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             begin
-                "BET FN Quantity To Pkg Base" := UOMMgt_GC.CalcBaseQty("BET FN Quantity To Package", "Qty. per Unit of Measure");
+                "BET FN Quantity To Pkg Base" := UnitofMeasureManagementGlobal.CalcBaseQty("BET FN Quantity To Package", "Qty. per Unit of Measure");
             end;
         }
         field(5079382; "BET FN Quantity To Pkg Base"; Decimal)
@@ -664,20 +632,20 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             var
-                Currency2: Record Currency;
+                Currency: Record Currency;
             begin
                 BETFNGetSalesHeader();
-                Currency2.InitRoundingPrecision();
-                if SalesHeader_GT."Currency Code" <> '' then
+                Currency.InitRoundingPrecision();
+                if SalesHeaderGlobal."Currency Code" <> '' then
                     "BET FN Net Outstanding Amt LCY" :=
                       Round(
-                        CurrExchRate_GT.ExchangeAmtFCYToLCY(
+                        CurrencyExchangeRateGlobal.ExchangeAmtFCYToLCY(
                           GetDate_BETFN(), "Currency Code",
-                          "BET FN Net Outstanding Amount", SalesHeader_GT."Currency Factor"),
-                        Currency2."Amount Rounding Precision")
+                          "BET FN Net Outstanding Amount", SalesHeaderGlobal."Currency Factor"),
+                        Currency."Amount Rounding Precision")
                 else
                     "BET FN Net Outstanding Amt LCY" :=
-                      Round("BET FN Net Outstanding Amount", Currency2."Amount Rounding Precision");
+                      Round("BET FN Net Outstanding Amount", Currency."Amount Rounding Precision");
             end;
         }
         field(5079400; "BET FN Net Outstanding Amt LCY"; Decimal)
@@ -760,26 +728,26 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the No. 2.';
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
                 IsHandled: Boolean;
             begin
                 BETFNBeforeOnLookUpNo2(Rec, CurrFieldNo, IsHandled);
                 if IsHandled then
                     exit;
 
-                Item_LT.Reset();
+                Item.Reset();
                 if (Type = Type::Item) and ("No." <> '') then
-                    Item_LT.Get("No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
-                    Validate("BET FN No 2", Item_LT."No. 2");
+                    Item.Get("No.");
+                if Page.RunModal(0, Item) = Action::LookupOK then begin
+                    Validate("BET FN No 2", Item."No. 2");
                     UpdateUnitPrice(FieldNo("BET FN No 2"));
                 end;
             end;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                Item: Record Item;
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                 IsHandled: Boolean;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
@@ -788,14 +756,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     exit;
 
                 if "BET FN No 2" <> '' then begin
-                    Item_LT.Reset();
-                    Item_LT.SetCurrentKey("No. 2");
-                    Item_LT.SetRange("No. 2", "BET FN No 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
-                        Validate("No.", Item_LT."No.");
+                    Item.Reset();
+                    Item.SetCurrentKey("No. 2");
+                    Item.SetRange("No. 2", "BET FN No 2");
+                    if Item.Find('-') and (Item.Next() = 0) then begin
+                        Validate("No.", Item."No.");
                         UpdateUnitPrice(FieldNo("BET FN No 2"));
                         if CurrFieldNo = FieldNo("BET FN No 2") then
-                            SalesLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
+                            BETFNSalesLineFunctions.GetSingleFashionAttributes_FN(Rec);
                     end else
                         Error(NoIsNotUniqueErr);
                 end;
@@ -987,23 +955,83 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
         }
         #endregion FN KBS
+        field(5407834; "BET FN Qty. to Cancel"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Qty. to Cancel';
+            ToolTip = 'Specifies the quantity of items that remain to be canceled.';
+            DecimalPlaces = 0 : 5;
+            trigger OnValidate()
+            var
+                SalesLine: Record "Sales Line";
+                BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+                IsHandled: Boolean;
+                InvalidDataErr: Label 'Invalid %1.', Comment = '%1: Rec.FieldCaption("BET FN Qty. to Cancel")';
+            begin
+                OnBeforeOnValidateQtytoCancel_BETFN(SalesLine, IsHandled);
+                if IsHandled then
+                    exit;
+
+                if Rec."BET FN Qty. to Cancel" <> 0 then begin
+                    if Rec."BET FN Qty. to Cancel" < 0 then begin
+                        if Abs(Rec."BET FN Qty. to Cancel") > Rec."BET FN Quantity Canceled" then
+                            Error(InvalidDataErr, Rec.FieldCaption("BET FN Qty. to Cancel"));
+                    end else
+                        if Rec."BET FN Qty. to Cancel" > Rec."Outstanding Quantity" - Rec."Whse. Outstanding Qty." then
+                            Error(InvalidDataErr, Rec.FieldCaption("BET FN Qty. to Cancel"));
+
+                    Rec.TestField(Type, Rec.Type::Item);
+                    Rec.TestField("BET FN Cancel Reason Code");
+
+                    SalesLine := Rec;
+
+                    BETFNCancelMgt.CreateSalesCancelEntry(Rec."Document Type",
+                                                          Rec."Document No.",
+                                                          Rec."Line No.",
+                                                          Rec."BET FN Qty. to Cancel",
+                                                          Rec."BET FN Cancel Reason Code");
+
+                    Rec.Validate(Quantity, Rec.Quantity - Rec."BET FN Qty. to Cancel");
+
+                    if Rec."BET FN Block Order" then
+                        Rec."BET FN Block Order Quantity" := Rec."BET FN Block Order Quantity" - Rec."BET FN Qty. to Cancel";
+
+                    Rec.Validate("Unit Price", SalesLine."Unit Price");
+                    Rec.Validate("Line Discount %", SalesLine."Line Discount %");
+
+                    Rec."BET FN Quantity Canceled" := Rec."BET FN Quantity Canceled" + Rec."BET FN Qty. to Cancel";
+                    Rec."BET FN Canceled" := Rec."BET FN Quantity Canceled" <> 0;
+                    BETFNSalesLineFunctions.UpdateCanceledAmounts(Rec);
+                end;
+
+                Rec."BET FN Qty. to Cancel" := 0;
+                Rec."BET FN Cancel Reason Code" := '';
+
+                OnAfterOnValidateQtytoCancel_BETFN(SalesLine);
+            end;
+        }
+        field(5407835; "BET FN Quantity Canceled"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Quantity Canceled';
+            Editable = false;
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies how many units of the item on the line have been canceled.';
+        }
+        field(5407836; "BET FN Canceled Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = Rec."Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Canceled Amount';
+            Editable = false;
+            ToolTip = 'Specifies the value of the Canceled Amount field.';
+        }
     }
 
     keys
     {
-        // Fashion Keys: Document Type,Document No.,Type,No.,Size Run,Size,Colour,Lot Code,Location Code,Shipment Date
-        //               No.,Variant Code,Location Code,Shipment Date,Type,Latest Shipment Date
-        //               Document No.,No.,Variant Code,Location Code,Shipment Date,Latest Shipment Date,Unit Price,Suggested Retail Price,Line Discount %,Type
-        //               No.,Order Type (variable),Completely Shipped,Status,Block Order,Type,Priority,Order Date
-        //               Document Type,Sell-to Customer No.,Type,Shipment Date,Order Date
-        //               Document Type,Type,No.,Shipment Date,Size Run,Colour,Document No.,Location Code,Size,Sell-to Customer No.
-        //               Document Type,Type,No.,Size Run,Colour,Shipment Date,Document No.,Sell-to Customer No.
-        //               Location Code,Item Category Code,Brand,Document Type,Type,No.,Sell-to Customer No.,Shipment Date
-        //               Document Type,Document No.,EAN-Code
-        //               Sell-to Customer No.,Type,Shipment Date,Order Date,Document Type
-        // 
-        // Alte Fashion Keys:
-
         key("BET FN Key2"; "Document No.", "Line No.", "Document Type")
         {
         }
@@ -1070,10 +1098,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     }
 
     var
-        Currency_GT: Record Currency;
-        CurrExchRate_GT: Record "Currency Exchange Rate";
-        SalesHeader_GT: Record "Sales Header";
-        UOMMgt_GC: Codeunit "Unit of Measure Management";
+        CurrencyGlobal: Record Currency;
+        CurrencyExchangeRateGlobal: Record "Currency Exchange Rate";
+        SalesHeaderGlobal: Record "Sales Header";
+        UnitofMeasureManagementGlobal: Codeunit "Unit of Measure Management";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
 
     /// <summary>
     /// GetSalesHeader_BETFN.
@@ -1081,7 +1110,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNGetSalesHeader', '22.1')]
     procedure GetSalesHeader_BETFN()
     begin
-        GetSalesHeader(SalesHeader_GT, Currency_GT);
+        GetSalesHeader(SalesHeaderGlobal, CurrencyGlobal);
     end;
 
     /// <summary>
@@ -1089,7 +1118,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     /// </summary>
     procedure BETFNGetSalesHeader()
     begin
-        GetSalesHeader(SalesHeader_GT, Currency_GT);
+        GetSalesHeader(SalesHeaderGlobal, CurrencyGlobal);
     end;
 
     /// <summary>
@@ -1100,25 +1129,25 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     procedure BETFNGetSalesHeader(var OutSalesHeader: Record "Sales Header"; var OutCurrency: Record Currency)
     begin
         TestField("Document No.");
-        if ("Document Type" <> SalesHeader_GT."Document Type") or ("Document No." <> SalesHeader_GT."No.") then begin
-            SalesHeader_GT.Get("Document Type", "Document No.");
-            if SalesHeader_GT."Currency Code" = '' then
-                Currency_GT.InitRoundingPrecision()
+        if ("Document Type" <> SalesHeaderGlobal."Document Type") or ("Document No." <> SalesHeaderGlobal."No.") then begin
+            SalesHeaderGlobal.Get("Document Type", "Document No.");
+            if SalesHeaderGlobal."Currency Code" = '' then
+                CurrencyGlobal.InitRoundingPrecision()
             else begin
-                SalesHeader_GT.TestField("Currency Factor");
-                Currency_GT.Get(SalesHeader_GT."Currency Code");
-                Currency_GT.TestField("Amount Rounding Precision");
+                SalesHeaderGlobal.TestField("Currency Factor");
+                CurrencyGlobal.Get(SalesHeaderGlobal."Currency Code");
+                CurrencyGlobal.TestField("Amount Rounding Precision");
             end;
         end;
-        OutSalesHeader := SalesHeader_GT;
-        OutCurrency := Currency_GT;
+        OutSalesHeader := SalesHeaderGlobal;
+        OutCurrency := CurrencyGlobal;
     end;
 
     local procedure GetDate_BETFN(): Date
     begin
         GetSalesHeader();
-        if SalesHeader_GT."Posting Date" <> 0D then
-            exit(SalesHeader_GT."Posting Date");
+        if SalesHeaderGlobal."Posting Date" <> 0D then
+            exit(SalesHeaderGlobal."Posting Date");
         exit(WorkDate());
     end;
 
@@ -1131,7 +1160,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     local procedure BETFNBeforeOnValidateNo2(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
-
+    
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeValidateLotCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
@@ -1139,6 +1168,16 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeValidateLotQuantity(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnValidateQtytoCancel_BETFN(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnValidateQtytoCancel_BETFN(SalesLine: Record "Sales Line")
     begin
     end;
 }

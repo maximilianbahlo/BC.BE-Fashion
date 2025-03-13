@@ -322,17 +322,43 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = not UseCancelEntries;
+                Editable = not UseCancelEntries;
+                Enabled = not UseCancelEntries;
             }
             field("BET FN Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
-                Visible = false;
+                Visible = not UseCancelEntries;
+                Editable = not UseCancelEntries;
+                Enabled = not UseCancelEntries;
             }
             field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
             {
                 ApplicationArea = All;
-                Visible = false;
+            }
+            field("BET FN Canceled Amount LCY"; Rec."BET FN Canceled Amount LCY")
+            {
+                ApplicationArea = All;
+            }
+            field("BET FN Canceled Amount"; Rec."BET FN Canceled Amount")
+            {
+                ApplicationArea = All;
+            }
+            field("BET FN Qty. to Cancel"; Rec."BET FN Qty. to Cancel")
+            {
+                ApplicationArea = All;
+                Visible = UseCancelEntries;
+                Editable = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                BlankZero = true;
+            }
+            field("BET FN Quantity Canceled"; Rec."BET FN Quantity Canceled")
+            {
+                ApplicationArea = All;
+                Visible = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                BlankZero = true;
             }
         }
 
@@ -451,6 +477,20 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                                   "Document No." = field("Document No."),
                                   "Document Line No." = field("Line No.");
                 RunPageView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.");
+            }
+            action("BET FN Cancel Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Cancel Entries';
+                ToolTip = 'Cancel Entries';
+                Image = CancelledEntries;
+                Visible = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                RunObject = page "BET FN Purchase Cancel Entries";
+                RunPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("Document No."),
+                              "Document Line No." = field("Line No.");
+                RunPageMode = View;
             }
         }
 
@@ -572,7 +612,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 Caption = 'Deactivate cancel';
                 ToolTip = 'Deactivate cancel';
-                Image = CancelLine;
+                Image = Stop;
 
                 trigger OnAction()
                 begin
@@ -597,18 +637,19 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         }
     }
 
-    trigger OnOpenPage()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        ShowOvershippingFields := not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
-    end;
-
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
         ShowOvershippingFields: Boolean;
+        UseCancelEntries: Boolean;
+
+    trigger OnOpenPage()
+    begin
+        ShowOvershippingFields := not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
+        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
+
+    end;
 
     /// <summary>
     /// BETFNCreateItem.
@@ -786,57 +827,67 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     /// <summary>
     /// BETFNCancelSelectedLines.
     /// </summary>
-    /// <param name="IsCancel_P">Boolean.</param>
-    procedure BETFNCancelSelectedLines(IsCancel_P: Boolean)
+    /// <param name="IsCancel">Boolean.</param>
+    procedure BETFNCancelSelectedLines(IsCancel: Boolean)
     var
-        CancelReasonCode_LT: Record "BET FN Cancel Reason";
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseLine2: Record "Purchase Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
+        PurchaseLineCount: Integer;
     begin
-        PurchLine_LT.Reset();
-        CurrPage.SetSelectionFilter(PurchLine_LT);
-        if PurchLine_LT.FindFirst() then begin
-            PurchHeader_LT.Get(PurchLine_LT."Document Type", PurchLine_LT."Document No.");
-            PurchHeader_LT.TestField(Status, PurchHeader_LT.Status::Open);
+        PurchaseLine.Reset();
+        CurrPage.SetSelectionFilter(PurchaseLine);
+        PurchaseLineCount := PurchaseLine.Count();
+        if PurchaseLine.FindFirst() then begin
+            PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+            PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
 
-            if IsCancel_P then
-                if not (Page.RunModal(Page::"BET FN Cancel Reason", CancelReasonCode_LT) = Action::LookupOK) then
+            if IsCancel then begin
+                if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
                     exit;
 
-            if IsCancel_P then begin
-                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, PurchLine_LT.Count()), false) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, PurchaseLineCount), false) then
                     exit;
-            end else
-                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, PurchLine_LT.Count()), false) then
-                    exit;
+            end else begin
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+                        exit;
 
-            PurchLine_LT.FindSet(true);
-            Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(PurchLine_LT.Count(), CancelledTxt);
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, PurchaseLineCount), false) then
+                    exit;
+            end;
+
+            PurchaseLine.FindSet(true);
+            Clear(BETFNDialogMgt);
+            BETFNDialogMgt.OpenDialog(PurchaseLineCount, CancelledTxt);
             repeat
-                DialogMgt_LC.UpdateDialog(50);
-                if IsCancel_P then begin
-                    PurchLine_LT.Validate("BET FN Canceled", true);
-                    if PurchLine_LT."BET FN Canceled Quantity" > 0 then begin
-                        PurchLine_LT."BET FN Cancel Reason Code" := CancelReasonCode_LT.Code;
-                        PurchLine_LT."BET FN Cancel User" := BETFNHelpersGeneral.ReturnUserId();
-                    end;
+                BETFNDialogMgt.UpdateDialog(50);
+                PurchaseLine2 := PurchaseLine;
+
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+
+                if IsCancel then begin
+                    PurchaseLine2.Validate("BET FN Canceled", true);
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        if PurchaseLine2."BET FN Canceled Quantity" > 0 then
+                            PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
                 end else begin
-                    PurchLine_LT.Validate("BET FN Canceled", false);
-                    PurchLine_LT."BET FN Cancel Reason Code" := '';
-                    PurchLine_LT."BET FN Cancel User" := '';
+                    PurchaseLine2.Validate("BET FN Canceled", false);
+                    PurchaseLine2."BET FN Cancel Reason Code" := '';
                 end;
 
-                PurchLine_LT.Modify();
-            until PurchLine_LT.Next() = 0;
-            DialogMgt_LC.CloseDialog();
+                PurchaseLine2.Modify();
+            until PurchaseLine.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
 
-            BETFNOnAfterCancelSelectedLines(PurchHeader_LT);
+            BETFNOnAfterCancelSelectedLines(PurchaseHeader);
         end;
     end;
 

@@ -31,9 +31,9 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
-        WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
+        BETFNWarehouseFrtCstMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [distribution] Set block order quantity if sales order is a block order.
@@ -46,43 +46,46 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
 
             // [intercompany] Check if action is allowed for linked IC document.
-            ICPostingMgt_LC.SalesLineCheckChange(Rec, 0);
+            BETFNIntercompanyPostMgt.SalesLineCheckChange(Rec, 0);
 
             // [ic-drop-shipping] Check if no purch. return order is assigned.
             BETFNICDSSalesMgt.UpdateAssocPurchaseReturnOrder(Rec);
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, '');
 
             // [freight-costs] Menge in Rechnung auf Frachtkosten setzen.
-            WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
+            BETFNWarehouseFrtCstMgt.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
         end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
-        FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-        LotMgt_LC: Codeunit "BET FN Lot Mgt";
-        SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
-        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+        BETFNLotMgt: Codeunit "BET FN Lot Mgt";
+        BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
+        BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
+        BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Delete sales commission lines for sales line.
-            CommissionMgt_LC.DeleteSalesDocCommissionLines(Rec);
+            BETFNCommissionMgt.DeleteSalesDocCommissionLines(Rec);
 
             // [general-sales] Substitute orders: clear linked sales line.
-            SubstituteOrderMgt_LC.DeleteLinksForOrderSalesLines(Rec);
-            SubstituteOrderMgt_LC.DeleteLinksForReturnOrderSalesLines(Rec);
-
+            BETFNSubstituteOrderMgt.DeleteLinksForOrderSalesLines(Rec);
+            BETFNSubstituteOrderMgt.DeleteLinksForReturnOrderSalesLines(Rec);
 
             // [lot] Delete all sales lines with same lot code.
-            LotMgt_LC.DeleteLotFromSalesLine_FN(Rec);
+            BETFNLotMgt.DeleteLotFromSalesLine_FN(Rec);
 
             // [adv-text] Adv Text Mgt delete.
-            FashionExtendedTextMgt_LC.TraceSalesLineOnDelete(Rec);
+            BETFNAdvancedTextMgt.TraceSalesLineOnDelete(Rec);
 
             // [value-added-services] delete
-            BETFNValueAddedServMgt_LC.TraceSalesLineOnDelete(Rec);
+            BETFNValueAddedServMgt.TraceSalesLineOnDelete(Rec);
+
+            // [cancel-entry] Delete cancel entries.
+            BETFNCancelMgt.DeleteSalesCancelEntries(Rec."Document Type", Rec."Document No.", Rec."Line No.");
         end;
     end;
 
@@ -277,12 +280,16 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     local procedure OnAfterUpdateAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [cronus-object-functions] Calculate "Amount (LCY)".
         SalesLineFunctions_LC.CalcAmountLCY(SalesLine);
 
         // [cronus-object-functions] Calculate "Canceled Amount (LCY)".
-        SalesLineFunctions_LC.UpdCanceledAmountLCY_FN(SalesLine);
+        if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+            SalesLineFunctions_LC.UpdateCanceledAmounts(SalesLine)
+        else
+            SalesLineFunctions_LC.UpdCanceledAmountLCY_FN(SalesLine);
 
         // [cronus-object-functions]  Calculate "Discount Amount Gross (LCY)".
         SalesLineFunctions_LC.CalcRealizedGrossSalesPrice_FN(SalesLine);

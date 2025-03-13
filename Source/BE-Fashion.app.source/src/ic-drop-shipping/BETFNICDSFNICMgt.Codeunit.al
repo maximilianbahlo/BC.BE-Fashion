@@ -43,9 +43,13 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
+        BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
+        BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
         ModifySalesHeader: Boolean;
         ModifySalesLine: Boolean;
     begin
@@ -156,10 +160,41 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
                     if SalesLine.Quantity <> PurchaseLine.Quantity then begin
                         SalesLine.Validate(Quantity, PurchaseLine.Quantity);
-                        SalesLine."BET FN Canceled" := PurchaseLine."BET FN Canceled";
-                        SalesLine."BET FN Cancel Date" := PurchaseLine."BET FN Cancel Date";
-                        SalesLine."BET FN Canceled Quantity" := PurchaseLine."BET FN Canceled Quantity";
-                        SalesLine."BET FN Cancel Reason Code" := PurchaseLine."BET FN Cancel Reason Code";
+                        if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then begin
+                            SalesLine."BET FN Canceled" := PurchaseLine."BET FN Canceled";
+                            SalesLine."BET FN Cancel Date" := PurchaseLine."BET FN Cancel Date";
+                            SalesLine."BET FN Canceled Quantity" := PurchaseLine."BET FN Canceled Quantity";
+                            SalesLine."BET FN Cancel Reason Code" := PurchaseLine."BET FN Cancel Reason Code";
+                        end else begin
+                            SalesLine."BET FN Quantity Canceled" := PurchaseLine."BET FN Quantity Canceled";
+
+                            BETFNPurchaseCancelEntry.Reset();
+                            BETFNPurchaseCancelEntry.SetCurrentKey("Document Type", "Document No.", "Document Line No.");
+                            BETFNPurchaseCancelEntry.SetRange("Document Type", PurchaseLine."Document Type");
+                            BETFNPurchaseCancelEntry.SetRange("Document No.", PurchaseLine."Document No.");
+                            BETFNPurchaseCancelEntry.SetRange("Document Line No.", PurchaseLine."Line No.");
+                            if BETFNPurchaseCancelEntry.Find('-') then begin
+                                BETFNSalesCancelEntry.Reset();
+                                BETFNSalesCancelEntry.SetRange("Document Type", SalesLine."Document Type");
+                                BETFNSalesCancelEntry.SetRange("Document No.", SalesLine."Document No.");
+                                BETFNSalesCancelEntry.SetRange("Document Line No.", SalesLine."Line No.");
+                                if not BETFNSalesCancelEntry.IsEmpty then
+                                    BETFNSalesCancelEntry.DeleteAll();
+
+                                repeat
+                                    BETFNSalesCancelEntry.Init();
+                                    BETFNSalesCancelEntry.TransferFields(BETFNPurchaseCancelEntry);
+                                    BETFNSalesCancelEntry."Entry No." := 0;
+                                    BETFNSalesCancelEntry."Document Type" := SalesLine."Document Type";
+                                    BETFNSalesCancelEntry."Document No." := SalesLine."Document No.";
+                                    BETFNSalesCancelEntry."Document Line No." := SalesLine."Line No.";
+                                    BETFNSalesCancelEntry.Insert();
+                                until BETFNPurchaseCancelEntry.Next() = 0;
+
+                                BETFNSalesLineFunctions.UpdateCanceledAmounts(SalesLine);
+                            end;
+                        end;
+
                         ModifySalesLine := true;
                     end;
 

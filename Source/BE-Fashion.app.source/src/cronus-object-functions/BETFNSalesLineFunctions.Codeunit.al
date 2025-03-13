@@ -62,23 +62,29 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <summary>
     /// CalcSumQtiesCanceled_FN.
     /// </summary>
-    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
-    /// <param name="Quantity_P">VAR Decimal.</param>
-    /// <param name="Amount_P">VAR Decimal.</param>
-    procedure CalcSumQtiesCanceled_FN(SalesHeader_PT: Record "Sales Header"; var Quantity_P: Decimal; var Amount_P: Decimal)
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    /// <param name="Amount">VAR Decimal.</param>
+    procedure CalcSumQtiesCanceled_FN(SalesHeader: Record "Sales Header"; var Quantity: Decimal; var Amount: Decimal)
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.SetRange("BET FN Canceled", true);
-        if SalesLine_LT.Find('-') then
+        SalesLine.Reset();
+        SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("BET FN Canceled", true);
+        if SalesLine.Find('-') then
             repeat
-                Quantity_P := Quantity_P + SalesLine_LT."BET FN Canceled Quantity";
-                Amount_P := Amount_P + (SalesLine_LT."Unit Price" * SalesLine_LT."BET FN Canceled Quantity");
-            until SalesLine_LT.Next() = 0;
+                if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then begin
+                    Quantity := Quantity + SalesLine."BET FN Canceled Quantity";
+                    Amount := Amount + (SalesLine."Unit Price" * SalesLine."BET FN Canceled Quantity");
+                end else begin
+                    Quantity := Quantity + SalesLine."BET FN Quantity Canceled";
+                    Amount := Amount + (SalesLine."Unit Price" * SalesLine."BET FN Quantity Canceled");
+                end;
+            until SalesLine.Next() = 0;
     end;
 
     /// <summary>
@@ -761,45 +767,74 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <summary>
     /// UpdCanceledAmountLCY_FN.
     /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
     /// <returns>Return value of type Decimal.</returns>
-    procedure UpdCanceledAmountLCY_FN(var SalesLine_PT: Record "Sales Line"): Decimal
+    procedure UpdCanceledAmountLCY_FN(var SalesLine: Record "Sales Line"): Decimal
     var
-        Currency_LT: Record Currency;
-        CurrExchRate_LT: Record "Currency Exchange Rate";
-        SalesHeader_LT: Record "Sales Header";
-        Date_L: Date;
-        DiscountAmount_L: Decimal;
-        LineAmount_L: Decimal;
+        Currency: Record Currency;
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        SalesHeader: Record "Sales Header";
+        CanceledDiscountAmount: Decimal;
+        CanceledLineAmount: Decimal;
     begin
-        // Update "Canceled Amount (LCY)"
-        // aus Sales Line
-        if not SalesLine_PT."BET FN Canceled" then
-            exit;
-        // instead of: SalesHeader.GetDate()
-        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-        if SalesHeader_LT."Posting Date" <> 0D then
-            Date_L := SalesHeader_LT."Posting Date"
-        else
-            Date_L := WorkDate();
+        CanceledDiscountAmount := Round(Round(SalesLine."BET FN Canceled Quantity" * SalesLine."Unit Price",
+                                              Currency."Amount Rounding Precision") *
+                                        SalesLine."Line Discount %" / 100,
+                                        Currency."Amount Rounding Precision");
 
-        DiscountAmount_L := Round(Round(SalesLine_PT."BET FN Canceled Quantity" * SalesLine_PT."Unit Price", Currency_LT."Amount Rounding Precision")
-        *
-          SalesLine_PT."Line Discount %" / 100, Currency_LT."Amount Rounding Precision");
+        CanceledLineAmount := Round(SalesLine."BET FN Canceled Quantity" * SalesLine."Unit Price",
+                                    Currency."Amount Rounding Precision") -
+                              CanceledDiscountAmount;
 
-        LineAmount_L := Round(SalesLine_PT."BET FN Canceled Quantity" * SalesLine_PT."Unit Price", Currency_LT."Amount Rounding Precision") -
-          DiscountAmount_L;
+        GetSalesHeader(SalesLine, SalesHeader);
+        if SalesHeader."Currency Code" <> '' then begin
+            Currency.Get(SalesHeader."Currency Code");
+            SalesLine."BET FN Canceled Amount LCY" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(SalesLine.GetDate(),
+                                                                                                     Currency.Code,
+                                                                                                     CanceledLineAmount,
+                                                                                                     SalesHeader."Currency Factor"), Currency."Amount Rounding Precision")
+        end else
+            SalesLine."BET FN Canceled Amount LCY" := CanceledLineAmount;
 
-        Currency_LT.InitRoundingPrecision();
-
-        if SalesHeader_LT."Currency Code" <> '' then
-            SalesLine_PT."BET FN Canceled Amount LCY" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLine_PT."Currency Code", LineAmount_L,
-              SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision")
-        else
-            SalesLine_PT."BET FN Canceled Amount LCY" := Round(LineAmount_L, Currency_LT."Amount Rounding Precision");
-
+        SalesLine."BET FN Canceled Amount" := CanceledLineAmount;
     end;
 
+    /// <summary>
+    /// UpdateCanceledAmounts.
+    /// </summary>
+    /// <param name="SalesLine"></param>
+    /// <returns></returns>
+    procedure UpdateCanceledAmounts(var SalesLine: Record "Sales Line"): Decimal
+    var
+        Currency: Record Currency;
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        SalesHeader: Record "Sales Header";
+        CanceledDiscountAmount: Decimal;
+        CanceledLineAmount: Decimal;
+    begin
+        CanceledDiscountAmount := Round(Round(SalesLine."BET FN Quantity Canceled" * SalesLine."Unit Price",
+                                              Currency."Amount Rounding Precision") *
+                                        SalesLine."Line Discount %" / 100,
+                                        Currency."Amount Rounding Precision");
+
+        CanceledLineAmount := Round(SalesLine."BET FN Quantity Canceled" * SalesLine."Unit Price",
+                                    Currency."Amount Rounding Precision") -
+                              CanceledDiscountAmount;
+
+        GetSalesHeader(SalesLine, SalesHeader);
+        if SalesHeader."Currency Code" <> '' then begin
+            Currency.Get(SalesHeader."Currency Code");
+            SalesLine."BET FN Canceled Amount LCY" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(SalesLine.GetDate(),
+                                                                                                     Currency.Code,
+                                                                                                     CanceledLineAmount,
+                                                                                                     SalesHeader."Currency Factor"), Currency."Amount Rounding Precision")
+        end else
+            SalesLine."BET FN Canceled Amount LCY" := CanceledLineAmount;
+
+        SalesLine."BET FN Canceled Amount" := CanceledLineAmount;
+    end;
+
+    [Obsolete('#21730 use UpdCanceledAmountLCY_FN instead, procedure will be removed in future updates', '25.2')]
     /// <summary>
     /// CalcCanceledAmountLCY_FN.
     /// </summary>
@@ -822,14 +857,18 @@ codeunit 5079401 "BET FN Sales Line Functions"
             Date_L := WorkDate();
 
         if SalesLineSave_PT.Quantity <> 0 then begin
-            Currency_LT.InitRoundingPrecision();
-            if SalesHeader_LT."Currency Code" <> '' then
+            if SalesHeader_LT."Currency Code" <> '' then begin
+                Currency_LT.get(SalesHeader_LT."Currency Code");
+
                 exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLineSave_PT."Currency Code", (SalesLineSave_PT."Line Amount" /
                   SalesLineSave_PT.Quantity) * SalesLineSave_PT."BET FN Canceled Quantity", SalesHeader_LT."Currency Factor"),
                   Currency_LT."Amount Rounding Precision"))
-            else
+            end else begin
+                Currency_LT.InitRoundingPrecision();
+
                 exit(Round((SalesLineSave_PT."Line Amount" / SalesLineSave_PT.Quantity) * SalesLineSave_PT."BET FN Canceled Quantity",
                   Currency_LT."Amount Rounding Precision"));
+            end;
         end else
             exit(0);
 
@@ -1188,6 +1227,28 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure OnCreateDimFromDefaultDimOnBeforeCreateDim_FN(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var ShouldCreateDim: Boolean)
     begin
         ShouldCreateDim := true;
+    end;
+
+    /// <summary>
+    /// GetSalesHeader.
+    /// </summary>
+    /// <param name="SalesLine"></param>
+    /// <param name="SalesHeader"></param>
+    local procedure GetSalesHeader(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
+    var
+        Currency: Record Currency;
+    begin
+        SalesLine.TestField(SalesLine."Document No.");
+        if (SalesLine."Document Type" <> SalesHeader."Document Type") or (SalesLine."Document No." <> SalesHeader."No.") then begin
+            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+            if SalesHeader."Currency Code" = '' then
+                Currency.InitRoundingPrecision()
+            else begin
+                SalesHeader.TestField("Currency Factor");
+                Currency.Get(SalesHeader."Currency Code");
+                Currency.TestField("Amount Rounding Precision");
+            end;
+        end;
     end;
 
     [IntegrationEvent(false, false)]

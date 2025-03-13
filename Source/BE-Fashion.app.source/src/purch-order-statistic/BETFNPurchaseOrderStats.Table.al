@@ -422,7 +422,10 @@ table 5079410 "BET FN Purchase Order Stats"
                 PurchaseOrderStatisticTemp_PT."Original Quantity" := PurchaseOrderStatistic_LQ.Sum_Quantity - PurchaseOrderStatistic_LQ.Sum_Qty_overshipped;
 
             PurchaseOrderStatisticTemp_PT."Quantity Outst. Order" := PurchaseOrderStatistic_LQ.Sum_Outstanding_Quantity;
-            PurchaseOrderStatisticTemp_PT."Quantity Canceled" := PurchaseOrderStatistic_LQ.Sum_Canceled_Quantity;
+            if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                PurchaseOrderStatisticTemp_PT."Quantity Canceled" := PurchaseOrderStatistic_LQ.Sum_Canceled_Quantity
+            else
+                PurchaseOrderStatisticTemp_PT."Quantity Canceled" := PurchaseOrderStatistic_LQ.Sum_Quantity_Canceled;
             PurchaseOrderStatisticTemp_PT."Quantity Shipped" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received;
             PurchaseOrderStatisticTemp_PT."Quantity received" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received;
             PurchaseOrderStatisticTemp_PT."Quantity Invoiced" := PurchaseOrderStatistic_LQ.Sum_Quantity_Invoiced;
@@ -438,7 +441,10 @@ table 5079410 "BET FN Purchase Order Stats"
             PurchaseOrderStatisticTemp_PT."Amount (LCY)" := PurchaseOrderStatistic_LQ.Sum_Amount_LCY;
             PurchaseOrderStatisticTemp_PT."Amount (LCY) Outst. Order" := PurchaseOrderStatistic_LQ.Sum_Outstanding_Quantity * DecimalBuffer_L;
 
-            PurchaseOrderStatisticTemp_PT."Amount (LCY) Canceled" := PurchaseOrderStatistic_LQ.Sum_Canceled_Quantity * DecimalBuffer_L;
+            if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                PurchaseOrderStatisticTemp_PT."Amount (LCY) Canceled" := PurchaseOrderStatistic_LQ.Sum_Canceled_Quantity * DecimalBuffer_L
+            else
+                PurchaseOrderStatisticTemp_PT."Amount (LCY) Canceled" := PurchaseOrderStatistic_LQ.Sum_Quantity_Canceled * DecimalBuffer_L;
             PurchaseOrderStatisticTemp_PT."Amount (LCY) Shipped" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received * DecimalBuffer_L;
             PurchaseOrderStatisticTemp_PT."Amount (LCY) received" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received * DecimalBuffer_L;
             PurchaseOrderStatisticTemp_PT."Amount (LCY) Invoiced" := PurchaseOrderStatistic_LQ.Sum_Quantity_Invoiced * DecimalBuffer_L;

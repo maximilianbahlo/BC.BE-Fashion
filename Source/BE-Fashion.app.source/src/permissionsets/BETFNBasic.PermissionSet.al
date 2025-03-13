@@ -564,5 +564,9 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Currency Plan Header" = RIMD,
                 tabledata "BET FN Currency Plan Line" = RIMD,
                 tabledata "BET FN Shpg Stations Rel Rpt" = RIDM,
-                tabledata "BET FN Shipping Station" = RIDM;
+                tabledata "BET FN Shipping Station" = RIDM,
+                tabledata "BET FN Sales Cancel Entry" = RIDM,
+                tabledata "BET FN Sales Canc. Entry Ar." = RIDM,
+                tabledata "BET FN Purchase Cancel Entry" = RIDM,
+                tabledata "BET FN Purch. Canc. Entry Ar." = RIDM;
 }

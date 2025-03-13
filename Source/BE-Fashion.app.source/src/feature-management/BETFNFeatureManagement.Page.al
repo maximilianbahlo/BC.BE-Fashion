@@ -43,7 +43,6 @@ page 5407578 "BET FN Feature Management"
                 {
                     Caption = 'Enabled';
                     Editable = (not Rec."Is One Way") or (Rec.Enabled = Rec.Enabled::Disabled);
-                    ;
                     StyleExpr = EnabledForStyle;
 
                     trigger OnValidate()

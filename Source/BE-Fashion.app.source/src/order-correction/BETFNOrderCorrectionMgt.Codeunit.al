@@ -532,6 +532,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         SalesLine2: Record "Sales Line";
         SalesLine: Record "Sales Line";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         QuantityToCancel: Decimal;
         Window: Dialog;
         a: Integer;
@@ -567,14 +568,13 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 if SourceItem."BET FN Identification Nos Type" <> SourceItem."BET FN Identification Nos Type"::Default then
                     OrderCorrectionLine_PT.TestField("Variant Code");
 
-                if Decide2CorrectSourceLine2(
-                    OrderCorrectionHeader_PT.Type,
-                    Database::"Sales Line", SalesLine."Document Type",
-                    SalesLine."Document No.", SalesLine."Line No.",
-                    SalesLine."Outstanding Quantity",
-                    SalesLine."Shipment Date",
-                    OrderCorrectionLine_PT."New Shipment Date",
-                    QuantityToCancel)
+                if Decide2CorrectSourceLine2(OrderCorrectionHeader_PT.Type,
+                                             Database::"Sales Line", SalesLine."Document Type",
+                                             SalesLine."Document No.", SalesLine."Line No.",
+                                             SalesLine."Outstanding Quantity",
+                                             SalesLine."Shipment Date",
+                                             OrderCorrectionLine_PT."New Shipment Date",
+                                             QuantityToCancel)
                 then begin
 
                     OldSalesLine := SalesLine;
@@ -600,10 +600,14 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         OrderCorrectionLine_PT.Type::Cancel:
                             begin
                                 OnBeforeCancelSalesLine(OrderCorrectionLine_PT, SalesLine2, IsHandled);
-                                if not IsHandled then begin
-                                    SalesLine2.Validate("BET FN Canceled Quantity", SalesLine2."BET FN Canceled Quantity" + QuantityToCancel);
-                                    SalesLine2.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
-                                end;
+                                if not IsHandled then
+                                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then begin
+                                        SalesLine2.Validate("BET FN Canceled Quantity", SalesLine2."BET FN Canceled Quantity" + QuantityToCancel);
+                                        SalesLine2.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
+                                    end else begin
+                                        SalesLine2."BET FN Cancel Reason Code" := OrderCorrectionHeader_PT."Cancel Reason Code";
+                                        SalesLine2.Validate("BET FN Qty. to Cancel", QuantityToCancel);
+                                    end;
                                 OnAfterCancelSalesLine(OrderCorrectionLine_PT, SalesLine2);
 
                                 if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
@@ -670,13 +674,33 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     IsHandled := false;
                     OnBeforeCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2, NewSalesLine, OldSalesLine, IsHandled);
                     if not IsHandled then
-                        CreateCorrectionEntry(OrderCorrectionLine_PT, OrderCorrectionHeader_PT."Posted Corr. Document No.",
-                                              Database::"Sales Line", SalesLine2."Document Type", SalesLine2."Document No.",
-                                              SalesLine2."Line No.",
-                                              NewSalesLine."Line No.",
-                                              0, SalesLine2."Sell-to Customer No.",
-                                              OldSalesLine.Quantity, SalesLine2."BET FN Canceled Quantity" - OldSalesLine."BET FN Canceled Quantity",
-                                              SalesLine2."Shipment Date");
+                        if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                            CreateCorrectionEntry(OrderCorrectionLine_PT,
+                                                  OrderCorrectionHeader_PT."Posted Corr. Document No.",
+                                                  Database::"Sales Line",
+                                                  SalesLine2."Document Type",
+                                                  SalesLine2."Document No.",
+                                                  SalesLine2."Line No.",
+                                                  NewSalesLine."Line No.",
+                                                  0,
+                                                  SalesLine2."Sell-to Customer No.",
+                                                  OldSalesLine.Quantity,
+                                                  SalesLine2."BET FN Canceled Quantity" - OldSalesLine."BET FN Canceled Quantity",
+                                                  SalesLine2."Shipment Date")
+                        else
+                            CreateCorrectionEntry(OrderCorrectionLine_PT,
+                                                  OrderCorrectionHeader_PT."Posted Corr. Document No.",
+                                                  Database::"Sales Line",
+                                                  SalesLine2."Document Type",
+                                                  SalesLine2."Document No.",
+                                                  SalesLine2."Line No.",
+                                                  NewSalesLine."Line No.",
+                                                  0,
+                                                  SalesLine2."Sell-to Customer No.",
+                                                  OldSalesLine.Quantity,
+                                                  SalesLine2."BET FN Quantity Canceled" - OldSalesLine."BET FN Quantity Canceled",
+                                                  SalesLine2."Shipment Date");
+
                     OnAfterCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2, NewSalesLine, OldSalesLine);
                 end;
             until SalesLine.Next() = 0;
@@ -685,14 +709,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Window.Close();
     end;
 
-    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20];
-                                                                                                                                                                                 DocumentLineNo_P: Integer;
-                                                                                                                                                                                 NewDocumentLineNo_P: Integer;
-                                                                                                                                                                                 SourceType_P: Option Customer,Locaton;
-                                                                                                                                                                                 SourceNo_P: Code[20];
-                                                                                                                                                                                 Qty_P: Decimal;
-                                                                                                                                                                                 CanceldeQty_P: Decimal;
-                                                                                                                                                                                 OldShipmentDate_P: Date)
+    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; NewDocumentLineNo_P: Integer; SourceType_P: Option Customer,Locaton; SourceNo_P: Code[20]; Qty_P: Decimal; CanceldeQty_P: Decimal; OldShipmentDate_P: Date)
     var
         PostOrderCorrectionEntry_LT: Record "BET FN Posting Order Cor Ent";
         Customer_LT: Record Customer;

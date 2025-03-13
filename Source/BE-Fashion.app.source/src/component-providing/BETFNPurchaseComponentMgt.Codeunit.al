@@ -116,7 +116,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             if not PurchaseComponentLine_LT."Manual changed" then
                 QtyChange_L := PurchaseLine_PT.Quantity <> xPurchaseLine_PT.Quantity;
 
-            CancelQtyChange_L := PurchaseLine_PT."BET FN Canceled Quantity" <> xPurchaseLine_PT."BET FN Canceled Quantity";
+            if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                CancelQtyChange_L := PurchaseLine_PT."BET FN Canceled Quantity" <> xPurchaseLine_PT."BET FN Canceled Quantity"
+            else
+                CancelQtyChange_L := PurchaseLine_PT."BET FN Quantity Canceled" <> xPurchaseLine_PT."BET FN Quantity Canceled";
 
             if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
                 OverShipQtyChange_L := PurchaseLine_PT."Over-Receipt Quantity" <> xPurchaseLine_PT."Over-Receipt Quantity"
@@ -134,7 +137,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                 PurchaseComponentLine_LT."Purch. Outstanding Qty. (Base)" := PurchaseLine_PT."Outstanding Qty. (Base)";
 
                 if CancelQtyChange_L then
-                    PurchaseComponentLine_LT."Canceled Qty. to Provide" := PurchaseComponentLine_LT."Component Quantity" * PurchaseLine_PT."BET FN Canceled Quantity";
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        PurchaseComponentLine_LT."Canceled Qty. to Provide" := PurchaseComponentLine_LT."Component Quantity" * PurchaseLine_PT."BET FN Canceled Quantity"
+                    else
+                        PurchaseComponentLine_LT."Canceled Qty. to Provide" := PurchaseComponentLine_LT."Component Quantity" * PurchaseLine_PT."BET FN Quantity Canceled";
+
                 PurchaseComponentLine_LT.Validate("Component Quantity");
                 PurchaseComponentLine_LT.Modify();
             end;
@@ -276,6 +283,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         NEWPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         PurchaseLine_LT: Record "Purchase Line";
         ConfirmManagement: Codeunit "Confirm Management";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         LineNo_L: Integer;
         CopyComponentQst: Label 'Do You really want to copy the component "%1" to all other lines of purchase order "%2"?', Comment = '%1, %2';
     begin
@@ -312,7 +320,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             NEWPurchaseComponentLine_LT."Quantity Provided" := 0;
             NEWPurchaseComponentLine_LT."Consumed Quantity" := 0;
             NEWPurchaseComponentLine_LT."Quantity Provided not Consumed" := 0;
-            NEWPurchaseComponentLine_LT."Canceled Qty. to Provide" := NEWPurchaseComponentLine_LT."Component Quantity" * PurchaseLine_LT."BET FN Canceled Quantity";
+            if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                NEWPurchaseComponentLine_LT."Canceled Qty. to Provide" := NEWPurchaseComponentLine_LT."Component Quantity" * PurchaseLine_LT."BET FN Canceled Quantity"
+            else
+                NEWPurchaseComponentLine_LT."Canceled Qty. to Provide" := NEWPurchaseComponentLine_LT."Component Quantity" * PurchaseLine_LT."BET FN Quantity Canceled";
+
             NEWPurchaseComponentLine_LT."Original Component Quantity" := NEWPurchaseComponentLine_LT."Component Quantity";
             NEWPurchaseComponentLine_LT.Validate("Component Quantity");
             NEWPurchaseComponentLine_LT.Modify();
@@ -703,7 +715,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         Clear(OverShipQtyChange);
 
         QtyChange := PurchaseLine.Quantity <> xPurchaseLine.Quantity;
-        CancelQtyChange := PurchaseLine."BET FN Canceled Quantity" <> xPurchaseLine."BET FN Canceled Quantity";
+        if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+            CancelQtyChange := PurchaseLine."BET FN Canceled Quantity" <> xPurchaseLine."BET FN Canceled Quantity"
+        else
+            CancelQtyChange := PurchaseLine."BET FN Quantity Canceled" <> xPurchaseLine."BET FN Quantity Canceled";
 
         if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
             OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity"
@@ -727,7 +742,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             BETFNPurchaseComponentLine."Purch. Outstanding Qty. (Base)" := PurchaseLine."Outstanding Qty. (Base)";
 
             if CancelQtyChange then
-                BETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchaseComponentLine."Component Quantity" * PurchaseLine."BET FN Canceled Quantity";
+                if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    BETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchaseComponentLine."Component Quantity" * PurchaseLine."BET FN Canceled Quantity"
+                else
+                    BETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchaseComponentLine."Component Quantity" * PurchaseLine."BET FN Quantity Canceled";
 
             if OverShipQtyChange then //dont change Quantity, because the Quantity was shipped to the producer , only reduce the component quantity for the Consumpation..
                 BETFNPurchaseComponentLine.Validate(Quantity)

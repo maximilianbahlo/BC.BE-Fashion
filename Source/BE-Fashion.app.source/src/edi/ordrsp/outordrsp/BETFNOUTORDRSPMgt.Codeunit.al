@@ -416,7 +416,9 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT: Record "BET FN OUT ORDRSP Line";
         Item_LT: Record Item;
         ShipToCode_LT: Record "Ship-to Address";
+        BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         Parameter_L: Code[10];
         ErrorText_L: Text;
         ConstMessageName_L: Text[6];
@@ -474,8 +476,19 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT."Item Descr." := Item_LT.Description;
         OUTORDRSPLine_LT."Order Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT.Quantity), 1, MaxStrLen(OUTORDRSPLine_LT."Order Quantity"));
         OUTORDRSPLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesLine_PT."Unit of Measure Code");
-        OUTORDRSPLine_LT."Quantity Difference" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."BET FN Canceled Quantity"), 1, MaxStrLen(OUTORDRSPLine_LT."Quantity Difference"));
-        OUTORDRSPLine_LT."Qty. Difference Reason Code" := CopyStr(SalesLine_PT."BET FN Cancel Reason Code", 1, MaxStrLen(OUTORDRSPLine_LT."Qty. Difference Reason Code"));
+        if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then begin
+            OUTORDRSPLine_LT."Quantity Difference" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."BET FN Quantity Canceled"), 1, MaxStrLen(OUTORDRSPLine_LT."Quantity Difference"));
+
+            BETFNSalesCancelEntry.Reset();
+            BETFNSalesCancelEntry.SetRange("Document Type", SalesLine_PT."Document Type");
+            BETFNSalesCancelEntry.SetRange("Document No.", SalesLine_PT."Document No.");
+            BETFNSalesCancelEntry.SetRange("Document Line No.", SalesLine_PT."Line No.");
+            if BETFNSalesCancelEntry.FindLast() then
+                OUTORDRSPLine_LT."Qty. Difference Reason Code" := CopyStr(BETFNSalesCancelEntry."Cancel Reason Code", 1, MaxStrLen(OUTORDRSPLine_LT."Qty. Difference Reason Code"));
+        end else begin
+            OUTORDRSPLine_LT."Quantity Difference" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."BET FN Canceled Quantity"), 1, MaxStrLen(OUTORDRSPLine_LT."Quantity Difference"));
+            OUTORDRSPLine_LT."Qty. Difference Reason Code" := CopyStr(SalesLine_PT."BET FN Cancel Reason Code", 1, MaxStrLen(OUTORDRSPLine_LT."Qty. Difference Reason Code"));
+        end;
         OUTORDRSPLine_LT."Changing Reason Code" := '';
         OUTORDRSPLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price"), 1, MaxStrLen(OUTORDRSPLine_LT."Net Price"));
         OUTORDRSPLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price"), 1, MaxStrLen(OUTORDRSPLine_LT."Suggested Retail Price"));

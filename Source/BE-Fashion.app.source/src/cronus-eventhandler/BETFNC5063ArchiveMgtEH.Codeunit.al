@@ -27,10 +27,14 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStoreSalesDocument, '', false, false)]
     local procedure OnAfterStoreSalesDocument_FN(var SalesHeader: Record "Sales Header"; var SalesHeaderArchive: Record "Sales Header Archive")
     var
-        ArchiveManagementFunctions_LC: Codeunit "BET FN Archive Mgt Funcs";
+        BETFNArchiveMgtFuncs: Codeunit "BET FN Archive Mgt Funcs";
+        BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
         // [cronus-object-functions] Set "Last archived version".
-        ArchiveManagementFunctions_LC.ResetLastSalesArchiv_FN(SalesHeaderArchive);
+        BETFNArchiveMgtFuncs.ResetLastSalesArchiv_FN(SalesHeaderArchive);
+
+        // [cancel-entry] Archive cancel entries.
+        BETFNCancelMgt.ArchiveSalesCancelEntries(SalesHeaderArchive."Document Type", SalesHeaderArchive."No.", SalesHeaderArchive."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStorePurchLineArchive, '', false, false)]
@@ -54,10 +58,14 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStorePurchDocument, '', false, false)]
     local procedure OnAfterStorePurchDocument_FN(var PurchaseHeader: Record "Purchase Header"; var PurchaseHeaderArchive: Record "Purchase Header Archive")
     var
-        ArchiveManagementFunctions_LC: Codeunit "BET FN Archive Mgt Funcs";
+        BETFNArchiveMgtFuncs: Codeunit "BET FN Archive Mgt Funcs";
+        BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
         // [cronus-object-functions] Set "Last archived version".
-        ArchiveManagementFunctions_LC.ResetLastPurchArchiv_FN(PurchaseHeaderArchive);
+        BETFNArchiveMgtFuncs.ResetLastPurchArchiv_FN(PurchaseHeaderArchive);
+
+        // [cancel-entry] Archive cancel entries.
+        BETFNCancelMgt.ArchivePurchaseCancelEntries(PurchaseHeaderArchive."Document Type", PurchaseHeaderArchive."No.", PurchaseHeaderArchive."Doc. No. Occurrence", PurchaseHeaderArchive."Version No.");
     end;
 }
 

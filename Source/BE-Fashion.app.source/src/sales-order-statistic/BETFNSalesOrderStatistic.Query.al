@@ -175,6 +175,10 @@ query 5407542 "BET FN Sales Order Statistic"
                 {
                     Method = Sum;
                 }
+                column(Sum_Quantity_Canceled; "BET FN Quantity Canceled")
+                {
+                    Method = Sum;
+                }
                 column(Sum_Quantity_Shipped; "Quantity Shipped")
                 {
                     Method = Sum;

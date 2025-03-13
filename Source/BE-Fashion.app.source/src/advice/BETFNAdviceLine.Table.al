@@ -503,6 +503,16 @@ table 5079407 "BET FN Advice Line"
                 "Canceled Qty." := "Canceled Qty. (Base)";
             end;
         }
+        field(55; "Order Quantity Canceled"; Decimal)
+        {
+
+            CalcFormula = sum("Purchase Line"."BET FN Quantity Canceled" where("Document Type" = const(Order),
+                                                                         "Document No." = field("Source No."),
+                                                                         "Line No." = field("Source Line No.")));
+            Caption = 'Quantity Canceled (Order)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 
     keys

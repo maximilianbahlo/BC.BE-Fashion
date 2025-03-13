@@ -42,6 +42,32 @@ pageextension 5407877 "BET FN Purch Ord Arch Subp Ext" extends "Purchase Order A
                                   "Version No." = field("Version No.");
                 RunPageMode = View;
             }
+            action("BET FN Cancel Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Cancel Entries Archive';
+                ToolTip = 'Cancel Entries Archive';
+                Image = CancelledEntries;
+                Visible = UseCancelEntries;
+                Enabled = UseCancelEntries;
+                RunObject = page "BET FN Purch Canc. Entries Ar.";
+                RunPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("Document No."),
+                              "Document Line No." = field("Line No."),
+                              "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
+                              "Version No." = field("Version No.");
+                RunPageMode = View;
+            }
         }
     }
+
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        UseCancelEntries: Boolean;
+
+    trigger OnOpenPage()
+    begin
+        UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
+    end;
+
 }

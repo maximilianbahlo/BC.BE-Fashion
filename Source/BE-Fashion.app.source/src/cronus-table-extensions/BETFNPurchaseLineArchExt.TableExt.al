@@ -602,6 +602,23 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             DataClassification = CustomerContent;
         }
         #endregion FN KBS
+        field(5407835; "BET FN Quantity Canceled"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Quantity Canceled';
+            Editable = false;
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies how many units of the item on the line have been canceled.';
+        }
+        field(5407836; "BET FN Canceled Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = Rec."Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Canceled Amount';
+            Editable = false;
+            ToolTip = 'Specifies the value of the Canceled Amount field.';
+        }
     }
 
     keys

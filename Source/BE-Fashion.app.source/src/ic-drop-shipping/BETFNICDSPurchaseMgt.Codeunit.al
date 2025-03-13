@@ -162,6 +162,10 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
     var
         PurchaseLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
+        BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
+        BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -175,10 +179,41 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
                             SalesLine.Get(SalesLine."Document Type"::Order, PurchaseLine."Sales Order No.", PurchaseLine."Sales Order Line No.");
                             if PurchaseLine.Quantity <> SalesLine.Quantity then begin
                                 PurchaseLine.Validate(Quantity, SalesLine.Quantity);
-                                PurchaseLine."BET FN Canceled" := SalesLine."BET FN Canceled";
-                                PurchaseLine."BET FN Cancel Reason Code" := SalesLine."BET FN Cancel Reason Code";
-                                PurchaseLine."BET FN Canceled Quantity" := SalesLine."BET FN Canceled Quantity";
-                                PurchaseLine."BET FN Cancel Date" := SalesLine."BET FN Cancel Date";
+                                if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then begin
+                                    PurchaseLine."BET FN Canceled" := SalesLine."BET FN Canceled";
+                                    PurchaseLine."BET FN Cancel Date" := SalesLine."BET FN Cancel Date";
+                                    PurchaseLine."BET FN Canceled Quantity" := SalesLine."BET FN Canceled Quantity";
+                                    PurchaseLine."BET FN Cancel Reason Code" := SalesLine."BET FN Cancel Reason Code";
+                                end else begin
+                                    PurchaseLine."BET FN Quantity Canceled" := SalesLine."BET FN Quantity Canceled";
+
+                                    BETFNSalesCancelEntry.Reset();
+                                    BETFNSalesCancelEntry.SetCurrentKey("Document Type", "Document No.", "Document Line No.");
+                                    BETFNSalesCancelEntry.SetRange("Document Type", SalesLine."Document Type");
+                                    BETFNSalesCancelEntry.SetRange("Document No.", SalesLine."Document No.");
+                                    BETFNSalesCancelEntry.SetRange("Document Line No.", SalesLine."Line No.");
+                                    if BETFNSalesCancelEntry.Find('-') then begin
+                                        BETFNPurchaseCancelEntry.Reset();
+                                        BETFNPurchaseCancelEntry.SetRange("Document Type", PurchaseLine."Document Type");
+                                        BETFNPurchaseCancelEntry.SetRange("Document No.", PurchaseLine."Document No.");
+                                        BETFNPurchaseCancelEntry.SetRange("Document Line No.", PurchaseLine."Line No.");
+                                        if not BETFNPurchaseCancelEntry.IsEmpty then
+                                            BETFNPurchaseCancelEntry.DeleteAll();
+
+                                        repeat
+                                            BETFNPurchaseCancelEntry.Init();
+                                            BETFNPurchaseCancelEntry.TransferFields(BETFNSalesCancelEntry);
+                                            BETFNPurchaseCancelEntry."Entry No." := 0;
+                                            BETFNPurchaseCancelEntry."Document Type" := PurchaseLine."Document Type";
+                                            BETFNPurchaseCancelEntry."Document No." := PurchaseLine."Document No.";
+                                            BETFNPurchaseCancelEntry."Document Line No." := PurchaseLine."Line No.";
+                                            BETFNPurchaseCancelEntry.Insert();
+                                        until BETFNSalesCancelEntry.Next() = 0;
+
+                                        BETFNPurchaseLineFunctions.UpdateCanceledAmounts(PurchaseLine);
+                                    end;
+                                end;
+
                             end;
 
                             if PurchaseLine."Expected Receipt Date" <> SalesLine."Shipment Date" then
@@ -199,7 +234,14 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
             until PurchaseLine.Next() = 0;
     end;
 
-    procedure SetSalesHeaderForDropShipmentSelection(var PurchaseHeader: Record "Purchase Header"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    procedure SetSalesHeaderForDropShipmentSelection(var
+                                                         PurchaseHeader: Record "Purchase Header";
+
+    var
+        SalesHeader: Record "Sales Header";
+
+    var
+        IsHandled: Boolean)
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         Location: Record Location;

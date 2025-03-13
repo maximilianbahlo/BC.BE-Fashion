@@ -1238,6 +1238,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
     end;
 
+    [Obsolete('#21730 use UpdCanceledAmountLCY_FN instead, procedure will be removed in future updates', '25.2')]
     /// <summary>
     /// CalcCanceledAmountLCY_FN.
     /// </summary>
@@ -1250,15 +1251,17 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchHeader_LT: Record "Purchase Header";
     begin
         if PurchaseLineSave_PT.Quantity <> 0 then begin
-            Currency_LT.InitRoundingPrecision();
             GetPurchHeader(PurchaseLineSave_PT, PurchHeader_LT);
-            if PurchHeader_LT."Currency Code" <> '' then
-                exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(PurchaseLineSave_PT.GetDate(), PurchaseLineSave_PT."Currency Code", (PurchaseLineSave_PT."Line Amount" /
+            if PurchHeader_LT."Currency Code" <> '' then begin
+                Currency_LT.Get(PurchHeader_LT."Currency Code");
+                exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(PurchaseLineSave_PT.GetDate(), Currency_LT.Code, (PurchaseLineSave_PT."Line Amount" /
                   PurchaseLineSave_PT.Quantity) * PurchaseLineSave_PT."BET FN Canceled Quantity", PurchHeader_LT."Currency Factor"),
                   Currency_LT."Amount Rounding Precision"))
-            else
+            end else begin
+                Currency_LT.InitRoundingPrecision();
                 exit(Round((PurchaseLineSave_PT."Line Amount" / PurchaseLineSave_PT.Quantity) * PurchaseLineSave_PT."BET FN Canceled Quantity",
                   Currency_LT."Amount Rounding Precision"));
+            end;
         end else
             exit(0);
     end;
@@ -1266,33 +1269,71 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <summary>
     /// UpdCanceledAmountLCY_FN.
     /// </summary>
-    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
     /// <returns>Return value of type Decimal.</returns>
-    procedure UpdCanceledAmountLCY_FN(var PurchaseLine_PT: Record "Purchase Line"): Decimal
+    procedure UpdCanceledAmountLCY_FN(var PurchaseLine: Record "Purchase Line"): Decimal
     var
-        Currency_LT: Record Currency;
-        CurrExchRate_LT: Record "Currency Exchange Rate";
-        PurchHeader_LT: Record "Purchase Header";
-        DiscountAmount_L: Decimal;
-        LineAmount_L: Decimal;
+        Currency: Record Currency;
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        PurchHeader: Record "Purchase Header";
+        CanceledDiscountAmount: Decimal;
+        CanceledLineAmount: Decimal;
     begin
-        if not PurchaseLine_PT."BET FN Canceled" then
-            exit;
+        CanceledDiscountAmount := Round(Round(PurchaseLine."BET FN Canceled Quantity" * PurchaseLine."Direct Unit Cost",
+                                              Currency."Amount Rounding Precision") *
+                                        PurchaseLine."Line Discount %" / 100,
+                                        Currency."Amount Rounding Precision");
 
-        DiscountAmount_L := Round(Round(PurchaseLine_PT."BET FN Canceled Quantity" *
-                            PurchaseLine_PT."Direct Unit Cost", Currency_LT."Amount Rounding Precision") *
-                            PurchaseLine_PT."Line Discount %" / 100, Currency_LT."Amount Rounding Precision");
+        CanceledLineAmount := Round(PurchaseLine."BET FN Canceled Quantity" * PurchaseLine."Direct Unit Cost",
+                                    Currency."Amount Rounding Precision") -
+                              CanceledDiscountAmount;
 
-        LineAmount_L := Round(PurchaseLine_PT."BET FN Canceled Quantity" * PurchaseLine_PT."Direct Unit Cost",
-                        Currency_LT."Amount Rounding Precision") - DiscountAmount_L;
+        GetPurchHeader(PurchaseLine, PurchHeader);
+        if PurchHeader."Currency Code" <> '' then begin
+            Currency.Get(PurchHeader."Currency Code");
+            PurchaseLine."BET FN Canceled Amount LCY" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(PurchaseLine.GetDate(),
+                                                                                                        Currency.Code,
+                                                                                                        CanceledLineAmount,
+                                                                                                        PurchHeader."Currency Factor"), Currency."Amount Rounding Precision")
+        end else
+            PurchaseLine."BET FN Canceled Amount LCY" := CanceledLineAmount;
 
-        Currency_LT.InitRoundingPrecision();
-        GetPurchHeader(PurchaseLine_PT, PurchHeader_LT);
-        if PurchHeader_LT."Currency Code" <> '' then
-            PurchaseLine_PT."BET FN Canceled Amount LCY" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(PurchaseLine_PT.GetDate(), PurchaseLine_PT."Currency Code", LineAmount_L,
-              PurchHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision")
-        else
-            PurchaseLine_PT."BET FN Canceled Amount LCY" := Round(LineAmount_L, Currency_LT."Amount Rounding Precision");
+        PurchaseLine."BET FN Canceled Amount" := CanceledLineAmount;
+    end;
+
+    /// <summary>
+    /// UpdateCanceledAmounts.
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <returns></returns>
+    procedure UpdateCanceledAmounts(var PurchaseLine: Record "Purchase Line"): Decimal
+    var
+        Currency: Record Currency;
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        PurchaseHeader: Record "Purchase Header";
+        CanceledDiscountAmount: Decimal;
+        CanceledLineAmount: Decimal;
+    begin
+        CanceledDiscountAmount := Round(Round(PurchaseLine."BET FN Quantity Canceled" * PurchaseLine."Direct Unit Cost",
+                                              Currency."Amount Rounding Precision") *
+                                        PurchaseLine."Line Discount %" / 100,
+                                        Currency."Amount Rounding Precision");
+
+        CanceledLineAmount := Round(PurchaseLine."BET FN Quantity Canceled" * PurchaseLine."Direct Unit Cost",
+                                    Currency."Amount Rounding Precision") -
+                              CanceledDiscountAmount;
+
+        GetPurchHeader(PurchaseLine, PurchaseHeader);
+        if PurchaseHeader."Currency Code" <> '' then begin
+            Currency.Get(PurchaseHeader."Currency Code");
+            PurchaseLine."BET FN Canceled Amount LCY" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(PurchaseLine.GetDate(),
+                                                                                                        Currency.Code,
+                                                                                                        CanceledLineAmount,
+                                                                                                        PurchaseHeader."Currency Factor"), Currency."Amount Rounding Precision")
+        end else
+            PurchaseLine."BET FN Canceled Amount LCY" := CanceledLineAmount;
+
+        PurchaseLine."BET FN Canceled Amount" := CanceledLineAmount;
     end;
 
     /// <summary>

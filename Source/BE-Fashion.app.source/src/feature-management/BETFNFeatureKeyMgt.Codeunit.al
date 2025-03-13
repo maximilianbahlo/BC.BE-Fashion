@@ -8,6 +8,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         CronusOverReceiptHandlingLbl: Label 'Be-Fashion-32384-CronusOverReceipt-20240726', Locked = true;
         CronusEDIFieldLengthLbl: Label 'Be-Fashion-32422-EDIFieldLength-20241108', Locked = true;
         IngredientContentFibreLbl: Label 'Be-Fashion-34007-IngredientContentFibre-20241210', Locked = true;
+        CancelEntryLbl: Label 'Be-Fashion-21730-CancelEntry-20250110', Locked = true;
         PurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
         ShippingStationLbl: Label 'Be-Fashion-5407509-ShippingStation-20250214', Locked = true;
 
@@ -49,6 +50,12 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         OnIsShippingStationEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
     #endregion [enabled functions]
+
+    procedure IsCancelEntryEnabled() FeatureEnabled: Boolean;
+    begin
+        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetCancelEntryFeatureKey());
+        OnIsCancelEntryEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
+    end;
 
     #region [create feature key functions]
     internal procedure CreateCronusWhseShipmentPostingFeatureKey()
@@ -125,7 +132,27 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
         BETFNFeatureKey.Description := 'Use Fibre Assignement in Ingrediet Content.';
         BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/34007/';
-        BETFNFeatureKey."Is One Way" := false;
+        BETFNFeatureKey."Is One Way" := true;
+        BETFNFeatureKey."Data Update Required" := false;
+        BETFNFeatureKey.Insert();
+    end;
+
+    internal procedure CreateCancelEntryFeatureKey()
+    var
+        BETFNFeatureKey: Record "BET FN Feature Key";
+        FeatureKeyLbl: Text[50];
+    begin
+        FeatureKeyLbl := GetCancelEntryFeatureKey();
+
+        if BETFNFeatureKey.Get(FeatureKeyLbl) then
+            exit;
+
+        BETFNFeatureKey.Init();
+        BETFNFeatureKey.ID := FeatureKeyLbl;
+        BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
+        BETFNFeatureKey.Description := 'Use Cancel Entries.';
+        BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/21730/';
+        BETFNFeatureKey."Is One Way" := true;
         BETFNFeatureKey."Data Update Required" := false;
         BETFNFeatureKey.Insert();
     end;
@@ -189,7 +216,12 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         exit(this.IngredientContentFibreLbl);
     end;
 
-    internal procedure GetShippingStationFeatureKey(): Text[50]
+    internal procedure GetCancelEntryFeatureKey(): Text[50]
+    begin
+        exit(CancelEntryLbl);
+    end;
+
+internal procedure GetShippingStationFeatureKey(): Text[50]
     begin
         exit(ShippingStationLbl);
     end;
@@ -201,13 +233,13 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     #endregion [get feature key functions]
 
     #region [handle feature enable/disable confirmed]
-
     internal procedure HandleOnAfterFeatureDisableConfirmed(BETFNFeatureKey: Record "BET FN Feature Key")
     begin
         case BETFNFeatureKey.ID of
             this.CronusWhseShipmentPostingLbl:
                 this.DisableCronusWhseShipmentPosting();
-
+            this.CancelEntryLbl:
+                this.DisableCancelEntry();
             this.CronusOverReceiptHandlingLbl:
                 this.DisableCronusOverReceiptHandling();
             this.ShippingStationLbl:
@@ -220,6 +252,8 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     internal procedure HandleOnAfterFeatureEnableConfirmed(BETFNFeatureKey: Record "BET FN Feature Key")
     begin
         case BETFNFeatureKey.ID of
+            this.CancelEntryLbl:
+                this.BETFNCancelEntryConversion();
             this.CronusOverReceiptHandlingLbl:
                 this.ShowOverReceiptBIMessage();
             this.CronusEDIFieldLengthLbl:
@@ -292,6 +326,15 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
 
+    local procedure DisableCancelEntry()
+    var
+        BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
+    begin
+        BETFNFeatureDataUpdateSts.Reset();
+        BETFNFeatureDataUpdateSts.SetRange("Feature Key", GetCancelEntryFeatureKey());
+        BETFNFeatureDataUpdateSts.DeleteAll();
+    end;
+
     local procedure BETFNEDIItemCategoryConvUpgrade()
     var
 #pragma warning disable AL0432
@@ -324,7 +367,183 @@ codeunit 5079386 "BET FN Feature Key Mgt"
             until BETFNEDIItemCategoryConv.Next() = 0;
     end;
 
-    local procedure ShowOverReceiptBIMessage()
+    local procedure BETFNCancelEntryConversion()
+    var
+        BETFNSalesCancelEntry: Record "BET FN Sales Cancel Entry";
+        BETFNSalesCancEntryAr: Record "BET FN Sales Canc. Entry Ar.";
+        SalesLine: Record "Sales Line";
+        SalesLineArchive: Record "Sales Line Archive";
+        BETFNPurchaseCancelEntry: Record "BET FN Purchase Cancel Entry";
+        BETFNPurchCancEntryAr: Record "BET FN Purch. Canc. Entry Ar.";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseLineArchive: Record "Purchase Line Archive";
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+        IsHandled: Boolean;
+    begin
+        OnBeforeBETFNCancelEntryConversion(IsHandled);
+        if IsHandled then
+            exit;
+
+        BETFNSalesCancelEntry.Reset();
+        if not BETFNSalesCancelEntry.IsEmpty() then
+            BETFNSalesCancelEntry.DeleteAll();
+
+        BETFNSalesCancEntryAr.Reset();
+        if not BETFNSalesCancEntryAr.IsEmpty() then
+            BETFNSalesCancEntryAr.DeleteAll();
+
+        BETFNPurchaseCancelEntry.Reset();
+        if not BETFNPurchaseCancelEntry.IsEmpty() then
+            BETFNPurchaseCancelEntry.DeleteAll();
+
+        BETFNPurchCancEntryAr.Reset();
+        if not BETFNPurchCancEntryAr.IsEmpty() then
+            BETFNPurchCancEntryAr.DeleteAll();
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        if SalesLine.FindSet() then
+            repeat
+                if SalesLine."BET FN Canceled Quantity" <> 0 then begin
+                    Clear(BETFNSalesCancelEntry);
+                    BETFNSalesCancelEntry.Init();
+                    BETFNSalesCancelEntry."Document Type" := SalesLine."Document Type";
+                    BETFNSalesCancelEntry."Document No." := SalesLine."Document No.";
+                    BETFNSalesCancelEntry."Document Line No." := SalesLine."Line No.";
+                    BETFNSalesCancelEntry."Quantity" := Abs(SalesLine."BET FN Canceled Quantity");
+                    BETFNSalesCancelEntry."Cancel Reason Code" := SalesLine."BET FN Cancel Reason Code";
+                    BETFNSalesCancelEntry."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancelEntry."Cancel (User)"));
+                    BETFNSalesCancelEntry."Cancel (Date)" := SalesLine."BET FN Cancel Date";
+                    BETFNSalesCancelEntry."Cancel (Time)" := Time;
+                    BETFNSalesCancelEntry.Insert();
+
+                    SalesLine."BET FN Quantity Canceled" := SalesLine."BET FN Canceled Quantity";
+                    SalesLine."BET FN Canceled Quantity" := 0;
+                    SalesLine."BET FN Cancel Date" := 0D;
+                    SalesLine."BET FN Cancel Reason Code" := '';
+                    SalesLine."BET FN Canceled" := true;
+                    BETFNSalesLineFunctions.UpdateCanceledAmounts(SalesLine);
+                end else begin
+                    SalesLine."BET FN Canceled Quantity" := 0;
+                    SalesLine."BET FN Cancel Date" := 0D;
+                    SalesLine."BET FN Cancel Reason Code" := '';
+                    SalesLine."BET FN Canceled" := false;
+                    BETFNSalesLineFunctions.UpdateCanceledAmounts(SalesLine);
+                end;
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+
+
+        SalesLineArchive.Reset();
+        SalesLineArchive.SetRange("Document Type", SalesLineArchive."Document Type"::Order);
+        SalesLineArchive.SetRange(Type, SalesLineArchive.Type::Item);
+        if SalesLineArchive.FindSet() then
+            repeat
+                if SalesLineArchive."BET FN Canceled Quantity" <> 0 then begin
+                    Clear(BETFNSalesCancEntryAr);
+                    BETFNSalesCancEntryAr.Init();
+                    BETFNSalesCancEntryAr."Document Type" := SalesLineArchive."Document Type";
+                    BETFNSalesCancEntryAr."Document No." := SalesLineArchive."Document No.";
+                    BETFNSalesCancEntryAr."Document Line No." := SalesLineArchive."Line No.";
+                    BETFNSalesCancEntryAr."Doc. No. Occurrence" := SalesLineArchive."Doc. No. Occurrence";
+                    BETFNSalesCancEntryAr."Version No." := SalesLineArchive."Version No.";
+                    BETFNSalesCancEntryAr."Quantity" := Abs(SalesLineArchive."BET FN Canceled Quantity");
+                    BETFNSalesCancEntryAr."Cancel Reason Code" := SalesLineArchive."BET FN Cancel Reason Code";
+                    BETFNSalesCancEntryAr."Cancel (User)" := CopyStr(UserId(), 1, MaxStrLen(BETFNSalesCancEntryAr."Cancel (User)"));
+                    BETFNSalesCancEntryAr."Cancel (Date)" := Today;
+                    BETFNSalesCancEntryAr."Cancel (Time)" := Time;
+                    BETFNSalesCancEntryAr.Insert();
+
+                    SalesLineArchive."BET FN Quantity Canceled" := SalesLineArchive."BET FN Canceled Quantity";
+                    SalesLineArchive."BET FN Canceled Quantity" := 0;
+                    SalesLineArchive."BET FN Cancel Date" := 0D;
+                    SalesLineArchive."BET FN Cancel Reason Code" := '';
+                    SalesLineArchive."BET FN Canceled" := true;
+                end else begin
+                    SalesLineArchive."BET FN Canceled Quantity" := 0;
+                    SalesLineArchive."BET FN Cancel Date" := 0D;
+                    SalesLineArchive."BET FN Cancel Reason Code" := '';
+                    SalesLineArchive."BET FN Canceled" := false;
+                end;
+                SalesLineArchive.Modify();
+            until SalesLineArchive.Next() = 0;
+
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        if PurchaseLine.FindSet() then
+            repeat
+                if PurchaseLine."BET FN Canceled Quantity" <> 0 then begin
+                    Clear(BETFNSalesCancelEntry);
+                    BETFNPurchaseCancelEntry.Init();
+                    BETFNPurchaseCancelEntry."Document Type" := PurchaseLine."Document Type";
+                    BETFNPurchaseCancelEntry."Document No." := PurchaseLine."Document No.";
+                    BETFNPurchaseCancelEntry."Document Line No." := PurchaseLine."Line No.";
+                    BETFNPurchaseCancelEntry."Quantity" := Abs(PurchaseLine."BET FN Canceled Quantity");
+                    BETFNPurchaseCancelEntry."Cancel Reason Code" := PurchaseLine."BET FN Cancel Reason Code";
+                    BETFNPurchaseCancelEntry."Cancel (User)" := PurchaseLine."BET FN Cancel User";
+                    BETFNPurchaseCancelEntry."Cancel (Date)" := PurchaseLine."BET FN Cancel Date";
+                    BETFNPurchaseCancelEntry."Cancel (Time)" := Time;
+                    BETFNPurchaseCancelEntry.Insert();
+
+                    PurchaseLine."BET FN Quantity Canceled" := PurchaseLine."BET FN Canceled Quantity";
+                    PurchaseLine."BET FN Canceled Quantity" := 0;
+                    PurchaseLine."BET FN Cancel Date" := 0D;
+                    PurchaseLine."BET FN Cancel Reason Code" := '';
+                    PurchaseLine."BET FN Cancel User" := '';
+                    PurchaseLine."BET FN Canceled" := true;
+                    BETFNPurchaseLineFunctions.UpdateCanceledAmounts(PurchaseLine);
+                end else begin
+                    PurchaseLine."BET FN Canceled Quantity" := 0;
+                    PurchaseLine."BET FN Cancel Date" := 0D;
+                    PurchaseLine."BET FN Cancel Reason Code" := '';
+                    PurchaseLine."BET FN Cancel User" := '';
+                    PurchaseLine."BET FN Canceled" := false;
+                    BETFNPurchaseLineFunctions.UpdateCanceledAmounts(PurchaseLine);
+                end;
+                PurchaseLine.Modify();
+            until PurchaseLine.Next() = 0;
+
+        PurchaseLineArchive.Reset();
+        PurchaseLineArchive.SetRange("Document Type", PurchaseLineArchive."Document Type"::Order);
+        PurchaseLineArchive.SetRange(Type, PurchaseLineArchive.Type::Item);
+        if PurchaseLineArchive.FindSet() then
+            repeat
+                if PurchaseLineArchive."BET FN Canceled Quantity" <> 0 then begin
+                    Clear(BETFNSalesCancEntryAr);
+                    BETFNPurchCancEntryAr.Init();
+                    BETFNPurchCancEntryAr."Document Type" := PurchaseLineArchive."Document Type";
+                    BETFNPurchCancEntryAr."Document No." := PurchaseLineArchive."Document No.";
+                    BETFNPurchCancEntryAr."Document Line No." := PurchaseLineArchive."Line No.";
+                    BETFNPurchCancEntryAr."Doc. No. Occurrence" := PurchaseLineArchive."Doc. No. Occurrence";
+                    BETFNPurchCancEntryAr."Version No." := PurchaseLineArchive."Version No.";
+                    BETFNPurchCancEntryAr."Quantity" := Abs(PurchaseLineArchive."BET FN Canceled Quantity");
+                    BETFNPurchCancEntryAr."Cancel Reason Code" := PurchaseLineArchive."BET FN Cancel Reason Code";
+                    BETFNPurchCancEntryAr."Cancel (User)" := PurchaseLineArchive."BET FN Cancel User";
+                    BETFNPurchCancEntryAr."Cancel (Date)" := Today;
+                    BETFNPurchCancEntryAr."Cancel (Time)" := Time;
+                    BETFNPurchCancEntryAr.Insert();
+
+                    PurchaseLineArchive."BET FN Quantity Canceled" := PurchaseLineArchive."BET FN Canceled Quantity";
+                    PurchaseLineArchive."BET FN Canceled Quantity" := 0;
+                    PurchaseLineArchive."BET FN Cancel Date" := 0D;
+                    PurchaseLineArchive."BET FN Cancel Reason Code" := '';
+                    PurchaseLineArchive."BET FN Cancel User" := '';
+                    PurchaseLineArchive."BET FN Canceled" := true;
+                end else begin
+                    PurchaseLineArchive."BET FN Canceled Quantity" := 0;
+                    PurchaseLineArchive."BET FN Cancel Date" := 0D;
+                    PurchaseLineArchive."BET FN Cancel Reason Code" := '';
+                    PurchaseLineArchive."BET FN Cancel User" := '';
+                    PurchaseLineArchive."BET FN Canceled" := false;
+                end;
+                PurchaseLineArchive.Modify();
+            until PurchaseLineArchive.Next() = 0;
+    end;
+    
+local procedure ShowOverReceiptBIMessage()
     var
         OverReceiptBIMsg: Label 'Please check if any BI reports must be changed to use the cronus Over-Receipt Quantity field in the purchase line tables.';
     begin
@@ -362,5 +581,16 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     local procedure OnIsShippingStationEnabled(var Result: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnIsCancelEntryEnabled(var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBETFNCancelEntryConversion(var IsHandled: Boolean)
+    begin
+    end;
     #endregion [publisher]
+    
 }
