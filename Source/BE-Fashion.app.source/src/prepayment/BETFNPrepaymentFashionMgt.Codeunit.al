@@ -108,7 +108,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
                 if SalesLine_LT."Outstanding Quantity" <> WarehouseShipmentLine_LT."Qty. Outstanding" then begin
                     //Bei Teillieferung splitten
-                    //neue Zeile mit Restmenge in Auftrag schreiben
+                    //neue Zeile mit Restmenge in Auftrag schreiben                   
                     SalesLine2_LT.Init();
                     SalesLine2_LT.Validate("Document Type", SalesLine_LT."Document Type");
                     SalesLine2_LT.Validate("Document No.", SalesLine_LT."Document No.");
@@ -134,7 +134,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                     //Beschreibung 1+2 mitnehmen
                     SalesLine2_LT.Description := SalesLine_LT.Description;
                     SalesLine2_LT."Description 2" := SalesLine_LT."Description 2";
-
+                    OnBeforeInsertSalesLine(SalesLine_LT, SalesLine2_LT, WarehouseShipmentLine_LT, WarehouseShipmentHeader_PT, SalesHeader_LT);
                     SalesLine2_LT.Insert(true);
 
                     //Zeilenbemerkungen mitnehmen
@@ -146,14 +146,16 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                     CommissionMgt_LC.CopySalesDocCommToDocComm(SalesLine_LT, SalesLine2_LT);
 
                     //Konditionen auf abgetragener SalesLine behalten
+                    OnBeforeUpdateOriginSalesLine(SalesLine_LT, SalesLine2_LT, WarehouseShipmentLine_LT, WarehouseShipmentHeader_PT, SalesHeader_LT);
                     SalesLine3_LT := SalesLine_LT;
                     SalesLine_LT.Validate(Quantity, WarehouseShipmentLine_LT."Qty. Outstanding");
                     SalesLine_LT.Validate("Unit Price", SalesLine3_LT."Unit Price");
                     SalesLine_LT.Validate("Line Discount %", SalesLine3_LT."Line Discount %");
-
+                    OnAfterUpdateOriginSalesLine(SalesLine_LT, SalesLine2_LT, SalesLine3_LT, WarehouseShipmentLine_LT, WarehouseShipmentHeader_PT, SalesHeader_LT);
                 end;
 
                 SalesLine_LT.Validate("Prepayment %", SalesHeader_LT."Prepayment %");
+                OnBeforeModifyOriginSalesLine(SalesLine_LT, WarehouseShipmentLine_LT, SalesHeader_LT);
                 SalesLine_LT.Modify();
             until WarehouseShipmentLine_LT.Next() = 0;
 
@@ -462,6 +464,26 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPrepaymentWithInvoiceDisc(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertSalesLine(var SalesLine: Record "Sales Line"; var SalesLine2: Record "Sales Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateOriginSalesLine(var SalesLine: Record "Sales Line"; var SalesLine2: Record "Sales Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOriginSalesLine(var SalesLine: Record "Sales Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateOriginSalesLine(var SalesLine: Record "Sales Line"; var SalesLine2: Record "Sales Line"; var SalesLine3: Record "Sales Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesHeader: Record "Sales Header")
     begin
     end;
 
