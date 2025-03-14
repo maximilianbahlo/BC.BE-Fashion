@@ -158,6 +158,17 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             ObsoleteReason = '#35642 Pending removal - field will be removed not needed for AZ shared access signature.';
             ObsoleteTag = '25.2';
         }
+        field(22; "Adjust Resolution"; Boolean)
+        {
+            Caption = 'Adjust Resolution';
+            ToolTip = 'Specifies if an image will be adjusted for the thumbnail, so that it isn''t cut off.';
+        }
+        field(23; "Default Resolution"; Integer)
+        {
+            Caption = 'Default Resolution';
+            ToolTip = 'Specifies the heigth/width default resolution for the thumbnail.';
+            InitValue = 320;
+        }
     }
 
     keys

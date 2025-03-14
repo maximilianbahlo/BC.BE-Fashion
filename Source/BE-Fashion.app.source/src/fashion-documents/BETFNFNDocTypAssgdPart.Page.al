@@ -45,6 +45,12 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 field("Create thumbnail"; Rec."Create thumbnail")
                 {
                 }
+                field("Adjust Resolution"; Rec."Adjust Resolution")
+                {
+                }
+                field("Default Resolution"; Rec."Default Resolution")
+                {
+                }
                 field("Delete Storage File"; Rec."Delete Storage File")
                 {
                 }

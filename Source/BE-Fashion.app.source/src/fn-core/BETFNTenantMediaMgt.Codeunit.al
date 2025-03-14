@@ -102,6 +102,37 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// Adjust the Resolution of a Media Thumnbnail, so that it won't be cut off in tile view. 
+    /// </summary>
+    /// <param name="MediaSetId"></param>
+    procedure AdjustPictureResolution(FashionDocument: Record "BET FN Fashion Document"; TempBlob: Codeunit "Temp Blob")
+    var
+        TenantMediaSet: Record "Tenant Media Set";
+        TenantMediaThumbnails: Record "Tenant Media Thumbnails";
+        FileInStream: InStream;
+        OutStream: OutStream;
+    begin
+        AdjustPictureSize(FashionDocument, TempBlob);
+        TempBlob.CreateInStream(FileInStream);
+
+        TenantMediaSet.Reset();
+        TenantMediaSet.SetRange(ID, FashionDocument.Media.MediaId());
+        if TenantMediaSet.FindSet() then
+            repeat
+                TenantMediaThumbnails.SetCurrentKey("Media ID", Height);
+                TenantMediaThumbnails.SetRange("Media ID", TenantMediaSet."Media ID".MediaId());
+                TenantMediaThumbnails.SetRange(Height, 240);
+                TenantMediaThumbnails.SetRange(Width, 240);
+                if TenantMediaThumbnails.FindFirst() then begin
+                    Clear(TenantMediaThumbnails.Content);
+                    TenantMediaThumbnails.Content.CreateOutStream(OutStream);
+                    CopyStream(OutStream, FileInStream);
+                    TenantMediaThumbnails.Modify();
+                end;
+            until TenantMediaSet.Next() = 0;
+    end;
+
     #region misc
 
     /// <summary>
@@ -119,6 +150,36 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
             exit(true);
 
         exit(false);
+    end;
+
+    local procedure AdjustPictureSize(FashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
+    var
+        FashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        Image: Codeunit Image;
+        PictureInStream: InStream;
+        PictureOutStream: OutStream;
+        MaxResolution: Integer;
+    begin
+        FashionDocTypAssgd.Get(FashionDocument."Source Table", FashionDocument."Attachment Type");
+        if FashionDocTypAssgd."Default Resolution" = 0 then
+            MaxResolution := 320
+        else
+            MaxResolution := FashionDocTypAssgd."Default Resolution";
+
+        TempBlob.CreateInStream(PictureInStream);
+        Image.FromStream(PictureInStream);
+        case true of
+            Image.GetHeight() > Image.GetWidth():
+                Image.Resize(Round(Image.GetWidth() / (Image.GetHeight() / MaxResolution), 1), MaxResolution);
+            Image.GetHeight() < Image.GetWidth():
+                Image.Resize(MaxResolution, Round(Image.GetHeight() / (Image.GetWidth() / MaxResolution), 1));
+            else
+                Image.Resize(MaxResolution, MaxResolution);
+        end;
+
+        TempBlob.CreateOutStream(PictureOutStream);
+        Image.Save(PictureOutStream);
+        TempBlob.CreateInStream(PictureInStream);
     end;
 
     #endregion misc
