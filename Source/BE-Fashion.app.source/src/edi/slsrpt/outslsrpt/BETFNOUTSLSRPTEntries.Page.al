@@ -175,11 +175,7 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                     CurrPage.SetSelectionFilter(BETFNEDIExportEntry);
 
                     Clear(BETFNConsignmentMgt);
-                    BETFNConsignmentMgt.CreateAndPostShipReceivePurchHeader(BETFNEDIExportEntry,
-                                                                            '',
-                                                                            '',
-                                                                            '',
-                                                                            '')
+                    BETFNConsignmentMgt.CreateAndPostShipReceivePurchHeaderEx(BETFNEDIExportEntry, '', '', '', '', false);
                 end;
             }
         }

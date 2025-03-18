@@ -11,7 +11,7 @@ codeunit 5407708 "BET FN Create Consgt Diff Ord"
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
-        ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeader(EDIExportEntry_LT, '', '', '', '');
+        ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeaderEx(EDIExportEntry_LT, '', '', '', '', false);
     end;
 }
 

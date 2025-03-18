@@ -131,7 +131,7 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         TempBETFNEDIExportEntry.Reset();
 
         if not TempBETFNEDIExportEntry.IsEmpty() then
-            BETFNConsignmentMgt.CreateAndPostShipReceivePurchHeader(TempBETFNEDIExportEntry, '', '', '', '');
+            BETFNConsignmentMgt.CreateAndPostShipReceivePurchHeaderEx(TempBETFNEDIExportEntry, '', '', '', '', true);
 
         TempItemLedgerEntry.Reset();
         TempItemLedgerEntry.DeleteAll();
