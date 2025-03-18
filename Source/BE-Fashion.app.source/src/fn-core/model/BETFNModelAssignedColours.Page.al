@@ -178,18 +178,13 @@ page 5232578 "BET FN Model Assigned Colours"
         }
         area(Promoted)
         {
-            group(Category_New)
-            {
-                Caption = 'New';
-
-                actionref("Run Validate Colour Pictures_Promoted"; "Run Validate Colour Pictures")
-                {
-                }
-            }
             group(Category_Process)
             {
                 Caption = 'Process';
 
+                actionref("Run Validate Colour Pictures_Promoted"; "Run Validate Colour Pictures")
+                {
+                }
                 actionref("&Delete Colour Picture_Promoted"; "&Delete Colour Picture")
                 {
                 }
