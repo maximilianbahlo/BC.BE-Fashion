@@ -6375,6 +6375,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field Not orderd - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1199661923 - Field 726598918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity Canceled (Order)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field Order Quantity Canceled - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1199661923 - Field 1640365651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Order Type (variable).</source>
           <target state="translated">Gibt 'Auftragsart (variabel)' an.</target>
@@ -34695,6 +34701,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 2061769581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if an image will be adjusted for the thumbnail, so that it isn't cut off.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Adjust Resolution - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 2061769581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adjust Resolution</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Adjust Resolution - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1911337900 - Field 113792163 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type that is assigned to the source table.</source>
           <target state="translated">Gibt den Dateianhangstyp an, welcher der Herkunftstabelle zugeordnet ist.</target>
@@ -34790,6 +34808,18 @@
           <target state="translated">Miniaturansicht erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Create thumbnail - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 3889848687 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the heigth/width default resolution for the thumbnail.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Default Resolution - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 3889848687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Resolution</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Default Resolution - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 3699745362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a file will be physically deleted in the implemented storage when the external document record is deleted.</source>
@@ -102869,7 +102899,7 @@
         </trans-unit>
         <trans-unit id="Table 3240824907 - Field 2591827351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. fixed shipment date</source>
-          <target state="translated">Anzahl fixes Warenausgangsdatum</target>
+          <target state="translated">Anzahl fixes Lieferungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field No. fixed shipment date - Property Caption</note>
         </trans-unit>
@@ -126855,6 +126885,282 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 317140411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Cancel Entry Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 1806665093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Date).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel (Date) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 1806665093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Date)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel (Date) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 590534862 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Time).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel (Time) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 590534862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Time)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel (Time) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 909093874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (User).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel (User) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 909093874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (User)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel (User) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 3906350489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel Reason Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 3906350489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel Reason Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2200723112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Description.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel Reason Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2200723112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Cancel Reason Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 3302998458 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Doc. No. Occurrence.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Doc. No. Occurrence - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 3302998458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Doc. No. Occurrence</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Doc. No. Occurrence - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Document Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Document Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 1684721775 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Version No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Version No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 317140411 - Field 1684721775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Version No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purch. Canc. Entry Ar. - Field Version No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Cancel Entry</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 1806665093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Date).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel (Date) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 1806665093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Date)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel (Date) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 590534862 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Time).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel (Time) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 590534862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Time)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel (Time) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 909093874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (User).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel (User) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 909093874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (User)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel (User) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 3906350489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel Reason Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 3906350489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel Reason Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2200723112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Description.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel Reason Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2200723112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Cancel Reason Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Document Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Document Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3314393094 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Cancel Entry - Field Quantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2051210267 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Component Line</source>
           <target state="translated">Einkaufskomponentenzeile</target>
@@ -141981,6 +142287,282 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Bonus Item - Field Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 181673957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Cancel Entry Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 1806665093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Date).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel (Date) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 1806665093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Date)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel (Date) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 590534862 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Time).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel (Time) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 590534862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Time)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel (Time) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 909093874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (User).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel (User) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 909093874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (User)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel (User) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 3906350489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel Reason Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 3906350489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel Reason Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2200723112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Description.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel Reason Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2200723112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Cancel Reason Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 3302998458 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Doc. No. Occurrence.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Doc. No. Occurrence - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 3302998458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Doc. No. Occurrence</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Doc. No. Occurrence - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Document Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Document Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 1684721775 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Version No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Version No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 181673957 - Field 1684721775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Version No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Canc. Entry Ar. - Field Version No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Cancel Entry</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 1806665093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Date).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel (Date) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 1806665093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Date)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel (Date) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 590534862 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (Time).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel (Time) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 590534862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (Time)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel (Time) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 909093874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel (User).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel (User) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 909093874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel (User)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel (User) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 3906350489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel Reason Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 3906350489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel Reason Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2200723112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Cancel Reason Description.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel Reason Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2200723112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Reason Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Cancel Reason Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Document Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Line No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Document Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3664702091 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Cancel Entry - Field Quantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 273684780 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Channel</source>
           <target state="translated">Vertriebskanal</target>
@@ -143309,7 +143891,7 @@
         </trans-unit>
         <trans-unit id="Table 2378900221 - Field 3913393175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>LatestWhs. Shipment DateFilter</source>
-          <target state="translated">Spätestes Warenausgangsdatum Filter</target>
+          <target state="translated">Spätestes Lieferungsdatum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Order Statistic - Field LatestWhs. Shipment DateFilter - Property Caption</note>
         </trans-unit>
@@ -143597,7 +144179,7 @@
         </trans-unit>
         <trans-unit id="Table 2378900221 - Field 284448426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Whs. Shipment Date Filter</source>
-          <target state="translated">Warenausgangsdatum Filter</target>
+          <target state="translated">Lieferungsdatum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Order Statistic - Field Whs. Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -212627,7 +213209,7 @@
         </trans-unit>
         <trans-unit id="Page 1546905988 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the earliest Shipment Date.</source>
-          <target state="translated">Gibt das frühste Warenausgangsdatum an.</target>
+          <target state="translated">Gibt das frühste Lieferungsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Picks - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -233979,6 +234561,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Statistic - Control Details - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1411534427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Cancel Entries Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Canc. Entries Ar. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2381892287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch. Line Matrix Lot</source>
           <target state="translated">Einkaufszeile Lot Matrix</target>
@@ -234176,6 +234764,12 @@
           <target state="translated">Bitte neue Menge angegeben.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch.Comp.Dialog - Control GetQuantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1760371480 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Cancel Entries</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Cancel Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 667987060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Component Lines</source>
@@ -241125,6 +241719,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Bonus Item - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2217271335 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Cancel Entries Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Canc. Entries Ar. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 152165921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Entries</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Cancel Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 61682573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Channels</source>
           <target state="translated">Vertriebskanäle</target>
@@ -241661,13 +242267,13 @@
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 1845689540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Latest Whse. Shipment Date Filter.</source>
-          <target state="translated">Gibt die neueste Warenausgangswährung an. Warenausgangsdatumsfilter</target>
+          <target state="translated">Gibt den neusten Datumsfilter für die Lieferung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Latest Whse. Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 1845689540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>LatestWhs. Shipment DateFilter</source>
-          <target state="translated">Spätestes Warenausgangsdatum Filter</target>
+          <target state="translated">Spätestes Lieferungsdatum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Latest Whse. Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -241733,13 +242339,13 @@
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 2061064669 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Whse. Shipment Date Filter.</source>
-          <target state="translated">Gibt die Wareneingangswährung an. Warenausgangsdatumsfilter</target>
+          <target state="translated">Gibt die den Filter für das Lieferungsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Whse. Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 2061064669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Whs. Shipment Date Filter</source>
-          <target state="translated">Warenausgangsdatum Filter</target>
+          <target state="translated">Lieferungsdatum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Whse. Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -252575,13 +253181,13 @@
         </trans-unit>
         <trans-unit id="Page 3284976359 - Action 1334414284 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Data.</source>
-          <target state="translated">Warenausgangsdaten.</target>
+          <target state="translated">Lieferungsdaten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whse. Cockpit - Action ShipmentData - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3284976359 - Action 1334414284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Data</source>
-          <target state="translated">Warenausgangsdaten</target>
+          <target state="translated">Lieferungsdaten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whse. Cockpit - Action ShipmentData - Property Caption</note>
         </trans-unit>
@@ -272566,8 +273172,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Purchase Order Search - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3975395713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Transfer Order Statistic</source>
-          <target state="translated">Umlagerungsstatistik</target>
+          <source>Purchase Order Statistic</source>
+          <target state="needs-adaptation">Umlagerungsstatistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Purchase Order Stats - Property Caption</note>
         </trans-unit>
@@ -276117,6 +276723,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Cr Memo Subp Ext - Action BET FN DocCommissionLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1860215325 - Action 1856965945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1060050287">
+          <source>Cancel Entries Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ord Arch Subp Ext - Action BET FN Cancel Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1860215325 - Action 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1060050287">
+          <source>Cancel Entries Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ord Arch Subp Ext - Action BET FN Cancel Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1860215325 - Action 2251477989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1060050287">
           <source>Commission Lines</source>
           <target state="translated">Provisionszeilen</target>
@@ -276932,6 +277550,18 @@
           <target state="translated">Provisionszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN DocCommissionLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Action 1856965945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Cancel Entries</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Cancel Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Action 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Cancel Entries</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Cancel Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 435479275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Component Lines</source>
@@ -277827,6 +278457,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales List Ext - Control BET FN Shipment Date - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1568325321 - Action 1856965945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4117186890">
+          <source>Cancel Entries Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ord Arch Subp Ext - Action BET FN Cancel Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1568325321 - Action 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4117186890">
+          <source>Cancel Entries Archive</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ord Arch Subp Ext - Action BET FN Cancel Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1568325321 - Action 2251477989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4117186890">
           <source>Commission Lines</source>
           <target state="translated">Provisionszeilen</target>
@@ -278513,7 +279155,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 1657732125" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
           <source>Whse. Shipment Date was changed.</source>
-          <target state="translated">Warenausgangsdatum wurde geändert.</target>
+          <target state="translated">Lieferungsdatum wurde geändert.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType WHSShipmentDateChangedMsg</note>
         </trans-unit>
@@ -278630,6 +279272,18 @@
           <target state="translated">Matrixerfassung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Matrix In - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3572049477 - Action 1856965945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>Cancel Entries</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Cancel Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3572049477 - Action 1856965945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>Cancel Entries</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Cancel Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 2251477989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Commission Lines</source>
@@ -291263,7 +291917,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1793133634 - Field 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das "Warenausgangsdatum ab Werk" an.</target>
+          <target state="translated">Gibt das "Lieferungsdatum ab Werk" an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
@@ -292257,6 +292911,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Canceled - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2385162041 - Field 2470746756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Specifies the value of the Canceled Amount field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Canceled Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2385162041 - Field 2470746756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Canceled Amount</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Canceled Amount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 2545458810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Canceled Amount (LCY)</source>
           <target state="translated">Stornobetrag (MW)</target>
@@ -292617,6 +293283,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Purchaser Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2385162041 - Field 3716044313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Specifies how many units of the item on the line have been canceled.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Quantity Canceled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2385162041 - Field 3716044313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Quantity Canceled</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Quantity Canceled - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 855388439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Qty. overshipped</source>
           <target state="translated">Menge überliefert</target>
@@ -292880,6 +293558,24 @@
           <target state="translated">Storniert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Canceled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 2470746756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Specifies the value of the Canceled Amount field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Canceled Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 2470746756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Canceled Amount</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Canceled Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 2545458810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Specifies the value of the Canceled Amount (LCY) field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Canceled Amount LCY - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2545458810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Canceled Amount (LCY)</source>
@@ -293295,6 +293991,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN No 2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 1392017436 - Method 2126772001 - NamedType 3784278180" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3395294617">
+          <source>No. 2 is not unique.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN No 2 - Method OnValidate - NamedType NoIsNotUniqueErr</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 419232949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>No. of Commission Lines</source>
           <target state="translated">Anzahl Provisionszeilen</target>
@@ -293433,6 +294135,36 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Purchaser Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 3029707096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Specifies the quantity of items that remain to be canceled.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Qty. to Cancel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 3029707096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Qty. to Cancel</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Qty. to Cancel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 3029707096 - Method 2126772001 - NamedType 2480350088" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3395294617">
+          <source>Invalid %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1: Rec.FieldCaption("BET FN Qty. to Cancel")</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Qty. to Cancel - Method OnValidate - NamedType InvalidDataErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 3716044313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Specifies how many units of the item on the line have been canceled.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Quantity Canceled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3395294617 - Field 3716044313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Quantity Canceled</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Quantity Canceled - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 855388439 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the overshipped quantity.</source>
           <target state="translated">Gibt die überlieferte Menge an.</target>
@@ -293525,7 +294257,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das "Warenausgangsdatum ab Werk" an.</target>
+          <target state="translated">Gibt das "Lieferungsdatum ab Werk" an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
@@ -300459,6 +301191,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Canceled - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 744369554 - Field 2470746756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
+          <source>Specifies the value of the Canceled Amount field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Canceled Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 744369554 - Field 2470746756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
+          <source>Canceled Amount</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Canceled Amount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 2545458810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Canceled Amount (LCY)</source>
           <target state="translated">Stornobetrag (MW)</target>
@@ -300849,6 +301593,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Purch. Return O. No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 744369554 - Field 3716044313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
+          <source>Specifies how many units of the item on the line have been canceled.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Quantity Canceled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 744369554 - Field 3716044313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
+          <source>Quantity Canceled</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Quantity Canceled - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 2203671387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Qty. to Pack</source>
           <target state="translated">Menge zu packen</target>
@@ -301064,6 +301820,18 @@
           <target state="translated">Storniert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Canceled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 2470746756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Specifies the value of the Canceled Amount field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Canceled Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 2470746756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Canceled Amount</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Canceled Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2545458810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the value of the Canceled Amount (LCY) field.</source>
@@ -301556,6 +302324,36 @@
           <target state="translated">Einkaufsreklamationsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Purch. Return O. No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 3029707096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Specifies the quantity of items that remain to be canceled.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Qty. to Cancel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 3029707096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Qty. to Cancel</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Qty. to Cancel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 3029707096 - Method 2126772001 - NamedType 2480350088" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1565348768">
+          <source>Invalid %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1: Rec.FieldCaption("BET FN Qty. to Cancel")</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Qty. to Cancel - Method OnValidate - NamedType InvalidDataErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 3716044313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Specifies how many units of the item on the line have been canceled.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Quantity Canceled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 3716044313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Quantity Canceled</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Quantity Canceled - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1016333338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Quantity in Item Request</source>
