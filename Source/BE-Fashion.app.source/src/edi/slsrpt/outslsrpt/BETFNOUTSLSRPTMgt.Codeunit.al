@@ -359,6 +359,14 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         // Prüfen, ob EK-Diff-Bestellung zu erstellen + EK-Preis zu berechnen
         ConsignmentMgt_LC.CalcPropertiesOutSlsrptEntryEx(EDIExportEntry_LT, GrossSalesPriceLCY);
 
+        if not IsEDIPartnerOUTSLSRPTActivated(EDIExportEntry_LT."EDI Partner Code") then begin
+            // if the EDI partner has no OUT SLSRPT communication, simulate it for later invoicing
+            EDIExportEntry_LT."EDI Export Document Created" := true;
+            EDIExportEntry_LT."OUT Document Created" := true;
+            EDIExportEntry_LT."OUT Document Exported" := true;
+            EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
+        end;
+
         OnBeforeInsertEDIExportEntryFromItemLedgerEntryForSLSRPT(ItemLedgerEntry_PT, EDIExportEntry_LT);
 
         EDIExportEntry_LT.Insert();
@@ -482,6 +490,14 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Retail Consigment Type" := ValueEntry_PT."BET FN Retail Consignment Type";
 
         EDIExportEntry_LT."Phys. Inventory" := ValueEntry_PT."BET FN Physical Inventory";
+
+        if not IsEDIPartnerOUTSLSRPTActivated(EDIExportEntry_LT."EDI Partner Code") then begin
+            // if the EDI partner has no OUT SLSRPT communication, simulate it for later invoicing
+            EDIExportEntry_LT."EDI Export Document Created" := true;
+            EDIExportEntry_LT."OUT Document Created" := true;
+            EDIExportEntry_LT."OUT Document Exported" := true;
+            EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
+        end;
 
         EDIExportEntry_LT.Insert();
         // Prüfen, ob EK-Diff-Bestellung zu erstellen + EK-Preis zu berechnen
@@ -818,6 +834,26 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         BETFNEDIExportHandler.Modify();
     end;
 
+    local procedure IsEDIPartnerOUTSLSRPTActivated(EDIPartnerCode: Code[10]): Boolean
+    var
+        EDIPartner: Record "BET FN EDI Partner";
+        IsHandled: Boolean;
+        Result: Boolean;
+    begin
+        IsHandled := false;
+        Result := false;
+
+        OnBeforeIsEDIPartnerOUTSLSRPTActivated(EDIPartnerCode, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
+
+        if EDIPartner.Get(EDIPartnerCode) then
+            exit(EDIPartner."Create OUT SLSRPT");
+
+        exit(false);
+    end;
+
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
@@ -845,6 +881,11 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyOUTSLSRPTHeader(BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var BETFNOUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsEDIPartnerOUTSLSRPTActivated(EDIPartnerCode: Code[10]; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 }
