@@ -1170,11 +1170,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         BETFNOrderType: Record "BET FN Order Type";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNLibSales: Codeunit "BET FN Lib Sales";
-        BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -1190,6 +1191,11 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("IN INVRPT-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         BETFNEDIErrorCodes.CreateEdiErrorCodes();
 

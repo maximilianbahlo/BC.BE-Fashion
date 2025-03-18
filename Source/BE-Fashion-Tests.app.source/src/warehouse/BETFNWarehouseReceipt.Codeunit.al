@@ -251,7 +251,9 @@ codeunit 92048 "BET FN Warehouse Receipt"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PurchaseHeader: Record "Purchase Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -268,6 +270,12 @@ codeunit 92048 "BET FN Warehouse Receipt"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate(Advices, LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Validate("Posted Advice Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

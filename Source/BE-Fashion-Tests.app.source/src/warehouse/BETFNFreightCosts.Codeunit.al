@@ -297,7 +297,9 @@ codeunit 92026 "BET FN Freight Costs"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesHeader: Record "Sales Header";
+        LibraryERM: Codeunit "Library - ERM";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -318,6 +320,11 @@ codeunit 92026 "BET FN Freight Costs"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No. Series
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate(Packages, LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

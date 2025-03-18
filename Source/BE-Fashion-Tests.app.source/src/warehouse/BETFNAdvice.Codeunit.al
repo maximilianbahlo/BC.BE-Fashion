@@ -1,7 +1,6 @@
 // [FEATURE] [Purchase] [Advice]
 codeunit 92014 "BET FN Advice"
 {
-    // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
 
     Subtype = Test;
     TestPermissions = Disabled;
@@ -819,6 +818,8 @@ codeunit 92014 "BET FN Advice"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -836,6 +837,12 @@ codeunit 92014 "BET FN Advice"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No. Series
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate(Advices, LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Validate("Posted Advice Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

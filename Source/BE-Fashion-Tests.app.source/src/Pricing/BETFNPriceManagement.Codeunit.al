@@ -1030,6 +1030,8 @@ codeunit 92022 "BET FN Price Management"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -1046,13 +1048,19 @@ codeunit 92022 "BET FN Price Management"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
+        // No Series for Retail Price Reductions Setup
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate("Retail Price Reductions", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Validate("Posted Retail Price Reductions", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
+
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // No sales price check for posted pos. adjustments
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
-        // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+        // Clear item journal. FN tests post with the 1st journal and post any captured lines with it
         BETFNHelpersSetup.DeleteItemJournalLines();
 
         BETFNLibraryWarehouse.SetupCentralWarehouseWholeSale(false, false, false, false, false);

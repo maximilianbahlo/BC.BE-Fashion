@@ -597,7 +597,9 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -621,6 +623,11 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("OUT DESADV-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

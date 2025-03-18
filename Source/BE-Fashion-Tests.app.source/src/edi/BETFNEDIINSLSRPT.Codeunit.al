@@ -971,6 +971,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNOrderType: Record "BET FN Order Type";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNLibSales: Codeunit "BET FN Lib Sales";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -987,6 +988,11 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("IN SLSRPT-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         BETFNEDIErrorCodes.CreateEdiErrorCodes();
 

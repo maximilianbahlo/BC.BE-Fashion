@@ -2548,6 +2548,8 @@ codeunit 92025 "BET FN EDI IN PRICAT"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -2565,6 +2567,11 @@ codeunit 92025 "BET FN EDI IN PRICAT"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("IN PRICAT-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

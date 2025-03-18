@@ -597,8 +597,10 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -615,6 +617,11 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("IN ORDRSP-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         BETFNEDIErrorCodes.CreateEdiErrorCodes();
 

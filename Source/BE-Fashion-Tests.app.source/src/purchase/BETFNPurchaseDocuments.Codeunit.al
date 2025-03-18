@@ -1624,7 +1624,6 @@ codeunit 92005 "BET FN Purchase Documents"
         NullGuid: Guid;
         NextLineNo: Integer;
     begin
-        // SKe 12.02.2024
         // [FEATURE] [price-calculation]
         // [SCENARIO] #29558 Post two purchases with different unit of measures. Check if Gross Sales Price LCY has been posted correctly to value entries.
 

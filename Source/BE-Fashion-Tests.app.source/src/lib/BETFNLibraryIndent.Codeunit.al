@@ -9,11 +9,12 @@ codeunit 92045 "BET FN Library Indent"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         ItemTrackingCode: Record "Item Tracking Code";
+        LibraryERM: Codeunit "Library - ERM";
     begin
         if not (SerialNo or LotNo) then
             exit;
         BETFNFashionSetup.LockTable();
-        BETFNFashionSetup.GET();
+        BETFNFashionSetup.Get();
         if SerialNo then begin
             // create ident card - serial no.
             ItemTrackingCode.Init();
@@ -21,8 +22,10 @@ codeunit 92045 "BET FN Library Indent"
             ItemTrackingCode.Validate(Description, 'Einzelident');
             ItemTrackingCode.Validate("SN Specific Tracking", true);
             ItemTrackingCode.Insert(true);
-            BETFNFashionSetup.Validate("Tracking Code Single Ident", ItemTrackingCode.Code);
+
             BETFNFashionSetup.Validate("Single Ident Allowed", true);
+            BETFNFashionSetup.Validate("Tracking Code Single Ident", ItemTrackingCode.Code);
+            BETFNFashionSetup.Validate("Single Ident Nos.", LibraryERM.CreateNoSeriesCode());
         end;
         if LotNo then begin
             // create ident card - lot no.
@@ -32,8 +35,11 @@ codeunit 92045 "BET FN Library Indent"
             ItemTrackingCode.Validate(Description, 'Gruppenident');
             ItemTrackingCode.Validate("Lot Specific Tracking", true);
             ItemTrackingCode.Insert(true);
+
             BETFNFashionSetup.Validate("Tracking Code Group Ident", ItemTrackingCode.Code);
+            BETFNFashionSetup.Validate("Group Ident Nos.", LibraryERM.CreateNoSeriesCode());
         end;
+
         BETFNFashionSetup.Modify();
     end;
 }

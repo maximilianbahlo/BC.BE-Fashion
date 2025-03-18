@@ -191,6 +191,8 @@ codeunit 92023 "BET FN Label Print Job"
 
     procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
@@ -199,6 +201,11 @@ codeunit 92023 "BET FN Label Print Job"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate("Label Print Job Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

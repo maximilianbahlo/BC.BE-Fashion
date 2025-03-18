@@ -242,6 +242,8 @@ codeunit 92041 "BET FN IC Drop Shipping"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -255,6 +257,11 @@ codeunit 92041 "BET FN IC Drop Shipping"
         BETFNCreateFNDemoData.Run();
         BETFNFashionInitialize.EnableDefaultFNChecks();
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
+
+        // No Series
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate(Allocations, LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         BETFNLibraryWarehouse.SetupCentralWarehouseWholeSale(false, false, false, false, false);
 

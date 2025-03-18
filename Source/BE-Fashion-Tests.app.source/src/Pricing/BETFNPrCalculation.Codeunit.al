@@ -1,5 +1,4 @@
 // [FEATURE] [fn core] [price-calculation]
-// SKe 20.08.2021 - added GetPurchasePrice(), GetPurchasePriceForItemVariant().
 codeunit 92058 "BET FN Pr Calculation"
 {
 
@@ -253,7 +252,6 @@ codeunit 92058 "BET FN Pr Calculation"
         PurchaseLine: Record "Purchase Line";
         BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
     begin
-        // SKe 20.08.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if GetPurchasePriceV16() finds the current purchase price of an item.
 
@@ -286,7 +284,6 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
         FoundPurchasePrice: Decimal;
     begin
-        // SKe 20.08.2021
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if GetPurchasePriceV16() finds the current purchase price of an item variant.
 
@@ -324,7 +321,6 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
         FoundPurchasePrice: Decimal;
     begin
-        // SKe 03.02.2022
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if surcharges will be added to the purchase price. Do not speficy a specific vendor.
 
@@ -366,7 +362,6 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
         FoundPurchasePrice: Decimal;
     begin
-        // SKe 03.02.2022
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if surcharges will be added to the purchase price.
 

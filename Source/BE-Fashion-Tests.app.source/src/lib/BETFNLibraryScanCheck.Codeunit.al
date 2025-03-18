@@ -127,11 +127,7 @@ codeunit 92044 "BET FN Library Scan Check"
 
     #endregion create testdata
     #region Test procedures
-    procedure TestScanCheckLinesWithFullQtyExists(var
-                                                      TransferHeader: Record "Transfer Header";
-
-    var
-        ScanCheckHeader: Record "BET FN Scan Check Header")
+    procedure TestScanCheckLinesWithFullQtyExists(var TransferHeader: Record "Transfer Header"; var ScanCheckHeader: Record "BET FN Scan Check Header")
     var
         TransferLine: Record "Transfer Line";
         ScanCheckLine: Record "BET FN Scan Check Line";

@@ -286,9 +286,15 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         // [GIVEN] EDI Partner Order Type
         BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
-        BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
-                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation", BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
-                                                BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release");
+        BETFNLibraryEDI.CreateEDIPartnerOrderType(
+            BETFNEDIPartnerOrderType,
+            BETFNEDIPartner.Code,
+            BETFNEDIPartnerOrderType."Order Type"::Sale,
+            BETFNOrderType.Code,
+            BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation",
+            BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
+            BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release"
+        );
 
         // [GIVEN] Central Warehouse Location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
@@ -402,7 +408,9 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -418,6 +426,11 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("OUT ORDRSP-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -114,6 +114,8 @@ codeunit 92049 "BET FN EDI OUT PRICAT"
     #region Helper Functions
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNEDISnglInstBuffer: Codeunit "BET FN EDI Sngl Inst Buffer";
@@ -124,6 +126,12 @@ codeunit 92049 "BET FN EDI OUT PRICAT"
 
         BETFNCreateFNDemoData.Run();
         BETFNFashionInitialize.EnableDefaultFNChecks();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("OUT PRICAT-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
+
 
         BETFNEDISnglInstBuffer.SetFillEDIUnitOfMeasure(true);
         BETFNEDISnglInstBuffer.SetEDIUnitOfMeasure('PCE');

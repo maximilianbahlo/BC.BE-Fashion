@@ -44,12 +44,10 @@ codeunit 92033 "BET FN Library - Item Request"
         SetLocationGroupCode(LocationGroupCode);
     end;
 
-    procedure InitItemRequestSetup(NoSeries: Code[20]; BETFNLocationGroupCode: Code[10])
+    procedure InitItemRequestSetup(BETFNLocationGroupCode: Code[10])
     begin
         GetSetup();
-        BETFNItemRequestSetup."Item Request Nos." := NoSeries;
-        BETFNItemRequestSetup."Availability Location Group" := BETFNLocationGroupCode;
-        BETFNItemRequestSetup.Modify();
+
     end;
 
     procedure CreateItemRequest(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; ContactNo: Code[20]; isNewContact: Boolean; var IsCreated: Boolean)

@@ -131,7 +131,9 @@ codeunit 92018 "BET FN Package"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PurchaseHeader: Record "Purchase Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -152,6 +154,11 @@ codeunit 92018 "BET FN Package"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No. Series
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate(Packages, LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

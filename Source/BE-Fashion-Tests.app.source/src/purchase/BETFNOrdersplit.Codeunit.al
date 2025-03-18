@@ -294,7 +294,6 @@ codeunit 92043 "BET FN Order Split"
     begin
         // [FEATURE] [Purchase] [order-split]
         // [SCENARIO] Split a purchase order that contains an item with 40 variants.
-
         Initialize();
 
         // [GIVEN] Create a purchase order.
@@ -391,6 +390,8 @@ codeunit 92043 "BET FN Order Split"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -408,6 +409,12 @@ codeunit 92043 "BET FN Order Split"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate("Split Order Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Validate("Delivery Distribution Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

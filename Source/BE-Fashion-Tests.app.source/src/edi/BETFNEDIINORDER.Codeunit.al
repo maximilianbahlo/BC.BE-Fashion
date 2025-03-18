@@ -1450,7 +1450,9 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -1467,6 +1469,11 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("IN ORDERS-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         BETFNEDIErrorCodes.CreateEdiErrorCodes();
 

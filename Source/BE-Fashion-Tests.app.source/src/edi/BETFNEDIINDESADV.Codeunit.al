@@ -725,9 +725,11 @@ codeunit 92053 "BET FN EDI IN DESADV"
     #region Helper Functions
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
         BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -741,8 +743,15 @@ codeunit 92053 "BET FN EDI IN DESADV"
         // Lazy Setup.
         if isInitialized then
             exit;
+
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("IN DESADV-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Validate("DESADV Message name", 'DESADV');
+        BETFNEDISetup.Modify();
 
         BETFNEDIErrorCodes.CreateEdiErrorCodes();
 
@@ -754,7 +763,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNLibraryEDI.SetEDICurrency();
         BETFNHelpersSetup.SetBTEEDIMessageNames();
 
-        // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+        // Clear item journal lines. FN tests post with the first journal and post any captured lines with it
         BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();

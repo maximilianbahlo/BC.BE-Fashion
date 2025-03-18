@@ -667,8 +667,10 @@ codeunit 92032 "BET FN Item Request"
 
     local procedure Initialize()
     var
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNLocationGroup: Record "BET FN Location Group";
         TransferRoutes: Record "Transfer Route";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -683,6 +685,11 @@ codeunit 92032 "BET FN Item Request"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
+        // No Series
+        BETFNItemRequestSetup.get();
+        BETFNItemRequestSetup.Validate("Item Request Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNItemRequestSetup.Modify();
+
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
         BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
@@ -692,17 +699,16 @@ codeunit 92032 "BET FN Item Request"
 
         BETFNHelpersSetup.EnableCompleteWhseShipment();
 
-        // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+        // Clear item journals. FN tests post with the first journal and post any captured lines with it.
         BETFNHelpersSetup.DeleteItemJournalLines();
 
         // Create Location Group.
         BETFNLibraryItemRequest.CreateLocationGroup(BETFNLocationGroup, 5);
+        BETFNItemRequestSetup.Validate("Availability Location Group", BETFNLocationGroup.Code);
+        BETFNItemRequestSetup.Modify();
 
         // Transfer routes
         BETFNLibraryItemRequest.CreateTransferRoutes(TransferRoutes);
-
-        // Init item request setup
-        BETFNLibraryItemRequest.InitItemRequestSetup('ITEMREQUEST', BETFNLocationGroup.Code);
 
         IsInitialized := true;
         Commit();

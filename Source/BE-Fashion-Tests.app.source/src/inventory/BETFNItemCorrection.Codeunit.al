@@ -321,6 +321,8 @@ codeunit 92029 "BET FN Item Correction"
 
     local procedure Initialize()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -336,6 +338,12 @@ codeunit 92029 "BET FN Item Correction"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series for Retail Price Reductions Setup
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate("Retail Price Reductions", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Validate("Posted Retail Price Reductions", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -149,6 +149,8 @@ codeunit 92036 "BET FN Scan Check"
 
     local procedure Initialize(WithSerialNo: Boolean; WithLotNo: Boolean)
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -162,6 +164,11 @@ codeunit 92036 "BET FN Scan Check"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.Validate("Scan Check Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
@@ -182,8 +189,9 @@ codeunit 92036 "BET FN Scan Check"
 
         // init scan check
         LibraryScanCheck.InitScanCheckMgt();
-        IsInitialized := true;
         BETFNLibraryIndent.InitializeForTrackedItem(WithSerialNo, WithLotNo);
+
+        IsInitialized := true;
         Commit();
     end;
 

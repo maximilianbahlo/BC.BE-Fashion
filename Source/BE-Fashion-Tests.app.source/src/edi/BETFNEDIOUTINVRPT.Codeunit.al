@@ -758,7 +758,9 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
 
     local procedure Initialize()
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         SalesHeader: Record "Sales Header";
+        LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
@@ -781,6 +783,11 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
+
+        // No Series 
+        BETFNEDISetup.Get();
+        BETFNEDISetup.Validate("OUT INVRPT-Nos.", LibraryERM.CreateNoSeriesCode());
+        BETFNEDISetup.Modify();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
