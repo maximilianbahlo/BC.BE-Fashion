@@ -10,7 +10,7 @@ page 5407715 "BET FN MDE Control Lines"
     PageType = List;
     SourceTable = "BET FN MDE Control Line";
     SourceTableTemporary = true;
-    UsageCategory = None;
+    UsageCategory = Lists;
     ApplicationArea = All;
     Extensible = true;
 
