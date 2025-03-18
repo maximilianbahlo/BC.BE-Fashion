@@ -382,7 +382,7 @@ table 5232580 "BET FN Fashion Cue"
         field(2100; "Active Sessions"; Integer)
         {
 
-            CalcFormula = count("Active Session" where("Client Type" = const("Windows Client")));
+            CalcFormula = count("Active Session" where("Client Type" = filter("Web Client" | "Windows Client")));
             Caption = 'Active Sessions';
             Editable = false;
             FieldClass = FlowField;
