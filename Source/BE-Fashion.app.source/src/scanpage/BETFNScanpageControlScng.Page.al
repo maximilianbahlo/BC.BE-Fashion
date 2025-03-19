@@ -6,7 +6,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 {
 
     ApplicationArea = All;
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Caption = 'Whse. Shipment Scanpage';
     DeleteAllowed = false;
     InsertAllowed = false;

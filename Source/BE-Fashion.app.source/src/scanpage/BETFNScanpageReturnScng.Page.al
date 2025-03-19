@@ -6,7 +6,7 @@ page 5407510 "BET FN Scanpage Return Scng"
 {
 
     ApplicationArea = All;
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Caption = 'Scanpage Retoure Scanning';
     DeleteAllowed = false;
     InsertAllowed = false;

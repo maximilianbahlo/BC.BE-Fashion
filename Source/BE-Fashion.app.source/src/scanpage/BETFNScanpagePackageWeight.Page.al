@@ -5,7 +5,7 @@
 page 5407511 "BET FN Scanpage Package Weight"
 {
     ApplicationArea = All;
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Caption = 'Scanpage Package Weight';
     DeleteAllowed = false;
     InsertAllowed = false;
