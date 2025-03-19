@@ -379,7 +379,7 @@
         },
         {
             "id": "LC0076",
-            "action": "Warning",
+            "action": "Info",
             "justification": "The field with table relation should have at least the same length as the referenced field."
         },
         {

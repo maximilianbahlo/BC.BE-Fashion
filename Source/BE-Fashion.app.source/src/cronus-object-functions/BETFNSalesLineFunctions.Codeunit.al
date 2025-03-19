@@ -858,7 +858,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         if SalesLineSave_PT.Quantity <> 0 then begin
             if SalesHeader_LT."Currency Code" <> '' then begin
-                Currency_LT.get(SalesHeader_LT."Currency Code");
+                Currency_LT.Get(SalesHeader_LT."Currency Code");
 
                 exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLineSave_PT."Currency Code", (SalesLineSave_PT."Line Amount" /
                   SalesLineSave_PT.Quantity) * SalesLineSave_PT."BET FN Canceled Quantity", SalesHeader_LT."Currency Factor"),

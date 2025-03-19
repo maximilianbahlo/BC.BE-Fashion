@@ -886,7 +886,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         AssVASTable.SetRange("Source SystemId", WarehouseShipmentID);
         if not AssVASTable.IsEmpty() then begin
             VASFactboxVisibleDocument := true;
-            Currpage.ValueAddedServicesDocument.Page.SetFBFilters(AssVASTable);
+            CurrPage.ValueAddedServicesDocument.Page.SetFBFilters(AssVASTable);
         end else
             VASFactboxVisibleDocument := false;
     end;

@@ -1463,7 +1463,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                     BETFNEDIItemCtgryConvUpd."Vendor Name" := BETFNEDIItemCategoryConv."Vendor Name";
                     BETFNEDIItemCtgryConvUpd."Creation Date" := BETFNEDIItemCategoryConv."Creation Date";
                     BETFNEDIItemCtgryConvUpd."EDI Partner Code" := BETFNEDIItemCategoryConv."EDI Partner Code";
-                    BETFNEDIItemCtgryConvUpd.MODIFY();
+                    BETFNEDIItemCtgryConvUpd.Modify();
                 end;
             until BETFNEDIItemCategoryConv.Next() = 0;
 #pragma warning restore AA0136            

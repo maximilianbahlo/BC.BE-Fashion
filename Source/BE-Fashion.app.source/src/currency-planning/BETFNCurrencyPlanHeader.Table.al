@@ -121,7 +121,7 @@ table 5079380 "BET FN Currency Plan Header"
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Planned Amount (LCY) field.';
         }
-        field(20; Status; enum "BET FN Curr Plan Header Status")
+        field(20; Status; Enum "BET FN Curr Plan Header Status")
         {
             Caption = 'Status';
             ToolTip = 'Specifies the value of the Status field.';
