@@ -6,7 +6,7 @@ page 5407783 "BET FN EDI Partner IN Ords Typ"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EDI Partner assigned Order Types IN ORDERS';
     DelayedInsert = true;
     PageType = List;

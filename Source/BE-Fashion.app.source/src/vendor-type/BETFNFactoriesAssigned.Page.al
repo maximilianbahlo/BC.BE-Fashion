@@ -6,7 +6,7 @@ page 5407793 "BET FN Factories Assigned"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Factories Assigned';
     PageType = List;
     SourceTable = "BET FN Factories Assigned";

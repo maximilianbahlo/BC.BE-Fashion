@@ -6,7 +6,7 @@ page 5407656 "BET FN Vendor Colours Assigned"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Assigned Vendor Colours';
     PageType = List;
     SourceTable = "BET FN Vendor Colours Assigned";

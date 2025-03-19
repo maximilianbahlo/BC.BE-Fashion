@@ -5,7 +5,7 @@
 page 5079208 "BET FN Sizes Assigned"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Sizes Assigned';
     DataCaptionFields = "Size Run";
     PageType = List;

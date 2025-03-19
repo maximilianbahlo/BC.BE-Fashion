@@ -9,7 +9,7 @@ page 5232578 "BET FN Model Assigned Colours"
     // SKe 30.08.2021 - #15219 added picture factbox.
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Assigned Colours';
     CardPageId = "BET FN Model Assigned Colours";
     DataCaptionFields = "Item No.", "Colour Code";

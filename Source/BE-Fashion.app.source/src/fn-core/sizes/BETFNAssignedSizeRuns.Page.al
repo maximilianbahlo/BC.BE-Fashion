@@ -6,7 +6,7 @@ page 5079206 "BET FN Assigned Size Runs"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Assigned Size Runs';
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;
