@@ -15659,7 +15659,7 @@
         </trans-unit>
         <trans-unit id="Table 3609354440 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Commission Calcu Ln - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -16163,7 +16163,7 @@
         </trans-unit>
         <trans-unit id="Table 2708046606 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Commission Entry - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -16463,7 +16463,7 @@
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 1437845094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Initial Shipment Date.</source>
-          <target state="translated">Gibt 'urspr. Warenausg.-Datum' an.</target>
+          <target state="translated">Gibt das ursprüngliche Warenausgangs-Datum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Initial Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -16505,7 +16505,7 @@
         </trans-unit>
         <trans-unit id="Table 3054850432 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Component Providing Hdr - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -22343,7 +22343,7 @@
         </trans-unit>
         <trans-unit id="Table 219060504 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Sale - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -23855,7 +23855,7 @@
         </trans-unit>
         <trans-unit id="Table 1548839736 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Line Sale - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -25145,13 +25145,13 @@
         </trans-unit>
         <trans-unit id="Table 2350315603 - Field 933897287 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Earliest Shipment Date.</source>
-          <target state="translated">Gibt 'Frühestes Lieferdatum' an.</target>
+          <target state="translated">Gibt Frühestes Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EAN - Field Earliest Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2350315603 - Field 933897287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Earliest Shipment Date</source>
-          <target state="translated">Frühestes Lieferdatum</target>
+          <target state="translated">Frühestes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EAN - Field Earliest Shipment Date - Property Caption</note>
         </trans-unit>
@@ -27131,13 +27131,13 @@
         </trans-unit>
         <trans-unit id="Table 2650959934 - Field 1102368096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN ORDRSP Ship. Date not Valid.</source>
-          <target state="translated">Gibt 'IN ORDRSP Lieferdatum nicht gültig' an.</target>
+          <target state="translated">Gibt 'IN ORDRSP WA-Datum nicht gültig' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Error Codes Setup - Field IN ORDRSP Ship. Date not Valid - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2650959934 - Field 1102368096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN ORDRSP Ship. Date not valid</source>
-          <target state="translated">IN ORDRSP Lieferdatum nicht gültig</target>
+          <target state="translated">IN ORDRSP WA-Datum nicht gültig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Error Codes Setup - Field IN ORDRSP Ship. Date not Valid - Property Caption</note>
         </trans-unit>
@@ -37109,7 +37109,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1212279490 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the Sales Price in Sales Orders is calculated by using the Shipment Date of the current Sales Line.</source>
-          <target state="translated">Gibt an, ob der Verkaufspreis in Verkaufsaufträgen anhand des Lieferungsdatums der aktuellen Verkaufszeile berechnet wird.</target>
+          <target state="translated">Gibt an, ob der Verkaufspreis in Verkaufsaufträgen anhand des Warenausgangsdatums der aktuellen Verkaufszeile berechnet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Sales Price per Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -38975,13 +38975,13 @@
         </trans-unit>
         <trans-unit id="Table 2409417850 - Field 3185976928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Filter.</source>
-          <target state="translated">Gibt 'Lieferdatum Filter' an.</target>
+          <target state="translated">Gibt den Filter für 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Doc Hdr Arch - Field Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2409417850 - Field 3185976928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Filter</source>
-          <target state="translated">Lieferdatum Filter</target>
+          <target state="translated">Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Doc Hdr Arch - Field Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -39179,7 +39179,7 @@
         </trans-unit>
         <trans-unit id="Table 2328494942 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Doc Ln Arch - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -39689,13 +39689,13 @@
         </trans-unit>
         <trans-unit id="Table 2830655964 - Field 3185976928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Filter.</source>
-          <target state="translated">Gibt 'Lieferdatum Filter' an.</target>
+          <target state="translated">Gibt den Filter für 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Document Header - Field Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2830655964 - Field 3185976928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Filter</source>
-          <target state="translated">Lieferdatum Filter</target>
+          <target state="translated">Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Document Header - Field Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -39857,7 +39857,7 @@
         </trans-unit>
         <trans-unit id="Table 181558115 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Freight Document Line - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -57491,49 +57491,49 @@
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 1031900374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date from.</source>
-          <target state="translated">Gibt 'Lieferdatum von' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum von' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date from - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 1031900374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date from</source>
-          <target state="translated">Lieferungsdatum von</target>
+          <target state="translated">WA-Datum von</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date from - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 1480571440 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date from (internal).</source>
-          <target state="translated">Gibt 'Lieferdatum von (intern)' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum von (intern)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date from (internal) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 1480571440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date from (internal)</source>
-          <target state="translated">Lieferungsdatum von (intern)</target>
+          <target state="translated">WA-Datum von (intern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date from (internal) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 3575960297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date to.</source>
-          <target state="translated">Gibt 'Lieferdatum bis' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum bis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date to - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 3575960297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date to</source>
-          <target state="translated">Lieferungsdatum bis</target>
+          <target state="translated">WA-Datum bis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date to - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 3541331811 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date to (internal).</source>
-          <target state="translated">Gibt 'Lieferdatum bis (intern)' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum bis (intern)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date to (internal) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 3541331811 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date to (internal)</source>
-          <target state="translated">Lieferdatum bis (intern)</target>
+          <target state="translated">WA-Datum bis (intern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Shipment Date to (internal) - Property Caption</note>
         </trans-unit>
@@ -58217,49 +58217,49 @@
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 1031900374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date from.</source>
-          <target state="translated">Gibt 'Lieferdatum von' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum von' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date from - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 1031900374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date from</source>
-          <target state="translated">Lieferungsdatum von</target>
+          <target state="translated">WA-Datum von</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date from - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 1480571440 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date from (internal).</source>
-          <target state="translated">Gibt 'Lieferdatum von (intern)' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum von (intern)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date from (internal) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 1480571440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date from (internal)</source>
-          <target state="translated">Lieferungsdatum von (intern)</target>
+          <target state="translated">WA-Datum von (intern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date from (internal) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 3575960297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date to.</source>
-          <target state="translated">Gibt 'Lieferdatum bis' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum bis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date to - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 3575960297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date to</source>
-          <target state="translated">Lieferungsdatum bis</target>
+          <target state="translated">WA-Datum bis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date to - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 3541331811 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date to (internal).</source>
-          <target state="translated">Gibt 'Lieferdatum bis (intern)' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum bis (intern)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date to (internal) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 3541331811 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date to (internal)</source>
-          <target state="translated">Lieferdatum bis (intern)</target>
+          <target state="translated">WA-Datum bis (intern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Shipment Date to (internal) - Property Caption</note>
         </trans-unit>
@@ -85427,7 +85427,7 @@
         </trans-unit>
         <trans-unit id="Table 2645608920 - Field 604424388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Shipment Date.</source>
-          <target state="translated">Gibt 'Neues Warenausg.-Datum' an.</target>
+          <target state="translated">Gibt 'Neues Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Correction Header - Field New Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -85523,13 +85523,13 @@
         </trans-unit>
         <trans-unit id="Table 2645608920 - Field 3185976928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Filter.</source>
-          <target state="translated">Gibt 'Lieferdatum Filter' an.</target>
+          <target state="translated">Gibt  den Filter für 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Correction Header - Field Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2645608920 - Field 3185976928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Filter</source>
-          <target state="translated">Lieferdatum Filter</target>
+          <target state="translated">Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Correction Header - Field Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -86057,13 +86057,13 @@
         </trans-unit>
         <trans-unit id="Table 1381184914 - Field 2890127198 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Sales Orders until Ship.-Date.</source>
-          <target state="translated">Gibt die Verkaufsaufträge bis zum Lieferdatum an.</target>
+          <target state="translated">Gibt die Verkaufsaufträge bis zum Warenausg.-Datum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Proposal Header - Field Sales Orders until Ship.-Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1381184914 - Field 2890127198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Orders until Shipment Date</source>
-          <target state="translated">Aufträge bis Lieferungsdatum</target>
+          <target state="translated">Aufträge bis Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Proposal Header - Field Sales Orders until Ship.-Date - Property Caption</note>
         </trans-unit>
@@ -90155,7 +90155,7 @@
         </trans-unit>
         <trans-unit id="Table 1895510745 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT INVOIC Line - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -92543,25 +92543,25 @@
         </trans-unit>
         <trans-unit id="Table 360844901 - Field 1031900374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date from.</source>
-          <target state="translated">Gibt 'Lieferdatum von' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum von' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT ORDRSP Line - Field Shipment Date from - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 360844901 - Field 1031900374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date from</source>
-          <target state="translated">Lieferungsdatum von</target>
+          <target state="translated">Warenausg.-Datum von</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT ORDRSP Line - Field Shipment Date from - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 360844901 - Field 3575960297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date to.</source>
-          <target state="translated">Gibt 'Lieferdatum bis' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum bis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT ORDRSP Line - Field Shipment Date to - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 360844901 - Field 3575960297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date to</source>
-          <target state="translated">Lieferungsdatum bis</target>
+          <target state="translated">Warenausg.-Datum bis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT ORDRSP Line - Field Shipment Date to - Property Caption</note>
         </trans-unit>
@@ -102899,7 +102899,7 @@
         </trans-unit>
         <trans-unit id="Table 3240824907 - Field 2591827351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. fixed shipment date</source>
-          <target state="translated">Anzahl fixes Lieferungsdatum</target>
+          <target state="translated">Anzahl fixes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field No. fixed shipment date - Property Caption</note>
         </trans-unit>
@@ -103931,7 +103931,7 @@
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -118283,13 +118283,13 @@
         </trans-unit>
         <trans-unit id="Table 2816549175 - Field 3185976928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Filter.</source>
-          <target state="translated">Gibt 'Lieferdatum Filter' an.</target>
+          <target state="translated">Gibt den Filter für 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posting Order Cor Hdr - Field Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2816549175 - Field 3185976928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Filter</source>
-          <target state="translated">Lieferdatum Filter</target>
+          <target state="translated">Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posting Order Cor Hdr - Field Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -121751,13 +121751,13 @@
         </trans-unit>
         <trans-unit id="Table 3875003478 - Field 1584004380 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Sales Shipm. Date Compr.</source>
-          <target state="translated">Gibt 'VK Lief. Datum Kompr.' an.</target>
+          <target state="translated">Gibt 'VK WA-Datum Kompr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Print Container Setup - Field Sales Shipm. Date Compr. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3875003478 - Field 1584004380 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Shipm. Date Compr.</source>
-          <target state="translated">VK Lief. Datum Kompr.</target>
+          <target state="translated">VK WA-Datum Kompr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Print Container Setup - Field Sales Shipm. Date Compr. - Property Caption</note>
         </trans-unit>
@@ -128705,25 +128705,25 @@
         </trans-unit>
         <trans-unit id="Table 4136200314 - Field 433370900 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Planned Shipment Date.</source>
-          <target state="translated">Gibt 'Geplantes Lieferdatum' an.</target>
+          <target state="translated">Gibt 'Geplantes Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Split Ln - Field Planned Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4136200314 - Field 433370900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planned Shipment Date</source>
-          <target state="translated">Geplantes Lieferdatum</target>
+          <target state="translated">Geplantes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Split Ln - Field Planned Shipment Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4136200314 - Field 1008091928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Shipment Date.</source>
-          <target state="translated">Gibt 'Realisiertes Lieferdatum' an.</target>
+          <target state="translated">Gibt 'Realisiertes Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Split Ln - Field Realized Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4136200314 - Field 1008091928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Shipment Date</source>
-          <target state="translated">Realisiertes Lieferungsdatum</target>
+          <target state="translated">Realisiertes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Split Ln - Field Realized Shipment Date - Property Caption</note>
         </trans-unit>
@@ -129131,13 +129131,13 @@
         </trans-unit>
         <trans-unit id="Table 888532249 - Field 860301172 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Ex Work.</source>
-          <target state="translated">Gibt 'Lieferdatum ab Werk' an.</target>
+          <target state="translated">Gibt 'Warenausgangsdatum ab Werk' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Spt Hdr - Field Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 888532249 - Field 860301172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Spt Hdr - Field Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -130379,13 +130379,13 @@
         </trans-unit>
         <trans-unit id="Table 941218345 - Field 1554832218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the First Shipment Date.</source>
-          <target state="translated">Gibt 'Erstes Lieferdatum' an.</target>
+          <target state="translated">Gibt 'Erstes Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Header - Field First Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 941218345 - Field 1554832218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>First Shipment Date</source>
-          <target state="translated">Erstes Lieferdatum</target>
+          <target state="translated">Erstes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Header - Field First Shipment Date - Property Caption</note>
         </trans-unit>
@@ -143597,7 +143597,7 @@
         </trans-unit>
         <trans-unit id="Table 2312970520 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Ord Shp Stats Dtl - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -143891,7 +143891,7 @@
         </trans-unit>
         <trans-unit id="Table 2378900221 - Field 3913393175 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>LatestWhs. Shipment DateFilter</source>
-          <target state="translated">Spätestes Lieferungsdatum Filter</target>
+          <target state="translated">Spätestes Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Order Statistic - Field LatestWhs. Shipment DateFilter - Property Caption</note>
         </trans-unit>
@@ -144119,7 +144119,7 @@
         </trans-unit>
         <trans-unit id="Table 2378900221 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Order Statistic - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -144179,7 +144179,7 @@
         </trans-unit>
         <trans-unit id="Table 2378900221 - Field 284448426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Whs. Shipment Date Filter</source>
-          <target state="translated">Lieferungsdatum Filter</target>
+          <target state="translated">Warenausgangsdatum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Order Statistic - Field Whs. Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -144443,7 +144443,7 @@
         </trans-unit>
         <trans-unit id="Table 3320942357 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Ords Shp Stats - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -146207,7 +146207,7 @@
         </trans-unit>
         <trans-unit id="Table 4095007657 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shipment Date - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -151499,7 +151499,7 @@
         </trans-unit>
         <trans-unit id="Table 1178133025 - Field 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Transfer Order Stats - Field Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -157400,6 +157400,12 @@
           <target state="translated">Dokumententyp ist unbekannt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consgt. Invoicing Mgt - Method FindPurchRcptLinesFromEDIExportEntry - NamedType UnknownDocumentTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2412005063 - Method 1317719017 - NamedType 2952513348" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The application for OUT SLSRPT Entry No. %1 (item no. %2, colour %3, size run %4, size %5, item ledger entry no. %6, quantity %7) is not complete. Please check the following:\ \customer sale: are there open negative entries for the vendor?\customer return: is the document type (negative invoice/credit memo) correct for the vendor?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 out slsrpt entry no., %2 item no., %3 colour code, %4 size run, %5 size, %6 item ledger entry no., %7 quantity</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consgt. Invoicing Mgt - Method FindPurchRcptLinesFromEDIExportEntry - NamedType NoApplicationFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 2625637015 - NamedType 3738669930" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Entries: </source>
@@ -171701,7 +171707,7 @@
         </trans-unit>
         <trans-unit id="Page 3108892498 - Method 3953578201 - NamedType 1386171737" size-unit="char" translate="yes" xml:space="preserve">
           <source>Complete shipment date not found.</source>
-          <target state="translated">Kein Komplettlieferdatum gefunden.</target>
+          <target state="translated">Kein Komplett-WA-Datum gefunden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Method SetCompleteShipmentDate - NamedType CompleteShipmentNotFoundErr</note>
         </trans-unit>
@@ -171887,13 +171893,13 @@
         </trans-unit>
         <trans-unit id="Page 3108892498 - Action 3765189921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set complete shipment date</source>
-          <target state="translated">Setze Komplettliefertermin</target>
+          <target state="translated">Setze Komplett-Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Action Set complete shipment date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3108892498 - Action 3765189921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set complete shipment date</source>
-          <target state="translated">Setze Komplettliefertermin</target>
+          <target state="translated">Setze Komplett-Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Editing - Action Set complete shipment date - Property Caption</note>
         </trans-unit>
@@ -174215,7 +174221,7 @@
         </trans-unit>
         <trans-unit id="Page 3289859373 - Control 536401205 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the item is included in availability calculations to promise a shipment date for its parent item.</source>
-          <target state="translated">Zeigt an, ob der Artikel in Verfügbarkeitsberechnungen berücksichtigt wird, um ein Lieferungsdatum für einen übergeordneten Artikel zuzusagen.</target>
+          <target state="translated">Zeigt an, ob der Artikel in Verfügbarkeitsberechnungen berücksichtigt wird, um ein Warenausgangsdatum für einen übergeordneten Artikel zuzusagen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Control Critical - Property ToolTip</note>
         </trans-unit>
@@ -182771,7 +182777,7 @@
         </trans-unit>
         <trans-unit id="Page 3720611711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Distribution Shipment Date</source>
-          <target state="translated">Verteilung Lieferungsdatum</target>
+          <target state="translated">Verteilung Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Shipment D - Property Caption</note>
         </trans-unit>
@@ -182993,7 +182999,7 @@
         </trans-unit>
         <trans-unit id="Page 2922213999 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distrn Assgd Sales Ords - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -183113,7 +183119,7 @@
         </trans-unit>
         <trans-unit id="Page 2922213999 - Control 3160133635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distrn Assgd Sales Ords - Control &lt;Shipment Date_&gt; - Property ToolTip</note>
         </trans-unit>
@@ -183275,7 +183281,7 @@
         </trans-unit>
         <trans-unit id="Page 3316692973 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distrn Assgd Sales Subp - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -194567,7 +194573,7 @@
         </trans-unit>
         <trans-unit id="Page 4210121312 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN ID No Reserv Entrs - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -198785,7 +198791,7 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Control 536401205 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the item is included in availability calculations to promise a shipment date for its parent item.</source>
-          <target state="translated">Zeigt an, ob der Artikel in Verfügbarkeitsberechnungen berücksichtigt wird, um ein Lieferungsdatum für einen übergeordneten Artikel zuzusagen.</target>
+          <target state="translated">Zeigt an, ob der Artikel in Verfügbarkeitsberechnungen berücksichtigt wird, um ein Warenausgangsdatum für einen übergeordneten Artikel zuzusagen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Control Critical - Property ToolTip</note>
         </trans-unit>
@@ -212939,7 +212945,7 @@
         </trans-unit>
         <trans-unit id="Page 3900779645 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Activ Lt - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -213209,7 +213215,7 @@
         </trans-unit>
         <trans-unit id="Page 1546905988 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the earliest Shipment Date.</source>
-          <target state="translated">Gibt das frühste Lieferungsdatum an.</target>
+          <target state="translated">Gibt das frühste Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Picks - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -217391,7 +217397,7 @@
         </trans-unit>
         <trans-unit id="Page 2946575663 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.</source>
-          <target state="translated">Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferungsdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.</target>
+          <target state="translated">Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Warenausgangsdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -217736,12 +217742,6 @@
           <target state="translated">Farbbilder validieren ausführen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assigned Colours - Action Run Validate Colour Pictures - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1468794617 - Action 278110413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New</source>
-          <target state="translated">Neu</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assigned Colours - Action Category_New - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1468794617 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -220769,7 +220769,7 @@
         </trans-unit>
         <trans-unit id="Page 67280639 - Control 2688099599 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Procedure Card - Control Date1 - Property ToolTip</note>
         </trans-unit>
@@ -220841,7 +220841,7 @@
         </trans-unit>
         <trans-unit id="Page 67280639 - Action 2457324319 - Method 1377591017 - NamedType 853179288" size-unit="char" translate="yes" xml:space="preserve">
           <source>Define shipment date.</source>
-          <target state="translated">Bitte ein Lieferdatum vorgeben.</target>
+          <target state="translated">Bitte ein Warenausgangsdatum vorgeben.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Procedure Card - Action &amp;Create Document - Method OnAction - NamedType DefineShipmentDateErr</note>
         </trans-unit>
@@ -222437,7 +222437,7 @@
         </trans-unit>
         <trans-unit id="Page 1873272477 - Control 3185976928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Filter</source>
-          <target state="translated">Lieferdatum Filter</target>
+          <target state="translated">Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Correction - Control Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -234077,7 +234077,7 @@
         </trans-unit>
         <trans-unit id="Page 353899217 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.</source>
-          <target state="translated">Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferungsdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.</target>
+          <target state="translated">Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Warenausgangsdatum wird normalerweise über das gewünschte Lieferdatum plus der Beschaffungszeit berechnet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pstd Sales Shpts Selctn - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -239927,7 +239927,7 @@
         </trans-unit>
         <trans-unit id="Page 858612469 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Shipment Date field.</source>
-          <target state="translated">Gibt 'Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -242267,13 +242267,13 @@
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 1845689540 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Latest Whse. Shipment Date Filter.</source>
-          <target state="translated">Gibt den neusten Datumsfilter für die Lieferung an.</target>
+          <target state="translated">Gibt den neusten Datumsfilter für den Warenausgang an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Latest Whse. Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 1845689540 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>LatestWhs. Shipment DateFilter</source>
-          <target state="translated">Spätestes Lieferungsdatum Filter</target>
+          <target state="translated">Spätestes Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Latest Whse. Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -242339,13 +242339,13 @@
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 2061064669 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Whse. Shipment Date Filter.</source>
-          <target state="translated">Gibt die den Filter für das Lieferungsdatum an.</target>
+          <target state="translated">Gibt die den Filter für das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Whse. Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3798798100 - Control 2061064669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Whs. Shipment Date Filter</source>
-          <target state="translated">Lieferungsdatum Filter</target>
+          <target state="translated">Warenausg.-Datum Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Order Stats Fltr - Control Whse. Shipment Date Filter - Property Caption</note>
         </trans-unit>
@@ -242399,7 +242399,7 @@
         </trans-unit>
         <trans-unit id="Page 2487685659 - Control 2861429505 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outst. Orders Amount (by Shipment Date),New Orders booked (by Order Date)</source>
-          <target state="translated">Auftragsbestand (per Lieferdatum),Auftragseingang (per Auftragsdatum)</target>
+          <target state="translated">Auftragsbestand (per Warenausg.-Datum), Auftragseingang (per Auftragsdatum)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Orders By Date - Control Date Option - Property OptionCaption</note>
         </trans-unit>
@@ -242549,7 +242549,7 @@
         </trans-unit>
         <trans-unit id="Page 3320942357 - Control 3185976928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Filter.</source>
-          <target state="translated">Gibt 'Lieferdatum Filter' an.</target>
+          <target state="translated">Gibt den Filter für 'Warenausgangsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp Stats - Control Shipment Date Filter - Property ToolTip</note>
         </trans-unit>
@@ -253781,7 +253781,7 @@
         </trans-unit>
         <trans-unit id="Page 3719703745 - Control 3078595112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whse. Cockpit Pickings - Control ShipmentDate - Property ToolTip</note>
         </trans-unit>
@@ -254075,7 +254075,7 @@
         </trans-unit>
         <trans-unit id="Page 1971516649 - Control 3078595112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whse. Cockpit Shpts. - Control ShipmentDate - Property ToolTip</note>
         </trans-unit>
@@ -259643,7 +259643,7 @@
         </trans-unit>
         <trans-unit id="Report 3899304448 - NamedType 2558251117" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ship. Date</source>
-          <target state="translated">Lieferungsdatum</target>
+          <target state="translated">Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Outstanding Orders - NamedType ShipDate_Lbl</note>
         </trans-unit>
@@ -263411,7 +263411,7 @@
         </trans-unit>
         <trans-unit id="Report 244673085 - NamedType 2554333071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Exp. Shipm-Date</source>
-          <target state="translated">erwartetes Lieferdatum</target>
+          <target state="translated">erwartetes Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Purchase Invt Per Vend - NamedType Exp__Shipm_DateCaptionLbl</note>
         </trans-unit>
@@ -267455,7 +267455,7 @@
         </trans-unit>
         <trans-unit id="Report 437230258 - NamedType 3543880195" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ship. Date</source>
-          <target state="translated">Lieferungsdatum</target>
+          <target state="translated">Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Invoice Fashion - NamedType PostedShipmentDateCaptionLbl</note>
         </trans-unit>
@@ -268529,7 +268529,7 @@
         </trans-unit>
         <trans-unit id="Report 4194163337 - NamedType 793445336" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ship. Date</source>
-          <target state="translated">Lieferungsdatum</target>
+          <target state="translated">Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - NamedType ShipDateLbl</note>
         </trans-unit>
@@ -268877,13 +268877,13 @@
         </trans-unit>
         <trans-unit id="Report 4194163337 - Control 2349900609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Show Shipment Date field.</source>
-          <target state="translated">Gibt an, ob das Lieferungsdatum mit angedruckt werden soll.</target>
+          <target state="translated">Gibt an, ob das Warenausgangsdatum mit angedruckt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - Control Show Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 4194163337 - Control 2349900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Shipment Date</source>
-          <target state="translated">Lieferungsdatum anzeigen</target>
+          <target state="translated">Warenausg.-Datum anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - Control Show Shipment Date - Property Caption</note>
         </trans-unit>
@@ -269207,7 +269207,7 @@
         </trans-unit>
         <trans-unit id="Report 1533506247 - NamedType 793445336" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ship. Date</source>
-          <target state="translated">Lieferungsdatum</target>
+          <target state="translated">Warenausgangsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN 2 - NamedType ShipDateLbl</note>
         </trans-unit>
@@ -269555,13 +269555,13 @@
         </trans-unit>
         <trans-unit id="Report 1533506247 - Control 2349900609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Show Shipment Date field.</source>
-          <target state="translated">Gibt an, ob das Lieferdatum mit angedruckt werden soll.</target>
+          <target state="translated">Gibt an, ob das Warenausgangsdatum mit angedruckt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN 2 - Control Show Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 1533506247 - Control 2349900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Shipment Date</source>
-          <target state="translated">Lieferdatum anzeigen</target>
+          <target state="translated">Warenausg.-Datum anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN 2 - Control Show Shipment Date - Property Caption</note>
         </trans-unit>
@@ -278453,7 +278453,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3747000052 - Control 4095007657 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1330661702">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales List Ext - Control BET FN Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -278627,13 +278627,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 2750532956 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Distribution Shipment Dates</source>
-          <target state="translated">Übersicht Verteilung Lieferungsdatum</target>
+          <target state="translated">Übersicht Verteilung Warenausg.-Daten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Distribution &amp;Shipment Dates - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 2750532956 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Distribution Shipment Dates</source>
-          <target state="translated">Übersicht Verteilung Lieferungsdatum</target>
+          <target state="translated">Übersicht Verteilung Warenausg.-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Distribution &amp;Shipment Dates - Property Caption</note>
         </trans-unit>
@@ -279143,7 +279143,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 3534211084" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
           <source>Please, give an new Warehouse Shipment Daten (No of. Lines %1):</source>
-          <target state="translated">Bitte geben Sie ein neues Lieferungsdatum an (Anzahl Zeilen %1):</target>
+          <target state="translated">Bitte geben Sie ein neues Warenausgangsdaten an (Anzahl Zeilen %1):</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType EnterNewWHSShipmentDataTxt</note>
         </trans-unit>
@@ -279155,7 +279155,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Method 2474265268 - NamedType 1657732125" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3572049477">
           <source>Whse. Shipment Date was changed.</source>
-          <target state="translated">Lieferungsdatum wurde geändert.</target>
+          <target state="translated">Warenausgangsdatum wurde geändert.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Method BETFNChangeWhseShipmentDate - NamedType WHSShipmentDateChangedMsg</note>
         </trans-unit>
@@ -279215,13 +279215,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 3123130105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Change Warehouse Shipment Dates</source>
-          <target state="translated">Lieferungsdatum ändern</target>
+          <target state="translated">Warenausgangsdatum ändern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Change Warehouse Shipment Dates - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 3123130105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Change Warehouse Shipment Dates</source>
-          <target state="translated">Lieferungsdatum ändern</target>
+          <target state="translated">Warenausgangsdaten ändern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Change Warehouse Shipment Dates - Property Caption</note>
         </trans-unit>
@@ -279449,7 +279449,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 286235025 - Control 4095007657 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 416138076">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Quote Subpage Ext - Control BET FN Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -280721,13 +280721,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 497093058 - Control 4095007657 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt das Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Pick Ext - Control BET FN Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 4069037143 - Control 4095007657 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 886964289">
           <source>Specifies the Shipment Date.</source>
-          <target state="translated">Gibt 'Vorgabe Lieferdatum' an.</target>
+          <target state="translated">Gibt Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Picks Ext - Control BET FN Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -290147,7 +290147,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1293136837 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2271228953">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purch Cr Memo Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -290639,7 +290639,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -291221,7 +291221,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2469521153 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 146271610">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Hdr Arch Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -291917,13 +291917,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 1793133634 - Field 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das "Lieferungsdatum ab Werk" an.</target>
+          <target state="translated">Gibt das 'Warenausgangsdatum ab Werk' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 1793133634 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -292277,7 +292277,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 457529306 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -292757,7 +292757,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -293363,7 +293363,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -294257,13 +294257,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das "Lieferungsdatum ab Werk" an.</target>
+          <target state="translated">Gibt das 'Warenausgangsdatum ab Werk' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datumab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -294725,7 +294725,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 780711782 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1052755578">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Rcpt Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -295283,7 +295283,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -296891,7 +296891,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2999415562 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1721347679">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -297341,7 +297341,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2141557350 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Lieferungsdatum ab Werk</target>
+          <target state="translated">Warenausg.-Datum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
