@@ -466,6 +466,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         if PostPurchaseOrderDoc then begin
             PurchaseHeader.Receive := true;
             PurchaseHeader.Invoice := false;
+            PurchaseHeader."Posting Date" := SalesShipmentHeader."Posting Date";
             Clear(BETFNPurchasePostingFuncs);
             BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
             CheckInvoicesToUnpark(PurchaseHeader, SalesShipmentHeader, ICInboxTransaction."Transaction No.");
