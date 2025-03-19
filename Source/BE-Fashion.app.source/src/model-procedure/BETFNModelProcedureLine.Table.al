@@ -576,6 +576,7 @@ table 5138678 "BET FN Model Procedure Line"
                 begin
                     ItemVar_LT.Reset();
                     ItemVar_LT.SetRange(ItemVar_LT."Item No.", ModProcLine_PT."Item No.");
+                    OnAfterItemVariantSetFilter(ItemVar_LT);
                     if ItemVar_LT.Find('-') then begin
                         F_L.Open(CreateOrderTxt + ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
                         Total_L := ItemVar_LT.Count();
@@ -1574,6 +1575,11 @@ table 5138678 "BET FN Model Procedure Line"
     procedure SetSkipConfirmation(Set_P: Boolean)
     begin
         // SkipConfirmation_G := Set_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterItemVariantSetFilter(var ItemVariant: Record "Item Variant")
+    begin
     end;
 }
 

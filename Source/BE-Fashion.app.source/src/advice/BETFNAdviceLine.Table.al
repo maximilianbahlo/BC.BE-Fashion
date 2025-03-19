@@ -570,7 +570,12 @@ table 5079407 "BET FN Advice Line"
     procedure VerifyFashionAttributes(var BETFNAdviceLine: Record "BET FN Advice Line"; CalledByFieldNo: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        OnBeforeVerifyFashionAttributes(BETFNAdviceLine, CalledByFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
         if BETFNAdviceLine."Item No." = '' then
             exit;
 
@@ -767,6 +772,11 @@ table 5079407 "BET FN Advice Line"
     begin
         Validate("Outstanding Quantity", Quantity - "Quantity Received Total");
         "Outstanding Quantity (Base)" := "Quantity (Base)" - "Qty. Received (Base)";
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeVerifyFashionAttributes(var BETFNAdviceLine: Record "BET FN Advice Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
