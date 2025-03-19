@@ -56,7 +56,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                 }
                 cuegroup("Ein Artikel")
                 {
-                    Caption = 'Multi';
+                    Caption = 'One Item';
                     field("Whse.OneItemPicks (unsigned)"; Rec."Whse.OneItemPicks (unsigned)")
                     {
                         trigger OnDrillDown()
