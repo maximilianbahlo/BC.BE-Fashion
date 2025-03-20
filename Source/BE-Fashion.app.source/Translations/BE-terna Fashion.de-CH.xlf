@@ -8771,7 +8771,7 @@
         </trans-unit>
         <trans-unit id="Table 107857865 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Parameter - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -19139,7 +19139,7 @@
         </trans-unit>
         <trans-unit id="Table 1804848748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan Header</source>
-          <target state="translated">Währungsplanung Beleg</target>
+          <target state="translated">Währungsplanungsbeleg</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Currency Plan Header - Property Caption</note>
         </trans-unit>
@@ -19319,7 +19319,7 @@
         </trans-unit>
         <trans-unit id="Table 727084435 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan Line</source>
-          <target state="translated">Währungsplan Zeile</target>
+          <target state="translated">Währungsplanungzeile</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Currency Plan Line - Property Caption</note>
         </trans-unit>
@@ -19769,19 +19769,19 @@
         </trans-unit>
         <trans-unit id="Table 848425011 - Field 2311123447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan Line No.</source>
-          <target state="translated">Währungsplan Zeile Nr.</target>
+          <target state="translated">Währungsplanungszeilen-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN CurrPlanPurchWithdr Ent - Field Currency Plan Line No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 848425011 - Field 4046741901 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Currency Plan No. field.</source>
-          <target state="translated">Gibt die Nr. des Währungsplans an.</target>
+          <target state="translated">Gibt die Nr. der Währungsplanung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN CurrPlanPurchWithdr Ent - Field Currency Plan No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 848425011 - Field 4046741901 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan No.</source>
-          <target state="translated">Währungsplan Nr.</target>
+          <target state="translated">Währungsplanungs-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN CurrPlanPurchWithdr Ent - Field Currency Plan No. - Property Caption</note>
         </trans-unit>
@@ -63353,13 +63353,13 @@
         </trans-unit>
         <trans-unit id="Table 3713000362 - Field 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Ctrlg Mtx - Field Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3713000362 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Ctrlg Mtx - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -68069,7 +68069,7 @@
         </trans-unit>
         <trans-unit id="Table 2488649014 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -73241,13 +73241,13 @@
         </trans-unit>
         <trans-unit id="Table 3284511844 - Field 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Search - Field Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3284511844 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Search - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -85907,13 +85907,13 @@
         </trans-unit>
         <trans-unit id="Table 1381184914 - Field 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Proposal Header - Field Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1381184914 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Order Proposal Header - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -102857,7 +102857,7 @@
         </trans-unit>
         <trans-unit id="Table 3240824907 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -110489,7 +110489,7 @@
         </trans-unit>
         <trans-unit id="Table 3957571804 - Field 4198574061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Statistic - Field ItemCatFilter - Property Caption</note>
         </trans-unit>
@@ -149039,7 +149039,7 @@
         </trans-unit>
         <trans-unit id="Table 1703581234 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stocktaking Depr - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -150839,13 +150839,13 @@
         </trans-unit>
         <trans-unit id="Table 2696937156 - Field 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Temporary Phys Invt Dev - Field Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2696937156 - Field 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorie Filter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Temporary Phys Invt Dev - Field Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -172403,7 +172403,7 @@
         </trans-unit>
         <trans-unit id="Page 115503450 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -173033,7 +173033,7 @@
         </trans-unit>
         <trans-unit id="Page 1816681464 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool List - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -181085,7 +181085,7 @@
         </trans-unit>
         <trans-unit id="Page 699422748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan Document</source>
-          <target state="translated">Währungsplan</target>
+          <target state="translated">Währungsplanung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Property Caption</note>
         </trans-unit>
@@ -181097,7 +181097,7 @@
         </trans-unit>
         <trans-unit id="Page 699422748 - Control 709627067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan Lines</source>
-          <target state="translated">Währungsplan Zeilen</target>
+          <target state="translated">Währungsplanungszeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Control CurrencyPlanLines - Property Caption</note>
         </trans-unit>
@@ -181163,7 +181163,7 @@
         </trans-unit>
         <trans-unit id="Page 676639005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Plan Documents</source>
-          <target state="translated">Währungspläne</target>
+          <target state="translated">Währungsplanungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Documents - Property Caption</note>
         </trans-unit>
@@ -197489,7 +197489,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 1430287263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control ItemCategoryFilter - Property Caption</note>
         </trans-unit>
@@ -197801,7 +197801,7 @@
         </trans-unit>
         <trans-unit id="Page 3713000362 - Control 1430287263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Ctrlg Mtx - Control ItemCategoryFilter - Property Caption</note>
         </trans-unit>
@@ -201107,13 +201107,13 @@
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 2495975183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item category filter.</source>
-          <target state="translated">Gibt die Artikelkategorienfilter an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Item Cat. Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 2495975183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Item Cat. Filter - Property Caption</note>
         </trans-unit>
@@ -206009,7 +206009,7 @@
         </trans-unit>
         <trans-unit id="Page 3284511844 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -206069,7 +206069,7 @@
         </trans-unit>
         <trans-unit id="Page 3284511844 - Control 2791224732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour Code Filter</source>
-          <target state="translated">Farbenfilter</target>
+          <target state="translated">Farbcode-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control Colour Filter - Property Caption</note>
         </trans-unit>
@@ -206483,7 +206483,7 @@
         </trans-unit>
         <trans-unit id="Page 534604340 - Control 2791224732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour Code Filter</source>
-          <target state="translated">Farbenfilter</target>
+          <target state="translated">Farbcode-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control Colour Filter - Property Caption</note>
         </trans-unit>
@@ -206495,7 +206495,7 @@
         </trans-unit>
         <trans-unit id="Page 534604340 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -207041,7 +207041,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1430287263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control ItemCategoryFilter - Property Caption</note>
         </trans-unit>
@@ -210377,13 +210377,14 @@
         </trans-unit>
         <trans-unit id="Page 3446291632 - Control 1063429835 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Location and the source bin.</source>
-          <target state="translated">Gibt aktuellen Lagerort und Quellstellplatz an.</target>
+          <target state="translated">Gibt aktuellen Lagerort und Herkunftslagerplatz an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - Control LocationTargetBin - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3446291632 - Control 1063429835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Location | Target Bin</source>
-          <target state="translated">Lagerort | Ziel-Stellplatz</target>
+          <source>Location | Source Bin</source>
+          <target state="translated">Lagerort | Herkunftslagerplatz</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Put Away - Control LocationTargetBin - Property Caption</note>
         </trans-unit>
@@ -210449,13 +210450,13 @@
         </trans-unit>
         <trans-unit id="Page 3305949628 - Control 591958575 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current location and the source bin.</source>
-          <target state="translated">Gibt aktuellen Lagerort und Quelllagerplatz an.</target>
+          <target state="translated">Gibt aktuellen Lagerort und Herkunftslagerplatz an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - Control LocationSourceBin - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3305949628 - Control 591958575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location | Source Bin</source>
-          <target state="translated">Lagerort | Quell-Stellplatz</target>
+          <target state="translated">Lagerort | Herkunftslagerplatz</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Free Take - Control LocationSourceBin - Property Caption</note>
         </trans-unit>
@@ -213610,8 +213611,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1945197519 - Control 3614269002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Multi</source>
-          <target state="translated">Multiorder</target>
+          <source>One Item</source>
+          <target state="translated">Ein Artikel</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - Control Ein Artikel - Property Caption</note>
         </trans-unit>
@@ -227141,7 +227143,7 @@
         </trans-unit>
         <trans-unit id="Page 2568572332 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Physical Inventory Devs - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -229223,7 +229225,7 @@
         </trans-unit>
         <trans-unit id="Page 3053978452 - Control 4198574061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Entry Analysis - Control ItemCatFilter - Property Caption</note>
         </trans-unit>
@@ -229697,7 +229699,7 @@
         </trans-unit>
         <trans-unit id="Page 3716651624 - Control 2495975183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item category filter.</source>
-          <target state="translated">Gibt die Artikelkategorienfilter an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Statistic Card - Control Item Cat. Filter - Property ToolTip</note>
         </trans-unit>
@@ -235187,13 +235189,13 @@
         </trans-unit>
         <trans-unit id="Page 1431675354 - Control 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Lines Selctn - Control Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1431675354 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Lines Selctn - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -238541,13 +238543,13 @@
         </trans-unit>
         <trans-unit id="Page 1086321930 - Control 790353235 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Required Components - Control ArtikelkategorieFilter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1086321930 - Control 790353235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Required Components - Control ArtikelkategorieFilter - Property Caption</note>
         </trans-unit>
@@ -242927,13 +242929,13 @@
         </trans-unit>
         <trans-unit id="Page 1838608227 - Control 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Per Loc And Prd - Control Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1838608227 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Per Loc And Prd - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -243215,13 +243217,13 @@
         </trans-unit>
         <trans-unit id="Page 2208507461 - Control 3090491423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="translated">Gibt 'Artikelkategorienfilter' an.</target>
+          <target state="translated">Gibt den Filter für 'Artikelkategorie' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Per Loc And Prd2 - Control Item Category Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2208507461 - Control 3090491423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Per Loc And Prd2 - Control Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -254981,7 +254983,7 @@
         </trans-unit>
         <trans-unit id="Report 517987015 - ReportLabel 3951778110" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Brief Info By Mth - ReportLabel ItemCategoryFilterTextLbl</note>
         </trans-unit>
@@ -255713,7 +255715,7 @@
         </trans-unit>
         <trans-unit id="Report 2549241264 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorien Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Chief Executive Info - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -257249,7 +257251,7 @@
         </trans-unit>
         <trans-unit id="Report 3930020469 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Daily Sales Comparison - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -258479,7 +258481,7 @@
         </trans-unit>
         <trans-unit id="Report 516100426 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Net Sales Daily Analy - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -259037,7 +259039,7 @@
         </trans-unit>
         <trans-unit id="Report 2454573633 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Order Analysis - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -261659,7 +261661,7 @@
         </trans-unit>
         <trans-unit id="Report 3380557798 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Price Level Analysis - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -265895,7 +265897,7 @@
         </trans-unit>
         <trans-unit id="Report 3067294240 - ReportLabel 3951778110" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Analysis Item - ReportLabel ItemCategoryFilterTextLbl</note>
         </trans-unit>
@@ -266261,7 +266263,7 @@
         </trans-unit>
         <trans-unit id="Report 3261106082 - ReportLabel 3951778110" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Analysis Item Pic - ReportLabel ItemCategoryFilterTextLbl</note>
         </trans-unit>
@@ -267899,7 +267901,7 @@
         </trans-unit>
         <trans-unit id="Report 3424475929 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Analysis - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -270437,7 +270439,7 @@
         </trans-unit>
         <trans-unit id="Report 2589354395 - ReportLabel 4215867009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Short Term Profit - ReportLabel ItemCategoryFilterLbl</note>
         </trans-unit>
@@ -285832,8 +285834,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allocation Zone Group - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 3228670844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Specifies if Purchase Credit Memos with Item Shipping are allowed</source>
-          <target state="translated">Gibt an, ob Einkaufsgutschriften mit Artikelzufahrt zulässig sind.</target>
+          <source>Allows the posting of a Credit Memo without a prior movement of items (Return Receipt). In the background, a movement of items (Return Receipt) will be created, which results in item ledger entries.</source>
+          <target state="translated">Ermöglicht die Buchung einer Einkaufsgutschrift ohne vorherige Artikellieferung (Rücksendung). Im Hintergrund wird eine Artikellieferung (Rücksendung) erzeugt, die zu Einträgen in den Artikelposten führt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow PurchCrM ItemShpt - Property ToolTip</note>
         </trans-unit>
@@ -285844,8 +285847,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow PurchCrM ItemShpt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 4054393695 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Specifies if Purchase Invoices with Item Shipping are allowed</source>
-          <target state="translated">Gibt an, ob Einkaufsrechnungen mit Artikellieferung zulässig sind</target>
+          <source>Allows the posting of a Correction of Values without a prior movement of items (Purchase Shipment). In the background, a movement of items (Purchase Shipment) will be created, which results in item ledger entries.</source>
+          <target state="translated">Ermöglicht die Buchung einer Einkaufsrechnung ohne vorherige Artikellieferung (Einkaufslieferung). Im Hintergrund wird eine Artikellieferung (Einkaufslieferung) erzeugt, die zu Einträgen in den Artikelposten führt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow PurchInv ItemShpt - Property ToolTip</note>
         </trans-unit>
@@ -285856,8 +285860,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow PurchInv ItemShpt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 906974472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Specifies if Sales Credit Memos with Item Shipping are allowed</source>
-          <target state="translated">Gibt an, ob Verkaufsgutschriften mit Artikellieferung erlaubt sind</target>
+          <source>Allows the posting of a Credit Memo without a prior movement of items (Return Shipment). In the background, a movement of items (Return Shipment) will be created, which results in item ledger entries.</source>
+          <target state="translated">Ermöglicht die Buchung einer Verkaufsgutschrift ohne vorherige Artikellieferung (Rücksendung). Im Hintergrund wird eine Artikellieferung (Rücksendung) erzeugt, die zu Einträgen in den Artikelposten führt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow SalesCrM ItemShpt - Property ToolTip</note>
         </trans-unit>
@@ -285868,8 +285873,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow SalesCrM ItemShpt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 3423372595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Specifies if Sales Invoices with Item Shipping are allowed.</source>
-          <target state="translated">Gibt an, ob Verkaufsrechnungen mit Artikellieferung zulässig sind.</target>
+          <source>Allows the posting of a Correction of Values without a prior movement of items (Sales Shipment). In the background, a movement of items (Sales Shipment) will be created, which results in item ledger entries.</source>
+          <target state="translated">Ermöglicht die Buchung einer Verkaufsrechnung ohne vorherige Artikellieferung (Verkaufslieferung). Im Hintergrund wird eine Artikellieferung (Verkaufslieferung) erzeugt, die zu Einträgen in den Artikelposten führt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Allow SalesInv ItemShpt - Property ToolTip</note>
         </trans-unit>
@@ -286193,7 +286199,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 2998703090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Item Category Filter</source>
-          <target state="translated">Artikelkategorienfilter</target>
+          <target state="translated">Artikelkategorie-Filter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Item Category Filter - Property Caption</note>
         </trans-unit>
@@ -291497,7 +291503,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1793133634 - Field 699422748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Currency Plan Document</source>
-          <target state="translated">Währungsplanung Dokument</target>
+          <target state="translated">Währungsplanungsdokument</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Currency Plan Document - Property Caption</note>
         </trans-unit>
@@ -293681,7 +293687,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 699422748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Currency Plan Document</source>
-          <target state="translated">Währungsplan</target>
+          <target state="translated">Währungsplanungsdokument</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Currency Plan Document - Property Caption</note>
         </trans-unit>
@@ -310577,13 +310583,13 @@
         </trans-unit>
         <trans-unit id="EnumExtension 985200155 - EnumValue 1804848748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1117131368">
           <source>BET FN Currency Plan Header</source>
-          <target state="translated">Währungsplan</target>
+          <target state="translated">Währungsplanung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Purch Document Type Ext - EnumValue BET FN Currency Plan Header - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 356453737 - EnumValue 727084435 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 691140679">
           <source>BET FN Currency Plan Line</source>
-          <target state="translated">Währungsplan Zeile</target>
+          <target state="translated">Währungsplanungszeile</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Purchase Line Type Ext - EnumValue BET FN Currency Plan Line - Property Caption</note>
         </trans-unit>
