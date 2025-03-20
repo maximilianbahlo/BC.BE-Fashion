@@ -63,7 +63,7 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             field(LocationTargetBin; WarehouseEmployee."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
             {
-                Caption = 'Location | Target Bin';
+                Caption = 'Location | Source Bin';
                 ToolTip = 'Specifies the current Location and the source bin.';
             }
             field("TempBETFNMDEProcess.Barcode"; TempBETFNMDEProcess.Barcode)
