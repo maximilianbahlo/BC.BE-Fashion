@@ -11,50 +11,62 @@ codeunit 5079358 "BET FN Consgt Adjmt Mgt"
         TransferLine: Record "Transfer Line";
         Location: Record Location;
         ItemLedgerEntry: Record "Item Ledger Entry";
+        TempPurchaseLineToCollectForConsignment: Record "Purchase Line" temporary;
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         Quantity: Decimal;
+
     begin
         if not CheckLocationAdjustmentIsNecessaryAndAllowed(TransferHeader."Transfer-from Code", Location) then
             exit;
+
 
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("BET FN Aut. Adj. Reason Code");
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
-        if TransferLine.FindSet() then
+        if TransferLine.FindSet() then begin
+
+            TempPurchaseLineToCollectForConsignment.DeleteAll();
+
             repeat
                 Quantity := CalculateInventory(TransferLine."Item No.",
                                                TransferLine."Variant Code",
                                                TransferLine."Transfer-from Code",
-                                               '', // Serial No muss konzeptionert werden
-                                               '') // Lot No muss konzeptionert werden
+                                               '', // Serial No.
+                                               '', // Lot No.
+                                               TransferLine."Qty. per Unit of Measure")    // Stock quantity is converted back as base quantity into the unit of measure of the transfer line
                                                - TransferLine."Qty. to Ship";
 
                 if Quantity < 0 then begin
                     SetTransferHeaderShipmentNo(TransferHeader);
 
-                    CreateAndPostItemJournalLine(ItemLedgerEntry."Entry Type"::"Positive Adjmt.",
+                    CreateAndPostItemJournalLine(TempPurchaseLineToCollectForConsignment,
+                                                 ItemLedgerEntry."Entry Type"::"Positive Adjmt.",
                                                  TransferLine."Item No.",
                                                  TransferLine."Variant Code",
+                                                 TransferLine."Unit of Measure Code",
                                                  Location.Code,
                                                  TransferHeader."BET FN Shipment No.",
                                                  TransferHeader."Posting Date",
-                                                 '', // Serial No muss konzeptionert werden
-                                                 '', // Lot No muss konzeptionert werden
+                                                 '', // Serial No.
+                                                 '', // Lot No.
                                                  TransferLine."Shortcut Dimension 1 Code",
                                                  TransferLine."Shortcut Dimension 2 Code",
                                                  Location."BET FN Gen. Bus. PG Aut. Adj.",
                                                  BETFNFashionSetup."BET FN Aut. Adj. Reason Code",
                                                  Abs(Quantity));
 
-                    CreateAndPostItemJournalLine(ItemLedgerEntry."Entry Type"::"Negative Adjmt.",
+                    CreateAndPostItemJournalLine(TempPurchaseLineToCollectForConsignment,
+                                                 ItemLedgerEntry."Entry Type"::"Negative Adjmt.",
                                                  TransferLine."Item No.",
                                                  TransferLine."Variant Code",
+                                                 TransferLine."Unit of Measure Code",
                                                  Location."BET FN Adj. Location Code",
                                                  TransferHeader."BET FN Shipment No.",
                                                  TransferHeader."Posting Date",
-                                                 '', // Serial No muss konzeptionert werden
-                                                 '', // Lot No muss konzeptionert werden
+                                                 '', // Serial No.
+                                                 '', // Lot No.
                                                  TransferLine."Shortcut Dimension 1 Code",
                                                  TransferLine."Shortcut Dimension 2 Code",
                                                  Location."BET FN Gen. Bus. PG Aut. Adj.",
@@ -62,12 +74,16 @@ codeunit 5079358 "BET FN Consgt Adjmt Mgt"
                                                  Abs(Quantity));
                 end;
             until TransferLine.Next() = 0;
-
+            if not TempPurchaseLineToCollectForConsignment.IsEmpty then
+                BETFNConsignmentMgt.CreatePurchRcptFromTranfer(TransferHeader, TempPurchaseLineToCollectForConsignment);
+        end;
     end;
 
-    local procedure CalculateInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; SerialNo: Code[20]; LotNo: Code[20]): Decimal
+    local procedure CalculateInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; SerialNo: Code[20]; LotNo: Code[20]; QtyPerUOM: Decimal): Decimal
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
+        UoMMgt: Codeunit "Unit of Measure Management";
+
     begin
         ItemLedgerEntry.Reset();
         ItemLedgerEntry.SetRange(Open, true);
@@ -80,7 +96,7 @@ codeunit 5079358 "BET FN Consgt Adjmt Mgt"
             ItemLedgerEntry.SetRange("Lot No.", LotNo);
         ItemLedgerEntry.CalcSums("Remaining Quantity");
 
-        exit(ItemLedgerEntry."Remaining Quantity");
+        exit(UoMMgt.CalcQtyFromBase(ItemLedgerEntry."Remaining Quantity", QtyPerUOM));
     end;
 
     local procedure CheckLocationAdjustmentIsNecessaryAndAllowed(LocationCode: Code[10]; var Location: Record Location): Boolean
@@ -95,10 +111,11 @@ codeunit 5079358 "BET FN Consgt Adjmt Mgt"
         exit(true);
     end;
 
-    local procedure CreateAndPostItemJournalLine(EntryType: Enum "Item Ledger Entry Type"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; DocumentNo: Code[20]; PostingDate: Date; SerialNo: Code[20]; LotNo: Code[20]; ShortCutDimension1: Code[20]; ShortCutDimension2: Code[20]; GenBusPostingGroup: Code[20]; ReasonCode: Code[10]; Quantity: Decimal)
+    local procedure CreateAndPostItemJournalLine(var PurchaseLineToCollectForConsignment: Record "Purchase Line"; EntryType: Enum "Item Ledger Entry Type"; ItemNo: Code[20]; VariantCode: Code[10]; UnitofMeasureCode: Code[10]; LocationCode: Code[10]; DocumentNo: Code[20]; PostingDate: Date; SerialNo: Code[20]; LotNo: Code[20]; ShortCutDimension1: Code[20]; ShortCutDimension2: Code[20]; GenBusPostingGroup: Code[20]; ReasonCode: Code[10]; Quantity: Decimal)
     var
         ItemJournalLine: Record "Item Journal Line";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         QuantityLessEqualThanZeroErr: Label 'Quantity Less Than or Equal to Zero';
     begin
         if Quantity <= 0 then
@@ -126,11 +143,15 @@ codeunit 5079358 "BET FN Consgt Adjmt Mgt"
             ItemJournalLine.Validate("Shortcut Dimension 1 Code", ShortCutDimension1);
         if ShortCutDimension2 <> '' then
             ItemJournalLine.Validate("Shortcut Dimension 2 Code", ShortCutDimension2);
+        if ItemJournalLine."Unit of Measure Code" <> UnitofMeasureCode then
+            ItemJournalLine.Validate("Unit of Measure Code", UnitofMeasureCode);
         ItemJournalLine.Validate("Quantity", Quantity);
         ItemJournalLine."Reason Code" := ReasonCode;
 
-        Clear(ItemJnlPostLine);
-        ItemJnlPostLine.Run(ItemJournalLine);
+        if not BETFNConsignmentMgt.CreateTempPurchLineFromTranfer(ItemJournalLine, PurchaseLineToCollectForConsignment) then begin
+            Clear(ItemJnlPostLine);
+            ItemJnlPostLine.Run(ItemJournalLine);
+        end;
     end;
 
     internal procedure SetTransferHeaderShipmentNo(var TransferHeader: Record "Transfer Header")

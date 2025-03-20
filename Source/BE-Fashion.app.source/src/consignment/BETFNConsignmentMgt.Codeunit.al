@@ -2227,6 +2227,59 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempPurchaseLine.Insert();
     end;
 
+    procedure CreateTempPurchLineFromTranfer(ItemJournalLine: Record "Item Journal Line"; var PurchaseLineToCollect: Record "Purchase Line"): Boolean
+    var
+        Item: Record Item;
+        LineNo: Integer;
+    begin
+        // Für eine positive Bestandskorrektur auf Grund von Umlagerungsabgangsdifferenzen
+        // Erstellt eine Temp. EK-Bestellzeile für nicht Ausgleichsbuchungen für Umlagerung von Konsignationsartikeln
+
+        if (ItemJournalLine."BET FN Retail Consignment Type" <> ItemJournalLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") or
+           (ItemJournalLine.Quantity = 0) or
+           (not (ItemJournalLine."Entry Type" in [ItemJournalLine."Entry Type"::"Positive Adjmt."]))
+        then
+            exit(false);
+
+        Item.Get(ItemJournalLine."Item No."); // must exist
+
+        PurchaseLineToCollect.Reset();
+
+        if PurchaseLineToCollect.FindLast() then
+            LineNo := PurchaseLineToCollect."Line No." + 100
+        else
+            LineNo := 100;
+
+        Clear(PurchaseLineToCollect);
+        PurchaseLineToCollect."Document Type" := PurchaseLineToCollect."Document Type"::Order;
+        PurchaseLineToCollect."Document No." := '';
+        PurchaseLineToCollect."Line No." := LineNo;
+        PurchaseLineToCollect.Type := PurchaseLineToCollect.Type::Item;
+
+        PurchaseLineToCollect."BET FN Source Type" := Database::"Transfer Shipment Header";
+        PurchaseLineToCollect."BET FN Source Subtype" := 0;
+        PurchaseLineToCollect."BET FN Source No" := ItemJournalLine."Document No.";
+        PurchaseLineToCollect."BET FN Source Line No" := 0;
+
+        PurchaseLineToCollect."No." := ItemJournalLine."Item No.";
+        PurchaseLineToCollect."Variant Code" := ItemJournalLine."Variant Code";
+        PurchaseLineToCollect."Buy-from Vendor No." := Item."Vendor No.";
+        PurchaseLineToCollect."BET FN Brand" := Item."BET FN Brand";
+
+        PurchaseLineToCollect."Location Code" := ItemJournalLine."Location Code";
+        PurchaseLineToCollect."Unit of Measure Code" := ItemJournalLine."Unit of Measure Code";
+        case ItemJournalLine."Entry Type" of
+            ItemJournalLine."Entry Type"::"Positive Adjmt.":
+                PurchaseLineToCollect.Quantity := ItemJournalLine.Quantity;
+        end;
+
+        PurchaseLineToCollect."Bin Code" := ItemJournalLine."Bin Code";
+        PurchaseLineToCollect.Insert();
+        exit(true);
+    end;
+
+
+
     /// <summary>
     /// CreatePurchRcptFromPhysInventory.
     /// </summary>
@@ -2346,6 +2399,120 @@ codeunit 5407705 "BET FN Consignment Mgt"
         until TempPurchaseHeader.Next() = 0;
     end;
 
+
+    procedure CreatePurchRcptFromTranfer(TransferHeader: Record "Transfer Header"; var
+    PurchaseLineToPost: Record "Purchase Line")
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        PurchaseHeader: Record "Purchase Header";
+        TempPurchaseHeader: Record "Purchase Header" temporary;
+        PurchaseLine: Record "Purchase Line";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
+        LineNo: Integer;
+    begin
+        // For a positive inventory adjustment due to stock transfer issues differences
+        // Creates a purchase order before posting the stock transfer order and posts it...
+        PurchaseLineToPost.Reset();
+
+        if PurchaseLineToPost.IsEmpty() then
+            exit;
+
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("Def. Order Type Purch. Diff");
+
+        if not PurchaseLineToPost.Find('-') then
+            exit;
+
+        Clear(LineNo);
+
+        TempPurchaseHeader.Reset();
+        TempPurchaseHeader.DeleteAll();
+
+        repeat
+            TempPurchaseHeader.Reset();
+            TempPurchaseHeader.SetRange("BET FN Source Type", Database::"Transfer Shipment Header");
+            TempPurchaseHeader.SetRange("BET FN Source No", TransferHeader."BET FN Shipment No.");
+            TempPurchaseHeader.SetRange("Buy-from Vendor No.", PurchaseLineToPost."Buy-from Vendor No.");
+            TempPurchaseHeader.SetRange("Location Code", PurchaseLineToPost."Location Code");
+
+            if TempPurchaseHeader.Find('-') then
+                PurchaseHeader := TempPurchaseHeader
+            else begin
+                Clear(PurchaseHeader);
+                PurchaseHeader.SetHideValidationDialog(true);
+                PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+                PurchaseHeader.Insert(true);
+
+                PurchaseHeader.Validate("Buy-from Vendor No.", PurchaseLineToPost."Buy-from Vendor No.");
+                PurchaseHeader.Validate("Posting Date", TransferHeader."Posting Date");
+                PurchaseHeader.Validate("BET FN Shipment Date Ex Work", TransferHeader."Posting Date");
+                PurchaseHeader.Validate("Expected Receipt Date", TransferHeader."Posting Date");
+                PurchaseHeader.Validate("Location Code", PurchaseLineToPost."Location Code");
+                PurchaseHeader."BET FN Source Type" := Database::"Transfer Shipment Header";
+                PurchaseHeader."BET FN Source No" := TransferHeader."BET FN Shipment No.";
+                PurchaseHeader.Validate("BET FN Order Type Variable", BETFNEDISetup."Def. Order Type Purch. Diff");
+                PurchaseHeader."BET FN Send As EDI" := false;
+                PurchaseHeader.Modify();
+
+                TempPurchaseHeader := PurchaseHeader;
+                TempPurchaseHeader.Insert();
+            end;
+
+            PurchaseLine.Reset();
+            PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+
+            if PurchaseLine.FindLast() then
+                LineNo := PurchaseLine."Line No." + 10000
+            else
+                LineNo := 10000;
+
+            Clear(PurchaseLine);
+            PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+            PurchaseLine."Document No." := PurchaseHeader."No.";
+            PurchaseLine."Line No." := LineNo;
+            PurchaseLine.Insert();
+
+            PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+            PurchaseLine.Validate("No.", PurchaseLineToPost."No.");
+            PurchaseLine.Validate("Variant Code", PurchaseLineToPost."Variant Code");
+            if PurchaseLine."Unit of Measure Code" <> PurchaseLineToPost."Unit of Measure Code" then
+                PurchaseLine.Validate("Unit of Measure Code", PurchaseLineToPost."Unit of Measure Code");
+            PurchaseLine.Validate(Quantity, PurchaseLineToPost.Quantity);
+
+            PurchaseLine."BET FN Source Type" := Database::"Transfer Shipment Header";
+            PurchaseLine."BET FN Source No" := TransferHeader."BET FN Shipment No.";
+            PurchaseLine."BET FN Source Line No" := PurchaseLineToPost."BET FN Source Line No";
+
+            if PurchaseLineToPost."Bin Code" <> '' then
+                PurchaseLine.Validate("Bin Code", PurchaseLineToPost."Bin Code");
+
+            PurchaseLine.Validate("Qty. to Receive", PurchaseLine."Outstanding Quantity");
+            PurchaseLine.Modify();
+        until PurchaseLineToPost.Next() = 0;
+
+        TempPurchaseHeader.Reset();
+
+        if not TempPurchaseHeader.Find('-') then
+            exit;
+
+        repeat
+            PurchaseHeader.Get(TempPurchaseHeader."Document Type", TempPurchaseHeader."No.");   // must exist
+
+            Clear(ReleasePurchaseDocument);
+            ReleasePurchaseDocument.Run(PurchaseHeader);
+
+            PurchaseHeader.Ship := false;
+            PurchaseHeader.Receive := true;
+            PurchaseHeader.Invoice := false;
+
+            Clear(BETFNPurchasePostingFuncs);
+            BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
+        until TempPurchaseHeader.Next() = 0;
+    end;
+
     local procedure RecalcGrossSalesPrice(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -2368,7 +2535,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if IsHandled then
             exit;
 
-        ItemLedgerEntry.Get(BETFNEDIExportEntry."Item Ledger Entry No.");   // must exist
+        ItemLedgerEntry.Get(BETFNEDIExportEntry."Item Ledger Entry No.");   // has to exists
 
         if not (ItemLedgerEntry."Document Type" in [ItemLedgerEntry."Document Type"::"Sales Shipment", ItemLedgerEntry."Document Type"::"Sales Return Receipt"]) then
             exit;
