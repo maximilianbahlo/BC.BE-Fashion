@@ -400,25 +400,25 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Sales Inv. with Item Ship.';
-            ToolTip = 'Specifies if Sales Invoices with Item Shipping are allowed.';
+            ToolTip = 'Allows the posting of a Correction of Values without a prior movement of items (Sales Shipment). In the background, a movement of items (Sales Shipment) will be created, which results in item ledger entries.';
         }
         field(5138636; "BET FN Allow SalesCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Sales Cr. Mem. with Item Ship.';
-            ToolTip = 'Specifies if Sales Credit Memos with Item Shipping are allowed';
+            ToolTip = 'Allows the posting of a Credit Memo without a prior movement of items (Return Shipment). In the background, a movement of items (Return Shipment) will be created, which results in item ledger entries.';
         }
         field(5138637; "BET FN Allow PurchInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Purch Inv. with Item Ship.';
-            ToolTip = 'Specifies if Purchase Invoices with Item Shipping are allowed';
+            ToolTip = 'Allows the posting of a Correction of Values without a prior movement of items (Purchase Shipment). In the background, a movement of items (Purchase Shipment) will be created, which results in item ledger entries.';
         }
         field(5138638; "BET FN Allow PurchCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Purch. Cr. Mem. with Item Ship.';
-            ToolTip = 'Specifies if Purchase Credit Memos with Item Shipping are allowed';
+            ToolTip = 'Allows the posting of a Credit Memo without a prior movement of items (Return Receipt). In the background, a movement of items (Return Receipt) will be created, which results in item ledger entries.';
         }
         field(5232650; "BET FN Purchase Ret Bin Code"; Code[20])
         {
