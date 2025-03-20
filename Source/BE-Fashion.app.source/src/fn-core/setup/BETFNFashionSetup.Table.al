@@ -893,6 +893,19 @@ table 5079200 "BET FN Fashion Setup"
 
             Caption = 'Use Fashion Item Variant';
             ToolTip = 'Specifies if the BE-terna Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour';
+            trigger OnValidate()
+            var
+                InventorySetup: Record "Inventory Setup";
+            begin
+                InventorySetup.Get();
+                if "Use FN Item Variant" <> InventorySetup."Variant Mandatory if Exists" then begin
+                    if "Use FN Item Variant" then
+                        InventorySetup."Variant Mandatory if Exists" := true
+                    else
+                        InventorySetup."Variant Mandatory if Exists" := false;
+                    InventorySetup.Modify(true);
+                end;
+            end;
         }
         field(5407843; "Init. Whse. Qty. to Ship"; Boolean)
         {
