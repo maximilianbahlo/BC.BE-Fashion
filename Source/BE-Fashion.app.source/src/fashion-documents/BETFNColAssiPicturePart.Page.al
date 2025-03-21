@@ -112,15 +112,13 @@ page 5407554 "BET FN Col Assi Picture Part"
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        Item: Record Item;
         NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1: number of pictures';
     begin
-        // Get no. of pictures for current item
-        Item.Get(Rec."Item No.");
+        // Get no. of pictures for current assigned colour
         BETFNFashionDocument.Reset();
-        BETFNFashionDocument.SetRange("Source Table", Database::Item);
+        BETFNFashionDocument.SetRange("Source Table", Database::"BET FN Colours Assigned");
         BETFNFashionDocument.SetRange("Colour Code", Rec."Colour Code");
-        BETFNFashionDocument.SetRange("Source SystemId", Item.SystemId);
+        BETFNFashionDocument.SetRange("Source SystemId", Rec.SystemId);
         BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
         exit(StrSubstNo(NoOfPicturesTextLbl, BETFNFashionDocument.Count()));
     end;
@@ -137,14 +135,13 @@ page 5407554 "BET FN Col Assi Picture Part"
         if IsNullGuid(Rec."Picture (Media)".MediaId()) then begin
             // Use fashion documents if item has no image on own record
             Clear(Rec."Picture (Media)");
-
             BETFNFashionDocument.Reset();
-            BETFNFashionDocument.SetRange("Source Table", Database::Item);
+            BETFNFashionDocument.SetRange("Source Table", Database::"BET FN Colours Assigned");
+            BETFNFashionDocument.SetRange("Colour Code", Rec."Colour Code");
             BETFNFashionDocument.SetRange("Source SystemId", Rec.SystemId);
             BETFNFashionDocument.SetRange("Default Picture", true);
-
             if BETFNFashionDocument.FindFirst() then
-                Rec."Picture (Media)" := BETFNFashionDocument.Media;
+                Rec."Picture (Media)" := BETFNFashionDocument.Media
         end;
     end;
 
@@ -178,6 +175,7 @@ page 5407554 "BET FN Col Assi Picture Part"
 
         BETFNColoursAssigned.Reset();
         BETFNColoursAssigned.SetRange("Item No.", Rec."Item No.");
+        BETFNColoursAssigned.SetRange("Colour Code", Rec."Colour Code");
         if BETFNColoursAssigned.FindSet() then
             repeat
                 AddToFilter(FilterString, BETFNColoursAssigned.SystemId);

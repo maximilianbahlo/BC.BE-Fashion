@@ -56,7 +56,10 @@ page 5138707 "BET FN Fashion Documents"
                 }
                 field("Show in Colours Assigned"; Rec."Show in Colours Assigned")
                 {
-                    Visible = ColourVisible;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'This field is not used anymore. Displayed picture is managed by fields "Default Picture" and "Use for Factbox Scrolling".';
+                    ObsoleteTag = '25.5';
                 }
                 field("Output Sequence"; Rec."Output Sequence")
                 {
@@ -233,7 +236,7 @@ page 5138707 "BET FN Fashion Documents"
         if Format(SourceRecordRef) <> '' then begin
             SourceRefInitialized := true;
             CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourceRecordRef);
-            CurrPage.Caption(SourceRecordRef.Caption() + ' - ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
+            CurrPage.Caption('External Documents - ' + SourceRecordRef.Caption() + ' ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Caption) + ' ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;

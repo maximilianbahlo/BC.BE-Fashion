@@ -84,7 +84,7 @@ page 5232578 "BET FN Model Assigned Colours"
             {
                 SubPageLink = "Source Table" = const(5079216),
                               "Source SystemId" = field(SystemId),
-                              "Default Picture" = const(true);
+                                "Default Picture" = const(true);
             }
         }
     }

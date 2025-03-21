@@ -106,7 +106,6 @@ table 5232722 "BET FN Fashion Document"
                 BETFNColoursAssigned: Record "BET FN Colours Assigned";
                 Item: Record Item;
                 ColourNotFoundErr: Label 'Colour %1 is not assigned to item %2.', Comment = '%1 %2';
-                FieldMustNotBeSetErr: Label '%1 must not be set if you want to remove the colour code.', Comment = '%1';
             begin
                 if "Colour Code" <> '' then
                     if "Source Table" = Database::Item then begin
@@ -118,9 +117,6 @@ table 5232722 "BET FN Fashion Document"
                             Error(ColourNotFoundErr, "Colour Code", Item."No.");
                     end else
                         BETFNColour.Get("Colour Code");
-
-                if "Show in Colours Assigned" and ("Colour Code" = '') then
-                    Error(FieldMustNotBeSetErr, FieldCaption("Show in Colours Assigned"));
             end;
         }
         field(16; "Output Sequence"; Integer)
@@ -227,43 +223,9 @@ table 5232722 "BET FN Fashion Document"
         {
             Caption = 'Show in Colours Assigned';
             ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
-            trigger OnValidate()
-            var
-                BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-                BETFNFashionDocument: Record "BET FN Fashion Document";
-                BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                ChooseColourCodeErr: Label 'Please choose a Colour Code first.';
-                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1: Show in Colours Assigned';
-            begin
-                // Colours assigned must be used with media fields
-                BETFNFashionDocSrcTabs.Get("Source Table");
-                BETFNFashionDocSrcTabs.TestField("Use Media on Source Table", true);
-
-                if "Show in Colours Assigned" then begin
-                    if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
-                        Error(OptionNotAllowedErr, FieldCaption("Show in Colours Assigned"));
-
-                    if "Colour Code" = '' then
-                        Error(ChooseColourCodeErr);
-
-                    BETFNFashionDocument.Reset();
-                    BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
-                    BETFNFashionDocument.SetFilter("Entry No.", '<>%1', "Entry No.");
-                    BETFNFashionDocument.SetRange("Source Table", "Source Table");
-                    BETFNFashionDocument.SetRange("Source SystemId", "Source SystemId");
-                    BETFNFashionDocument.SetRange("Colour Code", "Colour Code");
-                    BETFNFashionDocument.SetRange("Show in Colours Assigned", true);
-
-                    if not BETFNFashionDocument.IsEmpty() then
-                        BETFNFashionDocument.ModifyAll("Show in Colours Assigned", false);
-
-                    // Update media field on colours assigned table with picture from this fashion document
-                    BETFNFashionDocumentMgt.UpdateMediaOnColoursAssignedFromItem(Rec);
-                end else
-                    // Delete media field on colours assigned table
-                    BETFNFashionDocumentMgt.DeleteMediaOnColoursAssigned(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'This field is not used anymore. Displayed picture is managed by fields "Default Picture" and "Use for Factbox Scrolling".';
+            ObsoleteTag = '25.5';
         }
         field(26; "Use for Factbox Scrolling"; Boolean)
         {
@@ -307,7 +269,7 @@ table 5232722 "BET FN Fashion Document"
         key(Key4; "Source Table", "Source SystemId")
         {
         }
-        key(Key5; "Source Table", "Source SystemId", "Default Picture", "Show in Colours Assigned", "Output Sequence")
+        key(Key5; "Source Table", "Source SystemId", "Default Picture", "Output Sequence")
         {
         }
     }

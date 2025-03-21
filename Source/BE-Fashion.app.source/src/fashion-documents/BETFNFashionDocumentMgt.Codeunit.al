@@ -23,6 +23,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.Init();
         BETFNFashionDocument."Source Table" := RecordRef.Number();
         BETFNFashionDocument."Source SystemId" := RecordRef.Field(RecordRef.SystemIdNo()).Value();
+        if RecordRef.Number() = Database::"BET FN Colours Assigned" then
+            BETFNFashionDocument."Colour Code" := GetColourCode(RecordRef);
+
         BETFNFashionDocument.Insert(true);
     end;
 
@@ -129,6 +132,21 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     /// <summary>
+    /// Get the colour code of the record for which the fashion documents should be edited.
+    /// </summary>
+    /// <param name="RecordRef">The RecRef of the record for which the fashion documents should be edited.</param>
+    procedure GetColourCode(RecordRef: RecordRef): Code[35]
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+    begin
+        if RecordRef.Number() = Database::"BET FN Colours Assigned" then begin
+            BETFNColoursAssigned.GetBySystemId(RecordRef.Field(RecordRef.SystemIdNo()).Value());
+            exit(BETFNColoursAssigned."Colour Code");
+        end;
+        exit('');
+    end;
+
+    /// <summary>
     /// Call the fashion document page.
     /// </summary>
     /// <param name="RecordRef">The RecRef of the record for which the fashion documents should be edited.</param>
@@ -223,6 +241,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="ColourCode">The colour code to find a picture for.</param>
     /// <param name="BETFNFashionDocument">The fashion document/picture that might be found.</param>
     /// <returns>True if a picture was found.</returns>
+    [Obsolete('Procedure is not used anymore', '25.5')]
     procedure GetColourPicture(ItemNo: Code[20]; ColourCode: Code[35]; var BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -510,6 +529,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// Update media field on "Colours Assigned" table using a fashion document for an item as source.
     /// </summary>
     /// <param name="BETFNFashionDocument">The media of this fashion document will be transfered to the colours assigned media field.</param>
+    [Obsolete('Procedure is not used anymore', '25.5')]
     procedure UpdateMediaOnColoursAssignedFromItem(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
