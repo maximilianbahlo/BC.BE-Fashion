@@ -5,7 +5,7 @@
 page 5232724 "BET FN Pickg Prpsl Item Presel"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Picking Proposal Item Presel.';
     PageType = List;
