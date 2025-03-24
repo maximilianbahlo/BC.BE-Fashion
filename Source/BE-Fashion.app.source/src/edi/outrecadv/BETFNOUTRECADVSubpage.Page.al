@@ -9,6 +9,9 @@ page 5232662 "BET FN OUT RECADV Subpage"
     SourceTable = "BET FN OUT RECADV Line";
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+    ObsoleteTag = '25.5';
 
     layout
     {

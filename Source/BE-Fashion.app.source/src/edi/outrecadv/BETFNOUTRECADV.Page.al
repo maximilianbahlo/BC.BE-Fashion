@@ -15,6 +15,9 @@ page 5232661 "BET FN OUT RECADV"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+    ObsoleteTag = '25.5';
 
     layout
     {

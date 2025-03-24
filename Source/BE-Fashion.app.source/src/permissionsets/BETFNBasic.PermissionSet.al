@@ -126,9 +126,11 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Export Schedule" = RIMD,
                 tabledata "BET FN GLN" = RIMD,
                 tabledata "BET FN GLN Participants" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN RECADV Diff IN Qty Cse" = RIMD,
                 tabledata "BET FN RECADV Diff IN Qty Rsn" = RIMD,
                 tabledata "BET FN RECADV Diff IN Qty Typ" = RIMD,
+#pragma warning restore AL0432
                 tabledata "BET FN VERPAC Line" = RIMD,
                 tabledata "BET FN IN DESADV Cor Prot" = RIMD,
                 tabledata "BET FN IN DESADV Header" = RIMD,
@@ -170,8 +172,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN IN ORDRSP Line Archive" = RIMD,
                 tabledata "BET FN OUT ORDRSP Header" = RIMD,
                 tabledata "BET FN OUT ORDRSP Line" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN OUT RECADV Header" = RIMD,
                 tabledata "BET FN OUT RECADV Line" = RIMD,
+#pragma warning restore AL0432
                 tabledata "BET FN IN PRICAT Header" = RIMD,
                 tabledata "BET FN IN PRICAT Line" = RIMD,
                 tabledata "BET FN IN PRICAT Line Archive" = RIMD,

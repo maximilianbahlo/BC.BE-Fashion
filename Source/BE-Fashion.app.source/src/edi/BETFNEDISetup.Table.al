@@ -506,11 +506,17 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'OUT RECADV-Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the OUT RECADV number series.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+            ObsoleteTag = '25.5';
         }
         field(154; "RECADV Message name"; Text[6])
         {
             Caption = 'RECADV Message name';
             ToolTip = 'Specifies the RECADV Message name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+            ObsoleteTag = '25.5';
         }
         field(156; "Process IN PRICAT"; Boolean)
         {

@@ -10,6 +10,9 @@ page 5232666 "BET FN RECADV Diff IN Qty Cse"
     PageType = List;
     SourceTable = "BET FN RECADV Diff IN Qty Cse";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+    ObsoleteTag = '25.5';
 
     layout
     {

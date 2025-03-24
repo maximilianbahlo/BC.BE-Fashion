@@ -5,6 +5,9 @@
 codeunit 5232661 "BET FN OUT RECADV Mgt"
 {
     Access = Public;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+    ObsoleteTag = '25.5';
 
     trigger OnRun()
     var

@@ -324,6 +324,11 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("OUT RECADV-Nos."; Rec."OUT RECADV-Nos.")
                 {
+                    Enabled = false;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+                    ObsoleteTag = '25.5';
                 }
                 field("EDI Export Nos."; Rec."EDI Export Nos.")
                 {
@@ -377,6 +382,11 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("RECADV Message name"; Rec."RECADV Message name")
                 {
+                    Enabled = false;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
+                    ObsoleteTag = '25.5';
                 }
             }
             group("Immediately Export")
