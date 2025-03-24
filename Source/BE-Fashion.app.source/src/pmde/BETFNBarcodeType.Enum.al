@@ -13,7 +13,7 @@ enum 5079225 "BET FN Barcode Type"
     /// </summary>
     value(0; None)
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
 
     /// <summary>

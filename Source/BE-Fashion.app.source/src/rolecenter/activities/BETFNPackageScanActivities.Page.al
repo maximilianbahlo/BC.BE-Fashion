@@ -16,7 +16,7 @@ page 5232686 "BET FN Package Scan Activities"
         {
             group(PackageScan)
             {
-                Caption = '';
+                Caption = '', Locked = true;
                 cuegroup(PackageCues)
                 {
                     Caption = 'Packages';

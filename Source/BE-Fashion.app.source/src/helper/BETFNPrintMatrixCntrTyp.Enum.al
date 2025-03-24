@@ -8,7 +8,7 @@ enum 5079201 "BET FN Print Matrix Cntr Typ"
     Access = Public;
     AssignmentCompatibility = true;
 
-    value(0; " ") { Caption = ' '; }
+    value(0; " ") { Caption = ' ', Locked = true; }
     value(1; "G/L Account") { Caption = 'G/L Account'; }
     value(2; Item) { Caption = 'Item'; }
     value(3; Resource) { Caption = 'Resource'; }

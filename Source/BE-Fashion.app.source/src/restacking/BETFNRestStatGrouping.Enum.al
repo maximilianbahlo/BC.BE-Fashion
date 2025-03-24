@@ -5,7 +5,7 @@ enum 5079245 "BET FN Rest. Stat. Grouping"
 
     value(0; "")
     {
-        Caption = '';
+        Caption = '', Locked = true;
     }
 
     value(1; "Location 1")

@@ -10,7 +10,7 @@ enum 5079206 "BET FN Price List Source Type"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     // [edi]
     value(1; "IN PRICAT")

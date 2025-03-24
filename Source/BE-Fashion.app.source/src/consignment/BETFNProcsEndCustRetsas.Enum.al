@@ -8,7 +8,7 @@ enum 5079240 "BET FN Procs End Cust Rets as"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; "Negative Purchase Order")
     {

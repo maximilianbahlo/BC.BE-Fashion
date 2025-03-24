@@ -5,7 +5,7 @@ enum 5079203 "BET FN Rcpt Bk. Src. Doc. Type"
 
     value(0; None)
     {
-        Caption = '';
+        Caption = '', Locked = true;
     }
 
     value(1; "Purchase Order")

@@ -204,7 +204,7 @@
         },
         {
             "id": "LC0041",
-            "action": "None",
+            "action": "Warning",
             "justification": "[modified] Empty Captions should be Locked."
         },
         {

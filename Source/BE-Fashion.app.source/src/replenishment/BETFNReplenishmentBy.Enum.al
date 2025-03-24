@@ -5,7 +5,7 @@ enum 5079258 "BET FN Replenishment By"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; "Keep on Stock Quantities")
     {

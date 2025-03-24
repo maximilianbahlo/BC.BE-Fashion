@@ -5,7 +5,7 @@ enum 5079239 "BET FN Retail Consignment Type"
 
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; "Consignment (Inventory)")
     {
