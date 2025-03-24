@@ -10,6 +10,9 @@ report 5079453 "BET FN ORDRSP Comparison"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ORDRSPComparison.rdlc';
     Caption = 'ORDRSP Comparison';
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37237 Pending - no longer needed';
+    ObsoleteTag = '25.5';
 
     dataset
     {

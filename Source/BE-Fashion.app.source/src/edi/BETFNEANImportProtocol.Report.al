@@ -10,6 +10,9 @@ report 5079463 "BET FN EAN Import Protocol"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/EANImportProtocol.rdlc';
     Caption = 'EAN Import Protocol';
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37237 Pending - no longer needed';
+    ObsoleteTag = '25.5';
 
     dataset
     {

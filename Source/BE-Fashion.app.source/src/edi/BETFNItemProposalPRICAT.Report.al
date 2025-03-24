@@ -14,6 +14,9 @@ report 5079468 "BET FN Item Proposal PRICAT"
     Caption = 'Item Proposal PRICAT';
     ProcessingOnly = true;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37237 Pending - no longer needed';
+    ObsoleteTag = '25.5';
 
     dataset
     {

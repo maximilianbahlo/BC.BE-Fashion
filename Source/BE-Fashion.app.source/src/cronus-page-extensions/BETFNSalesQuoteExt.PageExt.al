@@ -191,6 +191,9 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                     Caption = 'Item Proposal for PRICAT';
                     ToolTip = 'Item Proposal for PRICAT';
                     Image = CreateForm;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37237 Pending - No longer needed';
+                    ObsoleteTag = '25.5';
 
                     trigger OnAction()
                     var
