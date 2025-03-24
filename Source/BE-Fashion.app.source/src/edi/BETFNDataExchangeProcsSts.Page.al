@@ -13,6 +13,9 @@ page 5232555 "BET FN Data Exchange Procs Sts"
     PageType = Card;
     SourceTable = "BET FN EDI Cue";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37395 Pending - no longer needed';
+    ObsoleteTag = '25.5';
 
     layout
     {

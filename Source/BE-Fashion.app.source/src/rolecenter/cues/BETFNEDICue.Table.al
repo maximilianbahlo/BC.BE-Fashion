@@ -21,6 +21,9 @@ table 5079491 "BET FN EDI Cue"
 
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(3; "Item Journal Template Filter"; Code[10])
         {
@@ -29,6 +32,9 @@ table 5079491 "BET FN EDI Cue"
             FieldClass = FlowFilter;
             TableRelation = "Item Journal Template";
             ToolTip = 'Specifies the Item Journal Template Filter.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(4; "Journal Batch Filter"; Code[10])
         {
@@ -37,6 +43,9 @@ table 5079491 "BET FN EDI Cue"
             FieldClass = FlowFilter;
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Item Journal Template Filter"));
             ToolTip = 'Specifies the Journal Name Filter.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(10; "EDI IN PRICAT"; Integer)
         {
@@ -573,6 +582,9 @@ table 5079491 "BET FN EDI Cue"
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies Unposted POS Lines.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(101; "EDI IN PRICAT Processed"; Integer)
         {
@@ -581,6 +593,9 @@ table 5079491 "BET FN EDI Cue"
             Caption = 'EDI IN PRICAT Processed';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(102; "EDI IN REMADV"; Integer)
         {
@@ -589,6 +604,9 @@ table 5079491 "BET FN EDI Cue"
             Caption = 'EDI IN REMADV';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(103; "EDI IN REMADV Error"; Integer)
         {
@@ -597,6 +615,9 @@ table 5079491 "BET FN EDI Cue"
             Caption = 'EDI IN REMADV Error';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(104; "EDI IN REMADV Processed"; Integer)
         {
@@ -605,6 +626,9 @@ table 5079491 "BET FN EDI Cue"
             Caption = 'EDI IN REMADV Processed';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(105; "EDI IN REMADV To Process"; Integer)
         {
@@ -614,6 +638,9 @@ table 5079491 "BET FN EDI Cue"
             Caption = 'EDI IN REMADV To Process';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37395 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(5407700; "EDI Export Cont. To Export"; Integer)
         {
