@@ -34989,12 +34989,6 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Colour Code - Method OnValidate - NamedType ColourNotFoundErr</note>
         </trans-unit>
-        <trans-unit id="Table 65077076 - Field 3397177271 - Method 2126772001 - NamedType 3054915756" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 must not be set if you want to remove the colour code.</source>
-          <target state="translated">%1 darf nicht gesetzt sein, wenn Sie den Farbcode entfernen möchten.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Colour Code - Method OnValidate - NamedType FieldMustNotBeSetErr</note>
-        </trans-unit>
         <trans-unit id="Table 65077076 - Field 3277431561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if this picture is used as default picture, e.g. on item card.</source>
           <target state="translated">Gibt an ob das Bild als Vorgabebild genutzt wird, z.B. auf der Artikelkarte.</target>
@@ -35120,18 +35114,6 @@
           <target state="translated">Auf zug. Farbe anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 1520355625 - Method 2126772001 - NamedType 1477104375" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please choose a Colour Code first.</source>
-          <target state="translated">Bitte zuerst einen Farbcode wählen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Method OnValidate - NamedType ChooseColourCodeErr</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 1520355625 - Method 2126772001 - NamedType 2601156637" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The option '%1' is only allowed for pictures</source>
-          <target state="translated">Die Option '%1' ist nur für Bilder zulässig.</target>
-          <note from="Developer" annotates="general" priority="2">%1: Show in Colours Assigned</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Method OnValidate - NamedType OptionNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 970445055 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source systemid of the source table record.</source>
@@ -36491,13 +36473,13 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 171133755 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Letter of Credits field.</source>
-          <target state="translated">Gibt das Akkreditiv an.</target>
+          <target state="translated">Gibt die Währungsplanung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Letter of Credits - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 171133755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Letter of Credits</source>
-          <target state="translated">Akkreditive</target>
+          <target state="translated">Währungsplanung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Letter of Credits - Property Caption</note>
         </trans-unit>
@@ -157805,7 +157787,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3419842331 - Method 3933896623 - NamedType 635568367" size-unit="char" translate="yes" xml:space="preserve">
           <source>Accept order in letter of credit?</source>
-          <target state="translated">Bestellung in Akkreditiv übernehmen? </target>
+          <target state="translated">Wollen Sie die Bestellungen mit dem Kurs fixieren?</target>
           <note from="Developer" annotates="general" priority="2">DEU = Bestellung in Akkreditiv übernehmen?</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Currency Plan Mgt - Method ReleaseCurrencyPlan - NamedType AcceptOrderInLetterOfCreditQst</note>
         </trans-unit>
@@ -181151,13 +181133,13 @@
         </trans-unit>
         <trans-unit id="Page 699422748 - Action 2081324731 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Executes the Get Purchases Oders action.</source>
-          <target state="translated">Einkaufsbestellungen</target>
+          <target state="translated">Es werden alle Einkaufsbestellung übernommen, die noch nicht übernommen wurden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Action GetPurchasesOders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 699422748 - Action 2081324731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Purchases Oders</source>
-          <target state="translated">Einkaufsbestellungen</target>
+          <target state="translated">Einkaufsbestellungen holen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Action GetPurchasesOders - Property Caption</note>
         </trans-unit>
