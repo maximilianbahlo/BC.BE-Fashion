@@ -295,7 +295,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         HasAtLeastOneError_L: Boolean;
-        Parameter_L: Code[10];
         InternalParticipantNo_L: Code[20];
         DateBuffer_L: Date;
         CheckLinesLbl: Label 'Check Lines: ';
@@ -331,7 +330,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             end;
 
             //interne Teilnehmernummer
-            EDIMgt_LC.GetInternalParticipantNo4(INDESADVHeader_PT."GLN Vendor (internal)", 0, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+            EDIMgt_LC.GetInternalParticipantNo4(INDESADVHeader_PT."GLN Vendor (internal)", 0, InternalParticipantNo_L, ErrorText_L);
             if ErrorText_L <> '' then begin
                 INDESADVHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."No.", 0,
@@ -431,7 +430,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        Parameter_L: Code[10];
         InternalParticipantNo_L: Code[20];
         DecimalBuffer_L: Decimal;
         ExistingINORDRSPTxt: Label 'Existing IN ORDRSP Documents. Vendor No. %1, Vendor Order No. %2.', Comment = '%1 %2';
@@ -471,7 +469,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
 
         //interne Teilnehmernummer...
-        EDIMgt_LC.GetInternalParticipantNo4(INDESADVLine_PT."GLN Consignee", 2, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(INDESADVLine_PT."GLN Consignee", 2, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             INDESADVLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",

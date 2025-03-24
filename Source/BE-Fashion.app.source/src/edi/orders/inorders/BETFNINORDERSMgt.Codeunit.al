@@ -341,7 +341,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         CodeBuffer_L: Code[10];
         EDIPartnerCode_L: Code[10];
         EDIPartnerOrderType_L: Code[10];
-        Parameter_L: Code[10];
         DateBuffer_L: Date;
         EDIPartnerBlockedErr: Label 'EDI Partner %1 is blocked for processing IN ORDERS.', Comment = '%1';
         EmptyOrNotFoundErr: Label '%1 in %2 %3 is empty or cannot be found.', Comment = '%1, %2, %3';
@@ -356,7 +355,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //### KOPF (Übertragung) ###
         //Empfänger ID
-        if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) then begin
+        if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', ErrorText_L) then begin
             INORDERSHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS ID Receiver NotValid", ErrorText_L, INORDERSHeader_PT.FieldCaption("ID Receiver"));
         end;
@@ -395,13 +394,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //GLN Käufer - - muss gefunden werden, darüber wird EDI Partner ermittelt
-        GetEDIParticipantCustomerGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT, Parameter_L);
+        GetEDIParticipantCustomerGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT);
 
         //GLN Rechnungsempfänger
-        GetEDIParticipantInvoiceGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT, Parameter_L);
+        GetEDIParticipantInvoiceGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT);
 
         //GLN Warenempfänger
-        GetPArticipantConsigneeGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Parameter_L, CodeBuffer_L);
+        GetParticipantConsigneeGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, CodeBuffer_L);
 
         //Auftragsart - über EDIPartner --> EDI Partner IN ORDER Order Types
         //1. EDI Partner finden, Fehler wenn keiner gefunden, Test ob EDI Partner geblockt ist
@@ -884,18 +883,19 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     /// <param name="EDIErrorCodesSetup_LT"></param>
     /// <param name="Customer"></param>
     /// <param name="Parameter"></param>
-    local procedure GetEDIParticipantCustomerGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer; var Parameter: Code[10])
+
+    local procedure GetEDIParticipantCustomerGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer)
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
         ErrorText_L: Text;
     begin
         IsHandled := false;
-        OnBeforeGetEDIParticipantCustomerGLN(INORDERSHeader_PT, Customer, Parameter, IsHandled);
+        OnBeforeGetEDIParticipantForCustomerGLN(INORDERSHeader_PT, Customer, IsHandled);
         if IsHandled then
             exit;
 
-        if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Customer", 1, Parameter, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
+        if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Customer", 1, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
             INORDERSHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Customer"));
         end else begin
@@ -912,17 +912,18 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     /// <param name="EDIErrorCodesSetup"></param>
     /// <param name="Customer"></param>
     /// <param name="Parameter"></param>
-    local procedure GetEDIParticipantInvoiceGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer; var Parameter: Code[10])
+
+    local procedure GetEDIParticipantInvoiceGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer)
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
         ErrorText_L: Text;
     begin
-        OnBeforeGetEDIParticipantInvoiceGLN(INORDERSHeader_PT, Customer, Parameter, IsHandled);
+        OnBeforeGetEDIParticipantForInvoiceGLN(INORDERSHeader_PT, Customer, IsHandled);
         if IsHandled then
             exit;
         if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then
-            if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Invoice Recipient", 1, Parameter, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
+            if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Invoice Recipient", 1, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
                 INORDERSHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
             end else begin
@@ -939,18 +940,19 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     /// <param name="EDIErrorCodesSetup"></param>
     /// <param name="Parameter"></param>
     /// <param name="CodeBuffer_L"></param>
-    local procedure GetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Parameter: Code[10]; var CodeBuffer_L: Code[10])
+
+    local procedure GetParticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var CodeBuffer_L: Code[10])
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
         CannotBeEmptyErr: Label '%1 cannot be empty, if %2 is empty.', Comment = '%1 %2';
         ErrorText_L: Text;
     begin
-        OnBeforeGetPArticipantConsigneeGLN(INORDERSHeader, Parameter, IsHandled);
+        OnBeforeGetParticipantForConsigneeGLN(INORDERSHeader, IsHandled);
         if IsHandled then
             exit;
         if INORDERSHeader."GLN Consignee" <> '' then begin
-            if EDIMgt_LC.GetInternalParticipantNo3(INORDERSHeader."GLN Consignee", 3, Parameter, INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
+            if EDIMgt_LC.GetInternalParticipantNo3(INORDERSHeader."GLN Consignee", 3, INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
                 INORDERSHeader."Ship-to Code" := CodeBuffer_L
             else begin
                 INORDERSHeader."Has Error" := true;
@@ -1008,18 +1010,36 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
     end;
 
+    [Obsolete('#37238 Pending removal - Usage of obsolete Parameter: use "OnBeforeGetParticipantForCustomerGLN" instead', '25.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEDIParticipantCustomerGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[10]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEDIParticipantForCustomerGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#37238 Pending removal - Usage of obsolete Parameter: use "OnBeforeGetParticipantForInvoiceGLN" instead', '25.5')]
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEDIParticipantInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[10]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEDIParticipantForInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#37238 Pending removal - Usage of obsolete Parameter: use "OnBeforeGetParticipantForConsigneeGLN" instead', '25.5')]
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Parameter: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetParticipantForConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var IsHandled: Boolean)
     begin
     end;
 

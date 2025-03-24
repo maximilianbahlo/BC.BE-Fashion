@@ -127,11 +127,17 @@ table 5407702 "BET FN GLN Participants"
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
             ToolTip = 'Specifies the Parameter 1.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37238 - no usage outside the corresponding table and page';
+            ObsoleteTag = '25.5';
         }
         field(103; "Parameter 2"; Code[10])
         {
             Caption = 'Brand Description';
             ToolTip = 'Specifies the Parameter 2.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37238 - no usage outside the corresponding table and page';
+            ObsoleteTag = '25.5';
         }
     }
 

@@ -826,7 +826,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         Clear(Parameter);
         //Neue Funktion zum holen des Kreditoren
-        if (not BETFNEDIMgt.GetInternalParticipantNo4(BETFNINPRICATLine."GLN Vendor", 0, Parameter, VendorNo, ErrorText)) and
+        if (not BETFNEDIMgt.GetInternalParticipantNo4(BETFNINPRICATLine."GLN Vendor", 0, VendorNo, ErrorText)) and
            ((BETFNINPRICATLine."Vendor No." <> VendorNo) or (VendorNo = ''))
         then begin
             //Prüfen, ob die GLN bereits in der GLN-Tabelle angelegt ist

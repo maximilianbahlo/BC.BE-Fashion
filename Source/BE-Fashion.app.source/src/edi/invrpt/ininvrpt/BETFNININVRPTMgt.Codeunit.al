@@ -618,16 +618,16 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         //Reihenfolge GLN Reporter -> GLN Seller -> GLN Filiale
         ININVRPTHeader_PT."EDI Partner Code" := '';
         if ININVRPTHeader_PT."GLN Reporter" <> '' then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Reporter", '', EDIPartner_L) then
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Reporter", EDIPartner_L) then
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
         if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Seller" <> '') then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Seller", '', EDIPartner_L) then
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Seller", EDIPartner_L) then
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
         if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Location" <> '') then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Location", '', EDIPartner_L) then
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Location", EDIPartner_L) then
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
         if (ININVRPTHeader_PT."EDI Partner Code" = '') and (ININVRPTHeader_PT."GLN Sender Location" <> '') then
-            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Sender Location", '', EDIPartner_L) then
+            if GetEDIPartnerFromGLN(ININVRPTHeader_PT."GLN Sender Location", EDIPartner_L) then
                 ININVRPTHeader_PT."EDI Partner Code" := EDIPartner_L;
         if ININVRPTHeader_PT."EDI Partner Code" = '' then begin
             ININVRPTHeader_PT."Has Error" := true;
@@ -710,17 +710,34 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(not ININVRPTHeader_PT."Has Error");
     end;
 
+    [Obsolete('#37238 Pending removal - Parameter_P -> var removed: use internal proc. GetEDIPartnerFromGLN instead  ', '25.5')]
     procedure GetEDIPartnerFromGLN(GLN_P: Text[13]; Parameter_P: Text[35]; var EDIPartner_P: Code[10]): Boolean
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         InternalParticipantNo_L: Code[20];
         ErrorText_L: Text;
     begin
         Clear(EDIMgt_LC);
-        Parameter_L := CopyStr(Parameter_P, 1, MaxStrLen(Parameter_L));
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, InternalParticipantNo_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIPartner_P := '';
+            exit(false);
+        end else
+            EDIPartner_P := EDIPartnerMgt_LC.GetEdiPartnerCode(InternalParticipantNo_L, 0);
+
+        exit(true);
+    end;
+
+    internal procedure GetEDIPartnerFromGLN(GLN_P: Text[13]; var EDIPartner_P: Code[10]): Boolean
+    var
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        InternalParticipantNo_L: Code[20];
+        ErrorText_L: Text;
+    begin
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIPartner_P := '';
             exit(false);
@@ -743,7 +760,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         LocationCode_P := '';
         CustomerNo_P := '';
 
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_P);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, InternalParticipantNo_L, ErrorText_P);
         if ErrorText_P <> '' then begin
             LocationCode_P := '';
             exit(false);
@@ -769,7 +786,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         Customer: Record Customer;
         EDIMgt: Codeunit "BET FN EDI Mgt";
-        Parameter: Code[10];
         InternalParticipantNo: Code[20];
         CouldNotFindErr: Label 'Could not find %1 or %2 in %3 %4', Comment = 'DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4';
     begin
@@ -777,7 +793,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         LocationCode := '';
         CustomerNo := '';
 
-        EDIMgt.GetInternalParticipantNo4(GLN, 1, Parameter, InternalParticipantNo, ErrorText);
+        EDIMgt.GetInternalParticipantNo4(GLN, 1, InternalParticipantNo, ErrorText);
         if ErrorText <> '' then begin
             LocationCode := '';
             exit(false);

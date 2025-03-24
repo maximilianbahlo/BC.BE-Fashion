@@ -30,7 +30,7 @@ codeunit 92050 "BET FN Library OUT PRIC"
         Customer.Modify(true);
 
         BETFNLibraryEDI.CreateGLN(BETFNGLN);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
         BETFNGLNParticipants."Attached to Company" := CopyStr(CompanyName(), 1, MaxStrLen(BETFNGLNParticipants."Attached to Company"));
         BETFNGLNParticipants.Modify();
     end;

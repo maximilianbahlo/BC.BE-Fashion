@@ -280,7 +280,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         ErrorText_L: Text;
         ConstKeyHeader_L: Text[6];
         ConstKeyInformation_L: Text[6];
@@ -313,11 +312,10 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSHeader_PT."Record Key 3" := ConstKeySum_L;
         OUTORDERSHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(PurchaseHeader_PT."Buy-from Vendor No.", 1);
 
-        Parameter_L := '';
-        OUTORDERSHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+        OUTORDERSHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
 
         //ID des Senders....
-        OUTORDERSHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTORDERSHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
 
         //Schreiben der Schnittstellenfelder....
 
@@ -332,15 +330,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSHeader_PT."First Delivery Date" := EDIMgt_LC.ConvertInternalDate(PurchaseHeader_PT."Expected Receipt Date");
         OUTORDERSHeader_PT."Last Delivery Date" := EDIMgt_LC.ConvertInternalDate(PurchaseHeader_PT."Expected Receipt Date");
         ;
-        OUTORDERSHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+        OUTORDERSHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
 
         //GLN Customer (wird an Hand des EDI Partner Codes bestimmt...)......
-        OUTORDERSHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTORDERSHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
 
         if OUTORDERSHeader_PT."GLN Customer" = '' then
-            OUTORDERSHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(2, PurchaseLine_PT."Location Code", '', Parameter_L, ErrorText_L);
+            OUTORDERSHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(2, PurchaseLine_PT."Location Code", '', ErrorText_L);
 
-        OUTORDERSHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(2, PurchaseLine_PT."Location Code", '', Parameter_L, ErrorText_L);
+        OUTORDERSHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(2, PurchaseLine_PT."Location Code", '', ErrorText_L);
         OUTORDERSHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(PurchaseHeader_PT."Currency Code");
 
 
@@ -398,7 +396,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSLine."Unit of Measure" := EDIMgt.GetEDIUnitOfMeasure(PurchaseLine."Unit of Measure Code");
         OUTORDERSLine."Net Price" := CopyStr(EDIMgt.ConvertInternalPrice(PurchaseLine."Direct Unit Cost"), 1, MaxStrLen(OUTORDERSLine."Net Price"));
         OUTORDERSLine."Suggested Retail Price" := CopyStr(EDIMgt.ConvertInternalPrice(PurchaseLine."BET FN Gross Sales Price LCY"), 1, MaxStrLen(OUTORDERSLine."Suggested Retail Price"));
-        OUTORDERSLine."GLN Branch" := EDIMgt.GetGLN(2, PurchaseLine."Location Code", '', '', ErrorText);
+        OUTORDERSLine."GLN Branch" := EDIMgt.GetGLN(2, PurchaseLine."Location Code", '', ErrorText);
 
         //Referenz speichern...
         OUTORDERSLine."Source Type" := Database::"Purchase Line";
@@ -417,7 +415,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         PurchaseLine_LT: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
         xLocationCode_L: Code[10];
         PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
         PurchaseLinesNotFoundErr: Label 'Purchase Lines could not be found';
@@ -449,9 +446,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
             // Prüfen, ob es für ID Receiver und GLN Vendor eine GLN gibt, sonst Fehler
             //ID des Lieferanten....
 
-            Parameter_L := '';
             // Prüfen, ob eine GLN für die Empfänger ID ermittelt werden kann ...
-            EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -459,7 +455,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
             end;
 
             // Prüfen, ob eine GLN für die Kreditoren GLN ermittelt werden kann ...
-            EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(0, PurchaseHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -473,7 +469,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 then begin
 
                     // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann.... (an Hand des EDI Partner Codes ermitteln...)
-                    EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+                    EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
                     if ErrorText_L <> '' then begin
                         EDIExportHandler_PT."Has Error" := true;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -481,7 +477,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                     end;
 
                     // Prüfen, ob eine GLN für GLN Customer ermittelt werden kann... (sonst an Hand des Lagerortes)......
-                    EDIMgt_LC.GetGLN(2, PurchaseLine_LT."Location Code", '', Parameter_L, ErrorText_L);
+                    EDIMgt_LC.GetGLN(2, PurchaseLine_LT."Location Code", '', ErrorText_L);
                     if ErrorText_L <> '' then begin
                         EDIExportHandler_PT."Has Error" := true;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -489,7 +485,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                     end;
 
                     // Prüfen, ob eine GLN für den Warenempfänger gefunden werden kann ...
-                    EDIMgt_LC.GetGLN(2, PurchaseLine_LT."Location Code", '', Parameter_L, ErrorText_L);
+                    EDIMgt_LC.GetGLN(2, PurchaseLine_LT."Location Code", '', ErrorText_L);
                     if ErrorText_L <> '' then begin
                         EDIExportHandler_PT."Has Error" := true;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",

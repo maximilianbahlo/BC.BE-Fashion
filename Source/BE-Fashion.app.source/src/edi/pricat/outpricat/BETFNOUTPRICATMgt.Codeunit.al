@@ -381,12 +381,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         EDIPartnerCode_L: Code[10];
-        Parameter_L: Code[10];
         HasToBeInErr: Label '%1 has to be %2 in %3 %4.', Comment = '%1 %2 %3 %4';
         ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
-        Parameter_L := ''; //muss nicht gefüllt sein
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0);
         EDIPartner_LT.Get(EDIPartnerCode_L);
 
@@ -399,7 +397,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Absender ID - Eigene GLN
-        EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L);
+        EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -407,8 +405,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Empfänger ID - Kein Nachrichtenempfänger am EDI Partner des Debitors hinterlegt, direkt mit Verk. an Deb. in GLN Tabelle suchen
-        if EDIMgt_PC.GetReceiverFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        if EDIMgt_PC.GetReceiverFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -430,7 +428,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         EDIPartnerCode_L: Code[10];
-        Parameter_L: Code[10];
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
         IsHandled: Boolean;
@@ -438,10 +435,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDIErrorCodesSetup_LT.Get();
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesLine_PT."Sell-to Customer No.", 0);
         EDIPartner_LT.Get(EDIPartnerCode_L);
-        Parameter_L := '';
 
         //GLN Kreditor
-        EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L);
+        EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -451,9 +447,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         //Prüfen on GLN Käufer gefunden wird
         //Der Verk. An Debitor wird nur verwendet, wenn der OUT PRICAT Debitor im EDI Partner leer ist
         if EDIPartner_LT."OUT PRICAT Customer No." <> '' then
-            EDIMgt_PC.GetGLN(1, EDIPartner_LT."OUT PRICAT Customer No.", '', Parameter_L, ErrorText_L)
+            EDIMgt_PC.GetGLN(1, EDIPartner_LT."OUT PRICAT Customer No.", '', ErrorText_L)
         else
-            EDIMgt_PC.GetGLN(1, SalesLine_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            EDIMgt_PC.GetGLN(1, SalesLine_PT."Sell-to Customer No.", '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -694,7 +690,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         EDIPartnerCode_L: Code[10];
-        Parameter_L: Code[10];
         ErrorText_L: Text;
         ConstKeyInformation_L: Text[6];
         ConstMessageName_L: Text[6];
@@ -720,18 +715,17 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATHeader_PT."Source No." := SalesHeader_PT."No.";
         OUTPRICATHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
 
-        Parameter_L := '';
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0);
         EDIPartner_LT.Get(EDIPartnerCode_L);
 
         //Sender ID
-        OUTPRICATHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L);
+        OUTPRICATHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L);
 
         //Empfänger ID - Kein Nachrichtenempfänger am EDI Partner des Debitors hinterlegt, direkt mit Verk. an Deb. in GLN Tabelle suchen
         if (EDIPartner_LT."Message Receiver" <> '') and (EDIPartner_LT."Message Receiver Type" <> EDIPartner_LT."Message Receiver Type"::"Own GLN") then
-            OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L)
+            OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L)
         else
-            OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
 
         OUTPRICATHeader_PT.Modify();
     end;
@@ -779,13 +773,13 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Catalog Document No." := SalesLine_PT."Document No.";
         OUTPRICATLine_LT."Message Function Code" := '09';
         OUTPRICATLine_LT."Document Date" := EDIMgt_LC.ConvertInternalDate(WorkDate());
-        OUTPRICATLine_LT."GLN Vendor" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartner_LT.Code, '', ErrorText_L);
+        OUTPRICATLine_LT."GLN Vendor" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L);
         OUTPRICATLine_LT."Additional Partner ID Vendor" := '';
 
         if EDIPartner_LT."OUT PRICAT Customer No." <> '' then
-            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, EDIPartner_LT."OUT PRICAT Customer No.", '', '', ErrorText_L)
+            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, EDIPartner_LT."OUT PRICAT Customer No.", '', ErrorText_L)
         else
-            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesLine_PT."Sell-to Customer No.", '', '', ErrorText_L);
+            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesLine_PT."Sell-to Customer No.", '', ErrorText_L);
 
         OUTPRICATLine_LT."Additional Partner ID Customer" := EDIPartner_LT."Additional Partner ID Customer";
         OUTPRICATLine_LT."Product Group Type Code" := '';

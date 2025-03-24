@@ -10,6 +10,11 @@ codeunit 5079459 "BET FN EDI Mgt"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SkipError_G: Boolean;
         SkipGetStamp_G: Boolean;
+        CouldNotFindGlnErr: Label 'Could not find GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
+        CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
+        CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
+        NoInternalParticipantForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
+        NoInternalParticipantNoForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
 
     /// <summary>
     /// Add a BOM at the beginning of utf8 files.
@@ -1011,11 +1016,10 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(BETFNEDIStorage.GetFileName(FullFileName));
     end;
 
+    [Obsolete('#37238 Pending removal - usage of obsolete parameters, use internal proc. "GetGLN" instead', '25.5')]
     procedure GetGLN(ParticipantType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text): Text[13]
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
-        CouldNotFindGlnErr: Label 'Could not find GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
-        CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         ReturnValue: Text[13];
         IsHandled: Boolean;
     begin
@@ -1065,6 +1069,62 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
+    internal procedure GetGLN(ParticipantType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text): Text[13]
+    var
+        GLNParticipants_LT: Record "BET FN GLN Participants";
+        ReturnValue: Text[13];
+        IsHandled: Boolean;
+        DummyParam: Code[10];
+    begin
+        DummyParam := '';
+        this.OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
+        this.OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
+        this.OnBeforeGetGLN3(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+        ErrorText_P := '';
+
+        if (InternalParticipantNo_P = '') and
+           (ParticipantType_P <> ParticipantType_P::"Own ILN")
+        then
+            exit('');
+
+        GLNParticipants_LT.Reset();
+        GLNParticipants_LT.SetRange("Source Type", ParticipantType_P);
+        GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
+        GLNParticipants_LT.SetFilter("Source No. 2", Ship_BillToCode_P);
+
+        GLNParticipants_LT.SetRange("Blocked For Export", false);
+
+        // Beachtung des Mandanten für OWN ILN
+        if ParticipantType_P = ParticipantType_P::"Own ILN" then
+            GLNParticipants_LT.SetRange("Attached to Company", CompanyName());
+
+        // für eine GLN darf mit den zugehörigen Filtern (u.A. Einkaufsbereich) nicht mehrere Teilnehmer gefunden werden!!!
+        if GLNParticipants_LT.Find('-') and (GLNParticipants_LT.Next() <> 0) then begin
+            if this.SkipError_G then
+                ErrorText_P := StrSubstNo(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P)
+            else
+                Error(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P);
+
+            exit('');
+        end;
+
+        if GLNParticipants_LT.FindFirst() then begin
+            ErrorText_P := '';
+            exit(GLNParticipants_LT.GLN);
+        end else begin
+            ErrorText_P := StrSubstNo(CouldNotFindGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P);
+            exit('');
+        end;
+    end;
+
     procedure GetHandler(var BETFNEDIStorage: Interface "BET FN EDI Storage")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -1073,12 +1133,11 @@ codeunit 5079459 "BET FN EDI Mgt"
         BETFNEDIStorage := BETFNEDISetup."Storage Provider";
     end;
 
+    [Obsolete('#37238 Pending removal - usage of obsolete parameters, use internal proc. "GetInternalParticipantNo4" instead', '25.5')]
     procedure GetInternalParticipantNo4(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         Parameter_L: Code[10];
-        CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
-        NoInternalParticipantForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
     begin
         //Findung der internen Nummer im Kontext des Source Type
         ErrorText_P := '';
@@ -1120,12 +1179,51 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
+    internal procedure GetInternalParticipantNo4(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
+    var
+        GLNParticipants_LT: Record "BET FN GLN Participants";
+    begin
+        //Findung der internen Nummer im Kontext des Source Type
+        ErrorText_P := '';
+
+        InternalParticipantNo_P := '';
+
+        GLNParticipants_LT.Reset();
+        GLNParticipants_LT.SetRange(GLN, GLN_P);
+        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+
+        case GLNParticipants_LT.Count of
+            0://kein Treffer;
+                if (SourceType_P = SourceType_P::"Own ILN") then begin
+                    ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
+                    exit(false);
+                end;
+            1://genau ein Treffer
+                begin
+                    GLNParticipants_LT.FindFirst();
+                    InternalParticipantNo_P := GLNParticipants_LT."Source No.";
+                end;
+            else begin //mehrere Treffer
+                InternalParticipantNo_P := '';
+                ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
+                exit(false);
+            end;
+        end;
+
+        if (InternalParticipantNo_P = '') then
+            if (SourceType_P <> SourceType_P::"Own ILN") then begin
+                ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
+                exit(false);
+            end;
+
+        exit(true);
+    end;
+
+    [Obsolete('#37238 Pending removal - usage of obsolete parameters, use internal proc. "GetInternalParticipantNo3" instead', '25.4')]
     procedure GetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         Parameter_L: Code[10];
-        CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
-        NoInternalParticipantNoForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
     begin
         //Finden der Ship-to Address
         //Für das Finden der Ship-to Adress muss die SourceNo vorgeben sein
@@ -1152,6 +1250,45 @@ codeunit 5079459 "BET FN EDI Mgt"
                     GLNParticipants_LT.FindFirst();
                     InternalParticipantNo2_P := GLNParticipants_LT."Source No. 2"; //Lief. an Adresse füllen
                     Parameter_P := GLNParticipants_LT."Parameter 1";
+                end;
+            else begin //mehrere Treffer
+                InternalParticipantNo_P := '';
+                ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
+                exit(false);
+            end;
+        end;
+
+        if (InternalParticipantNo2_P = '') then begin
+            ErrorText_P := StrSubstNo(NoInternalParticipantNoForGlnErr, GLN_P, SourceType_P);
+            exit(false);
+        end;
+
+        exit(true);
+    end;
+
+    internal procedure GetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
+    var
+        GLNParticipants_LT: Record "BET FN GLN Participants";
+    begin
+        //Finden der Ship-to Address
+        //Für das Finden der Ship-to Adress muss die SourceNo vorgeben sein
+
+        ErrorText_P := '';
+        InternalParticipantNo2_P := '';
+
+        GLNParticipants_LT.Reset();
+        GLNParticipants_LT.SetRange(GLN, GLN_P);
+        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
+
+        case GLNParticipants_LT.Count of
+            0://kein Treffer;
+                ;
+            1://genau ein Treffer
+                begin
+
+                    GLNParticipants_LT.FindFirst();
+                    InternalParticipantNo2_P := GLNParticipants_LT."Source No. 2"; //Lief. an Adresse füllen
                 end;
             else begin //mehrere Treffer
                 InternalParticipantNo_P := '';
@@ -1284,6 +1421,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(Token_L);
     end;
 
+    [Obsolete('#37238 Pending removal - usage of obsolete parameters; use internal proc. "GetReceiverFromEdiPartnerCode" instead ', '25.4')]
     procedure GetReceiverFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1311,6 +1449,34 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(GLN_RP);
     end;
 
+    internal procedure GetReceiverFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
+    var
+        EDIPartner_LT: Record "BET FN EDI Partner";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+    begin
+        //Funktion zur Bestimmung der Empfänger ID für ausgehende Nachrichten...
+        GLN_RP := '';
+        ErrorText_P := '';
+        if EdiPartnerCode_P = '' then
+            exit(GLN_RP);
+
+        EDIPartner_LT.Get(EdiPartnerCode_P);
+
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.SetSkipError(true);
+        case EDIPartner_LT."Message Receiver Type" of
+            EDIPartner_LT."Message Receiver Type"::"Own GLN":
+                GLN_RP := EDIMgt_LC.GetGLN(5, '', '', ErrorText_P);
+            EDIPartner_LT."Message Receiver Type"::Customer:
+                GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Receiver", '', ErrorText_P);
+            EDIPartner_LT."Message Receiver Type"::Vendor:
+                GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Receiver", '', ErrorText_P);
+        end;
+
+        exit(GLN_RP);
+    end;
+
+    [Obsolete('#37238 Pending removal - usage of obsolete parameters; use internal proc. "GetSenderFromEdiPartnerCode" instead ', '25.4')]
     procedure GetSenderFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
@@ -1333,6 +1499,33 @@ codeunit 5079459 "BET FN EDI Mgt"
                 GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Sender", '', Parameter_P, ErrorText_P);
             EDIPartner_LT."Message Sender Type"::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Sender", '', Parameter_P, ErrorText_P);
+        end;
+
+        exit(GLN_RP);
+    end;
+
+    internal procedure GetSenderFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
+    var
+        EDIPartner_LT: Record "BET FN EDI Partner";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+    begin
+        //Funktion zur Bestimmung der Sender ID für ausgehende Nachrichten...
+        GLN_RP := '';
+
+        if EdiPartnerCode_P = '' then
+            exit(GLN_RP);
+
+        EDIPartner_LT.Get(EdiPartnerCode_P);
+
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.SetSkipError(true);
+        case EDIPartner_LT."Message Sender Type" of
+            EDIPartner_LT."Message Sender Type"::"Own GLN":
+                GLN_RP := EDIMgt_LC.GetGLN(5, '', '', ErrorText_P);
+            EDIPartner_LT."Message Sender Type"::Customer:
+                GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Sender", '', ErrorText_P);
+            EDIPartner_LT."Message Sender Type"::Vendor:
+                GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Sender", '', ErrorText_P);
         end;
 
         exit(GLN_RP);
@@ -2286,8 +2479,14 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
     end;
 
+    [Obsolete('#37238 Pending removal - Parameter_P is no longer needed, use local proc. "OnBeforeGetGLN3" instead', '25.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetGLN2(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetGLN3(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
     begin
     end;
 }

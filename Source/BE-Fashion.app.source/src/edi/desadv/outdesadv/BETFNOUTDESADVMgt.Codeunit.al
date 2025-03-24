@@ -273,7 +273,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         NoPackageDataErr: Label 'There is no package information for posted whse. shipment %1. According to EDI Partner %2, package information is required.', Comment = '%1 %2';
         PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         SalesShipmentsForMultipleCustomersExistErr: Label 'Posted whse. shipment %1 contains sales orders for different customers.', Comment = '%1';
@@ -294,10 +293,9 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             SalesShipmentHeader_LT.Get(PostedWhseShipmentLine_LT."Posted Source No.");
             EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_PT."BET FN Destination No", 0));
 
-            Parameter_L := '';
             // Prüfen, ob eine GLN für die Empfänger ID ermittelt werden kann ...
-            if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, Parameter_L, ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_LT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L) = '' then
+                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_LT."Sell-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -305,7 +303,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann....
-            EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -313,7 +311,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für die Debitor GLN ermittelt werden kann ...
-            EDIMgt_LC.GetGLN(1, SalesShipmentHeader_LT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(1, SalesShipmentHeader_LT."Sell-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -321,8 +319,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für den Warenempfänger gefunden werden kann ...
-            if EDIMgt_LC.GetGLN(3, SalesShipmentHeader_LT."Sell-to Customer No.", SalesShipmentHeader_LT."Ship-to Code", Parameter_L, ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_LT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            if EDIMgt_LC.GetGLN(3, SalesShipmentHeader_LT."Sell-to Customer No.", SalesShipmentHeader_LT."Ship-to Code", ErrorText_L) = '' then
+                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_LT."Sell-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -374,7 +372,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         PostedSalesLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         ErrorText_L: Text;
     begin
@@ -392,10 +389,9 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         if SalesShipmentLine_LT.FindSet() then begin
             EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(SalesShipmentHeader_PT."Sell-to Customer No.", 0));
 
-            Parameter_L := '';
             // Prüfen, ob eine GLN für die Empfänger ID ermittelt werden kann ...
-            if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, Parameter_L, ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L) = '' then
+                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -403,7 +399,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann....
-            EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -411,7 +407,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für die Debitor GLN ermittelt werden kann ...
-            EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -419,8 +415,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für den Warenempfänger gefunden werden kann ...
-            if EDIMgt_LC.GetGLN(3, SalesShipmentHeader_PT."Sell-to Customer No.", SalesShipmentHeader_PT."Ship-to Code", Parameter_L, ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            if EDIMgt_LC.GetGLN(3, SalesShipmentHeader_PT."Sell-to Customer No.", SalesShipmentHeader_PT."Ship-to Code", ErrorText_L) = '' then
+                EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -451,7 +447,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         ReturnShipmentLine_LT: Record "Return Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         ErrorText_L: Text;
     begin
@@ -469,10 +464,9 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         if ReturnShipmentLine_LT.FindSet() then begin
             EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(ReturnShipmentHeader_PT."Buy-from Vendor No.", 1));
 
-            Parameter_L := '';
             // Prüfen, ob eine GLN für die Empfänger ID ermittelt werden kann ...
-            if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, Parameter_L, ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+            if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L) = '' then
+                EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -480,7 +474,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann....
-            EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -488,7 +482,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für die Kreditor GLN ermittelt werden kann ...
-            EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+            EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -496,8 +490,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob eine GLN für den Warenempfänger gefunden werden kann ...
-            if EDIMgt_LC.GetGLN(3, ReturnShipmentHeader_PT."Buy-from Vendor No.", ReturnShipmentHeader_PT."Ship-to Code", Parameter_L, ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+            if EDIMgt_LC.GetGLN(3, ReturnShipmentHeader_PT."Buy-from Vendor No.", ReturnShipmentHeader_PT."Ship-to Code", ErrorText_L) = '' then
+                EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -696,11 +690,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVHeader_PT."Record Key" := ConstKeyInformation_L;
         OUTDESADVHeader_PT."Message Name" := ConstMessageName_L;
 
-        OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, '', ErrorText_L);
+        OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L);
         if OUTDESADVHeader_PT."ID Receiver" = '' then
-            OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', '', ErrorText_L);
+            OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', ErrorText_L);
 
-        OUTDESADVHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
+        OUTDESADVHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
 
         OUTDESADVHeader_PT."EDI Partner Code" := EDIPartner_LT.Code;
         OUTDESADVHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
@@ -723,15 +717,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         ShipToCode_LT: Record "Ship-to Address";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
         ErrorText_L: Text;
         ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."DESADV Message name");
         ConstMessageName_L := EDISetup_LT."DESADV Message name";
-
-        Parameter_L := '';
 
         OUTDESADVLine_LT.Init();
         OUTDESADVLine_LT."Document No." := OUTDESADVHeader_PT."No.";
@@ -762,14 +753,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."Customer Order No." := SalesShipmentHeader_LT."External Document No.";
         OUTDESADVLine_LT."Order Position No." := '';
         OUTDESADVLine_LT."Order Date" := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_PT."BET FN Order Date");
-        OUTDESADVLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
-        OUTDESADVLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTDESADVLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesShipmentHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        OUTDESADVLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
 
         Customer_LT.Get(SalesShipmentLine_PT."Sell-to Customer No.");
 
         if SalesShipmentHeader_PT."Ship-to Code" <> '' then begin
             ShipToCode_LT.Get(SalesShipmentHeader_PT."Sell-to Customer No.", SalesShipmentHeader_PT."Ship-to Code");
-            OUTDESADVLine_LT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesShipmentHeader_PT."Sell-to Customer No.", SalesShipmentHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+            OUTDESADVLine_LT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesShipmentHeader_PT."Sell-to Customer No.", SalesShipmentHeader_PT."Ship-to Code", ErrorText_L)
         end;
 
         if OUTDESADVLine_LT."GLN Consignee" = '' then
@@ -941,11 +932,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVHeader_PT."Record Key" := ConstKeyInformation_L;
         OUTDESADVHeader_PT."Message Name" := ConstMessageName_L;
 
-        OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, '', ErrorText_L);
+        OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L);
         if OUTDESADVHeader_PT."ID Receiver" = '' then
-            OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', '', ErrorText_L);
+            OUTDESADVHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
 
-        OUTDESADVHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
+        OUTDESADVHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
 
         OUTDESADVHeader_PT."EDI Partner Code" := EDIPartner_LT.Code;
         OUTDESADVHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
@@ -963,15 +954,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
         Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
         ConstMessageName_L: Text[6];
         ErrorText_L: Text;
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."DESADV Message name");
         ConstMessageName_L := EDISetup_LT."DESADV Message name";
-
-        Parameter_L := '';
 
         OUTDESADVLine_LT.Init();
         OUTDESADVLine_LT."Document No." := OUTDESADVHeader_PT."No.";
@@ -996,8 +984,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."Order Position No." := '';
         OUTDESADVLine_LT."Order Date" := '';
 
-        OUTDESADVLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
-        OUTDESADVLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', Parameter_L, ErrorText_L);
+        OUTDESADVLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTDESADVLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(0, ReturnShipmentHeader_PT."Buy-from Vendor No.", '', ErrorText_L);
 
         if OUTDESADVLine_LT."GLN Consignee" = '' then
             OUTDESADVLine_LT."GLN Consignee" := OUTDESADVLine_LT."GLN Vendor";
