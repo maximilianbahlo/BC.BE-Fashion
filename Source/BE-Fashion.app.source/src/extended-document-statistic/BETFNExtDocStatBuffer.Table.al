@@ -384,6 +384,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT.Modify();
         end;
 
+        OnAfterInsertBufferSalesOrder(Buffer_PTT);
+
         if Indentation_P = 1 then
             AddSumBufferItem(SumBuffer_PTT, EDS_SalesOrder_PQ.Quantity, EDS_SalesOrder_PQ.Line_Amount, EDS_SalesOrder_PQ.Amount_Including_VAT);
     end;
@@ -542,6 +544,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Amount incl. VAT" += EDS_SalesCrM_PQ.Amount_Including_VAT;
             Buffer_PTT.Modify();
         end;
+
+        OnAfterInsertBufferSalesCreditMemo(Buffer_PTT);
 
         if Indentation_P = 1 then
             AddSumBufferItem(SumBuffer_PTT, EDS_SalesCrM_PQ.Quantity, EDS_SalesCrM_PQ.Line_Amount, EDS_SalesCrM_PQ.Amount_Including_VAT);
@@ -702,6 +706,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT.Modify();
         end;
 
+        OnAfterInsertBufferSalesInvoice(Buffer_PTT);
+
         if Indentation_P = 1 then
             AddSumBufferItem(SumBuffer_PTT, EDS_SalesInv_PQ.Quantity, EDS_SalesInv_PQ.Line_Amount, EDS_SalesInv_PQ.Amount_Including_VAT);
     end;
@@ -860,6 +866,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Amount incl. VAT" += EDS_PurchOrder_PQ.Amount_Including_VAT;
             Buffer_PTT.Modify();
         end;
+
+        OnAfterInsertBufferPurchaseOrder(Buffer_PTT);
 
         if Indentation_P = 1 then
             AddSumBufferItem(SumBuffer_PTT, EDS_PurchOrder_PQ.Quantity, EDS_PurchOrder_PQ.Line_Amount, EDS_PurchOrder_PQ.Amount_Including_VAT);
@@ -1020,6 +1028,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT.Modify();
         end;
 
+        OnAfterInsertBufferPurchaseCreditMemo(Buffer_PTT);
+
         if Indentation_P = 1 then
             AddSumBufferItem(SumBuffer_PTT, EDS_PurchCrM_PQ.Quantity, EDS_PurchCrM_PQ.Line_Amount, EDS_PurchCrM_PQ.Amount_Including_VAT);
     end;
@@ -1179,6 +1189,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT.Modify();
         end;
 
+        OnAfterInsertBufferPurchaseInvoice(Buffer_PTT);
+
         if Indentation_P = 1 then
             AddSumBufferItem(SumBuffer_PTT, EDS_PurchInv_PQ.Quantity, EDS_PurchInv_PQ.Line_Amount, EDS_PurchInv_PQ.Amount_Including_VAT);
     end;
@@ -1272,6 +1284,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         SumBuffer_PTT."Total Qty. Doc." := 0;
         SumBuffer_PTT."Total Amt. Doc." := 0;
         SumBuffer_PTT."Total Amt. VAT Doc." := 0;
+
+        OnAfterClearSumBuffer(SumBuffer_PTT);
     end;
 
     local procedure AddSumBufferItem(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; Quantity_P: Decimal; Amount_P: Decimal; AmountInclVat_P: Decimal)
@@ -1282,6 +1296,8 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         SumBuffer_PTT."Total Qty. Doc." += Quantity_P;
         SumBuffer_PTT."Total Amt. Doc." += Amount_P;
         SumBuffer_PTT."Total Amt. VAT Doc." += AmountInclVat_P;
+
+        OnAfterAddSumBufferItem(SumBuffer_PTT);
     end;
 
     local procedure AddSumBufferOther(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; Quantity_P: Decimal; Amount_P: Decimal; AmountInclVat_P: Decimal)
@@ -1292,6 +1308,53 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         SumBuffer_PTT."Total Qty. Doc." += Quantity_P;
         SumBuffer_PTT."Total Amt. Doc." += Amount_P;
         SumBuffer_PTT."Total Amt. VAT Doc." += AmountInclVat_P;
+
+        OnAfterSumBufferOther(SumBuffer_PTT);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertBufferPurchaseCreditMemo(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertBufferPurchaseInvoice(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertBufferPurchaseOrder(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertBufferSalesCreditMemo(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertBufferSalesInvoice(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertBufferSalesOrder(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterClearSumBuffer(var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddSumBufferItem(var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSumBufferOther(var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
     end;
 }
 
