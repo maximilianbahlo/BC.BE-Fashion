@@ -599,11 +599,15 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         for ColIndex_L := StartFieldNo_P to EndFieldNo_P do
             if RecRef_PTR.FieldExist(ColIndex_L) then begin
-                FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
-                if ColIndex_L < EndFieldNo_P then
-                    Line_P := Line_P + Format(FieldRef_LFR.Value()) + ConstSeparator_P
-                else
-                    Line_P := Line_P + Format(FieldRef_LFR.Value());
+                IsHandled := false;
+                OnBeforeCreateLineFieldWriteField(RecRef_PTR, Line_P, ColIndex_L, ConstSeparator_P, IsHandled);
+                if not IsHandled then begin
+                    FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
+                    if ColIndex_L < EndFieldNo_P then
+                        Line_P := Line_P + Format(FieldRef_LFR.Value()) + ConstSeparator_P
+                    else
+                        Line_P := Line_P + Format(FieldRef_LFR.Value());
+                end;
             end;
 
         if AddBOM_P then
@@ -2487,6 +2491,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetGLN3(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateLineFieldWriteField(var RecRef_PTR: RecordRef; var Line_P: Text; ColIndex_L: Integer; ConstSeparator_P: Code[10]; var IsHandled: Boolean)
     begin
     end;
 }
