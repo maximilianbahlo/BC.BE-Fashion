@@ -19,27 +19,42 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Jounal Template Pos. Adj.';
             TableRelation = "Res. Journal Template";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(6; "Journal Name"; Code[10])
         {
             Caption = 'Journal Name';
             TableRelation = "Res. Journal Batch".Name;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(7; "Jounal Template Neg. Adj."; Code[10])
         {
             Caption = 'Jounal Template Neg. Adj.';
             TableRelation = "Res. Journal Template";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(8; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(11; "Windows Version Import Client"; Option)
         {
             Caption = 'Windows Version Import Client';
             OptionCaption = 'XP,2000';
             OptionMembers = XP,"2000";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(20; "OUT PRICAT-Nos."; Code[20])
         {
@@ -217,26 +232,41 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'BTE Days Tolerance Delivery';
             ToolTip = 'Specifies the number of Tolerance Days for Delivery.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(75; "No.-Series Order"; Code[20])
         {
             Caption = 'No.-Series Order';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(76; "No.-Series Purchase Credit"; Code[20])
         {
             Caption = 'No.-Series Purchase Credit Memo';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(77; "INVRPT Error Journal Name"; Code[20])
         {
             Caption = 'INVRPT Error Journal Name';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(101; "SLSRPT Jounal Template"; Code[10])
         {
             Caption = 'SLSRPT Jounal Template';
             TableRelation = "Item Journal Template";
             ToolTip = 'Specifies the SLSRPT Jounal Template.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(102; "SLSRPT Journal Name"; Code[10])
         {
@@ -245,6 +275,9 @@ table 5079440 "BET FN EDI Setup"
             else
             if ("SLSRPT Jounal Template" = const('')) "Item Journal Batch".Name;
             ToolTip = 'Specifies the SLSRPT Journal Name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(103; "SLSRPT Failure Journal Name"; Code[10])
         {
@@ -253,6 +286,9 @@ table 5079440 "BET FN EDI Setup"
             else
             if ("SLSRPT Jounal Template" = const('')) "Item Journal Batch".Name;
             ToolTip = 'Specifies the SLSRPT Failure Journal Name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(104; "PRICAT Message Name"; Text[6])
         {
@@ -352,24 +388,36 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Freight Charge Sign';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Freight Charge Sign.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(123; "Packaging Charge Sign"; Code[10])
         {
             Caption = 'Packaging Charge Sign';
             TableRelation = "BET FN EDI Charge Sign";
             ToolTip = 'Specifies the Packaging Charge Sign.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(124; "Freight Item Charge"; Code[20])
         {
             Caption = 'Freight Item Charge';
             TableRelation = "Item Charge";
             ToolTip = 'Specifies the Freight Item Charge.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(125; "Packaging Item Charge"; Code[20])
         {
             Caption = 'Packaging Item Charge';
             TableRelation = "Item Charge";
             ToolTip = 'Specifies the Packaging Item Charge.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(126; "Discount Charge Sign"; Code[10])
         {
@@ -393,6 +441,9 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Resource Freight';
             TableRelation = Resource;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(130; "INVRPT Journal Template"; Code[10])
         {
@@ -407,6 +458,9 @@ table 5079440 "BET FN EDI Setup"
             else
             if ("INVRPT Journal Template" = const('')) "Item Journal Batch".Name;
             ToolTip = 'Specifies the INVRPT Journal Name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(132; "INVRPT Transfer Document Type"; Code[3])
         {
@@ -435,6 +489,9 @@ table 5079440 "BET FN EDI Setup"
         field(140; "Create Dep.-Order from DESADV"; Boolean)
         {
             Caption = 'Create Dep.-Order from DESADV';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(141; "OUT DESADV Immediately Export"; Boolean)
         {
@@ -477,18 +534,27 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'DESADV Return Receipt Flag';
             ToolTip = 'Specifies the DESADV Return Receipt Flag.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(149; "EDI external address"; Code[20])
         {
             Caption = 'EDI external address';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the external EDI address.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(150; "Default EDI Order Type"; Code[10])
         {
             Caption = 'Default EDI Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
             ToolTip = 'Specifies the Default EDI Order Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(151; "REMADV Message Name"; Text[6])
         {
@@ -577,6 +643,9 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'EDI Partner Exp. Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the Export Planning number series.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37398 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(171; "Def. Return Reason Code"; Code[10])
         {

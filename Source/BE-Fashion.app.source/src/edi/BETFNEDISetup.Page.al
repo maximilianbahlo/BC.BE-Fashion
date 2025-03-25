@@ -23,9 +23,17 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("Freight Charge Sign"; Rec."Freight Charge Sign")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Packaging Charge Sign"; Rec."Packaging Charge Sign")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Discount Charge Sign"; Rec."Discount Charge Sign")
                 {
@@ -44,6 +52,10 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("Default EDI Order Type"; Rec."Default EDI Order Type")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Order Type Consignation"; Rec."Order Type Consignation")
                 {
@@ -53,14 +65,24 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("DESADV Return Receipt Flag"; Rec."DESADV Return Receipt Flag")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Freight Item Charge"; Rec."Freight Item Charge")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Packaging Item Charge"; Rec."Packaging Item Charge")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Create Master Data"; Rec."Create Master Data")
                 {
@@ -83,9 +105,16 @@ page 5079440 "BET FN EDI Setup"
                 field("Days Tolerance Delivery"; Rec."Days Tolerance Delivery")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("EDI external address"; Rec."EDI external address")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("Overwrite Purchase Prices"; Rec."Overwrite Purchase Prices")
                 {
@@ -251,18 +280,38 @@ page 5079440 "BET FN EDI Setup"
                 Visible = false;
                 field("SLSRPT Jounal Template"; Rec."SLSRPT Jounal Template")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("SLSRPT Journal Name"; Rec."SLSRPT Journal Name")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("SLSRPT Failure Journal Name"; Rec."SLSRPT Failure Journal Name")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("INVRPT Journal Template"; Rec."INVRPT Journal Template")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("INVRPT Journal Name"; Rec."INVRPT Journal Name")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("INVRPT Trans. Journal Template"; Rec."INVRPT Trans. Journal Template")
                 {
@@ -337,6 +386,10 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("Export Plan. Nos."; Rec."Export Plan. Nos.")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37398 Pending - no longer needed.';
+                    ObsoleteTag = '25.5';
                 }
                 field("OUT INVRPT Full Export-Nos."; Rec."OUT INVRPT Full Export-Nos.")
                 {
