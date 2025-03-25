@@ -13,6 +13,7 @@
   "url": "https://www.be-terna.com/be-fashion/",
   "logo": "logo.png",
   "target": "Cloud",
+  "propagateDependencies": true,
   "dependencies": [
     {
       "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
