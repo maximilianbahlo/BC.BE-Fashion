@@ -205,6 +205,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                     GridLayout = Columns;
                     group(Control5079221)
                     {
+                        ShowCaption = false;
                         field(ItemLbl2; Item_Lbl)
                         {
                             Editable = false;

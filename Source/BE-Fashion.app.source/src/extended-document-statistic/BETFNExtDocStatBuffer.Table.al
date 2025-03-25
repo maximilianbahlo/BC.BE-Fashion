@@ -345,17 +345,20 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             end;
 
         // write lines
-        for Loop_L := ArrayLen(Groups_L) downto 1 do
+        for Loop_L := ArrayLen(Groups_L) downto 1 do begin
             if Loop_L < ArrayLen(Groups_L) then
                 Groups_L[Loop_L + 1] := '';
-        if Groups_L[Loop_L] <> '' then
-            InsEntry_SalesOrder(Loop_L, Buffer_PTT, EDS_SalesOrder_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
-        if Grouping_P[Loop_L] = Grouping_P::Location then
-            Clear(Location_LT); // do not display any information on storage location in higher-level groups
+            if Groups_L[Loop_L] <> '' then
+                InsEntry_SalesOrder(Loop_L, Buffer_PTT, EDS_SalesOrder_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
+            if Grouping_P[Loop_L] = Grouping_P::Location then
+                Clear(Location_LT); // do not display any information on storage location in higher-level groups
+        end;
     end;
 
     local procedure InsEntry_SalesOrder(Indentation_P: Integer; var Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; EDS_SalesOrder_PQ: Query "BET FN EDS Sales Orders"; Description_P: Text; Groups_P: array[6] of Code[20]; Location_PT: Record Location; var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
+        OnBeforeInsertBufferSalesOrder(Buffer_PTT, SumBuffer_PTT, EDS_SalesOrder_PQ);
+
         if not Buffer_PTT.Get(Groups_P[1], Groups_P[2], Groups_P[3], Groups_P[4], Groups_P[5], Groups_P[6]) then begin
             Buffer_PTT.Init();
             Buffer_PTT."Group 1" := Groups_P[1];
@@ -506,17 +509,20 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             end;
 
         // write lines
-        for Loop_L := ArrayLen(Groups_L) downto 1 do
+        for Loop_L := ArrayLen(Groups_L) downto 1 do begin
             if Loop_L < ArrayLen(Groups_L) then
                 Groups_L[Loop_L + 1] := '';
-        if Groups_L[Loop_L] <> '' then
-            InsEntry_SalesCrM(Loop_L, Buffer_PTT, EDS_SalesCrM_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
-        if Grouping_P[Loop_L] = Grouping_P::Location then
-            Clear(Location_LT); // do not display any information on storage location in higher-level groups
+            if Groups_L[Loop_L] <> '' then
+                InsEntry_SalesCrM(Loop_L, Buffer_PTT, EDS_SalesCrM_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
+            if Grouping_P[Loop_L] = Grouping_P::Location then
+                Clear(Location_LT); // do not display any information on storage location in higher-level groups
+        end;
     end;
 
     local procedure InsEntry_SalesCrM(Indentation_P: Integer; var Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; EDS_SalesCrM_PQ: Query "BET FN EDS Sales Cr. Memos"; Description_P: Text; Groups_P: array[6] of Code[20]; Location_PT: Record Location; var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
+        OnBeforeInsertBufferSalesCreditMemo(Buffer_PTT, SumBuffer_PTT, EDS_SalesCrM_PQ);
+
         if not Buffer_PTT.Get(Groups_P[1], Groups_P[2], Groups_P[3], Groups_P[4], Groups_P[5], Groups_P[6]) then begin
             Buffer_PTT.Init();
             Buffer_PTT."Group 1" := Groups_P[1];
@@ -667,17 +673,20 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             end;
 
         // write lines
-        for Loop_L := ArrayLen(Groups_L) downto 1 do
+        for Loop_L := ArrayLen(Groups_L) downto 1 do begin
             if Loop_L < ArrayLen(Groups_L) then
                 Groups_L[Loop_L + 1] := '';
-        if Groups_L[Loop_L] <> '' then
-            InsEntry_SalesInv(Loop_L, Buffer_PTT, EDS_SalesInv_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
-        if Grouping_P[Loop_L] = Grouping_P::Location then
-            Clear(Location_LT); // do not display any information on storage location in higher-level groups
+            if Groups_L[Loop_L] <> '' then
+                InsEntry_SalesInv(Loop_L, Buffer_PTT, EDS_SalesInv_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
+            if Grouping_P[Loop_L] = Grouping_P::Location then
+                Clear(Location_LT); // do not display any information on storage location in higher-level groups
+        end;
     end;
 
     local procedure InsEntry_SalesInv(Indentation_P: Integer; var Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; EDS_SalesInv_PQ: Query "BET FN EDS Sales Invoices"; Description_P: Text; Groups_P: array[6] of Code[20]; Location_PT: Record Location; var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
+        OnBeforeInsertBufferSalesInvoice(Buffer_PTT, SumBuffer_PTT, EDS_SalesInv_PQ);
+
         if not Buffer_PTT.Get(Groups_P[1], Groups_P[2], Groups_P[3], Groups_P[4], Groups_P[5], Groups_P[6]) then begin
             Buffer_PTT.Init();
             Buffer_PTT."Group 1" := Groups_P[1];
@@ -828,17 +837,20 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             end;
 
         // write lines
-        for Loop_L := ArrayLen(Groups_L) downto 1 do
+        for Loop_L := ArrayLen(Groups_L) downto 1 do begin
             if Loop_L < ArrayLen(Groups_L) then
                 Groups_L[Loop_L + 1] := '';
-        if Groups_L[Loop_L] <> '' then
-            InsEntry_PurchOrder(Loop_L, Buffer_PTT, EDS_PurchOrder_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
-        if Grouping_P[Loop_L] = Grouping_P::Location then
-            Clear(Location_LT); // do not display any information on storage location in higher-level groups
+            if Groups_L[Loop_L] <> '' then
+                InsEntry_PurchOrder(Loop_L, Buffer_PTT, EDS_PurchOrder_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
+            if Grouping_P[Loop_L] = Grouping_P::Location then
+                Clear(Location_LT); // do not display any information on storage location in higher-level groups
+        end;
     end;
 
     local procedure InsEntry_PurchOrder(Indentation_P: Integer; var Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; EDS_PurchOrder_PQ: Query "BET FN EDS Purch. Orders"; Description_P: Text; Groups_P: array[6] of Code[20]; Location_PT: Record Location; var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
+        OnBeforeInsertBufferPurchaseOrder(Buffer_PTT, SumBuffer_PTT, EDS_PurchOrder_PQ);
+
         if not Buffer_PTT.Get(Groups_P[1], Groups_P[2], Groups_P[3], Groups_P[4], Groups_P[5], Groups_P[6]) then begin
             Buffer_PTT.Init();
             Buffer_PTT."Group 1" := Groups_P[1];
@@ -989,17 +1001,20 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             end;
 
         // write lines
-        for Loop_L := ArrayLen(Groups_L) downto 1 do
+        for Loop_L := ArrayLen(Groups_L) downto 1 do begin
             if Loop_L < ArrayLen(Groups_L) then
                 Groups_L[Loop_L + 1] := '';
-        if Groups_L[Loop_L] <> '' then
-            InsEntry_PurchCrMemo(Loop_L, Buffer_PTT, EDS_PurchCrM_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
-        if Grouping_P[Loop_L] = Grouping_P::Location then
-            Clear(Location_LT); // do not display any information on storage location in higher-level groups
+            if Groups_L[Loop_L] <> '' then
+                InsEntry_PurchCrMemo(Loop_L, Buffer_PTT, EDS_PurchCrM_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
+            if Grouping_P[Loop_L] = Grouping_P::Location then
+                Clear(Location_LT); // do not display any information on storage location in higher-level groups
+        end;
     end;
 
     local procedure InsEntry_PurchCrMemo(Indentation_P: Integer; var Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; EDS_PurchCrM_PQ: Query "BET FN EDS Purch. Cr. Memos"; Description_P: Text; Groups_P: array[6] of Code[20]; Location_PT: Record Location; var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
+        OnBeforeInsertBufferPurchaseCreditMemo(Buffer_PTT, SumBuffer_PTT, EDS_PurchCrM_PQ);
+
         if not Buffer_PTT.Get(Groups_P[1], Groups_P[2], Groups_P[3], Groups_P[4], Groups_P[5], Groups_P[6]) then begin
             Buffer_PTT.Init();
             Buffer_PTT."Group 1" := Groups_P[1];
@@ -1150,17 +1165,20 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             end;
 
         // write lines
-        for Loop_L := ArrayLen(Groups_L) downto 1 do
+        for Loop_L := ArrayLen(Groups_L) downto 1 do begin
             if Loop_L < ArrayLen(Groups_L) then
                 Groups_L[Loop_L + 1] := '';
-        if Groups_L[Loop_L] <> '' then
-            InsEntry_PurchInv(Loop_L, Buffer_PTT, EDS_PurchInv_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
-        if Grouping_P[Loop_L] = Grouping_P::Location then
-            Clear(Location_LT); // do not display any information on storage location in higher-level groups
+            if Groups_L[Loop_L] <> '' then
+                InsEntry_PurchInv(Loop_L, Buffer_PTT, EDS_PurchInv_PQ, Descr_L[Loop_L], Groups_L, Location_LT, SumBuffer_PTT);
+            if Grouping_P[Loop_L] = Grouping_P::Location then
+                Clear(Location_LT); // do not display any information on storage location in higher-level groups
+        end;
     end;
 
     local procedure InsEntry_PurchInv(Indentation_P: Integer; var Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; EDS_PurchInv_PQ: Query "BET FN EDS Purch. Invoices"; Description_P: Text; Groups_P: array[6] of Code[20]; Location_PT: Record Location; var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
+        OnBeforeInsertBufferPurchaseInvoice(Buffer_PTT, SumBuffer_PTT, EDS_PurchInv_PQ);
+
         if not Buffer_PTT.Get(Groups_P[1], Groups_P[2], Groups_P[3], Groups_P[4], Groups_P[5], Groups_P[6]) then begin
             Buffer_PTT.Init();
             Buffer_PTT."Group 1" := Groups_P[1];
@@ -1354,6 +1372,36 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSumBufferOther(var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBufferPurchaseCreditMemo(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; PurchCrMemo: Query "BET FN EDS Purch. Cr. Memos")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBufferPurchaseOrder(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; PurchOrder: Query "BET FN EDS Purch. Orders")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBufferSalesInvoice(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; SalesInvoice: Query "BET FN EDS Sales Invoices")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBufferSalesCreditMemo(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; SalesCrMemo: Query "BET FN EDS Sales Cr. Memos")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBufferSalesOrder(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; SalesOrder: Query "BET FN EDS Sales Orders")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBufferPurchaseInvoice(var Buffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var SumBuffer: Record "BET FN Ext. Doc. Stat. Buffer" temporary; PurchInvoice: Query "BET FN EDS Purch. Invoices")
     begin
     end;
 }
