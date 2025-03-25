@@ -51,19 +51,28 @@ table 5407710 "BET FN EDI Export Handler"
             if ("Source Type" = const(36)) "Sales Header"."No.";
             ToolTip = 'Specifies the Source No.';
         }
-        field(7; "EDI Source Type"; Integer)//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
+        field(7; "EDI Source Type"; Integer)
         {
             Caption = 'EDI Source Type';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
-        field(8; "EDI Source Subtype"; Option)//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
+        field(8; "EDI Source Subtype"; Option)
         {
             Caption = 'EDI Source Subtype';
             OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
-        field(9; "EDI Source No."; Code[20])//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
+        field(9; "EDI Source No."; Code[20])
         {
             Caption = 'EDI Source No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(1000; "Has Error"; Boolean)
         {
@@ -100,6 +109,9 @@ table 5407710 "BET FN EDI Export Handler"
         key(Key3; "EDI Source No.", "EDI Source Type", "EDI Source Subtype")
         {
             MaintainSiftIndex = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         key(Key4; Status, "Has Error")
         {

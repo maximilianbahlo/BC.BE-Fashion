@@ -145,12 +145,21 @@ table 5407712 "BET FN EDI Export Line"
         }
         field(102; "Source Subtype"; Integer)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(103; "Source No."; Code[20])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
         field(104; "Source Line No."; Integer)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37397 Pending - no longer needed';
+            ObsoleteTag = '25.5';
         }
     }
 
