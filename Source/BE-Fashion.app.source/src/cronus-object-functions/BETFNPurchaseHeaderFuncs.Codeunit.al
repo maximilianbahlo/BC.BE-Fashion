@@ -114,6 +114,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         LeadTimeCalc_L: Text;
     begin
         // Übernommen aus TAB38
+        IsHandled := false;
+        OnCalcLeadTimeFN_OnBeforeCalcLeadTimeFN(PurchaseHeader_PT, FieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         case FieldNo_P of
             PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Expected Receipt Date"):
                 if Format(PurchaseHeader_PT."Lead Time Calculation") <> '' then
@@ -512,6 +517,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcLeadTimeFN_OnBeforeCalcLeadTimeFN(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
