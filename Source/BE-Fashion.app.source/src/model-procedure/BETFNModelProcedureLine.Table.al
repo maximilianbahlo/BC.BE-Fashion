@@ -29,9 +29,9 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Confirmed Date.';
             trigger OnValidate()
             var
-                ModProcLine_LT: Record "BET FN Model Procedure Line";
+                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
             begin
-                if not SkipStatusCheck_G then begin
+                if not SkipStatusCheck then begin
                     CheckOrderStatus(Rec);
 
                     if ("Confirmed Date" <> 0D) and
@@ -48,12 +48,12 @@ table 5138678 "BET FN Model Procedure Line"
 
                         CalcProcessChainDue(Rec, true);
 
-                        ModProcLine_LT.Reset();
-                        ModProcLine_LT.SetRange("Item No.", "Item No.");
-                        ModProcLine_LT.SetRange("Process Chain No.", "Process Chain No.");
-                        ModProcLine_LT.SetRange("Line No.", LastLineNo_G);
-                        if ModProcLine_LT.FindLast() then
-                            ReCalcProcessChainDue(ModProcLine_LT);
+                        BETFNModelProcedureLine.Reset();
+                        BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
+                        BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
+                        BETFNModelProcedureLine.SetRange("Line No.", LastLineNo);
+                        if BETFNModelProcedureLine.FindLast() then
+                            ReCalcProcessChainDue(BETFNModelProcedureLine);
                     end;
 
                     //Aktualisiere Bestellung
@@ -129,11 +129,11 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Task Code.';
             trigger OnValidate()
             var
-                ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
+                BETFNModelProcedureTasks: Record "BET FN Model Procedure Tasks";
             begin
-                if ModelProcTask_LT.Get("Task Code") then begin
-                    Description := ModelProcTask_LT.Description;
-                    "Description 2" := ModelProcTask_LT."Description 2";
+                if BETFNModelProcedureTasks.Get("Task Code") then begin
+                    Description := BETFNModelProcedureTasks.Description;
+                    "Description 2" := BETFNModelProcedureTasks."Description 2";
                 end;
             end;
         }
@@ -189,7 +189,7 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Start Date.';
             trigger OnValidate()
             var
-                ModProcLine_LT: Record "BET FN Model Procedure Line";
+                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
             begin
                 if ("Start Date" <> xRec."Start Date") and
                    ("Confirmed Date" = 0D)
@@ -197,12 +197,12 @@ table 5138678 "BET FN Model Procedure Line"
                     if ("Start Date" <> 0D) then begin
                         CalcProcessChainPlanned(Rec, true);
 
-                        ModProcLine_LT.Reset();
-                        ModProcLine_LT.SetRange("Item No.", "Item No.");
-                        ModProcLine_LT.SetRange("Process Chain No.", "Process Chain No.");
-                        ModProcLine_LT.SetRange("Line No.", LastLineNo_G);
-                        if ModProcLine_LT.FindLast() then
-                            ReCalcProcessChainPlanned(ModProcLine_LT, true);
+                        BETFNModelProcedureLine.Reset();
+                        BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
+                        BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
+                        BETFNModelProcedureLine.SetRange("Line No.", LastLineNo);
+                        if BETFNModelProcedureLine.FindLast() then
+                            ReCalcProcessChainPlanned(BETFNModelProcedureLine, true);
 
                     end;
 
@@ -218,7 +218,7 @@ table 5138678 "BET FN Model Procedure Line"
             Caption = 'Due Date';
             ToolTip = 'Specifies the Due Date.';
         }
-        field(42; Duration; DateFormula)
+        field(42; "Duration"; DateFormula)
         {
             Caption = 'Duration';
             ToolTip = 'Specifies the Duration.';
@@ -229,14 +229,14 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Dependency.';
             trigger OnLookup()
             var
-                ModProcLine_LT: Record "BET FN Model Procedure Line";
+                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
             begin
-                ModProcLine_LT.Reset();
-                ModProcLine_LT.SetRange("Item No.", "Item No.");
-                ModProcLine_LT.SetRange("Process Chain No.", "Process Chain No.");
-                ModProcLine_LT.SetFilter("Line No.", '>%1', "Line No.");
-                if Page.RunModal(0, ModProcLine_LT) = Action::LookupOK then
-                    Dependency := ModProcLine_LT."Task Code";
+                BETFNModelProcedureLine.Reset();
+                BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
+                BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
+                BETFNModelProcedureLine.SetFilter("Line No.", '>%1', "Line No.");
+                if Page.RunModal(0, BETFNModelProcedureLine) = Action::LookupOK then
+                    Dependency := BETFNModelProcedureLine."Task Code";
             end;
         }
         field(44; "Document Type"; Enum "BET FN Model Procedure Doc Typ")
@@ -259,15 +259,15 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Sample Type.';
             trigger OnValidate()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
             begin
                 if "Sample Type" = '' then begin
                     "Kind of receiver" := "Kind of receiver"::" ";
                     Validate(Receiver, '');
                 end else begin
                     "Kind of receiver" := "Kind of receiver"::Vendor;
-                    if Item_LT.Get("Item No.") then
-                        Validate(Receiver, Item_LT."Vendor No.");
+                    if Item.Get("Item No.") then
+                        Validate(Receiver, Item."Vendor No.");
                 end;
             end;
         }
@@ -287,8 +287,8 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Receiver.';
             trigger OnValidate()
             var
-                Cust_LT: Record Customer;
-                Vend_LT: Record Vendor;
+                Customer: Record Customer;
+                Vendor: Record Vendor;
             begin
                 if Receiver = '' then
                     "Receiver Name" := ''
@@ -297,11 +297,11 @@ table 5138678 "BET FN Model Procedure Line"
                         "Kind of receiver"::" ":
                             "Receiver Name" := '';
                         "Kind of receiver"::Vendor:
-                            if Vend_LT.Get(Receiver) then
-                                "Receiver Name" := Vend_LT.Name;
+                            if Vendor.Get(Receiver) then
+                                "Receiver Name" := Vendor.Name;
                         "Kind of receiver"::Customer:
-                            if Cust_LT.Get(Receiver) then
-                                "Receiver Name" := Cust_LT.Name;
+                            if Customer.Get(Receiver) then
+                                "Receiver Name" := Customer.Name;
                     end;
             end;
         }
@@ -326,17 +326,17 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
-                VarTab: Record "Item Variant";
+                ItemVariant: Record "Item Variant";
             begin
                 if "Variant Code" = '' then begin
                     Colour := '';
                     "Size Run" := '';
                     Size := '';
                 end else begin
-                    VarTab.Get("Item No.", "Variant Code");
-                    Colour := VarTab."BET FN Colour";
-                    "Size Run" := VarTab."BET FN Size Run";
-                    Size := VarTab."BET FN Size";
+                    ItemVariant.Get("Item No.", "Variant Code");
+                    Colour := ItemVariant."BET FN Colour";
+                    "Size Run" := ItemVariant."BET FN Size Run";
+                    Size := ItemVariant."BET FN Size";
                 end;
             end;
         }
@@ -420,187 +420,185 @@ table 5138678 "BET FN Model Procedure Line"
     end;
 
     var
-        CalledByRelease_G: Boolean;
-        SkipStatusCheck_G: Boolean;
-        CalledByLineNo_G: Integer;
-        LastLineNo_G: Integer;
+        CalledByRelease: Boolean;
+        SkipStatusCheck: Boolean;
+        CalledByLineNo: Integer;
+        LastLineNo: Integer;
 
-    procedure FashionGetVariant(var ModProcLine_PT: Record "BET FN Model Procedure Line")
+
+    procedure FashionGetVariant(var BETFNModelProcedureLine: Record "BET FN Model Procedure Line")
     var
-        FashVariant_LT: Record "Item Variant";
+        ItemVariant: Record "Item Variant";
     begin
-        if (ModProcLine_PT.Colour = '') or (ModProcLine_PT."Size Run" = '') or (ModProcLine_PT.Size = '') then begin
-            if ModProcLine_PT."Variant Code" <> '' then
-                ModProcLine_PT."Variant Code" := '';
+        if (BETFNModelProcedureLine.Colour = '') or (BETFNModelProcedureLine."Size Run" = '') or (BETFNModelProcedureLine.Size = '') then begin
+            if BETFNModelProcedureLine."Variant Code" <> '' then
+                BETFNModelProcedureLine."Variant Code" := '';
         end else
-            if ModProcLine_PT."Variant Code" <> '' then begin
-                FashVariant_LT.Get(ModProcLine_PT."Item No.", ModProcLine_PT."Variant Code");
-                ModProcLine_PT.TestField(Colour, FashVariant_LT."BET FN Colour");
-                ModProcLine_PT.TestField("Size Run", FashVariant_LT."BET FN Size Run");
-                ModProcLine_PT.TestField(Size, FashVariant_LT."BET FN Size");
+            if BETFNModelProcedureLine."Variant Code" <> '' then begin
+                ItemVariant.Get(BETFNModelProcedureLine."Item No.", BETFNModelProcedureLine."Variant Code");
+                BETFNModelProcedureLine.TestField(Colour, ItemVariant."BET FN Colour");
+                BETFNModelProcedureLine.TestField("Size Run", ItemVariant."BET FN Size Run");
+                BETFNModelProcedureLine.TestField(Size, ItemVariant."BET FN Size");
             end else begin
-                FashVariant_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
-                FashVariant_LT.SetRange("BET FN Colour", ModProcLine_PT.Colour);
-                FashVariant_LT.SetRange("BET FN Size Run", ModProcLine_PT."Size Run");
-                FashVariant_LT.SetRange("BET FN Size", ModProcLine_PT.Size);
-                FashVariant_LT.FindFirst(); //ML FD 20.04.12 ('-');
-                ModProcLine_PT."Variant Code" := FashVariant_LT.Code
+                FindItemVariant(BETFNModelProcedureLine."Item No.", BETFNModelProcedureLine.Colour, BETFNModelProcedureLine."Size Run", BETFNModelProcedureLine.Size, ItemVariant, true);
+                BETFNModelProcedureLine."Variant Code" := ItemVariant.Code
             end;
     end;
 
-    procedure CreateVendorSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
+    local procedure FindItemVariant(ItemNo: Code[20]; ColourCode: Code[35]; SizeRun: Code[10]; SizeCode: Code[10]; var ItemVariant: Record "Item Variant"; ThrowError: Boolean): Boolean
+    begin
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", ItemNo);
+        ItemVariant.SetRange("BET FN Colour", ColourCode);
+        ItemVariant.SetRange("BET FN Size Run", SizeRun);
+        ItemVariant.SetRange("BET FN Size", SizeCode);
+        if not ItemVariant.FindFirst() then
+            if ThrowError then
+                ItemVariant.FindFirst()
+            else
+                exit(false);
+
+        exit(true);
+    end;
+
+    procedure CreateVendorSampleOrder(var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; QtyType: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate: Date)
     var
-        ColourAssi_LT: Record "BET FN Colours Assigned";
-        PDM_Production_Setup_LT: Record "BET FN PDM Setup";
-        SampleType_LT: Record "BET FN Sample Type";
-        Item_LT: Record Item;
-        ItemVar_LT: Record "Item Variant";
-        PurchHead_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        PurchSetup_LT: Record "Purchases & Payables Setup";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNPDMSetup: Record "BET FN PDM Setup";
+        BETFNSampleType: Record "BET FN Sample Type";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchHeader: Record "Purchase Header";
+        PurchaseSetup: Record "Purchases & Payables Setup";
         NoSeries: Codeunit "No. Series";
-        F_L: Dialog;
-        I_L: Integer;
-        LineNo_L: Integer;
-        Total_L: Integer;
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        LineNo: Integer;
+        IsHandled: Boolean;
         CreateOrderTxt: Label 'Create Order:';
     begin
-        ModProcLine_PT.TestField(Status, ModProcLine_PT.Status::Open);
-        ModProcLine_PT.TestField("Document No.", '');
-        ModProcLine_PT.TestField("Item No.");
-        ModProcLine_PT.TestField("Kind of receiver", ModProcLine_PT."Kind of receiver"::Vendor);
-        ModProcLine_PT.TestField(Receiver);
-        if QtyType_P = QtyType_P::OneVariant then
-            ModProcLine_PT.TestField(ModProcLine_PT."Variant Code");
+        BETFNModelProcedureLine.TestField(Status, BETFNModelProcedureLine.Status::Open);
+        BETFNModelProcedureLine.TestField("Document No.", '');
+        BETFNModelProcedureLine.TestField("Item No.");
+        BETFNModelProcedureLine.TestField("Kind of receiver", BETFNModelProcedureLine."Kind of receiver"::Vendor);
+        BETFNModelProcedureLine.TestField(Receiver);
 
-        Item_LT.Get(ModProcLine_PT."Item No.");
-        Item_LT.TestField("BET FN Season");
+        if QtyType = QtyType::OneVariant then
+            BETFNModelProcedureLine.TestField(BETFNModelProcedureLine."Variant Code");
 
-        PDM_Production_Setup_LT.Get();
-        PDM_Production_Setup_LT.TestField("Sample Orders");
-        PDM_Production_Setup_LT.TestField("Sample Location");
+        Item.Get(BETFNModelProcedureLine."Item No.");
+        Item.TestField("BET FN Season");
 
-        PurchHead_LT.Init();
-        PurchHead_LT."Document Type" := PurchHead_LT."Document Type"::Order;
-        PurchHead_LT."No." := NoSeries.GetNextNo(PDM_Production_Setup_LT."Sample Orders", WorkDate(), true);
+        BETFNPDMSetup.Get();
+        BETFNPDMSetup.TestField("Sample Location");
 
-        PurchSetup_LT.Get();
-        PurchSetup_LT.TestField("Order Nos.");
+        PurchHeader.Init();
+        PurchHeader."Document Type" := PurchHeader."Document Type"::Order;
 
-        PurchHead_LT.Insert();
-        if ModProcLine_PT."Sample Type" <> '' then
-            PurchHead_LT."No. Series" := PDM_Production_Setup_LT."Sample Orders"
-        else
-            PurchHead_LT."No. Series" := PurchSetup_LT."Order Nos.";
+        OnBeforeAssignPurchaseHeaderNo(BETFNModelProcedureLine, PurchHeader, IsHandled);
+        if not IsHandled then
+            if BETFNModelProcedureLine."Sample Type" <> '' then begin
+                BETFNPDMSetup.TestField("Sample Orders");
+                PurchHeader."No. Series" := BETFNPDMSetup."Sample Orders";
+                PurchHeader."No." := NoSeries.GetNextNo(BETFNPDMSetup."Sample Orders", WorkDate(), true);
+            end else begin
+                PurchaseSetup.Get();
+                PurchaseSetup.TestField("Order Nos.");
+                PurchHeader."No. Series" := PurchaseSetup."Order Nos.";
+                PurchHeader."No." := NoSeries.GetNextNo(PurchaseSetup."Order Nos.", WorkDate(), true);
+            end;
 
-        PurchHead_LT.Validate("Posting Date", WorkDate());
-        PurchHead_LT.Validate("Buy-from Vendor No.", ModProcLine_PT.Receiver);
-        PurchHead_LT.Validate("Order Date", WorkDate());
-        if ModProcLine_PT."Sample Type" <> '' then begin
-            SampleType_LT.Get(ModProcLine_PT."Sample Type");
-            if SampleType_LT."Order Type Code" <> '' then
-                PurchHead_LT.Validate("BET FN Order Type Variable", SampleType_LT."Order Type Code");
-            PurchHead_LT.Validate("Location Code", PDM_Production_Setup_LT."Sample Location");
+        OnBeforeInsertPurchaseHeader(BETFNModelProcedureLine, PurchHeader);
+        PurchHeader.Insert(true);
+
+        PurchHeader.Validate("Posting Date", WorkDate());
+        PurchHeader.Validate("Buy-from Vendor No.", BETFNModelProcedureLine.Receiver);
+        PurchHeader.Validate("Order Date", WorkDate());
+        if BETFNModelProcedureLine."Sample Type" <> '' then begin
+            BETFNSampleType.Get(BETFNModelProcedureLine."Sample Type");
+            if BETFNSampleType."Order Type Code" <> '' then
+                PurchHeader.Validate("BET FN Order Type Variable", BETFNSampleType."Order Type Code");
+            PurchHeader.Validate("Location Code", BETFNPDMSetup."Sample Location");
         end;
-        PurchHead_LT.Validate("Posting Date", WorkDate());
-        PurchHead_LT.Validate("Requested Receipt Date", SourceDate_P);
-        PurchHead_LT.Validate("Expected Receipt Date", SourceDate_P);
-        PurchHead_LT.Modify();
+        PurchHeader.Validate("Posting Date", WorkDate());
+        PurchHeader.Validate("Requested Receipt Date", SourceDate);
+        PurchHeader.Validate("Expected Receipt Date", SourceDate);
+        PurchHeader.Modify();
 
-        ModProcLine_PT."Document Type" := PurchHead_LT."Document Type";
-        ModProcLine_PT."Document No." := PurchHead_LT."No.";
-        ModProcLine_PT.Status := ModProcLine_PT.Status::Finished;
-        ModProcLine_PT.Modify();
-        LineNo_L := 0;
-        case QtyType_P of
-            QtyType_P::OneVariant:
+        OnBeforeSetModelProcedureLineFinishedFromPurchaseHeader(BETFNModelProcedureLine, PurchHeader, IsHandled);
+        if not IsHandled then begin
+            BETFNModelProcedureLine."Document Type" := PurchHeader."Document Type";
+            BETFNModelProcedureLine."Document No." := PurchHeader."No.";
+            BETFNModelProcedureLine.Status := BETFNModelProcedureLine.Status::Finished;
+            BETFNModelProcedureLine.Modify();
+        end;
+
+        LineNo := 10000;
+        case QtyType of
+            QtyType::OneVariant:
                 begin
-                    F_L.Open(CreateOrderTxt);
-                    PurchLine_LT.Init();
-                    PurchLine_LT."Document Type" := PurchHead_LT."Document Type";
-                    PurchLine_LT."Document No." := PurchHead_LT."No.";
-                    LineNo_L := LineNo_L + 10000;
-                    PurchLine_LT."Line No." := LineNo_L;
-                    PurchLine_LT."Buy-from Vendor No." := PurchHead_LT."Buy-from Vendor No.";
-                    PurchLine_LT.Validate(Type, PurchLine_LT.Type::Item);
-                    PurchLine_LT.Validate("No.", ModProcLine_PT."Item No.");
-                    if ModProcLine_PT."Variant Code" <> '' then
-                        PurchLine_LT.Validate("Variant Code", ModProcLine_PT."Variant Code")
-                    else begin
-                        PurchLine_LT.Validate("BET FN Colour", ModProcLine_PT.Colour);
-                        PurchLine_LT.Validate("BET FN Size Run", ModProcLine_PT."Size Run");
-                        PurchLine_LT.Validate("BET FN Size", ModProcLine_PT.Size)
-                    end;
-                    PurchLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                    PurchLine_LT.Insert();
-                    F_L.Close();
+                    ItemVariant.Get(BETFNModelProcedureLine."Item No.", BETFNModelProcedureLine."Variant Code");
+                    CreatePurchaseOrderLine(BETFNModelProcedureLine, PurchHeader, ItemVariant, BETFNModelProcedureLine.Quantity, LineNo);
                 end;
-            QtyType_P::OneVariantPerColour:
+            QtyType::OneVariantPerColour:
                 begin
-                    ColourAssi_LT.Reset();
-                    ColourAssi_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
-                    if ColourAssi_LT.Find('-') then begin
-                        F_L.Open(CreateOrderTxt + ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
-                        Total_L := ColourAssi_LT.Count();
-                        I_L := 0;
+                    BETFNColoursAssigned.Reset();
+                    BETFNColoursAssigned.SetRange("Item No.", BETFNModelProcedureLine."Item No.");
+                    if BETFNColoursAssigned.FindSet() then begin
+                        BETFNDialogMgt.OpenDialog(BETFNColoursAssigned.Count(), CreateOrderTxt);
                         repeat
-                            I_L := I_L + 1;
-                            F_L.Update(1, Round(I_L / Total_L * 10000, 1));
-                            ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
-                            ItemVar_LT.SetRange("BET FN Colour", ColourAssi_LT."Colour Code");
-                            if ModProcLine_PT."Size Run" <> '' then
-                                ItemVar_LT.SetRange("BET FN Size Run", ModProcLine_PT."Size Run");
-                            if ModProcLine_PT.Size <> '' then
-                                ItemVar_LT.SetRange("BET FN Size", ModProcLine_PT.Size);
-
-                            ItemVar_LT.Find('-');
-
-                            PurchLine_LT.Init();
-                            PurchLine_LT."Document Type" := PurchHead_LT."Document Type";
-                            PurchLine_LT."Document No." := PurchHead_LT."No.";
-                            LineNo_L := LineNo_L + 10000;
-                            PurchLine_LT."Line No." := LineNo_L;
-                            PurchLine_LT."Buy-from Vendor No." := PurchHead_LT."Buy-from Vendor No.";
-                            PurchLine_LT.Validate(Type, PurchLine_LT.Type::Item);
-                            PurchLine_LT.Validate("No.", ModProcLine_PT."Item No.");
-
-                            PurchLine_LT.Validate("Variant Code", ItemVar_LT.Code);
-                            PurchLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                            PurchLine_LT.Insert();
-                        until ColourAssi_LT.Next() = 0;
-                        F_L.Close();
+                            if FindItemVariant(BETFNModelProcedureLine."Item No.", BETFNModelProcedureLine.Colour, BETFNModelProcedureLine."Size Run", BETFNModelProcedureLine.Size, ItemVariant, false) then begin
+                                CreatePurchaseOrderLine(BETFNModelProcedureLine, PurchHeader, ItemVariant, BETFNModelProcedureLine.Quantity, LineNo);
+                                LineNo := LineNo + 10000;
+                            end;
+                            BETFNDialogMgt.UpdateDialog(0);
+                        until BETFNColoursAssigned.Next() = 0;
+                        BETFNDialogMgt.CloseDialog();
                     end;
                 end;
-            QtyType_P::AllVariants:
+            QtyType::AllVariants:
                 begin
-                    ItemVar_LT.Reset();
-                    ItemVar_LT.SetRange(ItemVar_LT."Item No.", ModProcLine_PT."Item No.");
-                    OnAfterItemVariantSetFilter(ItemVar_LT);
-                    if ItemVar_LT.Find('-') then begin
-                        F_L.Open(CreateOrderTxt + ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
-                        Total_L := ItemVar_LT.Count();
-                        I_L := 0;
+                    ItemVariant.Reset();
+                    ItemVariant.SetRange(ItemVariant."Item No.", BETFNModelProcedureLine."Item No.");
+                    OnAfterItemVariantSetFilter(ItemVariant);
+                    if ItemVariant.FindSet(false) then begin
+                        BETFNDialogMgt.OpenDialog(ItemVariant.Count(), CreateOrderTxt);
                         repeat
-                            I_L := I_L + 1;
-                            F_L.Update(1, Round(I_L / Total_L * 10000, 1));
-
-                            PurchLine_LT.Init();
-                            PurchLine_LT."Document Type" := PurchHead_LT."Document Type";
-                            PurchLine_LT."Document No." := PurchHead_LT."No.";
-                            LineNo_L := LineNo_L + 10000;
-                            PurchLine_LT."Line No." := LineNo_L;
-                            PurchLine_LT."Buy-from Vendor No." := PurchHead_LT."Buy-from Vendor No.";
-                            PurchLine_LT.Validate(Type, PurchLine_LT.Type::Item);
-                            PurchLine_LT.Validate("No.", ModProcLine_PT."Item No.");
-                            PurchLine_LT.Validate("Variant Code", ItemVar_LT.Code);
-                            PurchLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                            PurchLine_LT.Insert();
-                        until ItemVar_LT.Next() = 0;
-                        F_L.Close();
+                            CreatePurchaseOrderLine(BETFNModelProcedureLine, PurchHeader, ItemVariant, BETFNModelProcedureLine.Quantity, LineNo);
+                            LineNo := LineNo + 10000;
+                            BETFNDialogMgt.UpdateDialog(0);
+                        until ItemVariant.Next() = 0;
+                        BETFNDialogMgt.CloseDialog();
                     end;
                 end;
         end;
+
+        OnAfterCreatePurchaseOrder(BETFNModelProcedureLine, PurchHeader);
+    end;
+
+    local procedure CreatePurchaseOrderLine(BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; PurchaseHeader: Record "Purchase Header"; ItemVariant: Record "Item Variant"; Qty: Decimal; NextLineNo: Integer)
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseLine.Init();
+        PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+        PurchaseLine."Document No." := PurchaseHeader."No.";
+        PurchaseLine."Line No." := NextLineNo;
+        PurchaseLine."BET FN Source No" := BETFNModelProcedureLine."Process Chain No.";
+        PurchaseLine."BET FN Source Line No" := BETFNModelProcedureLine."Line No.";
+        PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+        PurchaseLine.Validate("No.", ItemVariant."Item No.");
+
+        if ItemVariant.Code <> '' then
+            PurchaseLine.Validate("Variant Code", ItemVariant.Code)
+        else begin
+            PurchaseLine.Validate("BET FN Colour", ItemVariant."BET FN Colour");
+            PurchaseLine.Validate("BET FN Size Run", ItemVariant."BET FN Size Run");
+            PurchaseLine.Validate("BET FN Size", ItemVariant."BET FN Size")
+        end;
+
+        PurchaseLine.Validate(Quantity, Qty);
+        OnBeforeInsertPurchaseLine(BETFNModelProcedureLine, PurchaseLine, ItemVariant, Qty);
+        PurchaseLine.Insert(true);
     end;
 
     procedure CLearDates(var ModelProcLine_PT: Record "BET FN Model Procedure Line")
@@ -608,11 +606,11 @@ table 5138678 "BET FN Model Procedure Line"
         ModelProcLine_LT: Record "BET FN Model Procedure Line";
     begin
         ModelProcLine_LT.Reset();
-        ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+        ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
         ModelProcLine_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
         ModelProcLine_LT.ModifyAll("Start Date", 0D);
         ModelProcLine_LT.ModifyAll("Due Date", 0D);
-        ModelProcLine_LT.ModifyAll("Confirmed Date", 0D); //ML FD 20.04.12
+        ModelProcLine_LT.ModifyAll("Confirmed Date", 0D);
         ModelProcLine_LT.ModifyAll("Manual Start Date", false);
         ModelProcLine_LT.ModifyAll("Manual Due Date", false);
     end;
@@ -635,7 +633,7 @@ table 5138678 "BET FN Model Procedure Line"
             // 1. Fälligkeitsdatum zurücksetzen
             ModelProcLine_LT.Reset();
             ModelProcLine_LT.SetCurrentKey("Item No.", Dependency);
-            ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+            ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
             ModelProcLine_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
             ModelProcLine_LT.ModifyAll("Due Date", 0D);
             ModelProcLine_LT.ModifyAll("Manual Due Date", false);
@@ -661,14 +659,14 @@ table 5138678 "BET FN Model Procedure Line"
             while NextFound_L do begin
                 ModelProcLine_LT.Reset();
                 ModelProcLine_LT.SetCurrentKey("Item No.", Dependency);
-                ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                 ModelProcLine_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
                 ModelProcLine_LT.SetFilter(ModelProcLine_LT."Due Date", '<>%1', 0D);
                 if ModelProcLine_LT.Find('-') then
                     repeat
                         NextFound_L := false;
                         ModelProcLine2_LT.Reset();
-                        ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                        ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                         ModelProcLine2_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
                         ModelProcLine2_LT.SetRange(Dependency, ModelProcLine_LT."Task Code");
                         if ModelProcLine2_LT.FindSet(true) then
@@ -686,7 +684,7 @@ table 5138678 "BET FN Model Procedure Line"
                 // 4. Gibt es noch einen berechneten Vorgänger?
                 NextFound_L := false;
                 ModelProcLine2_LT.Reset();
-                ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                 ModelProcLine2_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
                 ModelProcLine2_LT.SetRange("Due Date", 0D);
                 if ModelProcLine2_LT.Find('-') then
@@ -706,7 +704,7 @@ table 5138678 "BET FN Model Procedure Line"
             // 1. Startdatum zurücksetzen
             ModelProcLine_LT.Reset();
             ModelProcLine_LT.SetCurrentKey("Item No.", Dependency);
-            ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+            ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
             ModelProcLine_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
             ModelProcLine_LT.ModifyAll(ModelProcLine_LT."Start Date", 0D);
             ModelProcLine_LT.ModifyAll("Manual Start Date", false);
@@ -715,7 +713,7 @@ table 5138678 "BET FN Model Procedure Line"
             if ModelProcLine_LT.Find('-') then
                 repeat
                     ModelProcLine2_LT.Reset();
-                    ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                    ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                     ModelProcLine2_LT.SetRange("Item No.", ModelProcLine_LT."Item No.");
                     ModelProcLine2_LT.SetRange(Dependency, ModelProcLine_LT."Task Code");
                     if ModelProcLine2_LT.FindFirst() then begin
@@ -774,14 +772,14 @@ table 5138678 "BET FN Model Procedure Line"
                 ModelProcLine_LT.Reset();
                 ModelProcLine_LT.SetCurrentKey("Item No.", Dependency);
                 ModelProcLine_LT.Ascending(true);
-                ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                ModelProcLine_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                 ModelProcLine_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
                 ModelProcLine_LT.SetFilter("Start Date", '<>%1', 0D);
                 NextFound_L := false;
                 if ModelProcLine_LT.Find('-') then
                     repeat
                         ModelProcLine2_LT.Reset();
-                        ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                        ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                         ModelProcLine2_LT.SetRange("Item No.", ModelProcLine_LT."Item No.");
                         ModelProcLine2_LT.SetRange("Task Code", ModelProcLine_LT.Dependency);
                         if ModelProcLine2_LT.Find('-') then
@@ -799,7 +797,7 @@ table 5138678 "BET FN Model Procedure Line"
                 // 7. Gibt es noch einen berechneten Nachfolger?
                 NextFound_L := false;
                 ModelProcLine2_LT.Reset();
-                ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
+                ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No.");
                 ModelProcLine2_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
                 ModelProcLine2_LT.SetRange("Start Date", 0D);
                 if ModelProcLine2_LT.Find('-') then
@@ -879,7 +877,7 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_PT.TestField("Item No.");
         ModProcLine_PT.TestField("Kind of receiver", ModProcLine_PT."Kind of receiver"::Customer);
         ModProcLine_PT.TestField(Receiver);
-        ModProcLine_PT.TestField("Process Chain No."); //ML FD 20.04.12
+        ModProcLine_PT.TestField("Process Chain No.");
         if QtyType_P = QtyType_P::OneVariant then
             ModProcLine_PT.TestField(ModProcLine_PT."Variant Code");
 
@@ -1054,8 +1052,8 @@ table 5138678 "BET FN Model Procedure Line"
         TempTx_L: Text[30];
     begin
         if FirstCall_P then begin
-            Clear(CalledByLineNo_G);
-            CalledByLineNo_G := ModProcLine_PT."Line No.";
+            Clear(CalledByLineNo);
+            CalledByLineNo := ModProcLine_PT."Line No.";
         end;
 
         ModProcLine_LT.Reset();
@@ -1096,18 +1094,18 @@ table 5138678 "BET FN Model Procedure Line"
         end;
 
         if FirstCall_P then begin
-            Clear(CalledByLineNo_G);
-            CalledByLineNo_G := ModProcLine_PT."Line No.";
+            Clear(CalledByLineNo);
+            CalledByLineNo := ModProcLine_PT."Line No.";
             ModProcLine_PT."Due Date" := ModProcLine_PT."Start Date";
             ModProcLine_PT.Modify();
 
             //Letzte Zeile holen:
-            Clear(LastLineNo_G);
+            Clear(LastLineNo);
             ModProcLine_LT.Reset();
             ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
             ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
             if ModProcLine_LT.FindLast() then
-                LastLineNo_G := ModProcLine_LT."Line No.";
+                LastLineNo := ModProcLine_LT."Line No.";
         end;
 
         ModProcLine_LT.Reset();
@@ -1137,7 +1135,7 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_LT.SetCurrentKey("Item No.", "Process Chain No.", Dependency);
         ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
         ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
-        ModProcLine_LT.SetFilter("Line No.", '>=%1', CalledByLineNo_G);
+        ModProcLine_LT.SetFilter("Line No.", '>=%1', CalledByLineNo);
         ModProcLine_LT.SetRange(Dependency, ModProcLine_PT."Task Code");
         if ModProcLine_LT.FindSet(true) then
             repeat
@@ -1181,25 +1179,24 @@ table 5138678 "BET FN Model Procedure Line"
                 if (ModProcLine_PT."Due Date" < ModProcLine_PT."Confirmed Date") and
                     (ModProcLine_PT."Confirmed Date" <> 0D)
                 then begin
-                    // LW ModProcLine_PT."Due Date" := ModProcLine_PT."Confirmed Date";
                     ModProcLine_PT.Modify();
                     exit;
                 end;
         end;
 
         if FirstCall_P then begin
-            Clear(CalledByLineNo_G);
-            CalledByLineNo_G := ModProcLine_PT."Line No.";
+            Clear(CalledByLineNo);
+            CalledByLineNo := ModProcLine_PT."Line No.";
             ModProcLine_PT.Validate("Due Date", ModProcLine_PT."Confirmed Date");
             ModProcLine_PT.Modify();
 
             //Letzte Zeile holen:
-            Clear(LastLineNo_G);
+            Clear(LastLineNo);
             ModProcLine_LT.Reset();
             ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
             ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
             if ModProcLine_LT.FindLast() then
-                LastLineNo_G := ModProcLine_LT."Line No.";
+                LastLineNo := ModProcLine_LT."Line No.";
         end;
 
         ModProcLine_LT.Reset();
@@ -1221,13 +1218,12 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure SetSkipStatusCheck()
     begin
-        SkipStatusCheck_G := true;
+        SkipStatusCheck := true;
     end;
 
     procedure SetCalledByRelease()
     begin
-        //ML FD 20.04.12
-        CalledByRelease_G := true;
+        CalledByRelease := true;
     end;
 
     procedure CheckOrderStatus(ProcLine_PT: Record "BET FN Model Procedure Line")
@@ -1291,6 +1287,7 @@ table 5138678 "BET FN Model Procedure Line"
 
     end;
 
+    [Obsolete('#37518 not needed - will be removed in the future', '25.5')]
     procedure SetOrderStatus_AssistEdit(var ProcLine_PT: Record "BET FN Model Procedure Line")
     // var
     //     ProcessChainHeader_LT: Record "Process Chain Header";
@@ -1334,8 +1331,6 @@ table 5138678 "BET FN Model Procedure Line"
 
         ProcLine_LT.Reset();
         ProcLine_LT.SetCurrentKey("Item No.", "Document No.", "Document Type");
-        //if PurchHeader_LT."Item No." <> '' then
-        //  ProcLine_LT.SetRange("Item No.",PurchHeader_LT."Item No."); //ML FD 30.01.13 //ML FD 23.11.12 //PurchHeader_LT
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         ProcLine_LT.SetRange("Table ID", Database::"Purchase Header");
         ProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("Order Date"));
@@ -1398,7 +1393,7 @@ table 5138678 "BET FN Model Procedure Line"
             if Reopen_L then
                 ReleasePurchDoc_LC.Reopen(PurchHeader_LT);
 
-            PurchHeader_LT.SetHideValidationDialog(true); //ML FD 06.08.12
+            PurchHeader_LT.SetHideValidationDialog(true);
 
             if NewOrderDate_L <> 0D then
                 PurchHeader_LT.Validate("Order Date", NewOrderDate_L);
@@ -1428,14 +1423,7 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure UpdateProcessChain(OrderNo_P: Code[20]; Date_P: Date)
     var
-        // ProcLine_LT: Record "Model Procedure Line";
         PurchHeader_LT: Record "Purchase Header";
-    // PurchLine_LT: Record "Purchase Line";
-    // ReleasePurchDoc_L: Codeunit "Release Purchase Document";
-    // Reopen_L: Boolean;
-    // NewOrderDate_L: Date;
-    // NewExDate_L: Date;
-    // NewExpRcptDate_L: Date;
     begin
         PurchHeader_LT.ReadIsolation := PurchHeader_LT.ReadIsolation::UpdLock;
 
@@ -1443,76 +1431,6 @@ table 5138678 "BET FN Model Procedure Line"
            (not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P))
         then
             exit;
-        /*
-        if (not OrderStatus_LT.Get(OrderStatus_PT.Code)) or
-          (PurchHeader_LT."Order Status (Variable)" <> OrderStatus_LT.Code)
-        then begin
-          if not SkipConfirmation_G then //ML FD 25.11.12
-            exit;
-        end;
-        
-        //Aktualisiere Lieferkette
-        ProcLine_LT.Reset();
-        ProcLine_LT.SetCurrentKey("Item No.","Document No.","Document Type");
-        //if PurchHeader_LT."Item No." <> '' then
-        //  ProcLine_LT.SetRange("Item No.",PurchHeader_LT."Item No.")
-        //else begin
-          PurchLine_LT.Reset();
-          PurchLine_LT.SetRange("Document Type",PurchHeader_LT."Document Type");
-          PurchLine_LT.SetRange("Document No.",PurchHeader_LT."No.");
-          PurchLine_LT.SetRange(Type,PurchLine_LT.Type::Item);
-          if not PurchLine_LT.FindFirst() then
-            exit;
-          ProcLine_LT.SetRange("Item No.",PurchLine_LT."No.");
-        end;
-        ProcLine_LT.SetRange("Document No.",PurchHeader_LT."No.");
-        ProcLine_LT.SetRange("Document Type",PurchHeader_LT."Document Type");
-        if not ProcLine_LT.IsEmpty() then begin
-          case true of
-            OrderStatus_LT."Placed Status",
-            OrderStatus_LT."Shipped Status",
-            OrderStatus_LT."Arrived Status":
-              begin
-                ProcLine_LT.SetRange("Linked To var. Order Status",OrderStatus_LT.Code);
-                if OrderStatus_LT."Placed Status" then begin
-                  ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
-                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FieldNo("Order Date"));
-                end;
-                if OrderStatus_LT."Shipped Status" then begin
-                  ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
-                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FieldNo("Shipping Date (ETD)"));
-                end;
-              end;
-            OrderStatus_LT."Adviced Status":
-              begin
-                OrderStatus2_LT.Reset();
-                OrderStatus2_LT.SetRange("Arrived Status",true);
-                OrderStatus2_LT.FindFirst();
-        
-                ProcLine_LT.SetRange("Linked To var. Order Status",OrderStatus2_LT.Code);
-              end;
-            else
-              exit; //Wenn kein automatisch zu setzender Status gefunden
-          end;
-        
-          ProcLine_LT.SetSkipStatusCheck();
-        
-          if CalledByRelease_G then
-            ProcLine_LT.SetCalledByRelease();
-        
-          if ProcLine_LT.FindSet(true,false) then begin
-            ProcLine_LT.Validate("Confirmed Date",Date_P);
-            if OrderStatus_LT."Adviced Status"
-               or SkipConfirmation_G //ML FD 25.11.12
-            then
-              ProcLine_LT."Confirmed Date" := 0D
-            else
-              ProcLine_LT.Status := ProcLine_LT.Status::Finished;
-            ProcLine_LT.Modify();
-          end else
-            exit;
-        end;
-        */
         UpdatePurchOrderDates(OrderNo_P);
 
     end;
@@ -1543,7 +1461,6 @@ table 5138678 "BET FN Model Procedure Line"
         if not PurchLine_LT.FindFirst() then
             exit;
         ProcLine_LT.SetRange("Item No.", PurchLine_LT."No.");
-        //end;
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         ProcLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         if not ProcLine_LT.IsEmpty() then begin
@@ -1552,7 +1469,7 @@ table 5138678 "BET FN Model Procedure Line"
 
             ProcLine_LT.SetSkipStatusCheck();
 
-            if CalledByRelease_G then
+            if CalledByRelease then
                 ProcLine_LT.SetCalledByRelease();
 
             if ProcLine_LT.FindSet(true) then begin
@@ -1579,6 +1496,31 @@ table 5138678 "BET FN Model Procedure Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterItemVariantSetFilter(var ItemVariant: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPurchaseLine(BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; var PurchaseLine: Record "Purchase Line"; ItemVariant: Record "Item Variant"; Qty: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAssignPurchaseHeaderNo(var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPurchaseHeader(var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; var PurchHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetModelProcedureLineFinishedFromPurchaseHeader(var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreatePurchaseOrder(var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; var PurchHeader: Record "Purchase Header")
     begin
     end;
 }
