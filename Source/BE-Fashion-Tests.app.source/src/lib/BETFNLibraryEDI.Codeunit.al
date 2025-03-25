@@ -230,7 +230,9 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDISetup."Process IN ORDERS" := true;
         BETFNEDISetup."Process IN ORDRSP" := true;
         BETFNEDISetup."Process IN PRICAT" := true;
+#pragma warning disable AL0432 // Task#37394
         BETFNEDISetup."Process IN REMADV" := true;
+#pragma warning restore AL0432 // Task#37394
         BETFNEDISetup."Process IN SLSRPT" := true;
         BETFNEDISetup.Modify();
     end;

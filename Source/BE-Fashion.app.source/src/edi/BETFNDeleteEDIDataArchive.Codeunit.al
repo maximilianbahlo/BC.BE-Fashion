@@ -10,7 +10,9 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         INPRICATArchive_DeleteOldData();
         INORDRSPArchive_DeleteOldData();
         INDESADVArchive_DeleteOldData();
+#pragma warning disable AL0432 // Task#37394        
         INREMADVArchive_DeleteOldData();
+#pragma warning restore AL0432 // Task#37394
         INSLSRPTArchive_DeleteOldData();
         ININVOICEArchive_DeleteOldData();
         ININVRPTArchive_DeleteOldData();
@@ -170,17 +172,22 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         Commit();
     end;
 
+    [Obsolete('#37394 Pending removal - IN REMADV message will be ommited from the system', '25.5')]
     procedure INREMADVArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
+#pragma warning disable AL0432 // Task#37394         
         Record2Delete2_LT: Record "BET FN IN REMADV Header Arch";
         Record2Delete_LT: Record "BET FN IN REMADV Header Arch";
+#pragma warning restore AL0432 // Task#37394
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
         DeleteDataTxt: Label 'Table %1 - delete data', Comment = '%1';
     begin
+#pragma warning disable AL0432 // Task#37394
         DeleteDate_L := EDISetup_LT.CalcDateArchiv_INREMADV();
+#pragma warning restore AL0432 // Task#37394 
         if DeleteDate_L >= Today() then
             exit;
 

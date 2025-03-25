@@ -67,6 +67,9 @@ enum 5079270 "BET FN EDI Ev. Jnl. Doc. Type"
     value(15; "IN REM ADV")
     {
         Caption = 'IN REMADV';
+        ObsoleteState = Pending;
+        ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+        ObsoleteTag = '25.5';
     }
     value(16; "OUT REC ADV")
     {

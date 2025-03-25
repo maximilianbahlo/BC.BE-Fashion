@@ -11,6 +11,9 @@ table 5232534 "BET FN IN REMADV Header Arch"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+    ObsoleteTag = '25.5';
 
     fields
     {

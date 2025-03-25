@@ -11,6 +11,9 @@ table 5232533 "BET FN IN REMADV Line"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+    ObsoleteTag = '25.5';
 
     fields
     {

@@ -319,7 +319,9 @@ page 5079440 "BET FN EDI Setup"
                 field("OUT INVRPT-Nos."; Rec."OUT INVRPT-Nos.")
                 {
                 }
+#pragma warning disable AL0432 // Task#37394 
                 field("IN REMADV-Nos."; Rec."IN REMADV-Nos.")
+#pragma warning restore AL0432 // Task#37394 
                 {
                 }
                 field("OUT RECADV-Nos."; Rec."OUT RECADV-Nos.")
@@ -377,7 +379,9 @@ page 5079440 "BET FN EDI Setup"
                     ObsoleteReason = '#29596 Pending removal - Duplicate field.';
                     ObsoleteTag = '23.3';
                 }
+#pragma warning disable AL0432 // Task#37394 
                 field("REMADV Message Name"; Rec."REMADV Message Name")
+#pragma warning restore AL0432 // Task#37394 
                 {
                 }
                 field("RECADV Message name"; Rec."RECADV Message name")
@@ -500,10 +504,14 @@ page 5079440 "BET FN EDI Setup"
                 group("IN REMADV")
                 {
                     Caption = 'IN REMADV';
+#pragma warning disable AL0432 // Task#37394 
                     field("Del. Date For. IN REMADV Arch."; Rec."Del. Date For. IN REMADV Arch.")
+#pragma warning restore AL0432 // Task#37394 
                     {
                     }
+#pragma warning disable AL0432 // Task#37394 
                     field(CalcDateArchiv_INREMADV; Rec.CalcDateArchiv_INREMADV())
+#pragma warning restore AL0432 // Task#37394 
                     {
                         ToolTip = 'Specifies the Deletion Date.';
                         Caption = 'Delete Data to (from Today())';

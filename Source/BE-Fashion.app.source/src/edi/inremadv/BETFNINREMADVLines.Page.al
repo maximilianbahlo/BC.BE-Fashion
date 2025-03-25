@@ -15,6 +15,9 @@ page 5232595 "BET FN IN REMADV Lines"
     PageType = List;
     SourceTable = "BET FN IN REMADV Line";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+    ObsoleteTag = '25.5';
 
     layout
     {

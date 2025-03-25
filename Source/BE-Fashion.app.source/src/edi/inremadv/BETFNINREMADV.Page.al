@@ -16,6 +16,9 @@ page 5232586 "BET FN IN REMADV"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+    ObsoleteTag = '25.5';
 
     layout
     {

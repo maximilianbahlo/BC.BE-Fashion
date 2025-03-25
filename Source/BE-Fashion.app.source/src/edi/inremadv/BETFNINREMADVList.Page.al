@@ -16,6 +16,9 @@ page 5232594 "BET FN IN REMADV List"
     SourceTable = "BET FN IN REMADV Header";
     UsageCategory = Lists;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+    ObsoleteTag = '25.5';
 
     layout
     {

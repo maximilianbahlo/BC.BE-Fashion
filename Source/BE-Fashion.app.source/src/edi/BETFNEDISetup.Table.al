@@ -494,12 +494,18 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'REMADV Message Name';
             ToolTip = 'Specifies the REMADV Message Name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+            ObsoleteTag = '25.5';
         }
         field(152; "IN REMADV-Nos."; Code[20])
         {
             Caption = 'IN REMADV-Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the IN REMADV number series.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+            ObsoleteTag = '25.5';
         }
         field(153; "OUT RECADV-Nos."; Code[20])
         {
@@ -551,6 +557,9 @@ table 5079440 "BET FN EDI Setup"
         field(162; "Process IN REMADV"; Boolean)
         {
             Caption = 'Process IN REMADV';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+            ObsoleteTag = '25.5';
         }
         field(168; "Create Master Data"; Boolean)
         {
@@ -637,6 +646,9 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'Delete Date Formular';
             ToolTip = 'Specifies the Deletion Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
+            ObsoleteTag = '25.5';
         }
         field(305; "Del. Date For. IN SLSRPT Arch."; DateFormula)
         {
@@ -760,6 +772,7 @@ table 5079440 "BET FN EDI Setup"
         exit(CalcDate("Del. Date For. IN DESADV Arch.", Today()));
     end;
 
+    [Obsolete('#37394 Pending removal - IN REMADV message will be ommited from the system', '25.5')]
     procedure CalcDateArchiv_INREMADV(): Date
     begin
         if not this.Get() then

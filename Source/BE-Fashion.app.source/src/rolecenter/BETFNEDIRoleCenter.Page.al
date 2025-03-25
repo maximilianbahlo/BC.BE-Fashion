@@ -349,7 +349,9 @@ page 5232615 "BET FN EDI Role Center"
                 {
                     Caption = 'IN REMADV Archive';
                     ToolTip = 'IN REMADV Archive';
+#pragma warning disable AL0432 // Task#37394 
                     RunObject = page "BET FN IN REMADV Archive List";
+#pragma warning restore AL0432 // Task#37394 
                 }
                 action("IN ORDERS Archive")
                 {

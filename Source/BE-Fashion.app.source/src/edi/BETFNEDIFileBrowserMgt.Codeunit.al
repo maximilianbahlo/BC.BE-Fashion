@@ -75,8 +75,10 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                             ImportSingleEDIFile(BETFNEDISetup."DESADV Message name", BETFNEDIFileBrowser."Full File Name");
                         BETFNEDISetup."INVOIC Message name":
                             ImportSingleEDIFile(BETFNEDISetup."INVOIC Message name", BETFNEDIFileBrowser."Full File Name");
+#pragma warning disable AL0432 // Task#37394 
                         BETFNEDISetup."REMADV Message Name":
                             ImportSingleEDIFile(BETFNEDISetup."REMADV Message Name", BETFNEDIFileBrowser."Full File Name");
+#pragma warning restore AL0432 // Task#37394
                         else begin
                             IsHandled := false;
 #pragma warning disable AL0432
