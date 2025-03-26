@@ -335,6 +335,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ChangeEDIPartnerProcTypeToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetEDIPartnerProcTypeToEnumTag());
         end;
+
+        // Change Fields in "BET FN EDI Event Journal"
+        if not UpgradeTagMgt.HasUpgradeTag(GetEDIEventJournalFieldChanges()) then begin
+            ChangeEDIEventJournalFields();
+            UpgradeTagMgt.SetUpgradeTag(GetEDIEventJournalFieldChanges());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2866,7 +2872,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #region ProcessTypeEnum
 
     /// <summary>
-    /// Update Sequence Size in Item Variants. #15565
+    /// Change EDI Partner Process Type to Enum. #36313
     /// </summary>
     procedure ChangeEDIPartnerProcTypeToEnum()
     var
@@ -2894,6 +2900,38 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-36313-ProcessTypeEnum-20250305');
+    end;
+
+    #endregion ProcessTypeEnum
+
+    #region BETFNEDIEventJournalFieldUpgrade
+
+    /// <summary>
+    /// Change EDI Event Journal Fields. #37396
+    /// </summary>
+    procedure ChangeEDIEventJournalFields()
+    var
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+    begin
+        BETFNEDIEventJournal.Reset();
+
+        if not BETFNEDIEventJournal.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDIEventJournal."Event Timestamp" := CreateDateTime(BETFNEDIEventJournal."Event Date", BETFNEDIEventJournal."Event Time");
+            BETFNEDIEventJournal."Start Timestamp" := CreateDateTime(BETFNEDIEventJournal."Event Date", BETFNEDIEventJournal."Start Time");
+            BETFNEDIEventJournal."End Timestamp" := CreateDateTime(BETFNEDIEventJournal."Event Date", BETFNEDIEventJournal."End Time");
+            BETFNEDIEventJournal.ErrorText := BETFNEDIEventJournal."Error Text";
+            BETFNEDIEventJournal.Modify();
+        until BETFNEDIEventJournal.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetEDIEventJournalFieldChanges(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37396-EDIEventJournalFieldChanges-20250325');
     end;
 
     #endregion ProcessTypeEnum
@@ -2955,6 +2993,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
         PerCompanyUpgradeTags.Add(GetShippingStationTag());
         PerCompanyUpgradeTags.Add(GetEDIPartnerProcTypeToEnumTag());
+        PerCompanyUpgradeTags.Add(GetEDIEventJournalFieldChanges());
     end;
 
 

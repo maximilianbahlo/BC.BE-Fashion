@@ -29,11 +29,22 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'Event Date';
             ToolTip = 'Specifies the Event Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37396 Pending - refactor: replaced by "Event Timestamp"';
+            ObsoleteTag = '25.5';
         }
         field(5; "Event Time"; Time)
         {
             Caption = 'Event Time';
             ToolTip = 'Specifies the Event Time.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37396 Pending - refactor: replaced by "Event Timestamp"';
+            ObsoleteTag = '25.5';
+        }
+        field(50; "Event Timestamp"; DateTime)
+        {
+            Caption = 'Event Timestamp';
+            ToolTip = 'Specifies the Event Timestamp.';
         }
         field(6; "Has Error"; Boolean)
         {
@@ -55,13 +66,37 @@ table 5079487 "BET FN EDI Event Journal"
         {
             Caption = 'Start Time';
             ToolTip = 'Specifies the Start Time.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37396 Pending - refactor: replaced by "Start Timestamp"';
+            ObsoleteTag = '25.5';
+        }
+        field(160; "Start Timestamp"; DateTime)
+        {
+            Caption = 'Start Timestamp';
+            ToolTip = 'Specifies the Start Timestamp.';
         }
         field(17; "End Time"; Time)
         {
             Caption = 'End Time';
             ToolTip = 'Specifies the End Time.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37396 Pending - refactor: replaced by "End Timestamp"';
+            ObsoleteTag = '25.5';
+        }
+        field(170; "End Timestamp"; DateTime)
+        {
+            Caption = 'End Timestamp';
+            ToolTip = 'Specifies the End Timestamp.';
         }
         field(18; "Error Text"; Text[250])
+        {
+            Caption = 'Error Text';
+            ToolTip = 'Specifies the Error Text.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37396 Pending - refactor: replaced by "ErrorText"';
+            ObsoleteTag = '25.5';
+        }
+        field(180; ErrorText; Text[2048])
         {
             Caption = 'Error Text';
             ToolTip = 'Specifies the Error Text.';

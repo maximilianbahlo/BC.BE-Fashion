@@ -545,14 +545,13 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT.Init();
         EDIEventJournal_PT."Event No." := '';
         EDIEventJournal_PT.Insert(true);
-        EDIEventJournal_PT."Event Date" := WorkDate();
-        EDIEventJournal_PT."Event Time" := Time();
+        EDIEventJournal_PT."Event Timestamp" := CurrentDateTime;
         if Import_P then
             EDIEventJournal_PT."Event Type" := EDIEventJournal_PT."Event Type"::Import
         else
             EDIEventJournal_PT."Event Type" := EDIEventJournal_PT."Event Type"::Export;
 
-        EDIEventJournal_PT."Start Time" := Time();
+        EDIEventJournal_PT."Start Timestamp" := CurrentDateTime;
         EDIEventJournal_PT.Modify();
     end;
 
@@ -561,16 +560,15 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal.Init();
         EDIEventJournal."Event No." := '';
         EDIEventJournal.Insert(true);
-        EDIEventJournal."Event Date" := WorkDate();
-        EDIEventJournal."Event Time" := StartTime;
-        EDIEventJournal."Start Time" := StartTime;
+        EDIEventJournal."Event Timestamp" := CreateDateTime(Today(), StartTime);
+        EDIEventJournal."Start Timestamp" := CreateDateTime(Today(), StartTime);
 
         if FullFileName <> '' then
             EDIEventJournal."File Name" := FullFileName;
 
         EDIEventJournal."Has Error" := Error;
-        EDIEventJournal."Error Text" := CopyStr(ErrorText, 1, MaxStrLen(EDIEventJournal."Error Text"));
-        EDIEventJournal."End Time" := Time();
+        EDIEventJournal.ErrorText := CopyStr(ErrorText, 1, MaxStrLen(EDIEventJournal.ErrorText));
+        EDIEventJournal."End Timestamp" := CurrentDateTime();
 
         // Setzt die Belegart auf den EDI Eventjournalposten
         EDIEventJournal."Document Type" := Enum::"BET FN EDI Ev. Jnl. Doc. Type".FromInteger(DocumentType);
@@ -834,8 +832,8 @@ codeunit 5079459 "BET FN EDI Mgt"
             EDIEventJournal_PT."File Name" := FileName_P;
 
         EDIEventJournal_PT."Has Error" := Error_P;
-        EDIEventJournal_PT."Error Text" := CopyStr(ErrorText_P, 1, MaxStrLen(EDIEventJournal_PT."Error Text"));
-        EDIEventJournal_PT."End Time" := Time();
+        EDIEventJournal_PT.ErrorText := CopyStr(ErrorText_P, 1, MaxStrLen(EDIEventJournal_PT.ErrorText));
+        EDIEventJournal_PT."End Timestamp" := CurrentDateTime();
 
         // Setzt die Belegart auf den EDI Eventjournalposten
         EDIEventJournal_PT."Document Type" := DocumentType_P;

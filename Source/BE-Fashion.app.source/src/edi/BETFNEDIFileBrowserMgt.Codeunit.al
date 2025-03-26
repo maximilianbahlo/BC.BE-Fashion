@@ -277,7 +277,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
             BETFNEDIEventJournal2.Reset();
             BETFNEDIEventJournal2.SetRange("File Name", FullFileName);
-            BETFNEDIEventJournal2.SetRange("Error Text", ErrorText);
+            BETFNEDIEventJournal2.SetRange(ErrorText, ErrorText);
             BETFNEDIEventJournal2.SetRange("Event Type", BETFNEDIEventJournal2."Event Type"::Import);
             BETFNEDIEventJournal2.SetRange(Finished, false);
             if BETFNEDIEventJournal2.IsEmpty() then begin
