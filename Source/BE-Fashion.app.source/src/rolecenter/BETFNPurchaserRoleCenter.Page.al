@@ -171,7 +171,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Currency Balance';
                     Image = CoupledCurrency;
-                    RunObject = page "BET FN Curr Plan Bal by Period";
+                    RunObject = page "BET FN Curr Plan BalbyPeriods";
                     ToolTip = 'Currency Balance.';
                 }
             }

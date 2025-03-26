@@ -10,8 +10,11 @@ page 5407605 "BET FN Curr Plan Bal by Period"
     SaveValues = true;
     SourceTable = Date;
     ApplicationArea = All;
-    UsageCategory = Documents;
+    UsageCategory = None;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34766 Pending removal - Add repeater is not working with PageType Document';
+    ObsoleteTag = '25.5';
 
     layout
     {
@@ -122,6 +125,7 @@ page 5407605 "BET FN Curr Plan Bal by Period"
                     DecimalPlaces = 2 : 2;
                     ToolTip = 'Specifies the value of the Differenz field.';
                 }
+
             }
         }
     }
