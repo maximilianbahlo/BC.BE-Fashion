@@ -100,7 +100,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             Clear(BETFNPickingCarriageLine);
             BETFNPickingCarriageLine.SetCurrentKey(Barcode);
             BETFNPickingCarriageLine.SetRange(Barcode, Value);
-            if BETFNPickingCarriageLine.IsEmpty() then
+            if not BETFNPickingCarriageLine.IsEmpty() then
                 exit(Enum::"BET FN MDE Scanned Value"::Container);
         end;
 
