@@ -524,6 +524,7 @@ table 5138678 "BET FN Model Procedure Line"
         PurchHeader.Validate("Expected Receipt Date", SourceDate);
         PurchHeader.Modify();
 
+        IsHandled := false;
         OnBeforeSetModelProcedureLineFinishedFromPurchaseHeader(BETFNModelProcedureLine, PurchHeader, IsHandled);
         if not IsHandled then begin
             BETFNModelProcedureLine."Document Type" := PurchHeader."Document Type";

@@ -5,8 +5,6 @@
 table 5138688 "BET FN Process Chain Header"
 {
     // Fashion ProcessChain
-    // 
-
     Caption = 'Process Chain Header';
     DrillDownPageId = "BET FN Process Chain List";
     LookupPageId = "BET FN Process Chain List";
@@ -22,10 +20,10 @@ table 5138688 "BET FN Process Chain Header"
             ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField("Process Chain Nos.");
+                FashionSetup.Get();
+                FashionSetup.TestField("Process Chain Nos.");
                 if "No." <> xRec."No." then begin
-                    NoSeries.TestManual(FashionSetup_GT."Process Chain Nos.");
+                    NoSeries.TestManual(FashionSetup."Process Chain Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -45,59 +43,26 @@ table 5138688 "BET FN Process Chain Header"
             ToolTip = 'Specifies the Procedure Template PDM.';
             trigger OnValidate()
             var
-                ModelProcLine_LT: Record "BET FN Model Procedure Line";
-                ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
-                ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
-                ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
+                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
+                BETFNModelProcTmpltLn: Record "BET FN Model Proc Tmplt Ln";
+                NextLineNo: Integer;
             begin
                 if "Procedure Template PDM" <> xRec."Procedure Template PDM" then begin
-                    ModelProcLine_LT.Reset();
-                    ModelProcLine_LT.SetRange("Process Chain No.", "No.");
-                    ModelProcLine_LT.SetRange("Model Procedur Template Code", xRec."Procedure Template PDM");
-                    ModelProcLine_LT.SetRange("Item No.", "Item No.");
-                    ModelProcLine_LT.DeleteAll();
+                    BETFNModelProcedureLine.Reset();
+                    BETFNModelProcedureLine.SetRange("Process Chain No.", "No.");
+                    BETFNModelProcedureLine.SetRange("Model Procedur Template Code", xRec."Procedure Template PDM");
+                    BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
+                    BETFNModelProcedureLine.DeleteAll();
 
-                    ModelProcTemplLine_LT.Reset();
-                    ModelProcTemplLine_LT.SetRange(Code, "Procedure Template PDM");
-                    if ModelProcTemplLine_LT.FindSet() then
+                    BETFNModelProcTmpltLn.Reset();
+                    BETFNModelProcTmpltLn.SetRange(Code, "Procedure Template PDM");
+                    if BETFNModelProcTmpltLn.FindSet() then begin
+                        this.GetNextLineNo("No.", "Item No.", NextLineNo);
                         repeat
-                            ModelProcLine_LT.Init();
-                            ModelProcLine_LT."Process Chain No." := "No.";
-                            ModelProcLine_LT."Item No." := "Item No.";
-                            ModelProcLine_LT."Line No." := ModelProcTemplLine_LT."Line No.";
-
-                            ModelProcLine_LT."Model Procedur Template Code" := "Procedure Template PDM";
-                            ModelProcLine_LT.Validate("Task Code", ModelProcTemplLine_LT."Task Code");
-                            ModelProcLine_LT.Responsibility := ModelProcTemplLine_LT.Responsibility;
-
-                            ModelProcTempl_LT.Get(ModelProcTemplLine_LT.Code);
-                            ModelProcTask_LT.Get(ModelProcTemplLine_LT."Task Code");
-
-                            ModelProcLine_LT.Validate(ModelProcLine_LT."Table ID", ModelProcTask_LT."Table ID");
-                            ModelProcLine_LT.Validate(ModelProcLine_LT."Field ID", ModelProcTask_LT."Field ID");
-
-                            ModelProcLine_LT.Duration := ModelProcTemplLine_LT.Duration;
-                            ModelProcLine_LT.Dependency := ModelProcTemplLine_LT.Dependency;
-                            ModelProcLine_LT."Sample Type" := ModelProcTemplLine_LT."Sample Type";
-                            if "Assigned Order No." <> '' then begin
-                                ModelProcLine_LT."Document Type" := ModelProcLine_LT."Document Type"::Order;
-                                ModelProcLine_LT."Document No." := "Assigned Order No.";
-                            end;
-                            ModelProcLine_LT."Calculation Condition" := ModelProcTemplLine_LT."Calculation Condition";
-                            ModelProcLine_LT."Affects Ending Date" := ModelProcTemplLine_LT."Affects Ending Date";
-                            //STATT:
-                            //ModelProcLine_LT."Calculation Condition" := ModelProcTask_LT."Calculation Condition";
-                            //ModelProcLine_LT."Affects Ending Date" := ModelProcTask_LT."Affects Ending Date";
-                            ModelProcLine_LT."Active Version" := "Active Version";
-
-                            ModelProcLine_LT."Linked To var. Order Status" := ModelProcTemplLine_LT."Linked To var. Order Status";
-                            ModelProcLine_LT."Variable Shipping Time" := ModelProcTask_LT."Variable Shipping Time";
-                            ModelProcLine_LT."Inbound Update Only" := ModelProcTask_LT."Inbound Update Only";
-
-                            ModelProcLine_LT.Insert();
-
-                            CheckTaskToCancel(ModelProcLine_LT);
-                        until ModelProcTemplLine_LT.Next() = 0;
+                            this.InsertModelProcedureLineFromTemplate(Rec, BETFNModelProcTmpltLn, NextLineNo);
+                            NextLineNo += 10000;
+                        until BETFNModelProcTmpltLn.Next() = 0;
+                    end;
                 end;
             end;
         }
@@ -108,68 +73,38 @@ table 5138688 "BET FN Process Chain Header"
             ToolTip = 'Specifies the Procedure Template Shipment.';
             trigger OnValidate()
             var
-                ModelProcLine_LT: Record "BET FN Model Procedure Line";
-                ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
-                ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
-                ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
+                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
+                BETFNModelProcTmpltLn: Record "BET FN Model Proc Tmplt Ln";
                 ConfirmManagement: Codeunit "Confirm Management";
-                LastLinePDM_L: Integer;
+                NextLineNo: Integer;
                 CancelledByUserErr: Label 'Canceled by User.';
                 UpdateSCMLinesQst: Label 'Update Supply Chain Lines for Shipment?';
             begin
                 if "Procedure Template Shipment" <> xRec."Procedure Template Shipment" then begin
                     if xRec."Procedure Template Shipment" <> '' then begin
-                        ModelProcLine_LT.Reset();
-                        ModelProcLine_LT.SetRange("Process Chain No.", "No.");
-                        ModelProcLine_LT.SetRange("Item No.", "Item No.");
-                        ModelProcLine_LT.SetRange("Model Procedur Template Code", xRec."Procedure Template Shipment");
-                        if not ModelProcLine_LT.IsEmpty() then
+                        BETFNModelProcedureLine.Reset();
+                        BETFNModelProcedureLine.SetRange("Process Chain No.", "No.");
+                        BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
+                        BETFNModelProcedureLine.SetRange("Model Procedur Template Code", xRec."Procedure Template Shipment");
+                        if not BETFNModelProcedureLine.IsEmpty() then
                             if CurrFieldNo = FieldNo("Procedure Template Shipment") then begin
                                 if ConfirmManagement.GetResponse(UpdateSCMLinesQst, false) then
-                                    ModelProcLine_LT.DeleteAll()
+                                    BETFNModelProcedureLine.DeleteAll()
                                 else
                                     Error(CancelledByUserErr);
                             end else
-                                ModelProcLine_LT.DeleteAll();
+                                BETFNModelProcedureLine.DeleteAll();
                     end;
 
-                    ModelProcLine_LT.Reset();
-                    ModelProcLine_LT.SetRange(ModelProcLine_LT."Process Chain No.", "No.");
-                    ModelProcLine_LT.SetRange(ModelProcLine_LT."Item No.", "Item No.");
-                    if ModelProcLine_LT.FindLast() then
-                        LastLinePDM_L := ModelProcLine_LT."Line No." + 10000;
-
-                    ModelProcTemplLine_LT.Reset();
-                    ModelProcTemplLine_LT.SetRange(Code, "Procedure Template Shipment");
-                    if ModelProcTemplLine_LT.FindSet() then
+                    BETFNModelProcTmpltLn.Reset();
+                    BETFNModelProcTmpltLn.SetRange(Code, "Procedure Template Shipment");
+                    if BETFNModelProcTmpltLn.FindSet() then begin
+                        this.GetNextLineNo("No.", "Item No.", NextLineNo);
                         repeat
-                            ModelProcLine_LT.Init();
-                            ModelProcLine_LT."Item No." := "Item No.";
-                            ModelProcLine_LT."Process Chain No." := "No.";
-                            ModelProcLine_LT."Line No." := ModelProcTemplLine_LT."Line No." + LastLinePDM_L;
-                            ModelProcLine_LT.Validate("Task Code", ModelProcTemplLine_LT."Task Code");
-                            ModelProcLine_LT.Responsibility := ModelProcTemplLine_LT.Responsibility;
-                            ModelProcTempl_LT.Get(ModelProcTemplLine_LT.Code);
-                            ModelProcTask_LT.Get(ModelProcTemplLine_LT."Task Code");
-                            ModelProcLine_LT.Validate(ModelProcLine_LT."Table ID", ModelProcTask_LT."Table ID");
-                            ModelProcLine_LT.Validate(ModelProcLine_LT."Field ID", ModelProcTask_LT."Field ID");
-                            ModelProcLine_LT.Duration := ModelProcTemplLine_LT.Duration;
-                            ModelProcLine_LT.Dependency := ModelProcTemplLine_LT.Dependency;
-                            ModelProcLine_LT."Model Procedur Template Code" := ModelProcTempl_LT.Code;
-                            if "Assigned Order No." <> '' then begin
-                                ModelProcLine_LT."Document Type" := ModelProcLine_LT."Document Type"::Order;
-                                ModelProcLine_LT."Document No." := "Assigned Order No.";
-                            end;
-                            ModelProcLine_LT."Calculation Condition" := ModelProcTemplLine_LT."Calculation Condition";
-                            ModelProcLine_LT."Affects Ending Date" := ModelProcTemplLine_LT."Affects Ending Date";
-                            ModelProcLine_LT."Active Version" := "Active Version";
-                            ModelProcLine_LT."Linked To var. Order Status" := ModelProcTemplLine_LT."Linked To var. Order Status";
-                            ModelProcLine_LT."Variable Shipping Time" := ModelProcTask_LT."Variable Shipping Time";
-                            ModelProcLine_LT."Inbound Update Only" := ModelProcTask_LT."Inbound Update Only";
-                            ModelProcLine_LT.Insert();
-
-                            CheckTaskToCancel(ModelProcLine_LT);
-                        until ModelProcTemplLine_LT.Next() = 0;
+                            this.InsertModelProcedureLineFromTemplate(Rec, BETFNModelProcTmpltLn, NextLineNo);
+                            NextLineNo += 10000;
+                        until BETFNModelProcTmpltLn.Next() = 0;
+                    end;
                 end;
             end;
         }
@@ -278,13 +213,13 @@ table 5138688 "BET FN Process Chain Header"
 
     trigger OnInsert()
     begin
-        FashionSetup_GT.Get();
+        FashionSetup.Get();
         if "No." = '' then begin
-            FashionSetup_GT.TestField("Process Chain Nos.");
-            if NoSeries.AreRelated(FashionSetup_GT."Process Chain Nos.", xRec."No. Series") then
+            FashionSetup.TestField("Process Chain Nos.");
+            if NoSeries.AreRelated(FashionSetup."Process Chain Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
-                "No. Series" := FashionSetup_GT."Process Chain Nos.";
+                "No. Series" := FashionSetup."Process Chain Nos.";
             "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
@@ -297,14 +232,14 @@ table 5138688 "BET FN Process Chain Header"
     end;
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(): Boolean
     begin
-        FashionSetup_GT.Get();
-        FashionSetup_GT.TestField("Process Chain Nos.");
-        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Process Chain Nos.", xRec."No. Series", "No. Series")
+        FashionSetup.Get();
+        FashionSetup.TestField("Process Chain Nos.");
+        if NoSeries.LookupRelatedNoSeries(FashionSetup."Process Chain Nos.", xRec."No. Series", "No. Series")
         then begin
             Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
@@ -367,57 +302,120 @@ table 5138688 "BET FN Process Chain Header"
         Modify();
     end;
 
-    procedure CheckTaskToCancel(ModelProcLine_PT: Record "BET FN Model Procedure Line")
+    procedure CheckTaskToCancel(BETFNModelProcedureLine: Record "BET FN Model Procedure Line")
     var
-        PurchHeader_LT: Record "Purchase Header";
-        Vendor_LT: Record Vendor;
-        RecRef_LRR: RecordRef;
+        PurchaseHeader: Record "Purchase Header";
+        Vendor: Record Vendor;
+        RecRef: RecordRef;
     begin
         // Bei Aufgaben, die i.d.R. von außen erledigt werden
-        if not ModelProcLine_PT."Inbound Update Only" then
+        if not BETFNModelProcedureLine."Inbound Update Only" then
             exit;
 
-        if (ModelProcLine_PT."Table ID" <> 0) and
-           (ModelProcLine_PT."Field ID" <> 0)
+        if (BETFNModelProcedureLine."Table ID" <> 0) and
+           (BETFNModelProcedureLine."Field ID" <> 0)
         then begin
-            case ModelProcLine_PT."Table ID" of
+            case BETFNModelProcedureLine."Table ID" of
                 Database::"Purchase Header":
                     begin
-                        if ModelProcLine_PT."Field ID" in [PurchHeader_LT.FieldNo("Order Date"),
-                                                          PurchHeader_LT.FieldNo("Expected Receipt Date"),
-                                                          PurchHeader_LT.FieldNo("BET FN Shipping Date ETD"),
-                                                          PurchHeader_LT.FieldNo("BET FN Shipment Date Ex Work")]
+                        if BETFNModelProcedureLine."Field ID" in [PurchaseHeader.FieldNo("Order Date"),
+                                                          PurchaseHeader.FieldNo("Expected Receipt Date"),
+                                                          PurchaseHeader.FieldNo("BET FN Shipping Date ETD"),
+                                                          PurchaseHeader.FieldNo("BET FN Shipment Date Ex Work")]
                         then
                             exit;
 
-                        PurchHeader_LT.Reset();
-                        PurchHeader_LT.SetRange("Document Type", ModelProcLine_PT."Document Type");
-                        PurchHeader_LT.SetRange("No.", ModelProcLine_PT."Document No.");
-                        if not PurchHeader_LT.FindFirst() then
+                        PurchaseHeader.Reset();
+                        PurchaseHeader.SetRange("Document Type", BETFNModelProcedureLine."Document Type");
+                        PurchaseHeader.SetRange("No.", BETFNModelProcedureLine."Document No.");
+                        if not PurchaseHeader.FindFirst() then
                             exit;
 
-                        RecRef_LRR.GetTable(PurchHeader_LT);
+                        RecRef.GetTable(PurchaseHeader);
                     end;
                 Database::Vendor:
                     begin
-                        PurchHeader_LT.Reset();
-                        PurchHeader_LT.SetRange("Document Type", ModelProcLine_PT."Document Type");
-                        PurchHeader_LT.SetRange("No.", ModelProcLine_PT."Document No.");
-                        if not PurchHeader_LT.FindFirst() then
+                        PurchaseHeader.Reset();
+                        PurchaseHeader.SetRange("Document Type", BETFNModelProcedureLine."Document Type");
+                        PurchaseHeader.SetRange("No.", BETFNModelProcedureLine."Document No.");
+                        if not PurchaseHeader.FindFirst() then
                             exit;
 
-                        Vendor_LT.Get(PurchHeader_LT."Buy-from Vendor No.");
-                        RecRef_LRR.GetTable(Vendor_LT);
+                        Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
+                        RecRef.GetTable(Vendor);
                     end;
             end;
 
-            if (Format(RecRef_LRR.Field(ModelProcLine_PT."Field ID")) <> '') and
-               (Format(RecRef_LRR.Field(ModelProcLine_PT."Field ID")) <> 'false')
+            if (Format(RecRef.Field(BETFNModelProcedureLine."Field ID")) <> '') and
+               (Format(RecRef.Field(BETFNModelProcedureLine."Field ID")) <> 'false')
             then begin
-                ModelProcLine_PT.Status := ModelProcLine_PT.Status::Canceled;
-                ModelProcLine_PT.Modify();
+                BETFNModelProcedureLine.Status := BETFNModelProcedureLine.Status::Canceled;
+                BETFNModelProcedureLine.Modify();
             end;
         end;
+    end;
+
+    local procedure InsertModelProcedureLineFromTemplate(ProcessChainHeader: Record "BET FN Process Chain Header"; BETModelProcTmpltLn: Record "BET FN Model Proc Tmplt Ln"; NextLineNo: Integer)
+    var
+        BETModelProcedureTask: Record "BET FN Model Procedure Tasks";
+        BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
+        IsHandled: Boolean;
+    begin
+        this.OnBeforeCreateModelProcedureLineFromTemplate(ProcessChainHeader, BETFNModelProcedureLine, BETModelProcTmpltLn, IsHandled);
+        if not IsHandled then begin
+            BETModelProcedureTask.Get(BETModelProcTmpltLn."Task Code");
+
+            BETFNModelProcedureLine.Init();
+            BETFNModelProcedureLine."Process Chain No." := ProcessChainHeader."No.";
+            BETFNModelProcedureLine."Item No." := ProcessChainHeader."Item No.";
+            BETFNModelProcedureLine."Line No." := NextLineNo;
+
+            BETFNModelProcedureLine."Model Procedur Template Code" := BETModelProcTmpltLn.Code;
+            BETFNModelProcedureLine.Validate("Task Code", BETModelProcTmpltLn."Task Code");
+            BETFNModelProcedureLine.Responsibility := BETModelProcTmpltLn.Responsibility;
+
+            BETFNModelProcedureLine.Validate(BETFNModelProcedureLine."Table ID", BETModelProcedureTask."Table ID");
+            BETFNModelProcedureLine.Validate(BETFNModelProcedureLine."Field ID", BETModelProcedureTask."Field ID");
+
+            BETFNModelProcedureLine.Duration := BETModelProcTmpltLn.Duration;
+            BETFNModelProcedureLine.Dependency := BETModelProcTmpltLn.Dependency;
+            BETFNModelProcedureLine.Validate("Sample Type", BETModelProcTmpltLn."Sample Type");
+            if ProcessChainHeader."Assigned Order No." <> '' then begin
+                BETFNModelProcedureLine."Document Type" := BETFNModelProcedureLine."Document Type"::Order;
+                BETFNModelProcedureLine."Document No." := ProcessChainHeader."Assigned Order No.";
+            end;
+            BETFNModelProcedureLine."Calculation Condition" := BETModelProcTmpltLn."Calculation Condition";
+            BETFNModelProcedureLine."Affects Ending Date" := BETModelProcTmpltLn."Affects Ending Date";
+            BETFNModelProcedureLine."Active Version" := ProcessChainHeader."Active Version";
+
+            BETFNModelProcedureLine."Linked To var. Order Status" := BETModelProcTmpltLn."Linked To var. Order Status";
+            BETFNModelProcedureLine."Variable Shipping Time" := BETModelProcedureTask."Variable Shipping Time";
+            BETFNModelProcedureLine."Inbound Update Only" := BETModelProcedureTask."Inbound Update Only";
+            this.OnBeforeInsertModelProcedureLineFromTemplate(ProcessChainHeader, BETFNModelProcedureLine, BETModelProcTmpltLn);
+            BETFNModelProcedureLine.Insert();
+        end;
+        this.CheckTaskToCancel(BETFNModelProcedureLine);
+    end;
+
+    local procedure GetNextLineNo(ProcessChainNo: Code[20]; ItemNo: Code[20]; var NextLineNo: Integer)
+    var
+        BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
+    begin
+        BETFNModelProcedureLine.Reset();
+        BETFNModelProcedureLine.SetRange("Process Chain No.", ProcessChainNo);
+        BETFNModelProcedureLine.SetRange("Item No.", ItemNo);
+        if BETFNModelProcedureLine.FindLast() then
+            NextLineNo := BETFNModelProcedureLine."Line No." + 10000;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateModelProcedureLineFromTemplate(ProcessChainHeader: Record "BET FN Process Chain Header"; var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; BETFNModelProcTmpltLn: Record "BET FN Model Proc Tmplt Ln"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertModelProcedureLineFromTemplate(ProcessChainHeader: Record "BET FN Process Chain Header"; var BETFNModelProcedureLine: Record "BET FN Model Procedure Line"; BETFNModelProcTmpltLn: Record "BET FN Model Proc Tmplt Ln")
+    begin
     end;
 }
 
