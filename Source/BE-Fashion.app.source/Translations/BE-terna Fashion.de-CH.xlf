@@ -27477,6 +27477,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field End Time - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 2813915851 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the End Timestamp.</source>
+          <target state="translated">Gibt den Endzeitstempel des Vorganges an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field End Timestamp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 2813915851 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>End Timestamp</source>
+          <target state="translated">Zeitstempel Ende </target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field End Timestamp - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1338458378 - Field 1476062623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Error Text.</source>
           <target state="translated">Gibt 'Fehlertext' an.</target>
@@ -27488,6 +27500,18 @@
           <target state="translated">Fehlertext</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Error Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 2810311271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Error Text.</source>
+          <target state="translated">Gibt den Fehlertext an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field ErrorText - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 2810311271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Text</source>
+          <target state="translated">Fehlertext</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field ErrorText - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1338458378 - Field 3545664188 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Event Date.</source>
@@ -27524,6 +27548,18 @@
           <target state="translated">Vorgangszeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Event Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 2210647190 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Event Timestamp.</source>
+          <target state="translated">Gibt den Zeitstempel des Vorganges an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Event Timestamp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 2210647190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Timestamp</source>
+          <target state="translated">Zeitstempel Vorgang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Event Timestamp - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1338458378 - Field 1270596704 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Event Type.</source>
@@ -27602,6 +27638,18 @@
           <target state="translated">Startzeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Start Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 3257418810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Start Timestamp.</source>
+          <target state="translated">Gibt den Startzeitstempel des Vorganges an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Start Timestamp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1338458378 - Field 3257418810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Timestamp</source>
+          <target state="translated">Zeitstempel Start</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Event Journal - Field Start Timestamp - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4265136149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Export Entry</source>
@@ -34989,12 +35037,6 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Colour Code - Method OnValidate - NamedType ColourNotFoundErr</note>
         </trans-unit>
-        <trans-unit id="Table 65077076 - Field 3397177271 - Method 2126772001 - NamedType 3054915756" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 must not be set if you want to remove the colour code.</source>
-          <target state="translated">%1 darf nicht gesetzt sein, wenn Sie den Farbcode entfernen möchten.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Colour Code - Method OnValidate - NamedType FieldMustNotBeSetErr</note>
-        </trans-unit>
         <trans-unit id="Table 65077076 - Field 3277431561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if this picture is used as default picture, e.g. on item card.</source>
           <target state="translated">Gibt an ob das Bild als Vorgabebild genutzt wird, z.B. auf der Artikelkarte.</target>
@@ -35120,18 +35162,6 @@
           <target state="translated">Auf zug. Farbe anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 1520355625 - Method 2126772001 - NamedType 1477104375" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please choose a Colour Code first.</source>
-          <target state="translated">Bitte zuerst einen Farbcode wählen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Method OnValidate - NamedType ChooseColourCodeErr</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 1520355625 - Method 2126772001 - NamedType 2601156637" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The option '%1' is only allowed for pictures</source>
-          <target state="translated">Die Option '%1' ist nur für Bilder zulässig.</target>
-          <note from="Developer" annotates="general" priority="2">%1: Show in Colours Assigned</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Method OnValidate - NamedType OptionNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 970445055 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source systemid of the source table record.</source>
@@ -158853,6 +158883,36 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI File Browser Mgt - Method InitFileImportFromBrowser - NamedType UnknownMessageNameTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - NamedType 2658768683" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not find GLN for internal participant no. %1, type %2 %3.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType CouldNotFindGlnErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - NamedType 1096309239" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not find internal Participant No for GLN %1 and Type %2.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType CouldNotFindInternalParticipantNoErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - NamedType 3631459854" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not find unique GLN for internal participant no. %1, type %2 %3.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType CouldNotFindUniqueGlnErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - NamedType 115090014" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For GLN %1 there is no internal Participant No. for %2.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType NoInternalParticipantForGlnErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - NamedType 4246805885" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For GLN %1 there is no internal Participant No. for %2.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType NoInternalParticipantNoForGlnErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2911429831 - Method 992473582 - NamedType 3972088606" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer %1 is blocked for order taking.</source>
           <target state="translated">Debitor %1 ist für die Auftragserfassung gesperrt.</target>
@@ -158894,42 +158954,6 @@
           <target state="translated">Die Kreditorennr. %1 existiert nicht im System.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method CheckVendorBlockedChecked - NamedType VendorNoDoesNotExistErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2911429831 - Method 1662235141 - NamedType 2658768683" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Could not find GLN for internal participant no. %1, type %2 %3.</source>
-          <target state="translated">Für die int. Teilnehmernr. %1 vom Typ %2 %3 konnte keine GLN ermittelt werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetGLN - NamedType CouldNotFindGlnErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2911429831 - Method 1662235141 - NamedType 3631459854" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Could not find unique GLN for internal participant no. %1, type %2 %3.</source>
-          <target state="translated">Für die int. Teilnehmernr. %1 vom Typ %2 %3 konnte die GLN nicht eindeutig ermittelt werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetGLN - NamedType CouldNotFindUniqueGlnErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2911429831 - Method 2116983944 - NamedType 1096309239" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Could not find internal Participant No for GLN %1 and Type %2.</source>
-          <target state="translated">Die interne Teilnehmernr. konnte für die GLN %1 und den Typ %2 nicht eindeutig ermittelt werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo3 - NamedType CouldNotFindInternalParticipantNoErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2911429831 - Method 2116983944 - NamedType 4246805885" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For GLN %1 there is no internal Participant No. for %2.</source>
-          <target state="translated">Für GLN %1 ist keine interne Teilnehmernr. für %2 vorhanden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo3 - NamedType NoInternalParticipantNoForGlnErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2911429831 - Method 1010499733 - NamedType 1096309239" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Could not find internal Participant No for GLN %1 and Type %2.</source>
-          <target state="translated">Die interne Teilnehmernr. konnte für die GLN %1 und den Typ %2 nicht eindeutig ermittelt werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo4 - NamedType CouldNotFindInternalParticipantNoErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2911429831 - Method 1010499733 - NamedType 115090014" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For GLN %1 there is no internal Participant No. for %2.</source>
-          <target state="translated">Für GLN %1 ist keine interne Teilnehmernr. für %2 vorhanden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo4 - NamedType NoInternalParticipantForGlnErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - Method 3209911193 - NamedType 496123853" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to archive the document?</source>
@@ -161031,11 +161055,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CreateSalesOrderFromINORDERS - NamedType CreatingDocumentTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2031166913 - Method 3405115183 - NamedType 491057770" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2031166913 - Method 1418970255 - NamedType 491057770" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 cannot be empty, if %2 is empty.</source>
-          <target state="translated">%1 muss gefüllt sein, wenn %2 leer ist.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method GetPArticipantConsigneeGLN - NamedType CannotBeEmptyErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method GetParticipantConsigneeGLN - NamedType CannotBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2031166913 - Method 2494123025 - NamedType 932931509" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not be opened.</source>
@@ -225416,12 +225440,6 @@
           <target state="translated">Paket Scan Aktivitäten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Activities - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1856302999 - Control 1406506439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source/>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Activities - Control PackageScan - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1856302999 - Control 350661742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Packages</source>
@@ -308379,12 +308397,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Barcode Type - EnumValue EAN - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 4118029489 - EnumValue 3371220206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Barcode Type - EnumValue None - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 1930611220 - EnumValue 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
           <target state="translated">Bestand</target>
@@ -309399,12 +309411,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Package P. M. Line Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 2571325934 - EnumValue 1365275863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Package P. M. Line Type - EnumValue Empty - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 2571325934 - EnumValue 3187171391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Quantity</source>
           <target state="translated">Bestellmenge</target>
@@ -309657,12 +309663,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Price Class Rngs Sign - EnumValue middle - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 1222387907 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Price List Source Type - EnumValue   - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 1222387907 - EnumValue 501661907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculation</source>
           <target state="translated">Kalkulation</target>
@@ -309722,12 +309722,6 @@
           <target state="translated">Offen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Price Mgt Status - EnumValue Open - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 2859428929 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Print Matrix Cntr Typ - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2859428929 - EnumValue 1149817746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Charge (Item)</source>
@@ -309801,12 +309795,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Print Mtx Cnt Doc Typ - EnumValue Shipment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 3028630990 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated"> </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Procs End Cust Rets as - EnumValue   - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 3028630990 - EnumValue 396471818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Negative Purchase Order</source>
           <target state="translated">Negative Einkaufsbestellung</target>
@@ -309855,12 +309843,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rcpt Bk. Src. Doc. Type - EnumValue Advice - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 3286574853 - EnumValue 3371220206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source/>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rcpt Bk. Src. Doc. Type - EnumValue None - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 3286574853 - EnumValue 387971303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order</source>
           <target state="translated">Einkaufsbestellung</target>
@@ -309872,12 +309854,6 @@
           <target state="translated">Verkaufsreklamation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rcpt Bk. Src. Doc. Type - EnumValue Sales Return Order - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 2166752268 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated"> </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Replenishment By - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2166752268 - EnumValue 2621000907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Keep in Stock Quantities</source>
@@ -309903,12 +309879,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rest. Stat. Grouping - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 22376698 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source/>
-          <target state="translated"> </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rest. Stat. Grouping - EnumValue  - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 22376698 - EnumValue 3459116815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Colour</source>
           <target state="translated">Artikelfarbe</target>
@@ -309932,12 +309902,6 @@
           <target state="translated">Lagerort 2</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rest. Stat. Grouping - EnumValue Location 2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 626673873 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <target state="translated"> </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Retail Consignment Type - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 626673873 - EnumValue 3119456524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment (Inventory)</source>
@@ -310430,12 +310394,6 @@
           <target state="translated">Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Trans Order Source Type - EnumValue Item Request - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 1241310822 - EnumValue 3371220206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source/>
-          <target state="translated">  </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Trans Order Source Type - EnumValue None - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3906846468 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default</source>
