@@ -12,6 +12,7 @@ BE-terna Fashion providing solutions for the fashion industry using Business Cen
 - [Help](https://fashion.help.be-terna.com/)
 - [Website](https://www.be-terna.com/industries/fashion)
 - [Appsource App](https://appsource.microsoft.com/en-us/product/dynamics-365-business-central/PUBID.terna%7CAID.be-fashion%7CPAPPID.9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a?tab=Overview)
+- [BC DACH Sharepoint](https://ternaprod.sharepoint.com/:u:/r/sites/BC_DACH_Business_Line/SitePages/Home.aspx?csf=1&web=1&e=vpfiO3) 
 
 ## Devops
 - [Ticket Backlog](https://dev.azure.com/BE-terna-Development/BC%20DACH/_backlogs/backlog/BC%20Fashion/Epics)
