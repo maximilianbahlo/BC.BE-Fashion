@@ -127,9 +127,10 @@ page 5232648 "BET FN Process Chain Subpage"
                 ToolTip = 'Create Order';
                 Image = MakeOrder;
                 RunObject = page "BET FN Model Procedure Card";
-                RunPageLink = "Item No." = field("Item No."),
+                RunPageLink = "Process Chain No." = field("Process Chain No."),
+                              "Item No." = field("Item No."),
                               "Line No." = field("Line No.");
-                RunPageView = sorting("Item No.", "Line No.");
+                RunPageView = sorting("Process Chain No.", "Item No.", "Line No.");
             }
         }
     }
