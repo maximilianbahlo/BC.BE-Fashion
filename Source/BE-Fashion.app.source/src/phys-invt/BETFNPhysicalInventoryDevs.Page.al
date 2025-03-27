@@ -459,27 +459,6 @@ page 5407534 "BET FN Physical Inventory Devs"
         SetDifferenceFilter();
     end;
 
-#pragma warning disable AA0228
-    local procedure SetSourceTypeAndDoc(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
-#pragma warning restore AA0228
-    begin
-        PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
-        PstdPhysInvtOrderHdr_GT := PstdPhysInvtOrderHdr_PT;
-        SourceType_G := SourceType_P;
-        if SourceType_P = SourceType_P::"Phys. Invt. Order" then begin
-            LocationFilter_G := PhysInventoryOrderHeader_PT."Location Code";
-            DocumentFilter_G := PhysInventoryOrderHeader_PT."No.";
-            SourceType_G := SourceType_P;
-        end else
-            if SourceType_P = SourceType_P::"Post. Phys. Invt. Order" then begin
-                LocationFilter_G := PstdPhysInvtOrderHdr_PT."Location Code";
-                DocumentFilter_G := PstdPhysInvtOrderHdr_PT."No.";
-                SourceType_G := SourceType_P;
-            end;
-
-        CallCalcFunctionFast();
-    end;
-
     procedure SetSourceTypeAndDocFast(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
     begin
         PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;

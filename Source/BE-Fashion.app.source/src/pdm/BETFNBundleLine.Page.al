@@ -479,52 +479,6 @@ page 5079218 "BET FN Bundle Line"
         end;
     end;
 
-#pragma warning disable AA0228
-    local procedure SetFieldsEditable()
-#pragma warning restore AA0228
-    begin
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 1")) then
-            "Field 1Editable" := true
-        else
-            "Field 1Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 2")) then
-            "Field 2Editable" := true
-        else
-            "Field 2Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 3")) then
-            "Field 3Editable" := true
-        else
-            "Field 3Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 4")) then
-            "Field 4Editable" := true
-        else
-            "Field 4Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 5")) then
-            "Field 5Editable" := true
-        else
-            "Field 5Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 6")) then
-            "Field 6Editable" := true
-        else
-            "Field 6Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 7")) then
-            "Field 7Editable" := true
-        else
-            "Field 7Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 8")) then
-            "Field 8Editable" := true
-        else
-            "Field 8Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 9")) then
-            "Field 9Editable" := true
-        else
-            "Field 9Editable" := false;
-        if CheckVariantExists(Rec, Rec.FieldNo("Field 10")) then
-            "Field 10Editable" := true
-        else
-            "Field 10Editable" := false;
-    end;
-
     local procedure ColourOnAfterValidate()
     begin
         CurrPage.Update();
