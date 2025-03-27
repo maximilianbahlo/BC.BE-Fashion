@@ -22,7 +22,6 @@ codeunit 92044 "BET FN Library Scan Check"
             ScanCheckSourceTable."Scan Check Sum Item Variant" := true;
             ScanCheckSourceTable.Insert(true);
         end;
-
     end;
     #endregion Init procedures
     procedure CreateScanDocument(SourceDocumentHeader: Variant; var ScanCheckHeader: Record "BET FN Scan Check Header")
@@ -160,7 +159,7 @@ codeunit 92044 "BET FN Library Scan Check"
     #endregion
 
     #region heler procedures
-    local procedure ScanLine(var ScanCheckHeader: Record "BET FN Scan Check Header"; Cancel: Boolean; BarcodeValue: Text; var LineNo: Integer)
+    internal procedure ScanLine(var ScanCheckHeader: Record "BET FN Scan Check Header"; Cancel: Boolean; BarcodeValue: Text; var LineNo: Integer)
     var
         ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         Barcode: Code[20];

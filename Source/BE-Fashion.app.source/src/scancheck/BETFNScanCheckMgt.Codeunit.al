@@ -1576,6 +1576,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             TransferLine.Validate("Qty. to Ship", Assignable);
                             QtyToAssign := QtyToAssign - Assignable;
                         end;
+
+                        if QtyToAssign > 0 then
+                            TransferLine.Validate(Quantity, TransferLine.Quantity + QtyToAssign);
+
                         TransferLine.Modify();
                     end;
                 BETFNScanCheckHeader."Scan Check Process Type"::Receive:
@@ -1590,10 +1594,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             TransferLine.Validate("Qty. to Receive", Assignable);
                             QtyToAssign := QtyToAssign - Assignable;
                         end;
+
+                        if QtyToAssign > 0 then
+                            TransferLine.Validate(Quantity, TransferLine.Quantity + QtyToAssign);
+
                         TransferLine.Modify();
                     end;
             end;
-
             ScanCheckLine2.Get(BETFNScanCheckLine."Document No.", BETFNScanCheckLine."Line No.");
             ScanCheckLine2."Line processed" := true;
             ScanCheckLine2.Modify();

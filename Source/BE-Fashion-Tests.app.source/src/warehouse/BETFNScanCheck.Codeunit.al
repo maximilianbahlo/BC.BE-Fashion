@@ -147,7 +147,88 @@ codeunit 92036 "BET FN Scan Check"
 
     end;
 
-    local procedure Initialize(WithSerialNo: Boolean; WithLotNo: Boolean)
+    [Test]
+    [HandlerFunctions('StrMenuTransferOrderPostTypeHandler,ScanCheckBrickPageHandler')]
+    procedure ScanAndPostForTransferOrderShipmentOverShipment()
+    var
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        InTransitLocation: Record Location;
+        FromLocation: Record Location;
+        ToLocation: Record Location;
+        ScanCheckHeader: Record "BET FN Scan Check Header";
+        BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+        ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        ScanCheckDocPosted: Boolean;
+        TotalQtyOnScanCheck, TotalQtyOnTransferOrder : Decimal;
+    begin
+        // [FEATURE] [Scan Check Mgt.]
+        // [SCENARIO] create scan check document from transfer order, post it and assert over shipment
+        Initialize(false, false);
+
+        // [GIVEN] Setup for over shipment
+        ScanCheckSourceTable.Get(Database::"Transfer Header");
+        ScanCheckSourceTable."Allow Overship" := true;
+        ScanCheckSourceTable.Modify();
+
+        // [GIVEN] transfer order + scan document + qty. on stock
+        LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
+        LibraryScanCheck.CreateStockQtysForTransferLines(TransferHeader, FromLocation);
+
+        StrMenuTransferOrderPostTypeHandlerChoice := 1; // shipment
+        LibraryScanCheck.CreateScanDocument(TransferHeader, ScanCheckHeader);
+
+        // [WHEN] Scan Lines
+        LibraryScanCheck.CreateScanLinesForAllQty(ScanCheckHeader);
+        OvershipForAllScanCheckLines(ScanCheckHeader, 2);
+
+        // [THEN] Scan Check Document can be posted with approval and quantity is equal between transfer order and scan check
+        ScanCheckDocPosted := ScanCheckMgt.FinishScanPostDocDeleteScan(ScanCheckHeader, false);
+        Assert.AreEqual(ScanCheckDocPosted, false, 'Expected Approvment'); // has to be approved
+
+        BETFNScanCheckLine.Reset();
+        BETFNScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
+        BETFNScanCheckLine.CalcSums("Qty. Recorded");
+        TotalQtyOnScanCheck := BETFNScanCheckLine."Qty. Recorded";
+
+        ScanCheckMgt.ApproveScanCheck(ScanCheckHeader, false);
+        ScanCheckDocPosted := ScanCheckMgt.FinishScanPostDocDeleteScan(ScanCheckHeader, false);
+        Assert.AreEqual(ScanCheckDocPosted, true, 'Expected Posted'); // was posted
+
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.SetRange("Derived From Line No.", 0);
+        TransferLine.CalcSums("Quantity");
+        TotalQtyOnTransferOrder := TransferLine.Quantity;
+
+        Assert.AreEqual(TotalQtyOnScanCheck, TotalQtyOnTransferOrder, 'Expected equal Qty');
+    end;
+
+    local procedure OvershipForAllScanCheckLines(var ScanCheckHeader: Record "BET FN Scan Check Header"; OverShipQty: Integer)
+    var
+        ScanCheckLine: Record "BET FN Scan Check Line";
+        BETFNLibraryScanCheck: Codeunit "BET FN Library Scan Check";
+        LineNo, Index : Integer;
+    begin
+        ScanCheckLine.Reset();
+        ScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
+        ScanCheckLine.SetRange("Scan Line Type", ScanCheckLine."Scan Line Type"::SKU);
+        if ScanCheckLine.FindSet(true) then
+            repeat
+#pragma warning disable AL0603
+                BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(Enum::"Item Ledger Entry Type"::"Positive Adjmt.", ScanCheckLine."Item No.", OverShipQty, 0.0, ScanCheckHeader."Document Location Code", ScanCheckLine."Variant Code");
+#pragma warning restore AL0603
+
+                for Index := 1 to OverShipQty do
+                    BETFNLibraryScanCheck.ScanLine(ScanCheckHeader, false, ScanCheckLine."EAN-Code", LineNo);
+            until ScanCheckLine.Next() = 0;
+    end;
+
+    local procedure Initialize(WithSerialNo: Boolean;
+WithLotNo: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         LibraryERM: Codeunit "Library - ERM";
