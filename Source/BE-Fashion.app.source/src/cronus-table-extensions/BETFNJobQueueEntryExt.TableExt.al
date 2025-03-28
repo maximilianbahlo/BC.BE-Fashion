@@ -46,7 +46,7 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'No. of Seconds between Runs';
-            ToolTip = 'Specifies the Number of Seconds between Runs.';
+            ToolTip = 'Specifies the Number of Seconds between Runs. If this is in use the number of minutes will be ignored.';
             trigger OnValidate()
             begin
                 SetRecurringField_BETFN();

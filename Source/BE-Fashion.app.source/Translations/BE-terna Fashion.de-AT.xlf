@@ -36521,13 +36521,13 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 171133755 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Letter of Credits field.</source>
-          <target state="translated">Gibt das Akkreditiv an.</target>
+          <target state="translated">Gibt die Währungsplanung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Letter of Credits - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 171133755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Letter of Credits</source>
-          <target state="translated">Akkreditive</target>
+          <target state="translated">Währungsplanung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Letter of Credits - Property Caption</note>
         </trans-unit>
@@ -157835,7 +157835,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3419842331 - Method 3933896623 - NamedType 635568367" size-unit="char" translate="yes" xml:space="preserve">
           <source>Accept order in letter of credit?</source>
-          <target state="translated">Bestellung in Akkreditiv übernehmen? </target>
+          <target state="translated">Wollen Sie die Bestellungen mit dem Kurs fixieren?</target>
           <note from="Developer" annotates="general" priority="2">DEU = Bestellung in Akkreditiv übernehmen?</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Currency Plan Mgt - Method ReleaseCurrencyPlan - NamedType AcceptOrderInLetterOfCreditQst</note>
         </trans-unit>
@@ -158885,31 +158885,31 @@
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - NamedType 2658768683" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not find GLN for internal participant no. %1, type %2 %3.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die int. Teilnehmernr. %1 vom Typ %2 %3 konnte keine GLN ermittelt werden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType CouldNotFindGlnErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - NamedType 1096309239" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not find internal Participant No for GLN %1 and Type %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die interne Teilnehmernr. konnte für die GLN %1 und den Typ %2 nicht eindeutig ermittelt werden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType CouldNotFindInternalParticipantNoErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - NamedType 3631459854" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not find unique GLN for internal participant no. %1, type %2 %3.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die int. Teilnehmernr. %1 vom Typ %2 %3 konnte die GLN nicht eindeutig ermittelt werden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType CouldNotFindUniqueGlnErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - NamedType 115090014" size-unit="char" translate="yes" xml:space="preserve">
           <source>For GLN %1 there is no internal Participant No. for %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für GLN %1 ist keine interne Teilnehmernr. für %2 vorhanden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType NoInternalParticipantForGlnErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - NamedType 4246805885" size-unit="char" translate="yes" xml:space="preserve">
           <source>For GLN %1 there is no internal Participant No. for %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für GLN %1 ist keine interne Teilnehmernr. für %2 vorhanden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - NamedType NoInternalParticipantNoForGlnErr</note>
         </trans-unit>
@@ -161057,7 +161057,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2031166913 - Method 1418970255 - NamedType 491057770" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 cannot be empty, if %2 is empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">%1 muss gefüllt sein, wenn %2 leer ist.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method GetParticipantConsigneeGLN - NamedType CannotBeEmptyErr</note>
         </trans-unit>
@@ -180885,6 +180885,138 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan Bal by Period - Control PurchaseAmount_G2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 509126664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Balance by Periods</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 3692350270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Banc Account Name field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccountName_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 3692350270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Banc Account Name</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccountName_G2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2219084351 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Banc Account field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccount_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2219084351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Banc Account</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccount_G2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2209155652 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Currency Code field.</source>
+          <target state="translated">Spezifiziert das Feld Währung.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyCode_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2209155652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Code</source>
+          <target state="translated">Währungscode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyCode_G2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2375988945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Periodenstart field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2375988945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Periodenstart</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart_G2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2418031241 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Day</source>
+          <target state="translated">Tag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodType2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 2418031241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View by</source>
+          <target state="translated">Anzeigen als</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodType2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 1976356074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zeilen</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Control1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 1899252402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Währungseinkauf field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyPurchase_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 1899252402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Währungseinkauf</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyPurchase_G2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 254815071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Differenz field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Difference_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 254815071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Differenz</source>
+          <target state="translated">Differenz</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Difference_G2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 74453990 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Day.</source>
+          <target state="translated">Gibt 'Tag' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 74453990 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period Name</source>
+          <target state="translated">Periodenname</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 3126861311 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Date.</source>
+          <target state="translated">Gibt 'Datum' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 3126861311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period Start</source>
+          <target state="translated">Periodenanfang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 1141144959 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Betrag Bestellung field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PurchaseAmount_G2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 509126664 - Control 1141144959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Betrag Bestellung</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PurchaseAmount_G2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2221921623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
           <target state="translated">Zeilen</target>
@@ -181175,13 +181307,13 @@
         </trans-unit>
         <trans-unit id="Page 699422748 - Action 2081324731 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Executes the Get Purchases Oders action.</source>
-          <target state="translated">Einkaufsbestellungen</target>
+          <target state="translated">Es werden alle Einkaufsbestellung übernommen, die noch nicht übernommen wurden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Action GetPurchasesOders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 699422748 - Action 2081324731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Purchases Oders</source>
-          <target state="translated">Einkaufsbestellungen</target>
+          <target state="translated">Einkaufsbestellungen holen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Action GetPurchasesOders - Property Caption</note>
         </trans-unit>
@@ -273191,7 +273323,7 @@
         </trans-unit>
         <trans-unit id="Query 3975395713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order Statistic</source>
-          <target state="needs-adaptation">Umlagerungsstatistik</target>
+          <target state="translated">Einkaufsbestellungsstatistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Purchase Order Stats - Property Caption</note>
         </trans-unit>
@@ -285694,8 +285826,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Job Queue Entry Ext - Field BET FN Next Start Calculation - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4130364092 - Field 2605416516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2990248934">
-          <source>Specifies the Number of Seconds between Runs.</source>
-          <target state="translated">Gibt die Anzahl der Sekunden zwischen den Auflagen an.</target>
+          <source>Specifies the Number of Seconds between Runs. If this is in use the number of minutes will be ignored.</source>
+          <target state="translated">Gibt die Anzahl der Sekunden zwischen den Durchläufen an. Wenn dies verwendet wird, wird die Anzahl der Minuten ignoriert.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Job Queue Entry Ext - Field BET FN No of Sec betw Runs - Property ToolTip</note>
         </trans-unit>
@@ -294011,7 +294144,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1392017436 - Method 2126772001 - NamedType 3784278180" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3395294617">
           <source>No. 2 is not unique.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Nr.2 ist nicht eindeutig.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN No 2 - Method OnValidate - NamedType NoIsNotUniqueErr</note>
         </trans-unit>
@@ -308843,13 +308976,13 @@
         </trans-unit>
         <trans-unit id="Enum 2563942975 - EnumValue 3543129988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Blocked</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gesperrt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - EnumValue Blocked - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2563942975 - EnumValue 1508634494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Manual</source>
-          <target state="needs-translation"/>
+          <target state="translated">Manuell</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - EnumValue Manual - Property Caption</note>
         </trans-unit>
