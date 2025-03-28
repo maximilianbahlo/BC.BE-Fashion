@@ -19,18 +19,17 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             field("BET FN Return Refused"; Rec."BET FN Return Refused")
             {
                 ApplicationArea = All;
-                Visible = false;
             }
             field("BET FN Retrieval Arranged"; Rec."BET FN Retrieval Arranged")
             {
                 ApplicationArea = All;
-                Visible = false;
             }
             field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the prices include VAT.';
             }
+
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
