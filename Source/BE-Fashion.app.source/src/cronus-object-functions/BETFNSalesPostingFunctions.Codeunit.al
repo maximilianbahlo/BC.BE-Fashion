@@ -373,7 +373,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     var
         ReturnRecLine: Record "Return Receipt Line";
         SalesHeader: Record "Sales Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesGetReceipts: Codeunit "Sales-Get Return Receipts";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Notification: Notification;
         SalesCreditMemoCreatedTxt: Label 'Sales Credit Memo %1 created.', Comment = '%1';
         IsHandled: Boolean;
@@ -381,6 +383,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         OnBeforeCreateSalesCrMemo_FN(ReturnRecHeader, IsHandled);
         if IsHandled then
             exit;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."No Cr.Memo Creat. for Ret.Rec." then
+            exit;
+
         // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
         if ReturnRecHeader."BET FN Intercompany Source No" <> '' then
             exit;

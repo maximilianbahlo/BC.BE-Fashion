@@ -95,6 +95,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Non Gross Sales Price necess."; Rec."Non Gross Sales Price necess.")
                 {
                 }
+                field("No Cr. Memo Creation for Ret. Receipts"; Rec."No Cr.Memo Creat. for Ret.Rec.")
+                {
+                }
             }
             group(View)
             {

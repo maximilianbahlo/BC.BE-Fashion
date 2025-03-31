@@ -1337,6 +1337,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Create Item from Vendor Item No.';
             ToolTip = 'If set, you can create a new item from the purchase line after specifying the Vendor Item No. ';
         }
+        field(152; "No Cr.Memo Creat. for Ret.Rec."; Boolean)
+        {
+            Caption = 'No Credit Memo Creation for Return Receipt';
+            ToolTip = 'Specifies if a Credit Memo will be created for Return Receipts.';
+        }
     }
 
     keys
