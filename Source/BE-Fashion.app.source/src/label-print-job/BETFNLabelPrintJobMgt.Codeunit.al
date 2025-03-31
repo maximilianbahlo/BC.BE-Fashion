@@ -835,8 +835,12 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     if not IsHandled_L then
                         Message(InterfaceMsg);
                 end;
-            else
-                Error(ProcessUnknownErr)
+            else begin
+                IsHandled_L := false;
+                OnPrintUnknownProcess(LabelPrintJobHeader_PT, LabelType_LT, HideDialog_P, IsHandled_L);
+                if not IsHandled_L then
+                    Error(ProcessUnknownErr);
+            end;
         end;
 
         LabelPrintJobLine_LT.Reset();
@@ -1949,6 +1953,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnPrintTextExport(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; LabelType_PT: Record "BET FN Label Type"; HideDialog_P: Boolean; var IsHandled_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPrintUnknownProcess(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; LabelType_PT: Record "BET FN Label Type"; HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
     end;
 
