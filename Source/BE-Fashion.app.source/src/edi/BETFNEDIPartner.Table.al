@@ -421,11 +421,9 @@ table 5407700 "BET FN EDI Partner"
             MinValue = 0;
             ToolTip = 'Specifies the VAT % included in "Real. Gross Sales Price" on IN SLSRPT documents.';
         }
-        field(1205; "SLSRPT Invoice Posting Date"; Option)
+        field(1205; "SLSRPT Invoice Posting Date"; Enum "BET FN EDI SLSRPT Inv. PostDt.")
         {
             Caption = 'SLSRPT Invoice Posting Date';
-            OptionCaption = ' ,Document Date,Sales Period End (Header),Sales Period End (Line)';
-            OptionMembers = " ","Document Date","Sales Period End (Header)","Sales Period End (Line)";
             ToolTip = 'Specifies the date that will be used as "SLSRPT Invoice Posting Date" for all IN SLSRPT documents.';
         }
         field(1206; "Return Order Mandatory"; Boolean)

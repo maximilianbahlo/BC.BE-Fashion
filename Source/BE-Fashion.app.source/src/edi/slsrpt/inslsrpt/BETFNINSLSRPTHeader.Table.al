@@ -220,11 +220,9 @@ table 5079460 "BET FN IN SLSRPT Header"
             Caption = 'Create Invoice per Sell-to Customer';
             ToolTip = 'Specifies if invoices are created per Sell-to Customer.';
         }
-        field(5407705; "SLSRPT Invoice Posting Date"; Option)
+        field(5407705; "SLSRPT Invoice Posting Date"; Enum "BET FN EDI SLSRPT Inv. PostDt.")
         {
             Caption = 'SLSRPT Invoice Posting Date';
-            OptionCaption = ' ,Document Date,Sales Period End (Header),Sales Period End (Line)';
-            OptionMembers = " ","Document Date","Sales Period End (Header)","Sales Period End (Line)";
             ToolTip = 'Specifies the SLSRPT Invoice Posting Date.';
         }
         field(5407706; "Return Order Mandatory"; Boolean)
