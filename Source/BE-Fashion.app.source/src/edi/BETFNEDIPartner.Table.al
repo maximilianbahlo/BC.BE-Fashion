@@ -391,11 +391,9 @@ table 5407700 "BET FN EDI Partner"
             ObsoleteReason = '#36313 - field replaced by "Process Type Enum IN SLSRPT"';
             ObsoleteTag = '25.4';
         }
-        field(1201; "IN SLSRPT Proccesing Type"; Option)
+        field(1201; "IN SLSRPT Proccesing Type"; Enum "BET FN EDI SLSRPT Proc. Type")
         {
             Caption = 'SLSRPT Proccesing Type';
-            OptionCaption = ' ,Statistic only,Shipment,Shipment and Invoice,Item Posting only';
-            OptionMembers = " ","Statistic only",Shipment,"Shipment and Invoice","Item Posting only";
             ToolTip = 'Specifies the IN SLSRPT Proccesing Type.';
             trigger OnValidate()
             var

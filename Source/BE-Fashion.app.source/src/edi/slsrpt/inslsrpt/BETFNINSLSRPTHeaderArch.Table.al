@@ -235,11 +235,9 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
-        field(5407703; "SLSRPT Proccesing Type"; Option)
+        field(5407703; "SLSRPT Proccesing Type"; Enum "BET FN EDI SLSRPT Proc. Type")
         {
             Caption = 'SLSRPT Proccesing Type';
-            OptionCaption = ' ,Statistic only,Shipment,Shipment and Invoice,Item Posting only';
-            OptionMembers = " ","Statistic only",Shipment,"Shipment and Invoice","Item Posting only";
             ToolTip = 'Specifies the SLSRPT Proccesing Type.';
         }
         field(5407704; "Create Inv. per Sell-to Cust."; Boolean)
