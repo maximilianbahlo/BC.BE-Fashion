@@ -20,11 +20,9 @@ table 5407703 "BET FN EDI Error Codes"
             NotBlank = true;
             ToolTip = 'Specifies the Error Code.';
         }
-        field(2; "Message Type"; Option)
+        field(2; "Message Type"; Enum "BET FN EDI Error Msg. Type")
         {
             Caption = 'Message Type';
-            OptionCaption = ' ,IN PRICAT,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,IN ORDERS';
-            OptionMembers = " ","IN PRICAT","IN ORDRSP","IN DESADV","IN SLSRPT","IN INVRPT","IN ORDERS";
             ToolTip = 'Specifies the Message Type.';
         }
         field(3; "Error Description"; Text[250])
@@ -250,7 +248,7 @@ table 5407703 "BET FN EDI Error Codes"
 
         EDIErrorCodes_LT.Init();
         EDIErrorCodes_LT."Error Code" := ErrorCode_P;
-        EDIErrorCodes_LT."Message Type" := MessageType_P;
+        EDIErrorCodes_LT."Message Type" := Enum::"BET FN EDI Error Msg. Type".FromInteger(MessageType_P);
         EDIErrorCodes_LT."Error Description" := CopyStr(Description_P, 1, MaxStrLen(EDIErrorCodes_LT."Error Description"));
         EDIErrorCodes_LT.Insert();
     end;

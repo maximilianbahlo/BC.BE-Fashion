@@ -192,7 +192,7 @@ codeunit 92012 "BET FN Library - EDI"
     begin
         BETFNEDIErrorCodes.Init();
         BETFNEDIErrorCodes."Error Code" := LibraryUtility.GenerateRandomCode(BETFNEDIErrorCodes.FieldNo("Error Code"), Database::"BET FN EDI Error Codes");
-        BETFNEDIErrorCodes."Message Type" := MessageType;
+        BETFNEDIErrorCodes."Message Type" := Enum::"BET FN EDI Error Msg. Type".FromInteger(MessageType);
         BETFNEDIErrorCodes."Error Description" := Description;
         BETFNEDIErrorCodes.Insert();
     end;
