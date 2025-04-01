@@ -69,12 +69,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
                             trigger OnValidate()
                             begin
-                                this.UseItemHierarchy := this.CreateMasterDataDefaultSettings;
-                                this.UseFNItemVariant := this.CreateMasterDataDefaultSettings;
-                                this.UseBrands := this.CreateMasterDataDefaultSettings;
-                                this.UseColourSeasons := this.CreateMasterDataDefaultSettings;
-
-                                this.BETFNFashionSetupWizardCodeunit.CreateMasterDataDefaultSettings(this.CreateMasterDataDefaultSettings, Rec);
+                                ValidateMasterDataDefaultSettings(this.CreateMasterDataDefaultSettings);
                             end;
 
                         }
@@ -151,12 +146,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
                             trigger OnValidate()
                             begin
-                                this.UseOrderTypePurchase := this.CreatePurchaseDefaultSettings;
-                                this.CheckPOExpRecDate := this.CreatePurchaseDefaultSettings;
-                                this.CheckPOOrderDate := this.CreatePurchaseDefaultSettings;
-                                this.CheckPurchDocRetReason := this.CreatePurchaseDefaultSettings;
-
-                                this.BETFNFashionSetupWizardCodeunit.CreatePurchaseDefaultSettings(this.CreatePurchaseDefaultSettings, Rec);
+                                ValidatePurchaseDefaultSettings(this.CreatePurchaseDefaultSettings);
                             end;
                         }
                         field("Purchase Create Order Type"; this.CreateOrderTypePurchaseBooleanSettings)
@@ -249,13 +239,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
-                                this.UseOrderTypeSales := this.CreateSalesDefaultSettings;
-                                this.CheckSalesDocRetReason := this.CreateSalesDefaultSettings;
-                                this.CheckSalesDocUnitPrice := this.CreateSalesDefaultSettings;
-                                this.CheckWhseShipStatus := this.CreateSalesDefaultSettings;
-                                this.CheckWhseShipAgent := this.CreateSalesDefaultSettings;
-
-                                this.BETFNFashionSetupWizardCodeunit.CreateSalesDefaultSettings(this.CreateSalesDefaultSettings, Rec);
+                                ValidateSalesDefaultSettings(this.CreateSalesDefaultSettings);
                             end;
                         }
                         field("Sales Create Order Type"; this.CreateOrderTypeSaleBooleanSettings)
@@ -353,14 +337,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
-                                this.CompleteWhseDocuments := this.CreateLogisticsDefaultSettings;
-                                this.SetInitWhseQtyToShip := this.CreateLogisticsDefaultSettings;
-                                this.SetNegativInventoryAllowed := this.CreateLogisticsDefaultSettings;
-                                this.SetPostDirectTransferWithFN := this.CreateLogisticsDefaultSettings;
-                                this.SetReductionRealizedByTransfer := this.CreateLogisticsDefaultSettings;
-                                this.SetPostingPolicies := this.CreateLogisticsDefaultSettings;
-
-                                this.BETFNFashionSetupWizardCodeunit.CreateLogisticsDefaultSettings(this.CreateLogisticsDefaultSettings, Rec);
+                                ValidateLogisticDefaultSettings(this.CreateLogisticsDefaultSettings);
                             end;
                         }
                         field("Complete Whse Documents"; this.CompleteWhseDocuments)
@@ -737,9 +714,52 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
     local procedure SetDefaultValues()
     begin
-        this.CreateLogisticsDefaultSettings := false;
-        this.CreateMasterDataDefaultSettings := false;
-        this.CreatePurchaseDefaultSettings := false;
-        this.CreateSalesDefaultSettings := false;
+        this.ValidateLogisticDefaultSettings(false);
+        this.ValidateMasterDataDefaultSettings(false);
+        this.ValidatePurchaseDefaultSettings(false);
+        this.ValidateSalesDefaultSettings(false);
+    end;
+
+    local procedure ValidateLogisticDefaultSettings(CreateDefaultLogisticsSettings: Boolean);
+    begin
+        this.CompleteWhseDocuments := CreateDefaultLogisticsSettings;
+        this.SetInitWhseQtyToShip := CreateDefaultLogisticsSettings;
+        this.SetNegativInventoryAllowed := CreateDefaultLogisticsSettings;
+        this.SetPostDirectTransferWithFN := CreateDefaultLogisticsSettings;
+        this.SetReductionRealizedByTransfer := CreateDefaultLogisticsSettings;
+        this.SetPostingPolicies := CreateDefaultLogisticsSettings;
+
+        this.BETFNFashionSetupWizardCodeunit.CreateLogisticsDefaultSettings(CreateDefaultLogisticsSettings, Rec);
+    end;
+
+    local procedure ValidateMasterDataDefaultSettings(CreateDefaultMasterDataSettings: Boolean)
+    begin
+        this.UseItemHierarchy := CreateDefaultMasterDataSettings;
+        this.UseFNItemVariant := CreateDefaultMasterDataSettings;
+        this.UseBrands := CreateDefaultMasterDataSettings;
+        this.UseColourSeasons := CreateDefaultMasterDataSettings;
+
+        this.BETFNFashionSetupWizardCodeunit.CreateMasterDataDefaultSettings(CreateDefaultMasterDataSettings, Rec);
+    end;
+
+    local procedure ValidatePurchaseDefaultSettings(CreateDefaultPurchaseSettings: Boolean)
+    begin
+        this.UseOrderTypePurchase := CreateDefaultPurchaseSettings;
+        this.CheckPOExpRecDate := CreateDefaultPurchaseSettings;
+        this.CheckPOOrderDate := CreateDefaultPurchaseSettings;
+        this.CheckPurchDocRetReason := CreateDefaultPurchaseSettings;
+
+        this.BETFNFashionSetupWizardCodeunit.CreatePurchaseDefaultSettings(CreateDefaultPurchaseSettings, Rec);
+    end;
+
+    local procedure ValidateSalesDefaultSettings(CreateDefaultSalesSettings: Boolean)
+    begin
+        this.UseOrderTypeSales := CreateDefaultSalesSettings;
+        this.CheckSalesDocRetReason := CreateDefaultSalesSettings;
+        this.CheckSalesDocUnitPrice := CreateDefaultSalesSettings;
+        this.CheckWhseShipStatus := CreateDefaultSalesSettings;
+        this.CheckWhseShipAgent := CreateDefaultSalesSettings;
+
+        this.BETFNFashionSetupWizardCodeunit.CreateSalesDefaultSettings(CreateDefaultSalesSettings, Rec);
     end;
 }

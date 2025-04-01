@@ -67,6 +67,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Use Item Category" := Checkstatus;
         BETFNFashionSetup."Brands used" := Checkstatus;
         BETFNFashionSetup."Use Colour Seasons" := Checkstatus;
+
+        BETFNFashionSetup.Modify();
     end;
 
     /// <summary>
@@ -121,6 +123,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Check PO Exp. Rec. Date" := Checkstatus;
         BETFNFashionSetup."Check PO Order Date" := Checkstatus;
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := Checkstatus;
+
+        BETFNFashionSetup.Modify();
     end;
 
     /// <summary>
@@ -176,6 +180,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Check Sales Doc. Unit Price" := Checkstatus;
         BETFNFashionSetup."Check Whse. Ship. Status" := Checkstatus;
         BETFNFashionSetup."Check Whse. Ship Ship. Agent" := Checkstatus;
+
+        BETFNFashionSetup.Modify();
     end;
 
     /// <summary>
@@ -528,9 +534,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     var
         WarehouseSetup: Record "Warehouse Setup";
     begin
-        if not Checkstatus then
-            exit;
-
         BETFNFashionSetup."Complete Whse. Receipts" := Checkstatus;
         BETFNFashionSetup."Complete Whse. Shipment" := Checkstatus;
         BETFNFashionSetup."Init. Whse. Qty. to Ship" := Checkstatus;
@@ -538,6 +541,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Post direct Transfer with FN" := Checkstatus;
         BETFNFashionSetup."Complete Transfer Order" := Checkstatus;
         BETFNFashionSetup."Reduction realized by transfer" := Checkstatus;
+
+        BETFNFashionSetup.Modify();
 
         if not WarehouseSetup.Get() then begin
             WarehouseSetup.Init();
