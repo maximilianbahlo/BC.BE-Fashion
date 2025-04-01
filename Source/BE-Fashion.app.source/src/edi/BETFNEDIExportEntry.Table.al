@@ -19,11 +19,10 @@ table 5407709 "BET FN EDI Export Entry"
             Caption = 'Entry No.';
             ToolTip = 'Specifies the Entry No.';
         }
-        field(2; "EDI Export Entry Type"; Option)
+        field(2; "EDI Export Entry Type"; Enum "BET FN EDI Export Entry Type")
         {
             Caption = 'EDI Export Entry Type';
-            OptionCaption = ' ,OUT SLSRPT,OUT INVRPT';
-            OptionMembers = " ","OUT SLSRPT","OUT INVRPT";
+            ToolTip = 'Specifies the EDI Export Entry Type.';
         }
         field(3; "Posting Date"; Date)
         {
