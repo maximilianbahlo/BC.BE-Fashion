@@ -111,11 +111,9 @@ table 5407711 "BET FN EDI Export Header"
             TableRelation = Location;
             ToolTip = 'Specifies the Transfer To Location Code.';
         }
-        field(406; "OUT INVRPT Type"; Option)
+        field(406; "OUT INVRPT Type"; Enum "BET FN EDI OUT INVRPT Type")
         {
             Caption = 'OUT INVRPT Type';
-            OptionCaption = ' ,Transfer,Inventory,Adjustment';
-            OptionMembers = " ",Transfer,Inventory,Adjustment;
             ToolTip = 'Specifies the OUT INVRPT Type.';
         }
     }

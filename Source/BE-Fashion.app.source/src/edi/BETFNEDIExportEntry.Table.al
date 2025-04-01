@@ -77,11 +77,9 @@ table 5407709 "BET FN EDI Export Entry"
             DecimalPlaces = 0 : 5;
             ToolTip = 'Specifies the Quantity.';
         }
-        field(50; "OUT INVRPT Type"; Option)
+        field(50; "OUT INVRPT Type"; Enum "BET FN EDI OUT INVRPT Type")
         {
             Caption = 'OUT INVRPT Type';
-            OptionCaption = ' ,Transfer,Inventory,Adjustment';
-            OptionMembers = " ",Transfer,Inventory,Adjustment;
             ToolTip = 'Specifies the OUT INVRPT Type.';
         }
         field(51; "Transfer-from Code"; Code[10])
