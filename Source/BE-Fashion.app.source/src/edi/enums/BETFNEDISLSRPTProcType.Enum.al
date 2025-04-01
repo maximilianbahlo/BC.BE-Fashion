@@ -1,6 +1,8 @@
 enum 5079333 "BET FN EDI SLSRPT Proc. Type"
 {
+    Caption = 'BET FN EDI SLSRPT Process Type';
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

@@ -431,11 +431,9 @@ table 5407700 "BET FN EDI Partner"
             Caption = 'Return Order Mandatory for Customer Returns';
             ToolTip = 'Specifies if sales return orders are mandatory.';
         }
-        field(1207; "SLSRPT Price Type"; Option)
+        field(1207; "SLSRPT Price Type"; Enum "BET FN EDI SLSRPT Price Type")
         {
             Caption = 'SLSRPT Price Type';
-            OptionCaption = ' ,Customer Price Group,Calculation';
-            OptionMembers = " ","Customer Price Group",Calculation;
             ToolTip = 'Specifies the SLSRPT Price Type.';
         }
         field(1208; "SLSRPT Price Calculation %"; Decimal)

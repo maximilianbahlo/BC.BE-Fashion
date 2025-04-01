@@ -202,11 +202,9 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
             ToolTip = 'Specifies the Variant Code (internal).';
         }
-        field(5407704; "SLSRPT Price Type"; Option)
+        field(5407704; "SLSRPT Price Type"; Enum "BET FN EDI SLSRPT Price Type")
         {
             Caption = 'SLSRPT Price Type';
-            OptionCaption = ' ,Customer Price Group,Calculation,Invoice Discount';
-            OptionMembers = " ","Customer Price Group",Calculation;
         }
         field(5407705; "SLSRPT Price Calculation %"; Decimal)
         {
