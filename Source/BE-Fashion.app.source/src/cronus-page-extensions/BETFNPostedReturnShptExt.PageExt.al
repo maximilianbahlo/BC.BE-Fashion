@@ -39,7 +39,7 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
                     EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                     EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                 begin
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Return Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                 end;
             }
         }

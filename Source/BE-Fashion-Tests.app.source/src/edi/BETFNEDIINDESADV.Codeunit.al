@@ -727,7 +727,6 @@ codeunit 92053 "BET FN EDI IN DESADV"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
-        BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         LibraryERM: Codeunit "Library - ERM";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
@@ -754,8 +753,6 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNEDISetup.Modify();
 
         BETFNEDIErrorCodes.CreateEdiErrorCodes();
-
-        BETFNINEDIMessageSetup.InsertEDIINInterfaceImplementations();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

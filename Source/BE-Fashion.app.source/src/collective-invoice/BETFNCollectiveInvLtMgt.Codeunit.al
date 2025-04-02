@@ -410,14 +410,14 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                         InvoiceListLine_LT.FieldError("Source Document Type");
                 end;
 
-                if EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database_L,
+                if EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database_L,
                                                                0,
                                                                InvoiceListLine_LT."Source Document No.",
                                                                EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",
                                                                EDIExportHandler_LT,
                                                                EDIExportHandler_LT.Status::Create,
                                                                true,
-                                                               0)
+                                                               Enum::"BET FN EDI OUT Processing Type"::" ")
                 then begin
                     InvoiceListLine2_LT.Get(InvoiceListLine_LT."Document No.", InvoiceListLine_LT."Line No.");
                     InvoiceListLine2_LT."EDI Export Entry No." := EDIExportHandler_LT."Entry No.";

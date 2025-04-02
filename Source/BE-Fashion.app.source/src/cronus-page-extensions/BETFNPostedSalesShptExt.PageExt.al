@@ -65,7 +65,7 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
             }

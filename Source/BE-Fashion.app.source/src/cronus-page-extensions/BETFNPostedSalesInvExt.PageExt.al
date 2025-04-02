@@ -64,8 +64,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, Rec."No.",
-                                        EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Invoice Header", 0, Rec."No.",
+                                        EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
             }

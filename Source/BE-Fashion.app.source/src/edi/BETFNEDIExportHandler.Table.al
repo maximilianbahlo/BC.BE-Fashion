@@ -19,18 +19,14 @@ table 5407710 "BET FN EDI Export Handler"
             Caption = 'Entry No.';
             ToolTip = 'Specifies the Entry No.';
         }
-        field(2; Status; Option)
+        field(2; Status; Enum "BET FN EDI Ex. Handler Status")
         {
             Caption = 'Status';
-            OptionCaption = ' ,Create,Export,Processed,Canceled';
-            OptionMembers = " ",Create,Export,Processed,Canceled;
             ToolTip = 'Specifies the Status.';
         }
-        field(3; "EDI Document Type"; Option)
+        field(3; "EDI Document Type"; Enum "BET FN EDI OUT Document Type")
         {
             Caption = 'EDI Document Type';
-            OptionCaption = ' ,OUT PRICAT,OUT ORDERS,OUT SLSRPT,OUT INVRPT,OUT ORDRSP,OUT DESADV,OUT INVOIC';
-            OptionMembers = " ","OUT PRICAT","OUT ORDERS","OUT SLSRPT","OUT INVRPT","OUT ORDRSP","OUT DESADV","OUT INVOIC";
             ToolTip = 'Specifies the EDI Document Type.';
         }
         field(4; "Source Type"; Integer)

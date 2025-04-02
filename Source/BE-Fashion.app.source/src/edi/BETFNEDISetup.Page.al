@@ -644,10 +644,10 @@ page 5079440 "BET FN EDI Setup"
         {
             action(INEDIMessageImpl)
             {
-                Caption = 'IN EDI Message Implementations';
+                Caption = 'EDI Message Implementations';
                 RunObject = page "BET FN IN EDI Message Setup";
                 Image = Import;
-                ToolTip = 'IN EDI Message Implementations';
+                ToolTip = 'EDI Message Implementations';
             }
         }
         area(Processing)

@@ -96,7 +96,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] EDI Export Handler created from Sales Shipment
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
-        BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
+        BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
 
         // [WHEN] Export EDI Export Handler
         BETFNEDIExportMgt.StartCalcEntriesForCreate(BETFNEDIExportHandler);
@@ -196,7 +196,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [THEN] EDI Export Handler cannot be created from Sales Shipment
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
-        asserterror BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
+        asserterror BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
     end;
 
     [Test]
@@ -257,7 +257,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [WHEN] EDI Export Handler created from Sales Shipment
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
-        BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
+        BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
 
         // [WHEN] Export EDI Export Handler
         BETFNEDIExportMgt.StartCalcEntriesForCreate(BETFNEDIExportHandler);
@@ -323,7 +323,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [THEN] EDI Export Handler cannot be created from Sales Shipment
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
-        asserterror BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
+        asserterror BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
     end;
 
     [Test]
@@ -416,7 +416,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         PostedWhseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
 #pragma warning restore AA0210
         PostedWhseShipmentHeader.FindLast();
-        BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
+        BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Posted Whse. Shipment Header", 0, PostedWhseShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
 
         // [WHEN] Export EDI Export Handler
         BETFNEDIExportMgt.StartCalcEntriesForCreate(BETFNEDIExportHandler);
@@ -542,7 +542,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         ReturnShipmentHeader.Reset();
         ReturnShipmentHeader.SetRange("Return Order No.", PurchaseHeader."No.");
         ReturnShipmentHeader.FindLast();
-        BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, ReturnShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, 0);
+        BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Return Shipment Header", 0, ReturnShipmentHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
 
         // [WHEN] Export EDI Export Handler
         BETFNEDIExportMgt.StartCalcEntriesForCreate(BETFNEDIExportHandler);

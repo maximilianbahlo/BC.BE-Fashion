@@ -20,6 +20,12 @@ table 5079343 "BET FN IN EDI Message Setup"
             Caption = 'IN EDI Message Implementation';
             ToolTip = 'Specifies the value of the IN EDI Message Implementation field.';
         }
+
+        field(11; "OUT EDI Message Implementation"; Enum "BET FN OUT EDI Message")
+        {
+            Caption = 'OUT EDI Message Implementation';
+            ToolTip = 'Specifies the value of the OUT EDI Message Implementation field.';
+        }
     }
 
     keys
@@ -41,6 +47,7 @@ table 5079343 "BET FN IN EDI Message Setup"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
+        ModifyRecord: Boolean;
     begin
         if not BETFNEDISetup.Get() then
             exit;
@@ -49,14 +56,24 @@ table 5079343 "BET FN IN EDI Message Setup"
             Clear(BETFNINEDIMessageSetup);
             BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."PRICAT Message Name";
             BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN PRICAT";
-            if BETFNINEDIMessageSetup.Insert() then;
-        end;
+            BETFNINEDIMessageSetup."OUT EDI Message Implementation" := Enum::"BET FN OUT EDI Message"::"OUT PRICAT";
 
-        if BETFNEDISetup."ORDRSP Message name" <> '' then begin
-            Clear(BETFNINEDIMessageSetup);
-            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."ORDRSP Message name";
-            BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN ORDRSP";
-            if BETFNINEDIMessageSetup.Insert() then;
+            if not BETFNINEDIMessageSetup.Find('=') then
+                BETFNINEDIMessageSetup.Insert()
+            else begin
+                if BETFNINEDIMessageSetup."IN EDI Message Implementation" = BETFNINEDIMessageSetup."IN EDI Message Implementation"::Default then begin
+                    BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN PRICAT";
+                    ModifyRecord := true;
+                end;
+
+                if BETFNINEDIMessageSetup."OUT EDI Message Implementation" = BETFNINEDIMessageSetup."OUT EDI Message Implementation"::Default then begin
+                    BETFNINEDIMessageSetup."OUT EDI Message Implementation" := Enum::"BET FN OUT EDI Message"::"OUT PRICAT";
+                    ModifyRecord := true;
+                end;
+
+                if ModifyRecord then
+                    BETFNINEDIMessageSetup.Modify();
+            end;
         end;
 
         if BETFNEDISetup."DESADV Message name" <> '' then begin

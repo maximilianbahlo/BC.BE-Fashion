@@ -2020,6 +2020,9 @@ codeunit 92005 "BET FN Purchase Documents"
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
 
+        // setup for EDI testing
+        BETFNHelpersSetup.SetBTEEDIMessageNames();
+
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();

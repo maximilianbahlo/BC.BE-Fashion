@@ -3656,6 +3656,9 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNFashionInitialize.EnableDefaultFNChecks();
         BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 
+        // setup for EDI testing
+        BETFNHelpersSetup.SetBTEEDIMessageNames();
+
         // No unique bin codes
         BETFNHelpersSetup.DisableUniqueBinCode();
 

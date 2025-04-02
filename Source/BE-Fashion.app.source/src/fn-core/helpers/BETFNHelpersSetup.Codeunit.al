@@ -922,6 +922,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     procedure SetBTEEDIMessageNames()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
     begin
         BETFNEDISetup.Get();
         BETFNEDISetup."DESADV Message name" := 'DESADV';
@@ -933,6 +934,8 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNEDISetup."SLSRPT Message name" := 'SLSRPT';
         BETFNEDISetup."INVRPT Message name" := 'INVRPT';
         BETFNEDISetup.Modify();
+
+        BETFNINEDIMessageSetup.InsertEDIINInterfaceImplementations();
     end;
     #endregion [edi]    
 

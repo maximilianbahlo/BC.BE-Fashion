@@ -115,14 +115,14 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
         // OUT ORDRSP Erstellung
-        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Warehouse Shipment Header",
+        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Warehouse Shipment Header",
                                                     0,
                                                     WarehouseShipmentHeader_PT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
                                                     EDIExportHandler_LT,
                                                     EDIExportHandler_LT.Status::Create,
                                                     false,
-                                                    2);
+                                                    Enum::"BET FN EDI OUT Processing Type"::"Whse. Shipment Creation");
     end;
 
     /// <summary>

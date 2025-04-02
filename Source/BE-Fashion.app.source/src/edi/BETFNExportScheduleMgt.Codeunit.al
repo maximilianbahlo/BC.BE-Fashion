@@ -405,24 +405,24 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
     begin
         Clear(EDIExportMgt_LC);
         if EDIExportHeader_PT."Document Type" = EDIExportHeader_PT."Document Type"::"OUT SLSRPT" then
-            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"BET FN EDI Export Header",
+            EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header",
                                                         EDIExportHeader_PT."Document Type",
                                                         EDIExportHeader_PT."No.",
                                                         EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",
                                                         EDIExportHandler_LT,
                                                         EDIExportHandler_LT.Status::Create,
                                                         false,
-                                                        0);
+                                                        Enum::"BET FN EDI OUT Processing Type"::" ");
 
         if EDIExportHeader_PT."Document Type" = EDIExportHeader_PT."Document Type"::"OUT INVRPT" then
-            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"BET FN EDI Export Header",
+            EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header",
                                                         EDIExportHeader_PT."Document Type",
                                                         EDIExportHeader_PT."No.",
                                                         EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT",
                                                         EDIExportHandler_LT,
                                                         EDIExportHandler_LT.Status::Create,
                                                         false,
-                                                        0);
+                                                        Enum::"BET FN EDI OUT Processing Type"::" ");
 
 
         EDIExportHeader_PT."EDI Export Entry Created" := true;

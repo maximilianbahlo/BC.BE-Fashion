@@ -1027,13 +1027,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
                         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
-                        CalledBy: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post";
                     begin
 
                         // [licensing]
                         CheckLicence();
 
-                        BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, CalledBy::" ");
+                        BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
             }

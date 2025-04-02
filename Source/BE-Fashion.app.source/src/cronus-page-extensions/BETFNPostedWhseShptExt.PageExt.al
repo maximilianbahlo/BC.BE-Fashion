@@ -320,7 +320,7 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Posted Whse. Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
                 action("BET FN Send in-house collection mail")

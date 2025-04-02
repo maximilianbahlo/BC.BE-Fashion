@@ -34,8 +34,8 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, Rec."No.",
-                                        EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Cr.Memo Header", 0, Rec."No.",
+                                        EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
                 action("BET FN Mailing Entries")

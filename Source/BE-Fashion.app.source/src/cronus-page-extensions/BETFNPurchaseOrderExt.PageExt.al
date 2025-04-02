@@ -648,7 +648,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     // [licensing]
                     CheckLicence();
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                 end;
             }
 

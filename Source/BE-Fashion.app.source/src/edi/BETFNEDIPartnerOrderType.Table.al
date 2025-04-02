@@ -38,11 +38,9 @@ table 5407707 "BET FN EDI Partner Order Type"
             Caption = 'OUT ORDERS Code';
             ToolTip = 'Specifies the OUT ORDERS Code.';
         }
-        field(6; "Create OUT ORDRSP"; Option)
+        field(6; "Create OUT ORDRSP"; Enum "BET FN EDI OUT Processing Type")
         {
             Caption = 'Create OUT ORDRSP';
-            OptionCaption = ' ,Sales Order Release,Whse. Shipment Release';
-            OptionMembers = " ","Sales Order Release","Whse. Shipment Creation";
             ToolTip = 'Specifies if OUT ORDRSP is created.';
         }
         field(7; "Create OUT PRICAT"; Option)

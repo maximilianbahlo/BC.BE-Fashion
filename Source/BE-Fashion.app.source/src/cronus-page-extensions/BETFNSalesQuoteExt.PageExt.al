@@ -181,8 +181,8 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.",
-                                        EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.",
+                                        EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                     end;
                 }
                 action("BET FN Item Proposal For PRICAT")

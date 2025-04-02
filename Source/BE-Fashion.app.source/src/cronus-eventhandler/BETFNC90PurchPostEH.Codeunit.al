@@ -1,5 +1,5 @@
 /// <summary>
-/// Codeunit contains event subscribers for codeunit 90 "Purch.-Post".
+/// Codeunit contains event subscribers for codeunit 90.
 /// Modules: [cronus-object-functions] [edi] [component-providing] [commission] [consignment] [intercompany]
 /// </summary>
 codeunit 5407796 "BET FN C90PurchPostEH"
@@ -275,7 +275,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     begin
         // [edi] Create OUT DESADV after posting Drop Shipment
         if SalesShipmentHeader.Get(SalesShptNo) then
-            BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptNo, BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, false, 0);
+            BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShptNo, BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterDeleteAfterPosting, '', false, false)]

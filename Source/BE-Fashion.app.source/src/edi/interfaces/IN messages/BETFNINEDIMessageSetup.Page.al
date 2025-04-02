@@ -18,6 +18,9 @@ page 5407566 "BET FN IN EDI Message Setup"
                 field("IN EDI Message Implementation"; Rec."IN EDI Message Implementation")
                 {
                 }
+                field("OUT EDI Message Implementation"; Rec."OUT EDI Message Implementation")
+                {
+                }
             }
         }
     }
@@ -28,17 +31,17 @@ page 5407566 "BET FN IN EDI Message Setup"
         {
             action(InitSetup)
             {
-                Caption = 'Initialize IN EDI Message Implentations';
+                Caption = 'Initialize EDI Message Implementations';
                 Image = Setup;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 PromotedOnly = true;
-                ToolTip = 'Initialize IN EDI Message Implentations';
+                ToolTip = 'Initialize EDI Message Implementations';
                 trigger OnAction()
                 var
                     ConfirmManagement: Codeunit "Confirm Management";
-                    ReallyInitSetupQst: Label 'Really init the implementations of the IN EDI Message Interface? (existing setups are not overwritten)';
+                    ReallyInitSetupQst: Label 'Really init the implementations of the EDI Message Interfaces? (existing setups are not overwritten)';
                 begin
                     if not ConfirmManagement.GetResponse(ReallyInitSetupQst, false) then
                         exit;

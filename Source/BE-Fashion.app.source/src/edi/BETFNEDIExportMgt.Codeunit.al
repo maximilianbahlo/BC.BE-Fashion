@@ -20,6 +20,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     var
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
         HideDialog_G: Boolean;
+        NoMessageNameForEDIDocumentTypeErr: Label 'There is no message name configured for the EDI document type %1.', Comment = '%1 EDI document type';
 
     procedure SendPurchHeaderAsEDI(var PurchHeader_PT: Record "Purchase Header")
     var
@@ -33,7 +34,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             exit;
 
         if PurchHeader_PT."BET FN Send As EDI" then
-            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header",
+            EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Purchase Header",
                                                         PurchHeader_PT."Document Type".AsInteger(),
                                                         PurchHeader_PT."No.",
                                                         EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
@@ -41,7 +42,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                                         EDIExportHandler_LT.Status::Create,
                                                         false,
                                                         // autom. Erstellung
-                                                        EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
+                                                        // must be done this way, since the option values do not match the enum values
+                                                        Enum::"BET FN EDI OUT Processing Type".FromInteger(EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release")); // OUT Order Erstellung bei Release
     end;
 
     procedure SendSalesHeaderAsEDI(SalesHeader_LT: Record "Sales Header")
@@ -55,24 +57,24 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             exit;
         // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)
         // OUT PRICAT
-        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
+        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Header",
                                                     SalesHeader_LT."Document Type".AsInteger(),
                                                     SalesHeader_LT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
                                                     EDIExportHandler_LT,
                                                     EDIExportHandler_LT.Status::Create,
                                                     false,
-                                                    0);
+                                                    Enum::"BET FN EDI OUT Processing Type"::" ");
 
         // OUT ORDRSP
-        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
+        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Header",
                                                     SalesHeader_LT."Document Type".AsInteger(),
                                                     SalesHeader_LT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
                                                     EDIExportHandler_LT,
                                                     EDIExportHandler_LT.Status::Create,
                                                     false,
-                                                    1);
+                                                    Enum::"BET FN EDI OUT Processing Type"::"Sales Order Release");
     end;
 
     procedure SendWhseShipHeaderAsEDI(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
@@ -81,14 +83,14 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
         // OUT ORDRSP Erstellung
-        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Warehouse Shipment Header",
+        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Warehouse Shipment Header",
                                                     0,
                                                     WarehouseShipmentHeader_PT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
                                                     EDIExportHandler_LT,
                                                     EDIExportHandler_LT.Status::Create,
                                                     false,
-                                                    2);
+                                                    Enum::"BET FN EDI OUT Processing Type"::"Whse. Shipment Creation");
     end;
 
     procedure CancelExportEntry(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
@@ -113,161 +115,193 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
+    [Obsolete('#36315: Use CheckIfExportEntryExistEx instead', '25.5')]
     procedure CheckIfExportEntryExist(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     begin
-        //Prüfen, ob bereits ein Export Entry existiert....
-        EDIExportHandler_PT.Reset();
-        EDIExportHandler_PT.SetCurrentKey("Source No.", "Source Type", "Source Subtype");
-        EDIExportHandler_PT.SetRange("Source Type", SourceType_P);
-        EDIExportHandler_PT.SetRange("Source Subtype", SourceSubtype_P);
-        EDIExportHandler_PT.SetRange("Source No.", SourceNo_P);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIDocumentType_P);
-        EDIExportHandler_PT.SetFilter(Status, '<>%1', EDIExportHandler_PT.Status::Canceled);
-        exit(EDIExportHandler_PT.IsEmpty());
+        exit(CheckIfExportEntryExistEx(SourceType_P, SourceSubtype_P, SourceNo_P, Enum::"BET FN EDI OUT Document Type".FromInteger(EDIDocumentType_P), EDIExportHandler_PT));
     end;
 
+    procedure CheckIfExportEntryExistEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"): Boolean
+    begin
+        //Prüfen, ob bereits ein Export Entry existiert...
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetCurrentKey("Source No.", "Source Type", "Source Subtype");
+        BETFNEDIExportHandler.SetRange("Source Type", SourceType);
+        BETFNEDIExportHandler.SetRange("Source Subtype", SourceSubtype);
+        BETFNEDIExportHandler.SetRange("Source No.", SourceNo);
+        BETFNEDIExportHandler.SetRange("EDI Document Type", EDIDocumentType);
+        BETFNEDIExportHandler.SetFilter(Status, '<>%1', BETFNEDIExportHandler.Status::Canceled);
+
+        exit(BETFNEDIExportHandler.IsEmpty());
+    end;
+
+    [Obsolete('#36315: Use CreateEdiExportHandlerEntry instead', '25.5')]
     procedure CheckSendEdiDocument(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ",Release,"Whse. Shipment Creation","Whse. Shipment Post"; var ErrorText_P: Text): Boolean
+    begin
+        exit(CheckSendEdiDocumentEx(SourceType_P, SourceSubtype_P, SourceNo_P, Enum::"BET FN EDI OUT Document Type".FromInteger(EDIDocumentType_P), IsManualCall_P, Enum::"BET FN EDI OUT Processing Type".FromInteger(CalledBy_P), ErrorText_P));
+    end;
+
+    procedure CheckSendEdiDocumentEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"; var ErrorText: Text): Boolean
     var
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        EDIExportHeader_LT: Record "BET FN EDI Export Header";
-        EDIPartner_LT: Record "BET FN EDI Partner";
-        EDIPartnerOrderTypes_LT: Record "BET FN EDI Partner Order Type";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        PurchaseHeader_LT: Record "Purchase Header";
-        ReturnShipmentHeader_LT: Record "Return Shipment Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesHeader_LT: Record "Sales Header";
-        TempSalesHeader_LTT: Record "Sales Header" temporary;
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        EDIExportMgt: Codeunit "BET FN EDI Export Mgt";
-        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        OUTPRICATMgt_LT: Codeunit "BET FN OUT PRICAT Mgt";
-        RecRef_L: RecordRef;
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIExportHeader: Record "BET FN EDI Export Header";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        PurchaseHeader: Record "Purchase Header";
+        ReturnShipmentHeader: Record "Return Shipment Header";
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesHeader: Record "Sales Header";
+        TempSalesHeader: Record "Sales Header" temporary;
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
         IsHandled, Result : Boolean;
-        EDIPartnerCode_L: Code[10];
+        EDIPartnerCode: Code[10];
+        MessageName: Text[6];
         DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
-        DoesNotExistForErr: Label '%1 does not exist for %2.', Comment = '%1 %2';
+        //DoesNotExistForErr: Label '%1 does not exist for %2.', Comment = '%1 %2';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 %2 %3';
         ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
         DoesNotExist3Err: Label '%1 does not exist for %2.', Comment = '%1 %2';
     begin
+        IsHandled := false;
+
 #pragma warning disable AL0432
-        OnBeforeCheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_P, IsHandled);
+        OnBeforeCheckSendEdiDocument(SourceType, SourceSubtype, SourceNo, EDIDocumentType.AsInteger(), IsManualCall, CalledBy.AsInteger(), ErrorText, IsHandled);
 #pragma warning restore AL0432
+
         if IsHandled then
             exit;
 
-        OnBeforeCheckSendEdiDocument2(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_P, Result, IsHandled);
+#pragma warning disable AL0432
+        OnBeforeCheckSendEdiDocument2(SourceType, SourceSubtype, SourceNo, EDIDocumentType.AsInteger(), IsManualCall, CalledBy.AsInteger(), ErrorText, Result, IsHandled);
+#pragma warning restore AL0432
+
         if IsHandled then
             exit(Result);
 
-        if not EDISetup_LT.Get() then begin
-            ErrorText_P := StrSubstNo(DoesNotExist2Err, EDISetup_LT.TableCaption());
+        OnBeforeCheckSendEdiDocumentEx(SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText, Result, IsHandled);
+
+        if IsHandled then
+            exit(Result);
+
+        if not BETFNEDISetup.Get() then begin
+            ErrorText := StrSubstNo(DoesNotExist2Err, BETFNEDISetup.TableCaption());
             exit(false);
         end;
 
-        ErrorText_P := '';
+        ErrorText := '';
+        MessageName := GetMessageNameFromOUTDocumentType(EDIDocumentType);
 
-        case EDIDocumentType_P of
-            EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS":
+        if MessageName = '' then begin
+            ErrorText := StrSubstNo(NoMessageNameForEDIDocumentTypeErr, EDIDocumentType);
+            exit(false);
+        end;
+
+        case EDIDocumentType of
+            BETFNEDIExportHandler."EDI Document Type"::"OUT ORDERS":
                 begin
-                    if not (SourceType_P = Database::"Purchase Header") and
-                       not (SourceSubtype_P = PurchaseHeader_LT."Document Type"::Order.AsInteger())
-                    then
+                    if not (SourceType = Database::"Purchase Header") and not (SourceSubtype = PurchaseHeader."Document Type"::Order.AsInteger()) then
                         exit(false);
 
-                    if not PurchaseHeader_LT.Get(SourceSubtype_P, SourceNo_P) then
+                    if not PurchaseHeader.Get(Enum::"Purchase Document Type".FromInteger(SourceSubtype), SourceNo) then
                         exit(false);
 
-                    if not (PurchaseHeader_LT.Status = PurchaseHeader_LT.Status::Released) then
+                    if not (PurchaseHeader.Status = PurchaseHeader.Status::Released) then
                         exit(false);
 
-                    if PurchaseHeader_LT."Document Type" <> PurchaseHeader_LT."Document Type"::Order then
+                    if PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order then
                         exit(false);
 
-                    if PurchaseHeader_LT."Buy-from Vendor No." = '' then
+                    if PurchaseHeader."Buy-from Vendor No." = '' then
                         exit(false);
 
-                    if PurchaseHeader_LT."BET FN Order Type Variable" = '' then
+                    if PurchaseHeader."BET FN Order Type Variable" = '' then
                         exit(false);
 
-                    EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PurchaseHeader_LT."Buy-from Vendor No.", 1);
+                    EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(PurchaseHeader."Buy-from Vendor No.", 1);
 
-                    if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                        ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                    if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                        ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                         exit(false);
                     end;
 
-                    if not EDIPartner_LT."Create OUT ORDER" then begin
-                        ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT ORDER"), EDIPartnerCode_L);
+                    if not BETFNEDIPartner."Create OUT ORDER" then begin
+                        ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT ORDER"), EDIPartnerCode);
                         exit(false);
                     end;
 
-                    if not EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Purchase, PurchaseHeader_LT."BET FN Order Type Variable") then
+                    if not BETFNEDIPartnerOrderType.Get(EDIPartnerCode, BETFNEDIPartnerOrderType."Order Type"::Purchase, PurchaseHeader."BET FN Order Type Variable") then
                         exit(false);
 
-                    if not IsManualCall_P then
-                        if not (EDIPartnerOrderTypes_LT."Create OUT ORDER" = CalledBy_P) then
+                    if not IsManualCall then
+                        // must be done this way since the option values do not match the enum values
+                        if not (BETFNEDIPartnerOrderType."Create OUT ORDER" = CalledBy.AsInteger()) then
                             exit(false);
 
                     exit(true);
                 end;
-            EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT":
+
+            BETFNEDIExportHandler."EDI Document Type"::"OUT SLSRPT":
                 begin
-                    if not (SourceType_P = Database::"BET FN EDI Export Header") then
+                    if not (SourceType = Database::"BET FN EDI Export Header") then
                         exit(false);
 
-                    if not EDIExportHeader_LT.Get(SourceNo_P) then
+                    if not BETFNEDIExportHeader.Get(SourceNo) then
                         exit(false);
 
-                    EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(EDIExportHeader_LT."Vendor No.", 1);
+                    EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(BETFNEDIExportHeader."Vendor No.", 1);
 
-                    if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                        ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                    if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                        ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                         exit(false);
                     end;
 
-                    if not EDIPartner_LT."Create OUT SLSRPT" then begin
-                        ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT SLSRPT"), EDIPartnerCode_L);
+                    if not BETFNEDIPartner."Create OUT SLSRPT" then begin
+                        ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT SLSRPT"), EDIPartnerCode);
                         exit(false);
                     end;
 
                     exit(true);
                 end;
-            EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT":
+
+            BETFNEDIExportHandler."EDI Document Type"::"OUT INVRPT":
                 begin
-                    if not (SourceType_P = Database::"BET FN EDI Export Header") then
+                    if not (SourceType = Database::"BET FN EDI Export Header") then
                         exit(false);
 
-                    if not EDIExportHeader_LT.Get(SourceNo_P) then
+                    if not BETFNEDIExportHeader.Get(SourceNo) then
                         exit(false);
 
-                    EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(EDIExportHeader_LT."Vendor No.", 1);
+                    EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(BETFNEDIExportHeader."Vendor No.", 1);
 
-                    if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                        ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                    if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                        ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                         exit(false);
                     end;
 
-                    case EDIExportHeader_LT."OUT INVRPT Type" of
-                        EDIExportHeader_LT."OUT INVRPT Type"::Transfer:
-                            if not EDIPartner_LT."Create OUT INVRPT Transfer" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVRPT Transfer"), EDIPartnerCode_L);
+                    case BETFNEDIExportHeader."OUT INVRPT Type" of
+                        BETFNEDIExportHeader."OUT INVRPT Type"::Transfer:
+                            if not BETFNEDIPartner."Create OUT INVRPT Transfer" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVRPT Transfer"), EDIPartnerCode);
                                 exit(false);
                             end;
-                        EDIExportHeader_LT."OUT INVRPT Type"::Inventory:
-                            if not EDIPartner_LT."Create OUT INVRPT Inventory" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVRPT Inventory"), EDIPartnerCode_L);
+
+                        BETFNEDIExportHeader."OUT INVRPT Type"::Inventory:
+                            if not BETFNEDIPartner."Create OUT INVRPT Inventory" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVRPT Inventory"), EDIPartnerCode);
                                 exit(false);
                             end;
-                        EDIExportHeader_LT."OUT INVRPT Type"::Adjustment:
-                            if not EDIPartner_LT."Create OUT INVRPT Adjustment" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVRPT Adjustment"), EDIPartnerCode_L);
+
+                        BETFNEDIExportHeader."OUT INVRPT Type"::Adjustment:
+                            if not BETFNEDIPartner."Create OUT INVRPT Adjustment" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVRPT Adjustment"), EDIPartnerCode);
                                 exit(false);
                             end;
                         else
@@ -275,336 +309,222 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     end;
 
                     exit(true);
-
                 end;
-            EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT":
-                case SourceType_P of
+
+            BETFNEDIExportHandler."EDI Document Type"::"OUT PRICAT":
+                exit(BETFNOUTEDIMessageMgt.CheckSendEdiDocument(MessageName, SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText));
+
+            BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP":
+                case SourceType of
                     Database::"Sales Header":
                         begin
-                            if not SalesHeader_LT.Get(SourceSubtype_P, SourceNo_P) then
+                            if not SalesHeader.Get(Enum::"Sales Document Type".FromInteger(SourceSubtype), SourceNo) then
                                 exit(false);
 
-                            if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Quote) and
-                                (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Order) then
+                            if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) then
                                 exit(false);
 
-                            if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Quote) and
-                                (SalesHeader_LT.Status <> SalesHeader_LT.Status::Released) then
+                            if (SalesHeader.Status <> SalesHeader.Status::Released) then
                                 exit(false);
 
-                            if SalesHeader_LT."Sell-to Customer No." = '' then
+                            if SalesHeader."Sell-to Customer No." = '' then
+                                exit(false);
+                            if SalesHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                 exit(false);
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
+                            EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesHeader."Sell-to Customer No.", 0);
 
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
+                            if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                                ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                                 exit(false);
                             end;
 
-                            RecRef_L.GetTable(SalesHeader_LT);
-                            if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
+                            if not BETFNEDIPartner."Create OUT ORDRSP" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT ORDRSP"), EDIPartnerCode);
                                 exit(false);
                             end;
 
-                            exit(true);
-                        end;
-                    Database::"Sales Header Archive":
-                        begin
-                            SalesHeaderArchive_LT.Reset();
-                            SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
-                            SalesHeaderArchive_LT.SetRange("Document Type", SourceSubtype_P);
-                            SalesHeaderArchive_LT.SetRange("No.", SourceNo_P);
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
-                            if not SalesHeaderArchive_LT.FindLast() then
-                                exit(false);
-
-                            if SalesHeaderArchive_LT."Sell-to Customer No." = '' then
-                                exit(false);
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeaderArchive_LT."Sell-to Customer No.", 0);
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                            if not BETFNEDIPartnerOrderType.Get(EDIPartnerCode, BETFNEDIPartnerOrderType."Order Type"::Sale, SalesHeader."BET FN Order Type Variable") then begin
+                                ErrorText := StrSubstNo(DoesNotExist3Err, BETFNEDIPartnerOrderType.TableCaption(), EDIPartnerCode);
                                 exit(false);
                             end;
 
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            exit(true);
-                        end;
-                    Database::"Posted Whse. Shipment Header":
-                        begin
-                            if not PostedWhseShipmentHeader_LT.Get(SourceNo_P) then
-                                exit(false);
-
-                            if not (PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line") then
-                                exit(false);
-
-                            if PostedWhseShipmentHeader_LT."BET FN Destination No" = '' then
-                                exit(false);
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."BET FN Destination No", 0);
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            RecRef_L.GetTable(PostedWhseShipmentHeader_LT);
-                            if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            exit(true);
-                        end;
-                    Database::"Sales Shipment Header":
-                        begin
-                            if not SalesShipmentHeader_LT.Get(SourceNo_P) then
-                                exit(false);
-
-                            if SalesShipmentHeader_LT."Sell-to Customer No." = '' then
-                                exit(false);
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesShipmentHeader_LT."Sell-to Customer No.", 0);
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            exit(true);
-                        end;
-                    else
-                        exit(false);
-                end;
-            EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP":
-                case SourceType_P of
-                    Database::"Sales Header":
-                        begin
-                            if not SalesHeader_LT.Get(SourceSubtype_P, SourceNo_P) then
-                                exit(false);
-
-                            if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Order) then
-                                exit(false);
-
-                            if (SalesHeader_LT.Status <> SalesHeader_LT.Status::Released) then
-                                exit(false);
-
-                            if SalesHeader_LT."Sell-to Customer No." = '' then
-                                exit(false);
-                            if SalesHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
-                                exit(false);
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartner_LT."Create OUT ORDRSP" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT ORDRSP"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LT."BET FN Order Type Variable") then begin
-                                ErrorText_P := StrSubstNo(DoesNotExist3Err, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not (EDIPartnerOrderTypes_LT."Create OUT ORDRSP" = CalledBy_P) and not IsManualCall_P
-                            then
+                            if not (BETFNEDIPartnerOrderType."Create OUT ORDRSP" = CalledBy) and not IsManualCall then
                                 exit(false);
 
                             exit(true);
                         end;
+
                     Database::"Warehouse Shipment Header":
                         begin
-                            TempSalesHeader_LTT.Reset();
-                            TempSalesHeader_LTT.DeleteAll();
+                            TempSalesHeader.Reset();
+                            TempSalesHeader.DeleteAll();
 
-                            WarehouseShipmentLine_LT.Reset();
-                            WarehouseShipmentLine_LT.SetRange("No.", SourceNo_P);
-                            WarehouseShipmentLine_LT.SetRange("Source Type", Database::"Sales Line");
-                            WarehouseShipmentLine_LT.SetRange("Source Subtype", TempSalesHeader_LTT."Document Type"::Order);
-                            WarehouseShipmentLine_LT.SetFilter("Source No.", '<>%1', '');
-                            if WarehouseShipmentLine_LT.FindSet() then
+                            WarehouseShipmentLine.Reset();
+                            WarehouseShipmentLine.SetRange("No.", SourceNo);
+                            WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+                            WarehouseShipmentLine.SetRange("Source Subtype", TempSalesHeader."Document Type"::Order);
+                            WarehouseShipmentLine.SetFilter("Source No.", '<>%1', '');
+
+                            if WarehouseShipmentLine.FindSet() then
                                 repeat
                                     // Achtung: Rekursiver Aufruf, jedoch mit verschiedenen Ausgangsparametern !!
-                                    if not TempSalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
-                                        if SalesHeader_LT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then
-                                            EDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type".AsInteger(), SalesHeader_LT."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, IsManualCall_P, CalledBy_P);
-                                        TempSalesHeader_LTT.Init();
-                                        TempSalesHeader_LTT := SalesHeader_LT;
-                                        TempSalesHeader_LTT.Insert();
+                                    if not TempSalesHeader.Get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.") then begin
+                                        if SalesHeader.Get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.") then
+                                            BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Header", SalesHeader."Document Type".AsInteger(), SalesHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, IsManualCall, CalledBy);
+
+                                        TempSalesHeader.Init();
+                                        TempSalesHeader := SalesHeader;
+                                        TempSalesHeader.Insert();
                                     end;
-                                until WarehouseShipmentLine_LT.Next() = 0;
+                                until WarehouseShipmentLine.Next() = 0;
 
                             exit(false);
                         end;
                     else
                         exit(false);
                 end;
-            EDIExportHandler_LT."EDI Document Type"::"OUT DESADV":
-                case SourceType_P of
+
+            BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV":
+                case SourceType of
                     Database::"Posted Whse. Shipment Header":
                         begin
-                            if not (EDISetup_LT."OUT DESADV Source Type" = EDISetup_LT."OUT DESADV Source Type"::"Posted Warehouse Shipment") then begin
-                                ErrorText_P := StrSubstNo(ValueMustBeErr, EDISetup_LT.FieldCaption("OUT DESADV Source Type"), EDISetup_LT."OUT DESADV Source Type", EDISetup_LT.TableCaption(), '', EDISetup_LT."OUT DESADV Source Type"::"Posted Warehouse Shipment");
+                            if BETFNEDISetup."OUT DESADV Source Type" <> BETFNEDISetup."OUT DESADV Source Type"::"Posted Warehouse Shipment" then begin
+                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV Source Type"), BETFNEDISetup."OUT DESADV Source Type", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV Source Type"::"Posted Warehouse Shipment");
                                 exit(false);
                             end;
 
-                            if not PostedWhseShipmentHeader_LT.Get(SourceNo_P) then
+                            if not PostedWhseShipmentHeader.Get(SourceNo) then
                                 exit(false);
 
-                            if PostedWhseShipmentHeader_LT."BET FN Destination No" = '' then
+                            if PostedWhseShipmentHeader."BET FN Destination No" = '' then
                                 exit(false);
 
-                            /*BEDAV BL 11.01.2017 auskomm. Prüfung hier nicht notwendig
-                            if not SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order,PostedWhseShipmentHeader_LT."Source No.") then
-                                exit(false);
+                            EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(PostedWhseShipmentHeader."BET FN Destination No", 0);
 
-                            if SalesHeader_LT."Source Type" IN [Database::"IN SLSRPT Header"] then
-                                exit(false);
-                            */
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."BET FN Destination No", 0);
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                            if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                                ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                                 exit(false);
                             end;
 
-                            if not EDIPartner_LT."Create OUT DESADV" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT DESADV"), EDIPartnerCode_L);
+                            if not BETFNEDIPartner."Create OUT DESADV" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT DESADV"), EDIPartnerCode);
                                 exit(false);
                             end;
-
 
                             exit(true);
                         end;
+
                     Database::"Sales Shipment Header":
                         begin
-                            if not (EDISetup_LT."OUT DESADV Source Type" = EDISetup_LT."OUT DESADV Source Type"::"Sales Shipment") then begin
-                                ErrorText_P := StrSubstNo(ValueMustBeErr, EDISetup_LT.FieldCaption("OUT DESADV Source Type"), EDISetup_LT."OUT DESADV Source Type", EDISetup_LT.TableCaption(), '', EDISetup_LT."OUT DESADV Source Type"::"Sales Shipment");
+                            if BETFNEDISetup."OUT DESADV Source Type" <> BETFNEDISetup."OUT DESADV Source Type"::"Sales Shipment" then begin
+                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV Source Type"), BETFNEDISetup."OUT DESADV Source Type", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV Source Type"::"Sales Shipment");
                                 exit(false);
                             end;
 
-                            if not SalesShipmentHeader_LT.Get(SourceNo_P) then
+                            if not SalesShipmentHeader.Get(SourceNo) then
                                 exit(false);
 
-                            if SalesShipmentHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
+                            if SalesShipmentHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                 exit(false);
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesShipmentHeader_LT."Sell-to Customer No.", 0);
+                            EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesShipmentHeader."Sell-to Customer No.", 0);
 
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                            if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                                ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                                 exit(false);
                             end;
 
-                            if not EDIPartner_LT."Create OUT DESADV" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT DESADV"), EDIPartnerCode_L);
+                            if not BETFNEDIPartner."Create OUT DESADV" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT DESADV"), EDIPartnerCode);
                                 exit(false);
                             end;
 
                             exit(true);
                         end;
+
                     Database::"Return Shipment Header":
                         begin
-                            if not (EDISetup_LT."OUT DESADV Source Type" = EDISetup_LT."OUT DESADV Source Type"::"Purchase Return Shipment") then begin
-                                ErrorText_P := StrSubstNo(ValueMustBeErr, EDISetup_LT.FieldCaption("OUT DESADV Source Type"), EDISetup_LT."OUT DESADV Source Type", EDISetup_LT.TableCaption(), '', EDISetup_LT."OUT DESADV Source Type"::"Purchase Return Shipment");
+                            if not (BETFNEDISetup."OUT DESADV Source Type" = BETFNEDISetup."OUT DESADV Source Type"::"Purchase Return Shipment") then begin
+                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV Source Type"), BETFNEDISetup."OUT DESADV Source Type", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV Source Type"::"Purchase Return Shipment");
                                 exit(false);
                             end;
 
-                            if not ReturnShipmentHeader_LT.Get(SourceNo_P) then
+                            if not ReturnShipmentHeader.Get(SourceNo) then
                                 exit(false);
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(ReturnShipmentHeader_LT."Buy-from Vendor No.", 1);
+                            EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(ReturnShipmentHeader."Buy-from Vendor No.", 1);
 
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                            if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                                ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                                 exit(false);
                             end;
 
-                            if not EDIPartner_LT."Create OUT DESADV" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT DESADV"), EDIPartnerCode_L);
+                            if not BETFNEDIPartner."Create OUT DESADV" then begin
+                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT DESADV"), EDIPartnerCode);
                                 exit(false);
                             end;
 
                             IsHandled := false;
-                            OnAfterCheckCreateOUTDESADVForReturnShipment(EDIPartner_LT, ReturnShipmentHeader_LT, Result, IsHandled);
+                            OnAfterCheckCreateOUTDESADVForReturnShipment(BETFNEDIPartner, ReturnShipmentHeader, Result, IsHandled);
+
                             if IsHandled then
                                 exit(Result);
 
                             exit(true);
                         end;
                 end;
-            EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC":
+
+            BETFNEDIExportHandler."EDI Document Type"::"OUT INVOIC":
                 begin
-                    case SourceType_P of
+                    case SourceType of
                         Database::"Sales Cr.Memo Header":
                             begin
-                                if not SalesCrMemoHeader_LT.Get(SourceNo_P) then begin
-                                    ErrorText_P := StrSubstNo(DoesNotExistErr, SalesCrMemoHeader_LT.TableCaption(), SourceNo_P);
+                                if not SalesCrMemoHeader.Get(SourceNo) then begin
+                                    ErrorText := StrSubstNo(DoesNotExistErr, SalesCrMemoHeader.TableCaption(), SourceNo);
                                     exit(false);
                                 end;
 
-                                EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesCrMemoHeader_LT."Sell-to Customer No.", 0);
-                                if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                    ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                                EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesCrMemoHeader."Sell-to Customer No.", 0);
+
+                                if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                                    ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                                     exit(false);
                                 end;
 
-                                if not EDIPartner_LT."Create OUT INVOIC for Cr. Memo" then begin
-                                    ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVOIC for Cr. Memo"), EDIPartnerCode_L);
+                                if not BETFNEDIPartner."Create OUT INVOIC for Cr. Memo" then begin
+                                    ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVOIC for Cr. Memo"), EDIPartnerCode);
                                     exit(false);
                                 end;
-                                if SalesCrMemoHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
+                                if SalesCrMemoHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                     exit(false);
                             end;
+
                         Database::"Sales Invoice Header":
                             begin
-                                if not SalesInvoiceHeader_LT.Get(SourceNo_P) then
-                                    ErrorText_P := StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), SourceNo_P);
+                                if not SalesInvoiceHeader.Get(SourceNo) then
+                                    ErrorText := StrSubstNo(DoesNotExistErr, SalesInvoiceHeader.TableCaption(), SourceNo);
 
-                                EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesInvoiceHeader_LT."Sell-to Customer No.", 0);
-                                if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                    ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                                EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesInvoiceHeader."Sell-to Customer No.", 0);
+
+                                if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
+                                    ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
                                     exit(false);
                                 end;
 
-                                if not EDIPartner_LT."Create OUT INVOIC for Sls Inv" then begin
-                                    ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT INVOIC for Sls Inv"), EDIPartnerCode_L);
+                                if not BETFNEDIPartner."Create OUT INVOIC for Sls Inv" then begin
+                                    ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVOIC for Sls Inv"), EDIPartnerCode);
                                     exit(false);
                                 end;
-                                if SalesCrMemoHeader_LT."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
+
+                                if SalesInvoiceHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                                     exit(false);
                             end;
+
                         else
                             exit(false);
                     end;
+
                     exit(true);
                 end;
         end;
@@ -612,35 +532,42 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(false);
     end;
 
+
+    [Obsolete('#36315: Use CreateEdiExportHandlerEntryEx instead', '25.5')]
     procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
+    begin
+        exit(CreateEdiExportHandlerEntryEx(SourceType_P, SourceSubtype_P, SourceNo_P, Enum::"BET FN EDI OUT Document Type".FromInteger(EDIDocumentType_P), EDIExportHandler_PT, Enum::"BET FN EDI Ex. Handler Status".FromInteger(Status_P), IsManualCall_P, Enum::"BET FN EDI OUT Processing Type".FromInteger(CalledBy_P)));
+    end;
+
+    procedure CreateEdiExportHandlerEntryEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; Status: Enum "BET FN EDI Ex. Handler Status"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"): Boolean
     var
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        BETFNEDIExportHandler2: Record "BET FN EDI Export Handler";
         NoExportEntryCreatedErr: Label 'No Export Entry created. \%1', Comment = '%1';
-        ErrorText_L: Text;
+        ErrorText: Text;
     begin
         //Erstellt Entry für Export Handler ...
-        if not CheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_L) then begin
-            if IsManualCall_P then
-                Error(NoExportEntryCreatedErr, ErrorText_L);
+        if not CheckSendEdiDocumentEx(SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText) then begin
+            if IsManualCall then
+                Error(NoExportEntryCreatedErr, ErrorText);
 
             exit(false);
         end;
 
-        if not CheckIfExportEntryExist(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, EDIExportHandler_LT) then begin
-            if not IsManualCall_P then
+        if not CheckIfExportEntryExistEx(SourceType, SourceSubtype, SourceNo, EDIDocumentType, BETFNEDIExportHandler2) then begin
+            if not IsManualCall then
                 exit(false);
 
-            if not CancelExportEntry(EDIExportHandler_LT) then
+            if not CancelExportEntry(BETFNEDIExportHandler2) then
                 Error('');
         end;
 
-        EDIExportHandler_PT.Init();
-        EDIExportHandler_PT.Status := Status_P;
-        EDIExportHandler_PT."EDI Document Type" := EDIDocumentType_P;
-        EDIExportHandler_PT."Source Type" := SourceType_P;
-        EDIExportHandler_PT."Source Subtype" := SourceSubtype_P;
-        EDIExportHandler_PT."Source No." := SourceNo_P;
-        EDIExportHandler_PT.Insert(true);
+        BETFNEDIExportHandler.Init();
+        BETFNEDIExportHandler.Status := Status;
+        BETFNEDIExportHandler."EDI Document Type" := EDIDocumentType;
+        BETFNEDIExportHandler."Source Type" := SourceType;
+        BETFNEDIExportHandler."Source Subtype" := SourceSubtype;
+        BETFNEDIExportHandler."Source No." := SourceNo;
+        BETFNEDIExportHandler.Insert(true);
 
         exit(true);
     end;
@@ -660,7 +587,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if PostedWhseShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTDESADVMgt_LC.CheckEdiInformationForPostWhseShip(EDIExportHandler_PT, PostedWhseShipmentHeader_LT) then begin
                         OUTDESADVMgt_LC.CreateDESADVFromPstdWhseShpmt(PostedWhseShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -675,7 +602,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if SalesShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTDESADVMgt_LC.CheckEdiInformationForSalesShipment(EDIExportHandler_PT, SalesShipmentHeader_LT) then begin
                         OUTDESADVMgt_LC.CreateDESADVFromSalesShipment(SalesShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -690,7 +617,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if ReturnShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTDESADVMgt_LC.CheckEdiInformationForReturnShipment(EDIExportHandler_PT, ReturnShipmentHeader_LT) then begin
                         OUTDESADVMgt_LC.CreateDESADVFromReturnShipment(ReturnShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -719,7 +646,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if SalesInvoiceHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTINVOICMgt_LC.CheckEDIInfoOnSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT) then begin
                         OUTINVOICMgt_LC.CreateOUTINVOICFromSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -734,7 +661,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if SalesCrMemoHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTINVOICMgt_LC.CheckEDIInfoOnSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT) then begin
                         OUTINVOICMgt_LC.CreateOUTINVOICFromSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -766,7 +693,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     if PurchaseHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
                         if OUTORDERSMgt_LC.CheckEDIInformation(EDIExportHandler_PT, PurchaseHeader_LT) then begin
                             OUTORDERSMgt_LC.CreateORDERSFromPurchaseOrder(PurchaseHeader_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end;
                     end else begin
                         Clear(EDIMgt_LC);
@@ -796,7 +723,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
                         if OUTORDRSPMgt_LC.CheckEDIInfoInSalesOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
                             OUTORDRSPMgt_LC.CreateORDRSPFromSalesOrder(SalesHeader_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end;
                     end else begin
                         Clear(EDIMgt_LC);
@@ -810,6 +737,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
+    [Obsolete('#36315: Use ProcessEntryForCreation in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
     procedure CreateExportDocumentForOutPricat(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -830,7 +758,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
                         if OUTPRICATMgt_LC.CheckEDIInformationOnSalesQuoteOrOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
                             OUTPRICATMgt_LC.CreatePRICATFromSalesQuoteOrOrder(SalesHeader_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end;
                     end else begin
                         Clear(EDIMgt_LC);
@@ -852,7 +780,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     if SalesHeaderArchive_LT.FindLast() then begin
                         if OUTPRICATMgt_LC.CheckEDIInformationOnSalesArchive(EDIExportHandler_PT, SalesHeaderArchive_LT) then begin
                             OUTPRICATMgt_LC.CreatePRICATFromArchSalesOrder(SalesHeaderArchive_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                            UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end;
                     end else begin
                         Clear(EDIMgt_LC);
@@ -869,7 +797,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if PostedWhseShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTPRICATMgt_LC.CheckEDIInformationOnPstdWhseShipment(EDIExportHandler_PT, PostedWhseShipmentHeader_LT) then begin
                         OUTPRICATMgt_LC.CreatePRICATFromPostedWhseShip(PostedWhseShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -885,7 +813,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if SalesShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
                     if OUTPRICATMgt_LC.CheckEDIInformationOnSalesShipment(EDIExportHandler_PT, SalesShipmentHeader_LT) then begin
                         OUTPRICATMgt_LC.CreatePRICATFromSalesShipment(SalesShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -914,7 +842,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     Clear(OUTSLSRPTMgt_LC);
                     if OUTSLSRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
                         OUTSLSRPTMgt_LC.CreateSLSRPTFromEDISlsrptExport(EDIExportHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -952,12 +880,12 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
         // EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
         if (SalesShptHdrNo_P <> '') and not SalesHeader_PT.Invoice then    // Nicht bei Buchung VK-Rechnung/VK-Gutschrift
-            EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
+            EDIExportMgt_LT.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
         if not SalesHeader_PT."BET FN Transfer Customer" then begin
             if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Order, SalesHeader_PT."Document Type"::Invoice]) then
-                EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, SalesInvHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
+                EDIExportMgt_LT.CreateEdiExportHandlerEntryEx(Database::"Sales Invoice Header", 0, SalesInvHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
             if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::"Return Order", SalesHeader_PT."Document Type"::"Credit Memo"]) then
-                EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, SalesCrMemoHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
+                EDIExportMgt_LT.CreateEdiExportHandlerEntryEx(Database::"Sales Cr.Memo Header", 0, SalesCrMemoHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
         end;
     end;
 
@@ -976,7 +904,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         if (RetShptHdrNo_P <> '') and
            not PurchaseHeader_PT.Invoice
         then
-            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, RetShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
+            EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Return Shipment Header", 0, RetShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
     end;
 
     procedure ExportOutDesadv(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
@@ -1139,6 +1067,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
+    [Obsolete('#36315: Use ProcessEntryForExport in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
     procedure ExportOutPricat(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
@@ -1210,12 +1139,18 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
-        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
+        MessageName: Text[6];
         NoDocumentsMsg: Label 'No Documents.';
     begin
         if EDIExportHandler_PT.Status = EDIExportHandler_PT.Status::Create then
             Message(NoDocumentsMsg);
+
+        MessageName := GetMessageNameFromOUTDocumentType(EDIExportHandler_PT."EDI Document Type");
+
+        if MessageName = '' then
+            Error(NoMessageNameForEDIDocumentTypeErr, EDIExportHandler_PT."EDI Document Type");
 
         case EDIExportHandler_PT."EDI Document Type" of
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS":
@@ -1240,12 +1175,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                         Page.Run(0, OUTINVRPTHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
-                begin
-                    OUTPRICATHeader_LT.Reset();
-                    OUTPRICATHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                    if not OUTPRICATHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTPRICATHeader_LT);
-                end;
+                BETFNOUTEDIMessageMgt.OpenDocuments(MessageName, EDIExportHandler_PT);
+
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
                 begin
                     OUTORDRSPHeader_LT.Reset();
@@ -1281,9 +1212,16 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
         EDIExport_LP: Page "BET FN EDI Export";
         FashionPurchaseOrder_LP: Page "Purchase Order";
+        MessageName: Text[6];
     begin
+        MessageName := GetMessageNameFromOUTDocumentType(EDIExportHandler_PT."EDI Document Type");
+
+        if MessageName = '' then
+            Error(NoMessageNameForEDIDocumentTypeErr, EDIExportHandler_PT."EDI Document Type");
+
         case EDIExportHandler_PT."EDI Document Type" of
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS":
                 case EDIExportHandler_PT."Source Type" of
@@ -1310,7 +1248,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             end;
                         end;
                 end;
-            EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
+            EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
+                BETFNOUTEDIMessageMgt.OpenSourceDocument(MessageName, EDIExportHandler_PT);
+
+            EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
                 case EDIExportHandler_PT."Source Type" of
                     Database::"Sales Header":
                         begin
@@ -1390,7 +1331,15 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     end;
 
     procedure ProcessEntryForCreation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
+    var
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
+        MessageName: Text[6];
     begin
+        MessageName := GetMessageNameFromOUTDocumentType(EDIExportHandler_PT."EDI Document Type");
+
+        if MessageName = '' then
+            Error(NoMessageNameForEDIDocumentTypeErr, EDIExportHandler_PT."EDI Document Type");
+
         case EDIExportHandler_PT."EDI Document Type" of
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS":
                 CreateExportDocumentForOutOrders(EDIExportHandler_PT);
@@ -1399,7 +1348,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT":
                 CreateExportDocumentForOutInvrpt(EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
-                CreateExportDocumentForOutPricat(EDIExportHandler_PT);
+                BETFNOUTEDIMessageMgt.ProcessEntryForCreation(MessageName, EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
                 CreateExportDocumentForOutOrdrsp(EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
@@ -1411,12 +1360,16 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     procedure ProcessEntryForExport(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
+        MessageName: Text[6];
+        ErrorText: Text;
         IsHandled: Boolean;
     begin
         // Exportiert für alle Datensätze, die Status = Status::Export haben die Export-Container....
         // Manueller Aufruf aus der Liste heraus
         IsHandled := false;
         OnBeforeProcessEntryForExport(EDIExportHandler_PT, IsHandled);
+
         if IsHandled then
             exit;
 
@@ -1437,9 +1390,13 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             ExportOutInvrpt(EDIExportHandler_PT);
 
         // 3. OUT PRICAT
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutPricat(EDIExportHandler_PT);
+        MessageName := GetMessageNameFromOUTDocumentType(EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
+
+        // if there is no PRICAT Message name configured, there can be no OUT PRICAT export handlers
+        if MessageName <> '' then begin
+            EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
+            BETFNOUTEDIMessageMgt.ProcessEntryForExport(MessageName, EDIExportHandler_PT, true, ErrorText);
+        end;
 
         // 4. OUT ORDRSP
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
@@ -1505,7 +1462,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
+        ErrorText: Text;
     begin
         // Funktion für NAS-Aufruf CU
 
@@ -1539,11 +1499,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
 
         // 3. OUT PRICAT
-        if EDISetup_LT."OUT PRICAT Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT PRICAT Header", '', 0, false, HideDialog_G) then begin
+        if EDISetup_LT."PRICAT Message Name" <> '' then begin
+            BETFNEDIExportHandler.Reset();
+            if not BETFNOUTEDIMessageMgt.ProcessEntryForExport(EDISetup_LT."PRICAT Message Name", BETFNEDIExportHandler, false, ErrorText) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT PRICAT");
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, ErrorText, "BET FN EDI Ev. Jnl. Doc. Type"::"OUT PRICAT");
             end;
         end;
 
@@ -1593,13 +1553,19 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
+    [Obsolete('Use UpdateStatusEdiExportHandlerEx instead', '25.5')]
     procedure UpdateStatusEdiExportHandler(EntryNo_P: Integer; Status_P: Option " ",Create,Export,Processed)
-    var
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
     begin
-        if EDIExportHandler_LT.Get(EntryNo_P) then begin
-            EDIExportHandler_LT.Status := Status_P;
-            EDIExportHandler_LT.Modify();
+        UpdateStatusEdiExportHandlerEx(EntryNo_P, Enum::"BET FN EDI Ex. Handler Status".FromInteger(Status_P));
+    end;
+
+    procedure UpdateStatusEdiExportHandlerEx(EntryNo: Integer; Status: Enum "BET FN EDI Ex. Handler Status")
+    var
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+    begin
+        if BETFNEDIExportHandler.Get(EntryNo) then begin
+            BETFNEDIExportHandler.Status := Status;
+            BETFNEDIExportHandler.Modify();
         end;
     end;
 
@@ -1618,7 +1584,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     Clear(OUTINVRPTMgt_LC);
                     if OUTINVRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
                         OUTINVRPTMgt_LC.CreateINVRPTFromEDIExport(EDIExportHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        UpdateStatusEdiExportHandlerEx(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end;
                 end else begin
                     Clear(EDIMgt_LC);
@@ -1630,6 +1596,57 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     EDIExportHandler_PT.Modify();
                 end;
         end;
+    end;
+
+    procedure GetMessageNameFromOUTDocumentType(BETFNEDIOUTDocumentType: Enum "BET FN EDI OUT Document Type"): Text[6]
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        IsHandled: Boolean;
+        Result: Text[6];
+        InvalidEDIOUTDocumentTypeErr: Label 'The EDI OUT Document Type %1 is invalid.', Comment = '%1 EDI OUT Document Type';
+    begin
+        BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+
+        case BETFNEDIOUTDocumentType of
+            BETFNEDIOUTDocumentType::"OUT ORDERS":
+                exit(BETFNEDISetup."ORDERS Message name");
+
+            BETFNEDIOUTDocumentType::"OUT SLSRPT":
+                exit(BETFNEDISetup."SLSRPT Message name");
+
+            BETFNEDIOUTDocumentType::"OUT INVRPT":
+                exit(BETFNEDISetup."INVRPT Message name");
+
+            BETFNEDIOUTDocumentType::"OUT PRICAT":
+                exit(BETFNEDISetup."PRICAT Message Name");
+
+            BETFNEDIOUTDocumentType::"OUT ORDRSP":
+                exit(BETFNEDISetup."ORDRSP Message name");
+
+            BETFNEDIOUTDocumentType::"OUT DESADV":
+                exit(BETFNEDISetup."DESADV Message name");
+
+            BETFNEDIOUTDocumentType::"OUT INVOIC":
+                exit(BETFNEDISetup."INVOIC Message name");
+
+            else begin
+                IsHandled := false;
+                Result := '';
+
+                OnGetMessageNameFromOUTDocumentTypeElseCase(BETFNEDIOUTDocumentType, BETFNEDISetup, Result, IsHandled);
+
+                if not IsHandled then
+                    Error(InvalidEDIOUTDocumentTypeErr, BETFNEDIOUTDocumentType);
+
+                exit(Result);
+            end;
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetMessageNameFromOUTDocumentTypeElseCase(BETFNEDIOUTDocumentType: Enum "BET FN EDI OUT Document Type"; BETFNEDISetup: Record "BET FN EDI Setup"; var Result: Text[6]; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -1653,8 +1670,14 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
     end;
 
+    [Obsolete('#36315: use OnBeforeCheckSendEdiDocumentEx instead', '25.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckSendEdiDocument2(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckSendEdiDocumentEx(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Enum "BET FN EDI OUT Document Type"; IsManualCall: Boolean; CalledBy: Enum "BET FN EDI OUT Processing Type"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 

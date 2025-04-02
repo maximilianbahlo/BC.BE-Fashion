@@ -88,7 +88,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                                 OUTORDRSPHeader2_LT.SetRange("File created", false);
 
                                 if OUTORDRSPHeader2_LT.IsEmpty() then
-                                    EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                    EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                             until TempOUTORDRSPHeaderTemp_LTT.Next() = 0;
                         end;
 
@@ -151,7 +151,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     OUTORDRSPHeader2_LT.SetRange("File created", false);
 
                     if OUTORDRSPHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                     Clear(ExportFileList);
                 end;
             until TempOUTORDRSPHeader_GTT.Next() = 0;
@@ -181,7 +181,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     OUTORDRSPHeader2_LT.SetRange("File created", false);
 
                     if OUTORDRSPHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                 until TempOUTORDRSPHeaderTemp_LTT.Next() = 0;
             end;
             Clear(ExportFileList);

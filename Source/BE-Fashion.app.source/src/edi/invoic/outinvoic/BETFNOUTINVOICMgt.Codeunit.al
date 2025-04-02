@@ -90,7 +90,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                                 OUTINVOICHeader2_LT.SetRange("File created", false);
 
                                 if OUTINVOICHeader2_LT.IsEmpty() then
-                                    EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                    EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                             until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
                         end;
 
@@ -189,7 +189,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader2_LT.SetRange("File created", false);
 
                     if OUTINVOICHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
                     OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                     Clear(ExportFileList);
@@ -222,7 +222,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader2_LT.SetRange("File created", false);
 
                     if OUTINVOICHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
                     OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                 until TempOUTINVOICHeaderTemp_LTT.Next() = 0;

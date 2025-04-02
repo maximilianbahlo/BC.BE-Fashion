@@ -91,7 +91,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                                 OUTPRICATHeader2_LT.SetRange("File created", false);
 
                                 if OUTPRICATHeader2_LT.IsEmpty() then
-                                    EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                    EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                             until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
                         end;
 
@@ -146,7 +146,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTPRICATHeaderTemp_GTT."Message Name", TempOUTPRICATHeaderTemp_GTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTPRICATHeaderTemp_GTT."ID Receiver", ErrorResponse, FullFileName);
-                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
+                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
 
                     OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
                     OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_GTT."No.");
@@ -164,7 +164,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     OUTPRICATHeader2_LT.SetRange("File created", false);
 
                     if OUTPRICATHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
                     Clear(ExportFileList);
                 end;
@@ -177,7 +177,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTPRICATHeaderTemp_LTT."Message Name", TempOUTPRICATHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTPRICATHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
+                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
 
                 repeat
                     OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
@@ -196,7 +196,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     OUTPRICATHeader2_LT.SetRange("File created", false);
 
                     if OUTPRICATHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                 until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
             end;
 
@@ -1076,6 +1076,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             until SalesShipmentLine_LT.Next() = 0;
     end;
 
+    [Obsolete('#36315: Use ResetForNewExport in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
     procedure ReExportToFile(var BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";

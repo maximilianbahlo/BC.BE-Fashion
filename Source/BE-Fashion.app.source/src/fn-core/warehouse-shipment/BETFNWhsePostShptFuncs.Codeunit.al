@@ -277,13 +277,22 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
-        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
-                                                    EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",
-                                                    EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
+        //EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
+        //                                            EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",
+        //                                            EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
 
-        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
+        // the message types DESADV and PRICAT do not use the last parameter
+        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
+                                                      EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",
+                                                      EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
+
+        //EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
+        //                                            EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
+        //                                            EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
+
+        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
-                                                    EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
+                                                    EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" "); //3: Whse. Shipment Post
     end;
 
     /// <summary>

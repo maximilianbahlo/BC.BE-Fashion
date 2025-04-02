@@ -106,7 +106,7 @@ page 5407770 "BET FN EDI Export"
                     EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                 begin
                     Rec.TestField("Document Type", Rec."Document Type"::"OUT INVRPT");
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                 end;
             }
             action("Create OUT SLSRPT (Manual)")
@@ -122,7 +122,7 @@ page 5407770 "BET FN EDI Export"
                 begin
                     Rec.TestField("Document Type", Rec."Document Type"::"OUT SLSRPT");
                     // statt: EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header","Document Type","No.",EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,true,0);
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
                 end;
             }
         }

@@ -215,8 +215,8 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
                     SaleLine_LT.SetRange("Document No.", TempSalesHeader_GT."No.");
                     if not SaleLine_LT.IsEmpty() then begin
                         SalesHeader_LT.Get(TempSalesHeader_GT."Document Type", TempSalesHeader_GT."No.");
-                        if EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type".AsInteger(), SalesHeader_LT."No.",
-                                                                       EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0)
+                        if EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Header", SalesHeader_LT."Document Type".AsInteger(), SalesHeader_LT."No.",
+                                                                       EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ")
                         then begin
                             EDIExportHandler_LT.SetRecFilter();
                             EDIExportMgt_LC.StartCalcEntriesForCreate(EDIExportHandler_LT);
