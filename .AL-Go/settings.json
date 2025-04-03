@@ -10,6 +10,7 @@
   "enableAppSourceCop": true,
   "enableCodeCop": true,
   "enableUICop": true,
+  "vsixFile": "latest",
   "appSourceCopMandatoryAffixes": [
     "BET FN",
     "BETFN"
