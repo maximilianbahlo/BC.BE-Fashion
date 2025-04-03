@@ -28,6 +28,13 @@ page 5079499 "BET FN EDI Event Journal"
                 }
                 field("Event Type"; Rec."Event Type")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37711 Pending - replaced by "EventType"';
+                    ObsoleteTag = '25.5';
+                }
+                field(EventType; Rec.EventType)
+                {
                 }
                 field("Event Date"; Rec."Event Date")
                 {

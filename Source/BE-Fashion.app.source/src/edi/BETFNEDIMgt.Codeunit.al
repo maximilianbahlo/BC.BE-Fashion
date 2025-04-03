@@ -547,9 +547,9 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT.Insert(true);
         EDIEventJournal_PT."Event Timestamp" := CurrentDateTime;
         if Import_P then
-            EDIEventJournal_PT."Event Type" := EDIEventJournal_PT."Event Type"::Import
+            EDIEventJournal_PT.EventType := EDIEventJournal_PT.EventType::Import
         else
-            EDIEventJournal_PT."Event Type" := EDIEventJournal_PT."Event Type"::Export;
+            EDIEventJournal_PT.EventType := EDIEventJournal_PT.EventType::Export;
 
         EDIEventJournal_PT."Start Timestamp" := CurrentDateTime;
         EDIEventJournal_PT.Modify();
@@ -574,7 +574,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal."Document Type" := Enum::"BET FN EDI Ev. Jnl. Doc. Type".FromInteger(DocumentType);
 
         // procedure CreateEventJournalEntry2 is only used for exports
-        EDIEventJournal."Event Type" := EDIEventJournal."Event Type"::Export;
+        EDIEventJournal.EventType := EDIEventJournal.EventType::Export;
 
         EDIEventJournal.Modify();
     end;

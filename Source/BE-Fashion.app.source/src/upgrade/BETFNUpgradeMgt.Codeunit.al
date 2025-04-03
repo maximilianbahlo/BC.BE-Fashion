@@ -337,9 +337,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         end;
 
         // Change Fields in "BET FN EDI Event Journal"
-        if not UpgradeTagMgt.HasUpgradeTag(GetEDIEventJournalFieldChanges()) then begin
+        if not UpgradeTagMgt.HasUpgradeTag(GetEDIEventJournalFieldTag()) then begin
             ChangeEDIEventJournalFields();
-            UpgradeTagMgt.SetUpgradeTag(GetEDIEventJournalFieldChanges());
+            UpgradeTagMgt.SetUpgradeTag(GetEDIEventJournalFieldTag());
+        end;
+
+        // Change Event Type Option to Enum in "BET FN EDI Event Journal"
+        if not UpgradeTagMgt.HasUpgradeTag(GetEDIEventTypeToEnumTag()) then begin
+            ChangeEDIEventTypeToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetEDIEventTypeToEnumTag());
         end;
     end;
 
@@ -2929,7 +2935,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
-    local procedure GetEDIEventJournalFieldChanges(): Code[250]
+    local procedure GetEDIEventJournalFieldTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-37396-EDIEventJournalFieldChanges-20250325');
@@ -2937,6 +2943,34 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion ProcessTypeEnum
 
+    #region EDIEventTypeEnum
+
+    /// <summary>
+    /// Change EDI Event Journal Event Type to Enum. #37711
+    /// </summary>
+    procedure ChangeEDIEventTypeToEnum()
+    var
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+    begin
+        BETFNEDIEventJournal.Reset();
+
+        if not BETFNEDIEventJournal.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDIEventJournal.EventType := Enum::"BET FN EDI Event Type".FromInteger(BETFNEDIEventJournal."Event Type" + 1);
+            BETFNEDIEventJournal.Modify();
+        until BETFNEDIEventJournal.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetEDIEventTypeToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37711-EventTypeEnum-20250402');
+    end;
+
+    #endregion ProcessTypeEnum
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2994,7 +3028,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
         PerCompanyUpgradeTags.Add(GetShippingStationTag());
         PerCompanyUpgradeTags.Add(GetEDIPartnerProcTypeToEnumTag());
-        PerCompanyUpgradeTags.Add(GetEDIEventJournalFieldChanges());
+        PerCompanyUpgradeTags.Add(GetEDIEventJournalFieldTag());
+        PerCompanyUpgradeTags.Add(GetEDIEventTypeToEnumTag());
     end;
 
 
