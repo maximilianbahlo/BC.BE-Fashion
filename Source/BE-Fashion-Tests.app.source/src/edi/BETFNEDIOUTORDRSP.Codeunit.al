@@ -64,12 +64,12 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -301,12 +301,12 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 

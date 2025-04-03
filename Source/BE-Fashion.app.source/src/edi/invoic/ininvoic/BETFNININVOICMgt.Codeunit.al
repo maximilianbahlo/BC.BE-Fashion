@@ -558,7 +558,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         CheckFieldsHeader(ININVOICHeader_PT);
 
         // interne Teilnehmernummer Kreditor finden
-        EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Vendor", 0, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Vendor", Enum::"BET FN EDI Source Part. Type"::Vendor, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             ININVOICHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
@@ -618,7 +618,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         // Prüfen, ob Lagerort gefunden werden kann
 
-        EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Consignee", 2, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Consignee", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             ININVOICHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
@@ -630,7 +630,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         // Prüfen, ob Pay-To Vendor No. gefüllt werden kann
         if ININVOICHeader_PT."GLN Invoicing Party" <> '' then begin
             InternalParticipantNo_L := '';
-            EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Invoicing Party", 0, InternalParticipantNo_L, ErrorText_L);
+            EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Invoicing Party", Enum::"BET FN EDI Source Part. Type"::Vendor, InternalParticipantNo_L, ErrorText_L);
             if ErrorText_L <> '' then begin
                 ININVOICHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,

@@ -88,7 +88,7 @@ page 5079450 "BET FN IN PRICAT"
                 Caption = 'EDI Sender Information';
                 Provider = Control7;
                 SubPageLink = GLN = field("GLN Vendor"),
-                              "Source Type" = const(Vendor),
+                              "SourceType" = const(Vendor),
                               "Source No." = field("Vendor No.");
             }
             part("EDI ungemappte Informationen"; "BET FN EDI Unmapped Info")
@@ -96,7 +96,7 @@ page 5079450 "BET FN IN PRICAT"
                 Caption = 'EDI ungemappte Informationen';
                 Provider = Control7;
                 SubPageLink = GLN = field("GLN Vendor"),
-                              "Source Type" = const(Vendor);
+                              "SourceType" = const(Vendor);
             }
             part("EDI Pricat FactBox"; "BET FN EDI PRICAT FactBox")
             {

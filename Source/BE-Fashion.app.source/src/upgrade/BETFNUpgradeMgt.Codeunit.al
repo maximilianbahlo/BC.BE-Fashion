@@ -347,6 +347,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ChangeEDIEventTypeToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetEDIEventTypeToEnumTag());
         end;
+
+        // Change SourceType Option to Enum  in "BET FN GLN Participants"
+        if not UpgradeTagMgt.HasUpgradeTag(GetSourceTypeOptionToEnumChange()) then begin
+            UpgradeSourceTypeToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetSourceTypeOptionToEnumChange());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2941,7 +2947,50 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('BeFashion-37396-EDIEventJournalFieldChanges-20250325');
     end;
 
-    #endregion ProcessTypeEnum
+    #endregion BETFNEDIEventJournalFieldUpgrade
+
+    #region  UpgradeParticipantSourceTypeToEnum
+    procedure UpgradeSourceTypeToEnum()
+    var
+        GLNParticipants: Record "BET FN GLN Participants";
+        OldOptionValue: Integer;
+    begin
+        GLNParticipants.Reset();
+        if GLNParticipants.FindSet() then
+            repeat
+                OldOptionValue := GLNParticipants."Source Type";
+
+                case OldOptionValue of
+                    0:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::Vendor;
+                    1:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::Customer;
+                    2:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::Location;
+                    3:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::"Ship-to Address";
+                    5:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::"Own ILN";
+                    8:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::"Bill-to Address";
+                    4, 6, 7:
+                        GLNParticipants."SourceType" := Enum::"BET FN EDI Source Part. Type"::" ";
+                    else
+                        Error('Unexpected Option Value: %1', OldOptionValue);
+                end;
+
+                GLNParticipants.Modify();
+            until GLNParticipants.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetSourceTypeOptionToEnumChange(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37690-SourceTypeOptionToEnumChange-20250401');
+    end;
+
+    #endregion  UpgradeParticipantSourceTypeToEnum
 
     #region EDIEventTypeEnum
 
@@ -3028,6 +3077,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
         PerCompanyUpgradeTags.Add(GetShippingStationTag());
         PerCompanyUpgradeTags.Add(GetEDIPartnerProcTypeToEnumTag());
+        PerCompanyUpgradeTags.Add(GetSourceTypeOptionToEnumChange());
         PerCompanyUpgradeTags.Add(GetEDIEventJournalFieldTag());
         PerCompanyUpgradeTags.Add(GetEDIEventTypeToEnumTag());
     end;

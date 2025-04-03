@@ -223,7 +223,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         {
 
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("GLN Vendor (internal)"),
-                                                                         "Source Type" = const(Vendor)));
+                                                                         "SourceType" = const(Vendor)));
             Caption = 'GLN Participant Name';
             Editable = false;
             FieldClass = FlowField;

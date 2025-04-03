@@ -291,7 +291,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             end;
 
             // interne Teilnehmernummer
-            EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_LT."GLN Vendor", 0, InternalParticipantNo_L, ErrorText_L);
+            EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_LT."GLN Vendor", Enum::"BET FN EDI Source Part. Type"::Vendor, InternalParticipantNo_L, ErrorText_L);
             if ErrorText_L <> '' then begin
                 INORDRSPHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Header", INORDRSPHeader_PT."No.", 0,
@@ -330,7 +330,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
             // Holen interne Teilnehmernummer Pay-TO
             if INORDRSPLine_LT."GLN Invoicing Party" <> '' then begin
-                EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_LT."GLN Vendor", 1, InternalParticipantNo_L, ErrorText_L);
+                EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_LT."GLN Vendor", Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_L);
                 if ErrorText_L <> '' then begin
                     INORDRSPHeader_PT."Has Error" := true;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Header", INORDRSPHeader_PT."No.", 0,
@@ -450,7 +450,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
 
         //Holen der Lagerortinformationen....
-        EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_PT."GLN Branch", 2, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_PT."GLN Branch", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             INORDRSPLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",

@@ -355,7 +355,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //### KOPF (Übertragung) ###
         //Empfänger ID
-        if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', ErrorText_L) then begin
+        if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L) then begin
             INORDERSHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS ID Receiver NotValid", ErrorText_L, INORDERSHeader_PT.FieldCaption("ID Receiver"));
         end;
@@ -895,7 +895,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if IsHandled then
             exit;
 
-        if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Customer", 1, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
+        if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Customer", Enum::"BET FN EDI Source Part. Type"::Customer, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
             INORDERSHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Customer"));
         end else begin
@@ -923,7 +923,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if IsHandled then
             exit;
         if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then
-            if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Invoice Recipient", 1, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
+            if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Invoice Recipient", Enum::"BET FN EDI Source Part. Type"::Customer, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
                 INORDERSHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
             end else begin
@@ -952,7 +952,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if IsHandled then
             exit;
         if INORDERSHeader."GLN Consignee" <> '' then begin
-            if EDIMgt_LC.GetInternalParticipantNo3(INORDERSHeader."GLN Consignee", 3, INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
+            if EDIMgt_LC.GetInternalParticipantNo3(INORDERSHeader."GLN Consignee", Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
                 INORDERSHeader."Ship-to Code" := CodeBuffer_L
             else begin
                 INORDERSHeader."Has Error" := true;

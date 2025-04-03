@@ -75,12 +75,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -199,12 +199,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -329,12 +329,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -454,12 +454,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -592,12 +592,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -740,12 +740,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -889,12 +889,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -1113,12 +1113,12 @@ codeunit 92065 "BET FN EDI IN INVRPT"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNSender.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNReceiver, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNReceiver.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 

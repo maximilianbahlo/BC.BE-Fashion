@@ -267,7 +267,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0));
 
         // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann.... (an Hand des EDI Partner Codes ermitteln...)
-        EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -276,7 +276,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
         // Prüfen, ob eine GLN für die Empfänger ID ermittelt werden kann ...
         if EDIMgt_PC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -296,7 +296,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         EDIErrorCodesSetup_LT.Get();
 
         // Prüfen, ob eine GLN für die Debitor GLN ermittelt werden kann ...
-        EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -304,8 +304,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         end;
 
         // Prüfen, ob eine GLN für den Warenempfänger gefunden werden kann ...
-        if EDIMgt_PC.GetGLN(3, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code", ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        if EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code", ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -391,9 +391,9 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         // Empfänger ID
         OUTORDRSPHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(OUTORDRSPHeader_PT."EDI Partner Code", ErrorText_L);
         if OUTORDRSPHeader_PT."ID Receiver" = '' then
-            OUTORDRSPHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+            OUTORDRSPHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         // Sender ID
-        OUTORDRSPHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTORDRSPHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
         OUTORDRSPHeader_PT."Source Type" := Database::"Sales Header";
         OUTORDRSPHeader_PT."Source Subtype" := SalesHeader_PT."Document Type";
@@ -439,19 +439,19 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT."Shipment Date from" := EDIMgt_LC.ConvertInternalDate(SalesLine_PT."Shipment Date");
         OUTORDRSPLine_LT."Shipment Date to" := EDIMgt_LC.ConvertInternalDate(SalesLine_PT."Shipment Date");
 
-        OUTORDRSPLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
-        OUTORDRSPLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTORDRSPLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        OUTORDRSPLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
         if SalesHeader_PT."Ship-to Code" <> '' then begin
             ShipToCode_LT.Get(SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code");
-            OUTORDRSPLine_LT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code", ErrorText_L)
+            OUTORDRSPLine_LT."GLN Consignee" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code", ErrorText_L)
         end;
 
         if OUTORDRSPLine_LT."GLN Consignee" = '' then
             OUTORDRSPLine_LT."GLN Consignee" := OUTORDRSPLine_LT."GLN Customer";
 
-        OUTORDRSPLine_LT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Bill-to Customer No.", '', ErrorText_L);
-        OUTORDRSPLine_LT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTORDRSPLine_LT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+        OUTORDRSPLine_LT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTORDRSPLine_LT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesLine_PT."Currency Code");
         OUTORDRSPLine_LT."Sales Campaign Code" := '';
         OUTORDRSPLine_LT."Price Catalog Code" := '';

@@ -1037,7 +1037,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit('');
 
         GLNParticipants_LT.Reset();
-        GLNParticipants_LT.SetRange("Source Type", ParticipantType_P);
+        GLNParticipants_LT.SetRange("SourceType", ParticipantType_P);
         GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
         GLNParticipants_LT.SetFilter("Source No. 2", Ship_BillToCode_P);
         GLNParticipants_LT.SetRange("Parameter 1", Parameter_P);
@@ -1071,7 +1071,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    internal procedure GetGLN(ParticipantType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text): Text[13]
+    internal procedure GetGLN(ParticipantType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text): Text[13]
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         ReturnValue: Text[13];
@@ -1079,15 +1079,19 @@ codeunit 5079459 "BET FN EDI Mgt"
         DummyParam: Code[10];
     begin
         DummyParam := '';
-        this.OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, ReturnValue, IsHandled);
+        this.OnBeforeGetGLN(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
 
-        this.OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
+        this.OnBeforeGetGLN2(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
 
-        this.OnBeforeGetGLN3(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
+        this.OnBeforeGetGLN3(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
+        this.OnBeforeRetrieveGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
         ErrorText_P := '';
@@ -1098,7 +1102,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit('');
 
         GLNParticipants_LT.Reset();
-        GLNParticipants_LT.SetRange("Source Type", ParticipantType_P);
+        GLNParticipants_LT.SetRange("SourceType", ParticipantType_P);
         GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
         GLNParticipants_LT.SetFilter("Source No. 2", Ship_BillToCode_P);
 
@@ -1149,7 +1153,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         GLNParticipants_LT.Reset();
         GLNParticipants_LT.SetRange(GLN, GLN_P);
-        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        GLNParticipants_LT.SetRange("SourceType", SourceType_P);
         if Parameter_L <> '' then
             GLNParticipants_LT.SetFilter("Parameter 1", '%1|%2', '', Parameter_L);
 
@@ -1181,7 +1185,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    internal procedure GetInternalParticipantNo4(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
+    internal procedure GetInternalParticipantNo4(GLN_P: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type"; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
     begin
@@ -1192,7 +1196,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         GLNParticipants_LT.Reset();
         GLNParticipants_LT.SetRange(GLN, GLN_P);
-        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        GLNParticipants_LT.SetRange("SourceType", SourceType_P);
 
         case GLNParticipants_LT.Count of
             0://kein Treffer;
@@ -1237,7 +1241,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         GLNParticipants_LT.Reset();
         GLNParticipants_LT.SetRange(GLN, GLN_P);
-        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        GLNParticipants_LT.SetRange("SourceType", SourceType_P);
         GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
 
         if Parameter_L <> '' then
@@ -1268,7 +1272,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    internal procedure GetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
+    internal procedure GetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type"; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
     begin
@@ -1280,7 +1284,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         GLNParticipants_LT.Reset();
         GLNParticipants_LT.SetRange(GLN, GLN_P);
-        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        GLNParticipants_LT.SetRange("SourceType", SourceType_P);
         GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
 
         case GLNParticipants_LT.Count of
@@ -1468,11 +1472,11 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIMgt_LC.SetSkipError(true);
         case EDIPartner_LT."Message Receiver Type" of
             EDIPartner_LT."Message Receiver Type"::"Own GLN":
-                GLN_RP := EDIMgt_LC.GetGLN(5, '', '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_P); // Mark
             EDIPartner_LT."Message Receiver Type"::Customer:
-                GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Receiver", '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, EDIPartner_LT."Message Receiver", '', ErrorText_P);
             EDIPartner_LT."Message Receiver Type"::Vendor:
-                GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Receiver", '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIPartner_LT."Message Receiver", '', ErrorText_P);
         end;
 
         exit(GLN_RP);
@@ -1523,11 +1527,11 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIMgt_LC.SetSkipError(true);
         case EDIPartner_LT."Message Sender Type" of
             EDIPartner_LT."Message Sender Type"::"Own GLN":
-                GLN_RP := EDIMgt_LC.GetGLN(5, '', '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_P);
             EDIPartner_LT."Message Sender Type"::Customer:
-                GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Sender", '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, EDIPartner_LT."Message Sender", '', ErrorText_P);
             EDIPartner_LT."Message Sender Type"::Vendor:
-                GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Sender", '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIPartner_LT."Message Sender", '', ErrorText_P);
         end;
 
         exit(GLN_RP);
@@ -2487,8 +2491,14 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
     end;
 
+    [Obsolete('#37690 Pending removal - option replaced by enum: use OnBeforeGetGLN.. instead', '25.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetGLN3(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRetrieveGLN(ParticipantType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
     begin
     end;
 

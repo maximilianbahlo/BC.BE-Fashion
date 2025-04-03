@@ -295,7 +295,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079401; "BET FN No Of GLN"; Integer)
         {
 
-            CalcFormula = count("BET FN GLN Participants" where("Source Type" = filter(Location),
+            CalcFormula = count("BET FN GLN Participants" where("SourceType" = filter(Location),
                                                           "Source No." = field(Code)));
             Caption = 'No. of GLNs';
             Editable = false;

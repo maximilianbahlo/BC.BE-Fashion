@@ -79,22 +79,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -269,22 +269,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -448,22 +448,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -592,22 +592,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -854,22 +854,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -1028,22 +1028,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -1177,22 +1177,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 
@@ -1330,22 +1330,22 @@ codeunit 92055 "BET FN EDI IN ORDER"
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNCustomer, '9529869130457');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."Source Type"::Customer, Customer."No.", '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNCustomer.GLN, BETFNGLNParticipants."SourceType"::Customer, Customer."No.", '');
 
         // [GIVEN] GLN for Ship to Address
         BETFNLibraryEDI.CreateGLN(BETFNGLNConsignee, '9525060353459');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."Source Type"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNConsignee.GLN, BETFNGLNParticipants."SourceType"::"Ship-to Address", Customer."No.", ShiptoAddressCode);
 
         // [GIVEN] GLN for Location
         BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."SourceType"::Location, Location.Code, '');
 
         // [GIVEN] Own ILN
         BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
         BETFNGLNParticipants.Modify();
 

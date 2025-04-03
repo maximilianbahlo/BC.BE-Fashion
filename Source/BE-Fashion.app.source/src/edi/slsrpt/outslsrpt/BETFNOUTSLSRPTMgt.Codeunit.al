@@ -618,14 +618,14 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
         OUTSLSRPTHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIExportHeader_PT."EDI Partner Code", ErrorText_L);
         if OUTSLSRPTHeader_PT."ID Receiver" = '' then
-            OUTSLSRPTHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(0, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
+            OUTSLSRPTHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
 
 
         // ID des Senders.... (an Hand des EDI Partner Codes ermitteln...)
-        OUTSLSRPTHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTSLSRPTHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
-        OUTSLSRPTHeader_PT."GLN Sender/Seller" := EDIMgt_LC.GetGLN(2, EDIExportHeader_PT."Location Code", '', ErrorText_L);
-        OUTSLSRPTHeader_PT."GLN Receiver/Supplier" := EDIMgt_LC.GetGLN(0, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
+        OUTSLSRPTHeader_PT."GLN Sender/Seller" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, EDIExportHeader_PT."Location Code", '', ErrorText_L);
+        OUTSLSRPTHeader_PT."GLN Receiver/Supplier" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
 
         OUTSLSRPTHeader_PT."Salesreport No." := OUTSLSRPTHeader_PT."No.";
 
@@ -670,7 +670,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         OUTSLSRPTLine."Line No." := NextLineNo;
         OUTSLSRPTLine.Insert();
 
-        OUTSLSRPTLine."GLN Point of Sale" := EDIMgt.GetGLN(2, EDIExportLine."Location Code", '', ErrorText);
+        OUTSLSRPTLine."GLN Point of Sale" := EDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, EDIExportLine."Location Code", '', ErrorText);
         OUTSLSRPTLine."Sales Period Beginning" := EDIMgt.ConvertInternalDate(EDIExportLine."Posting Date");
         OUTSLSRPTLine."Sales Period End" := EDIMgt.ConvertInternalDate(EDIExportLine."Posting Date");
 
@@ -724,7 +724,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
             // GLN Empfänger überprüfen !!
             if EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIExportHeader_PT."EDI Partner Code", ErrorText_L) = '' then
-                EDIMgt_LC.GetGLN(0, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
+                EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -732,7 +732,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             end;
 
             // GLN Kreditor überprüfen !!
-            EDIMgt_LC.GetGLN(0, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
+            EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIExportHeader_PT."Vendor No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -740,7 +740,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             end;
 
             // GLN Lagerort überprüfen !!
-            EDIMgt_LC.GetGLN(2, EDIExportHeader_PT."Location Code", '', ErrorText_L);
+            EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Location, EDIExportHeader_PT."Location Code", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -748,7 +748,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             end;
 
             // GLN Absender überprüfen !!
-            EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+            EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",

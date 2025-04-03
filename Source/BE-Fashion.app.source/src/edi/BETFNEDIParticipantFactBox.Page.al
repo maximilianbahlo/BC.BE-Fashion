@@ -25,6 +25,13 @@ page 5407760 "BET FN EDI Participant FactBox"
                 }
                 field("Source Type"; Rec."Source Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37690 Pending - replaced by "SourceType" Enum';
+                    ObsoleteTag = '25,5';
+                    Visible = false;
+                }
+                field("SourceType"; Rec."SourceType")
+                {
                 }
                 field("Source No. 2"; Rec."Source No. 2")
                 {
@@ -110,7 +117,7 @@ page 5407760 "BET FN EDI Participant FactBox"
         Clear(UnmappedBrands_G);
         Clear(UnmappedColours_G);
 
-        if Rec."Source Type" = Rec."Source Type"::Vendor then
+        if Rec."SourceType" = Rec."SourceType"::Vendor then
             CalcValues();
 
         this.EDIFieldsVisibility := false;

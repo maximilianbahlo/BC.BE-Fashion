@@ -65,7 +65,7 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
         field(5079441; "BET FN No Of GLN"; Integer)
         {
 
-            CalcFormula = count("BET FN GLN Participants" where("Source Type" = const("Ship-to Address"),
+            CalcFormula = count("BET FN GLN Participants" where("SourceType" = const("Ship-to Address"),
                                                           "Source No." = field("Customer No."),
                                                           "Source No. 2" = field(Code)));
             Caption = 'No. of GLN';

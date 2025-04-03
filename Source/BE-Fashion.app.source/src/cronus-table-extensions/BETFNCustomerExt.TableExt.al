@@ -396,7 +396,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079459; "BET FN No Of Customer GLN"; Integer)
         {
 
-            CalcFormula = count("BET FN GLN Participants" where("Source Type" = filter(Customer),
+            CalcFormula = count("BET FN GLN Participants" where("SourceType" = filter(Customer),
                                                           "Source No." = field("No.")));
             Caption = 'No. of Customer GLN';
             Editable = false;

@@ -311,15 +311,15 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_PT."Error Text" := '';
 
 
-        if EDIMgt_LC.GetGLN(5, '', '', ErrorText_L) = '' then begin
+        if EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L) = '' then begin
             INSLSRPTHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("ID Receiver"));
         end;
 
-        if INSLSRPTHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', ErrorText_L) then begin
+        if INSLSRPTHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L) then begin
             INSLSRPTHeader_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IDReceiverDoesNotMatchErr, INSLSRPTHeader_PT."ID Receiver", EDIMgt_LC.GetGLN(5, '', '', TextText_L));
+            ErrorText_L := StrSubstNo(IDReceiverDoesNotMatchErr, INSLSRPTHeader_PT."ID Receiver", EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', TextText_L));
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("ID Receiver"));
         end;
@@ -535,7 +535,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         //1. Verkauf an
         INSLSRPTLine_PT."Sell-to Customer No." := '';
 
-        EDIMgt_LC.GetInternalParticipantNo4(INSLSRPTLine_PT."GLN Point of Sale", 1, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(INSLSRPTLine_PT."GLN Point of Sale", Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_L);
         INSLSRPTLine_PT."Sell-to Customer No." := InternalParticipantNo_L;
         if InternalParticipantNo_L = '' then begin
             INSLSRPTLine_PT."Has Error" := true;

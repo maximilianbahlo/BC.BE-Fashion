@@ -144,7 +144,7 @@ page 5079493 "BET FN IN DESADV"
                 Caption = 'EDI Sender Information';
                 Provider = Control1000000042;
                 SubPageLink = GLN = field("GLN Vendor"),
-                              "Source Type" = const(Vendor);
+                              "SourceType" = const(Vendor);
             }
             part("EDI Error Code Header FactBox"; "BET FN EDI Error Codes Assgd")
             {

@@ -106,7 +106,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         field(5079446; "BET FN No Of Vendor GLN"; Integer)
         {
 
-            CalcFormula = count("BET FN GLN Participants" where("Source Type" = const(Vendor),
+            CalcFormula = count("BET FN GLN Participants" where("SourceType" = const(Vendor),
                                                           "Source No." = field("No.")));
             Caption = 'No. of Vendor GLN';
             Editable = false;

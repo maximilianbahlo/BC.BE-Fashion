@@ -321,7 +321,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Kopf Übertragung
         if GetINVOICReceiverFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -331,7 +331,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Absender ID - Eigene GLN
         if EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -357,7 +357,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Käufer
-        EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -365,7 +365,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Kreditor
-        EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -377,9 +377,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OnBeforeCheckGoodsRecipientSlsInv(EDIPartner_LT, SalesInvoiceHeader_PT, SkipCheckGoodsRecipient);
         if not SkipCheckGoodsRecipient then begin
             if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
-                EDIMgt_PC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", ErrorText_L)
+                EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", ErrorText_L)
             else
-                EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+                EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Sell-to Customer No.", '', ErrorText_L);
 
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -392,7 +392,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SkipCheckInvoiceRecipient := false;
         OnBeforeCheckInvoiceRecipientSlsInv(EDIPartner_LT, SalesInvoiceHeader_PT, SkipCheckInvoiceRecipient);
         if not SkipCheckInvoiceRecipient then begin
-            EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -401,7 +401,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Rechnungssteller
-        EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -689,7 +689,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Kopf Übertragung
         if GetINVOICReceiverFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -699,7 +699,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Absender ID - Eigene GLN
         if EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L) = '' then
-            EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -725,7 +725,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Käufer
-        EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -733,7 +733,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Kreditor
-        EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -742,9 +742,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //GLN Warenempfänger
         if SalesCrMemoHeader_PT."Ship-to Code" <> '' then
-            EDIMgt_PC.GetGLN(3, SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", ErrorText_L)
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", ErrorText_L)
         else
-            EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Sell-to Customer No.", '', ErrorText_L);
 
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
@@ -756,7 +756,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SkipCheckInvoiceRecipient := false;
         OnBeforeCheckInvoiceRecipientCrMemo(EDIPartner_LT, SalesCrMemoHeader_PT, SkipCheckInvoiceRecipient);
         if not SkipCheckInvoiceRecipient then begin
-            EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+            EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
             if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -765,7 +765,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Rechnungssteller
-        EDIMgt_PC.GetGLN(5, '', '', ErrorText_L);
+        EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -1057,11 +1057,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", ErrorText_L);
         if OUTINVOICHeader_PT."ID Receiver" = '' then
-            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
 
         OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", ErrorText_L);
         if OUTINVOICHeader_PT."ID Sender" = '' then
-            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
         //Kopfsatz 1
         OUTINVOICHeader_PT."Record Key 2" := 'INVKOP';
@@ -1079,19 +1079,19 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Delivery Receipt No." := '';
         OUTINVOICHeader_PT."Customer Order No." := '';
         OUTINVOICHeader_PT."Invoice No. Ref. Credit Memo" := '';
-        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Customer" := EDIMgt_LC.GetVATID(1, SalesInvoiceHeader_PT."Sell-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Vendor" := EDIMgt_LC.GetVATID(0, '', true);
 
         if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
-            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", ErrorText_L)
+            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", ErrorText_L)
         else
             OUTINVOICHeader_PT."GLN Consignee" := OUTINVOICHeader_PT."GLN Customer";
 
-        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesInvoiceHeader_PT."Bill-to Customer No.", '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoice Recipient" := EDIMgt_LC.GetVATID(1, SalesInvoiceHeader_PT."Bill-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoicing Party" := EDIMgt_LC.GetVATID(0, '', true);
         OUTINVOICHeader_PT."VAT %" := '';
         OUTINVOICHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesInvoiceHeader_PT."Currency Code");
@@ -1358,7 +1358,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //61 - 70
         OUTINVOICHeaderExtension_LT."Business Letter Details" := '';
         OUTINVOICHeaderExtension_LT."Customer Vendor No." := BillToCustomer_LT."Our Account No.";
-        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 1"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 2"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 3" := '';
@@ -1540,11 +1540,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", ErrorText_L);
         if OUTINVOICHeader_PT."ID Receiver" = '' then
-            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
 
         OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", ErrorText_L);
         if OUTINVOICHeader_PT."ID Sender" = '' then
-            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
 
         //Kopfsatz 1
         OUTINVOICHeader_PT."Record Key 2" := 'INVKOP';
@@ -1562,19 +1562,19 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Delivery Receipt No." := '';
         OUTINVOICHeader_PT."Customer Order No." := '';
         OUTINVOICHeader_PT."Invoice No. Ref. Credit Memo" := '';
-        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Sell-to Customer No.", '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Customer" := EDIMgt_LC.GetVATID(1, SalesCrMemoHeader_PT."Sell-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Vendor" := EDIMgt_LC.GetVATID(0, '', true);
 
         if SalesCrMemoHeader_PT."Ship-to Code" <> '' then
-            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", ErrorText_L)
+            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Ship-to Address", SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", ErrorText_L)
         else
             OUTINVOICHeader_PT."GLN Consignee" := OUTINVOICHeader_PT."GLN Customer";
 
-        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesCrMemoHeader_PT."Bill-to Customer No.", '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoice Recipient" := EDIMgt_LC.GetVATID(1, SalesCrMemoHeader_PT."Bill-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoicing Party" := EDIMgt_LC.GetVATID(0, '', true);
         OUTINVOICHeader_PT."VAT %" := '';
         OUTINVOICHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesCrMemoHeader_PT."Currency Code");
@@ -1837,7 +1837,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //61 - 70
         OUTINVOICHeaderExtension_LT."Business Letter Details" := '';
         OUTINVOICHeaderExtension_LT."Customer Vendor No." := BillToCustomer_LT."Our Account No.";
-        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', ErrorText_L);
+        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L);
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 1"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 2"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 3" := '';
@@ -1994,9 +1994,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIMgt_LC.SetSkipError(true);
         case EDIPartner_LT."Message Receiver Type" of
             EDIPartner_LT."Message Receiver Type INVOIC"::Customer:
-                GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Receiver INVOIC", '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, EDIPartner_LT."Message Receiver INVOIC", '', ErrorText_P);
             EDIPartner_LT."Message Receiver Type INVOIC"::Vendor:
-                GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Receiver INVOIC", '', ErrorText_P);
+                GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIPartner_LT."Message Receiver INVOIC", '', ErrorText_P);
             else
                 GLN_RP := '';
         end;

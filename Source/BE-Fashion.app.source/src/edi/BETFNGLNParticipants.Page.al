@@ -27,6 +27,13 @@ page 5407753 "BET FN GLN Participants"
                 }
                 field("Source Type"; Rec."Source Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37690 Pending - replaced by "Source Type Enum"';
+                    ObsoleteTag = '25.5';
+                    Visible = false;
+                }
+                field("Source Type Enum"; Rec."SourceType")
+                {
                 }
                 field("Source No."; Rec."Source No.")
                 {

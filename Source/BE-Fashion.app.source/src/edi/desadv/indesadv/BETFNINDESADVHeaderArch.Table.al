@@ -191,7 +191,7 @@ table 5079483 "BET FN IN DESADV Header Arch"
         {
 
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Sender"),
-                                                                         "Source Type" = const(Vendor)));
+                                                                         "SourceType" = const(Vendor)));
             Caption = 'GLN Participant Name';
             Editable = false;
             FieldClass = FlowField;

@@ -100,7 +100,7 @@ table 5079450 "BET FN IN PRICAT Header"
         {
 
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Sender"),
-                                                                         "Source Type" = const(Vendor)));
+                                                                         "SourceType" = const(Vendor)));
             Caption = 'GLN Participant Name';
             Editable = false;
             FieldClass = FlowField;

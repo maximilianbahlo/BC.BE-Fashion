@@ -826,7 +826,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         Clear(Parameter);
         //Neue Funktion zum holen des Kreditoren
-        if (not BETFNEDIMgt.GetInternalParticipantNo4(BETFNINPRICATLine."GLN Vendor", 0, VendorNo, ErrorText)) and
+        if (not BETFNEDIMgt.GetInternalParticipantNo4(BETFNINPRICATLine."GLN Vendor", Enum::"BET FN EDI Source Part. Type"::Vendor, VendorNo, ErrorText)) and
            ((BETFNINPRICATLine."Vendor No." <> VendorNo) or (VendorNo = ''))
         then begin
             //Prüfen, ob die GLN bereits in der GLN-Tabelle angelegt ist
@@ -841,12 +841,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             //Wenn nicht, dann anlegen
             BETFNGLNParticipants.Reset();
             BETFNGLNParticipants.SetRange(GLN, BETFNINPRICATLine."GLN Vendor");
-            BETFNGLNParticipants.SetRange("Source Type", BETFNGLNParticipants."Source Type"::Vendor);       //Vendor
+            BETFNGLNParticipants.SetRange("SourceType", BETFNGLNParticipants."SourceType"::Vendor);       //Vendor
             BETFNGLNParticipants.SetRange("Source No.", '');
             if not BETFNGLNParticipants.FindFirst() then begin
                 BETFNGLNParticipants.Init();
                 BETFNGLNParticipants.GLN := BETFNINPRICATLine."GLN Vendor";
-                BETFNGLNParticipants."Source Type" := BETFNGLNParticipants."Source Type"::Vendor;
+                BETFNGLNParticipants."SourceType" := BETFNGLNParticipants."SourceType"::Vendor;
                 BETFNGLNParticipants.Insert(true);
             end;
 

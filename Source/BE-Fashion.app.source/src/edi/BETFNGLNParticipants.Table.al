@@ -32,17 +32,26 @@ table 5407702 "BET FN GLN Participants"
             OptionCaption = 'Vendor,Customer,Location,Ship-to Address,,Own ILN';
             OptionMembers = Vendor,Customer,Location,"Ship-to Address",,"Own ILN";
             ToolTip = 'Specifies the Source Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37690 Pending - replaced by "Source Type Enum"';
+            ObsoleteTag = '25.5';
+        }
+        field(50; "SourceType"; Enum "BET FN EDI Source Part. Type")
+        {
+            Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type.';
+            ValuesAllowed = Vendor, Customer, Location, "Ship-to Address", "Own ILN";
         }
         field(6; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            TableRelation = if ("Source Type" = const(Vendor)) Vendor
+            TableRelation = if ("SourceType" = const(Vendor)) Vendor
             else
-            if ("Source Type" = const(Customer)) Customer
+            if ("SourceType" = const(Customer)) Customer
             else
-            if ("Source Type" = const(Location)) Location
+            if ("SourceType" = const(Location)) Location
             else
-            if ("Source Type" = const("Ship-to Address")) Customer;
+            if ("SourceType" = const("Ship-to Address")) Customer;
             ToolTip = 'Specifies the Source No.';
             trigger OnValidate()
             var
@@ -50,24 +59,24 @@ table 5407702 "BET FN GLN Participants"
                 Location_LT: Record Location;
                 Vendor_LT: Record Vendor;
             begin
-                if "Source Type" = "Source Type"::"Own ILN" then
+                if "SourceType" = "SourceType"::"Own ILN" then
                     TestField("Source No.", '');
 
                 if "Source No." <> '' then
-                    case "Source Type" of
-                        "Source Type"::Vendor:
+                    case "SourceType" of
+                        "SourceType"::Vendor:
                             begin
                                 Vendor_LT.Get("Source No.");
                                 "Source Name" := Vendor_LT.Name;
                                 "Source Name 2" := Vendor_LT."Name 2";
                             end;
-                        "Source Type"::Customer:
+                        "SourceType"::Customer:
                             begin
                                 Customer_LT.Get("Source No.");
                                 "Source Name" := Customer_LT.Name;
                                 "Source Name 2" := Customer_LT."Name 2";
                             end;
-                        "Source Type"::Location:
+                        "SourceType"::Location:
                             begin
                                 Location_LT.Get("Source No.");
                                 "Source Name" := Location_LT.Name;
@@ -84,14 +93,14 @@ table 5407702 "BET FN GLN Participants"
         field(7; "Source No. 2"; Code[10])
         {
             Caption = 'Source No. 2';
-            TableRelation = if ("Source Type" = const("Ship-to Address")) "Ship-to Address".Code where("Customer No." = field("Source No."));
+            TableRelation = if ("SourceType" = const("Ship-to Address")) "Ship-to Address".Code where("Customer No." = field("Source No."));
             ToolTip = 'Specifies the Source No. 2.';
             trigger OnValidate()
             var
                 ShipToAdress_LT: Record "Ship-to Address";
             begin
                 if "Source No. 2" <> '' then begin
-                    TestField("Source Type", "Source Type"::"Ship-to Address");
+                    TestField("SourceType", "SourceType"::"Ship-to Address");
 
                     ShipToAdress_LT.Get("Source No.", "Source No. 2");
                     "Source Name" := ShipToAdress_LT.Name;

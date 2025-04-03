@@ -44,7 +44,7 @@ codeunit 92012 "BET FN Library - EDI"
     end;
 
     [Obsolete('#37238 Pending removal - usage of obsolete parameter, replaced by internal proc. "CreateGLNParticipant" without "Parameter 1', '25.5')]
-    procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; SourceNo: Code[20]; SourceNo2: Code[20]; Parameter1: Code[10])
+    procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; SourceNo: Code[20]; SourceNo2: Code[20]; Parameter1: Code[10])
     var
         RecordRef: RecordRef;
     begin
@@ -60,7 +60,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNGLNParticipants.Insert();
     end;
 
-    internal procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; SourceNo: Code[20]; SourceNo2: Code[20])
+    internal procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Enum "BET FN EDI Source Part. Type"; SourceNo: Code[20]; SourceNo2: Code[20])
     var
         RecordRef: RecordRef;
     begin
@@ -68,7 +68,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNGLNParticipants.GLN := GLN;
         RecordRef.GetTable(BETFNGLNParticipants);
         BETFNGLNParticipants."Line No." := LibraryUtility.GetNewLineNo(RecordRef, BETFNGLNParticipants.FieldNo("Line No."));
-        BETFNGLNParticipants."Source Type" := SourceType;
+        BETFNGLNParticipants."SourceType" := SourceType;
         BETFNGLNParticipants.Validate("Source No.", SourceNo);
         if SourceNo2 <> '' then
             BETFNGLNParticipants.Validate("Source No. 2", SourceNo2);
@@ -243,7 +243,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNGLNParticipants: Record "BET FN GLN Participants";
     begin
         CreateGLN(BETFNGLN);
-        CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '');
+        CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."SourceType"::"Own ILN", '', '');
         BETFNGLNParticipants."Attached to Company" := CopyStr(CompanyName(), 1, MaxStrLen(BETFNGLNParticipants."Attached to Company"));
         BETFNGLNParticipants.Modify();
     end;

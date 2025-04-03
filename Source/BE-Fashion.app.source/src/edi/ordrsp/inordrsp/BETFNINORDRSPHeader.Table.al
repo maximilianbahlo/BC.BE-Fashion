@@ -200,7 +200,7 @@ table 5079469 "BET FN IN ORDRSP Header"
         {
 
             CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("GLN Vendor (internal)"),
-                                                                         "Source Type" = const(Vendor)));
+                                                                         "SourceType" = const(Vendor)));
             Caption = 'GLN Participant Name';
             Editable = false;
             FieldClass = FlowField;

@@ -719,7 +719,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ErrorText_L: Text;
     begin
         Clear(EDIMgt_LC);
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIPartner_P := '';
             exit(false);
@@ -737,7 +737,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ErrorText_L: Text;
     begin
         Clear(EDIMgt_LC);
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIPartner_P := '';
             exit(false);
@@ -760,7 +760,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         LocationCode_P := '';
         CustomerNo_P := '';
 
-        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, InternalParticipantNo_L, ErrorText_P);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_P);
         if ErrorText_P <> '' then begin
             LocationCode_P := '';
             exit(false);
@@ -793,7 +793,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         LocationCode := '';
         CustomerNo := '';
 
-        EDIMgt.GetInternalParticipantNo4(GLN, 1, InternalParticipantNo, ErrorText);
+        EDIMgt.GetInternalParticipantNo4(GLN, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo, ErrorText);
         if ErrorText <> '' then begin
             LocationCode := '';
             exit(false);

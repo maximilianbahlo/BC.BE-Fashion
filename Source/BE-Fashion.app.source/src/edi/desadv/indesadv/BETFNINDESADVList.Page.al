@@ -100,7 +100,7 @@ page 5079495 "BET FN IN DESADV List"
             {
                 Caption = 'EDI Sender Information';
                 SubPageLink = GLN = field("GLN Vendor (internal)"),
-                              "Source Type" = const(Vendor);
+                              "SourceType" = const(Vendor);
             }
             systempart(Control1900383207; Links)
             {

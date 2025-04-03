@@ -95,7 +95,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 else begin
 
                     // Fashion CZ 23.05.16 ...
-                    ErrorText := StrSubstNo(IDReceiverDoesNotMatchCompanyGLNErr, BETFNEDIFileBrowser."Full File Name", CompanyName(), BETFNEDIFileBrowser."ID Receiver", BETFNEDIMgt.GetGLN(5, '', '', ErrorText));
+                    ErrorText := StrSubstNo(IDReceiverDoesNotMatchCompanyGLNErr, BETFNEDIFileBrowser."Full File Name", CompanyName(), BETFNEDIFileBrowser."ID Receiver", BETFNEDIMgt.GetGLN("BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText));
                     if not GuiAllowed() then begin
                         BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
                         BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, ErrorText, "BET FN EDI Ev. Jnl. Doc. Type"::" ");
@@ -145,7 +145,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
                 BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
-                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', ErrorText));    // Fashion CZ 23.05.16
+                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText));    // Fashion CZ 23.05.16
 
             end else
                 BETFNEDIFileBrowser."Record Key" := '';
@@ -206,7 +206,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
                 BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
-                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', ErrorText));    // Fashion CZ 23.05.16
+                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText));    // Fashion CZ 23.05.16
 
             end else
                 BETFNEDIFileBrowser."Record Key" := '';

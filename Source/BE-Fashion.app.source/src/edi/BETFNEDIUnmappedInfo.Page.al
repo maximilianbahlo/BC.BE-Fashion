@@ -94,7 +94,7 @@ page 5407763 "BET FN EDI Unmapped Info"
         Clear(UnmappedMaterials_G);
         Clear(UnmappedForms_G);
 
-        if Rec."Source Type" = Rec."Source Type"::Vendor then
+        if Rec."SourceType" = Rec."SourceType"::Vendor then
             CalcValues();
 
         this.EDIFieldsVisibility := false;
