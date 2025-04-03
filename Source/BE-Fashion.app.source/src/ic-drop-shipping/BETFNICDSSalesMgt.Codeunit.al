@@ -121,36 +121,35 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
         SalesCommentLine: Record "Sales Comment Line";
         SalesCommentLine2: Record "Sales Comment Line";
     begin
-        SalesCommentLine.Reset();
-        SalesCommentLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesCommentLine.SetRange("No.", SalesHeader."No.");
-        if SalesCommentLine.FindSet(false) then
-            repeat
-                SalesCommentLine2.Reset();
-                SalesCommentLine2.ChangeCompany(SalesHeader."BET FN ICDS Company Name");
-                if SalesCommentLine2.Get(SalesCommentLine."Document Type", SalesCommentLine."No.", SalesCommentLine."Document Line No.", SalesCommentLine."Line No.") then begin
-                    if SalesCommentLine2.Comment <> SalesCommentLine.Comment then begin
-                        SalesCommentLine2.Comment := SalesCommentLine.Comment;
-                        SalesCommentLine2.Modify();
-                    end;
-                end else begin
-                    SalesCommentLine2.Init();
-                    SalesCommentLine2.ChangeCompany(SalesHeader."BET FN ICDS Company Name");
-                    SalesCommentLine2 := SalesCommentLine;
-                    SalesCommentLine2."No." := SalesHeader."BET FN ICDS Sales Doc. No.";
-                    SalesCommentLine2.Insert();
-                end;
-            until SalesCommentLine.Next() = 0;
-
         SalesCommentLine2.Reset();
         SalesCommentLine2.ChangeCompany(SalesHeader."BET FN ICDS Company Name");
         SalesCommentLine2.SetRange("Document Type", SalesHeader."Document Type");
         SalesCommentLine2.SetRange("No.", SalesHeader."BET FN ICDS Sales Doc. No.");
-        if SalesCommentLine2.FindSet(true) then
+
+        if SalesCommentLine2.FindSet(false) then
             repeat
-                if not SalesCommentLine.Get(SalesCommentLine2."Document Type", SalesCommentLine2."No.", SalesCommentLine2."Document Line No.", SalesCommentLine2."Line No.") then
-                    SalesCommentLine2.Delete();
+                if SalesCommentLine.Get(SalesCommentLine2."Document Type", SalesHeader."No.", SalesCommentLine2."Document Line No.", SalesCommentLine2."Line No.") then begin
+                    if SalesCommentLine2.Comment <> SalesCommentLine.Comment then begin
+                        SalesCommentLine.Comment := SalesCommentLine2.Comment;
+                        SalesCommentLine.Modify();
+                    end;
+                end else begin
+                    SalesCommentLine.Init();
+                    SalesCommentLine := SalesCommentLine2;
+                    SalesCommentLine."No." := SalesHeader."No.";
+                    SalesCommentLine.Insert();
+                end;
             until SalesCommentLine2.Next() = 0;
+
+        SalesCommentLine.Reset();
+        SalesCommentLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesCommentLine.SetRange("No.", SalesHeader."No.");
+        if SalesCommentLine.FindSet(true) then
+            repeat
+                SalesCommentLine2.ChangeCompany(SalesHeader."BET FN ICDS Company Name");
+                if not SalesCommentLine2.Get(SalesCommentLine."Document Type", SalesHeader."BET FN ICDS Sales Doc. No.", SalesCommentLine."Document Line No.", SalesCommentLine."Line No.") then
+                    SalesCommentLine.Delete();
+            until SalesCommentLine.Next() = 0;
     end;
 
     procedure CheckAllowSalesManualReOpen(SalesHeader: Record "Sales Header")
