@@ -1,6 +1,6 @@
 enum 5079338 "BET FN EDI Event Type"
 {
-    Caption = 'BET FN EDI Event Type';
+    Caption = 'Event Type';
     Extensible = true;
     Access = Public;
 

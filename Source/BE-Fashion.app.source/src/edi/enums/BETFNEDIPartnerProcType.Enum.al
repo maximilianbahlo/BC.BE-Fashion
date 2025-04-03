@@ -1,6 +1,6 @@
 enum 5079318 "BET FN EDI Partner Proc. Type"
 {
-    Caption = 'EDI Partner Process Type';
+    Caption = 'Partner Process Type';
     Extensible = true;
     Access = Public;
 

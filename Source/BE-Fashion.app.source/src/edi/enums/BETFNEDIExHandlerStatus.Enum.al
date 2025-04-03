@@ -1,7 +1,7 @@
 enum 5079327 "BET FN EDI Ex. Handler Status"
 {
+    Caption = 'Export Handler Status';
     Extensible = true;
-    Caption = 'EDI Export Handler Status';
     Access = Public;
 
     value(0; " ")

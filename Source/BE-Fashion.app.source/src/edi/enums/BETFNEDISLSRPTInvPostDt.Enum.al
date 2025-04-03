@@ -1,6 +1,6 @@
 enum 5079334 "BET FN EDI SLSRPT Inv. PostDt."
 {
-    Caption = 'BET FN EDI SLSRPT Inv. PostDt.';
+    Caption = 'SLSRPT Invoice Posting Date';
     Extensible = true;
     Access = Public;
 

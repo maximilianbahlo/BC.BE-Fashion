@@ -1,6 +1,8 @@
 enum 5079268 "BET FN EDI Export Entry Type"
 {
+    Caption = 'Export Entry Type';
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

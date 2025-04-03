@@ -1,7 +1,7 @@
 enum 5079328 "BET FN EDI OUT Processing Type"
 {
+    Caption = 'OUT Processing Type';
     Extensible = true;
-    Caption = 'EDI OUT Processing Type';
     Access = Public;
 
     value(0; " ")

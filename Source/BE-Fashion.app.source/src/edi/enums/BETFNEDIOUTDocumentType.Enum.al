@@ -1,7 +1,7 @@
 enum 5079326 "BET FN EDI OUT Document Type"
 {
+    Caption = 'OUT Document Type';
     Extensible = true;
-    Caption = 'EDI OUT Document Type';
     Access = Public;
 
     value(0; " ")

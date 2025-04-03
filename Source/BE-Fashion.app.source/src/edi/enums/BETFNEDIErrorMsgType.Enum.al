@@ -1,7 +1,8 @@
 enum 5079331 "BET FN EDI Error Msg. Type"
 {
-    Caption = 'BET FN EDI Error Codes Message Type';
+    Caption = 'Error Message Type';
     Extensible = true;
+    Access = Public;
 
     value(0; " ")
     {

@@ -1,7 +1,8 @@
 enum 5079332 "BET FN EDI OUT INVRPT Type"
 {
+    Caption = 'OUT INVRPT Type';
     Extensible = true;
-    Caption = 'EDI OUT INVRPT Type';
+    Access = Public;
 
     value(0; " ")
     {

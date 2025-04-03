@@ -1,6 +1,6 @@
 enum 5079335 "BET FN EDI SLSRPT Price Type"
 {
-    Caption = 'BET FN EDI SLSRPT Price Type';
+    Caption = 'SLSRPT Price Type';
     Extensible = true;
     Access = Public;
 
