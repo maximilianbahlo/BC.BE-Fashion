@@ -14,7 +14,6 @@
     "BET FN",
     "BETFN"
   ],
-  "vsixFile": "latest",
   "customCodeCops": [
     "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
