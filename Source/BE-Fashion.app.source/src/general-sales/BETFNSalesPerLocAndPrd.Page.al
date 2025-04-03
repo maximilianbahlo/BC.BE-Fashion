@@ -465,6 +465,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     local procedure MatrixOnDrillDown(ColumnID_P: Integer)
     var
         ValueEntry_LT: Record "Value Entry";
+        PageManagement: Codeunit "Page Management";
     begin
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
@@ -473,7 +474,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         SetDateFilter(ColumnID_P, ValueEntry_LT);
         ValueEntry_LT.SetFilter("Item No.", ItemNoFilter_G);
         ValueEntry_LT.SetFilter("BET FN Item Category Code", ItemCategoryFilter_G);
-        Page.Run(0, ValueEntry_LT);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(ValueEntry_LT), ValueEntry_LT);
     end;
 
     local procedure MATRIXOnAfterGetRecord(ColumnOrdinal_P: Integer)

@@ -106,6 +106,7 @@ page 5079293 "BET FN Distribution Order"
                     var
                         DistributionLine_LT: Record "BET FN Distribution Line Sale";
                         Salesheader_LT: Record "Sales Header";
+                        PageManagement: Codeunit "Page Management";
                     begin
                         DistributionLine_LT.Reset();
                         DistributionLine_LT.SetRange("Distribution No.", Rec."No.");
@@ -118,7 +119,7 @@ page 5079293 "BET FN Distribution Order"
                                     Salesheader_LT.Mark(true);
                             until DistributionLine_LT.Next() = 0;
                         Salesheader_LT.MarkedOnly(true);
-                        Page.Run(0, Salesheader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(Salesheader_LT), Salesheader_LT);
                     end;
                 }
             }

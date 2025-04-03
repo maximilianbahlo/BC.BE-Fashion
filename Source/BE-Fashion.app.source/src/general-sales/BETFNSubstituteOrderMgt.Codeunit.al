@@ -12,6 +12,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         NewSalesLine_LT: Record "Sales Line";
         ConfirmManagement: Codeunit "Confirm Management";
+        PageManagement: Codeunit "Page Management";
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
         Window_L: Dialog;
         Count_L: Integer;
@@ -64,7 +65,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
 
                 if not HideDialog_P then begin
                     NewSalesHeader_LT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.");
-                    Page.Run(Page::"Sales Order", NewSalesHeader_LT);
+                    PageManagement.PageRun(NewSalesHeader_LT);
                 end;
             end;
         end;

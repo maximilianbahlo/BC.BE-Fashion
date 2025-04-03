@@ -342,21 +342,22 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     trigger OnAction()
                     var
                         PurchaseHeader_LT: Record "Purchase Header";
+                        PageManagement: Codeunit "Page Management";
                     begin
                         PurchaseHeader_LT.Get(Rec."Document Type", Rec."Document No.");
                         case Rec."Document Type" of
                             Rec."Document Type"::Quote:
-                                Page.Run(Page::"Purchase Quote", PurchaseHeader_LT);
+                                PageManagement.PageRun(PurchaseHeader_LT);
                             Rec."Document Type"::Order:
-                                Page.Run(Page::"Purchase Order", PurchaseHeader_LT);
+                                PageManagement.PageRun(PurchaseHeader_LT);
                             Rec."Document Type"::Invoice:
-                                Page.Run(Page::"Purchase Invoice", PurchaseHeader_LT);
+                                PageManagement.PageRun(PurchaseHeader_LT);
                             Rec."Document Type"::"Return Order":
-                                Page.Run(Page::"Purchase Return Order", PurchaseHeader_LT);
+                                PageManagement.PageRun(PurchaseHeader_LT);
                             Rec."Document Type"::"Credit Memo":
-                                Page.Run(Page::"Purchase Credit Memo", PurchaseHeader_LT);
+                                PageManagement.PageRun(PurchaseHeader_LT);
                             Rec."Document Type"::"Blanket Order":
-                                Page.Run(Page::"Blanket Purchase Order", PurchaseHeader_LT);
+                                PageManagement.PageRun(PurchaseHeader_LT);
                         end;
                     end;
                 }

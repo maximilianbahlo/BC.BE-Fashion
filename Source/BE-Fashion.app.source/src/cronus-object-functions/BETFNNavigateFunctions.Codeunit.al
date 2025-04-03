@@ -66,23 +66,25 @@ codeunit 5079227 "BET FN Navigate Functions"
     local procedure ShowPostedLogCorrHeader(DocNoFilter_P: Text; PostingDateFilter_P: Text)
     var
         PostedLogCorrectionHeader_LT: Record "BET FN Posted Logistic Cor Hdr";
+        PageManagement: Codeunit "Page Management";
     begin
         PostedLogCorrectionHeader_LT.Reset();
         PostedLogCorrectionHeader_LT.SetCurrentKey("No.");
         PostedLogCorrectionHeader_LT.SetFilter("No.", DocNoFilter_P);
         PostedLogCorrectionHeader_LT.SetFilter("Posting Date", PostingDateFilter_P);
-        Page.Run(0, PostedLogCorrectionHeader_LT);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PostedLogCorrectionHeader_LT), PostedLogCorrectionHeader_LT);
     end;
 
     local procedure ShowStockValueEntries(DocNoFilter_P: Text; PostingDateFilter_P: Text)
     var
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
+        PageManagement: Codeunit "Page Management";
     begin
         StockValueEntry_LT.Reset();
         StockValueEntry_LT.SetCurrentKey("Document No.");
         StockValueEntry_LT.SetFilter("Document No.", DocNoFilter_P);
         StockValueEntry_LT.SetFilter("Posting Date", PostingDateFilter_P);
-        Page.Run(0, StockValueEntry_LT);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(StockValueEntry_LT), StockValueEntry_LT);
     end;
 
     local procedure InsertIntoDocEntry(DocTableID: Integer; DocType: Enum "Document Entry Document Type"; DocTableName: Text; DocNoOfRecords: Integer; var DocumentEntry_PT: Record "Document Entry")

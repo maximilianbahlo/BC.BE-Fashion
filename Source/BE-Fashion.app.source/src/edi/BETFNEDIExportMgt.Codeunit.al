@@ -1140,6 +1140,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
+        PageManagement: Codeunit "Page Management";
         BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
         MessageName: Text[6];
         NoDocumentsMsg: Label 'No Documents.';
@@ -1158,45 +1159,44 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                     OUTORDERSHeader_LT.Reset();
                     OUTORDERSHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
                     if not OUTORDERSHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTORDERSHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTORDERSHeader_LT), OUTORDERSHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT":
                 begin
                     OUTSLSRPTHeader_LT.Reset();
                     OUTSLSRPTHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
                     if not OUTSLSRPTHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTSLSRPTHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTSLSRPTHeader_LT), OUTSLSRPTHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT":
                 begin
                     OUTINVRPTHeader_LT.Reset();
                     OUTINVRPTHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
                     if not OUTINVRPTHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTINVRPTHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTINVRPTHeader_LT), OUTINVRPTHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
                 BETFNOUTEDIMessageMgt.OpenDocuments(MessageName, EDIExportHandler_PT);
-
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
                 begin
                     OUTORDRSPHeader_LT.Reset();
                     OUTORDRSPHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
                     if not OUTORDRSPHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTORDRSPHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTORDRSPHeader_LT), OUTORDRSPHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
                 begin
                     OUTDESADVHeader_LT.Reset();
                     OUTDESADVHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
                     if not OUTDESADVHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTDESADVHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTDESADVHeader_LT), OUTDESADVHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
                 begin
                     OUTINVOICHeader_LT.Reset();
                     OUTINVOICHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
                     if not OUTINVOICHeader_LT.IsEmpty() then
-                        Page.Run(0, OUTINVOICHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTINVOICHeader_LT), OUTINVOICHeader_LT);
                 end;
         end;
     end;
@@ -1212,6 +1212,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        PageManagement: Codeunit "Page Management";
         BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
         EDIExport_LP: Page "BET FN EDI Export";
         FashionPurchaseOrder_LP: Page "Purchase Order";
@@ -1259,7 +1260,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             SalesHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             SalesHeader_LT.SetRange("Document Type", EDIExportHandler_PT."Source Subtype");
                             if not SalesHeader_LT.IsEmpty() then
-                                Page.Run(0, SalesHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesHeader_LT), SalesHeader_LT);
                         end;
                     Database::"Sales Header Archive":
                         begin
@@ -1269,21 +1270,21 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             SalesHeaderArchive_LT.SetRange("Document Type", PostedWhseShipmentHeader_LT."BET FN Source Subtype");
                             SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
                             if SalesHeaderArchive_LT.FindLast() then
-                                Page.Run(0, SalesHeaderArchive_LT);
+                                PageManagement.PageRun(SalesHeaderArchive_LT);
                         end;
                     Database::"Posted Whse. Shipment Header":
                         begin
                             PostedWhseShipmentHeader_LT.Reset();
                             PostedWhseShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not PostedWhseShipmentHeader_LT.IsEmpty() then
-                                Page.Run(0, PostedWhseShipmentHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PostedWhseShipmentHeader_LT), PostedWhseShipmentHeader_LT);
                         end;
                     Database::"Sales Shipment Header":
                         begin
                             SalesShipmentHeader_LT.Reset();
                             SalesShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not SalesShipmentHeader_LT.IsEmpty() then
-                                Page.Run(0, SalesShipmentHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesShipmentHeader_LT), SalesShipmentHeader_LT);
                         end;
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
@@ -1293,21 +1294,21 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             PostedWhseShipmentHeader_LT.Reset();
                             PostedWhseShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not PostedWhseShipmentHeader_LT.IsEmpty() then
-                                Page.Run(0, PostedWhseShipmentHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PostedWhseShipmentHeader_LT), PostedWhseShipmentHeader_LT);
                         end;
                     Database::"Sales Shipment Header":
                         begin
                             SalesShipmentHeader_LT.Reset();
                             SalesShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not SalesShipmentHeader_LT.IsEmpty() then
-                                Page.Run(0, SalesShipmentHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesShipmentHeader_LT), SalesShipmentHeader_LT);
                         end;
                     Database::"Return Shipment Header":
                         begin
                             ReturnShipmentHeader_LT.Reset();
                             ReturnShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not ReturnShipmentHeader_LT.IsEmpty() then
-                                Page.Run(0, ReturnShipmentHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(ReturnShipmentHeader_LT), ReturnShipmentHeader_LT);
                         end;
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
@@ -1317,14 +1318,14 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                             SalesInvoiceHeader_LT.Reset();
                             SalesInvoiceHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not SalesInvoiceHeader_LT.IsEmpty() then
-                                Page.Run(0, SalesInvoiceHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesInvoiceHeader_LT), SalesInvoiceHeader_LT);
                         end;
                     Database::"Sales Cr.Memo Header":
                         begin
                             SalesCrMemoHeader_LT.Reset();
                             SalesCrMemoHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
                             if not SalesCrMemoHeader_LT.IsEmpty() then
-                                Page.Run(0, SalesCrMemoHeader_LT);
+                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesCrMemoHeader_LT), SalesCrMemoHeader_LT);
                         end;
                 end;
         end;

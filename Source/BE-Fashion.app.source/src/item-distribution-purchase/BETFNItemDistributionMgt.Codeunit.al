@@ -162,6 +162,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         TEMPLocation_LTT: Record Location temporary;
         PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         PurchaseLine_LT: Record "Purchase Line";
+        PageManagement: Codeunit "Page Management";
         BelongsTo_L: Integer;
         LineNo_L: Integer;
         LocationsInRankingAreNotActiveErr: Label '%2 Location(s) in Ranking %1 are not active.', Comment = '%1 %2';
@@ -307,7 +308,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         TEMPLocation_LTT.Reset();
         if not TEMPLocation_LTT.IsEmpty() then begin
             Message(LocationsInRankingAreNotActiveErr, DistributionHeader_PT."Distribution Key", TEMPLocation_LTT.Count());
-            Page.Run(0, TEMPLocation_LTT);
+            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(TEMPLocation_LTT), TEMPLocation_LTT);
         end;
     end;
 

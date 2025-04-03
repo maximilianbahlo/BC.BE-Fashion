@@ -550,6 +550,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesInvoiceLine: Record "Sales Invoice Line";
+        PageManagement: Codeunit "Page Management";
     begin
         PostedWhseShipmentHeader.SetRange("Whse. Shipment No.", BETFNPackageScanLineArch."Shipment No.");
         PostedWhseShipmentHeader.SetRange("BET FN In-house Collection", true);
@@ -559,7 +560,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         SalesInvoiceLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentHeader."No.");
         if SalesInvoiceLine.FindFirst() then begin
             SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
-            Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader);
+            PageManagement.PageRun(SalesInvoiceHeader);
         end;
     end;
 

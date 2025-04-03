@@ -142,12 +142,13 @@ page 5079433 "BET FN IN DESADV Archive List"
                 trigger OnAction()
                 var
                     PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
+                    PageManagement: Codeunit "Page Management";
                 begin
                     PostedWhseReceiptHeader_LT.Reset();
                     PostedWhseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
                     PostedWhseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No.");
                     if not PostedWhseReceiptHeader_LT.IsEmpty() then
-                        Page.Run(0, PostedWhseReceiptHeader_LT);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PostedWhseReceiptHeader_LT), PostedWhseReceiptHeader_LT);
                 end;
             }
         }

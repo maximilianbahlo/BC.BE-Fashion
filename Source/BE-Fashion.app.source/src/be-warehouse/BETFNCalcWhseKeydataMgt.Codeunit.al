@@ -132,6 +132,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
     procedure CalcQtyWhseActivityLine(ActivityTypeFilter_P: Option " ","Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick",,,,,,,,,,All; ActionType_P: Option " ",Take,Place,,,,,,,,,,,,,All; ProcessType_P: Option Storage,"Whse. Replenishment",,,,,,,,,,,,,,All; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+        PageManagement: Codeunit "Page Management";
     begin
         //Filter für ALL ist immer die Option 15
         //!!ActivityTypeFilter_P --> Alle --> Option 15
@@ -158,7 +159,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         WarehouseActivityLine_LT.SetFilter("Bin Code", BinCode_P);
 
         if ShowOnlyLines_P then
-            Page.Run(0, WarehouseActivityLine_LT)
+            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(WarehouseActivityLine_LT), WarehouseActivityLine_LT)
         else
             case QuantityType_P of
                 QuantityType_P::Quantity:
@@ -241,6 +242,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
     procedure CalcQtyTransferline(ItemNo_P: Code[20]; VariantCode_P: Code[10]; FromLocationCode_P: Code[10]; FromZoneCode_P: Code[10]; FromBinCode_P: Code[20]; ToLocationCode_P: Code[10]; ToZoneCode_P: Code[10]; ToBinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     var
         TransferLine_LT: Record "Transfer Line";
+        PageManagement: Codeunit "Page Management";
     begin
         //Filter für ALL ist immer die Option 15
         //!!ProcessType_P --> Alle --> Option 15
@@ -260,7 +262,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         TransferLine_LT.SetFilter("Transfer-To Bin Code", ToBinCode_P);
 
         if ShowOnlyLines_P then
-            Page.Run(0, TransferLine_LT)
+            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(TransferLine_LT), TransferLine_LT)
         else
             case QuantityType_P of
                 QuantityType_P::Quantity:

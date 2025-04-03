@@ -92,17 +92,18 @@ page 5407841 "BET FN Collective Inv Lt Subp"
                 var
                     SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
                     SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+                    PageManagement: Codeunit "Page Management";
                 begin
                     case Rec."Source Document Type" of
                         Rec."Source Document Type"::Invoice:
                             begin
                                 SalesInvoiceHeader_LT.SetRange("No.", Rec."Source Document No.");
-                                Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader_LT);
+                                PageManagement.PageRun(SalesInvoiceHeader_LT);
                             end;
                         Rec."Source Document Type"::"Credit Memo":
                             begin
                                 SalesCrMemoHeader_LT.SetRange("No.", Rec."Source Document No.");
-                                Page.Run(Page::"Posted Sales Credit Memo", SalesCrMemoHeader_LT);
+                                PageManagement.PageRun(SalesCrMemoHeader_LT);
                             end;
                     end;
                 end;

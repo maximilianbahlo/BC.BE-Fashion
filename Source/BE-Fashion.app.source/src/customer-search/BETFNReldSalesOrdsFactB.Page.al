@@ -94,10 +94,11 @@ page 5407528 "BET FN Reld Sales Ords FactB"
     procedure CallOrderPage()
     var
         SalesHeader_LT: Record "Sales Header";
+        PageManagement: Codeunit "Page Management";
     begin
         if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, Rec."Order No.") then begin
             SalesHeader_LT.SetRecFilter();
-            Page.Run(Page::"Sales Order", SalesHeader_LT);
+            PageManagement.PageRun(SalesHeader_LT);
         end;
     end;
 }

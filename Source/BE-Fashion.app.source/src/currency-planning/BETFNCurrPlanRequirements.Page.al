@@ -399,6 +399,7 @@ page 5407620 "BET FN Curr Plan Requirements"
     local procedure MatrixOnDrillDown(ColumnID_P: Integer)
     var
         PurchaseHeader_LT: Record "Purchase Header";
+        PageManagement: Codeunit "Page Management";
     begin
         PurchaseHeader_LT.Reset();
         PurchaseHeader_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type"::Order);
@@ -407,7 +408,7 @@ page 5407620 "BET FN Curr Plan Requirements"
         PurchaseHeader_LT.SetRange(Status, PurchaseHeader_LT.Status::Released);
         SetDateFilterOrder(ColumnID_P, PurchaseHeader_LT);
         if not PurchaseHeader_LT.IsEmpty() then
-            Page.Run(0, PurchaseHeader_LT);
+            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PurchaseHeader_LT), PurchaseHeader_LT);
     end;
 
     local procedure MATRIXOnAfterGetRecord(ColumnOrdinal_P: Integer)

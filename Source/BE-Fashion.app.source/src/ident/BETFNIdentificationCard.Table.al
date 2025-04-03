@@ -704,6 +704,7 @@ table 5079201 "BET FN Identification Card"
     procedure ShowEntries(OnlyOpenEntries_P: Boolean)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        PageManagement: Codeunit "Page Management";
     begin
         ItemLedgerEntry_LT.Reset();
         ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Lot No.", "Serial No.");
@@ -720,9 +721,11 @@ table 5079201 "BET FN Identification Card"
         end;
         if OnlyOpenEntries_P then begin
             ItemLedgerEntry_LT.SetRange(Open, true);
+#pragma warning disable LC0027
             Page.Run(Page::"BET FN ID No Rem Qty", ItemLedgerEntry_LT);
+#pragma warning restore LC0027
         end else
-            Page.Run(0, ItemLedgerEntry_LT);
+            Page.Run(PageManagement.GetDefaultLookupPageIDByVar(ItemLedgerEntry_LT), ItemLedgerEntry_LT);
     end;
 }
 

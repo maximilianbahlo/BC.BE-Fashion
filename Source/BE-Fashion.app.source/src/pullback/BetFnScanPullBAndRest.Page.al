@@ -337,12 +337,13 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     var
         PurchaseHeader: Record "Purchase Header";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        PageManagement: Codeunit "Page Management";
     begin
         BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
         Commit();
 
         if PurchaseHeader."No." <> '' then
-            Page.Run(Page::"Purchase Return Order", PurchaseHeader);
+            PageManagement.PageRun(PurchaseHeader);
 
         CurrPage.Close();
     end;

@@ -684,6 +684,7 @@ page 5079485 "BET FN Required Components"
                         TempRequiredComponents: Record "BET FN Required Components" temporary;
                         PurchaseHeader: Record "Purchase Header";
                         PurchaseLine: Record "Purchase Line";
+                        PageManagement: Codeunit "Page Management";
                         Window: Dialog;
                         Counter: Integer;
                         Counter2: Integer;
@@ -731,7 +732,8 @@ page 5079485 "BET FN Required Components"
                             until TempRequiredComponents.Next() = 0;
                         Window.Close();
 
-                        Page.Run(Page::"Purchase Order", PurchaseHeader);
+                        PageManagement.PageRun(PurchaseHeader);
+
                     end;
                 }
             }

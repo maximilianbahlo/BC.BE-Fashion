@@ -40,8 +40,10 @@ page 5138729 "BET FN Collection Ln Item Subp"
                     StyleExpr = "No.Emphasize";
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        PageManagement: Codeunit "Page Management";
                     begin
-                        Page.Run(0, Rec);
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(Rec));
                     end;
                 }
                 field(Description; Rec.Description)

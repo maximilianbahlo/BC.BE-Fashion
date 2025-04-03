@@ -109,10 +109,11 @@ page 5407807 "BET FN Restacking Statistics"
     local procedure DrillDownLines()
     var
         InventoryRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
+        PageManagement: Codeunit "Page Management";
     begin
         InventoryRestackingLines_LT.Reset();
         InventoryRestackingLines_LT.SetRange("User ID", UserId());
-        Page.Run(0, InventoryRestackingLines_LT);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(InventoryRestackingLines_LT), InventoryRestackingLines_LT);
     end;
 }
 

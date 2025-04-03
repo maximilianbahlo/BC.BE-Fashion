@@ -474,6 +474,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     procedure DrillDownSourceNo(SourceNo: Code[20]; SourceType: Enum "BET FN Trans Order Source Type")
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        PageManagement: Codeunit "Page Management";
         IsHandled: Boolean;
     begin
         case SourceType of
@@ -481,7 +482,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                 begin
                     BETFNItemRequestHeader.Reset();
                     BETFNItemRequestHeader.SetRange("No.", SourceNo);
-                    Page.Run(0, BETFNItemRequestHeader);
+                    Page.Run(PageManagement.GetDefaultLookupPageIDByVar(BETFNItemRequestHeader), BETFNItemRequestHeader);
                 end;
             else begin
                 IsHandled := false;

@@ -85,8 +85,10 @@ page 5079297 "BET FN Distrn Assgd Sales Subp"
                 Image = View;
 
                 trigger OnAction()
+                var
+                    PageManagement: Codeunit "Page Management";
                 begin
-                    Page.Run(Page::"Sales Order", Rec);
+                    PageManagement.PageRun(Rec);
                 end;
             }
         }

@@ -347,17 +347,18 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        PageManagement: Codeunit "Page Management";
     begin
         case CommissionCalculationLine_PT."Source Document Type" of
             CommissionCalculationLine_PT."Source Document Type"::"Sales Invoice":
                 begin
                     SalesInvoiceHeader_LT.Get(CommissionCalculationLine_PT."Source Document No.");
-                    Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader_LT);
+                    PageManagement.PageRun(SalesInvoiceHeader_LT);
                 end;
             CommissionCalculationLine_PT."Source Document Type"::"Sales Credit Memo":
                 begin
                     SalesCrMemoHeader_LT.Get(CommissionCalculationLine_PT."Source Document No.");
-                    Page.Run(Page::"Posted Sales Credit Memo", SalesCrMemoHeader_LT);
+                    PageManagement.PageRun(SalesCrMemoHeader_LT);
                 end;
 
         end;

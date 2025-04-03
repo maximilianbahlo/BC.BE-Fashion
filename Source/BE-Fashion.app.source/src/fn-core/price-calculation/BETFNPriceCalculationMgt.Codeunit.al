@@ -71,6 +71,7 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
         BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
+        PageManagement: Codeunit "Page Management";
     begin
         case SourceType of
             SourceType::" ":
@@ -79,21 +80,21 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
             SourceType::"IN PRICAT":
                 if BETFNINPRICATLine.GetBySystemId(SourceID) then begin
                     BETFNINPRICATHeader.Get(BETFNINPRICATLine."Document No.");
-                    Page.Run(0, BETFNINPRICATHeader);
+                    PageManagement.PageRun(BETFNINPRICATHeader);
                     exit;
                 end;
             // [price-management]
             SourceType::"Price Management":
                 if BETFNPriceMgtDetailLine.GetBySystemId(SourceID) then begin
                     BETFNPriceMgtHeader.Get(BETFNPriceMgtDetailLine."Document No.");
-                    Page.Run(0, BETFNPriceMgtHeader);
+                    PageManagement.PageRun(BETFNPriceMgtHeader);
                     exit;
                 end;
             // [core-data-creation]
             SourceType::"Purchase Order":
                 if PurchaseLine.GetBySystemId(SourceID) then begin
                     PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
-                    Page.Run(0, PurchaseHeader);
+                    PageManagement.PageRun(PurchaseHeader);
                     exit;
                 end;
             // [retail-action]
@@ -104,7 +105,7 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
             SourceType::Calculation:
                 if BETFNCalculationLine.GetBySystemId(SourceID) then begin
                     BETFNCalculationHeader.Get(BETFNCalculationLine."No.");
-                    Page.Run(0, BETFNCalculationHeader);
+                    PageManagement.PageRun(BETFNCalculationHeader);
                 end;
             else
                 OnLookupBETFNPriceListSourceType(SourceType, SourceID);

@@ -463,6 +463,7 @@ page 5407525 "BET FN Document Search Fashion"
         SalesShptHeader_LT: Record "Sales Shipment Header";
         WhseRcptHeader_LT: Record "Warehouse Receipt Header";
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
+        PageManagement: Codeunit "Page Management";
     begin
         case Rec."Source Type" of
             Database::"Sales Header":
@@ -472,13 +473,13 @@ page 5407525 "BET FN Document Search Fashion"
                         SalesHeader_LT.SetRecFilter();
                         case SalesHeader_LT."Document Type" of
                             SalesHeader_LT."Document Type"::Order:
-                                Page.Run(Page::"Sales Order", SalesHeader_LT);
+                                PageManagement.PageRun(SalesHeader_LT);
                             SalesHeader_LT."Document Type"::Invoice:
-                                Page.Run(Page::"Sales Invoice", SalesHeader_LT);
+                                PageManagement.PageRun(SalesHeader_LT);
                             SalesHeader_LT."Document Type"::"Credit Memo":
-                                Page.Run(Page::"Sales Credit Memo", SalesHeader_LT);
+                                PageManagement.PageRun(SalesHeader_LT);
                             SalesHeader_LT."Document Type"::"Return Order":
-                                Page.Run(Page::"Sales Return Order", SalesHeader_LT);
+                                PageManagement.PageRun(SalesHeader_LT);
                         end;
                     end;
                 end;
@@ -489,13 +490,13 @@ page 5407525 "BET FN Document Search Fashion"
                         PurchHeader_LT.SetRecFilter();
                         case PurchHeader_LT."Document Type" of
                             PurchHeader_LT."Document Type"::Order:
-                                Page.Run(Page::"Purchase Order", PurchHeader_LT);
+                                PageManagement.PageRun(PurchHeader_LT);
                             PurchHeader_LT."Document Type"::Invoice:
-                                Page.Run(Page::"Purchase Invoice", PurchHeader_LT);
+                                PageManagement.PageRun(PurchHeader_LT);
                             PurchHeader_LT."Document Type"::"Credit Memo":
-                                Page.Run(Page::"Purchase Credit Memo", PurchHeader_LT);
+                                PageManagement.PageRun(PurchHeader_LT);
                             PurchHeader_LT."Document Type"::"Return Order":
-                                Page.Run(Page::"Purchase Return Order", PurchHeader_LT);
+                                PageManagement.PageRun(PurchHeader_LT);
                         end;
                     end;
                 end;
@@ -505,7 +506,7 @@ page 5407525 "BET FN Document Search Fashion"
                     SalesHeaderArchive_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
                     SalesHeaderArchive_LT.SetRange("No.", DocumentSearch_PT."Source No.");
                     if SalesHeaderArchive_LT.FindFirst() then
-                        Page.Run(0, SalesHeaderArchive_LT);
+                        PageManagement.PageRun(SalesHeaderArchive_LT);
                 end;
             Database::"Purchase Header Archive":
                 begin
@@ -513,14 +514,14 @@ page 5407525 "BET FN Document Search Fashion"
                     PurchHeaderArchive_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
                     PurchHeaderArchive_LT.SetRange("No.", DocumentSearch_PT."Source No.");
                     if PurchHeaderArchive_LT.FindFirst() then
-                        Page.Run(0, PurchHeaderArchive_LT);
+                        PageManagement.PageRun(PurchHeaderArchive_LT);
                 end;
             Database::"Sales Invoice Header":
                 begin
                     SalesInvoiceHeader_LT.Reset();
                     if SalesInvoiceHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         SalesInvoiceHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader_LT);
+                        PageManagement.PageRun(SalesInvoiceHeader_LT);
                     end;
                 end;
             Database::"Purch. Inv. Header":
@@ -528,7 +529,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PurchInvoiceHeader_LT.Reset();
                     if PurchInvoiceHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PurchInvoiceHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Purchase Invoice", PurchInvoiceHeader_LT);
+                        PageManagement.PageRun(PurchInvoiceHeader_LT);
                     end;
                 end;
             Database::"Sales Cr.Memo Header":
@@ -536,7 +537,7 @@ page 5407525 "BET FN Document Search Fashion"
                     SalesCrMemoHeader_LT.Reset();
                     if SalesCrMemoHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         SalesCrMemoHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Sales Credit Memo", SalesCrMemoHeader_LT);
+                        PageManagement.PageRun(SalesCrMemoHeader_LT);
                     end;
                 end;
 
@@ -546,7 +547,7 @@ page 5407525 "BET FN Document Search Fashion"
                     ReturnReceiptHeader_LT.Reset();
                     if ReturnReceiptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PackageHeaderArchive_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Return Receipt", ReturnReceiptHeader_LT);
+                        PageManagement.PageRun(ReturnReceiptHeader_LT);
                     end;
                 end;
 
@@ -555,7 +556,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PurchCrMemoHeader_LT.Reset();
                     if PurchCrMemoHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PurchCrMemoHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Purchase Credit Memo", PurchCrMemoHeader_LT);
+                        PageManagement.PageRun(PurchCrMemoHeader_LT);
                     end;
                 end;
 
@@ -564,7 +565,7 @@ page 5407525 "BET FN Document Search Fashion"
                     ReturnShipmentHeader_LT.Reset();
                     if ReturnShipmentHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         ReturnShipmentHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Return Shipment", ReturnShipmentHeader_LT);
+                        PageManagement.PageRun(ReturnShipmentHeader_LT);
                     end;
                 end;
 
@@ -573,7 +574,7 @@ page 5407525 "BET FN Document Search Fashion"
                     SalesShptHeader_LT.Reset();
                     if SalesShptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         SalesShptHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Sales Shipment", SalesShptHeader_LT);
+                        PageManagement.PageRun(SalesShptHeader_LT);
                     end;
                 end;
             Database::"Purch. Rcpt. Header":
@@ -581,7 +582,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PurchRcptHeader_LT.Reset();
                     if PurchRcptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PurchRcptHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Purchase Receipt", PurchRcptHeader_LT);
+                        PageManagement.PageRun(PurchRcptHeader_LT);
                     end;
                 end;
             Database::"Warehouse Shipment Header":
@@ -589,7 +590,7 @@ page 5407525 "BET FN Document Search Fashion"
                     WhseShptHeader_LT.Reset();
                     if WhseShptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         WhseShptHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Warehouse Shipment", WhseShptHeader_LT);
+                        PageManagement.PageRun(WhseShptHeader_LT);
                     end;
                 end;
             Database::"Warehouse Receipt Header":
@@ -597,7 +598,7 @@ page 5407525 "BET FN Document Search Fashion"
                     WhseRcptHeader_LT.Reset();
                     if WhseRcptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         WhseRcptHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Warehouse Receipt", WhseRcptHeader_LT);
+                        PageManagement.PageRun(WhseRcptHeader_LT);
                     end;
                 end;
             Database::"Posted Whse. Shipment Header":
@@ -605,7 +606,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PostedWhseShptHeader_LT.Reset();
                     if PostedWhseShptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PostedWhseShptHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Whse. Shipment", PostedWhseShptHeader_LT);
+                        PageManagement.PageRun(PostedWhseShptHeader_LT);
                     end;
                 end;
             Database::"Posted Whse. Receipt Header":
@@ -613,7 +614,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PostedWhseRcptHeader_LT.Reset();
                     if PostedWhseRcptHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PostedWhseRcptHeader_LT.SetRecFilter();
-                        Page.Run(Page::"Posted Whse. Receipt", PostedWhseRcptHeader_LT);
+                        PageManagement.PageRun(PostedWhseRcptHeader_LT);
                     end;
                 end;
             Database::"BET FN Advice Header":
@@ -621,7 +622,7 @@ page 5407525 "BET FN Document Search Fashion"
                     AdviceHeader_LT.Reset();
                     if AdviceHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         AdviceHeader_LT.SetRecFilter();
-                        Page.Run(Page::"BET FN Advice", AdviceHeader_LT);
+                        PageManagement.PageRun(AdviceHeader_LT);
                     end;
                 end;
             Database::"BET FN Posted Advice Header":
@@ -629,7 +630,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PostedAdviceHeader_LT.Reset();
                     if PostedAdviceHeader_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PostedAdviceHeader_LT.SetRecFilter();
-                        Page.Run(Page::"BET FN Posted Advice", PostedAdviceHeader_LT);
+                        PageManagement.PageRun(PostedAdviceHeader_LT);
                     end;
                 end;
 
@@ -638,7 +639,7 @@ page 5407525 "BET FN Document Search Fashion"
                     PackageHeaderArchive_LT.Reset();
                     if PackageHeaderArchive_LT.Get(DocumentSearch_PT."Source No.") then begin
                         PackageHeaderArchive_LT.SetRecFilter();
-                        Page.Run(Page::"BET FN Package Archive", PackageHeaderArchive_LT);
+                        PageManagement.PageRun(PackageHeaderArchive_LT);
                     end;
                 end;
 

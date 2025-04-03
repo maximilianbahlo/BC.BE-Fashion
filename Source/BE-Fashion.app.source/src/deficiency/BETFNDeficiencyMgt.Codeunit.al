@@ -66,6 +66,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
         BETFNAdviceLine: Record "BET FN Advice Line";
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
         ConfirmManagement: Codeunit "Confirm Management";
+        PageManagement: Codeunit "Page Management";
         IsHandled: Boolean;
         OneDeficiencyPerOrder: Boolean;
         OrderNo: Code[20];
@@ -119,7 +120,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
             BETFNDeficiencyHeader.SetRange("Source Type", Database::"BET FN Receipt Book");
             BETFNDeficiencyHeader.SetRange("Source No.", BETFNReceiptBook."No.");
             if not BETFNDeficiencyHeader.IsEmpty() then
-                Page.Run(0, BETFNDeficiencyHeader);
+                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(BETFNDeficiencyHeader), BETFNDeficiencyHeader);
         end;
     end;
 

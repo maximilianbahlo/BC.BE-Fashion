@@ -2436,13 +2436,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure OpenScanCheckList(SourceTable: Integer; SourceSubType: Option)
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+        PageManagement: Codeunit "Page Management";
     begin
         BETFNScanCheckHeader.FilterGroup(2);
         BETFNScanCheckHeader.SetRange("Source Type", SourceTable);
         BETFNScanCheckHeader.SetRange("Source Subtype", SourceSubType);
         BETFNScanCheckHeader.FilterGroup(0);
 
-        Page.Run(0, BETFNScanCheckHeader);
+        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(BETFNScanCheckHeader), BETFNScanCheckHeader);
     end;
 
     procedure GetTableCaption(TableNo: Integer): Text

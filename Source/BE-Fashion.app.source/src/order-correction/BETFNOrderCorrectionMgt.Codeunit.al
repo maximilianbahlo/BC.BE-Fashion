@@ -243,6 +243,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     procedure ShowDocumentofStatisticBuffer(var OrderCorrectionBuffer_PT: Record "BET FN Order Correction Buffer")
     var
         SalesHeader_LT: Record "Sales Header";
+        PageManagement: Codeunit "Page Management";
     begin
         case OrderCorrectionBuffer_PT."Document Table No." of
             Database::"Sales Line":
@@ -250,7 +251,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     SalesHeader_LT.Reset();
                     SalesHeader_LT.SetRange("Document Type", OrderCorrectionBuffer_PT."Document Type");
                     SalesHeader_LT.SetRange("No.", OrderCorrectionBuffer_PT."Document No.");
-                    Page.Run(0, SalesHeader_LT);
+                    Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesHeader_LT), SalesHeader_LT);
                 end;
         end;
     end;
@@ -258,6 +259,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     procedure ShowDocumentofCorrEntry(var PostOrderCorrectionEntry_LT: Record "BET FN Posting Order Cor Ent")
     var
         SalesLine_LT: Record "Sales Line";
+        PageManagement: Codeunit "Page Management";
     begin
         case PostOrderCorrectionEntry_LT."Source Document Table No." of
             Database::"Sales Line":
@@ -266,7 +268,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     SalesLine_LT.SetRange("Document Type", PostOrderCorrectionEntry_LT."Source Document Type");
                     SalesLine_LT.SetRange("Document No.", PostOrderCorrectionEntry_LT."Source Document No.");
                     SalesLine_LT.SetRange("Line No.", PostOrderCorrectionEntry_LT."Source Document Line No.");
-                    Page.Run(0, SalesLine_LT);
+                    Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesLine_LT), SalesLine_LT);
                 end;
         end;
     end;

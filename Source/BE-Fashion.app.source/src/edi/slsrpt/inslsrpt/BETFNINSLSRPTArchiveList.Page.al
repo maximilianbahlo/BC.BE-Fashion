@@ -169,6 +169,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                 trigger OnAction()
                 var
                     SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+                    PageManagement: Codeunit "Page Management";
                     NoDocExistsMsg: Label 'No Documents Existing.';
                 begin
                     SalesInvoiceHeader_LT.Reset();
@@ -181,7 +182,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     // SalesInvoiceHeader_LT.SetRange("IN SLSRPT No.","No.");
 
                     if SalesInvoiceHeader_LT.FindSet() then
-                        Page.Run(0, SalesInvoiceHeader_LT)
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesInvoiceHeader_LT), SalesInvoiceHeader_LT)
                     else
                         Message(NoDocExistsMsg);
                 end;
@@ -195,6 +196,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                 trigger OnAction()
                 var
                     SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+                    PageManagement: Codeunit "Page Management";
                     NoDocExistsMsg: Label 'No Documents Existing.';
                 begin
                     SalesCrMemoHeader_LT.Reset();
@@ -207,7 +209,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     // SalesCrMemoHeader_LT.SetRange("IN SLSRPT No.","No.");
 
                     if SalesCrMemoHeader_LT.FindSet() then
-                        Page.Run(0, SalesCrMemoHeader_LT)
+                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesCrMemoHeader_LT), SalesCrMemoHeader_LT)
                     else
                         Message(NoDocExistsMsg);
                 end;

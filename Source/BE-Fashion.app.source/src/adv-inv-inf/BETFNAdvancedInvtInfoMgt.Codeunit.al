@@ -2534,6 +2534,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
         TransferHeader: Record "Transfer Header";
+        PageManagement: Codeunit "Page Management";
     begin
         if tempBETFNAdvancedInventoryInfo."Document No." = '' then
             exit;
@@ -2547,7 +2548,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     AssemblyHeader.Reset();
                     AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
                     AssemblyHeader.SetRecFilter();
-                    Page.Run(Page::"Assembly Order", AssemblyHeader);
+                    PageManagement.PageRun(AssemblyHeader);
                 end;
 
             //### VK-Auftrag:
@@ -2556,7 +2557,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     SalesHeader.Reset();
                     SalesHeader.Get(SalesHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
                     SalesHeader.SetRecFilter();
-                    Page.Run(Page::"Sales Order", SalesHeader);
+                    PageManagement.PageRun(SalesHeader);
                 end;
 
             //### EK-Bestellung:
@@ -2565,7 +2566,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     PurchaseHeader.Reset();
                     PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
                     PurchaseHeader.SetRecFilter();
-                    Page.Run(Page::"Purchase Order", PurchaseHeader);
+                    PageManagement.PageRun(PurchaseHeader);
                 end;
 
             //### Montageverbrauch:
@@ -2584,7 +2585,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     TransferHeader.Reset();
                     TransferHeader.Get(tempBETFNAdvancedInventoryInfo."Document No.");
                     TransferHeader.SetRecFilter();
-                    Page.Run(Page::"Transfer Order", TransferHeader);
+                    PageManagement.PageRun(TransferHeader);
                 end;
 
             //### Produktion:
@@ -2596,7 +2597,9 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     ProductionOrder.Reset();
                     ProductionOrder.SetRange("No.", tempBETFNAdvancedInventoryInfo."Document No.");
                     ProductionOrder.FindFirst();
+#pragma warning disable LC0027
                     Page.Run(Page::"Firm Planned Prod. Order", ProductionOrder);
+#pragma warning restore LC0027
                 end;
 
             //### Avise
@@ -2605,7 +2608,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     BETFNAdviceHeader.Reset();
                     BETFNAdviceHeader.Get(tempBETFNAdvancedInventoryInfo."Document No.");
                     BETFNAdviceHeader.SetRecFilter();
-                    Page.Run(Page::"BET FN Advice", BETFNAdviceHeader);
+                    PageManagement.PageRun(BETFNAdviceHeader);
                 end;
         end;
     end;

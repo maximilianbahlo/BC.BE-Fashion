@@ -26,47 +26,50 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                     SalesHeader: Record "Sales Header";
                     ServiceHeader: Record "Service Header";
                     TransHeader: Record "Transfer Header";
+                    PageManagement: Codeunit "Page Management";
                 begin
                     case Rec."Source Document" of
                         Rec."Source Document"::"Purchase Order":
                             begin
                                 PurchHeader.Get(Rec."Source Subtype", Rec."Source No.");
-                                Page.Run(Page::"Purchase Order", PurchHeader);
+                                PageManagement.PageRun(PurchHeader);
                             end;
                         Rec."Source Document"::"Purchase Return Order":
                             begin
                                 PurchHeader.Get(Rec."Source Subtype", Rec."Source No.");
-                                Page.Run(Page::"Purchase Return Order", PurchHeader);
+                                PageManagement.PageRun(PurchHeader);
                             end;
                         Rec."Source Document"::"Sales Order":
                             begin
                                 SalesHeader.Get(Rec."Source Subtype", Rec."Source No.");
-                                Page.Run(Page::"Sales Order", SalesHeader);
+                                PageManagement.PageRun(SalesHeader);
                             end;
                         Rec."Source Document"::"Sales Return Order":
                             begin
                                 SalesHeader.Get(Rec."Source Subtype", Rec."Source No.");
-                                Page.Run(Page::"Sales Return Order", SalesHeader);
+                                PageManagement.PageRun(SalesHeader);
                             end;
                         Rec."Source Document"::"Inbound Transfer", Rec."Source Document"::"Outbound Transfer":
                             begin
                                 TransHeader.Get(Rec."Source No.");
-                                Page.Run(Page::"Transfer Order", TransHeader);
+                                PageManagement.PageRun(TransHeader);
                             end;
                         Rec."Source Document"::"Prod. Consumption", Rec."Source Document"::"Prod. Output":
                             begin
                                 ProdOrder.Get(Rec."Source Subtype", Rec."Source No.");
+#pragma warning disable LC0027
                                 Page.Run(Page::"Released Production Order", ProdOrder);
+#pragma warning restore LC0027
                             end;
                         Rec."Source Document"::"Service Order":
                             begin
                                 ServiceHeader.Get(Rec."Source Subtype", Rec."Source No.");
-                                Page.Run(Page::"Service Order", ServiceHeader);
+                                PageManagement.PageRun(ServiceHeader);
                             end;
                         Rec."Source Document"::"BET FN Advice":
                             begin
                                 AdviceHeader_LT.Get(Rec."Source No.");
-                                Page.Run(Page::"BET FN Advice", AdviceHeader_LT);
+                                PageManagement.PageRun(AdviceHeader_LT);
                                 exit;
                             end;
                     end;

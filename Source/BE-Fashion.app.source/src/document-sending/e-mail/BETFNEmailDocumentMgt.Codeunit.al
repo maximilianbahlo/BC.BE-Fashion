@@ -138,17 +138,18 @@ codeunit 5079207 "BET FN Email Document Mgt"
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        PageManagement: Codeunit "Page Management";
     begin
         case BETFNEmailDocumentEntry."Source Type" of
             Database::"Sales Invoice Header":
                 begin
                     SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
-                    Page.Run(0, SalesInvoiceHeader);
+                    PageManagement.PageRun(SalesInvoiceHeader);
                 end;
             Database::"Sales Cr.Memo Header":
                 begin
                     SalesCrMemoHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
-                    Page.Run(0, SalesCrMemoHeader);
+                    PageManagement.PageRun(SalesCrMemoHeader);
                 end;
             else
                 OnElseOpenSourceDocument(BETFNEmailDocumentEntry);
