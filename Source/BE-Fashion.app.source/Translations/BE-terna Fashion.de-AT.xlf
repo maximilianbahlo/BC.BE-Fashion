@@ -26661,12 +26661,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Error Codes - Field Message Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3918421615 - Field 3880909165 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,IN PRICAT,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,IN ORDERS</source>
-          <target state="translated"> ,IN PRICAT,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,IN ORDERS</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Error Codes - Field Message Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 3669178919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Error Codes Assigned Archive</source>
           <target state="translated">EDI zugeordnete Fehlercodes Archiv</target>
@@ -27783,17 +27777,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field EDI Export Document No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4265136149 - Field 1752381588 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the EDI Export Entry Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field EDI Export Entry Type - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 4265136149 - Field 1752381588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Export Entry Type</source>
           <target state="translated">EDI Export Postenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field EDI Export Entry Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4265136149 - Field 1752381588 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,OUT SLSRPT,OUT INVRPT</source>
-          <target state="translated"> ,OUT SLSRPT,OUT INVRPT</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field EDI Export Entry Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 4265136149 - Field 2951001325 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the EDI Partner Code.</source>
@@ -27980,12 +27974,6 @@
           <target state="translated">OUT INVRPT Art</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field OUT INVRPT Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4265136149 - Field 3385473739 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Transfer,Inventory,Adjustment</source>
-          <target state="translated"> ,Umlagerung,Bestand,Korrektur</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field OUT INVRPT Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 4265136149 - Field 3557496295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventurpostennr.</source>
@@ -28281,12 +28269,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Handler - Field EDI Document Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1520174633 - Field 2664062625 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,OUT PRICAT,OUT ORDERS,OUT SLSRPT,OUT INVRPT,OUT ORDRSP,OUT DESADV,OUT INVOIC</source>
-          <target state="translated"> ,OUT PRICAT,OUT ORDERS,OUT SLSRPT,OUT INVRPT,OUT ORDRSP,OUT DESADV,OUT INVOIC</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Handler - Field EDI Document Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 1520174633 - Field 2802225694 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Source No.</source>
           <target state="translated">EDI Herkunftsnr.</target>
@@ -28394,12 +28376,6 @@
           <target state="translated">Status</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Handler - Field Status - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1520174633 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Create,Export,Processed,Canceled</source>
-          <target state="translated"> ,Erstellen,Exportieren,Verarbeitet,Storniert</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Handler - Field Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 3727038724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Export Header</source>
@@ -28562,12 +28538,6 @@
           <target state="translated">OUT INVRPT Art</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Header - Field OUT INVRPT Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3727038724 - Field 3385473739 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Transfer,Inventory,Adjustment</source>
-          <target state="translated"> ,Umlagerung,Bestand,Korrektur</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Header - Field OUT INVRPT Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 3727038724 - Field 1093298454 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Starting Date for the Posting Date.</source>
@@ -29547,12 +29517,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field IN SLSRPT Proccesing Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1639733391 - Field 331037762 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Statistic only,Shipment,Shipment and Invoice,Item Posting only</source>
-          <target state="translated"> ,nur Statistik,Lieferung,Lieferung und Rechnung,nur Artikelbuchung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field IN SLSRPT Proccesing Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1070178299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invoice No. is INVRPT / SLSRPT No.</source>
           <target state="translated">IN INVOIC Rechnungsnr. ist INVRPT / SLSRPT Berichtsnr.</target>
@@ -30111,12 +30075,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field SLSRPT Invoice Posting Date - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1639733391 - Field 2400458273 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Document Date,Sales Period End (Header),Sales Period End (Line)</source>
-          <target state="translated"> ,Berichtsdatum,Ende Verkaufsperiode (Kopf),Ende Verkaufsperiode (Zeile)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field SLSRPT Invoice Posting Date - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 1639733391 - Field 2747246229 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SLSRPT Price Calculation %.</source>
           <target state="translated">Gibt 'Preiskalkualtion am Abverkaufsbericht %' an.</target>
@@ -30140,12 +30098,6 @@
           <target state="translated">Preisfindung am Abverkaufsbericht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field SLSRPT Price Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1639733391 - Field 476838601 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Customer Price Group,Calculation</source>
-          <target state="translated"> ,Debitorenpreisgruppe,Kalkulation</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field SLSRPT Price Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3999666687 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a Suggested Retail Price is mandatory.</source>
@@ -30374,12 +30326,6 @@
           <target state="translated">Errichte OUT ORDRSP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner Order Type - Field Create OUT ORDRSP - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 366179245 - Field 868654502 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Sales Order Release,Whse. Shipment Release</source>
-          <target state="translated"> ,Auftragsfreigabe,Warenausgangsfreigabe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner Order Type - Field Create OUT ORDRSP - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 366179245 - Field 1975047993 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if OUT PRICAT is created.</source>
@@ -36650,6 +36596,18 @@
           <target state="translated">Negativer Bestand erlaubt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Negativ Inventory allowed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1964080297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if a Credit Memo will be created for Return Receipts.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field No Cr.Memo Creat. for Ret.Rec. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1964080297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Credit Memo Creation for Return Receipt</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field No Cr.Memo Creat. for Ret.Rec. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3815779893 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a Gross Sales Price is not necessary.</source>
@@ -45050,6 +45008,18 @@
           <target state="translated">IN EDI-Nachrichtenname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Field IN EDI Message Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1938725708 - Field 2642797257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the OUT EDI Message Implementation field.</source>
+          <target state="translated">Gibt den Wert des Feldes OUT EDI-Nachrichten-Implementierung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Field OUT EDI Message Implementation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1938725708 - Field 2642797257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT EDI Message Implementation</source>
+          <target state="translated">OUT EDI-Nachrichten-Implementierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Field OUT EDI Message Implementation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3033829241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN INVOIC Header Extension Archive</source>
@@ -64995,12 +64965,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field SLSRPT Invoice Posting Date - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 642805899 - Field 2400458273 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Document Date,Sales Period End (Header),Sales Period End (Line)</source>
-          <target state="translated"> ,Berichtsdatum,Ende Verkaufsperiode (Kopf),Ende Verkaufsperiode (Zeile)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field SLSRPT Invoice Posting Date - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 642805899 - Field 3155117443 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SLSRPT Proccesing Type.</source>
           <target state="translated">Gibt 'SLSRPT Verarbeitungsart' an.</target>
@@ -65012,12 +64976,6 @@
           <target state="translated">SLSRPT Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field SLSRPT Proccesing Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 642805899 - Field 3155117443 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Statistic only,Shipment,Shipment and Invoice,Item Posting only</source>
-          <target state="translated"> ,nur Statistik,Lieferung,Lieferung und Rechnung,nur Artikelbuchung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field SLSRPT Proccesing Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 3990956019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN SLSRPT Header Archive</source>
@@ -65529,12 +65487,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field SLSRPT Invoice Posting Date - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3990956019 - Field 2400458273 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Document Date,Sales Period End (Header),Sales Period End (Line)</source>
-          <target state="translated"> ,Berichtsdatum,Ende Verkaufsperiode (Kopf),Ende Verkaufsperiode (Zeile)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field SLSRPT Invoice Posting Date - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 3990956019 - Field 3155117443 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SLSRPT Proccesing Type.</source>
           <target state="translated">Gibt 'SLSRPT Verarbeitungsart' an.</target>
@@ -65546,12 +65498,6 @@
           <target state="translated">SLSRPT Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field SLSRPT Proccesing Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3990956019 - Field 3155117443 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Statistic only,Shipment,Shipment and Invoice,Item Posting only</source>
-          <target state="translated"> ,nur Statistik,Lieferung,Lieferung und Rechnung,nur Artikelbuchung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field SLSRPT Proccesing Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 3990956019 - Field 849273093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Archive Time.</source>
@@ -66032,12 +65978,6 @@
           <target state="translated">Preisfindung am Abverkaufsbericht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field SLSRPT Price Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1052468324 - Field 476838601 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Customer Price Group,Calculation,Invoice Discount</source>
-          <target state="translated"> ,Debitorenpreisgruppe,Kalkulation</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field SLSRPT Price Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 1052468324 - Field 3589652966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Time (Sales Slip).</source>
@@ -66566,12 +66506,6 @@
           <target state="translated">Preisfindung am Abverkaufsbericht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field SLSRPT Price Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3896865126 - Field 476838601 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Customer Price Group,Calculation,Invoice Discount</source>
-          <target state="translated"> ,Debitorenpreisgruppe,Kalkulation</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field SLSRPT Price Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 3896865126 - Field 3589652966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Time (Sales Slip).</source>
@@ -158715,53 +158649,53 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI DragDrop Management - Method GetEDISetup - NamedType BETFNEDISetupNotFoundErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 285050515 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no message name configured for the EDI document type %1.</source>
+          <target state="translated">Für die EDI-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - NamedType NoMessageNameForEDIDocumentTypeErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 426803682 - NamedType 2791914778" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to cancel %1 Export Entries?</source>
           <target state="translated">Wollen Sie die %1 Export-Posten wirklich stornieren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CancelExportEntry - NamedType CancelExportEntriesQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 4014477999 - NamedType 533847288" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 533847288" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 does not exist.</source>
           <target state="translated">%1 existiert nicht.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocument - NamedType DoesNotExist2Err</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExist2Err</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 4014477999 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2 does not exist.</source>
           <target state="translated">%1 %2 existiert nicht.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocument - NamedType DoesNotExistErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExistErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 4014477999 - NamedType 3943913031" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 does not exist for %2.</source>
-          <target state="translated">%1 ist für %2 nicht vorhanden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocument - NamedType DoesNotExistForErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 4014477999 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
           <source>Table %1, Field '%2' is empty. (%3)</source>
-          <target state="translated">Tabelle %1, Feld '%2' ist leer für %3.</target>
+          <target state="translated">Tabelle %1, Feld '%2' ist leer (%3)</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocument - NamedType TableIsEmptyErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType TableIsEmptyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 4014477999 - NamedType 1714098330" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 1714098330" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value for %1 is %2 (%3 %4). The value must be %5.</source>
-          <target state="translated">%1 muss %2 oder %3 sein, wenn %4 %5 ist.</target>
+          <target state="translated">Der Wert für %1 ist %2 (%3 %4). Der Wert muss %5 sein.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4 %5</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocument - NamedType ValueMustBeErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType ValueMustBeErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 4014477999 - NamedType 2941627143" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 2941627143" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 does not exist for %2.</source>
-          <target state="translated">%1 ist für %2 nicht vorhanden.</target>
+          <target state="translated">%1 existiert nicht für %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocument - NamedType DoesNotExist3Err</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExist3Err</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 1219084304 - NamedType 1007128808" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 285050515 - Method 1997059819 - NamedType 1007128808" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Export Entry created. \%1</source>
-          <target state="translated">Es wurden kein EDI Exportposten erstellt, da die notwendigen Einrichtungen nicht vorhanden sind. \%1</target>
+          <target state="translated">Es wurde keine EDI-Exportverwaltung erstellt. \ %1</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CreateEdiExportHandlerEntry - NamedType NoExportEntryCreatedErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CreateEdiExportHandlerEntryEx - NamedType NoExportEntryCreatedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 2465231261 - NamedType 1232241421" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order %1 does not exist.</source>
@@ -158852,6 +158786,12 @@
           <target state="translated">Exportiere OUT SLSRPT: </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method ExportOutSlsrpt - NamedType ExportOutSlsrptLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 285050515 - Method 987667639 - NamedType 2769095871" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The EDI OUT Document Type %1 is invalid.</source>
+          <target state="translated">Die EDI OUT-Belegart %1 ist ungültig.</target>
+          <note from="Developer" annotates="general" priority="2">%1 EDI OUT Document Type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method GetMessageNameFromOUTDocumentType - NamedType InvalidEDIOUTDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 313983980 - NamedType 4097726944" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Documents.</source>
@@ -159026,6 +158966,12 @@
           <target state="translated">Nicht defnierter Status.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessEdiExportHandler - NamedType NoValidStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1392225402 - Method 4238330252 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no message name configured for the EDI document type %1.</source>
+          <target state="translated">Es ist kein Nachrichtenname für die EDI-Belegart %1 konfiguriert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutPricat - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 381251782 - NamedType 2510853505" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invalid value assigned for %1. Please assign a new value in %2.</source>
@@ -164067,6 +164013,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV Mgt - Method ExportGlobalTempRecToFile - NamedType ExportingToFileTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1999326959 - NamedType 2851628066" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The default implementation of the OUT EDI Message interface does not implement anything an must not be used.</source>
+          <target state="translated">Die Standardimplementierung des Interfaces </target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT EDI Msg. Def. Impl. - NamedType NotImplementedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1461882385 - Method 1026613298 - NamedType 4007201414" size-unit="char" translate="yes" xml:space="preserve">
           <source>No %1 in %2 %3.</source>
           <target state="translated">Keine %1 in %2 %3 vorhanden.</target>
@@ -164264,6 +164216,48 @@
           <target state="translated">Exportiere in Datei</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT ORDRSP Mgt - Method ExportGlobalTempRecToFile - NamedType ExportingToFileTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 4014477999 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 does not exist.</source>
+          <target state="translated">%1 %2 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 4014477999 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1, Field '%2' is empty. (%3)</source>
+          <target state="translated">Das Feld '%2' in der Tabelle %1 ist leer. (%3)</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 field caption, %3 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method CheckSendEdiDocument - NamedType TableIsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 4014477999 - NamedType 3943913031" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 does not exist for %2.</source>
+          <target state="translated">%1 existiert nicht für %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExistForErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 1890879601 - NamedType 1504087423" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export OUT PRICAT: </source>
+          <target state="translated">Exportiere OUT PRICAT:</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method ExportOutPricat - NamedType ExportOutPricatLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 3252736103 - NamedType 2641691190" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archived Sales Quote %1 does not exist.</source>
+          <target state="translated">Das archivierte Angebot %1 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method ProcessEntryForCreation - NamedType ArchivedSalesQuoteDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 3252736103 - NamedType 2121531664" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Quote %1 does not exist.</source>
+          <target state="translated">Das Angebot %1 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method ProcessEntryForCreation - NamedType SalesQuoteDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1967758057 - Method 4290799440 - NamedType 3669365024" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid OUT PRICAT Header record.</source>
+          <target state="translated">Der übergebene RecordVariant ist kein gültiger OUT PRICAT-Datensatz.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT PRICAT EDI Msg. - Method RecordVariant2OUTPRICATHeader - NamedType RecordVariantIsNotOUTPRICATHeaderErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1993998034 - Method 72351468 - NamedType 4020133192" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 has to be %2 in %3 %4.</source>
@@ -166790,6 +166784,18 @@
           <target state="translated">Wollen Sie die Belege errichten?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateDocuments - NamedType CreateDocumentsQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3319494071 - Method 4046237717 - NamedType 1191818340" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no Related Customer for location %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1: location code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateSalesHeader - NamedType NoCustomerErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3319494071 - Method 564218232 - NamedType 4235356643" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are multiple Shadow Location Customers for location %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1: location code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateSalesHeaderShadowLocationCustomer - NamedType MultipleTransferCustomersErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3319494071 - Method 83471592 - NamedType 4235356643" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are multiple Transfer Customers for location %1.</source>
@@ -186724,14 +186730,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Process EDI Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Action 1027404384 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>IN EDI Message Implementations</source>
-          <target state="translated">IN EDI-Nachrichten-Implementierungen</target>
+          <source>EDI Message Implementations</source>
+          <target state="translated">EDI-Nachrichten-Implementierungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action INEDIMessageImpl - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Action 1027404384 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>IN EDI Message Implementations</source>
-          <target state="translated">IN EDI-Nachrichten-Implementierungen</target>
+          <source>EDI Message Implementations</source>
+          <target state="translated">EDI-Nachrichten-Implementierungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action INEDIMessageImpl - Property Caption</note>
         </trans-unit>
@@ -195406,20 +195414,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action UpdateEAN - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1938725708 - Action 4102214791 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Initialize IN EDI Message Implentations</source>
+          <source>Initialize EDI Message Implementations</source>
           <target state="translated">EDI-Nachrichtenimplementierung initialisieren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Action InitSetup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1938725708 - Action 4102214791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Initialize IN EDI Message Implentations</source>
-          <target state="translated">Initialisierung der IN EDI-Nachrichten-Implementierungen</target>
+          <source>Initialize EDI Message Implementations</source>
+          <target state="translated">Initialisierung der EDI-Nachrichten-Implementierungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Action InitSetup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1938725708 - Action 4102214791 - Method 1377591017 - NamedType 1772363272" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Really init the implementations of the IN EDI Message Interface? (existing setups are not overwritten)</source>
-          <target state="translated">Sollen die Implementierungen des IN EDI Message-Interfaces wirklich initialisiert werden? (bestehende Einrichtungen werden nicht überschrieben)</target>
+          <source>Really init the implementations of the EDI Message Interfaces? (existing setups are not overwritten)</source>
+          <target state="translated">Sollen die Implementierungen der EDI Message-Interfaces wirklich initialisiert werden? (bestehende Einrichtungen werden nicht überschrieben)</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Action InitSetup - Method OnAction - NamedType ReallyInitSetupQst</note>
         </trans-unit>
@@ -285828,7 +285839,6 @@
         <trans-unit id="TableExtension 4130364092 - Field 2605416516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2990248934">
           <source>Specifies the Number of Seconds between Runs. If this is in use the number of minutes will be ignored.</source>
           <target state="translated">Gibt die Anzahl der Sekunden zwischen den Durchläufen an. Wenn dies verwendet wird, wird die Anzahl der Minuten ignoriert.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Job Queue Entry Ext - Field BET FN No of Sec betw Runs - Property ToolTip</note>
         </trans-unit>
@@ -308860,6 +308870,48 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN DragDrop Area - EnumValue Fashion Documents - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3608884976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BET FN EDI Error Codes Message Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3608884976 - EnumValue 3879852242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN DESADV</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - EnumValue IN DESADV - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3608884976 - EnumValue 875892580 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN INVRPT</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - EnumValue IN INVRPT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3608884976 - EnumValue 3516810270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN ORDERS</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - EnumValue IN ORDERS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3608884976 - EnumValue 1545622345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN ORDRSP</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - EnumValue IN ORDRSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3608884976 - EnumValue 581598326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN PRICAT</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - EnumValue IN PRICAT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3608884976 - EnumValue 826861863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN SLSRPT</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Error Msg. Type - EnumValue IN SLSRPT - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 3338851506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Event Journal Document Type</source>
           <target state="translated">EDI Eventjournal Belegart</target>
@@ -308962,6 +309014,96 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ev. Jnl. Doc. Type - EnumValue OUT SLSRPT - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 129430504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Export Handler Status</source>
+          <target state="translated">EDI-Exportverwaltungsstatus</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ex. Handler Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 129430504 - EnumValue 3844911025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled</source>
+          <target state="translated">Storniert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ex. Handler Status - EnumValue Canceled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 129430504 - EnumValue 710972128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create</source>
+          <target state="translated">Erstellen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ex. Handler Status - EnumValue Create - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 129430504 - EnumValue 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export</source>
+          <target state="translated">Exportieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ex. Handler Status - EnumValue Export - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 129430504 - EnumValue 3208180638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed</source>
+          <target state="translated">Verarbeitet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ex. Handler Status - EnumValue Processed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2580901837 - EnumValue 872905539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT INVRPT</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Export Entry Type - EnumValue OUT INVRPT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2580901837 - EnumValue 1349757928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT SLSRPT</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Export Entry Type - EnumValue OUT SLSRPT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1154107198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI OUT Document Type</source>
+          <target state="translated">EDI OUT-Belegart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2236878558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI OUT INVRPT Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVRPT Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2236878558 - EnumValue 1211660521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adjustment</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVRPT Type - EnumValue Adjustment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2236878558 - EnumValue 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVRPT Type - EnumValue Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2236878558 - EnumValue 4224198349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVRPT Type - EnumValue Transfer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3449090594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI OUT Processing Type</source>
+          <target state="translated">EDI OUT-Verarbeitungsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT Processing Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3449090594 - EnumValue 2148134105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order Release</source>
+          <target state="translated">Verkaufsauftragsfreigabe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT Processing Type - EnumValue Sales Order Release - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3449090594 - EnumValue 1960867514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Whse. Shipment Creation</source>
+          <target state="translated">Warenausgangserstellung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT Processing Type - EnumValue Whse. Shipment Creation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 2563942975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Partner Process Type</source>
           <target state="needs-translation"/>
@@ -308985,6 +309127,78 @@
           <target state="translated">Manuell</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - EnumValue Manual - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1115010356 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BET FN EDI SLSRPT Inv. PostDt.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Inv. PostDt. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1115010356 - EnumValue 580412389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Date</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Inv. PostDt. - EnumValue Document Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1115010356 - EnumValue 710463904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Period End (Header)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Inv. PostDt. - EnumValue Sales Period End (Header) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1115010356 - EnumValue 1776258399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Period End (Line)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Inv. PostDt. - EnumValue Sales Period End (Line) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3885464696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BET FN EDI SLSRPT Price Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Price Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3885464696 - EnumValue 501661907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Price Type - EnumValue Calculation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3885464696 - EnumValue 2725149570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Price Group</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Price Type - EnumValue Customer Price Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1311893075 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BET FN EDI SLSRPT Process Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1311893075 - EnumValue 3430051507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Posting only</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - EnumValue Item Posting only - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1311893075 - EnumValue 538715564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - EnumValue Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1311893075 - EnumValue 4248365110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment and Invoice</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - EnumValue Shipment and Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1311893075 - EnumValue 2912496222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Statistic only</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - EnumValue Statistic only - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 114545517 - EnumValue 3101111892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Azure Blob Storage</source>
@@ -309525,6 +309739,18 @@
           <target state="translated">Austauschen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Order Correction Type - EnumValue Substitute - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3855766146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT EDI Message</source>
+          <target state="translated">OUT EDI-Nachricht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN OUT EDI Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3855766146 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default</source>
+          <target state="translated">Standard</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN OUT EDI Message - EnumValue Default - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 598427270 - EnumValue 2559989616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Limited</source>
