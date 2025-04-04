@@ -205,6 +205,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
         field(5407704; "SLSRPT Price Type"; Enum "BET FN EDI SLSRPT Price Type")
         {
             Caption = 'SLSRPT Price Type';
+            ToolTip = 'Specifies the SLSRPT Price Type.';
         }
         field(5407705; "SLSRPT Price Calculation %"; Decimal)
         {

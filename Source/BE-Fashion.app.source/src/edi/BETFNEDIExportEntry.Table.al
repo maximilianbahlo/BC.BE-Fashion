@@ -22,7 +22,7 @@ table 5407709 "BET FN EDI Export Entry"
         field(2; "EDI Export Entry Type"; Enum "BET FN EDI Export Entry Type")
         {
             Caption = 'EDI Export Entry Type';
-            ToolTip = 'Specifies the EDI Export Entry Type.';
+            ToolTip = 'Specifies the Export Entry Type.';
         }
         field(3; "Posting Date"; Date)
         {
