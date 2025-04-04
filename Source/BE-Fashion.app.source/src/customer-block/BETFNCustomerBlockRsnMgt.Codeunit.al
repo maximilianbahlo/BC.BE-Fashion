@@ -197,6 +197,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 
     local procedure CheckCustomerBlockOnSalesHeader(var SalesHeader_PT: Record "Sales Header"; Event_P: Option " ",OnRelease,OnPosting)
     var
+        SalesLine: Record "Sales Line";
         BETFNCustomerBlockReason: Record "BET FN Customer Block Reason";
         CustomerBlockedForOrderProcessErr: Label 'Customer %1 %2 blocked for order process.\Processing not possible.', Comment = '%1 %2';
         CustomerBlockedForShipmentErr: Label 'Customer %1 %2 blocked for shipment.\Processing not possible.', Comment = '%1 %2';
@@ -205,6 +206,21 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         OnCheckCustomerBlockOnSalesHeader(SalesHeader_PT, IsHandled, SkipCheckReleaseRestrictions);
         if IsHandled then
             exit;
+
+        // if posting comes from whse. shipment, then only check the customer block reason on the whse. shipment header
+        if Event_P = Event_P::OnPosting then begin
+            SalesLine.Reset();
+            SalesLine.SetRange("Document Type", SalesHeader_PT."Document Type");
+            SalesLine.SetRange("Document No.", SalesHeader_PT."No.");
+            SalesLine.SetRange(Type, SalesLine.Type::Item);
+            SalesLine.SetFilter("Qty. to Ship", '>%1', 0);
+            SalesLine.SetAutoCalcFields("Whse. Outstanding Qty.");
+            if SalesLine.FindSet(true) then // multiple sales lines with different locations and different whse. settings could exist, so we need to check all of them
+                repeat
+                    if SalesLine."Whse. Outstanding Qty." > 0 then
+                        exit;
+                until SalesLine.Next() = 0;
+        end;
 
         if BETFNCustomerBlockReason.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then
             case SalesHeader_PT."Document Type" of
