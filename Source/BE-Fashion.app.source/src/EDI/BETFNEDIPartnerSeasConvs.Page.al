@@ -1,0 +1,50 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+page 5407774 "BET FN EDI Partner Seas Convs"
+{
+
+    ApplicationArea = All;
+    UsageCategory = Lists;
+    Caption = 'EDI Partner Season Conversions';
+    DelayedInsert = true;
+    PageType = List;
+    SourceTable = "BET FN EDI Partner Season Conv";
+    Extensible = true;
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(Control5079201)
+            {
+                ShowCaption = false;
+                field("EDI Partner Code"; Rec."EDI Partner Code")
+                {
+                }
+                field("Season Code (int.)"; Rec."Season Code (int.)")
+                {
+                }
+                field("EDI Partner Season Code"; Rec."EDI Partner Season Code")
+                {
+                }
+            }
+        }
+        area(FactBoxes)
+        {
+            systempart(Control5079203; Notes)
+            {
+                Visible = false;
+            }
+            systempart(Control5079202; Links)
+            {
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}

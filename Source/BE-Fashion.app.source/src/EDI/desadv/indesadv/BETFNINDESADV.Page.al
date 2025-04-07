@@ -1,0 +1,358 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+page 5079493 "BET FN IN DESADV"
+{
+
+    Caption = 'IN DESADV';
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    PageType = Document;
+    SourceTable = "BET FN IN DESADV Header";
+    UsageCategory = None;
+    ApplicationArea = All;
+    Extensible = true;
+
+    layout
+    {
+        area(Content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                group(Control5079207)
+                {
+                    ShowCaption = false;
+                    field("No."; Rec."No.")
+                    {
+                    }
+                    field(Description; Rec.Description)
+                    {
+                    }
+                    field("Has Error"; Rec."Has Error")
+                    {
+                        Editable = false;
+                    }
+                    field("Error Text"; Rec."Error Text")
+                    {
+                    }
+                }
+                group(Control5079209)
+                {
+                    ShowCaption = false;
+                    field("Document created"; Rec."Document created")
+                    {
+                    }
+                    field("Document Creation Date"; Rec."Document Creation Date")
+                    {
+                    }
+                    field("Document Creation Time"; Rec."Document Creation Time")
+                    {
+                    }
+                    field("Document No."; Rec."Document No.")
+                    {
+                    }
+                    field("Posted Document No."; Rec."Posted Document No.")
+                    {
+                    }
+                }
+                group(Control5079208)
+                {
+                    ShowCaption = false;
+                    field("Record Key"; Rec."Record Key")
+                    {
+                        Editable = false;
+                    }
+                    field("Message Name"; Rec."Message Name")
+                    {
+                        Editable = false;
+                    }
+                    field("ID Receiver"; Rec."ID Receiver")
+                    {
+                    }
+                    field("Receiver Name"; Rec."Receiver Name")
+                    {
+                    }
+                    field("ID Sender"; Rec."ID Sender")
+                    {
+                    }
+                }
+            }
+            part(Control1000000042; "BET FN IN DESADV Subpage")
+            {
+                SubPageLink = "Document No." = field("No.");
+            }
+            group("Internal Fields")
+            {
+                Caption = 'Internal Fields';
+                field("EDI Partner Code"; Rec."EDI Partner Code")
+                {
+                    Editable = false;
+                }
+                field("EDI Partner Description"; Rec."EDI Partner Description")
+                {
+                }
+                field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
+                {
+                }
+                field("GLN Participant Name"; Rec."GLN Participant Name")
+                {
+                }
+                field("Delivery Receipt No. (int.)"; Rec."Delivery Receipt No. (int.)")
+                {
+                }
+                field("Delivery Receipt Date (int.)"; Rec."Delivery Receipt Date (int.)")
+                {
+                }
+                field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
+                {
+                    Editable = false;
+                }
+            }
+            group(Processing)
+            {
+                Caption = 'Processing';
+            }
+            group("Datei Informationen")
+            {
+                Caption = 'File Properties';
+                Editable = false;
+                field("File Name"; Rec."File Name")
+                {
+                    Editable = false;
+                }
+                field("Import Date"; Rec."Import Date")
+                {
+                    Editable = false;
+                }
+                field("Import Time"; Rec."Import Time")
+                {
+                    Editable = false;
+                }
+                field("Event No."; Rec."Event No.")
+                {
+                    Editable = false;
+                }
+            }
+        }
+        area(FactBoxes)
+        {
+            part("EDI Sender Information"; "BET FN EDI Participant FactBox")
+            {
+                Caption = 'EDI Sender Information';
+                Provider = Control1000000042;
+                SubPageLink = GLN = field("GLN Vendor"),
+                              "SourceType" = const(Vendor);
+            }
+            part("EDI Error Code Header FactBox"; "BET FN EDI Error Codes Assgd")
+            {
+                Caption = 'EDI Error Code Header FactBox';
+                SubPageLink = "Source Type" = const(5079481),
+                              "Source No." = field("No.");
+            }
+            part("EDI Error Code Line FactBox"; "BET FN EDI Error Codes Assgd")
+            {
+                Caption = 'EDI Error Code Line FactBox';
+                Provider = Control1000000042;
+                SubPageLink = "Source Type" = const(5079482),
+                              "Source No." = field("Document No."),
+                              "Source Line No." = field("Line No.");
+            }
+            part("EDI Item Information"; "BET FN EDI Item Information")
+            {
+                Caption = 'EDI Item Information';
+                Provider = Control1000000042;
+                SubPageLink = Code = field("EAN (internal)");
+            }
+            part(Control71507; "BET FN Fashion Item Dtl Part")
+            {
+                Provider = Control1000000042;
+                SubPageLink = "No." = field("Item No. (internal)"),
+                              "Variant Filter" = field(filter("Variant Code (internal)")),
+                              "Location Filter" = field(filter("Location Code (internal)"));
+            }
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'Functions';
+                action("Check &IN DESADV")
+                {
+                    Caption = 'Check IN DESADV';
+                    ToolTip = 'Check IN DESADV';
+                    Image = Approve;
+                    ShortcutKey = 'Ctrl+1';
+
+                    trigger OnAction()
+                    var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        CreateConversionQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
+                        RecordVariant: Variant;
+                    begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionQst, Rec.TableCaption(), Rec."No."), false) then begin
+                            //INDESADVMgt_LC.CheckINDESADV(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("DESADV Message name");
+
+                            BETFNINDESADVHeader := Rec;
+                            BETFNINDESADVHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINDESADVHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
+                    end;
+                }
+                action("Process IN DESADV")
+                {
+                    Caption = 'Process IN DESADV';
+                    ToolTip = 'Process IN DESADV.';
+                    Image = New;
+                    ShortcutKey = 'Ctrl+2';
+
+                    trigger OnAction()
+                    var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
+                        RecordVariant: Variant;
+                    begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ProcesQst, Rec.TableCaption(), Rec."No."), false) then begin
+                            //INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("DESADV Message name");
+
+                            BETFNINDESADVHeader := Rec;
+                            BETFNINDESADVHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINDESADVHeader;
+                            BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
+
+                            if Rec.Find('=') then;
+                        end;
+                    end;
+                }
+                action("Create manual Purchase Orders")
+                {
+                    Caption = 'Create manual Purchase Orders';
+                    ToolTip = 'Create manual Purchase Orders';
+                    Image = CreateDocument;
+                    ShortcutKey = 'Ctrl+3';
+
+                    trigger OnAction()
+                    var
+                        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        CreateManPurchOrderLinesQst: Label 'Create manual Purchase Order Lines?';
+                    begin
+                        if ConfirmManagement.GetResponse(CreateManPurchOrderLinesQst, false) then
+                            INDESADVMgt_LC.StartManualProcessInDESADVforPurchaseOrder(Rec);
+                    end;
+                }
+                action("4 - Open Whse. Receipts Assigned")
+                {
+                    Caption = '4 - Open Whse. Receipts Assigned';
+                    ToolTip = '4 - Open Whse. Receipts Assigned';
+                    Image = OpenJournal;
+                    ShortcutKey = 'Ctrl+4';
+
+                    trigger OnAction()
+                    var
+                        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+                        WarehouseReceipts_LP: Page "Warehouse Receipts";
+                    begin
+                        WarehouseReceiptHeader_LT.Reset();
+                        WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
+                        WarehouseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No.");
+
+                        Clear(WarehouseReceipts_LP);
+                        WarehouseReceipts_LP.SetTableView(WarehouseReceiptHeader_LT);
+                        WarehouseReceipts_LP.Run();
+                    end;
+                }
+                action("Archive Document manually")
+                {
+                    Caption = 'Archive Document manually';
+                    ToolTip = 'Archive Document manually.';
+                    Image = DeleteAllBreakpoints;
+
+                    trigger OnAction()
+                    var
+                        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        RecRef_LTR: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(INDESADVHeader_LT);
+                        RecRef_LTR.GetTable(INDESADVHeader_LT);
+                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                    end;
+                }
+            }
+            action(DownloadFile)
+            {
+                Caption = 'Download file';
+                ToolTip = 'Downloads the file';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
+        }
+        area(Navigation)
+        {
+            action(VERPAC)
+            {
+                Caption = 'VERPAC';
+                ToolTip = 'VERPAC';
+                Image = List;
+                RunObject = page "BET FN VERPAC";
+                RunPageLink = "Document No." = field("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN DESADV_Promoted"; "Check &IN DESADV")
+                {
+                }
+                actionref("Process IN DESADV_Promoted"; "Process IN DESADV")
+                {
+                }
+                actionref("Create manual Purchase Orders_Promoted"; "Create manual Purchase Orders")
+                {
+                }
+                actionref("4 - Open Whse. Receipts Assigned_Promoted"; "4 - Open Whse. Receipts Assigned")
+                {
+                }
+            }
+        }
+    }
+}
