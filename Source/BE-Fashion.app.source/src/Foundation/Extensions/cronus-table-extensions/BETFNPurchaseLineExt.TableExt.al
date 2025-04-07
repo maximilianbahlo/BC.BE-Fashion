@@ -1347,8 +1347,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key7"; "Blanket Order No.", "Blanket Order Line No.", "Document Type")
         {
         }
+#pragma warning disable AL0885, AL0836
         key("BET FN Key8"; "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.", Type, "Document Type", "Document No.", "Line No.")
+#pragma warning restore AL0885, AL0836
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending - Key8 has fields from diffrent apps - not allowed.';
+            ObsoleteTag = '26.0';
         }
 
         key("BET FN Key12"; "Buy-from Vendor No.", Type, "Expected Receipt Date", "Document Type", "Document No.", "Line No.")

@@ -225,7 +225,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 end;
             }
         }
-        addafter(Statistics)
+        addfirst("&Invoice")
         {
             action("BET FN Extended Statistics")
             {

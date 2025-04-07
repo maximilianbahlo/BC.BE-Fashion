@@ -62,8 +62,9 @@ page 5079313 "BET FN Sales Line Matrix 2"
                     {
                         Editable = false;
                         Width = 8;
-
+#pragma warning disable AA0249
                         trigger OnLookup(var Text: Text): Boolean
+#pragma warning restore AA0249
                         begin
                             MatrixMgt_GC.LookupVendorColours(Rec);
                         end;

@@ -148,7 +148,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
 
     actions
     {
-        addafter(Statistics)
+        addfirst("&Credit Memo")
         {
             action("BET FN Extended Statistics")
             {

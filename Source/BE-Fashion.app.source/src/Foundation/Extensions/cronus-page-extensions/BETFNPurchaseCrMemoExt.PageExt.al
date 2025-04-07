@@ -115,7 +115,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 end;
             }
         }
-        addafter(Statistics)
+        addfirst("&Credit Memo")
         {
             action("BET FN Extended Statistics")
             {

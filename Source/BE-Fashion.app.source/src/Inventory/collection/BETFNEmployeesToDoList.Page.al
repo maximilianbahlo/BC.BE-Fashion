@@ -59,7 +59,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     var
                         ModProcLine_LT: Record "BET FN Model Procedure Line";
                     begin
@@ -78,7 +78,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(1);
                     end;
@@ -91,7 +91,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(2);
                     end;
@@ -104,7 +104,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(3);
                     end;
@@ -117,7 +117,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(4);
                     end;
@@ -130,7 +130,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(5);
                     end;
@@ -143,7 +143,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(6);
                     end;
@@ -156,7 +156,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(7);
                     end;
@@ -169,7 +169,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(8);
                     end;
@@ -182,7 +182,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(9);
                     end;
@@ -195,7 +195,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(10);
                     end;
@@ -208,7 +208,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(11);
                     end;
@@ -221,7 +221,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(12);
                     end;
@@ -234,7 +234,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(13);
                     end;
@@ -247,7 +247,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(14);
                     end;
@@ -260,7 +260,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(15);
                     end;
@@ -273,7 +273,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(16);
                     end;
@@ -286,7 +286,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(17);
                     end;
@@ -299,7 +299,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(18);
                     end;
@@ -312,7 +312,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(19);
                     end;
@@ -325,7 +325,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(20);
                     end;
@@ -338,7 +338,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(21);
                     end;
@@ -351,7 +351,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(22);
                     end;
@@ -364,7 +364,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(23);
                     end;
@@ -377,7 +377,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(24);
                     end;
@@ -390,7 +390,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(25);
                     end;
@@ -403,7 +403,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(26);
                     end;
@@ -416,7 +416,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(27);
                     end;
@@ -429,7 +429,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(28);
                     end;
@@ -442,7 +442,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(29);
                     end;
@@ -455,7 +455,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(30);
                     end;
@@ -468,7 +468,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(31);
                     end;
@@ -481,7 +481,7 @@ page 5079439 "BET FN Employees To Do List"
                     DecimalPlaces = 0 : 0;
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         ShowTasks(32);
                     end;

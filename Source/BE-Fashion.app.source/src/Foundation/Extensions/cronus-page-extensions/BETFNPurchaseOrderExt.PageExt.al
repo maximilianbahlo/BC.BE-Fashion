@@ -338,7 +338,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     actions
     {
-        addafter(Statistics)
+        addafter(Dimensions)
         {
             action("BET FN Statistic")
             {

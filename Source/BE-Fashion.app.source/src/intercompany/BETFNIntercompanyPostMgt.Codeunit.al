@@ -415,7 +415,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Vendor."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Purchase Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Purchase Document";
         case PurchaseHeader."Document Type" of
             PurchaseHeader."Document Type"::Order:
                 ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Order;
@@ -652,7 +655,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Sales Document";
         ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt"; // statt "Document Type"
         ICOutboxTransaction."Document No." := SalesShipmentHeader."No.";
         ICOutboxTransaction."Posting Date" := SalesShipmentHeader."Posting Date";
@@ -1030,7 +1036,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Sales Document";
         ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Invoice;
         ICOutboxTransaction."Document No." := SalesInvoiceHeader."No.";
         ICOutboxTransaction."Posting Date" := SalesInvoiceHeader."Posting Date";
@@ -1385,7 +1394,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Vendor."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Purchase Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Purchase Document";
         ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type"
         ICOutboxTransaction."Document No." := ReturnShipmentHeader."No.";
         ICOutboxTransaction."Posting Date" := ReturnShipmentHeader."Posting Date";
@@ -1530,7 +1542,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Sales Document";
         ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type" - eigene FN-Typen
         ICOutboxTransaction."Document No." := ReturnReceiptHeader."No.";
         ICOutboxTransaction."Posting Date" := ReturnReceiptHeader."Posting Date";
@@ -1585,7 +1600,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Sales Document";
         ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"Credit Memo";
         ICOutboxTransaction."Document No." := SalesCrMemoHeader."No.";
         ICOutboxTransaction."Posting Date" := SalesCrMemoHeader."Posting Date";
@@ -2157,7 +2175,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction.Init();
         ICOutboxTransaction."Transaction No." := TransactionNo;
         ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+#pragma warning disable AL0432
         ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+#pragma warning restore AL0432
+        ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Sales Document";
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
                 ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Order;

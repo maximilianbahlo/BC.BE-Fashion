@@ -1062,7 +1062,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
         }
 
-        addafter(Statistics)
+        addfirst("O&rder")
         {
             action("BET FN Extended Statistics")
             {

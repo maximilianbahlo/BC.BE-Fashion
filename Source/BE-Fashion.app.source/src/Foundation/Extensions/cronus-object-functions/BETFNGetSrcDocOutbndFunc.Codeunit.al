@@ -54,7 +54,7 @@ codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
         WhseShptHeader_PT.Get(WhseShptHeader_PT."No.");
 
         WhseShptHeader_PT."Document Status" :=
-          WhseShptHeader_PT.GetDocumentStatus(0);
+          WhseShptHeader_PT.GetShipmentStatus(0);
         WhseShptHeader_PT.Modify();
 
         OnAfterGetSingleOutboundDoc_FN(WhseShptHeader_PT);

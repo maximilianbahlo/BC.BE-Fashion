@@ -26,11 +26,9 @@ page 5407602 "BET FN Order Cor Comments"
                 ShowCaption = false;
                 field("Date"; Rec."Date")
                 {
-                    ToolTip = 'Specifies the date the comment was created.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the comment itself.';
                 }
                 field("BET FN Picking Document"; Rec."BET FN Picking Document")
                 {
@@ -49,7 +47,6 @@ page 5407602 "BET FN Order Cor Comments"
                 }
                 field("Code"; Rec."Code")
                 {
-                    ToolTip = 'Specifies a code for the comment.';
                 }
             }
         }

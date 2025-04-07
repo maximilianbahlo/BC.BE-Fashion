@@ -27,7 +27,7 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
                     Editable = false;
                     StyleExpr = LineStyle_G;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         Page.Run(Page::"Warehouse Pick", Rec);
                     end;

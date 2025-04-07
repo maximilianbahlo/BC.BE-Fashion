@@ -103,7 +103,9 @@ page 5407784 "BET FN IN ORDERS Archive"
                     }
                 }
             }
+#pragma warning disable AL0432
             part(Control59; "BET FN IN ORDERS Archive Subp")
+#pragma warning restore AL0432
             {
                 SubPageLink = "Document No." = field("No."), "Version No." = field("Version No.");
                 SubPageView = sorting("Document No.", "Line No.");

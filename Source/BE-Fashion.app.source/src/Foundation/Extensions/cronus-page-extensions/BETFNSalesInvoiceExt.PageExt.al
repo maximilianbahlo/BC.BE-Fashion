@@ -230,7 +230,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 end;
             }
         }
-        addafter(Statistics)
+        addfirst("&Invoice")
         {
             action("BET FN Extended Statistics")
             {
