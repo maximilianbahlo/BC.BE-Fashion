@@ -22,7 +22,7 @@
   "doNotBuildTests": false,
   "failOn": "Warning",
   "rulesetFile": "Source\\BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
-  "repoVersion": "25.5",
+  "repoVersion": "26.0",
   "artifact": "//*//latest",
   "PartnerTelemetryConnectionString": "InstrumentationKey=fb694f3b-a35c-4205-ba43-52dbc18230a2;IngestionEndpoint=https://germanywestcentral-1.in.applicationinsights.azure.com/;LiveEndpoint=https://germanywestcentral.livediagnostics.monitor.azure.com/;ApplicationId=b344d2bb-5de6-4dbd-9f1d-8f469c270b00"
 }
