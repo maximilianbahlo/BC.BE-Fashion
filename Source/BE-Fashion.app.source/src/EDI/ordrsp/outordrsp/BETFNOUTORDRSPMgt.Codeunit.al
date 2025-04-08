@@ -133,7 +133,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTORDRSPHeader_GTT."Message Name", TempOUTORDRSPHeader_GTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDRSPHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
-                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
+                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
 
                     OUTORDRSPHeader_LT.ReadIsolation := OUTORDRSPHeader_LT.ReadIsolation::UpdLock;
                     OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeader_GTT."No.");
@@ -162,7 +162,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTORDRSPHeaderTemp_LTT."Message Name", TempOUTORDRSPHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDRSPHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
+                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
 
                 repeat
                     OUTORDRSPHeader_LT.ReadIsolation := OUTORDRSPHeader_LT.ReadIsolation::UpdLock;
@@ -492,6 +492,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT.Modify();
     end;
 
+    [Obsolete('#37720 Pending removal - Use ProcessEntryForCreation in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
     procedure ReExportToFile(var BETFNOUTORDRSPHeader: Record "BET FN OUT ORDRSP Header")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";

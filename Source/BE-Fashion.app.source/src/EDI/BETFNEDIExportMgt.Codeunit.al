@@ -96,7 +96,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     procedure CancelExportEntry(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
-        CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
+        CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1 count';
     begin
         // Fehlerhafte Einträge notfalls löschen...
         // !! EDIExportHandler_PT.SetRange("Has Error",true);
@@ -152,23 +152,18 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         PurchaseHeader: Record "Purchase Header";
         ReturnShipmentHeader: Record "Return Shipment Header";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
-        SalesHeader: Record "Sales Header";
-        TempSalesHeader: Record "Sales Header" temporary;
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesShipmentHeader: Record "Sales Shipment Header";
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
         BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
         IsHandled, Result : Boolean;
         EDIPartnerCode: Code[10];
         MessageName: Text[6];
-        DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
-        DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
+        DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1 table caption';
+        DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 table caption, %2 primary key';
         //DoesNotExistForErr: Label '%1 does not exist for %2.', Comment = '%1 %2';
-        TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 %2 %3';
-        ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
-        DoesNotExist3Err: Label '%1 does not exist for %2.', Comment = '%1 %2';
+        TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 table caption, %2 field caption, %3 primary key';
+        ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 field caption, %2 source type, %3 table caption, %4, %5 enum value';
     begin
         IsHandled := false;
 
@@ -315,75 +310,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 exit(BETFNOUTEDIMessageMgt.CheckSendEdiDocument(MessageName, SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText));
 
             BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP":
-                case SourceType of
-                    Database::"Sales Header":
-                        begin
-                            if not SalesHeader.Get(Enum::"Sales Document Type".FromInteger(SourceSubtype), SourceNo) then
-                                exit(false);
-
-                            if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) then
-                                exit(false);
-
-                            if (SalesHeader.Status <> SalesHeader.Status::Released) then
-                                exit(false);
-
-                            if SalesHeader."Sell-to Customer No." = '' then
-                                exit(false);
-                            if SalesHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
-                                exit(false);
-
-                            EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesHeader."Sell-to Customer No.", 0);
-
-                            if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
-                                ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
-                                exit(false);
-                            end;
-
-                            if not BETFNEDIPartner."Create OUT ORDRSP" then begin
-                                ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT ORDRSP"), EDIPartnerCode);
-                                exit(false);
-                            end;
-
-                            if not BETFNEDIPartnerOrderType.Get(EDIPartnerCode, BETFNEDIPartnerOrderType."Order Type"::Sale, SalesHeader."BET FN Order Type Variable") then begin
-                                ErrorText := StrSubstNo(DoesNotExist3Err, BETFNEDIPartnerOrderType.TableCaption(), EDIPartnerCode);
-                                exit(false);
-                            end;
-
-                            if not (BETFNEDIPartnerOrderType."Create OUT ORDRSP" = CalledBy) and not IsManualCall then
-                                exit(false);
-
-                            exit(true);
-                        end;
-
-                    Database::"Warehouse Shipment Header":
-                        begin
-                            TempSalesHeader.Reset();
-                            TempSalesHeader.DeleteAll();
-
-                            WarehouseShipmentLine.Reset();
-                            WarehouseShipmentLine.SetRange("No.", SourceNo);
-                            WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
-                            WarehouseShipmentLine.SetRange("Source Subtype", TempSalesHeader."Document Type"::Order);
-                            WarehouseShipmentLine.SetFilter("Source No.", '<>%1', '');
-
-                            if WarehouseShipmentLine.FindSet() then
-                                repeat
-                                    // Achtung: Rekursiver Aufruf, jedoch mit verschiedenen Ausgangsparametern !!
-                                    if not TempSalesHeader.Get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.") then begin
-                                        if SalesHeader.Get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.") then
-                                            BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Header", SalesHeader."Document Type".AsInteger(), SalesHeader."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, IsManualCall, CalledBy);
-
-                                        TempSalesHeader.Init();
-                                        TempSalesHeader := SalesHeader;
-                                        TempSalesHeader.Insert();
-                                    end;
-                                until WarehouseShipmentLine.Next() = 0;
-
-                            exit(false);
-                        end;
-                    else
-                        exit(false);
-                end;
+                exit(BETFNOUTEDIMessageMgt.CheckSendEdiDocument(MessageName, SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText));
 
             BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV":
                 case SourceType of
@@ -580,7 +507,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTDESADVMgt_LC: Codeunit "BET FN OUT DESADV Mgt";
-        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
+        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1 primary key';
     begin
         case EDIExportHandler_PT."Source Type" of
             Database::"Posted Whse. Shipment Header":
@@ -638,7 +565,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTINVOICMgt_LC: Codeunit "BET FN OUT INVOIC Mgt";
-        DoesNotExistErr: Label '%1 ''%2'' does not exist.', Comment = '%1 %2';
+        DoesNotExistErr: Label '%1 ''%2'' does not exist.', Comment = '%1 table caption, %2 primary key';
     begin
         // BL 09.05.16
         case EDIExportHandler_PT."Source Type" of
@@ -681,7 +608,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTORDERSMgt_LC: Codeunit "BET FN OUT ORDERS Mgt";
-        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
+        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1 primary key';
     begin
         //Erstellt die Export-Container für T 38 (OUT ORDERS)
 
@@ -707,13 +634,14 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
+    [Obsolete('#37720 Pending removal - Use ProcessEntryForCreation in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
     procedure CreateExportDocumentForOutOrdrsp(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         SalesHeader_LT: Record "Sales Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTORDRSPMgt_LC: Codeunit "BET FN OUT ORDRSP Mgt";
-        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
+        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1 primary key';
     begin
         case EDIExportHandler_PT."Source Type" of
             Database::"Sales Header":
@@ -747,8 +675,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTPRICATMgt_LC: Codeunit "BET FN OUT PRICAT Mgt";
-        ArchivedSalesQuoteDoesNotExistErr: Label 'Archived Sales Quote %1 does not exist.', Comment = '%1';
-        SalesQuoteDoesNotExistErr: Label 'Sales Quote %1 does not exist.', Comment = '%1';
+        ArchivedSalesQuoteDoesNotExistErr: Label 'Archived Sales Quote %1 does not exist.', Comment = '%1 primary key';
+        SalesQuoteDoesNotExistErr: Label 'Sales Quote %1 does not exist.', Comment = '%1 primary key';
     begin
         // BL 09.03.16
         case EDIExportHandler_PT."Source Type" of
@@ -833,7 +761,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
-        EDIExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1';
+        EDIExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1 primary key';
     begin
         // Erstellt die Export-Container für T EDI Export Entry (OUT SLSRPT)
         case EDIExportHandler_PT."Source Type" of
@@ -1035,6 +963,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
+    [Obsolete('#37720 Pending removal - Use ProcessEntryForExport in BET FN EDI OUT EDI Message Mgt. instead.', '25.5')]
     procedure ExportOutOrdrsp(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
@@ -1138,7 +1067,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
-        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
         PageManagement: Codeunit "Page Management";
         BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
@@ -1178,12 +1106,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
                 BETFNOUTEDIMessageMgt.OpenDocuments(MessageName, EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
-                begin
-                    OUTORDRSPHeader_LT.Reset();
-                    OUTORDRSPHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                    if not OUTORDRSPHeader_LT.IsEmpty() then
-                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTORDRSPHeader_LT), OUTORDRSPHeader_LT);
-                end;
+                BETFNOUTEDIMessageMgt.OpenDocuments(MessageName, EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
                 begin
                     OUTDESADVHeader_LT.Reset();
@@ -1208,8 +1131,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         PageManagement: Codeunit "Page Management";
@@ -1253,40 +1174,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 BETFNOUTEDIMessageMgt.OpenSourceDocument(MessageName, EDIExportHandler_PT);
 
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
-                case EDIExportHandler_PT."Source Type" of
-                    Database::"Sales Header":
-                        begin
-                            SalesHeader_LT.Reset();
-                            SalesHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
-                            SalesHeader_LT.SetRange("Document Type", EDIExportHandler_PT."Source Subtype");
-                            if not SalesHeader_LT.IsEmpty() then
-                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesHeader_LT), SalesHeader_LT);
-                        end;
-                    Database::"Sales Header Archive":
-                        begin
-                            SalesHeaderArchive_LT.Reset();
-                            SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
-                            SalesHeaderArchive_LT.SetRange("No.", PostedWhseShipmentHeader_LT."BET FN Source No");
-                            SalesHeaderArchive_LT.SetRange("Document Type", PostedWhseShipmentHeader_LT."BET FN Source Subtype");
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
-                            if SalesHeaderArchive_LT.FindLast() then
-                                PageManagement.PageRun(SalesHeaderArchive_LT);
-                        end;
-                    Database::"Posted Whse. Shipment Header":
-                        begin
-                            PostedWhseShipmentHeader_LT.Reset();
-                            PostedWhseShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
-                            if not PostedWhseShipmentHeader_LT.IsEmpty() then
-                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(PostedWhseShipmentHeader_LT), PostedWhseShipmentHeader_LT);
-                        end;
-                    Database::"Sales Shipment Header":
-                        begin
-                            SalesShipmentHeader_LT.Reset();
-                            SalesShipmentHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
-                            if not SalesShipmentHeader_LT.IsEmpty() then
-                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesShipmentHeader_LT), SalesShipmentHeader_LT);
-                        end;
-                end;
+                BETFNOUTEDIMessageMgt.OpenSourceDocument(MessageName, EDIExportHandler_PT);
+
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
                 case EDIExportHandler_PT."Source Type" of
                     Database::"Posted Whse. Shipment Header":
@@ -1351,7 +1240,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
                 BETFNOUTEDIMessageMgt.ProcessEntryForCreation(MessageName, EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
-                CreateExportDocumentForOutOrdrsp(EDIExportHandler_PT);
+                BETFNOUTEDIMessageMgt.ProcessEntryForCreation(MessageName, EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
                 CreateExportDocumentForOutDesadv(EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
@@ -1400,9 +1289,13 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
 
         // 4. OUT ORDRSP
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutOrdrsp(EDIExportHandler_PT);
+        MessageName := GetMessageNameFromOUTDocumentType(EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
+
+        // if there is no ORDRSP Message name configured, there can be no OUT ORDRSP export handlers
+        if MessageName <> '' then begin
+            EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
+            BETFNOUTEDIMessageMgt.ProcessEntryForExport(MessageName, EDIExportHandler_PT, true, ErrorText);
+        end;
 
         // 5. OUT DESADV
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT DESADV");
@@ -1509,11 +1402,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
 
         // 4. OUT ORDRSP
-        if EDISetup_LT."OUT ORDRSP Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT ORDRSP Header", '', 0, false, HideDialog_G) then begin
+        if EDISetup_LT."ORDRSP Message name" <> '' then begin
+            BETFNEDIExportHandler.Reset();
+            if not BETFNOUTEDIMessageMgt.ProcessEntryForExport(EDISetup_LT."ORDRSP Message name", BETFNEDIExportHandler, false, ErrorText) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT ORDRSP");
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, ErrorText, "BET FN EDI Ev. Jnl. Doc. Type"::"OUT ORDRSP");
             end;
         end;
 
@@ -1576,7 +1469,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
-        EdiExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1';
+        EdiExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1 primary key';
     begin
         // Erstellt die Export-Container für T 71574
         case EDIExportHandler_PT."Source Type" of

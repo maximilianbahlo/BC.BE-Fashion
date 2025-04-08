@@ -379,12 +379,11 @@ codeunit 5232567 "BET FN OUT PRICAT EDI Msg." implements "BET FN OUT EDI Message
                     repeat
                         BETFNOUTPRICATMgt.AddPRICATToGlobalTempRec(BETFNOUTPRICATHeader);
                     until BETFNOUTPRICATHeader.Next() = 0;
-
             until BETFNEDIExportHandler.Next() = 0;
 
             BETFNDialogMgt.CloseDialog();
-        end;
 
-        BETFNOUTPRICATMgt.ExportGlobalTempRecToFile(BETFNEDIMgt.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT PRICAT Header"));
+            BETFNOUTPRICATMgt.ExportGlobalTempRecToFile(BETFNEDIMgt.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT PRICAT Header"));
+        end;
     end;
 }
