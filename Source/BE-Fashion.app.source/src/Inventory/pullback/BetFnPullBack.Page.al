@@ -70,15 +70,6 @@ page 5594100 "BET FN Pull Back"
                 {
                     ShowMandatory = true;
                 }
-                field(AllSizes; Rec."All Sizes")
-                {
-                    Visible = false;
-                    ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
-                    ObsoleteTag = '22.1';
-                    ObsoleteState = Pending;
-
-                    Importance = Additional;
-                }
                 field(ScanAllowOnlyThisItems; Rec."Scan allow only this Items")
                 {
                 }

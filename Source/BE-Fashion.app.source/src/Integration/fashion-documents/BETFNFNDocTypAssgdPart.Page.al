@@ -54,13 +54,6 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 field("Delete Storage File"; Rec."Delete Storage File")
                 {
                 }
-                field("Shared Key"; Rec."Az Shared Key")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                    ObsoleteTag = '22.0';
-                    Visible = false;
-                }
                 field("Storage Account"; Rec."Az Storage Account")
                 {
                 }
@@ -69,13 +62,6 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 }
                 field("Storage Directory"; Rec."Az Storage Directory")
                 {
-                }
-                field("Az Shared Access Signature"; Rec."Az Shared Access Signature")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                    ObsoleteTag = '22.0';
-                    Visible = false;
                 }
                 field("Shared Key IS"; this.AzSharedKey)
                 {

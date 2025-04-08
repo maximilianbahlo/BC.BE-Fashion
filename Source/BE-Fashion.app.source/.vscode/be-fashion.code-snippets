@@ -25,15 +25,15 @@
 		"prefix": "BE-ObsoleteProperty",
 		"body": [
 			"ObsoleteState = Pending;",
-			"ObsoleteReason = '#${1:TicketNo.} Pending - ${2:Reason}';",
-			"ObsoleteTag = '${3:BC-Version}';"
+			"ObsoleteReason = '#${1:TicketNo.} Pending - ${2:Reason} (${3:Removed-On-Version})';",
+			"ObsoleteTag = '${4:Current-BC-Version}';"
 		],
 		"description": "Snippet: Obsolete Reason, Tag, State"
 	},
 	"Snippet: BE-ObsoleteProcedure": {
 		"prefix": "BE-ObsoleteProcedure",
 		"body": [
-			"[Obsolete('#${1:TicketNo.} Pending removal - ${2:Reason}', '${3:BC-Version}')]"
+			"[Obsolete('#${1:TicketNo.} Pending removal - ${2:Reason} (${3:Removed-On-Version})', '${4:Current-BC-Version}')]"
 		],
 		"description": "Snippet: Obsolete Reason, Tag, State"
 	},

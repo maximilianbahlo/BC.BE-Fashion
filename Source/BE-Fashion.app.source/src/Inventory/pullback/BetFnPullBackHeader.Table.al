@@ -191,14 +191,10 @@ table 5594100 "BET FN Pull Back Header"
         {
             Caption = 'All Sizes send back';
 
-            ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
+            ObsoleteReason = '#26273 Removed - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
             ObsoleteTag = '22.1';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ToolTip = 'Specifies the All Sizes send back.';
-            trigger OnValidate()
-            begin
-                TestStatus();
-            end;
         }
         field(23; Startdate; Date)
         {

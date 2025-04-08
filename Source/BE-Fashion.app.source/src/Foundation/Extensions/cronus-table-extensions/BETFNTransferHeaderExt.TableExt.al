@@ -192,9 +192,9 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             DataClassification = CustomerContent;
             Caption = 'Scan into Qty. to Ship';
             Editable = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.1';
-            ObsoleteReason = '#26273 Pending removal - field will be removed in future updates.';
+            ObsoleteReason = '#26273 Removed - field will be removed in future updates.';
         }
         field(5079202; "BET FN Transfer-from Company"; Text[30])
         {

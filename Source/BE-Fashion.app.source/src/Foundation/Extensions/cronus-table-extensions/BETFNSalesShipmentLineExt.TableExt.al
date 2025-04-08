@@ -234,8 +234,8 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
         }
         #region [commission]
@@ -360,8 +360,8 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079395; "BET FN Last Modification Date"; Date)
@@ -369,8 +369,8 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079396; "BET FN Last Modification Time"; Time)
@@ -378,8 +378,8 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079401; "BET FN Colour Description"; Text[50])

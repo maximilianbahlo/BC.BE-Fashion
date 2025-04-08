@@ -212,8 +212,8 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079450; "BET FN Last Modification Date"; Date)
@@ -221,8 +221,8 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079451; "BET FN Last Modification Time"; Time)
@@ -230,8 +230,8 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079480; "BET FN Invoice Discount Calcu"; Option)

@@ -47,13 +47,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 field("Shrink Image"; Rec."Shrink Image")
                 {
                 }
-                field("Shared Key"; Rec."Az Shared Key")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                    ObsoleteTag = '22.0';
-                    Visible = false;
-                }
                 field("Shared Key IS"; AzSharedKey)
                 {
                     Caption = 'Az Shared Key';
@@ -74,13 +67,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 }
                 field("Storage Directory"; Rec."Az Storage Directory")
                 {
-                }
-                field("Az Shared Access Signature"; Rec."Az Shared Access Signature")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                    ObsoleteTag = '22.0';
-                    Visible = false;
                 }
                 field("Az Shared Access Signature IS"; AzSharedAccessSignature)
                 {

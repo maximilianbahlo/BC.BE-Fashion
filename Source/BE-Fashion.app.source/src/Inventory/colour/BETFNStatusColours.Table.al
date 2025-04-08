@@ -25,8 +25,8 @@ table 5138731 "BET FN Status Colours"
         {
             Caption = 'Picture';
             Subtype = Bitmap;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#20573 - Pending removal - field will be replaced with field Picture (Media).';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#20573 - Removed - field will be replaced with field Picture (Media).';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the Picture.';
         }

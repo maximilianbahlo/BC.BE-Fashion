@@ -372,8 +372,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
         }
         field(5079367; "BET FN Commission Code"; Code[20])
@@ -586,8 +586,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079395; "BET FN Last Modification Date"; Date)
@@ -595,8 +595,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079396; "BET FN Last Modification Time"; Time)
@@ -604,8 +604,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079397; "BET FN Price From Sales Inv No"; Code[20])
@@ -924,8 +924,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Record ID';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
             ObsoleteTag = '22.3';
         }
         field(5407707; "BET FN Source System ID"; Guid)
@@ -1160,7 +1160,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     local procedure BETFNBeforeOnValidateNo2(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
-    
+
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeValidateLotCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin

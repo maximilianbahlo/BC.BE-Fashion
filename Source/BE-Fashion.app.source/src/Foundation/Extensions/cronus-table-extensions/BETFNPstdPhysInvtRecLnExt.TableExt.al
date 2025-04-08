@@ -58,8 +58,8 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
         {
             DataClassification = CustomerContent;
             Caption = 'Created from User';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079222; "BET FN Has Error"; Boolean)

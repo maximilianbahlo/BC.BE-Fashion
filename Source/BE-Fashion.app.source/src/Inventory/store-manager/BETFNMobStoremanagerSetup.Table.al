@@ -23,8 +23,8 @@ table 5079317 "BET FN Mob Storemanager Setup"
         field(3; "Show Inventory"; Boolean)
         {
             Caption = 'Show Inventory';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#26677 Pending - field will be reomved in future updates';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#26677 Removed - field will be reomved in future updates';
             ObsoleteTag = '22.2';
             ToolTip = 'Show Inventory';
         }

@@ -761,23 +761,6 @@ page 5407563 "BET FN Mobile Contact List"
                             Rec.CreateBankAccount();
                         end;
                     }
-                    action(CreateEmployee)
-                    {
-                        ApplicationArea = Basic, Suite;
-                        Caption = 'Employee';
-                        Enabled = false;
-                        Visible = false;
-                        Image = Employee;
-                        ToolTip = 'Create the contact as an employee.';
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#26677 Pending - Action will be removed in future updates';
-                        ObsoleteTag = '22.2';
-
-                        trigger OnAction()
-                        begin
-                            ;
-                        end;
-                    }
                 }
                 group("Link with existing")
                 {
@@ -820,22 +803,6 @@ page 5407563 "BET FN Mobile Contact List"
                         trigger OnAction()
                         begin
                             Rec.CreateBankAccountLink();
-                        end;
-                    }
-                    action(LinkEmployee)
-                    {
-                        ApplicationArea = Basic, Suite;
-                        Visible = false;
-                        Enabled = false;
-                        Caption = 'Employee';
-                        Image = Employee;
-                        ToolTip = 'Link the contact to an existing employee.';
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#26677 Pending - Action will be removed in future updates';
-                        ObsoleteTag = '22.2';
-                        trigger OnAction()
-                        begin
-                            ;
                         end;
                     }
                 }
@@ -917,39 +884,6 @@ page 5407563 "BET FN Mobile Contact List"
                     TempEmailItem.AddSourceDocument(Database::Contact, Rec.SystemId);
                     TempEmailItem."Send to" := Rec."E-Mail";
                     TempEmailItem.Send(false, EmailScenario::Default);
-                end;
-            }
-            action(SyncWithExchange)
-            {
-                ApplicationArea = Basic, Suite;
-                Caption = 'Sync with Office 365';
-                Visible = false;
-                Enabled = false;
-                Image = Refresh;
-                ToolTip = 'Synchronize with Office 365 based on last sync date and last modified date. All changes in Office 365 since the last sync date will be synchronized back.';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                ObsoleteTag = '22.2';
-                trigger OnAction()
-                begin
-                    ;
-                end;
-            }
-            action(FullSyncWithExchange)
-            {
-                ApplicationArea = Basic, Suite;
-                Caption = 'Full Sync with Office 365';
-                Visible = false;
-                Enabled = false;
-                Image = RefreshLines;
-                ToolTip = 'Synchronize, but ignore the last synchronized and last modified dates. All changes will be pushed to Office 365 and take all contacts from your Exchange folder and sync back.';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending - Action will be removed in future updates';
-                ObsoleteTag = '22.2';
-
-                trigger OnAction()
-                begin
-                    ;
                 end;
             }
         }
@@ -1097,24 +1031,11 @@ page 5407563 "BET FN Mobile Contact List"
             {
                 Caption = 'Synchronize';
                 Visible = CRMIntegrationEnabled or CDSIntegrationEnabled;
-
                 group("Category_Office 365")
                 {
-                    Caption = 'Office 365';
-#pragma warning disable AL0432
-                    actionref(SyncWithExchange_Promoted; SyncWithExchange)
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#26677 Pending - actionref will be removed in future updates';
-                        ObsoleteTag = '22.2';
-                    }
-                    actionref(FullSyncWithExchange_Promoted; FullSyncWithExchange)
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#26677 Pending - actionref will be removed in future updates';
-                        ObsoleteTag = '22.2';
-                    }
-#pragma warning restore AL0432
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                    ObsoleteTag = '26.0';
                 }
                 group(Category_Coupling)
                 {

@@ -7,13 +7,6 @@ enum 5079258 "BET FN Replenishment By"
     {
         Caption = ' ', Locked = true;
     }
-    value(1; "Keep on Stock Quantities")
-    {
-        Caption = 'Keep on Stock Quantities';
-        ObsoleteState = Pending;
-        ObsoleteReason = 'Wrong Name and Caption';
-        ObsoleteTag = '22.0';
-    }
     value(2; Sales)
     {
         Caption = 'Sales';

@@ -103,7 +103,7 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'OUT INVRPT Full Export-Nos.';
             TableRelation = "No. Series";
             ObsoleteState = Pending;
-            ObsoleteReason = '#31911 Pending removal - field will be removed.';
+            ObsoleteReason = '#31911 Pending - field will be removed.';
             ObsoleteTag = '24.1';
             ToolTip = 'Specifies the OUT INVRPT Full Export number series.';
         }
@@ -112,29 +112,19 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS Shared Key Import';
             ExtendedDatatype = Masked;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#25413 Removed - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
-            trigger OnValidate()
-            begin
-                if (Rec."ABS Shared Access Signature" <> '') and (xRec."ABS Shared Key" <> Rec."ABS Shared Key") and (Rec."ABS Shared Key" <> '') then
-                    Rec."ABS Shared Access Signature" := '';
-            end;
         }
         field(52; "ABS Shared Access Signature"; Text[1024])
         {
             Caption = 'ABS SAS-token';
             ExtendedDatatype = Masked;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#25413 Removed - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the SAS-Token (account level).';
-            trigger OnValidate()
-            begin
-                if (Rec."ABS Shared Key" <> '') and (xRec."ABS Shared Access Signature" <> Rec."ABS Shared Access Signature") and (Rec."ABS Shared Access Signature" <> '') then
-                    Rec."ABS Shared Key" := '';
-            end;
         }
         field(41; "ABS StgAcc."; Text[50])
         {
@@ -175,8 +165,8 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS Shared Key Import Test';
             ExtendedDatatype = Masked;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#25413 Removed - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
         }
@@ -209,15 +199,10 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS SAS-token test';
             ExtendedDatatype = Masked;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#25413 Removed - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the SAS-Token (account level) for the test system.';
-            trigger OnValidate()
-            begin
-                if (Rec."ABS Shared Key Test" <> '') and (xRec."ABS Shared Access Sign. Test" <> Rec."ABS Shared Access Sign. Test") and (Rec."ABS Shared Access Sign. Test" <> '') then
-                    Rec."ABS Shared Key Test" := '';
-            end;
         }
         field(55; "ABS SAS Expiry Date Test"; DateTime)
         {

@@ -4,7 +4,7 @@
 /// </summary>
 table 5079441 "BET FN Job Queue Entry Cockpit"
 {
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
     ObsoleteTag = '22.5';
 

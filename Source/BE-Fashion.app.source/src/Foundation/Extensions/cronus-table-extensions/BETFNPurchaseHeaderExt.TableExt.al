@@ -300,14 +300,10 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
             ToolTip = 'Specifies the Order Type (fix).';
-            trigger OnValidate()
-            begin
-                UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Type Fix"), 1, 100), CurrFieldNo <> 0);
-            end;
         }
         #region [nos]
         field(5079367; "BET FN Replenishment No"; Code[20])

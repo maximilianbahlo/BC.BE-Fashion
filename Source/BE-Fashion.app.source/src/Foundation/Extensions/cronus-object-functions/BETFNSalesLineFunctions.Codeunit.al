@@ -6,31 +6,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
 {
     Access = Public;
 
-    // USC 01.02.2018 - Objekt angelegt.
-    // USC 01.02.2018 - Quellcode aus T37 in Fkt. AfterAssignHeaderValues_FN.
-    // USC 01.02.2018 - Quellcode aus T111 in Fkt. BeforeInsertInvLineFromShptLine_FN.
-    // USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertInvLineFromSalesLine_FN.
-    // USC 22.07.2015 - keine Lieferungsnr. und Lieferungszeilennr. eintragen, wenn nichts fakturiert wird (ID 484).
-    // USC 29.12.2016 - Liefernr. in Rechnung (#801).
-    // USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertCrMemoLineFromSalesLine_FN.
-    // USC 29.12.2016 - Retourenbelegnr. in VK-Gutschrift (#797).
-    // USC 02.02.2018 - Quellcode aus C442 in Fkt. BeforeInsertSalesInvLineFromPrepayment_FN.
-    // SF  15.03.2016 - Vorauszahlung.
-    // SFI 09.07.2018 - Saisonfarben prüfen, new fkt.CheckSeasonInSalesLine.
-    // KWE 22.07.2019 - Fkt. "GetItem" angelegt.
-    // KWE 24.07.2019 - Fkt. "CalcSumQtiesCanceled_FN" angelegt.
-    // KWE 05.08.2019 - Fkt. "ExplodeLot_FN", "RemoveLotCode_FN", "UpdateLotQuantity_FN" aus TAB37 ausgelagert.
-    // KWE 06.08.2019 - Fkt. "GetItemVariant_FN", "GetEAN_FN", "QtyChangeCheckWhse_FN", "FindLastInvoicePrice_FN",
-    //                          "GetSingleFashionAttributes_FN", "ReservationIsDisabled_FN", "GetUnitCost_FN",
-    //                          "MatrixOpenPrefacing_FN", "CheckAvailabilityInSalesOrderLine_FN", "ProvManualChange_FN",
-    //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" aus TAB37 ausgelagert.
-    // SKe 30.08.2021 - #14759 Disable cronus availability notification.
-
     Permissions = tabledata "Sales Shipment Line" = rm,
                   tabledata "Return Receipt Line" = rm;
-
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     /// <summary>
     /// AssignHeaderValues_FN.
@@ -673,19 +650,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     end;
 
     /// <summary>
-    /// SetModificationFieldsOnSalesLine_FN.
-    /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
-    [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
-    procedure SetModificationFieldsOnSalesLine_FN(var SalesLine_PT: Record "Sales Line")
-    begin
-        // Set last modification fields
-        SalesLine_PT."BET FN Last Modn User ID" := BETFNHelpersGeneral.ReturnUserId();
-        SalesLine_PT."BET FN Last Modification Date" := WorkDate();
-        SalesLine_PT."BET FN Last Modification Time" := Time();
-    end;
-
-    /// <summary>
     /// CalcShipmentDate.
     /// </summary>
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
@@ -702,23 +666,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             IsHandled_P := true;
         end;
 
-    end;
-
-    /// <summary>
-    /// CreateDIMOfLocation.
-    /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateDIMOfLocation(var SalesLine_PT: Record "Sales Line")
-    var
-        DimensionManagement: Codeunit DimensionManagement;
-        DimSource: List of [Dictionary of [Integer, Code[20]]];
-    begin
-        // DIM of Location
-        DimensionManagement.AddDimSource(DimSource, DimensionManagement.SalesLineTypeToTableID(SalesLine_PT.Type), SalesLine_PT."No.", true);
-        DimensionManagement.AddDimSource(DimSource, Database::Job, SalesLine_PT."Job No.");
-        DimensionManagement.AddDimSource(DimSource, Database::"Responsibility Center", SalesLine_PT."Responsibility Center");
-        SalesLine_PT.CreateDim(DimSource);
     end;
 
     /// <summary>

@@ -71,8 +71,8 @@ table 5079445 "BET FN EDI Colour Conversion"
         field(5407702; "Vendor Colour Descr. (int.)"; Text[30])
         {
             Caption = 'Vendor Colour Descr. (int.)';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Descr. (int.) 2';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#26370 Removed - field will be replaced by new field Vendor Colour Descr. (int.) 2';
             ObsoleteTag = '22.2';
         }
         field(5407703; "Vendor Colour Descr. (int.) 2"; Text[50])

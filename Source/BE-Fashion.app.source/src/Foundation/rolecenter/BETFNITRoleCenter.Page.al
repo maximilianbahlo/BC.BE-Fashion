@@ -112,18 +112,6 @@ page 5407550 "BET FN IT Role Center"
                     Image = Navigate;
                     RunObject = page Navigate;
                 }
-                action("Job Queue Statistic")
-                {
-                    Caption = 'Job Queue Statistic';
-                    ToolTip = 'Job Queue Statistic';
-                    Image = Statistics;
-                    RunObject = page "BET FN Job Queue Statistic";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
-                    ObsoleteTag = '22.5';
-                    Visible = false;
-                    Enabled = false;
-                }
             }
             group("Function")
             {
@@ -158,18 +146,6 @@ page 5407550 "BET FN IT Role Center"
                     Caption = 'Job Queue Entries';
                     ToolTip = 'Job Queue Entries';
                     RunObject = page "Job Queue Entries";
-                }
-                action("Job Queue Statistic2")
-                {
-                    Caption = 'Job Queue Statistic';
-                    ToolTip = 'Job Queue Statistic.';
-                    Image = Statistics;
-                    RunObject = page "BET FN Job Queue Statistic";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
-                    ObsoleteTag = '22.5';
-                    Visible = false;
-                    Enabled = false;
                 }
             }
             group(User)

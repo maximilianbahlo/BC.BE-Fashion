@@ -27,8 +27,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             Caption = 'Created Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
             ToolTip = 'Specifies the creation date.';
         }
@@ -37,8 +37,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             Caption = 'Created Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
             ToolTip = 'Specifies the Creation Time.';
         }
@@ -47,8 +47,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             Caption = 'Created by user';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
             ToolTip = 'Specifies the creating user.';
         }
@@ -58,7 +58,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'Transport Medium';
             TableRelation = "BET FN Transport Medium".Code;
             ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '23.0';
         }
         field(5232656; "BET FN Warehouse Status"; Option)

@@ -6,9 +6,6 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
 {
     Access = Public;
 
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
-
 
     /// <summary>
     /// SetIsHandled_FN.
@@ -17,35 +14,6 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
     procedure SetIsHandled_FN(var IsHandled_P: Boolean)
     begin
         IsHandled_P := true;
-    end;
-
-    /// <summary>
-    /// CheckWhseEmployee_FN.
-    /// </summary>
-    /// <param name="IsHandled_P">VAR Boolean.</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#34646 Pending removal - Field "Check Warehouse Employee" will be removed ', '25.1')]
-    procedure CheckWhseEmployee_FN(var IsHandled_P: Boolean): Boolean
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    begin
-        FashionSetup_LT.Get();
-        if not FashionSetup_LT."Check Warehouse Employee" then
-            IsHandled_P := true;
-    end;
-
-    /// <summary>
-    /// LocationIsAllowed_FN.
-    /// </summary>
-    /// <param name="LocationIsAllowed_P">VAR Boolean.</param>
-    [Obsolete('#34646 Pending removal - Field "Check Warehouse Employee" will be removed ', '25.1')]
-    procedure LocationIsAllowed_FN(var LocationIsAllowed_P: Boolean)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    begin
-        FashionSetup_LT.Get();
-        if not FashionSetup_LT."Check Warehouse Employee" then
-            LocationIsAllowed_P := true;
     end;
 
     /// <summary>
@@ -65,19 +33,6 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
 
         // [pmde]
         MDEMultiPickWhseMgt_LC.DeletePickingCarriage(WarehouseActivityHeader_PT);
-    end;
-
-    /// <summary>
-    /// FillCreatedFields.
-    /// </summary>
-    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
-    [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
-    procedure FillCreatedFields(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
-    begin
-        // Übernommen aus TAB5766 "Warehouse Activity Header" OnInsert().
-        WarehouseActivityHeader_PT."BET FN Created Date" := WorkDate();
-        WarehouseActivityHeader_PT."BET FN Created Time" := Time();
-        WarehouseActivityHeader_PT."BET FN Created By User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     /// <summary>

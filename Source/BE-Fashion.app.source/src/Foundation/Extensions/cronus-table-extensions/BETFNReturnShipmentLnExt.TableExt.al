@@ -287,8 +287,8 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
             Caption = 'Order Type (fix)';
             OptionCaption = ',Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
         }
         field(5079370; "BET FN Net Outstanding Amount"; Decimal)

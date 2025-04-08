@@ -4,7 +4,7 @@
 /// </summary>
 table 5079232 "BET FN Job Queue Stats Fld No"
 {
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
     ObsoleteTag = '22.5';
 
@@ -30,10 +30,6 @@ table 5079232 "BET FN Job Queue Stats Fld No"
         key(Key2; "Field No.")
         {
         }
-    }
-
-    fieldgroups
-    {
     }
 }
 

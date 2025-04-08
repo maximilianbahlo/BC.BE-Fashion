@@ -21,9 +21,9 @@ table 5138684 "BET FN Property Text Header"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.4';
-            ObsoleteReason = '#17645 Pending removal - field will be replaced with field Description 2';
+            ObsoleteReason = '#17645 Removed - field will be replaced with field Description 2';
             ToolTip = 'Specifies the Description.';
         }
         field(3; Textclass; Code[10])

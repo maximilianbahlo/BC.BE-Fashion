@@ -37,33 +37,6 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             {
                 Caption = 'User';
             }
-            field("BET FN Created Date"; Rec."BET FN Created Date")
-            {
-                ApplicationArea = All;
-                Importance = Additional;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
-                ObsoleteTag = '22.4';
-            }
-            field("BET FN Created Time"; Rec."BET FN Created Time")
-            {
-                ApplicationArea = All;
-                Importance = Additional;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
-                ObsoleteTag = '22.4';
-            }
-            field("BET FN Created By User"; Rec."BET FN Created By User")
-            {
-                ApplicationArea = All;
-                Importance = Additional;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
-                ObsoleteTag = '22.4';
-            }
             field("BET FN System Created At"; Rec.SystemCreatedAt)
             {
                 ApplicationArea = All;

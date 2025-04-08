@@ -35,6 +35,9 @@ page 5138642 "BET FN Planning Document D Ref"
 #pragma warning disable AL0432
                 field(Weight; Rec.Weight)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                    ObsoleteTag = '26.0';
                     trigger OnValidate()
                     begin
                         CurrPage.Update();

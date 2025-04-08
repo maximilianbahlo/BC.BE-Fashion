@@ -76,18 +76,6 @@ page 5232705 "BET FN Control Lines Job Queue"
                     CurrPage.Update(false);
                 end;
             }
-            action("Job Queue Entries Cockpit")
-            {
-                Caption = 'Job Queue Entries Cockpit';
-                ToolTip = 'Job Queue Entries Cockpit';
-                Image = CollapseDepositLines;
-                RunObject = page "BET FN Job Queue Entry Cockpit";
-                ObsoleteState = Pending;
-                ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
-                ObsoleteTag = '22.5';
-                Visible = false;
-                Enabled = false;
-            }
         }
         area(Navigation)
         {
@@ -104,15 +92,6 @@ page 5232705 "BET FN Control Lines Job Queue"
             group(Category_Process)
             {
                 Caption = 'Process';
-
-#pragma warning disable AL0432
-                actionref("Job Queue Entries Cockpit_Promoted"; "Job Queue Entries Cockpit")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'module removed';
-                    ObsoleteTag = '23.0';
-                }
-#pragma warning restore AL0432
                 actionref("Update View_Promoted"; "Update View")
                 {
                 }

@@ -129,20 +129,7 @@ page 5079440 "BET FN EDI Setup"
                 group("ABS Live System")
                 {
                     Caption = 'Azure Blob Storage Live System';
-                    field("ABS Shared Key"; Rec."ABS Shared Key")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                        ObsoleteTag = '22.0';
-                        Visible = false;
-                    }
-                    field("Az Shared Access Signature"; Rec."ABS Shared Access Signature")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                        ObsoleteTag = '22.0';
-                        Visible = false;
-                    }
+
                     field("ABS Shared Key IS"; ABSSharedKeyImport)
                     {
                         Caption = 'Az Shared Key Test live system';
@@ -193,20 +180,6 @@ page 5079440 "BET FN EDI Setup"
                 group("Test System")
                 {
                     Caption = 'Azure Blob Storage Test System';
-                    field("ABS Shared Key Test"; Rec."ABS Shared Key Test")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                        ObsoleteTag = '22.0';
-                        Visible = false;
-                    }
-                    field("ABS Shared Access Sign. Test"; Rec."ABS Shared Access Sign. Test")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
-                        ObsoleteTag = '22.0';
-                        Visible = false;
-                    }
                     field("ABS Shared Key Test IS"; ABSSharedKeyImportTest)
                     {
                         Caption = 'Az Shared Key Test';

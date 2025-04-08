@@ -35,9 +35,7 @@ report 5079284 "BET FN NOS Proposal Fillment"
                             repeat
                                 ColoAssi_LT.SetRange("Item No.", Item."No.");
                                 ColoAssi_LT.SetRange(ColoAssi_LT.NOS, true);
-#pragma warning disable AL0432
-                                ColoAssi_LT.SetFilter("Restocking by", '%1|%2', ColoAssi_LT."Restocking by"::"Keep in Stock Quantities", ColoAssi_LT."Restocking by"::"Keep on Stock Quantities");
-#pragma warning restore AL0432
+                                ColoAssi_LT.SetFilter("Restocking by", '%1', ColoAssi_LT."Restocking by"::"Keep in Stock Quantities");
 
                                 if ColoAssi_LT.Find('-') then begin
                                     repeat

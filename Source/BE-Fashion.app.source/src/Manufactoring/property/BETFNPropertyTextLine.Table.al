@@ -28,9 +28,9 @@ table 5138685 "BET FN Property Text Line"
         field(3; Text; Text[30])
         {
             Caption = 'Text';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.4';
-            ObsoleteReason = '#17645 Pending removal - field will be replaced with field Text 2';
+            ObsoleteReason = '#17645 Removed - field will be replaced with field Text 2';
             ToolTip = 'Specifies the Text.';
         }
         field(4; Text2; Text[80])

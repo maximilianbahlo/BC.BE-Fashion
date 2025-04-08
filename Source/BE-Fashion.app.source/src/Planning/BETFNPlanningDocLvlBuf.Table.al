@@ -40,7 +40,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
 
             ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(1007; Active; Boolean)
         {
@@ -53,7 +53,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
 
             ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(1009; Dummy; Boolean)
         {

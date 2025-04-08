@@ -6,9 +6,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
 {
     Access = Public;
 
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
-
     /// <summary>
     /// InitSalesHeader_FN.
     /// </summary>
@@ -20,20 +17,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         FashionSetup_LT.Get();
         SalesHeader_PT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
         OnAfterInitSalesHeader(SalesHeader_PT);
-    end;
-
-    /// <summary>
-    /// SetModificationFieldsOnSalesHeader_FN.
-    /// </summary>
-    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
-    [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
-    procedure SetModificationFieldsOnSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
-    begin
-        // set modification fields
-        SalesHeader_PT."BET FN Last Modn User ID" := BETFNHelpersGeneral.ReturnUserId();
-        SalesHeader_PT."BET FN Last Modification Date" := WorkDate();
-        SalesHeader_PT."BET FN Last Modification Time" := Time();
-
     end;
 
     /// <summary>

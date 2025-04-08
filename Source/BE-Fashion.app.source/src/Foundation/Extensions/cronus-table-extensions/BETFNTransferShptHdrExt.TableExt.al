@@ -82,9 +82,9 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
             DataClassification = CustomerContent;
             Caption = 'Scan into Qty. to Ship';
             Editable = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.1';
-            ObsoleteReason = '#26273 Pending removal - field will be removed in future updates.';
+            ObsoleteReason = '#26273 Removed - field will be removed in future updates.';
         }
         field(5079204; "BET FN Transfer-from Company"; Text[30])
         {

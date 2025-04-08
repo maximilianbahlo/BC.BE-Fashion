@@ -283,8 +283,8 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079450; "BET FN Last Modification Date"; Date)
@@ -292,8 +292,8 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079451; "BET FN Last Modification Time"; Time)
@@ -301,8 +301,8 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079452; "BET FN Deleted Manually"; Boolean)

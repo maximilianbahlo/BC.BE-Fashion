@@ -30,14 +30,6 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 field("Type of sorting"; Rec."Type of Sorting")
                 {
                 }
-                field("Show Inventory"; Rec."Show Inventory")
-                {
-                    Visible = false;
-                    Editable = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - field will be reomved in future updates';
-                    ObsoleteTag = '22.2';
-                }
                 field("Price Notif. auto complete"; Rec."Price Notif. auto complete")
                 {
                 }

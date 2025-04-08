@@ -122,19 +122,6 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 RunObject = page "BET FN Pull Back Scan Req.s";
                 Visible = false;
             }
-            action("Label Print Jobs")
-            {
-                ApplicationArea = All;
-                Caption = 'Label Print Jobs';
-                ToolTip = 'Label Print Jobs';
-                RunObject = page "BET FN Label Print Jobs";
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending -  action will be replaced by cue "Label Print Jobs"';
-                ObsoleteTag = '22.2';
-
-            }
             action("Price Management2")
             {
                 ApplicationArea = All;
@@ -175,169 +162,18 @@ page 5232590 "BET FN Mobile Storemanager RC"
             group(New)
             {
                 Caption = 'New';
-                action("Replenishment Document")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Replenishment Document';
-                    ToolTip = 'Replenishment Document';
-                    Image = NewDocument;
-                    RunObject = page "BET FN Replenishment";
-                    RunPageMode = Create;
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Transfer Order")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Transfer Order';
-                    ToolTip = 'Transfer Order';
-                    Image = NewTransferOrder;
-                    RunObject = page "Transfer Order";
-                    RunPageMode = Create;
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Price Management")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Price Management';
-                    ToolTip = 'Price Management';
-                    Image = NewDocument;
-                    RunObject = page "BET FN Price Mgt";
-                    RunPageMode = Create;
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                ObsoleteTag = '28.0';
             }
             group(Information)
             {
                 Caption = 'Information';
-                action("Items b&y colours and sizes")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Inventory Matrix';
-                    ToolTip = 'Inventory Matrix';
-                    Image = ShowMatrix;
-                    RunObject = page "BET FN Mobile Inventory Matrix";
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Item Search")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Search';
-                    ToolTip = 'Item Search';
-                    Image = Item;
-                    RunObject = page "BET FN Item Search Mobile";
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Document Search")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Document Search';
-                    ToolTip = 'Document Search';
-                    Image = Find;
-                    RunObject = page "BET FN Document Search Fashion";
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Customer Search")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Customer Search';
-                    ToolTip = 'Customer Search';
-                    Image = Find;
-                    RunObject = page "BET FN Customer Search";
-
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
             }
             group("Posted Documents")
             {
                 Caption = 'Posted Documents';
                 Image = ViewPostedOrder;
-                action("Posted Whse. Receipts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Posted Whse. Receipts';
-                    ToolTip = 'Posted Whse. Receipts';
-                    Image = PostedReceipts;
-                    RunObject = page "Posted Whse. Receipt List";
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Posted Transfer Shipments")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Posted Transfer Shipments';
-                    Caption = 'Posted Transfer Shipments';
-                    Image = PostedShipment;
-                    RunObject = page "Posted Transfer Shipments";
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Posted Transfer Receipts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Posted Transfer Receipts';
-                    ToolTip = 'Posted Transfer Receipts';
-                    Image = PostedReceipts;
-                    RunObject = page "Posted Transfer Receipts";
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
-                action("Posted Price Management")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Posted Price Management';
-                    ToolTip = 'Posted Price Management';
-                    Image = PostedPayment;
-                    RunObject = page "BET FN Posted Price Mgt Lt";
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
-                    ObsoleteTag = '22.2';
-                }
             }
 
         }

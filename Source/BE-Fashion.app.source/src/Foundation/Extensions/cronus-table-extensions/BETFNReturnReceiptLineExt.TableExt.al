@@ -4,12 +4,6 @@
 /// </summary>
 tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt Line"
 {
-
-    // [intercompany],[consignment],[commission]
-    // 
-    //                               - in Fkt. InsertInvLineFromRetShptLine Änderungen vorgenommen
-    //                               - in Fkt. InsertInvLineFromRetShptLine Übertragung Status von Kopf auf Zeile
-
     fields
     {
         field(5079204; "BET FN Identification Nos Type"; Option)
@@ -237,8 +231,8 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
         }
         #region [commission]
@@ -344,8 +338,8 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079395; "BET FN Last Modification Date"; Date)
@@ -353,8 +347,8 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079396; "BET FN Last Modification Time"; Time)
@@ -362,8 +356,8 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079397; "BET FN Price From Sales Inv No"; Code[20])

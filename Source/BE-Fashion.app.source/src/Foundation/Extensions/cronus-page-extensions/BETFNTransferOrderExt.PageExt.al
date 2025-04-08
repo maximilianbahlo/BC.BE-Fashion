@@ -352,22 +352,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             group("BET FN Item Request")
             {
                 Caption = 'Item Request';
-                action("BET FN Reject Item Request")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Reject and forward';
-                    ToolTip = 'Reject this transfer order and forward it to the next location. A new transfer order will be created and linked to the item request.';
-                    Image = Cancel;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.4';
-                    ObsoleteReason = '#27363 Pending removal - action will be removed in future updates';
-                    Visible = false;
-
-                    trigger OnAction()
-                    begin
-                        ;// RejectItemRequestTransferOrderAndForward();
-                    end;
-                }
                 action("BET FN Reject Item Request Def")
                 {
                     ApplicationArea = All;
@@ -404,6 +388,9 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 #pragma warning disable AL0432
                 actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755. Pending - Action got removed (29.0)';
+                    ObsoleteTag = '26';
                     Visible = false;
                 }
 #pragma warning restore AL0432

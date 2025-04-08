@@ -46,30 +46,6 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                         CurrPage.BETFNScanField.Focus();
                     end;
                 }
-                field("BET FN ScanField"; Barcode_G)
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the Scanfield.';
-                    Caption = 'Scan';
-                    Visible = false;
-                    ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.4';
-
-                    trigger OnValidate()
-                    var
-                        PurchLine_LT: Record "Purchase Line";
-                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                    begin
-                        Clear(PurchLine_LT);
-                        Rec.Modify(true);
-                        BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G, Rec, Cancel_G, ReturnReason_G);
-                        Clear(Barcode_G);
-                        Cancel_G := false;
-
-                        CurrPage.Update(false);
-                    end;
-                }
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
@@ -304,8 +280,6 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         PullBackVisible_G: Boolean;
         UseAssignedColours: Boolean;
         ReturnReason_G: Code[10];
-        [Obsolete('Pending removal - replaced by field "BET ADD ScanField"', '20.2')]
-        Barcode_G: Code[20];
         ReturnReasonText_G: Text[100];
 
     local procedure SetActionsVisible()

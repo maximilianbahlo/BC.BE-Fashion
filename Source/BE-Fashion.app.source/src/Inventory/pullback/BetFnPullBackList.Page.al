@@ -75,13 +75,6 @@ page 5594101 "BET FN Pull Back List"
                     ExtendedDatatype = Ratio;
                     ToolTip = 'Specifies the No. of Loc. Scan finished.';
                 }
-                field(AllSizes; Rec."All Sizes")
-                {
-                    Visible = false;
-                    ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
-                    ObsoleteTag = '22.1';
-                    ObsoleteState = Pending;
-                }
                 field(Startdate; Rec.Startdate)
                 {
                 }
@@ -93,30 +86,6 @@ page 5594101 "BET FN Pull Back List"
                 }
                 field(ReturnReasonDescription; Rec."Return Reason Description")
                 {
-                }
-                field(CreatedByUser; Rec."Created by user")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(CreatedDate; Rec."Created Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(CreatedTime; Rec."Created Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
                 }
             }
         }

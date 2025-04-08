@@ -89,15 +89,10 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'Az Shared Key';
             ExtendedDatatype = Masked;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#25413 Removed - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
-            trigger OnValidate()
-            begin
-                if (Rec."Az Shared Access Signature" <> '') and (xRec."Az Shared Key" <> Rec."Az Shared Key") and (Rec."Az Shared Key" <> '') then
-                    Rec."Az Shared Access Signature" := '';
-            end;
         }
         field(15; "Az Storage Account"; Text[50])
         {
@@ -118,15 +113,10 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'Az Shared Access Signature';
             ExtendedDatatype = Masked;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#25413 Removed - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
             ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
-            trigger OnValidate()
-            begin
-                if (Rec."Az Shared Key" <> '') and (xRec."Az Shared Access Signature" <> Rec."Az Shared Access Signature") and (Rec."Az Shared Access Signature" <> '') then
-                    Rec."Az Shared Key" := '';
-            end;
         }
         field(19; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {

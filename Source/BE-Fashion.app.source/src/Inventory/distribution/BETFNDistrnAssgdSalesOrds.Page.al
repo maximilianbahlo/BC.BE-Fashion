@@ -34,14 +34,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                             CurrPage.Update();
                     end;
                 }
-                field("Order Type (fix)"; Rec."BET FN Order Type Fix")
-                {
-                    Caption = 'Order Type/Block Order';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
-                    ObsoleteTag = '22.4';
-                }
                 field("Block Order"; Rec."BET FN Block Order")
                 {
                     ToolTip = 'Specifies if Order is blocked.';

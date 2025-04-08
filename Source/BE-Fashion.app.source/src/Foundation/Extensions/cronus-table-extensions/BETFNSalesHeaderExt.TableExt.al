@@ -585,14 +585,10 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
             ToolTip = 'Specifies the Order Type (fix).';
-            trigger OnValidate()
-            begin
-                UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Type Fix"), 1, 100), false);
-            end;
         }
         field(5079376; "BET FN Priority"; Integer)
         {
@@ -727,8 +723,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079450; "BET FN Last Modification Date"; Date)
@@ -736,8 +732,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079451; "BET FN Last Modification Time"; Time)
@@ -745,8 +741,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#15009 Removed - field will be replaced with System field';
             ObsoleteTag = '22.4';
         }
         field(5079452; "BET FN Deleted Manually"; Boolean)
@@ -950,8 +946,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Record ID';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
             ObsoleteTag = '22.3';
         }
         #region [return-registration]

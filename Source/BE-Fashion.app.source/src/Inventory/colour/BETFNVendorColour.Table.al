@@ -46,8 +46,8 @@ table 5079214 "BET FN Vendor Colour"
         field(3; "Vendor Colour Description"; Text[30])
         {
             Caption = 'Vendor Colour Description';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#26370 Removed - field will be replaced by new field Vendor Colour Description 2';
             ObsoleteTag = '22.2';
             ToolTip = 'Specifies the Vendor Colour Description.';
         }

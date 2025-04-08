@@ -35,8 +35,8 @@ table 5138647 "BET FN Planning Document D Ref"
             Caption = 'Percentage';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '26.0';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the Percentage.';
         }
         field(1005; Weight; Decimal)
@@ -44,15 +44,9 @@ table 5138647 "BET FN Planning Document D Ref"
             Caption = 'Weight';
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '26.0';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the Weight.';
-            trigger OnValidate()
-            begin
-#pragma warning disable AL0432
-                CheckPercentage();
-#pragma warning restore AL0432
-            end;
         }
     }
 
@@ -63,49 +57,5 @@ table 5138647 "BET FN Planning Document D Ref"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
-
-    /// <summary>
-    /// CheckPercentage.
-    /// </summary>
-    [Obsolete('Pending removal', '22.3')]
-    procedure CheckPercentage()
-    var
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        PercentTotal_L: Decimal;
-        WeightTotal_L: Decimal;
-    begin
-        PlanDocDateRef_LT.Reset();
-        PlanDocDateRef_LT.SetRange("Planning Document No.", "Planning Document No.");
-        PlanDocDateRef_LT.SetFilter(Date, '<>%1', Date);
-
-        WeightTotal_L := 0;
-
-        if PlanDocDateRef_LT.Find('-') then
-            repeat
-                WeightTotal_L += PlanDocDateRef_LT.Weight;
-            until PlanDocDateRef_LT.Next() = 0;
-        WeightTotal_L += Weight;
-
-        PercentTotal_L := 0;
-
-        if PlanDocDateRef_LT.Find('-') then
-            repeat
-                if WeightTotal_L = 0 then
-                    PlanDocDateRef_LT.Percentage := 0
-                else
-                    PlanDocDateRef_LT.Percentage := PlanDocDateRef_LT.Weight / WeightTotal_L * 100;
-                PlanDocDateRef_LT.Modify();
-                PercentTotal_L += PlanDocDateRef_LT.Percentage;
-            until PlanDocDateRef_LT.Next() = 0;
-
-        if (WeightTotal_L + Weight) = 0 then
-            Percentage := 0
-        else
-            Percentage := 100 - PercentTotal_L;
-    end;
 }
 

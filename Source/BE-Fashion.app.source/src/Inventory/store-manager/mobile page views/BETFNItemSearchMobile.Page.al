@@ -519,33 +519,6 @@ page 5407555 "BET FN Item Search Mobile"
                     Page.Run(Page::"BET FN Item Search Mob. Vrnts.", ItemVariant);
                 end;
             }
-            action("Items b&y colours and sizes")
-            {
-                Caption = 'Items by colours and sizes';
-                ToolTip = 'Items by colours and sizes';
-                Image = ItemTrackingLines;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending -  action will be replaced with action "BET FN Items b&y Colours And Sizes"';
-                ObsoleteTag = '22.2';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                var
-                    BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
-                begin
-                    Clear(BETFNInventoryMatrix);
-                    BETFNInventoryMatrix.SetItemFilter(Rec."Item No.");
-                    BETFNInventoryMatrix.SetSkipSales(true);
-                    BETFNInventoryMatrix.SetSkipPurchases(true);
-                    BETFNInventoryMatrix.SetOnlyItemWithInv(true);
-                    if Rec.GetFilter("Colour Filter") <> '' then
-                        BETFNInventoryMatrix.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
-                    if Rec.GetFilter("Size Run Filter") <> '' then
-                        BETFNInventoryMatrix.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
-                    BETFNInventoryMatrix.RunModal();
-                end;
-            }
             action("BET FN Items b&y Colours And Sizes")
             {
                 Caption = 'Inventory Matrix (Selection)';

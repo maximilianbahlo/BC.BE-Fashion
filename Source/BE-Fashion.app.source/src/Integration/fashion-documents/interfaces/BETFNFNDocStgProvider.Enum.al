@@ -4,13 +4,11 @@
 /// Modules: [fashion-documents]
 /// </summary>
 #pragma warning disable AL0432
-enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage"
+enum 5079208 "BET FN FN Doc Stg Provider"
 {
 #pragma warning restore AL0432
     Extensible = true;
     Access = Public;
-    DefaultImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Database Storage";
-    UnknownValueImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Unknown Storage";
 
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by enum "BET FN FN Doc Stg Provider Ex"';
@@ -22,7 +20,6 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
     value(0; "Database")
     {
         Caption = 'Database';
-        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Database Storage";
     }
 
     /// <summary>
@@ -31,7 +28,6 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
     value(1; URL)
     {
         Caption = 'URL';
-        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc URL Storage";
     }
 
     /// <summary>
@@ -40,6 +36,5 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
     value(2; "Azure Blob Storage")
     {
         Caption = 'Azure Blob Storage';
-        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Az Blob Storage";
     }
 }

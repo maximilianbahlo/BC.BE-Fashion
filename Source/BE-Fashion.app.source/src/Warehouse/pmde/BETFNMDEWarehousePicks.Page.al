@@ -38,15 +38,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the earliest Shipment Date.';
                 }
-                field("Created Date"; Rec."BET FN Created Date")
-                {
-                    StyleExpr = StyleMeAssigned_G;
-                    ToolTip = 'Specifies the create Date of the Whse. Activitiy.';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '22.4';
-                }
                 field("System Created At"; Rec.SystemCreatedAt)
                 {
                     StyleExpr = StyleMeAssigned_G;

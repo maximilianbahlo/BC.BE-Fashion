@@ -201,14 +201,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     ApplicationArea = All;
                     Importance = Promoted;
                 }
-                field("BET FN Order Type Fix"; Rec."BET FN Order Type Fix")
-                {
-                    ApplicationArea = All;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
-                    ObsoleteTag = '22.4';
-                }
                 field("BET FN Order Season"; Rec."BET FN Order Season")
                 {
                     ApplicationArea = All;

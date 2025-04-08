@@ -25,13 +25,6 @@ page 5079214 "BET FN Vendor Colours"
                 field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
                 }
-                field("Vendor Colour Description"; Rec."Vendor Colour Description")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
-                    ObsoleteTag = '22.2';
-                }
                 field("Vendor Colour Description 2"; Rec."Vendor Colour Description 2")
                 {
                 }

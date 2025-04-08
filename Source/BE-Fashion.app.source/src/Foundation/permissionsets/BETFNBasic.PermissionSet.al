@@ -44,9 +44,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Calcu BOM" = RIMD,
                 tabledata "BET FN Calculation Header" = RIMD,
                 tabledata "BET FN Calculation Line" = RIMD,
-#pragma warning disable AL0432
-                tabledata "BET FN Calculation Regulation" = RIMD,
-#pragma warning restore AL0432
                 tabledata "BET FN Calculation Template Ln" = RIMD,
                 tabledata "BET FN Calculation Tmplt Hdr" = RIMD,
                 tabledata "BET FN Collection Delivery Tms" = RIMD,
@@ -318,11 +315,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Item Search" = RIMD,
                 tabledata "BET FN Item Variant Stats Buf" = RIMD,
                 tabledata "BET FN Related Customers Buf" = RIMD,
-#pragma warning disable AL0432
-                tabledata "BET FN Job Queue Entry Cockpit" = RIMD,
-                tabledata "BET FN Job Queue Statistic" = RIMD,
-                tabledata "BET FN Job Queue Stats Fld No" = RIMD,
-#pragma warning restore AL0432
                 tabledata "BET FN Label Print Job Header" = RIMD,
                 tabledata "BET FN Label Print Job Line" = RIMD,
                 tabledata "BET FN Label Print Job Trkg Ln" = RIMD,

@@ -4,7 +4,7 @@
 /// </summary>
 table 5079231 "BET FN Job Queue Statistic"
 {
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
     ObsoleteTag = '22.5';
 
@@ -316,13 +316,7 @@ table 5079231 "BET FN Job Queue Statistic"
 
     procedure ShowJobQueueStatistic()
     var
-        TempJobQueueStatistic_LTT: Record "BET FN Job Queue Statistic" temporary;
-        TempJobQueueStatisticFieldNo_LTT: Record "BET FN Job Queue Stats Fld No" temporary;
-        JobQueueStatistic_LP: Page "BET FN Job Queue Statistic";
     begin
-        GetJobQueueStatistic(TempJobQueueStatistic_LTT, TempJobQueueStatisticFieldNo_LTT);
-        JobQueueStatistic_LP.SetRec(TempJobQueueStatistic_LTT, TempJobQueueStatisticFieldNo_LTT);
-        JobQueueStatistic_LP.Run();
     end;
 
     procedure GetJobQueueStatistic(var JobQueueStatistic_PTT: Record "BET FN Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "BET FN Job Queue Stats Fld No" temporary)
