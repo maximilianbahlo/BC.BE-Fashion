@@ -48,7 +48,6 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure UpdateDialogToIndexValue(NewIndexValue_P: Integer)
     begin
-        //ML AxS 19.11.12
         if not GuiAllowed() or (Count_G = 0) then
             exit;
 
@@ -87,18 +86,10 @@ codeunit 5232540 "BET FN Dialog Mgt"
                 MaxTextLength_L := StrLen(TextArray_P[Index_L]);
         Clear(PlaceHolderText_L);
 
-        for Index_L := 1 to NoOfLines_P do begin
-            if MaxTextLength_L > 0 then
-                if MaxTextLength_L > 3 then
-                    PlaceHolderText_L := PadStr('#' + Format(Index_L + 5) + '#', MaxTextLength_L, '#') + ' '
-                else
-                    PlaceHolderText_L := '#' + Format(Index_L + 5) + '# ';
-            DialogText_L := DialogText_L + PlaceHolderText_L + '@' + Format(Index_L) + '@@@@@@@@@@@@@@@@@@@@\';
-        end;
+        for Index_L := 1 to NoOfLines_P do
+            DialogText_L := DialogText_L + TextArray_P[Index_L] + ' @' + Format(Index_L) + '@@@@@@@@@@@@@@@@@@@@\';
 
         Window_G.Open(DialogText_L);
-        for Index_L := 1 to NoOfLines_P do
-            Window_G.Update(Index_L + 5, TextArray_P[Index_L]);
     end;
 
     procedure UpdateDialogMultiLine(NoOfLine_P: Integer; Period_P: Integer)
