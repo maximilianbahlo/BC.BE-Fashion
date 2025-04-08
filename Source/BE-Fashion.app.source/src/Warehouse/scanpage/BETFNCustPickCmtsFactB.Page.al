@@ -64,5 +64,10 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
             Rec.SetRange("No.", 'XXX');
         CurrPage.Update(false);
     end;
+
+    procedure SetCompany(Company: Text[30])
+    begin
+        Rec.ChangeCompany(Company);
+    end;
 }
 

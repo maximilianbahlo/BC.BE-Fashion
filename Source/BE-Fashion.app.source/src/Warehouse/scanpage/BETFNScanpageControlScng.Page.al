@@ -984,12 +984,14 @@ page 5407509 "BET FN Scanpage Control Scng"
             CurrPage.CustShipCommentsFactBox.Page.SetCustomerFilter('');
             this.ShowCustShipComments_G := false;
         end else begin
+            CurrPage.CustShipCommentsFactBox.Page.SetCompany(CustFromCompany_L);
             CurrPage.CustShipCommentsFactBox.Page.SetCustomerFilter(this.Customer_GT."No.");
 
             CommentLine_LT.Reset();
             CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Customer);
             CommentLine_LT.SetRange("No.", this.Customer_GT."No.");
             CommentLine_LT.SetRange("BET FN Picking Document", true);
+            CommentLine_LT.ChangeCompany(CustFromCompany_L);
             this.ShowCustShipComments_G := not CommentLine_LT.IsEmpty();
         end;
 

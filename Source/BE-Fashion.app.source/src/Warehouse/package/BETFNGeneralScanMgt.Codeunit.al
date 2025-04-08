@@ -571,9 +571,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
         SalesHeader_LT: Record "Sales Header";
     begin
         SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No");
-        CustNo_P := SalesHeader_LT."Sell-to Customer No.";
-        InCompany_P := CopyStr(CompanyName(), 1, 30);
-
+        if SalesHeader_LT."BET FN IC Drop Shipping" then begin
+            CustNo_P := SalesHeader_LT."BET FN Final Customer No.";
+            InCompany_P := SalesHeader_LT."BET FN ICDS Company Name";
+        end else begin
+            CustNo_P := SalesHeader_LT."Sell-to Customer No.";
+            InCompany_P := CopyStr(CompanyName(), 1, 30);
+        end;
     end;
 
     procedure ReleasePackage(var PackageHeader_PT: Record "BET FN Package Header")
