@@ -29789,91 +29789,91 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 611702914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN DESADV.</source>
-          <target state="translated">Gibt den Prozesstyp IN DESADV an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN DESADV an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN DESADV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 611702914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN DESADV (at Import)</source>
-          <target state="translated">Prozesstyp IN DESADV (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN DESADV (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN DESADV - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1563915653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN INVOIC.</source>
-          <target state="translated">Gibt den Prozesstyp IN INVOIC an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN INVOIC an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVOIC - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1563915653 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN INVOIC (at Import)</source>
-          <target state="translated">Prozesstyp IN INVOIC (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN INVOIC (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVOIC - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1419215764 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN INVRPT.</source>
-          <target state="translated">Gibt den Prozesstyp IN INVRPT an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN INVRPT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVRPT - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1419215764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN INVRPT (at Import)</source>
-          <target state="translated">Prozesstyp IN INVRPT (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN INVRPT (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN INVRPT - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3502980142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN ORDERS.</source>
-          <target state="translated">Gibt den Prozesstyp IN ORDERS an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN ORDERS an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDERS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3502980142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN ORDERS (at Import)</source>
-          <target state="translated">Prozesstyp IN ORDERS (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN ORDERS (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDERS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1701687353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN ORDRSP.</source>
-          <target state="translated">Gibt den Prozesstyp IN ORDRSP an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN ORDRSP an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDRSP - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1701687353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN ORDRSP (at Import)</source>
-          <target state="translated">Prozesstyp IN ORDRSP (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN ORDRSP (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN ORDRSP - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 369546118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN PRICAT.</source>
-          <target state="translated">Gibt den Prozesstyp IN PRICAT an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN PRICAT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN PRICAT - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 369546118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN PRICAT (at Import)</source>
-          <target state="translated">Prozesstyp IN PRICAT (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN PRICAT (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN PRICAT - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 4257101111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN SLSRPT.</source>
-          <target state="translated">Gibt den Prozesstyp IN SLSRPT an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN SLSRPT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN SLSRPT - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 4257101111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type IN SLSRPT (at Import)</source>
-          <target state="translated">Prozesstyp IN SLSRPT (beim Import)</target>
+          <target state="translated">Verarbeitungsart IN SLSRPT (bei Import)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type Enum IN SLSRPT - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3122898935 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN DESADV.</source>
-          <target state="translated">Gibt die Prozesstyp in DESADV an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN DESADV an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN DESADV - Property ToolTip</note>
         </trans-unit>
@@ -29891,7 +29891,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3947698204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN INVOIC.</source>
-          <target state="translated">Gibt die Prozesstyp in INVOIC an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN INVOIC an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN INVOIC - Property ToolTip</note>
         </trans-unit>
@@ -29909,7 +29909,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 851193981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN INVRPT.</source>
-          <target state="translated">Gibt die Prozesstyp in INVRPT an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN INVRPT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN INVRPT - Property ToolTip</note>
         </trans-unit>
@@ -29927,7 +29927,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1807659699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN ORDERS.</source>
-          <target state="translated">Gibt die Prozesstyp in Aufträgen an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN ORDERS an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN ORDERS - Property ToolTip</note>
         </trans-unit>
@@ -29945,7 +29945,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1224705472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN ORDRSP.</source>
-          <target state="translated">Gibt die Prozesstyp in ORDRSP an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN ORDRSP an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN ORDRSP - Property ToolTip</note>
         </trans-unit>
@@ -29963,7 +29963,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 249142011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN PRICAT.</source>
-          <target state="translated">Gibt die Prozesstyp in PRICAT an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN PRICAT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN PRICAT - Property ToolTip</note>
         </trans-unit>
@@ -29981,7 +29981,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3152072914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Process Type IN SLSRPT.</source>
-          <target state="translated">Gibt die Prozesstyp in SLSRPT an.</target>
+          <target state="translated">Gibt die Verarbeitungsart IN SLSRPT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Process Type IN SLSRPT - Property ToolTip</note>
         </trans-unit>
@@ -65501,7 +65501,7 @@
         </trans-unit>
         <trans-unit id="Table 3990956019 - Field 2400458273 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SLSRPT Invoice Posting Date.</source>
-          <target state="translated">Gibt 'SLSRPT Rechnungsbuchungsdatum' an.</target>
+          <target state="translated">Gibt das 'SLSRPT Rechnungsbuchungsdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field SLSRPT Invoice Posting Date - Property ToolTip</note>
         </trans-unit>
@@ -65513,7 +65513,7 @@
         </trans-unit>
         <trans-unit id="Table 3990956019 - Field 3155117443 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SLSRPT Proccesing Type.</source>
-          <target state="translated">Gibt 'SLSRPT Verarbeitungsart' an.</target>
+          <target state="translated">Gibt die 'SLSRPT Verarbeitungsart' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field SLSRPT Proccesing Type - Property ToolTip</note>
         </trans-unit>
@@ -184823,7 +184823,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 611702914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN DESADV Process Type.</source>
-          <target state="translated">Gibt den IN DESADV-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN DESADV Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN DESADV - Property ToolTip</note>
         </trans-unit>
@@ -184847,7 +184847,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 1563915653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN INVOIC Process Type.</source>
-          <target state="translated">Gibt den IN INVOIC-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN INVOIC Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN INVOIC - Property ToolTip</note>
         </trans-unit>
@@ -184871,7 +184871,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 1419215764 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN INVRPT Process Type.</source>
-          <target state="translated">Gibt den IN INVRPT-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN INVRPT Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN INVRPT - Property ToolTip</note>
         </trans-unit>
@@ -184895,7 +184895,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 3502980142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN ORDERS Process Type.</source>
-          <target state="translated">Gibt den IN ORDERS-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN ORDERS Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN ORDERS - Property ToolTip</note>
         </trans-unit>
@@ -184919,7 +184919,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 1701687353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN ORDRSP Process Type.</source>
-          <target state="translated">Gibt den IN ORDRSP-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN ORDRSP Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN ORDRSP - Property ToolTip</note>
         </trans-unit>
@@ -184961,7 +184961,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 4257101111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN SLSRPT Process Type.</source>
-          <target state="translated">Gibt den IN SLSRPT-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN SLSRPT Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Process Type Enum IN SLSRPT - Property ToolTip</note>
         </trans-unit>
@@ -185237,49 +185237,49 @@
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 611702914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN DESADV Process Type.</source>
-          <target state="translated">Gibt den IN DESADV-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN DESADV Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN DESADV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 1563915653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN INVOIC Process Type.</source>
-          <target state="translated">Gibt den IN INVOIC-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN INVOIC Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN INVOIC - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 1701687353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN ORDRSP Process Type.</source>
-          <target state="translated">Gibt den IN ORDRSP-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN ORDRSP Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN ORDRSP - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 369546118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN PRICAT Process Type.</source>
-          <target state="translated">Gibt den IN PRICAT-Prozesstyp an.</target>
+          <target state="translated">Gibt die IN PRICAT Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type Enum IN PRICAT - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 3122898935 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN DESADV Process Type.</source>
-          <target state="translated">Gibt die in DESADV Prozesstyp an.</target>
+          <target state="translated">Gibt die IN DESADV Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type IN DESADV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 3947698204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN INVOIC Process Type.</source>
-          <target state="translated">Gibt den in INVOIC Prozesstyp an.</target>
+          <target state="translated">Gibt die IN INVOIC Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type IN INVOIC - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 1224705472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN ORDRSP Process Type.</source>
-          <target state="translated">Gibt die in ORDRSP Prozesstyp an.</target>
+          <target state="translated">Gibt die IN ORDRSP Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type IN ORDRSP - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Control 249142011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN PRICAT Process Type.</source>
-          <target state="translated">Gibt die in PRICAT Prozesstyp an.</target>
+          <target state="translated">Gibt die IN PRICAT Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Control Process Type IN PRICAT - Property ToolTip</note>
         </trans-unit>
@@ -185351,37 +185351,37 @@
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 3996144447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegarten (IN INVRPT)</target>
+          <target state="translated">Dokumentarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Document Types (IN INVRPT) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 3996144447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegarten (IN INVRPT)</target>
+          <target state="translated">Dokumentarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Document Types (IN INVRPT) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2770207429 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (IN ORDERS)</source>
-          <target state="translated">Auftragsarten (IN ORDERS)</target>
+          <target state="translated">Verarbeitungsarten (IN ORDERS)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Process Types (IN ORDERS) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2770207429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (IN ORDERS)</source>
-          <target state="translated">Auftragsarten (IN ORDERS)</target>
+          <target state="translated">Verarbeitungsarten (IN ORDERS)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Process Types (IN ORDERS) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (Export)</source>
-          <target state="translated">Verarbeitungsarten (Export)</target>
+          <target state="translated">Verarbeitungsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 3.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Category_Category4 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2224783030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (Import)</source>
-          <target state="translated">Verarbeitungsarten (Import)</target>
+          <target state="translated">Verarbeitungsarten (eingehend)</target>
           <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 4.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Category_Category5 - Property Caption</note>
         </trans-unit>
@@ -295607,13 +295607,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 3713812637 - Field 1942329812 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3202955982">
           <source>Specifies the Process Type.</source>
-          <target state="translated">Gibt 'Prozesstyp' an.</target>
+          <target state="translated">Gibt die Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Hdr Ext - Field BET FN Process Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3713812637 - Field 1942329812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3202955982">
           <source>Process Type</source>
-          <target state="translated">Prozesstyp</target>
+          <target state="translated">Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Hdr Ext - Field BET FN Process Type - Property Caption</note>
         </trans-unit>
@@ -295775,7 +295775,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3615795481 - Field 1942329812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3893619904">
           <source>Process Type</source>
-          <target state="translated">Prozesstyp</target>
+          <target state="translated">Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Ln Ext - Field BET FN Process Type - Property Caption</note>
         </trans-unit>
@@ -305771,13 +305771,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 3372701684 - Field 1942329812 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Specifies the Process Type.</source>
-          <target state="translated">Gibt 'Prozesstyp' an.</target>
+          <target state="translated">Gibt Verarbeitungsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Hdr Ext - Field BET FN Process Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3372701684 - Field 1942329812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Process Type</source>
-          <target state="translated">Prozesstyp</target>
+          <target state="translated">Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Hdr Ext - Field BET FN Process Type - Property Caption</note>
         </trans-unit>
@@ -306047,7 +306047,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2847954984 - Field 1942329812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624270058">
           <source>Process Type</source>
-          <target state="translated">Prozesstyp</target>
+          <target state="translated">Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN Process Type - Property Caption</note>
         </trans-unit>
@@ -309066,7 +309066,6 @@
         <trans-unit id="Enum 129430504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export Handler Status</source>
           <target state="translated">Exportverwaltungsstatus</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Ex. Handler Status - Property Caption</note>
         </trans-unit>
@@ -309115,7 +309114,6 @@
         <trans-unit id="Enum 1154107198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT Document Type</source>
           <target state="translated">OUT-Belegart</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT Document Type - Property Caption</note>
         </trans-unit>
@@ -309146,7 +309144,6 @@
         <trans-unit id="Enum 3449090594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT Processing Type</source>
           <target state="translated">OUT-Verarbeitungart</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT Processing Type - Property Caption</note>
         </trans-unit>
@@ -309164,7 +309161,7 @@
         </trans-unit>
         <trans-unit id="Enum 2563942975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Partner Process Type</source>
-          <target state="translated">'Partner Vorgangsart'</target>
+          <target state="translated">Partner Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Proc. Type - Property Caption</note>
         </trans-unit>
@@ -309230,7 +309227,7 @@
         </trans-unit>
         <trans-unit id="Enum 1311893075 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Type</source>
-          <target state="translated">Vorgangsart</target>
+          <target state="translated">Verarbeitungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - Property Caption</note>
         </trans-unit>
@@ -309242,13 +309239,13 @@
         </trans-unit>
         <trans-unit id="Enum 1311893075 - EnumValue 538715564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment</source>
-          <target state="translated">Liefern</target>
+          <target state="translated">Lieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - EnumValue Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1311893075 - EnumValue 4248365110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment and Invoice</source>
-          <target state="translated">Liefern und Fakturieren</target>
+          <target state="translated">Lieferung und Rechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI SLSRPT Proc. Type - EnumValue Shipment and Invoice - Property Caption</note>
         </trans-unit>
@@ -309260,7 +309257,7 @@
         </trans-unit>
         <trans-unit id="Enum 257436657 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BET FN EDI Source Part. Type</source>
-          <target state="translated">BET FN EDI Herkunfts-/Teilnehmerart</target>
+          <target state="translated">Herkunfts-/Teilnehmerart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Source Part. Type - Property Caption</note>
         </trans-unit>
