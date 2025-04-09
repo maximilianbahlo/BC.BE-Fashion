@@ -5,16 +5,6 @@
 codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
 {
     Access = Public;
-    /*
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnBeforePostWhseJnlLine", '', false, false)]
-    local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
-    var
-        WarehouseJournalLineBuffer_LC: Codeunit "BET FN Warehouse Jnl Ln Buf";
-    begin
-        // [general-whs] Nachgelagerte Lagerplatzpostenbuchung.
-        WarehouseJournalLineBuffer_LC.FashionWhsePostingForWhseReceive_FN(PostedWhseReceiptHeader, PostedWhseReceiptLine, WhseReceiptLine, TempTrackingSpecification, IsHandled);
-    end;
-    */
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeInsertTempWhseJnlLine, '', false, false)]
     local procedure OnBeforeRegisterWhseJnlLines_FN(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")

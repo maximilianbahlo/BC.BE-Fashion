@@ -1,13 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [intercompany] [nos]
 /// </summary>
 tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Header"
 {
-    // Fashion [edi],[intercompany],KBS,[nos],OV
-    // 
-    //                         - Neue Felder 5407710..5407720
-
     fields
     {
         field(5079202; "BET FN Amount LCY"; Decimal)

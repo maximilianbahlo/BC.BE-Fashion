@@ -1,13 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [intercompany]
 /// </summary>
 tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment Header"
 {
-
-    // [edi],FK,[intercompany],KBS
-    // 
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])

@@ -1,13 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [intercompany] [commission]
 /// </summary>
 tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo Hdr."
 {
-
-    // Fashion [edi],[intercompany],KBS,[commission],SM
-    // 
-
     fields
     {
         field(5079228; "BET FN Vendor Invoice No"; Code[35])
@@ -222,11 +218,6 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
 
     keys
     {
-        // Fashion Key:
-        // key(Key9; "Source No.", "Source Type", "Source Subtype")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
         key("BET FN Key1"; "BET FN Source No", "BET FN Source Type", "BET FN Source Subtype")
         {
             MaintainSiftIndex = false;

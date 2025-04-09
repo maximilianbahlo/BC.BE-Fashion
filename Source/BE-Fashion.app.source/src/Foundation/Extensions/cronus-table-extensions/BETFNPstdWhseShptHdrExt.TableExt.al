@@ -1,14 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [mde]
 /// </summary>
 tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shipment Header"
 {
-
-    // Fashion [edi],MDE,WHS
-    // 
-    //                                       - FN-Code in COD5079433 ausgelagert
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])

@@ -4,21 +4,6 @@
 /// </summary>
 tableextension 5232704 "BET FN Vendor Ext" extends Vendor
 {
-    // Fashion ,KBS,,SM,TB
-    // 
-    // USC 16.10.2015 - Anpassungen an neues Farbdatenmodell.
-    // USC 06.11.2015 - neues Feld "Purchase only allowed Variants".
-    // FD  17.12.2015 - neues Feld "Sanction Template No." aus Sanktionsverwaltung (SM).
-    // 
-    // FD  09.03.2017 - #867 neue Felder für Strukturierung der Kreditoren nach (Lieferant, Agentur und Werk).
-    //                - 5407704..5407709
-    //                - Kennzeichnung Warenlieferant.
-    // MTH 25.07.2018 - KBS Feld 5407830 "Prod. Component Location Code".
-    // KWE 15.08.2019 - OnDelete() in COD5407810 ausgelagert.
-    // CLI 06.09.2019 - #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst.
-    // SKe 01.09.2021 - #14891 refactoring vendor type.
-    // LKR 14.02.2025 - #36832 Transform Option "Vendor Type" from Option to Enum
-
     fields
     {
         field(5079200; "BET FN Minimum Order Quantity"; Decimal)
@@ -144,8 +129,6 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
                     TestField("BET FN EDI Partner Code");
             end;
         }
-        #endregion [edi]
-        #region [edi]
         field(5407702; "BET FN Retail Consgt Net Marg"; Decimal)
         {
             DataClassification = CustomerContent;

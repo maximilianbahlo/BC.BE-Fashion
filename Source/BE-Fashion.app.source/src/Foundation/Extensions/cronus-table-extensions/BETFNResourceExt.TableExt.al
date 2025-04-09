@@ -1,11 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi]
 /// </summary>
 tableextension 5232696 "BET FN Resource Ext" extends Resource
 {
-    // Fashion [edi]
-
     fields
     {
         field(5079200; "BET FN VAT Bus Posting Gr Pr"; Code[20])

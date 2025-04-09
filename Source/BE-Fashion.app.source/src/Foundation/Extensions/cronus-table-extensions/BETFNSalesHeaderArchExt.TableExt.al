@@ -1,12 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [intercompany]
 /// </summary>
 tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Archive"
 {
-    // [edi],[intercompany],FK,KBS
-    // 
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])

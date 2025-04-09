@@ -1,34 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: [vendory-type]
-/// </summary>
+/// Modules: [vendory-type] [edi] [intercompany] [commission] [nos]
+/// </summary>/// 
 tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 {
-    // 
-    // Fashion DISTR,[edi],[intercompany],KBS,[nos],OV,PK,[commission],SM,WHS
-    // 
-    //                     - Neue Felder
-    //                     - 5079455 "Shipping Country/Region Code"
-    //                     - 5079456 "Exit Point"
-    //                         - Neue Felder 5407710..5407720
-    //                   - aus "Buy-from Vendor No. - OnValidate" in Fkt. "ValidateEmptySellToCustomerAndLocation"
-    //                          "SetExpRecptDateStyle_FN" in COD5079402 ausgelagert
-    //                        - unbenutzte Fkt. "CreateFreightChargeLine_FN" entfernt
-    //                                                     - 5407834Stop Create Variants
-    //                                                     - 5407835No Price Actualization
-    //                                                     - 5407836 Whse. Allow Overshipp
-    //                                                     - 5407837Whse. Allow Change Qty.
-    //                                                     - 5407838Called from Whse. Receipt
-    //                                                     - 5407839Create No Commission Lines
-    //                                                     - 5407840Do not open Item Charge Page
-    //                                                     - 5407841Called from Delete
-    //                          "OnValidatePaymentTermsCodeBeforeValidateDueDate_FN", "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" angelegt
-    //                        - Expected Receipt Date - OnValidate(), Lead Time Calculation - OnValidate(),
-    //                          Document Date - OnValidate(), "UpdatePurchLinesByFieldNo" FN-Code,
-    //                          Due Date - OnValidate(), Vendor Order No. - OnValidate(), "Payment Terms Code - OnValidate() in COD5407811 ausgelagert
-    //                        - "RecreateCommissionLines_FN" in COD5079402 ausgelagert
-    // SKe 01.09.2021 - #14891 refactoring vendor type.
-
     fields
     {
         field(5079229; "BET FN Warehouse Receipt No"; Code[20])

@@ -1,12 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [intercompany] [commission]
 /// </summary>
 tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Header"
 {
-    // [edi],[intercompany],KBS,[commission]
-    // 
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])

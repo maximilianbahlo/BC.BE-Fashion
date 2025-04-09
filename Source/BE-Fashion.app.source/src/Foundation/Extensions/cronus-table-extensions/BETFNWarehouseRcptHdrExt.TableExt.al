@@ -4,17 +4,6 @@
 /// </summary>
 tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receipt Header"
 {
-
-    // 
-    // Fashion [edi], [intercompany], WHS
-    // 
-    //                   - Field 5079298 Boats Name renamed to Transport Reference (Name of Ship, Flight No., etc.)
-    //                   - Field 5079309 Tariff Number renamed to Customs Registration No.
-    //                   - new fields 5079312..5079314 für Vendor No. unabhängige Verarbeitungen (Umlagerung, VK-Reklamation)
-    // Fashion CLI 06.04.16 Prüfung Lagermitarbeiter
-    //                                       - FN-Code in COD5079433 ausgelagert
-    //                                             - CheckIfLinesExists_FN
-
     fields
     {
         field(5079291; "BET FN Vendor No"; Code[20])

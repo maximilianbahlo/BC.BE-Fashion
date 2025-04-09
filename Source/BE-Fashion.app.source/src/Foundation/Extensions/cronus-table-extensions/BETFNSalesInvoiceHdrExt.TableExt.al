@@ -1,13 +1,9 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [edi] [intercompany]
 /// </summary>
 tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Header"
 {
-
-    // [edi],FK,[intercompany],KBS
-    // 
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])
