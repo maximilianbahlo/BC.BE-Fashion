@@ -106,7 +106,9 @@ page 5407770 "BET FN EDI Export"
                     EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                 begin
                     Rec.TestField("Document Type", Rec."Document Type"::"OUT INVRPT");
+#pragma warning disable AL0603 // #37758: Source Subtype will be worked on the future.
                     EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
+#pragma warning restore AL0603
                 end;
             }
             action("Create OUT SLSRPT (Manual)")
@@ -122,7 +124,9 @@ page 5407770 "BET FN EDI Export"
                 begin
                     Rec.TestField("Document Type", Rec."Document Type"::"OUT SLSRPT");
                     // statt: EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header","Document Type","No.",EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,true,0);
+#pragma warning disable AL0603 // #37758: Source Subtype will be worked on the future.
                     EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header", Rec."Document Type", Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
+#pragma warning restore AL0603
                 end;
             }
         }
@@ -135,7 +139,9 @@ page 5407770 "BET FN EDI Export"
                 Image = Document;
                 RunObject = page "BET FN EDI Export Handler List";
                 RunPageLink = "Source Type" = const(5407711),
+#pragma warning disable AL0603 // #37758: Source Subtype will be worked on the future.
                               "Source Subtype" = field("Document Type"),
+#pragma warning restore AL0603
                               "Source No." = field("No.");
                 RunPageView = sorting("Source No.", "Source Type", "Source Subtype");
             }

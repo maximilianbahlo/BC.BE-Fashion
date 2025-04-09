@@ -406,7 +406,9 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         Clear(EDIExportMgt_LC);
         if EDIExportHeader_PT."Document Type" = EDIExportHeader_PT."Document Type"::"OUT SLSRPT" then
             EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"BET FN EDI Export Header",
+#pragma warning disable AL0603 // #37758: Source Subtype will be worked on the future.
                                                         EDIExportHeader_PT."Document Type",
+#pragma warning disable AL0603
                                                         EDIExportHeader_PT."No.",
                                                         EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",
                                                         EDIExportHandler_LT,

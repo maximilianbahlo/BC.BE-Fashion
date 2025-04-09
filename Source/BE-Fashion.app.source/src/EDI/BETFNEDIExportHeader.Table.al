@@ -57,11 +57,9 @@ table 5407711 "BET FN EDI Export Header"
             Caption = 'Posting Date To';
             ToolTip = 'Specifies the Starting Date for Posting Date.';
         }
-        field(9; "Document Type"; Option)
+        field(9; "Document Type"; Enum "BET FN EDI Export Entry Type")
         {
-            Caption = 'Belegart';
-            OptionCaption = ' ,OUT SLSRPT,OUT INVRPT';
-            OptionMembers = " ","OUT SLSRPT","OUT INVRPT";
+            Caption = 'Document Type';
             ToolTip = 'Specifies the Document Type.';
         }
         field(10; Brand; Code[10])
