@@ -1105,15 +1105,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
 
     /// <summary>
-    /// GetSalesHeader_BETFN.
-    /// </summary>
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNGetSalesHeader', '22.1')]
-    procedure GetSalesHeader_BETFN()
-    begin
-        GetSalesHeader(SalesHeaderGlobal, CurrencyGlobal);
-    end;
-
-    /// <summary>
     /// BETFNGetSalesHeader.
     /// </summary>
     procedure BETFNGetSalesHeader()

@@ -86,8 +86,8 @@ table 5407677 "BET FN MDE Process"
         field(106; "Item Description"; Text[50])
         {
             Caption = 'Item Description';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending Removal Fieldlenght';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed - Fieldlenght';
             ObsoleteTag = '22.4';
         }
         field(107; Colour; Code[35])

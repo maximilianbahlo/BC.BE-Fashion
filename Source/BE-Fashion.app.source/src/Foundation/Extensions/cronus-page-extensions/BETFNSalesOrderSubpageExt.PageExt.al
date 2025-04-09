@@ -545,9 +545,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SalesLineCount := SalesLine.Count();
         if SalesLine.FindFirst() then begin
             SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-#pragma warning disable AL0432
-            OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
-#pragma warning restore AL0432
             BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
             SalesHeader.TestStatusOpen();
 
@@ -662,12 +659,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     begin
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
-    end;
-
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen', '22.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

@@ -207,26 +207,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         CurrPage.Update(false);
     end;
 
-    [Obsolete('# Pending removal - procedure will be removed in future updates', '22.2')]
-
-    /// <summary>
-    /// SetCalcInventory.
-    /// </summary>
-    procedure SetCalcInventory()
-    var
-        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-    begin
-
-        BETFNMobStoremanagerSetup.Get();
-        CurrPage.Update(false);
-    end;
-
-    [Obsolete('#35256. Pending removal - no calls, not needed', '25.1')]
-    procedure SetCalcAvail(CalcAvail_P: Boolean)
-    begin
-        AvailCtrlVisible_G := CalcAvail_P;
-    end;
-
     /// <summary>
     /// CalcPrice.
     /// </summary>

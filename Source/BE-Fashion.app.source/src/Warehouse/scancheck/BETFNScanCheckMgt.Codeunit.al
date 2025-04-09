@@ -2567,22 +2567,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
     end;
 
-    [Obsolete('#26273 Pending removal - replaced by DeleteScanCheck(BETFNScanCheckHeader)', '22.1')]
-    procedure DeleteScanCheck(DocumentNo: Code[20]): Boolean
-    var
-        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
-    begin
-        BETFNScanCheckHeader.SetRange("Source No.", DocumentNo);
-        BETFNScanCheckHeader.SetCurrentKey("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
-
-        if BETFNScanCheckHeader.FindFirst() then
-            if BETFNScanCheckHeader."Document Posted" and BETFNScanCheckHeader."Scan Finished" then begin
-                BETFNScanCheckHeader.Delete(true);
-                exit(true)
-            end;
-        exit(false);
-    end;
-
     /// <summary>
     /// Modifies the Qty to Ship and Qty to Receive fields to only post the scanned amount!
     /// </summary>
@@ -2716,12 +2700,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Transfer Header":
                 begin
                     OnBeforeTransferHeaderOptionSelection(SourceType, BETFNScanCheckProcessType, ScanDocumentNo, DefaultValue, Selection, HideDialog, Result, IsHandled);
-                    // Obsolete:
-#pragma warning disable AL0432
-                    OnBeforeSelectTransferHeaderOption(IsHandled, DefaultValue, HideDialog, Result);
-#pragma warning restore AL0432
-                    if IsHandled then
-                        exit(Result);
 
                     if not HideDialog then
                         Selection := StrMenu(TransferOptionTxt, DefaultValue, InstructionTxt);
@@ -2767,11 +2745,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Purchase Header":
                 begin
                     OnBeforePurchaseHeaderOptionSelection(SourceType, BETFNScanCheckProcessType, ScanDocumentNo, DefaultValue, Selection, HideDialog, Result, IsHandled);
-#pragma warning disable AL0432
-                    OnBeforeSelectPurchaseHeaderOption(IsHandled, DefaultValue, HideDialog, Result);
-#pragma warning restore AL0432
-                    if IsHandled then
-                        exit(Result);
 
                     if not HideDialog then
                         Selection := StrMenu(PurchaseOptionTxt, DefaultValue, InstructionTxt);
@@ -2898,19 +2871,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     #endregion Hilfsfunktionen
 
     #region Events
-
-    [Obsolete('#28056 Pending removal - replaced by event ShowSizeCaption', '22.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeSelectTransferHeaderOption(var IsHandled: Boolean; DefaultValue: Integer; HideDialog: Boolean; Result: Boolean)
-    begin
-    end;
-
-    [Obsolete('#28056 Pending removal - replaced by event ShowSizeCaption', '22.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeSelectPurchaseHeaderOption(var IsHandled: Boolean; DefaultValue: Integer; HideDialog: Boolean; Result: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterControlScan(var ScanCheckLine_LT: Record "BET FN Scan Check Line"; Barcode_P: Code[20])
     begin

@@ -37,17 +37,6 @@ page 5138653 "BET FN Planning View"
                     Caption = 'Filters:';
                     Editable = false;
                 }
-                field("Fixed Block"; FixedBlock_G)
-                {
-                    ToolTip = 'Specifies the Fixed Block.';
-                    Caption = 'Calculate';
-                    OptionCaption = 'Wertplanung (VK fix),Wertplanung (EK fix),Wertplanung (Kalk. fix),Mengenplanung (Werte fix),Mengenplanung (Preise fix)';
-
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-                }
                 field("Distribution Type"; DistributionType_G)
                 {
                     ToolTip = 'Specifies the Distribution Type.';
@@ -1414,7 +1403,6 @@ page 5138653 "BET FN Planning View"
         QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
         DescrOptions_G: array[6] of Option "Code",Description,Both;
         DistributionType_G: Option RefValues,PlanValues,DistributionTemplate;
-        FixedBlock_G: Option "Wertplanung (VK fix)","Wertplanung (EK fix)","Wertplanung (Kalk. fix)","Mengenplanung (Werte fix)","Mengenplanung (Preise fix)";
         BaseCaption_G: Text;
         DateDescription_G: Text;
         DateFilter_G: Text;
@@ -1875,78 +1863,6 @@ page 5138653 "BET FN Planning View"
             else
                 if ConfirmManagement.GetResponse(CalculateReferenceValuesQst, false) then
                     CalcRefValue_LC.CalcReferenceValueCube(PlanDoc_LT);
-    end;
-
-    /// <summary>
-    /// SetFixed.
-    /// </summary>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetFixed()
-    var
-    begin
-    end;
-
-    /// <summary>
-    /// GetFixed.
-    /// </summary>
-    [Obsolete('Pending removal', '22.4')]
-    procedure GetFixed()
-    var
-    begin
-    end;
-
-    /// <summary>
-    /// SetQuantityEditable.
-    /// </summary>
-    /// <param name="Editable_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetQuantityEditable(Editable_P: Boolean)
-    begin
-    end;
-
-    /// <summary>
-    /// SetSalesPriceEditable.
-    /// </summary>
-    /// <param name="Editable_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetSalesPriceEditable(Editable_P: Boolean)
-    begin
-    end;
-
-    /// <summary>
-    /// SetUnitPriceEditable.
-    /// </summary>
-    /// <param name="Editable_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetUnitPriceEditable(Editable_P: Boolean)
-    begin
-    end;
-
-    /// <summary>
-    /// SetSalesValueEditable.
-    /// </summary>
-    /// <param name="Editable_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetSalesValueEditable(Editable_P: Boolean)
-    begin
-    end;
-
-    /// <summary>
-    /// SetCostValueEditable.
-    /// </summary>
-    /// <param name="Editable_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetCostValueEditable(Editable_P: Boolean)
-    begin
-    end;
-
-    /// <summary>
-    /// SetMarginEditable.
-    /// </summary>
-    /// <param name="Editable_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure SetMarginEditable(Editable_P: Boolean)
-    begin
     end;
 
     /// <summary>

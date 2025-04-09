@@ -417,7 +417,7 @@ table 5138642 "BET FN Planning Document"
             OptionMembers = "Planning Document","Control Document";
 
             ObsoleteState = Pending;
-            ObsoleteTag = '22.3';
+            ObsoleteTag = '25.2';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Document Type.';
         }

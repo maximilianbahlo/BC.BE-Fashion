@@ -41,36 +41,6 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
     /// CallSalesPostPrepaymentsForInvoiceWithSuppressCommit.
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
-    /// <param name="Handled">VAR Boolean.</param>
-    [Obsolete('replaced with CallSalesPostPrepaymentsForInvoiceWithSuppressCommit without Handled param', '22.0')]
-    procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
-    var
-        SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
-    begin
-        SalesPostPrepayments_LC.SetSuppressCommit(true);
-        SalesPostPrepayments_LC.Invoice(SalesHeader);
-        Handled := true;
-    end;
-
-    /// <summary>
-    /// CallSalesPostPrepaymentsForCrMemoWithSuppressCommit.
-    /// </summary>
-    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
-    /// <param name="Handled">VAR Boolean.</param>
-    [Obsolete('replaced with CallSalesPostPrepaymentsForCrMemoWithSuppressCommit without Handled param', '22.0')]
-    procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
-    var
-        SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
-    begin
-        SalesPostPrepayments_LC.SetSuppressCommit(true);
-        SalesPostPrepayments_LC.CreditMemo(SalesHeader);
-        Handled := true;
-    end;
-
-    /// <summary>
-    /// CallSalesPostPrepaymentsForInvoiceWithSuppressCommit.
-    /// </summary>
-    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header")
     var
         SalesPostPrepayments: Codeunit "Sales-Post Prepayments";

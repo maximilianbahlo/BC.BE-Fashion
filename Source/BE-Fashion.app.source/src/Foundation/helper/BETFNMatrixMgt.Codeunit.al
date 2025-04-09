@@ -3354,40 +3354,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             exit('');
     end;
 
-    [Obsolete('Pending removal - replaced by procedure CheckMatrixForInsertRefSize', '22.1')]
-    procedure CheckMatrixForInsertRefSizes(RecordRefSize_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; ItemNo_P: Code[20]; SizeRun_P: Code[10]; Colour_P: Code[10]; CountryRegionCode_P: Code[10]): Boolean
-    var
-        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
-        MatrixBuffer_LT: Record "BET FN Matrix Buffer";
-        MatrixBufferSize_LT: Record "BET FN Matrix Buffer";
-        ReadyToInsert_L: Boolean;
-    begin
-        CountrySizeTranslation_LT.Reset();
-        CountrySizeTranslation_LT.SetFilter("Size Run", SizeRun_P);
-        CountrySizeTranslation_LT.SetRange("Country Code", CountryRegionCode_P);
-        if CountrySizeTranslation_LT.IsEmpty() then
-            exit(false);
-
-        Clear(ReadyToInsert_L);
-        MatrixBuffer_LT.CopyFilters(MatrixBuffer_PTT);
-        RecordRefSize_PRR.SetTable(MatrixBufferSize_LT);
-
-        MatrixBuffer_PTT.Reset();
-        MatrixBuffer_PTT.SetRange("Source Type", MatrixBufferSize_LT."Source Type");
-        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBufferSize_LT."Source Subtype");
-        MatrixBuffer_PTT.SetRange("Source No.", MatrixBufferSize_LT."Source No.");
-
-        MatrixBuffer_PTT.SetRange("Line Type", MatrixBuffer_LT."Line Type"::"Reference Size");
-        MatrixBuffer_PTT.SetRange("Item No.", ItemNo_P);
-        MatrixBuffer_PTT.SetRange("Size Run", SizeRun_P);
-        MatrixBuffer_PTT.SetRange(Colour, Colour_P);
-
-        ReadyToInsert_L := MatrixBuffer_PTT.IsEmpty();
-        MatrixBuffer_PTT.CopyFilters(MatrixBuffer_LT);
-
-        exit(ReadyToInsert_L);
-    end;
-
     procedure CheckMatrixForInsertRefSize(RecordRefSize_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; ItemNo_P: Code[20]; SizeRun_P: Code[10]; Colour_P: Code[35]; CountryRegionCode_P: Code[10]): Boolean
     var
         CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";

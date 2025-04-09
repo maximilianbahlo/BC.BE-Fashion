@@ -22,16 +22,7 @@ xmlport 5138633 "BET FN Planning Setup Complete"
                 fieldelement(SETUP_02; "Planning Setup"."No. of Records for Warning")
                 {
                 }
-                fieldelement(SETUP_03; "Planning Setup"."Calc. Start Inventory")
-                {
-                }
                 fieldelement(SETUP_04; "Planning Setup"."No. Series")
-                {
-                }
-                fieldelement(SETUP_05; "Planning Setup"."No Future Seasons")
-                {
-                }
-                fieldelement(SETUP_06; "Planning Setup"."Assume Reference Values")
                 {
                 }
                 fieldelement(SETUP_07; "Planning Setup"."Dateformula Outst. Orders")
@@ -413,6 +404,7 @@ xmlport 5138633 "BET FN Planning Setup Complete"
                 }
                 fieldelement(TYPE_05; "Planning Type"."Company Plan")
                 {
+
                 }
                 fieldelement(TYPE_06; "Planning Type"."Purchase Plan")
                 {

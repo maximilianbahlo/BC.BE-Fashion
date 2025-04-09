@@ -215,9 +215,9 @@ table 5407678 "BET FN Scan Check Header"
 
         field(114; "Transfer Order Post Type"; Enum "Transfer Order Post")
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.1';
-            ObsoleteReason = '#26273 Pending removal - replaced by Scan Check Process Type';
+            ObsoleteReason = '#26273 Removed - replaced by Scan Check Process Type';
             Caption = 'Transfer Order Post';
         }
         // fields only for some scan processes

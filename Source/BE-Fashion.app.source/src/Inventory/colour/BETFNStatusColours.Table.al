@@ -92,27 +92,6 @@ table 5138731 "BET FN Status Colours"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
-    /// <summary>
-    /// ValidateColour.
-    /// </summary>
-    /// <param name="Red">Integer.</param>
-    /// <param name="Green">Integer.</param>
-    /// <param name="Blue">Integer).', '22.0'.</param>
-    /// <returns>Return value of type ].</returns>
-    [Obsolete('#20573 - Pending removal - procedure will be replaced with ValidateColorRGB(Red: Integer; Green: Integer; Blue: Integer).', '22.0')]
-    procedure ValidateColour(Color_P: Integer)
-    // var
-    //     OutStream_L: OutStream;
-    //     Width_L: Integer;
-    //     Height_L: Integer;
-    begin
-        // Clear(Picture);
-        // Picture.CreateOutStream(OutStream_L);
-        // Width_L := 10;
-        // Height_L := 10;
-        // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
-    end;
-
     local procedure ValidateColorRGB(Red: Integer; Green: Integer; Blue: Integer)
     var
         BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";

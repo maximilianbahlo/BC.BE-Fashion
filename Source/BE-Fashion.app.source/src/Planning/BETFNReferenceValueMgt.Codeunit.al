@@ -623,18 +623,13 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         end;
 
-        //### Zeitstempel aktualisieren und Markierung entfernen
-        PlanView2_LT."Timestamp Reference Values" := PlanDoc_LT."Timestamp Reference Values";
-        PlanView2_LT."To Update (Ref)" := false;
-
-
         //### restliche Werte berechnen (Preise, Kalkulationen, etc.)
         CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, PlanView2_LT.FieldNo("Plan Sales Amount"), 0, PlanView2_LT);
 
         CalcRefValues(PlanView2_LT, PlanDoc_LT);
 
         //### Preise und Spannen vom Vorjahr übernehmen (nicht bei Kontrollbeleg!!)
-        if PlanSetup_LT.FindFirst() and PlanSetup_LT."Assume Reference Values" then
+        if PlanSetup_LT.IsEmpty() then
             GetRefPricesAndMargins(PlanView2_LT);
 
         OnAfterCalcRefViewData(PlanView_PT, TotalSalesAmount_P);

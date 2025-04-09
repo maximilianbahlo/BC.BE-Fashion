@@ -641,10 +641,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             Item.Get(Rec."No.")
         else begin
             IsHandled := false;
-
-#pragma warning disable AL0432
-            OnBETFNCreateItemBeforeTestfields(Rec, IsHandled);
-#pragma warning restore AL0432
             BETFNOnCreateItemBeforeTestfields(Rec, IsHandled);
 
             if not IsHandled then begin
@@ -665,29 +661,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 CurrPage.Update();
                 Commit();
             end;
-        end;
-    end;
-
-    /// <summary>
-    /// TakePicture.
-    /// </summary>
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNTakePicture', '22.1')]
-    procedure TakePicture()
-    var
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-        PurchaseLine: Record "Purchase Line";
-        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        MyNotification: Notification;
-        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
-    begin
-        if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
-            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
-            MyNotification.Scope := NotificationScope::LocalScope;
-            MyNotification.Send();
-        end
-        else begin
-            SourceRef.GetTable(Rec);
-            BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
         end;
     end;
 
@@ -896,12 +869,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     begin
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
-    end;
-
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnCreateItemBeforeTestfields', '22.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBETFNCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

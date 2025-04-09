@@ -100,9 +100,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
             begin
                 IsHandled := false;
-#pragma warning disable AL0432
-                OnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
-#pragma warning restore AL0432
                 BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
                 if IsHandled then
                     exit;
@@ -786,32 +783,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         "BET FN Location Category Id" := BETFNLocationAttrCategory.SystemId;
     end;
 
-    /// <summary>
-    /// UpdateLocationCategoryId.
-    /// </summary>
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNUpdateLocationCategoryId', '22.1')]
-    procedure UpdateLocationCategoryId()
-    var
-        BETFNLocationAttrCategory: Record "BET FN Location Attr Category";
-        GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
-    begin
-        if IsTemporary then
-            exit;
-
-        if not GraphMgtGeneralTools.IsApiEnabled() then
-            exit;
-
-        if "BET FN Location Category Code" = '' then begin
-            Clear("BET FN Location Category Id");
-            exit;
-        end;
-
-        if not BETFNLocationAttrCategory.Get("BET FN Location Category Code") then
-            exit;
-
-        "BET FN Location Category Id" := BETFNLocationAttrCategory.SystemId;
-    end;
-
     local procedure UpdateLocationCategoryCode()
     var
         BETFNLocationAttrCategory: Record "BET FN Location Attr Category";
@@ -822,12 +793,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         "BET FN Location Category Code" := BETFNLocationAttrCategory.Code;
     end;
     #endregion [location-attributes]
-
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst', '22.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);
-    begin
-    end;
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);

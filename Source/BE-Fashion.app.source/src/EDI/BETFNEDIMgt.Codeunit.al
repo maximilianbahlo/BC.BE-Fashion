@@ -37,14 +37,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
 
-    [Obsolete('#24183 Pending removal - The procedure is no longer needed.', '22.5')]
-    procedure Ansi2Ascii(_String: Text[250]): Text[250]
-    begin
-        // Converts from ANSI to ASCII
-        exit(ConvertStr(_String, 'Ã³ÚÔõÓÕþÛÙÞ´¯ý’µã¶÷ž¹¨ Íœ°úÏÎâßÝ¾·±Ð¬‡Š«Œ‹“”‘–—¤•ËÈÊš›™€',
-            'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®ÁÂÀÊËÈÍÎÏÌÓßÔÒÚÛÙº'));
-    end;
-
     /// <summary>
     /// Moves a processed file to the archive directory.
     /// </summary>
@@ -55,22 +47,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
         this.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.ArchiveFile(FullFileName);
-    end;
-
-    /// <summary>
-    /// Moves a processed file to the archive directory.
-    /// </summary>
-    /// <param name="FullFileName">Full path of the file to be archived.</param>
-    /// <param name="ArchivedFileName">Name of the arcived file.</param>
-    /// <param name="ImportedFileName">Name of the file to be archived.</param>
-    [Obsolete('#27475 Procedure will be removed.', '22.5')]
-    procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
-    var
-        BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";
-    begin
-#pragma warning disable AL0432
-        BETFNEDIAzBlobStorage.ArchiveFile(FullFileName, ArchivedFileName, ImportedFileName);
-#pragma warning disable AL0432
     end;
 
     procedure CalcCurrencyFactorPrice(EdiPartnerCode_P: Code[10]; CurrencyCode_P: Code[10]; Date_P: Date; CurrencyFactor_P: Decimal; DirectUnitCost_P: Decimal) DirectUnitCost_RP: Decimal
@@ -233,11 +209,13 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN SLSRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN SLSRPT");
                     exit(false);
                 end;
+#pragma warning disable AL0432
             Database::"BET FN IN REMADV Header":
                 if not EDISetup_LT."Process IN REMADV" then begin
                     ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN REMADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN REMADV");
                     exit(false);
                 end;
+#pragma warning restore AL0432
             Database::"BET FN IN INVRPT Header":
                 if not EDISetup_LT."Process IN INVRPT" then begin
                     ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVRPT");
@@ -1025,8 +1003,10 @@ codeunit 5079459 "BET FN EDI Mgt"
         ReturnValue: Text[13];
         IsHandled: Boolean;
     begin
+#pragma warning disable AL0432
         this.OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
         this.OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
+#pragma warning restore AL0432
         if IsHandled then
             exit(ReturnValue);
         ErrorText_P := '';
@@ -1079,6 +1059,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         DummyParam: Code[10];
     begin
         DummyParam := '';
+#pragma warning disable AL0432
         this.OnBeforeGetGLN(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, DummyParam, ErrorText_P, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
@@ -1090,6 +1071,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         this.OnBeforeGetGLN3(ParticipantType_P.AsInteger(), InternalParticipantNo_P, Ship_BillToCode_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
+#pragma warning restore AL0432
 
         this.OnBeforeRetrieveGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
@@ -1444,12 +1426,14 @@ codeunit 5079459 "BET FN EDI Mgt"
         Clear(EDIMgt_LC);
         EDIMgt_LC.SetSkipError(true);
         case EDIPartner_LT."Message Receiver Type" of
+#pragma warning disable AL0432
             EDIPartner_LT."Message Receiver Type"::"Own GLN":
                 GLN_RP := EDIMgt_LC.GetGLN(5, '', '', Parameter_P, ErrorText_P);
             EDIPartner_LT."Message Receiver Type"::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Receiver", '', Parameter_P, ErrorText_P);
             EDIPartner_LT."Message Receiver Type"::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Receiver", '', Parameter_P, ErrorText_P);
+#pragma warning restore AL0432
         end;
 
         exit(GLN_RP);
@@ -1500,11 +1484,13 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIMgt_LC.SetSkipError(true);
         case EDIPartner_LT."Message Sender Type" of
             EDIPartner_LT."Message Sender Type"::"Own GLN":
+#pragma warning disable AL0432
                 GLN_RP := EDIMgt_LC.GetGLN(5, '', '', Parameter_P, ErrorText_P);
             EDIPartner_LT."Message Sender Type"::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Sender", '', Parameter_P, ErrorText_P);
             EDIPartner_LT."Message Sender Type"::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Sender", '', Parameter_P, ErrorText_P);
+#pragma warning restore AL0432
         end;
 
         exit(GLN_RP);
@@ -2386,11 +2372,14 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(false);
     end;
 
+    [Obsolete('#32422 The procedure is no longer needed.', '26.0')]
     procedure UpdateInboundConversions(VendorNo_P: Code[20]; EDIPartnerCode_P: Code[10])
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
+#pragma warning disable AL0432
         EDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
@@ -2498,7 +2487,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeRetrieveGLN(ParticipantType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
+    local procedure OnBeforeRetrieveGLN(ParticipantType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo_P: Code[20];
+                                                               Ship_BillToCode_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
     begin
     end;
 

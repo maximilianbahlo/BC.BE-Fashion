@@ -28,46 +28,14 @@ page 5138638 "BET FN Planning Setup"
                 field("No. of Records for Warning"; Rec."No. of Records for Warning")
                 {
                 }
-                field("Assume Reference Values"; Rec."Assume Reference Values")
-                {
-                    Visible = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-                }
                 field("Default Layout Template"; Rec."Default Layout Template")
                 {
                 }
                 field("Auto Filter On Level Changing"; Rec."Auto Filter On Level Changing")
                 {
                 }
-                field("Default Calculation Type"; Rec."Default Calculation Type")
-                {
-                    Visible = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-                }
                 field("Show Fixed Column"; Rec."Show Fixed Column")
                 {
-                }
-                field("Calculation RIT"; Rec."Calculation RIT")
-                {
-                    Visible = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-                }
-                field("No Future Seasons"; Rec."No Future Seasons")
-                {
-                    Visible = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 field("Dateformula Outst. Orders"; Rec."Dateformula Outst. Orders")
                 {
@@ -141,15 +109,7 @@ page 5138638 "BET FN Planning Setup"
             {
                 Caption = 'Update';
                 Visible = false;
-                field("Next Update Fash. Stat. Entr."; Rec."Next Update Fash. Stat. Entr.")
-                {
-                    Caption = 'Statistic Entry';
-                    Visible = false;
 
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '22.3';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-                }
             }
         }
     }

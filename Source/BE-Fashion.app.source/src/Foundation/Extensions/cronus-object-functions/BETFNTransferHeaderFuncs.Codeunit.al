@@ -11,26 +11,6 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
 
     /// <summary>
-    /// CheckDirectTransferWithFN.
-    /// </summary>
-    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
-    [Obsolete('moved to Codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
-    procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        DirectTransferErr: Label 'Direct Transfer must be posted using COD "TransferOrder-Without Transfer".';
-    begin
-        // Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
-        // Instead, Codeunit "TransferOrder-Without Transfer" must be used
-        if not TransferHeader_PT."Direct Transfer" then
-            exit;
-
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Post direct Transfer with FN" then
-            Error(DirectTransferErr);
-    end;
-
-    /// <summary>
     /// FillFNFieldsOnInitRecord.
     /// </summary>
     /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>

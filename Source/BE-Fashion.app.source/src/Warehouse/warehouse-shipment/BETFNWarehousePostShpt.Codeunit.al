@@ -1903,13 +1903,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
     end;
 
-    [Obsolete('Missing IntegrationEvent Tag', '22.3')]
-    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader_P: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
-    begin
-
-    end;
-
-    // [Obsolete('replaced by cronus whse ship post codeunit 5760', '23.1.')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     begin

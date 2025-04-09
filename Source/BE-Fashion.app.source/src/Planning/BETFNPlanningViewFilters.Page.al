@@ -34,7 +34,6 @@ page 5138650 "BET FN Planning View Filters"
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            PlanDocLevelBuffer_GT.SetRange("Planning Document Level", PlanDocLevel_GT."Index PD Level vert. 1");
                             PlanDocLevelBuffer_GT.SetRange(Active, true);
                             if Page.RunModal(0, PlanDocLevelBuffer_GT) = Action::LookupOK then begin
                                 IndexFilterArray_G[1] := PlanDocLevelBuffer_GT."Index Code";
@@ -56,7 +55,6 @@ page 5138650 "BET FN Planning View Filters"
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            PlanDocLevelBuffer_GT.SetRange("Planning Document Level", PlanDocLevel_GT."Index PD Level vert. 2");
                             PlanDocLevelBuffer_GT.SetRange(Active, true);
                             if Page.RunModal(0, PlanDocLevelBuffer_GT) = Action::LookupOK then begin
                                 IndexFilterArray_G[2] := PlanDocLevelBuffer_GT."Index Code";
@@ -78,7 +76,6 @@ page 5138650 "BET FN Planning View Filters"
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            PlanDocLevelBuffer_GT.SetRange("Planning Document Level", PlanDocLevel_GT."Index PD Level vert. 3");
                             PlanDocLevelBuffer_GT.SetRange(Active, true);
                             if Page.RunModal(0, PlanDocLevelBuffer_GT) = Action::LookupOK then begin
                                 IndexFilterArray_G[3] := PlanDocLevelBuffer_GT."Index Code";
@@ -100,7 +97,6 @@ page 5138650 "BET FN Planning View Filters"
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            PlanDocLevelBuffer_GT.SetRange("Planning Document Level", PlanDocLevel_GT."Index PD Level vert. 4");
                             PlanDocLevelBuffer_GT.SetRange(Active, true);
                             if Page.RunModal(0, PlanDocLevelBuffer_GT) = Action::LookupOK then begin
                                 IndexFilterArray_G[4] := PlanDocLevelBuffer_GT."Index Code";
@@ -122,7 +118,6 @@ page 5138650 "BET FN Planning View Filters"
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            PlanDocLevelBuffer_GT.SetRange("Planning Document Level", PlanDocLevel_GT."Index PD Level vert. 5");
                             PlanDocLevelBuffer_GT.SetRange(Active, true);
                             if Page.RunModal(0, PlanDocLevelBuffer_GT) = Action::LookupOK then begin
                                 IndexFilterArray_G[5] := PlanDocLevelBuffer_GT."Index Code";
@@ -144,7 +139,6 @@ page 5138650 "BET FN Planning View Filters"
 
                         trigger OnLookup(var Text: Text): Boolean
                         begin
-                            PlanDocLevelBuffer_GT.SetRange("Planning Document Level", PlanDocLevel_GT."Index PD Level vert. 5");
                             PlanDocLevelBuffer_GT.SetRange(Active, true);
                             if Page.RunModal(0, PlanDocLevelBuffer_GT) = Action::LookupOK then begin
                                 IndexFilterArray_G[6] := PlanDocLevelBuffer_GT."Index Code";

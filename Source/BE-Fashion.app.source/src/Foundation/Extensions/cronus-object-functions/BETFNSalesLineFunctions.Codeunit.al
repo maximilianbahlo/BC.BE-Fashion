@@ -1125,15 +1125,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         exit(true);
     end;
 
-    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Line Functions', '22.5')]
-    procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    begin
-        // Übernommen aus TAB37 - CreateDim().
-        // Für DIM vom Lagerort
-        TableID[4] := Database::Location;
-        No[4] := SalesLine."Location Code";
-    end;
-
     /// <summary>
     /// Skip cronus availability check for sales order lines.
     /// </summary>

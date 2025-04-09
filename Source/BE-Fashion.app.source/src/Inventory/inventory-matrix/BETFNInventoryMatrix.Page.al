@@ -989,15 +989,6 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    [Obsolete('#27083 replaced by SetItemFilter', '22.4.')]
-    procedure SetItemNoFilter(ItemNo: Code[20])
-    begin
-        if ItemNo <> '' then begin
-            ItemNoFilterGlobal := ItemNo;
-            SetFilterGlobal := true;
-        end;
-    end;
-
     procedure SetColourFilter(ColourFilter: Code[250])
     begin
         if ColourFilter <> '' then begin

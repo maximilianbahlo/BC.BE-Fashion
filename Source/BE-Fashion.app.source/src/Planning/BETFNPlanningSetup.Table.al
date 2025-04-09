@@ -28,33 +28,33 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'User for SQL queries';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(61; "SQL PW"; Text[30])
         {
             Caption = 'Password for SQL queries';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(62; "SQL Server"; Text[50])
         {
             Caption = 'EXEC Server';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(63; "SQL Database"; Text[50])
         {
             Caption = 'EXEC Database';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(65; "Last Update FSE"; Date)
         {
@@ -69,9 +69,9 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Calculate Start Inventory';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(103; "No. Series"; Code[20])
         {
@@ -88,18 +88,18 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'No Future Seasons';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the No Future Seasons.';
         }
         field(106; "Assume Reference Values"; Boolean)
         {
             Caption = 'Assume Reference Values';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the Assume Reference Values.';
         }
         field(107; "Dateformula Outst. Orders"; DateFormula)
@@ -113,7 +113,7 @@ table 5138637 "BET FN Planning Setup"
 
             ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(109; "Show Line Information"; Boolean)
         {
@@ -252,9 +252,9 @@ table 5138637 "BET FN Planning Setup"
             OptionCaption = 'Sale,Purchase,Quantity';
             OptionMembers = Sale,Purchase,Quantity;
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the Calculation RIT.';
         }
         field(157; "Use Plan. Dim. Assignments"; Boolean)

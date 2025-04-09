@@ -1108,13 +1108,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             SkipSizeConversionError := false;
 
             if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-                OnBeforeThrowSizeConversionErrorEx(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion, SkipSizeConversionError)
-            else
-#pragma warning disable AL0432            
-                this.
-#pragma warning disable AL0432
-                OnBeforeThrowSizeConversionError(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCategoryConversion, SkipSizeConversionError);
-#pragma warning restore AL0432
+                OnBeforeThrowSizeConversionErrorEx(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion, SkipSizeConversionError);
 
             if not SkipSizeConversionError then
                 //Fehlertext, da Konvertierung nicht vorhanden
@@ -1128,13 +1122,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-            OnAfterCreateConversionsSizeConversationUpdated(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion)
-        else
-#pragma warning disable AL0432
-            this.
-#pragma warning disable AL0432
-            OnAfterCreateConversionsSizeConversation(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCategoryConversion);
-#pragma warning restore AL0432
+            OnAfterCreateConversionsSizeConversationUpdated(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion);
 
         BETFNINPRICATLine."Size Run (internal)" := BETFNEDISizeConversion."Size Run (internal)";
         BETFNINPRICATLine."Size (internal)" := BETFNEDISizeConversion."Size (internal)";
@@ -2404,14 +2392,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
-#pragma warning disable AL0432
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32422 upgraded code field to Code[35]. Table was obsoleted, because of that, that event will be replaced by OnAfterCreateConversionsSizeConversationUpdated. ', '25.0')]
-    local procedure OnAfterCreateConversionsSizeConversation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv")
-    begin
-    end;
-#pragma warning restore AL0432
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateConversionsSizeConversationUpdated(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Con")
     begin
@@ -2503,14 +2483,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     local procedure OnBeforeCalcGrossWeightInternal(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var SkipCalcGrossWeightInternal: Boolean)
     begin
     end;
-
-#pragma warning disable AL0432
-    [IntegrationEvent(false, false)]
-    [Obsolete('#32422 upgraded code field to Code[35]. Table was obsoleted, because of that, that event will be replaced by OnBeforeThrowSizeConversionErrorEx. ', '25.0')]
-    local procedure OnBeforeThrowSizeConversionError(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv"; var SkipSizeConversionError: Boolean);
-    begin
-    end;
-#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: Boolean);

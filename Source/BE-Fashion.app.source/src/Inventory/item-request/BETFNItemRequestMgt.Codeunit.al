@@ -373,17 +373,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
         exit(1);
     end;
 
-    [Obsolete('#26686 Pending removal - procedure will be removed in future releases', '22.2')]
-    procedure CreateDeleteItemRequestsJobQueue()
-    var
-        JobQueueEntry: Record "Job Queue Entry";
-    begin
-        JobQueueEntry.Init();
-        JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
-        JobQueueEntry.Validate("Object ID to Run", Codeunit::"BET FN Del Rec Item Requests");
-        JobQueueEntry.Insert();
-    end;
-
     local procedure CreateItemRequestLineFromItemSearch(var BETFNItemSearch: Record "BET FN Item Search"; DocumentNo: Code[20])
     var
         ItemRequestHeader: Record "BET FN Item Request Header";

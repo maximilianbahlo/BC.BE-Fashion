@@ -166,10 +166,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Season"), 1, 100), false);
-
-#pragma warning disable AL0432
-                OnValidateOrderSeason(Rec, xRec);
-#pragma warning restore AL0432
                 BETFNOnValidateOrderSeason(Rec, xRec);
             end;
         }
@@ -1027,12 +1023,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
         }
     }
-
-    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnValidateOrderSeason', '22.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
-    begin
-    end;
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")

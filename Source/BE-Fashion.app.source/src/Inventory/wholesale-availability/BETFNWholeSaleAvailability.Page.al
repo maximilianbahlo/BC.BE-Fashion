@@ -523,22 +523,6 @@ page 5079307 "BET FN Whole Sale Availability"
     var
         Location_LT: Record Location;
     begin
-        /* Location_LT.Reset();
-        if ForwardBack_P = ForwardBack_P::Forward then begin
-            Location_LT.Get(CheckLocationCode_G);
-            if Location_LT.Next() = 0 then
-                Location_LT.FindFirst();
-            CheckLocationCode_G := Location_LT.Code;
-            LocationFilter_G := CheckLocationCode_G;
-        end else begin
-            Location_LT.Get(CheckLocationCode_G);
-            if Location_LT.Next(-1) = 0 then
-                Location_LT.FindLast();
-            CheckLocationCode_G := Location_LT.Code;
-            LocationFilter_G := CheckLocationCode_G;
-        end;
-        SetCompany();
-        Calculate(); */
     end;
 
     procedure GetAvailability()
@@ -1490,12 +1474,7 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.SetRange("BET FN Size", G_G[i_L]);
             WarehouseShipmentLine_LT.SetRange("BET FN Header Status", WarehouseShipmentLine_LT."BET FN Header Status"::Released);
             WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
-            IsHandled := false;
-#pragma warning disable AL0432
-            OnAfterWHSECalcSums(IsHandled);
-#pragma warning restore AL0432
-            if not IsHandled then
-                L2_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
+            L2_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
             if L2_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(L2_G[i_L]);
         end;
@@ -2112,12 +2091,6 @@ page 5079307 "BET FN Whole Sale Availability"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeShowColumnOrder(var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#27009 Pending removal - event will be replaced in future updates', '22.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterWHSECalcSums(var IsHandled: Boolean)
     begin
     end;
 

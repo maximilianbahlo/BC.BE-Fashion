@@ -47,8 +47,8 @@ table 5079255 "BET FN Supplier Condition"
             Caption = 'Def. Order Type (fix)';
             OptionCaption = ',Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
             ToolTip = 'Specifies the default Order Type (fix).';
         }

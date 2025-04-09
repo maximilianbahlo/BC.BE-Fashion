@@ -128,17 +128,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     end;
 
     /// <summary>
-    /// SetUseOrderTypePurchase.
-    /// </summary>
-    /// <param name="Checkstatus">Boolean.</param>
-    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
-    [Obsolete('#34316: Function contains only a field, which would be removed in the furure.', '25.1')]
-    procedure SetUseOrderTypePurchase(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
-    begin
-        BETFNFashionSetup."Use Order Type (Variable) Pur." := Checkstatus;
-    end;
-
-    /// <summary>
     /// SetCheckPOExpRecDate.
     /// </summary>
     /// <param name="Checkstatus">Boolean.</param>
@@ -232,43 +221,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     procedure SetCheckWhseShipAgent(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     begin
         BETFNFashionSetup."Check Whse. Ship Ship. Agent" := Checkstatus;
-    end;
-
-    /// <summary>
-    /// StepFourSettingsTurn.
-    /// </summary>
-    /// <param name="Checkstatus">Boolean.</param>
-    [Obsolete('#27531 Replaced with demo data module', '22.5')]
-    procedure CreateOrderTypeSales(Checkstatus: Boolean)
-    var
-        BETFNOrderType: Record "BET FN Order Type";
-    begin
-        //Creation of New Records, if Checkstatus is true
-        if not Checkstatus then
-            exit;
-
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'PREORDER', 'Vororder', false, false);
-
-    end;
-
-    /// <summary>
-    /// CreateOrderTypePurchase.
-    /// </summary>
-    /// <param name="Checkstatus">Boolean.</param>
-    [Obsolete('#27531 Replaced with demo data module', '22.5')]
-    procedure CreateOrderTypePurchase(Checkstatus: Boolean)
-    var
-        BETFNOrderType: Record "BET FN Order Type";
-    begin
-        //Creation of New Records, if Checkstatus is true
-        if not Checkstatus then
-            exit;
-
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SOFORT', 'Sofortauftrag', true, false);
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
     end;
 
     /// <summary>

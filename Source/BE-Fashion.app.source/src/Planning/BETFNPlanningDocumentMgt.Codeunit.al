@@ -181,86 +181,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     end;
 
     /// <summary>
-    /// CreateBuffer.
-    /// </summary>
-    /// <param name="PlanningDocumentNo_P">Code[20].</param>
-    /// <param name="ShowDialog_P">Boolean.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure CreateBuffer(PlanningDocumentNo_P: Code[20]; ShowDialog_P: Boolean)
-    var
-        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevel_LT: Record "BET FN Planning Level";
-        Location_LT: Record Location;
-        RecRef_L: RecordRef;
-        FieldRef_L: FieldRef;
-        Location_OK_L: Boolean;
-        Index_L: Code[20];
-        Window_L: Dialog;
-        CheckItemHierarchyTxt: Label 'Check item hierarchy...';
-        Description_L: Text[50];
-    begin
-        Window_L.Open(CheckItemHierarchyTxt);
-
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", PlanningDocumentNo_P);
-        PlanDocLevel_LT.SetFilter("Planning Document Level Index", '>0');
-        PlanDocLevel_LT.SetFilter("Index Code", '<>%1', '');
-
-        PlanDocLevelBuffer_LT.Reset();
-        PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanningDocumentNo_P);
-
-        if PlanDocLevel_LT.FindSet(true) then
-            repeat
-                PlanLevel_LT.Get(PlanDocLevel_LT."Index Code");
-
-                PlanDocLevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-                PlanDocLevelBuffer_LT.DeleteAll();
-                RecRef_L.Open(PlanLevel_LT."Index Table No.");
-                FieldRef_L := RecRef_L.Field(PlanLevel_LT."Primary Key Field No.");
-                FieldRef_L.SetFilter('<>%1', '');       //### keine leeren Stammdatensätze zulassen
-                if RecRef_L.FindSet() then
-                    repeat
-                        FieldRef_L := RecRef_L.Field(PlanLevel_LT."Primary Key Field No.");
-                        Index_L := CopyStr(Format(FieldRef_L.Value()), 1, 20);
-
-                        FieldRef_L := RecRef_L.Field(PlanLevel_LT."Description Field No.");
-                        Description_L := Format(FieldRef_L.Value());
-
-                        //### nur aktive Filialen und kein Zentrallager
-                        Location_OK_L := true;
-                        if PlanLevel_LT."Index Table No." = 14 then begin
-                            FieldRef_L := RecRef_L.Field(PlanLevel_LT."Primary Key Field No.");
-                            if Location_LT.Get(Format(FieldRef_L.Value())) then
-                                if (not Location_LT."BET FN Active") or (Location_LT."BET FN Main Warehouse") or (not Location_LT."BET FN Shop") then
-                                    Location_OK_L := false;
-                        end;
-
-                        if (not PlanDocLevelBuffer_LT.Get(PlanDocLevel_LT."Planning Document No.",
-                                                         PlanDocLevel_LT."Planning Document Level Index",
-                                                         Index_L))
-                                                           and Location_OK_L then begin
-                            PlanDocLevelBuffer_LT.Init();
-                            PlanDocLevelBuffer_LT."Planning Document No." := PlanDocLevel_LT."Planning Document No.";
-                            PlanDocLevelBuffer_LT."Planning Document Level" := PlanDocLevel_LT."Planning Document Level Index";
-                            PlanDocLevelBuffer_LT."Index Code" := Index_L;
-                            PlanDocLevelBuffer_LT."Index Description" := Description_L;
-
-                            PlanDocLevelBuffer_LT.Active := true;
-                            //### schon vorher nicht gültige Kombinationen ausschließen:
-                            if BufferElementIsValid(PlanDocLevel_LT, Index_L) then
-                                PlanDocLevelBuffer_LT.Insert();
-                        end;
-                    until RecRef_L.Next() = 0;
-                RecRef_L.Close();
-                PlanDocLevel_LT."Document Level Buffer Created" := true;
-                PlanDocLevel_LT.Modify();
-            until PlanDocLevel_LT.Next() = 0;
-
-        Window_L.Close();
-    end;
-
-    /// <summary>
     /// BufferElementIsValid.
     /// </summary>
     /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
@@ -348,121 +268,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 exit(true);
             //### ...080819
         end;
-    end;
-
-    /// <summary>
-    /// BufferIsValid.
-    /// </summary>
-    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
-    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.4')]
-    procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
-    var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
-        PlanLevel_LT: Record "BET FN Planning Level";
-        PlanLevelCurrent_LT: Record "BET FN Planning Level";
-        RR_L: RecordRef;
-        FR_L: FieldRef;
-        CheckAgain_L: Boolean;
-        FoundLevel_L: Boolean;
-        RelatedCode_L: Code[20];
-    begin
-        //### durchlaufe alle höheren ebenen (vert. > akt. vert.) von UNTEN nach OBEN
-        //### nimm jeweils PlanLevel der Ebene und PlanLevel der akt. Ebene
-        //### prüfe, ob Zuordnung vorliegt; wenn ja: nimm diese Ebene zum Prüfen
-
-        //### akt. Ebene:
-        PlanDocLevelNew_LT.Get(PlanDocLevelBuffer_PT."Planning Document No.", PlanDocLevelBuffer_PT."Planning Document Level");
-
-        PlanLevelCurrent_LT.Get(PlanDocLevelNew_LT."Index Code");
-
-        //### oberste Ebene (vert. = 1) : Elemente immer einfügen
-        if PlanDocLevelBuffer_PT."Planning Document Level" = 1 then
-            exit(true);
-
-        //### Ebene des akt. Bufferelements ist einer anderen Ebene zugeordnet, also nächsthöhere Ebene suchen:
-        if PlanLevelCurrent_LT."Assigned to Index" <> '' then begin
-            //### 080819
-            //### hier in Schleife solange prüfen, bis alle Ebenen durchlaufen sind bzw. bis die gesuchte
-            //### Ebene gefunden wurde; dabei immer den zugehörigen Index-Code mitgeben
-            PlanDocLevel_LT.Reset();
-            PlanDocLevel_LT.SetRange("Planning Document No.", PlanDocLevelBuffer_PT."Planning Document No.");
-            PlanDocLevel_LT.SetRange("Index Code", PlanLevelCurrent_LT."Assigned to Index");
-
-            //### den jeweils zugehörigen Code weitergeben: (WG -> HWG -> Abt.)
-            RR_L.Open(PlanLevelCurrent_LT."Index Table No.");
-            RR_L.Reset();
-            FR_L := RR_L.Field(PlanLevelCurrent_LT."Primary Key Field No.");    //### Code-Feld
-            FR_L.SetRange(PlanDocLevelBuffer_PT."Index Code");    //### auf akt. Element filtern
-            if RR_L.FindFirst() then begin   //### ist das Element wirklich vorhanden?
-                FR_L := RR_L.Field(PlanLevelCurrent_LT."Assigned to Index Field No.");    //### Feld d. höheren Ebene
-                RelatedCode_L := FR_L.Value();   //### Bsp.: zugeornete HWG zur akt. WG merken
-            end;
-            RR_L.Close();
-
-            CheckAgain_L := false;
-
-            if PlanDocLevel_LT.FindFirst() then
-                FoundLevel_L := true
-            else
-                CheckAgain_L := true;
-
-            if CheckAgain_L then begin  // nach anderer Ebene zum Prüfen des neuen Elements suchen  (z.B. Ebene HWG bei neuem ARTIKEL)
-                FoundLevel_L := false;
-                //### also nacheinander alle in der Ebenen-Einrichtung verknüpften Ebenen durchsuchen:
-                PlanLevel_LT.Reset();
-                PlanLevel_LT.SetRange("Index Code", PlanLevelCurrent_LT."Assigned to Index");
-                if PlanLevel_LT.FindFirst() then
-                    repeat
-                        //### ist die zugeordnete Ebene dieser Ebene vllt. im Beleg enthalten?
-                        if PlanLevel_LT."Assigned to Index" <> '' then begin
-                            //### akt. Element merken (z.B. WG 101  --> HWG 10)
-                            RR_L.Open(PlanLevel_LT."Index Table No.");
-                            FR_L := RR_L.Field(PlanLevel_LT."Primary Key Field No.");    //### Code-Feld
-                            FR_L.SetRange(RelatedCode_L);    //### auf weitergegebenes Element filtern
-                            if RR_L.FindFirst() then begin   //### ist das Element wirklich vorhanden?
-                                FR_L := RR_L.Field(PlanLevel_LT."Assigned to Index Field No.");    //### Feld d. höheren Ebene
-                                RelatedCode_L := FR_L.Value();   //### Bsp.: zugeornete HWG zur akt. WG merken
-                            end;
-                            RR_L.Close();
-
-                            PlanDocLevel_LT.SetRange("Index Code", PlanLevel_LT."Assigned to Index");
-                            if PlanDocLevel_LT.FindFirst() then
-                                FoundLevel_L := true     //### Ebene wird bereits im Beleg verwendet
-                            else begin     //### diese Ebene ist nicht im Beleg enthalten
-                                PlanLevel_LT.SetRange("Index Code", PlanLevel_LT."Assigned to Index");
-                                PlanLevel_LT.FindFirst();
-                            end;
-                        end;
-                    until (PlanLevel_LT."Assigned to Index" = '') or FoundLevel_L;      //### Abbruch, wenn Verknüpfungskette unterbrochen
-            end else
-                FoundLevel_L := true;
-
-            //### hier gehn wir nur rein, wenn wirklich eine Verbindung beider Ebenen besteht
-            //### UND sich beide im selben Zweig befinden !
-            if FoundLevel_L then
-                case PlanDocLevel_LT."Planning Document Level Index" of
-                    1:
-                        exit(PlanView_PT."Index 1" = RelatedCode_L);
-                    2:
-                        exit(PlanView_PT."Index 2" = RelatedCode_L);
-                    3:
-                        exit(PlanView_PT."Index 3" = RelatedCode_L);
-                    4:
-                        exit(PlanView_PT."Index 4" = RelatedCode_L);
-                    5:
-                        exit(PlanView_PT."Index 5" = RelatedCode_L);
-                    6:
-                        exit(PlanView_PT."Index 6" = RelatedCode_L);
-                end
-            else
-                exit(true);
-
-        end else
-            //### Ebene des akt. Bufferelements ist keiner weiteren Ebene zugeordnet, also OK
-            exit(true);
     end;
 
     /// <summary>
@@ -588,31 +393,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end else
             //### Ebene des akt. Bufferelements ist keiner weiteren Ebene zugeordnet, also OK
             exit(true);
-    end;
-
-    /// <summary>
-    /// FoundRelatedUpperLevel.
-    /// </summary>
-    /// <param name="NewLevel_PT">Record "BET FN Planning Level".</param>
-    /// <param name="ExistingLevel_PT">Record "BET FN Planning Level".</param>
-    /// <param name="DocNo_P">Code[20].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('Pending removal', '22.4')]
-    procedure FoundRelatedUpperLevel(NewLevel_PT: Record "BET FN Planning Level"; ExistingLevel_PT: Record "BET FN Planning Level"; DocNo_P: Code[20]): Boolean
-    var
-        PlanLevel_LT: Record "BET FN Planning Level";
-    begin
-        //### 070810
-        //### geg.: 2 Ebenen und Belegnummer
-        //### ges.: ist obere Ebene irgendwie der unteren Ebene zugeordnet?
-
-        if NewLevel_PT."Assigned to Index" = ExistingLevel_PT."Index Code" then
-            exit(true)
-        else
-            if PlanLevel_LT.Get(ExistingLevel_PT."Assigned to Index") then
-                exit(LevelIsNotAllowed(NewLevel_PT, PlanLevel_LT, DocNo_P))
-            else
-                exit(false);
     end;
 
     /// <summary>
@@ -1308,74 +1088,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
     /// <param name="DateVar_P">Date.</param>
     /// <param name="firstmonth_P">Boolean.</param>
-    /// <param name="RowOther_P">Boolean.</param>
-    /// <param name="LastDateRef_P">Date.</param>
-    /// <param name="PlanCubeEntryNo_P">Integer.</param>
-    [Obsolete('Pending removal', '22.4')]
-    procedure InsertIntoReferenceValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; RowOther_P: Boolean; LastDateRef_P: Date; PlanCubeEntryNo_P: Integer)
-    var
-        PlanDoc_LT: Record "BET FN Planning Document";
-        RefCube_LT: Record "BET FN Reference Value Cube";
-    begin
-        case PlanDocLevelBuffer_PT."Planning Document Level" of
-            //### Sonderfall Gesamtzeile:
-            0:
-                begin
-                    PlanView_PT."Index 1" := '';
-                    PlanView_PT."Description 1" := '';
-                end;
-            1:
-                PlanView_PT."Index 1" := PlanDocLevelBuffer_PT."Index Code";
-            2:
-                PlanView_PT."Index 2" := PlanDocLevelBuffer_PT."Index Code";
-            3:
-                PlanView_PT."Index 3" := PlanDocLevelBuffer_PT."Index Code";
-            4:
-                PlanView_PT."Index 4" := PlanDocLevelBuffer_PT."Index Code";
-            5:
-                PlanView_PT."Index 5" := PlanDocLevelBuffer_PT."Index Code";
-            6:
-                PlanView_PT."Index 6" := PlanDocLevelBuffer_PT."Index Code";
-        end;
-
-        RefCube_LT.Reset();
-        RefCube_LT.SetCurrentKey("Planning Document No.", Date, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6");    //### gleiche Sortierung wie PlanCube!
-        RefCube_LT.SetRange("Planning Document No.", PlanView_PT."Planning Document No.");
-        RefCube_LT.SetRange("Index 1", PlanView_PT."Index 1");
-        RefCube_LT.SetRange("Index 2", PlanView_PT."Index 2");
-        RefCube_LT.SetRange("Index 3", PlanView_PT."Index 3");
-        RefCube_LT.SetRange("Index 4", PlanView_PT."Index 4");
-        RefCube_LT.SetRange("Index 5", PlanView_PT."Index 5");
-        RefCube_LT.SetRange("Index 6", PlanView_PT."Index 6");
-        RefCube_LT.SetRange(Date, DateVar_P);
-        if RefCube_LT.IsEmpty() then begin
-            RefCube_LT.Reset();
-            RefCube_LT.Init();
-            RefCube_LT.TransferFields(PlanView_PT);
-            Clear(RefCube_LT."Entry No.");
-            RefCube_LT.Date := DateVar_P;
-            RefCube_LT."Time-Stamp" := PlanView_PT."Timestamp Reference Values";
-            if firstmonth_P then
-                RefCube_LT."First Month" := true
-            else
-                RefCube_LT."First Month" := false;
-
-            if RefCube_LT.Date = LastDateRef_P then
-                RefCube_LT."Last Month" := true;
-
-            PlanDoc_LT.Get(PlanView_PT."Planning Document No.");
-            RefCube_LT."Entry No." := PlanCubeEntryNo_P;    //### gleiche Zeilennummer wie PlanCube
-            RefCube_LT.Insert();
-        end;
-    end;
-
-    /// <summary>
-    /// InsertIntoReferenceValueCube.
-    /// </summary>
-    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
-    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
-    /// <param name="DateVar_P">Date.</param>
-    /// <param name="firstmonth_P">Boolean.</param>
     /// <param name="LastDateRef_P">Date.</param>
     /// <param name="PlanCubeEntryNo_P">Integer.</param>
     procedure InsertIntoReferenceValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDateRef_P: Date; PlanCubeEntryNo_P: Integer)
@@ -1710,18 +1422,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             CalcPlanValues_LC.UpdatePercentages(PlanView1_LT, PlanDoc_LT);          // %-Anteile neu berechnen
 
             Window_L.Close();
-
-            //### auf Datumsebene nochmal die Bestände aktualisieren:
-            PlanView2_LT.Reset();
-            PlanView2_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-            PlanView2_LT.CopyFilters(PlanView1_LT);
-            PlanView2_LT.SetRange("To Update (Plan)", false);
-            PlanDoc_LT.Get(PlanView1_LT."Planning Document No.");
-            PlanView2_LT.SetRange(Date, PlanDoc_LT."Start Date");
-            if PlanView2_LT.Find('-') then
-                repeat
-                    PlanView2_LT.CalcInventoryFollowingMonths(PlanView2_LT);
-                until PlanView2_LT.Next() = 0;
 
             //### noch den Zeitstempel in die Ebene eintragen
             if PlanDocLevel_LT.Get(PlanView1_LT."Planning Document No.", PlanView1_LT."Planning Document Level") then begin

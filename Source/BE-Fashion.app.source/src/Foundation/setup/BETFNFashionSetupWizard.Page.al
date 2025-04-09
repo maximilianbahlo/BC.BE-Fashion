@@ -149,22 +149,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                                 ValidatePurchaseDefaultSettings(this.CreatePurchaseDefaultSettings);
                             end;
                         }
-                        field("Purchase Create Order Type"; this.CreateOrderTypePurchaseBooleanSettings)
-                        {
-                            Caption = 'Create Order Types';
-                            ToolTip = 'Specifies if the default settings will be used.';
-                            Visible = false;
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#27531 - Replaced by Fashion Demo Data app.';
-                            ObsoleteTag = '22.5';
-
-                            trigger OnValidate()
-                            begin
-#pragma warning disable AL0432
-                                this.BETFNFashionSetupWizardCodeunit.CreateOrderTypePurchase(this.CreateOrderTypePurchaseBooleanSettings);
-#pragma warning restore AL0432
-                            end;
-                        }
                         field("Use Order Type (Variable) Pur."; this.UseOrderTypePurchase)
                         {
                             Caption = 'Use Order Type (Variable)';
@@ -174,9 +158,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             begin
                                 if not this.UseOrderTypePurchase then
                                     this.CreatePurchaseDefaultSettings := false;
-#pragma warning disable AL0432
-                                this.BETFNFashionSetupWizardCodeunit.SetUseOrderTypePurchase(this.UseOrderTypePurchase, Rec);
-#pragma warning restore AL0432
                             end;
                         }
                         field("Check PO Exp. Rec. Date"; this.CheckPOExpRecDate)
@@ -240,21 +221,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             trigger OnValidate()
                             begin
                                 ValidateSalesDefaultSettings(this.CreateSalesDefaultSettings);
-                            end;
-                        }
-                        field("Sales Create Order Type"; this.CreateOrderTypeSaleBooleanSettings)
-                        {
-                            Caption = 'Create Order Types';
-                            ToolTip = 'Specifies if the default settings will be used.';
-                            Visible = false;
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#27531 - Replaced by Fashion Demo Data app.';
-                            ObsoleteTag = '22.5';
-                            trigger OnValidate()
-                            begin
-#pragma warning disable AL0432
-                                this.BETFNFashionSetupWizardCodeunit.CreateOrderTypeSales(this.CreateOrderTypeSaleBooleanSettings);
-#pragma warning restore AL0432
                             end;
                         }
                         field("Use Order Type (Variable) Sal."; this.UseOrderTypeSales)
@@ -540,8 +506,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
         CreateDemoData: Boolean;
         CreateLogisticsDefaultSettings: Boolean;
         CreateMasterDataDefaultSettings: Boolean;
-        CreateOrderTypePurchaseBooleanSettings: Boolean;
-        CreateOrderTypeSaleBooleanSettings: Boolean;
         CreatePurchaseDefaultSettings: Boolean;
         CreateSalesDefaultSettings: Boolean;
         FinishActionEnabled: Boolean;

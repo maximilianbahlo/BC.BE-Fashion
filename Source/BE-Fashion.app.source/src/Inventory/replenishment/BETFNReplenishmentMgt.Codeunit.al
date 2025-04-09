@@ -963,14 +963,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-#pragma warning disable AL0432
-        OnBeforeCreatePurchHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P, IsHandled);
-#pragma warning restore AL0432
-
-        if IsHandled then
-            exit;
-
-        IsHandled := false;
         OnBeforeCreatePurchHeaderEx(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P, IsHandled);
 
         if IsHandled then
@@ -1615,12 +1607,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPurchOrderQty(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; var PurchLine: Record "Purchase Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('replaced by OnBeforeCreatePurchHeaderEx', '22.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePurchHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; LocationIsDirectShipment: Boolean; var IsHandled: Boolean)
     begin
     end;
 

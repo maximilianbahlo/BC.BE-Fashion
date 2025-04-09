@@ -83,9 +83,9 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Timestamp Reference Values';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(325; "To Update (Plan)"; Boolean)
         {
@@ -95,9 +95,9 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'To Update (Ref)';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.3';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
         }
         field(501; "Description 1"; Text[50])
         {
@@ -1073,9 +1073,9 @@ table 5138649 "BET FN Planning View"
         {
             Caption = 'Free Purchase Limit';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '22.4';
-            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the LimitEK_Control.';
         }
         field(6000; "Plan Target Sales Amount"; Decimal)
@@ -1241,60 +1241,6 @@ table 5138649 "BET FN Planning View"
 
     var
         CalcPlanValues_GC: Codeunit "BET FN Calculate Planning Vals";
-
-    /// <summary>
-    /// CalcInventoryFollowingMonths.
-    /// </summary>
-    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
-    [Obsolete('Pending removal', '22.3')]
-    procedure CalcInventoryFollowingMonths(PlanView_PT: Record "BET FN Planning View")
-    var
-        PlanView_LT: Record "BET FN Planning View";
-        Plan_EK_AB_L: Decimal;
-        Plan_Menge_AB_L: Decimal;
-        Plan_VK_AB_L: Decimal;
-    begin
-        exit;
-
-        //### wenn Datumsebene, dann Lager berechnen
-#pragma warning disable AA0136
-        if Date <> 0D then begin
-            PlanView_LT.Reset();
-            PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-            PlanView_LT.SetRange("Planning Document No.", PlanView_PT."Planning Document No.");
-            PlanView_LT.SetRange("Planning Document Level", PlanView_PT."Planning Document Level");
-            PlanView_LT.SetRange("Index 1", PlanView_PT."Index 1");
-            PlanView_LT.SetRange("Index 2", PlanView_PT."Index 2");
-            PlanView_LT.SetRange("Index 3", PlanView_PT."Index 3");
-            PlanView_LT.SetRange("Index 4", PlanView_PT."Index 4");
-            PlanView_LT.SetRange("Index 5", PlanView_PT."Index 5");
-            PlanView_LT.SetRange("Index 6", PlanView_PT."Index 6");
-            PlanView_LT.SetFilter(Date, '>%1', PlanView_PT.Date);
-            //PlanView_LT.SetRange("Line Type", PlanView_LT."Line Type"::Plan);
-            //### alle nachfolgenden Datensätze der Datumsebene:
-            if PlanView_LT.Find('-') then begin
-                //### Endbestände vom geänderten DS als Anfangsbestände übernehmen
-                Plan_VK_AB_L := PlanView_PT."Plan Sales Closing Inv.";
-                Plan_Menge_AB_L := PlanView_PT."Plan Qty. Closing Inv.";
-                Plan_EK_AB_L := PlanView_PT."Plan Cost Closing Inv.";
-                repeat
-                    PlanView_LT."Plan Sales Init. Inv." := Plan_VK_AB_L;
-                    PlanView_LT."Plan Qty. Init. Inv." := Plan_Menge_AB_L;
-                    PlanView_LT."Plan Cost Init. Inv." := Plan_EK_AB_L;
-
-                    // TODO ASH 250114:
-                    //CalcPlanValues_GC.CalcClosingInventory(PlanView_LT);
-
-                    Plan_VK_AB_L := PlanView_LT."Plan Sales Closing Inv.";
-                    Plan_Menge_AB_L := PlanView_LT."Plan Qty. Closing Inv.";
-                    Plan_EK_AB_L := PlanView_LT."Plan Cost Closing Inv.";
-                    PlanView_LT.Changed := PlanView_PT.Changed;
-                    PlanView_LT.Modify();
-                until PlanView_LT.Next() = 0;
-            end;
-        end;
-#pragma warning restore AA0136
-    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModify(var BETFNPlanningView: Record "BET FN Planning View"; xBETFNPlanningView: Record "BET FN Planning View"; var IsHandled: Boolean)

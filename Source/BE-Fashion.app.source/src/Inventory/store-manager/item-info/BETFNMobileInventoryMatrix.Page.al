@@ -476,19 +476,6 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     end;
 
     /// <summary>
-    /// SetItemNoFilter.
-    /// </summary>
-    /// <param name="ItemNo_P">Code[20].</param>
-    [Obsolete('#27083 replaced by SetItemFilter', '22.4.')]
-    procedure SetItemNoFilter(ItemNo_P: Code[20])
-    begin
-        if ItemNo_P <> '' then begin
-            ItemNoFilter_G := ItemNo_P;
-            SetFilter_G := true;
-        end;
-    end;
-
-    /// <summary>
     /// SetColourFilter.
     /// </summary>
     /// <param name="Colour_P">Code[250].</param>

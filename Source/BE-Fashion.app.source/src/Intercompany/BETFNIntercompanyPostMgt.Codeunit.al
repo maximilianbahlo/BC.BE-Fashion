@@ -788,38 +788,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     end;
 
     /// <summary>
-    /// CreateWhseRcptHeader.
-    /// </summary>
-    /// <param name="SalesShipmentHeader">Record "Sales Shipment Header".</param>
-    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
-    [Obsolete('Obsolete, use CreateWhseRcptHeaderEx instead', '22.4')]
-    procedure CreateWhseRcptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    var
-        PurchaseHeader: Record "Purchase Header";
-    begin
-        WarehouseReceiptHeader.Init();
-        WarehouseReceiptHeader."No." := '';
-        WarehouseReceiptHeader.Insert(true);
-
-        PurchaseHeader.Get(Enum::"Purchase Document Type".FromInteger(SalesShipmentHeader."BET FN Intercompany Src Subt"), SalesShipmentHeader."BET FN Intercompany Source No");
-        WarehouseReceiptHeader.Validate("BET FN Vendor No", PurchaseHeader."Buy-from Vendor No.");
-        WarehouseReceiptHeader.Validate("Location Code", PurchaseHeader."Location Code");
-        WarehouseReceiptHeader."BET FN Currency Code" := PurchaseHeader."Currency Code";
-        WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" := true;
-        WarehouseReceiptHeader."Vendor Shipment No." := SalesShipmentHeader."No.";
-        WarehouseReceiptHeader."BET FN Shipment No" := SalesShipmentHeader."No.";
-        WarehouseReceiptHeader."Posting Date" := SalesShipmentHeader."Posting Date";
-
-#pragma warning disable AL0432
-        OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
-#pragma warning restore AL0432
-        WarehouseReceiptHeader.Modify();
-#pragma warning disable AL0432
-        OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
-#pragma warning restore AL0432
-    end;
-
-    /// <summary>
     /// CreateWhseRcptHeaderEx.
     /// </summary>
     /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
@@ -3505,20 +3473,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
     end;
 
-    [Obsolete('obsolete, use OnBeforeModifyWarehouseReceiptHeaderEx instead', '22.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyWarehouseReceiptHeaderEx(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
-    begin
-    end;
-
-    [Obsolete('obsolete, use OnAfterModifyWarehouseReceiptHeaderEx instead', '22.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
     end;
 

@@ -41,13 +41,6 @@ page 5079256 "BET FN Supplier Condition"
                 field("Valuta Days"; Rec."Valuta Days")
                 {
                 }
-                field("Def. Order Type (fix)"; Rec."Def. Order Type (fix)")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
-                    ObsoleteTag = '22.4';
-                }
                 field("Vendor Labelling"; Rec."Vendor Labelling")
                 {
                 }

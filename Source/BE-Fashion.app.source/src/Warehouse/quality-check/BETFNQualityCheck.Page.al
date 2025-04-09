@@ -455,13 +455,6 @@ page 5232671 "BET FN Quality Check"
                 actionref(ResetStatus_Promoted; ResetStatus)
                 {
                 }
-                actionref("&External Documents_Promoted"; "&External Documents")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26463 - Pending removal - Not needed in new grouping, will be removed.';
-                    ObsoleteTag = '22.2';
-                    Visible = false;
-                }
             }
             group(Transfer)
             {

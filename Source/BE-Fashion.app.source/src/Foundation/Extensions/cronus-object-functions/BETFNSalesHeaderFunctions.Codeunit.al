@@ -1024,26 +1024,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         DimensionManagement.AddDimSource(DefaultDimSource, Database::"BET FN Sales Channel", SalesHeader."BET FN Sales Channel Code", FieldNo = SalesHeader.FieldNo("BET FN Sales Channel Code"));
     end;
 
-    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Header Functions', '22.5')]
-    procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    var
-        StopLoop: Boolean;
-        i: Integer;
-    begin
-        i := 6;
-        repeat
-            if TableID[i] = 0 then begin
-                TableID[i] := Database::"BET FN Sales Channel";
-                No[i] := SalesHeader."BET FN Sales Channel Code";
-                StopLoop := true;
-            end;
-
-            i += 1;
-
-        until (i > ArrayLen(TableID)) or StopLoop;
-    end;
-
-
     /// <summary>
     /// Checks the location of a Sales Header based on the setup of the specified Sales Channel.
     /// </summary>

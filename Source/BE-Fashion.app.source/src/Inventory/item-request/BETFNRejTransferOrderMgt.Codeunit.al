@@ -412,13 +412,6 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         exit(true);
     end;
 
-
-    [Obsolete('#27363 Pending removal - procedure will be removed in future updates', '22.5')]
-    procedure SetCancelTransferOrderDefinitively(CancelTransferOrderDefinitively_P: Boolean)
-    begin
-        // CancelTransferOrderDefinitively := CancelTransferOrderDefinitively_P;
-    end;
-
     #endregion Checks
 
     local procedure GetItemRequestSetup()

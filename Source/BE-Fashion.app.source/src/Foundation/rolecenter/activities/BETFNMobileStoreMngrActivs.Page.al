@@ -150,19 +150,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     DrillDownPageId = "BET FN Rejected Items";
                     Image = Info;
                 }
-                field("Requested Items Tablet"; Rec."Item Request To Ship")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#26677 Pending - field will be removed in future updates';
-                    ObsoleteTag = '22.2';
-
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of the item requests your store requested and are in progress. The number is based on the released transfer orders, created by an item request and with an outstanding quantity.';
-                    DrillDownPageId = "BET FN Mobile Transfer Orders";
-                    Visible = false;
-                    Enabled = false;
-                    Image = Message;
-                }
             }
 
             #region [restacking]
@@ -187,58 +174,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     Image = Checklist;
                 }
             }
-            cuegroup(RestackingActions)
-            {
-                Caption = 'Tasks';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending - actions will be removed in future updates';
-                ObsoleteTag = '22.2';
-                actions
-                {
-                    action(ScanRestacking)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Scan Restacking Request';
-                        ToolTip = 'Scan a printed Restacking Request.';
-                        Image = TileYellow;
 
-                        trigger OnAction()
-                        var
-                            BETFNScanPullBandRest: Page "BET FN Scan PB and Rest. MDE";
-                            ActionType: Option ,"Create Transfer","Finish Document";
-                            SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                        begin
-                            Clear(BETFNScanPullBandRest);
-                            BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Create Transfer");
-                            BETFNScanPullBandRest.Run();
-                        end;
-                    }
-
-                    action(FinishRestacking)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Finish Restacking Request';
-                        ToolTip = 'Finish a scanned Restacking Request.';
-                        Image = TileGreen;
-
-                        trigger OnAction()
-                        var
-                            BETFNScanPullBandRest: Page "BET FN Scan PB and Rest. MDE";
-                            ActionType: Option ,"Create Transfer","Finish Document";
-                            SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                        begin
-                            Clear(BETFNScanPullBandRest);
-                            BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Finish Document");
-                            BETFNScanPullBandRest.Run();
-                        end;
-                    }
-                }
-            }
             #endregion [restacking]
 
-            #region [pull back]
+            #region [pullback]
 
             cuegroup(Pullbacks)
             {
@@ -261,56 +200,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     Image = Checklist;
                 }
             }
-            cuegroup(PullbackActions)
-            {
-                Caption = 'Tasks';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending - actions will be removed in future updates';
-                ObsoleteTag = '22.2';
-                actions
-                {
-                    action(ScanPullback)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Scan Pullback Request';
-                        ToolTip = 'Scan a printed Pullback Request.';
-                        Image = TileYellow;
-
-                        trigger OnAction()
-                        var
-                            BETFNScanPullBandRest: Page "BET FN Scan PB and Rest. MDE";
-                            ActionType: Option ,"Create Transfer","Finish Document";
-                            SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                        begin
-                            Clear(BETFNScanPullBandRest);
-                            BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Create Transfer");
-                            BETFNScanPullBandRest.Run();
-                        end;
-                    }
-                    action(FinishPullback)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Finish Pullback Request';
-                        ToolTip = 'Finish a scanned Pullback Request.';
-                        Image = TileGreen;
-
-                        trigger OnAction()
-                        var
-                            BETFNScanPullBandRest: Page "BET FN Scan PB and Rest. MDE";
-                            ActionType: Option ,"Create Transfer","Finish Document";
-                            SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                        begin
-                            Clear(BETFNScanPullBandRest);
-                            BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Finish Document");
-                            BETFNScanPullBandRest.Run();
-                        end;
-                    }
-                }
-            }
-
-            #endregion [pull back]
+            #endregion [pullback]
 
             cuegroup("Price Management")
             {
@@ -416,115 +306,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ApplicationArea = All;
                 }
             }
-
-            #region Obsolete
-            group(Restacking)
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending - group will be removed in future updates';
-                ObsoleteTag = '22.2';
-            }
-            group(Pullback)
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending - group will be removed in future updates';
-                ObsoleteTag = '22.2';
-            }
-            cuegroup(Item)
-            {
-                Caption = 'Item';
-                Visible = false;
-
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending -  cuegroup will be replaced with page "BET FN Mobile Storemngr Act2"';
-                ObsoleteTag = '22.2';
-                Enabled = false;
-                actions
-                {
-                    action("Item Information")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Item Information';
-                        ToolTip = 'Let''s you scan a barcode and shows you available information for that item variant.';
-                        Image = TileInfo;
-                        RunObject = page "BET FN Mobile Item Inf Scn";
-                    }
-                    action("Item Search")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Item Search';
-                        ToolTip = 'Open the item search';
-                        Image = TileInfo;
-                        RunObject = page "BET FN Item Search Mobile";
-                    }
-                }
-            }
-            cuegroup(Documents)
-            {
-                Caption = 'Documents';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending -  cuegroup will be replaced with page "BET FN Mobile Storemngr Act2"';
-                ObsoleteTag = '22.2';
-                actions
-                {
-                    action("Create New Transfer Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Transfer Order';
-                        ToolTip = 'Creates a new transfer order in order to perform a manual transfer.';
-                        Image = TileNew;
-                        RunObject = page "BET FN Mobile Transfer Order";
-                        RunPageMode = Create;
-                    }
-                    action("Create New Print Job")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Label Print Job';
-                        ToolTip = 'Create a new label print job that let''s you print price labels.';
-                        Image = TileNew;
-
-                        trigger OnAction()
-                        var
-                            BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
-                        begin
-                            BETFNMobileStoremanagerMgt.CreateLabelPrintJob(Database::"BET FN Store Mgt Cue", 0, '');
-                        end;
-                    }
-                }
-            }
-            cuegroup(Contact)
-            {
-                Caption = 'Contacts';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending -  cuegroup will be replaced with page "BET FN Mobile Storemngr Act2"';
-                ObsoleteTag = '22.2';
-
-                actions
-                {
-                    action("Customer Search")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Customer Search';
-                        ToolTip = 'Search a contact or customer.';
-                        Image = TileInfo;
-                        RunObject = page "BET FN Customer Search";
-                    }
-                    action("Create Contact")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Customer';
-                        ToolTip = 'Creates a new contact.';
-                        Image = TileNew;
-                        RunObject = page "BET FN Mobile Contact Creation";
-                        RunPageMode = Create;
-                    }
-                }
-            }
-            #endregion Obsolete
         }
     }
 
@@ -573,24 +354,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         RestackingVisible: Boolean;
         ScanChecksTOVisible: Boolean;
         ScanChecksWRVisible: Boolean;
-#pragma warning disable AA0137
-        [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
-        TabletClientUsed: Boolean;
-#pragma warning restore AA0137        
         TransOrdsVisible: Boolean;
         UsePriceNotifEntry: Boolean;
         WhseRcptVisible: Boolean;
-#pragma warning disable AA0137        
-        [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
-        LocationFilterGlobal: Code[10];
-        [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
-        CentralLocationFilter: Text;
-#pragma warning restore AA0137        
         LocationFilter: Text;
-#pragma warning disable AA0137        
-        [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
-        StyleTest: Text;
-#pragma warning restore AA0137        
 
     procedure GetFilterValues()
     var

@@ -32,11 +32,17 @@ page 5138649 "BET FN Planning Type"
 #pragma warning disable AL0432
                 field("Company Plan"; Rec."Company Plan")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                    ObsoleteTag = '26.0';
                     Visible = false;
                     Editable = false;
                 }
                 field("Purchase Plan"; Rec."Purchase Plan")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                    ObsoleteTag = '26.0';
                     Visible = false;
                     Editable = false;
                 }
@@ -73,15 +79,6 @@ page 5138649 "BET FN Planning Type"
                 }
                 field("Check Dim. Assign. Table"; Rec."Check Dim. Assign. Table")
                 {
-                }
-                field("Calculation Type"; Rec."Calculation Type")
-                {
-                    Visible = false;
-                    Enabled = false;
-
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '23.0';
-                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 field("Type of Calculation"; Rec."Type of Calculation")
                 {

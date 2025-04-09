@@ -174,28 +174,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
-    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Phys. Invt. Order Line Functions', '22.5')]
-    procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; CurrentFieldID_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
-    begin
-        // Übernommen aus TAB5876 "Phys. Invt. Order Line" CreateDim().
-        case TableID_P[1] of
-            Database::Item:
-                begin
-                    TableID_P[2] := Database::Location;
-                    No_P[2] := PhysInvtOrderLine_PT."Location Code";
-                    TableID_P[3] := 0;
-                    No_P[3] := '';
-                end;
-            Database::Location:
-                begin
-                    TableID_P[2] := Database::Item;
-                    No_P[2] := PhysInvtOrderLine_PT."Item No.";
-                    TableID_P[3] := 0;
-                    No_P[3] := '';
-                end;
-        end;
-    end;
-
     procedure ResetOnRecordingLinesSelection(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";

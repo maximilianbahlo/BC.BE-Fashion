@@ -47,45 +47,6 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     end;
 
     /// <summary>
-    /// Moves a processed file to the archive storage container.
-    /// </summary>
-    /// <param name="FullFileName">Full uri of the file to be archived.</param>
-    /// <param name="ArchivedFileName">Name of the archived file.</param>
-    /// <param name="ImportedFileName">Name of the file to be archived.</param>
-    [Obsolete('#27475 Procedure will be removed.', '22.5')]
-    procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
-    var
-        ABSBlobClient: Codeunit "ABS Blob Client";
-        ABSBlobClient2: Codeunit "ABS Blob Client";
-        ABSOperationResponse: Codeunit "ABS Operation Response";
-        ABSOperationResponse2: Codeunit "ABS Operation Response";
-        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
-        FileManagement: Codeunit "File Management";
-        ArchiveFileName: Text;
-        Blob: Text;
-        StorageAccount: Text;
-        StorageContainer: Text;
-        TimeStamp: Text;
-    begin
-        TimeStamp := BETFNEDIMgt.GetTimeStamp();
-        ArchiveFileName := TimeStamp + this.GetFileName(FullFileName);
-        ArchiveFileName := FileManagement.GetSafeFileName(ArchiveFileName);
-        ArchivedFileName := ArchiveFileName;
-
-        ABSBlobClient := this.GetImportArchiveStorageContainerClient();
-        this.OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
-        ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileName);
-
-        if not ABSOperationResponse.IsSuccessful() then
-            Error(ABSOperationResponse.GetError());
-        // delete import file
-        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        ABSBlobClient2 := this.GetImportStorageContainerClient();
-        ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
-        ImportedFileName := Blob;
-    end;
-
-    /// <summary>
     /// Checks if connection to the az blob storage is succesfull.
     /// </summary>
     /// <returns>true when connection works.</returns>

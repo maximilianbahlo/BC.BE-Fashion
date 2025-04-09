@@ -407,44 +407,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     end;
 
     /// <summary>
-    /// CreateNewDim_FN.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    /// <param name="Type1">Integer.</param>
-    /// <param name="No1">Code[20].</param>
-    /// <param name="Type2">Integer.</param>
-    /// <param name="No2">Code[20].</param>
-    /// <param name="Type3">Integer.</param>
-    /// <param name="No3">Code[20].</param>
-    /// <param name="Type4">Integer.</param>
-    /// <param name="No4">Code[20].</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateNewDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
-    var
-        DimensionManagement_LC: Codeunit DimensionManagement;
-        DimSource: List of [Dictionary of [Integer, Code[20]]];
-    begin
-        // Übernommen aus TAB83
-        ItemJournalLine_PT."New Shortcut Dimension 1 Code" := '';
-        ItemJournalLine_PT."New Shortcut Dimension 2 Code" := '';
-        ItemJournalLine_PT."New Dimension Set ID" := 0;
-
-        if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then begin
-            DimensionManagement_LC.AddDimSource(DimSource, Type1, No1, true);
-            DimensionManagement_LC.AddDimSource(DimSource, Type2, No2);
-            DimensionManagement_LC.AddDimSource(DimSource, Type3, No3);
-
-            // Für DIM vom Lagerort
-            DimensionManagement_LC.AddDimSource(DimSource, Type4, No4);
-
-            ItemJournalLine_PT."New Dimension Set ID" :=
-                DimensionManagement_LC.GetDefaultDimID(
-                    DimSource, ItemJournalLine_PT."Source Code", ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code", 0, 0);
-        end;
-
-    end;
-
-    /// <summary>
     /// ValidateVariantCode.
     /// </summary>
     /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
@@ -533,37 +495,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
             GetEAN_FN(ItemJournalLine_PT);
         end;
-    end;
-
-    /// <summary>
-    /// CreateFNDimForItemNo.
-    /// </summary>
-    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateFNDimForItemNo(var ItemJnlLine_PT: Record "Item Journal Line");
-    begin
-        if ItemJnlLine_PT."Item No." = '' then begin
-#pragma warning disable AL0432
-            CreateNewDim_FN(
-              ItemJnlLine_PT,
-              Database::Item, ItemJnlLine_PT."Item No.",
-              Database::"Salesperson/Purchaser", ItemJnlLine_PT."Salespers./Purch. Code",
-              Database::"Work Center", ItemJnlLine_PT."Work Center No.",
-              Database::Location, ItemJnlLine_PT."New Location Code");
-#pragma warning restore AL0432
-            exit;
-        end;
-
-        if ((not (ItemJnlLine_PT."Order Type" in [ItemJnlLine_PT."Order Type"::Production, ItemJnlLine_PT."Order Type"::Assembly])) or (ItemJnlLine_PT."Order No." = '')) and not ItemJnlLine_PT."Phys. Inventory"
-            then
-#pragma warning disable AL0432
-            CreateNewDim_FN(
-              ItemJnlLine_PT,
-              Database::Item, ItemJnlLine_PT."Item No.",
-              Database::"Salesperson/Purchaser", ItemJnlLine_PT."Salespers./Purch. Code",
-              Database::"Work Center", ItemJnlLine_PT."Work Center No.",
-              Database::Location, ItemJnlLine_PT."New Location Code");
-#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -686,69 +617,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     end;
 
     /// <summary>
-    /// CreateDimensionsForLocation.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateDimensionsForLocation(var ItemJournalLine_PT: Record "Item Journal Line")
-    var
-        DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
-    begin
-
-        CreateDefaultDimSourceForLocation(ItemJournalLine_PT, DefaultDimSource, ItemJournalLine_PT."Location Code");
-        ItemJournalLine_PT.CreateDim(DefaultDimSource);
-
-#pragma warning disable AL0432
-        CreateNewDim_FN(
-          ItemJournalLine_PT,
-          Database::Item, ItemJournalLine_PT."Item No.",
-          Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-          Database::"Work Center", ItemJournalLine_PT."Work Center No.",
-          Database::Location, ItemJournalLine_PT."New Location Code");
-#pragma warning restore AL0432
-    end;
-
-    /// <summary>
-    /// CreateDimensionsForSalespersPurchCode.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateDimensionsForSalespersPurchCode(var ItemJournalLine_PT: Record "Item Journal Line")
-    begin
-#pragma warning disable AL0432
-        CreateNewDim_FN(
-              ItemJournalLine_PT,
-              Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-              Database::Item, ItemJournalLine_PT."Item No.",
-              Database::"Work Center", ItemJournalLine_PT."Work Center No.",
-              Database::Location, ItemJournalLine_PT."New Location Code");
-#pragma warning restore AL0432
-    end;
-
-    /// <summary>
-    /// CreateDimensionsForNewLocation.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateDimensionsForNewLocation(var ItemJournalLine_PT: Record "Item Journal Line")
-    var
-        DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
-    begin
-        // DIM vom Lagerort
-        CreateDefaultDimSourceForLocation(ItemJournalLine_PT, DefaultDimSource, ItemJournalLine_PT."Location Code");
-        ItemJournalLine_PT.CreateDim(DefaultDimSource);
-
-#pragma warning disable AL0432
-        CreateNewDim_FN(
-          ItemJournalLine_PT,
-          Database::Item, ItemJournalLine_PT."Item No.",
-          Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-          Database::"Work Center", ItemJournalLine_PT."Work Center No.",
-          Database::Location, ItemJournalLine_PT."New Location Code");
-#pragma warning restore AL0432
-    end;
-
-    /// <summary>
     /// CheckIfVariantBlockedForPurchase.
     /// </summary>
     /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
@@ -790,33 +658,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN New Zone Code" := Bin_LT."Zone Code"
         else
             ItemJournalLine_PT."BET FN New Zone Code" := '';
-    end;
-
-    /// <summary>
-    /// CreateDimensionsForNo.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
-    procedure CreateDimensionsForNo(var ItemJournalLine_PT: Record "Item Journal Line")
-    begin
-        if ItemJournalLine_PT."No." = '' then begin
-#pragma warning disable AL0432
-            CreateNewDim_FN(
-            ItemJournalLine_PT,
-            Database::"Work Center", ItemJournalLine_PT."Work Center No.",
-            Database::Item, ItemJournalLine_PT."Item No.",
-            Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-            Database::Location, ItemJournalLine_PT."New Location Code");
-            exit;
-        end;
-        if ItemJournalLine_PT."Work Center No." <> '' then
-            CreateNewDim_FN(
-             ItemJournalLine_PT,
-             Database::"Work Center", ItemJournalLine_PT."Work Center No.",
-             Database::Item, ItemJournalLine_PT."Item No.",
-             Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-             Database::Location, ItemJournalLine_PT."New Location Code");
-#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -898,16 +739,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             if Vendor."Currency Code" <> '' then
                 PriceCalculationBuffer.Validate("Currency Code", Vendor."Currency Code");
         end;
-    end;
-
-    local procedure CreateDefaultDimSourceForLocation(var ItemJournalLine: Record "Item Journal Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; LocationCode: Code[20])
-    var
-        DimensionManagement: Codeunit DimensionManagement;
-    begin
-        DimensionManagement.AddDimSource(DefaultDimSource, Database::Item, ItemJournalLine."Item No.", false);
-        DimensionManagement.AddDimSource(DefaultDimSource, Database::"Salesperson/Purchaser", ItemJournalLine."Salespers./Purch. Code", false);
-        DimensionManagement.AddDimSource(DefaultDimSource, Database::"Work Center", ItemJournalLine."Work Center No.", false);
-        DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, LocationCode, true);
     end;
 
     /// <summary>

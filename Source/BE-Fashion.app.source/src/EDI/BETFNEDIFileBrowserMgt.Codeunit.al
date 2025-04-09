@@ -81,9 +81,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 #pragma warning restore AL0432 // Task#37394
                         else begin
                             IsHandled := false;
-#pragma warning disable AL0432
-                            OnInitFileImportFromBrowserElseCase(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", IsHandled);
-#pragma warning restore AL0432
                             OnInitFileImportFromBrowserElseCaseEx(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", HideDialog, IsHandled);
 
                             if not IsHandled then begin
@@ -290,12 +287,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnGetFileInformationOnAfterReadFileImpList(var ImportFileList: List of [Text])
-    begin
-    end;
-
-    [Obsolete('replaced by OnInitFileImportFromBrowserElseCaseEx', '22.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnInitFileImportFromBrowserElseCase(MessageName: Text; FileName: Text; var IsHandled: Boolean)
     begin
     end;
 
