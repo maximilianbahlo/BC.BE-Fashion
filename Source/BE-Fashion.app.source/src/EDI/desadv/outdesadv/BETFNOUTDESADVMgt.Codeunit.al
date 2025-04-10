@@ -124,7 +124,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
 
-                        if TempOUTDESADVHeader_GTT."Send Package Data" = TempOUTDESADVHeader_GTT."Send Package Data"::Detail then begin
+                        if TempOUTDESADVHeader_GTT."SendPackageData" = TempOUTDESADVHeader_GTT."SendPackageData"::Detail then begin
                             // OUT DESADV Zeilen
                             SetHideDialog(true);
 
@@ -155,7 +155,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 end;
 
                 // OUT DESADV Zeilen exportieren, wenn wenn keine Paketdetails gesendet werden sollen
-                if not (TempOUTDESADVHeader_GTT."Send Package Data" = TempOUTDESADVHeader_GTT."Send Package Data"::Detail) then begin
+                if not (TempOUTDESADVHeader_GTT."SendPackageData" = TempOUTDESADVHeader_GTT."SendPackageData"::Detail) then begin
                     SetHideDialog(true);
 
                     // Positionsdaten
@@ -324,7 +324,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             // Prüfen, ob Paketdaten vorhanden sind je nach Einrichtung am EDI Partner
-            if EDIPartner_LT."Send Package Data" in [EDIPartner_LT."Send Package Data"::Detail] then begin // EDIPartner_LT."Send Package Data"::"Enum::"BET FN EDI Source Part. Type"::"Ship-to Address""
+            if EDIPartner_LT."SendPackageData" in [EDIPartner_LT."SendPackageData"::Detail] then begin
                 PackageHeaderArchive_LT.Reset();
                 PackageHeaderArchive_LT.SetRange("Posted Ship. No.", PostedWhseShipmentHeader_PT."No.");
                 if PackageHeaderArchive_LT.IsEmpty() then begin
@@ -545,7 +545,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                     TempSalesShipmentHeader_LTT.Insert();
                 end;
 
-                if EDIPartner_LT."Send Package Data" in [EDIPartner_LT."Send Package Data"::Detail, EDIPartner_LT."Send Package Data"::Basic] then begin
+                if EDIPartner_LT."SendPackageData" in [EDIPartner_LT."SendPackageData"::Detail, EDIPartner_LT."SendPackageData"::Basic] then begin
                     PackageHeaderArchive_LT.Reset();
                     PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
                     PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentLine_LT."Whse. Shipment No.");
@@ -562,8 +562,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             until PostedWhseShipmentLine_LT.Next() = 0;
         end;
 
-        case EDIPartner_LT."Send Package Data" of
-            EDIPartner_LT."Send Package Data"::"No Package", EDIPartner_LT."Send Package Data"::Basic:
+        case EDIPartner_LT."SendPackageData" of
+            EDIPartner_LT."SendPackageData"::"No Package", EDIPartner_LT."SendPackageData"::Basic:
                 begin
                     TempSalesShipmentHeader_LTT.Reset();
                     if TempSalesShipmentHeader_LTT.FindSet() then begin
@@ -583,7 +583,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                         until TempSalesShipmentHeader_LTT.Next() = 0;
                     end;
                 end;
-            EDIPartner_LT."Send Package Data"::Detail:
+            EDIPartner_LT."SendPackageData"::Detail:
                 begin
                     // --> DESADV kann pro WA-Zeile mehrere DESADV-Zeilen enthalten, da eine WA-Zeile in mehreren Paketen vorkommen kann
                     TempSalesShipmentHeader_LTT.Reset();
@@ -695,7 +695,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVHeader_PT."EDI Partner Code" := EDIPartner_LT.Code;
         OUTDESADVHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
         if SourceType_P = Database::"Posted Whse. Shipment Header" then
-            OUTDESADVHeader_PT."Send Package Data" := EDIPartner_LT."Send Package Data";
+            OUTDESADVHeader_PT."SendPackageData" := EDIPartner_LT."SendPackageData";
         OUTDESADVHeader_PT."Source Type" := SourceType_P;
         OUTDESADVHeader_PT."Source Subtype" := 0;
         OUTDESADVHeader_PT."Source No." := SourceNo_P;
@@ -809,7 +809,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         NextLineNo_L := 10000;
         NoOfVerpac_L := PackageHeaderArchive_PT.Count();
 
-        if EDIPartner_PT."Send Package Data" = EDIPartner_PT."Send Package Data"::Basic then begin
+        if EDIPartner_PT."SendPackageData" = EDIPartner_PT."SendPackageData"::Basic then begin
             VERPACLine_LT.Init();
             VERPACLine_LT."Document No." := OUTDESADVHeader_PT."No.";
             VERPACLine_LT."Line No." := NextLineNo_L;

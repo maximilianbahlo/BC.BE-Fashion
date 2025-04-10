@@ -509,6 +509,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] GLN for Vendor
         BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
+        Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."SourceType"::Vendor, Vendor."No.", '');
 
         // [GIVEN] GLN for Location

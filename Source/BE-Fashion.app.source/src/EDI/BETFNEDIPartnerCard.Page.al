@@ -436,6 +436,13 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Send Package Data"; Rec."Send Package Data")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#37778 Pending - replaced by enum: use SendPackageData instead (Removed-On-Version)';
+                        ObsoleteTag = '26.0';
+                        Visible = false;
+                    }
+                    field("SendPackageDate"; Rec."SendPackageData")
+                    {
                     }
                 }
             }

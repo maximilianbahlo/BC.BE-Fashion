@@ -83,6 +83,14 @@ table 5079485 "BET FN OUT DESADV Header"
             Caption = 'Send Package Data';
             OptionCaption = ' ,No Package,Basic,Detail';
             OptionMembers = "No Package",Basic,Detail;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37778 Pending - Replaced by enum: use SendPackageData field instead';
+            ObsoleteTag = '26.0';
+        }
+        field(1010; "SendPackageData"; Enum "BET FN EDI Send Package Data")
+        {
+            Caption = 'Send Package Data';
+            ToolTip = 'Specifies if the package data should be sent.';
         }
         field(102; "EDI Partner Code"; Code[10])
         {

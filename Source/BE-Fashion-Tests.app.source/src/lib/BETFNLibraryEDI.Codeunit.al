@@ -18,6 +18,7 @@ codeunit 92012 "BET FN Library - EDI"
     begin
         BETFNEDIPartner.Init();
         BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FieldNo(Code), Database::"BET FN EDI Partner");
+        BETFNEDIPartner.SendPackageData := Enum::"BET FN EDI Send Package Data"::"No Package";
         BETFNEDIPartner.Insert(true);
     end;
 
