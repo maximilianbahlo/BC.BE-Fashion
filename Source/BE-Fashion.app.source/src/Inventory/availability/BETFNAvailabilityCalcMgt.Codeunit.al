@@ -1967,6 +1967,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         SalesLine_LT."Shipment Date" := ShipmentDate_P;
         SalesLine_LT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
         SalesLine_LT."Location Code" := LocationCode_P;
+        SalesLine_LT."Variant Code" := ItemVariant_PT."Code";
 
         ToSkipSkipCalculation_G := true;
 
