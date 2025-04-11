@@ -4,10 +4,7 @@
 /// </summary>
 table 5407665 "BET FN Sanction Header"
 {
-
     Caption = 'Sanction Header';
-    // DrillDownPageID = "BET FN Sanction List";
-    // LookupPageID = "BET FN Sanction List";
     ObsoleteState = Removed;
     ObsoleteReason = 'Removed';
     ObsoleteTag = '23.0';
@@ -18,44 +15,17 @@ table 5407665 "BET FN Sanction Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
-            trigger OnValidate()
-            begin
-                if "No." <> xRec."No." then begin
-                    FashionSetup_GT.Get();
-                    NoSeries.TestManual(FashionSetup_GT."Sanction Nos.");
-                    "No. Series" := '';
-                end;
-            end;
         }
         field(2; "Order No."; Code[20])
         {
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
-
-            trigger OnValidate()
-            var
-                PurchHeader_LT: Record "Purchase Header";
-            begin
-                TestField(Status, Status::Open);
-                if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, "Order No.") then
-                    "Purchaser Code" := PurchHeader_LT."Purchaser Code";
-            end;
         }
         field(3; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             Editable = false;
             TableRelation = Vendor;
-
-            trigger OnValidate()
-            var
-                Vendor_LT: Record Vendor;
-            begin
-                TestField(Status, Status::Open);
-                if Vendor_LT.Get("Vendor No.") then
-                    "Vendor Name" := Vendor_LT.Name;
-            end;
         }
         field(4; "Creation Date"; Date)
         {
@@ -86,18 +56,6 @@ table 5407665 "BET FN Sanction Header"
         {
             Caption = 'Sanct. Template No.';
             TableRelation = "BET FN Sanction Template Hdr";
-
-            // trigger OnValidate()
-            // var
-            //     SanctTemplHeader_LT: Record "BET FN Sanction Template Hdr";
-            // begin
-            //     TestField(Status, Status::Open);
-            //     if "Sanction Template No." <> '' then
-            //         SanctionMgt_GC.GetTemplate("Sanction Template No.", Rec);
-
-            //     if SanctTemplHeader_LT.Get("Sanction Template No.") then
-            //         Description := SanctTemplHeader_LT.Description;
-            // end;
         }
 #pragma warning restore LC0044
         field(9; "Credit Memo created"; Boolean)
@@ -183,42 +141,15 @@ table 5407665 "BET FN Sanction Header"
     }
 
     trigger OnDelete()
-    var
-        SanctionLine_LT: Record "BET FN Sanction Line";
     begin
-        SanctionLine_LT.Reset();
-        SanctionLine_LT.SetRange("Document No.", "No.");
-        SanctionLine_LT.DeleteAll();
     end;
 
     trigger OnInsert()
     begin
-        if "No." = '' then begin
-            FashionSetup_GT.Get();
-            FashionSetup_GT.TestField("Sanction Nos.");
-            if NoSeries.AreRelated(FashionSetup_GT."Sanction Nos.", xRec."No. Series") then
-                "No. Series" := xRec."No. Series"
-            else
-                "No. Series" := FashionSetup_GT."Sanction Nos.";
-            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
-        end;
-
-        "Creation Date" := WorkDate();
     end;
-
-    var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeries: Codeunit "No. Series";
-    // SanctionMgt_GC: Codeunit "BET FN Sanction Mgt";
 
     procedure AssistEdit(): Boolean
     begin
-        FashionSetup_GT.Get();
-        FashionSetup_GT.TestField("Sanction Nos.");
-        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Sanction Nos.", xRec."No. Series", "No. Series") then begin
-            Rec."No." := NoSeries.GetNextNo("No. Series");
-            exit(true);
-        end;
     end;
 }
 

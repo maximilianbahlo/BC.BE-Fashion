@@ -71,8 +71,8 @@ table 5079212 "BET FN Lot Line"
         field(13; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
         }
         field(14; "Vendor Item No. 50"; Code[50])

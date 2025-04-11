@@ -87,8 +87,8 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             Caption = 'Vendor Item No.';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
         }
         field(14; "Vendor Item No. 50"; Code[50])
@@ -764,9 +764,6 @@ table 5079331 "BET FN Sales Line Matrix"
         "Line Type" := MatrixLine_LT."Line Type"::"Qty.";
         "Size Run" := MatrixLineSize_LT."Size Run";
         "Size Line Line No." := MatrixLineSize_LT."Size Line Line No.";
-#pragma warning disable AL0432
-        "Vendor Item No." := MatrixLineSize_LT."Vendor Item No.";
-#pragma warning restore AL0432
         "Vendor Item No. 50" := MatrixLineSize_LT."Vendor Item No. 50";
     end;
 

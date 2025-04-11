@@ -40,31 +40,6 @@ page 5407660 "BET FN Posted Logistic Cors"
                 field("Entry Type"; Rec."Entry Type")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32150 Pending removal - field will be replaced by System field.';
-                    ObsoleteTag = '24.2';
-                }
-                field("Creation Time"; Rec."Creation Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32150 Pending removal - field will be replaced by System field.';
-                    ObsoleteTag = '24.2';
-                }
-                field("Created by User"; Rec."Created by User")
-                {
-                    ToolTip = 'Specifies the creating user.';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32150 Pending removal - field will be replaced by System field.';
-                    ObsoleteTag = '24.2';
-                }
                 field("Created at"; Rec.SystemCreatedAt)
                 {
                     ToolTip = 'Specifies the Creation Date and Time.';

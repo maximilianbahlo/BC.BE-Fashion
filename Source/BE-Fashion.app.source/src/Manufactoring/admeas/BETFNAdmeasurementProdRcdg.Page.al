@@ -64,46 +64,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     {
                         Caption = 'Status';
                     }
-                    field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
-                    {
-                        Caption = 'Last Date/Time Modified';
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Last Modified by User"; Rec."Last Modified by User")
-                    {
-                        Caption = 'Last Modified by User';
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Creation Date/Time"; Rec."Creation Date/Time")
-                    {
-                        Caption = 'Creation Date/Time';
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created by User"; Rec."Created by User")
-                    {
-                        Caption = 'Created by User';
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
                 }
             }
             part(Lines_Ctrl; "BET FN Admeas Prod Rcdg Ln")

@@ -4,10 +4,6 @@
 /// </summary>
 tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
 {
-
-    // Fashion WHS
-    // 
-
     fields
     {
         field(5232650; "BET FN Vendor Item No"; Code[35])
@@ -15,7 +11,7 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             TableRelation = Item."Vendor Item No.";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
             ObsoleteTag = '23.1';
         }

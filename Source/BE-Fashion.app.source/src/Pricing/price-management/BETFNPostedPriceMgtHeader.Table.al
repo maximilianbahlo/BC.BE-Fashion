@@ -79,15 +79,15 @@ table 5079256 "BET FN Posted Price Mgt Header"
         field(15; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
         }
         field(16; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
         }
         field(17; "Default Reduction %"; Decimal)

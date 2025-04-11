@@ -120,19 +120,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             group("BET FN Information")
             {
                 Caption = 'Information';
-                action("BET FN Pu&rchase Order Statistic")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Order Statistic';
-                    ToolTip = 'Purchase Order Statistic';
-                    Ellipsis = true;
-                    Image = Statistics;
-                    RunObject = page "BET FN Purchase Ord Stats Fltr";
-                    RunPageLink = "Buy-from Vendor No. Filter" = field("No.");
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
-                    ObsoleteTag = '23.5';
-                }
                 action("BET FN Purchase Lines Selection")
                 {
                     ApplicationArea = All;
@@ -191,14 +178,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addlast(Category_New)
         {
-#pragma warning disable AL0432
-            actionref("BET FN Pu&rchase Order Statistic_Promoted"; "BET FN Pu&rchase Order Statistic")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
-                ObsoleteTag = '23.5';
-            }
-#pragma warning restore AL0432
             actionref("BET FN Purchase Lines Selection_Promoted"; "BET FN Purchase Lines Selection")
             {
             }

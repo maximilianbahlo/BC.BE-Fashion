@@ -495,9 +495,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
 
             CalcFormula = sum("Warehouse Shipment Line"."Qty. Outstanding" where("Source Type" = const(37),
-                                                                                  "Source Subtype" = const("1"),
-                                                                                  "Source No." = field("Document No."),
-                                                                                  "Source Line No." = field("Line No.")));
+                "Source Subtype" = const("1"),
+                "Source No." = field("Document No."),
+                "Source Line No." = field("Line No.")));
             Caption = 'Outst. Qty. in Warehouse';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -510,9 +510,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
 
             CalcFormula = sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" where("Source Type" = const(37),
-                                                                                         "Source Subtype" = const("1"),
-                                                                                         "Source No." = field("Document No."),
-                                                                                         "Source Line No." = field("Line No.")));
+                "Source Subtype" = const("1"),
+                "Source No." = field("Document No."),
+                "Source Line No." = field("Line No.")));
             Caption = 'Outst. Qty. in Whs. (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;

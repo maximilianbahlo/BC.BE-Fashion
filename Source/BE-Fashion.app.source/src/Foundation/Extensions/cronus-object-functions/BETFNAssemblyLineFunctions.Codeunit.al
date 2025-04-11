@@ -161,9 +161,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
             ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
             ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
-#pragma warning disable AL0432
-            ItemJournalLine_PT."BET FN Vendor Item No" := CopyStr(Item."Vendor Item No.", 1, 35);
-#pragma warning restore AL0432
             ItemJournalLine_PT."BET FN Vendor Item No 50" := Item."Vendor Item No.";
             ItemJournalLine_PT."BET FN Vendor No" := Item."Vendor No.";
         end;
@@ -195,9 +192,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
             ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
             ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
-#pragma warning disable AL0432
-            ItemJournalLine_PT."BET FN Vendor Item No" := CopyStr(Item."Vendor Item No.", 1, 35);
-#pragma warning restore AL0432
             ItemJournalLine_PT."BET FN Vendor Item No 50" := Item."Vendor Item No.";
             ItemJournalLine_PT."BET FN Vendor No" := Item."Vendor No.";
         end;

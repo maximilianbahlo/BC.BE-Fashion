@@ -181,28 +181,44 @@ page 5407685 "BET FN Scan Check Brick"
                         Caption = 'Status';
                         Visible = false;
                         ObsoleteState = Pending;
-                        ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed.';
-                        ObsoleteTag = '23.0';
+                        ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed (29.0).';
+                        ObsoleteTag = '26.0';
                         field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
                         {
                             ToolTip = 'Specifies the value of the Scan Finished field.';
                             Caption = 'Scan Finished';
                             Editable = false;
+
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
+                            ObsoleteTag = '26.0';
                         }
                         field(ApprovalNeeded; ScanCheckHeader_GT."Approval needed")
                         {
                             Caption = 'Approval needed';
                             Editable = false;
+
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
+                            ObsoleteTag = '26.0';
                         }
                         field(DocumentApproved; ScanCheckHeader_GT."Document is approved")
                         {
                             Caption = 'Document is approved';
                             Editable = false;
+
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
+                            ObsoleteTag = '26.0';
                         }
                         field(DocumentPosted; ScanCheckHeader_GT."Document Posted")
                         {
                             Caption = 'Document Posted';
                             Editable = false;
+
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
+                            ObsoleteTag = '26.0';
                         }
                     }
                 }

@@ -2225,12 +2225,6 @@ codeunit 92003 "BET FN Sales Documents"
         PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments", WarehouseShipmentHeader."BET FN Advance Prepayments");
         PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments Frm", WarehouseShipmentHeader."BET FN Advance Prepayments Frm");
         PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments At", WarehouseShipmentHeader."BET FN Advance Prepayments At");
-
-#pragma warning disable AL0432
-        PostedWhseShipmentHeader.TestField("BET FN Last Tracking ID", WarehouseShipmentHeader."BET FN Last Tracking ID");
-#pragma warning restore AL0432
-
-        // PostedWhseShipmentHeader.TestField("Picking Type", WarehouseShipmentHeader."Picking Type");
     end;
 
     [Test]
@@ -2280,9 +2274,6 @@ codeunit 92003 "BET FN Sales Documents"
             WarehouseEntry.TestField("BET FN Colour", PostedWhseShipmentLine."BET FN Colour");
             WarehouseEntry.TestField("BET FN Item Category Code", PostedWhseShipmentLine."BET FN Item Category Code");
             Item.Get(PostedWhseShipmentLine."Item No.");
-#pragma warning disable AL0432
-            WarehouseEntry.TestField("BET FN Vendor Item No", Item."Vendor Item No.");
-#pragma warning restore AL0432
             WarehouseEntry.TestField("BET FN Vendor Item No 50", Item."Vendor Item No.");
             WarehouseEntry.TestField("BET FN Item No 2", Item."No. 2");
         until SalesLine.Next() = 0;

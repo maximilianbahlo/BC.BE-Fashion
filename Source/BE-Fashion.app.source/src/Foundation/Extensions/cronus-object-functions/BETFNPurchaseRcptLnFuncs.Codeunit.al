@@ -7,19 +7,6 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
     Access = Public;
 
     /// <summary>
-    /// SetVendorItemNoToUppercase.
-    /// </summary>
-    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
-    /// <param name="xPurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
-    /// <param name="CurrFieldNo_P">Integer.</param>
-    [Obsolete('#30470', '23.4')]
-    procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
-    begin
-        // Übernommen aus TAB121 "Purch. Rcpt. Line" Vendor Item No. - OnValidate().
-        PurchRcptLine_PT."Vendor Item No." := UpperCase(PurchRcptLine_PT."Vendor Item No.");
-    end;
-
-    /// <summary>
     /// PostedWhseRcptShown_FN.
     /// </summary>
     /// <param name="PostedWhseRcptLine_PT">Record "Posted Whse. Receipt Line".</param>

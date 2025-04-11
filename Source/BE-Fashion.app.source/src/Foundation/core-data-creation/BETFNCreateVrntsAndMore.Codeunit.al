@@ -150,9 +150,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
                         end;
                         EAN2_LT.Season := ItemJournalLine_PT."BET FN Season";
                         EAN2_LT.Description := ItemJournalLine_PT.Description;
-#pragma warning disable AL0432
-                        EAN2_LT."Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No";
-#pragma warning restore AL0432
                         EAN2_LT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
                         EAN2_LT."Vendor No." := ItemJournalLine_PT."Source No.";
                         EAN2_LT."Document No." := ItemJournalLine_PT."Document No.";

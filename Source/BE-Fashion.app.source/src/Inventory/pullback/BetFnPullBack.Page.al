@@ -97,31 +97,6 @@ page 5594100 "BET FN Pull Back"
             }
             group(Information)
             {
-                field(CreatedDate; Rec."Created Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(CreatedTime; Rec."Created Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(CreatedByUser; Rec."Created by user")
-                {
-                    Importance = Promoted;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field(ItemColourFiltertext; Rec."Item Colour Filtertext")
                 {
                     Editable = false;

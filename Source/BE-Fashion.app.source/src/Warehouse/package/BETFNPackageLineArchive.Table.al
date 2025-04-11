@@ -134,22 +134,22 @@ table 5079424 "BET FN Package Line Archive"
         field(1000; "Archived from user"; Code[50])
         {
             Caption = 'Archived from user';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28618 Removed - field will be removed in the future.';
             ObsoleteTag = '23.1';
         }
         field(1001; "Archived at Date"; Date)
         {
             Caption = 'Archived at Date';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28618 Removed - field will be removed in the future.';
             ObsoleteTag = '23.1';
         }
         field(1002; "Archived at Time"; Time)
         {
             Caption = 'Archived at Time';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28618 Removed - field will be removed in the future.';
             ObsoleteTag = '23.1';
         }
         field(5407507; "Colour Description"; Text[50])

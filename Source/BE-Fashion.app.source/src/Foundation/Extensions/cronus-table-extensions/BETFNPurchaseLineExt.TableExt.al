@@ -304,11 +304,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         field(5079227; "BET FN Advertised Quantity"; Decimal)
         {
-
             CalcFormula = sum("Warehouse Receipt Line"."Qty. to Receive" where("Source Type" = const(39),
                 "Source Subtype" = const("1"),
                 "Source No." = field("Document No."),
                 "Source Line No." = field("Line No.")));
+
             Caption = 'Advertised Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -321,23 +321,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Qty. to overship';
             DecimalPlaces = 0 : 3;
             ObsoleteState = Pending;
-            ObsoleteReason = '#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.';
+            ObsoleteReason = '#30848 Pending - field will be replaced wih field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
             ToolTip = 'Specifies the Qty. to overship.';
-            trigger OnValidate()
-            var
-                DifferenceQuantity: Decimal;
-            begin
-                if CurrFieldNo = FieldNo("BET FN Quantity To Overship") then begin
-                    DifferenceQuantity := "BET FN Quantity To Overship" - xRec."BET FN Quantity To Overship";
-                    if DifferenceQuantity <> 0 then
-                        if (Quantity + DifferenceQuantity) < "Quantity Received" then begin
-                            "BET FN Quantity To Overship" := 0;
-                            Validate(Quantity, "Outstanding Quantity" + "Quantity Received");
-                        end else
-                            Validate(Quantity, Quantity + DifferenceQuantity);
-                end;
-            end;
         }
         field(5079229; "BET FN Quantity Overshipped"; Decimal)
         {
@@ -346,7 +332,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DecimalPlaces = 0 : 3;
             Editable = false;
             ObsoleteState = Pending;
-            ObsoleteReason = '#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.';
+            ObsoleteReason = '#30848 Pending - field will be replaced wih field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
             ToolTip = 'Specifies the overshipped quantity.';
         }

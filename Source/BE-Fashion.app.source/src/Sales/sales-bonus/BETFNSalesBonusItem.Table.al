@@ -145,18 +145,6 @@ table 5079348 "BET FN Sales Bonus Item"
             Caption = 'End Date';
             ToolTip = 'Specifies the End Date.';
         }
-        field(16; "Bonus Type"; Option)
-        {
-            // CalcFormula = Lookup("BET FN Sales Bonus".Type WHERE(Code = FIELD("Bonus Code")));
-            Caption = 'Bonus Type';
-            Editable = false;
-            FieldClass = FlowField;
-            OptionCaption = 'Amount,Percent';
-            OptionMembers = Amount,Percent;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Removed';
-            ObsoleteTag = '23.0';
-        }
         field(17; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {
             CalcFormula = lookup("BET FN Sales Bonus"."Sales Bonus Type" where(Code = field("Bonus Code")));

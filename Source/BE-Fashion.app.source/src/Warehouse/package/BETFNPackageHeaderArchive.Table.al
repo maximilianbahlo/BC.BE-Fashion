@@ -23,8 +23,8 @@ table 5079423 "BET FN Package Header Archive"
         {
             Caption = 'Created Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creation date.';
         }
@@ -32,8 +32,8 @@ table 5079423 "BET FN Package Header Archive"
         {
             Caption = 'Created Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Time.';
         }
@@ -41,8 +41,8 @@ table 5079423 "BET FN Package Header Archive"
         {
             Caption = 'Created by user';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating user.';
         }
@@ -72,8 +72,8 @@ table 5079423 "BET FN Package Header Archive"
         field(30; "Tracking ID"; Code[20])
         {
             ObsoleteTag = '23.3';
-            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-            ObsoleteState = Pending;
+            ObsoleteReason = '#32217 Removed - field too short for most tracking numbers';
+            ObsoleteState = Removed;
             Caption = 'Tracking ID';
             ToolTip = 'Specifies the Tracking ID No.';
         }
@@ -130,24 +130,24 @@ table 5079423 "BET FN Package Header Archive"
         field(1000; "Archived from user"; Code[50])
         {
             Caption = 'Archived from user';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28618 Removed - field will be removed in the future.';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the archiving user.';
         }
         field(1001; "Archived at Date"; Date)
         {
             Caption = 'Archived at Date';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28618 Removed - field will be removed in the future.';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Archive Date.';
         }
         field(1002; "Archived at Time"; Time)
         {
             Caption = 'Archived at Time';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28618 Removed - field will be removed in the future.';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Archive Time.';
         }

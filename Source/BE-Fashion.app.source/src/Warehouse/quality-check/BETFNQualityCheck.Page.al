@@ -61,36 +61,6 @@ page 5232671 "BET FN Quality Check"
                 group(Control5079243)
                 {
                     ShowCaption = false;
-                    field("Creation Date"; Rec."Creation Date")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Importance = Additional;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Creation Time"; Rec."Creation Time")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Importance = Additional;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created By User"; Rec."Created By User")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Importance = Additional;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
                     field("QM Released (Yes/No)2"; Rec."QM Released (Yes/No)")
                     {
                         Editable = false;

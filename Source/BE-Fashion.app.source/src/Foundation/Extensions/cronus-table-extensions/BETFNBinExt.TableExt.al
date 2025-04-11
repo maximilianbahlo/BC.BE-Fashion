@@ -87,17 +87,5 @@ tableextension 5407844 "BET FN Bin Ext" extends Bin
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Bin Contents.';
         }
-        field(5232674; "BET FN No Of Whse Shpt Doc"; Integer)
-        {
-            BlankZero = true;
-            CalcFormula = count("Warehouse Shipment Header" where("Location Code" = field("Location Code"),
-                                                                   "BET FN 2MP Pick From Bin" = field(Code)));
-            Caption = 'No. of Whse. Shpt. Doc. ass.';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'field BET FN 2MP Pick From Bin removed';
-            ObsoleteTag = '23.0';
-        }
     }
 }

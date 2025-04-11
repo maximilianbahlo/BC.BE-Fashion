@@ -15,27 +15,6 @@ codeunit 5407847 "BET FN T121PurchRcptLineEH"
         ProductionMgt_LC.UpdatePurchLineComponentCost(PurchLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnBeforeValidateEvent, "Vendor Item No.", false, false)]
-    local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Purch. Rcpt. Line"; var xRec: Record "Purch. Rcpt. Line"; CurrFieldNo: Integer)
-    var
-        PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";
-    begin
-        // [cronus-object-functions]
-#pragma warning disable AL0432
-        PurchRcptLineFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
-#pragma warning restore AL0432
-    end;
-
-    [Obsolete('#230016 Pending removal - procedure will be replaced by new procedure OnInsertInvLineFromRcptLineOnBeforeCheckPurchLineReceiptNo_FN.')]
-    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine, '', false, false)]
-    local procedure OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var NextLineNo: Integer; var Handled: Boolean)
-    var
-        PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";
-    begin
-        // [cronus-object-functions] Insert description line with order no. and warehouse receipt no.
-        // PurchRcptLineFunctions_LC.InsertDescLineForSourceDocs(PurchRcptLine, PurchLine, NextLineNo, Handled)
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnInsertInvLineFromRcptLineOnBeforeCheckPurchLineReceiptNo, '', false, false)]
     local procedure OnInsertInvLineFromRcptLineOnBeforeCheckPurchLineReceiptNo_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var TempPurchLine: Record "Purchase Line"; var NextLineNo: Integer; var IsHandled: Boolean)
     var

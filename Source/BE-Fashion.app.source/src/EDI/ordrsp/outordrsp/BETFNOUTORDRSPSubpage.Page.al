@@ -96,24 +96,8 @@ page 5079487 "BET FN OUT ORDRSP Subpage"
                 field(Colour; Rec.Colour)
                 {
                 }
-                field("Colour Description"; Rec."Colour Description")
-                {
-                    ObsoleteReason = '#29640 Deprecated because of field lenght';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '23.3';
-                    Visible = false;
-                    Enabled = false;
-                }
                 field("Colour Descr."; Rec."Colour Descr.")
                 {
-                }
-                field("Item Description"; Rec."Item Description")
-                {
-                    ObsoleteReason = '#29640 Deprecated because of field lenght';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '23.3';
-                    Visible = false;
-                    Enabled = false;
                 }
                 field("Item Descr."; Rec."Item Descr.")
                 {

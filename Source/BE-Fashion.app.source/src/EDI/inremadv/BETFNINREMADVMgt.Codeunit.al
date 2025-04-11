@@ -9,12 +9,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
     ObsoleteReason = '#37394 Pending - IN REMADV message will be ommited from the system';
     ObsoleteTag = '25.5';
 
-    [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
-    procedure ImportFromFile(FileName_P: Text[250])
-    begin
-        ImportFromFile2(FileName_P);
-    end;
-
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";

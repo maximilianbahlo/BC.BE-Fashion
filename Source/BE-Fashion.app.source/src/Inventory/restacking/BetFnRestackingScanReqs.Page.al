@@ -33,32 +33,8 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 field(ToLocationCode; Rec."To Location Code")
                 {
                 }
-                field(RequestCreatedUser; Rec."Request Created User")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field("Shipped Quantity"; Rec."Shipped Quantity")
                 {
-                }
-                field(RequestCreatedDate; Rec."Request Created Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(RequestCreatedTime; Rec."Request Created Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
                 }
                 field(RequestlistPrinted; Rec."Requestlist Printed")
                 {

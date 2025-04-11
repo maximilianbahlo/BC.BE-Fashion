@@ -35,8 +35,8 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Created Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creation date.';
         }
@@ -44,8 +44,8 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Created Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Time.';
         }
@@ -53,8 +53,8 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Created by user';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating user.';
         }
@@ -101,8 +101,8 @@ table 5079415 "BET FN Package Header"
         field(30; "Tracking ID"; Code[20])
         {
             ObsoleteTag = '23.3';
-            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-            ObsoleteState = Pending;
+            ObsoleteReason = '#32217 Removed - field too short for most tracking numbers';
+            ObsoleteState = Removed;
             Caption = 'Tracking ID';
             ToolTip = 'Specifies the Tracking ID number.';
         }
@@ -426,7 +426,7 @@ table 5079415 "BET FN Package Header"
             Caption = '1 Step Multip. Colour assigned';
             TableRelation = "BET FN Multipicking Colour".Code;
             ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
         field(5407567; "1 Step Multip. Colour Picture"; Blob)
@@ -434,7 +434,7 @@ table 5079415 "BET FN Package Header"
             Caption = '1 Step Multip. Colour Picture';
             Subtype = Bitmap;
             ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
         #region [pmde]

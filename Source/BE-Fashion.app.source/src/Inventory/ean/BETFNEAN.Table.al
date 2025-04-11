@@ -54,9 +54,6 @@ table 5079220 "BET FN EAN"
                 this.GetItem();
                 "Item Category Code" := this.Item."Item Category Code";
                 "Vendor No." := this.Item."Vendor No.";
-#pragma warning disable AL0432
-                "Vendor Item No." := CopyStr(this.Item."Vendor Item No.", 1, MaxStrLen("Vendor Item No."));
-#pragma warning restore AL0432
                 "Vendor Item No. 50" := this.Item."Vendor Item No.";
                 Description := this.Item.Description;
                 Season := this.Item."BET FN Season";
@@ -177,8 +174,8 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Vendor Item No.';
             ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
-            ObsoleteTag = '23.1';
+            ObsoleteReason = '#29271 Pending - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '26.0';
             ToolTip = 'Specifies the Vendor Item No.';
         }
         field(21; "Vendor No."; Code[20])
@@ -479,6 +476,9 @@ table 5079220 "BET FN EAN"
 #pragma warning disable AL0432
         key(Key4; "Vendor No.", "Vendor Item No.")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35577 Pending - not needed anymore, replaced by Vendor No 50  (29.0)';
+            ObsoleteTag = '26.0';
         }
 #pragma warning restore AL0432
         key(Key5; "Vendor No.", "Vendor Item No. 50")

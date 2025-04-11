@@ -79,42 +79,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     {
                         Editable = false;
                     }
-                    field("Creation Date/Time"; Rec."Creation Date/Time")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created by User"; Rec."Created by User")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Last Modified by User"; Rec."Last Modified by User")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
                 }
             }
             part(SubForm; "BET FN Admeasurement Scale Ln")

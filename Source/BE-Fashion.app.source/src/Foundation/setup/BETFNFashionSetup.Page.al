@@ -682,15 +682,6 @@ page 5079200 "BET FN Fashion Setup"
                     {
                     }
                 }
-                group(Migration)
-                {
-                    Caption = 'Migration';
-                    Visible = false;
-                    Editable = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal - group unused';
-                    ObsoleteTag = '23.0';
-                }
                 group("BE-Code")
                 {
                     Caption = 'BE-Code';

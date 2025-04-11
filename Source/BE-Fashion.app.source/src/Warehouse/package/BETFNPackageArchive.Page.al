@@ -43,15 +43,6 @@ page 5232567 "BET FN Package Archive"
                     {
                         Editable = false;
                     }
-                    field("Tracking ID"; Rec."Tracking ID")
-                    {
-                        ObsoleteTag = '23.3';
-                        ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-                        ObsoleteState = Pending;
-                        Editable = false;
-                        Visible = false;
-                        Importance = Promoted;
-                    }
                     field("Tracking ID No."; Rec."Tracking ID No.")
                     {
                         Editable = false;
@@ -102,52 +93,9 @@ page 5232567 "BET FN Package Archive"
                 group(Control5079231)
                 {
                     ShowCaption = false;
-                    field("Created Date"; Rec."Created Date")
-                    {
-                        Editable = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created Time"; Rec."Created Time")
-                    {
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created by user"; Rec."Created by user")
-                    {
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Archived from user"; Rec."Archived from user")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
-                        ObsoleteTag = '23.1';
-                        Enabled = false;
-                        Visible = false;
-                    }
-                    field("Archived at Date"; Rec."Archived at Date")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
-                        ObsoleteTag = '23.1';
-                        Enabled = false;
-                        Visible = false;
-                    }
-                    field("Archived at Time"; Rec."Archived at Time")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
-                        ObsoleteTag = '23.1';
-                        Enabled = false;
-                        Visible = false;
-                    }
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                    ObsoleteTag = '26.0';
                 }
             }
             group("1 Step Multipicking")

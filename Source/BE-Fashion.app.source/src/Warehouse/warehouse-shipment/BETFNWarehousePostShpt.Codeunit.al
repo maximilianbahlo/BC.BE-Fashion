@@ -1646,8 +1646,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader_P);
     end;
 
-
-    // [Obsolete('replaced by cronus whse ship post codeunit 5760', '23.1.')]
     local procedure BETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader_P: Record "Warehouse Shipment Header")
     var
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";

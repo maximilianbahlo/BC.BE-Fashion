@@ -78,21 +78,6 @@ page 5079321 "BET FN Label Print Job"
                 {
                     Importance = Additional;
                 }
-                field(ScanField_G; ScanField_G)
-                {
-                    Caption = 'Scan Field';
-                    ToolTip = 'Specifies the ability of a quick insert of an item, e. g. by scanning an EAN barcode.';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
-                    ObsoleteTag = '23.5';
-
-                    trigger OnValidate()
-                    begin
-                        ScanBarcode(Rec, ScanField_G);
-                    end;
-                }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     trigger OnReady()
@@ -219,9 +204,6 @@ page 5079321 "BET FN Label Print Job"
             }
         }
     }
-
-    var
-        ScanField_G: Text;
 
     local procedure ReleaseDoc(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header")
     var

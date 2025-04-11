@@ -137,9 +137,6 @@ codeunit 92030 "BET FN Item Journal Line"
         Assert.AreEqual(ItemJournalLine."BET FN Real Gs Sales Pr LCY", PriceListLine."Unit Price", 'sales price differs');
 
         //#29271
-#pragma warning disable AL0432
-        ItemJournalLine.TestField("BET FN Vendor Item No", Item."Vendor Item No.");
-#pragma warning restore AL0432
         ItemJournalLine.TestField("BET FN Vendor Item No 50", Item."Vendor Item No.");
 
         // teardown

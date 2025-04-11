@@ -56,30 +56,6 @@ page 5594112 "BET FN Restacking List"
                     ExtendedDatatype = Ratio;
                     ToolTip = 'Specifies the No. of Loc. Scan finished.';
                 }
-                field(CreatedDate; Rec."Created Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(CreatedTime; Rec."Created Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field(CreatedByUser; Rec."Created by user")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field("No Item and Quantity Check"; Rec."No Item and Quantity Check")
                 {
                 }

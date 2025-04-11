@@ -4,12 +4,10 @@
 /// </summary>
 table 5407723 "BET FN IN ORDERS Line Archive"
 {
-    //                         OnDelete
-
     Caption = 'IN ORDERS Line Archive';
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = '#30818 Pending removal - change in primary key.';
+    ObsoleteState = Removed;
+    ObsoleteReason = '#30818 Removed - change in primary key.';
     ObsoleteTag = '23.5';
 
     fields

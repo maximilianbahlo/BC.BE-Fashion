@@ -245,9 +245,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         FashionItem_LT.Get(TransLine3."No.");
         ItemJnlLine_LT."BET FN Label Type" := FashionItem_LT."BET FN Label Type";
         ItemJnlLine_LT."BET FN Vendor No" := FashionItem_LT."Vendor No.";
-#pragma warning disable AL0432
-        ItemJnlLine_LT."BET FN Vendor Item No" := CopyStr(FashionItem_LT."Vendor Item No.", 1, MaxStrLen(ItemJnlLine_LT."BET FN Vendor Item No"));
-#pragma warning restore AL0432
         ItemJnlLine_LT."BET FN Vendor Item No 50" := FashionItem_LT."Vendor Item No.";
         ItemJnlLine_LT."Item Category Code" := TransLine3."Item Category Code";
         ItemJnlLine_LT."BET FN Season" := FashionItem_LT."BET FN Season";

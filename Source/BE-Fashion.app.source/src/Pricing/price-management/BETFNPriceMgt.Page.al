@@ -45,22 +45,6 @@ page 5079252 "BET FN Price Mgt"
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
                 }
-                field("Created by User"; Rec."Created by User")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field(Barcode; Barcode_G)
                 {
                     ToolTip = 'Specifies the Scanfield.';

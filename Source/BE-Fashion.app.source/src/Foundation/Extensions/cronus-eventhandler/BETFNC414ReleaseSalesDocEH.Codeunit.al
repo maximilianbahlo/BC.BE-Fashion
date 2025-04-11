@@ -169,12 +169,6 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         BETFNICDSSalesMgt.CheckAllowRelease(SalesLine, SalesHeader, IsHandled);
     end;
 
-    [Obsolete('#30338 use OnBeforeOnBeforeReleaseSalesDoc2 instead, procedure will be removed in future updates', '23.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnAfterReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
     begin

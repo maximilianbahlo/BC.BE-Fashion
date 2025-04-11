@@ -117,36 +117,6 @@ table 5232651 "BET FN BE Warehouse Cue"
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Whse. Activities field.';
         }
-#pragma warning disable AL0432
-        field(123; "No. of Open Stacking Whs. Mov."; Integer)
-        {
-
-            BlankZero = true;
-            CalcFormula = count("Warehouse Activity Header" where(Type = const(Movement),
-                                                                   "BET FN Process Type" = const(Stacking),
-                                                                   "BET FN Warehouse Status" = const(Open)));
-            Caption = 'No. of Open Stacking Whs. Movements';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'field BET FN Warehouse Status removed.';
-            ObsoleteTag = '23.0';
-        }
-        field(124; "No. of Rel. Stacking Whs. Mov."; Integer)
-        {
-
-            BlankZero = true;
-            CalcFormula = count("Warehouse Activity Header" where(Type = const(Movement),
-                                                                   "BET FN Process Type" = const(Stacking),
-                                                                   "BET FN Warehouse Status" = const("Released for Stacking")));
-            Caption = 'No. of Released Stacking Whs. Movements';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'field BET FN Warehouse Status removed.';
-            ObsoleteTag = '23.0';
-        }
-#pragma warning restore AL0432
     }
 
     keys
@@ -156,26 +126,5 @@ table 5232651 "BET FN BE Warehouse Cue"
             Clustered = true;
         }
     }
-
-    fieldgroups
-    {
-    }
-
-    // procedure SetRespCenterFilter()
-    // var
-    //     UserSetupMgt: Codeunit "User Setup Management";
-    //     RespCenterCode: Code[10];
-    // begin
-    //aktuell nicht verwendet
-    /*
-    RespCenterCode := UserSetupMgt.GetPurchasesFilter;
-    if RespCenterCode <> '' then begin
-      FilterGroup(2);
-      SetRange("Responsibility Center Filter",RespCenterCode);
-      FilterGroup(0);
-    end;
-    */
-
-    // end;
 }
 

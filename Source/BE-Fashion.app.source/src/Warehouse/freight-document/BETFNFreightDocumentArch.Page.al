@@ -123,24 +123,6 @@ page 5407856 "BET FN Freight Document Arch"
                     {
                         ApplicationArea = All;
                     }
-                    field("Created Time"; Rec."Created Time")
-                    {
-                        ApplicationArea = All;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created by user"; Rec."Created by user")
-                    {
-                        ApplicationArea = All;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
                 }
                 group(Control5079223)
                 {

@@ -30,8 +30,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
         {
             Caption = 'Creation Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Date.';
         }
@@ -39,8 +39,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
         {
             Caption = 'Created by User';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating user.';
         }

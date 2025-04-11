@@ -191,41 +191,6 @@ page 5407658 "BET FN Logistic Correction"
                         Importance = Promoted;
                     }
                 }
-                group(Created)
-                {
-                    Caption = 'Created';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - group will be removed in the future';
-                    ObsoleteTag = '23.1';
-                    field("Created by User"; Rec."Created by User")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Creation Date"; Rec."Creation Date")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Creation Time"; Rec."Creation Time")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                }
             }
         }
         area(FactBoxes)

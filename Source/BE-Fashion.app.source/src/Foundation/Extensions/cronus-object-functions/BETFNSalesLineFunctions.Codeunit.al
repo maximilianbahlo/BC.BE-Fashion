@@ -878,19 +878,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
     end;
 
     /// <summary>
-    /// SetBlockOrderQuantity.
-    /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
-    [Obsolete('replaced by BETFNBlockOrderMgt.SetBlockOrderQuantity()', '23.1')]
-    procedure SetBlockOrderQuantity(var SalesLine_PT: Record "Sales Line")
-    var
-        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
-    begin
-        BETFNBlockOrderMgt.SetBlockOrderQuantity(SalesLine_PT);
-
-    end;
-
-    /// <summary>
     /// VerifyFashionAttributes_FN.
     /// </summary>
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>

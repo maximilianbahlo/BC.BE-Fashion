@@ -93,14 +93,6 @@ page 5079330 "BET FN Purchase Line Matrix"
                     {
                         Visible = ItemNoVisible_G;
                     }
-                    field("Vendor Item No."; Rec."Vendor Item No.")
-                    {
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
-                        ObsoleteTag = '23.1';
-                    }
                     field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                     {
                         Visible = VendorItemNoVisible_G;

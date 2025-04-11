@@ -38,24 +38,24 @@ table 5594115 "BET FN Restacking Scan Request"
         {
             Caption = 'Request Created User';
             TableRelation = User;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28857 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Request Created User.';
         }
         field(7; "Request Created Date"; Date)
         {
             Caption = 'Request Created Date';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28857 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Request Created Date.';
         }
         field(8; "Request Created Time"; Time)
         {
             Caption = 'Request Created Time';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#28857 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Request Created Time.';
         }

@@ -38,13 +38,6 @@ page 5232569 "BET FN Package Archive List"
                 field(Weight; Rec.Weight)
                 {
                 }
-                field("Tracking ID"; Rec."Tracking ID")
-                {
-                    ObsoleteTag = '23.3';
-                    ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-                    ObsoleteState = Pending;
-                    Visible = false;
-                }
                 field("Tracking ID No."; Rec."Tracking ID No.")
                 {
                 }

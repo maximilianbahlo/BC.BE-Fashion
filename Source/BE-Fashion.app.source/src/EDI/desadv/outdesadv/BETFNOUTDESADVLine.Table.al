@@ -129,8 +129,8 @@ table 5079486 "BET FN OUT DESADV Line"
         field(1017; "Colour Description"; Text[35])
         {
             Caption = 'Colour Description';
-            ObsoleteReason = '#29572 Deprecated because of field lenght';
-            ObsoleteState = Pending;
+            ObsoleteReason = '#29572 Removed - Deprecated because of field lenght';
+            ObsoleteState = Removed;
             ObsoleteTag = '23.3';
             ToolTip = 'Specifies the Colour Description.';
         }

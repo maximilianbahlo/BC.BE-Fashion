@@ -65,30 +65,6 @@ page 5232575 "BET FN Package Scan"
                 {
                     Editable = false;
                 }
-                field("Created Date"; Rec."Created Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created Time"; Rec."Created Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created by user"; Rec."Created by user")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
             }
         }
     }

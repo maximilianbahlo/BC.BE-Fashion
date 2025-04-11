@@ -111,10 +111,8 @@ table 5079253 "BET FN Price Mgt Detail Line"
         field(26; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
-            //ValidateTableRelation = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Vendor Item No.';
         }

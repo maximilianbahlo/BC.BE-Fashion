@@ -28,24 +28,24 @@ table 5079299 "BET FN Package Scan Line"
         {
             Caption = 'Created Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
         }
         field(5; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
         }
         field(6; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
         }
         field(10; "Shipment No."; Code[20])
@@ -69,8 +69,8 @@ table 5079299 "BET FN Package Scan Line"
         field(13; "Tracking ID"; Code[20])
         {
             ObsoleteTag = '23.3';
-            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-            ObsoleteState = Pending;
+            ObsoleteReason = '#32217 Removed - field too short for most tracking numbers';
+            ObsoleteState = Removed;
             Caption = 'Tracking ID';
             ToolTip = 'Specifies the Tracking ID No.';
         }

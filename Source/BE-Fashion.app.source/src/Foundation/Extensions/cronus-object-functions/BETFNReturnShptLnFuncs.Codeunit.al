@@ -7,19 +7,6 @@ codeunit 5232588 "BET FN Return Shpt Ln Funcs"
     Access = Public;
 
     /// <summary>
-    /// SetVendorItemNoToUppercase.
-    /// </summary>
-    /// <param name="ReturnShipmentLine_PT">VAR Record "Return Shipment Line".</param>
-    /// <param name="xReturnShipmentLine_PT">VAR Record "Return Shipment Line".</param>
-    /// <param name="CurrFieldNo_P">Integer.</param>
-    [Obsolete('#30470', '23.4')]
-    procedure SetVendorItemNoToUppercase(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
-    begin
-        // Übernommen aus TAB6651 "Return Shipment Line" Vendor Item No. - OnValidate().
-        ReturnShipmentLine_PT."Vendor Item No." := UpperCase(ReturnShipmentLine_PT."Vendor Item No.");
-    end;
-
-    /// <summary>
     /// FillFNFieldsFromReturnShipmentLine.
     /// </summary>
     /// <param name="ReturnShipmentLine_PT">VAR Record "Return Shipment Line".</param>

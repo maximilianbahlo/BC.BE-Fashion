@@ -24,18 +24,5 @@ codeunit 5138689 "BET FN Purchase Cr Memo Funcs"
         GetPurchReturnShipments_LP.Editable(true);
         GetPurchReturnShipments_LP.Run();
     end;
-
-    /// <summary>
-    /// SetVendorItemNoToUppercase.
-    /// </summary>
-    /// <param name="PurchCrMemoLine_PT">VAR Record "Purch. Cr. Memo Line".</param>
-    /// <param name="xPurchCrMemoLine_PT">VAR Record "Purch. Cr. Memo Line".</param>
-    /// <param name="CurrFieldNo_P">Integer.</param>
-    [Obsolete('#30470', '23.4')]
-    procedure SetVendorItemNoToUppercase(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; var xPurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; CurrFieldNo_P: Integer)
-    begin
-        // Übernommen aus TAB125
-        PurchCrMemoLine_PT."Vendor Item No." := UpperCase(PurchCrMemoLine_PT."Vendor Item No.");
-    end;
 }
 

@@ -30,22 +30,6 @@ page 5232562 "BET FN Posted Advice List"
                 field("Vendor Shipment No."; Rec."Vendor Shipment No.")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created by User"; Rec."Created by User")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
                 }

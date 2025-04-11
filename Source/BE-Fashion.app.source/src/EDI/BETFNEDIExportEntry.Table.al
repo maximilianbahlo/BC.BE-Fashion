@@ -114,11 +114,9 @@ table 5407709 "BET FN EDI Export Entry"
         {
             Caption = 'Vendor Item No.';
             TableRelation = Item;
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Vendor Item No.';
         }
@@ -324,8 +322,8 @@ table 5407709 "BET FN EDI Export Entry"
         key(Key4; "Vendor No.", "Location Code", "Posting Date", Brand)
         {
             MaintainSiftIndex = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#27691 Pending removal - will be removed in future updates';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#27691 Removed - will be removed in future updates';
             ObsoleteTag = '23.0';
         }
         key(Key5; "Source No.", "Source Line No.", "Source Type")

@@ -138,36 +138,9 @@ page 5079332 "BET FN Freight Document"
                 group(Control5079227)
                 {
                     ShowCaption = false;
-                    field("Created Date"; Rec."Created Date")
-                    {
-                        ApplicationArea = All;
-                        QuickEntry = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created Time"; Rec."Created Time")
-                    {
-                        ApplicationArea = All;
-                        QuickEntry = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
-                    field("Created by user"; Rec."Created by user")
-                    {
-                        ApplicationArea = All;
-                        QuickEntry = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                        ObsoleteTag = '23.1';
-                    }
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
+                    ObsoleteTag = '26.0';
                 }
                 group(Control5079223)
                 {

@@ -714,19 +714,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     /// <summary>
-    /// SetBlockOrderFromCustomer.
-    /// </summary>
-    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
-    /// <param name="Customer_PT">Record Customer.</param>
-    [Obsolete('replaced by BETFNBlockOrderMgt.SetBlockOrderFromCustomer()', '23.1')]
-    procedure SetBlockOrderFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
-    var
-        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
-    begin
-        BETFNBlockOrderMgt.SetBlockOrderFromCustomer(SalesHeader_PT, Customer_PT);
-    end;
-
-    /// <summary>
     /// SetShipToCountryRegionCodeFromCustomer.
     /// </summary>
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
@@ -803,19 +790,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // Set "Supplier Condition"
         if Customer_PT."BET FN Def Condition" <> '' then
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", Customer_PT."BET FN Def Condition");
-    end;
-
-    /// <summary>
-    /// SetDefShipToAddrFromCustomer.
-    /// </summary>
-    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
-    /// <param name="Customer_PT">Record Customer.</param>
-    [Obsolete('replaced by Standard', '23.5')]
-    procedure SetDefShipToAddrFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
-    begin
-        // Set "Def. Ship-To-Address"
-        if Customer_PT."BET FN Def Ship To Address" <> '' then
-            SalesHeader_PT.Validate(SalesHeader_PT."Ship-to Code", Customer_PT."BET FN Def Ship To Address");
     end;
 
     /// <summary>

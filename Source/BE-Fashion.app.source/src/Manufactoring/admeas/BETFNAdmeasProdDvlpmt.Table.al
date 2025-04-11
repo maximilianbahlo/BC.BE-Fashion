@@ -147,32 +147,32 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(13; "Last Date/Time Modified"; DateTime)
         {
             Caption = 'Last Date/Time Modified';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the timestamp of the last modification.';
         }
         field(14; "Last Modified by User"; Code[50])
         {
             Caption = 'Last Modified by User';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the modifying user.';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
             Caption = 'Creation Date/Time';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creation date and the creation time.';
         }
         field(16; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating user.';
         }

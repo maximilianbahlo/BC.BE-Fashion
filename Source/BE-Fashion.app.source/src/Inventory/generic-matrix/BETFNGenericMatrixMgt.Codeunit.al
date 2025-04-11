@@ -379,29 +379,6 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         exit(hasInventory);
     end;
 
-    /// <summary>
-    /// GetInventory.
-    /// </summary>
-    /// <param name="ItemVariant">Record "Item Variant".</param>
-    /// <param name="TempBETFNGenericMatrixCopy">Record "BET FN Generic Matrix".</param>
-    /// <returns>Return variable Quantity of type Decimal.</returns>
-    [Obsolete('#29392 replaced by GetInventory with ChangeCompany()', '23.1')]
-    procedure GetInventory(ItemVariant: Record "Item Variant"; TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix") Quantity: Decimal
-    var
-        ItemLedgerEntry: Record "Item Ledger Entry";
-    begin
-        ItemLedgerEntry.Reset();
-        ItemLedgerEntry.SetCurrentKey("Item No.", "Variant Code");
-        ItemLedgerEntry.SetRange("Item No.", TempBETFNGenericMatrixCopy."Item No.");
-        ItemLedgerEntry.SetRange("Variant Code", ItemVariant.Code);
-        ItemLedgerEntry.SetRange("Location Code", TempBETFNGenericMatrixCopy."Location Code");
-
-        if not ItemLedgerEntry.IsEmpty then begin
-            ItemLedgerEntry.CalcSums(Quantity);
-            Quantity := ItemLedgerEntry.Quantity;
-        end;
-    end;
-
     local procedure GetInventory(ItemVariantCode: Code[10]; TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix"; CompanyName: Text[30]) Quantity: Decimal
     var
         BETFNReplenishmentMgt: Codeunit "BET FN Replenishment Mgt";

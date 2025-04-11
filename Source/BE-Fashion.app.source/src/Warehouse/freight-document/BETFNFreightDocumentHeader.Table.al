@@ -233,8 +233,8 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Created Date';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creation date.';
         }
@@ -243,8 +243,8 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Created Time';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Time.';
         }
@@ -253,20 +253,10 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Created by user';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating user.';
-            trigger OnValidate()
-            begin
-                if "Created by user" <> '' then begin
-                    "Created Date" := WorkDate();
-                    "Created Time" := Time();
-                end else begin
-                    "Created Date" := 0D;
-                    "Created Time" := 0T;
-                end;
-            end;
         }
         field(600; "Printed Date"; Date)
         {

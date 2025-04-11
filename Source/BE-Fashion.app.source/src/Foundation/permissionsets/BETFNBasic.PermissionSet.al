@@ -159,9 +159,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN IN ORDERS Header" = RIMD,
                 tabledata "BET FN IN ORDERS Header Arch" = RIMD,
                 tabledata "BET FN IN Orders Line" = RIMD,
-#pragma warning disable AL0432
-                tabledata "BET FN IN ORDERS Line Archive" = RIMD,
-#pragma warning restore AL0432
                 tabledata "BET FN IN ORDERS Line Archive2" = RIMD,
                 tabledata "BET FN OUT ORDERS Header" = RIMD,
                 tabledata "BET FN OUT ORDERS Line" = RIMD,
@@ -433,9 +430,6 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Purchase Order Split Ln" = RIMD,
                 tabledata "BET FN Purchase Order Spt Ent" = RIMD,
                 tabledata "BET FN Purchase Order Spt Hdr" = RIMD,
-#pragma warning disable AL0432                
-                tabledata "BET FN Purchase Order Stats" = RIMD,
-#pragma warning restore AL0432                
                 tabledata "BET FN Quality Check Cmt Ln" = RIMD,
                 tabledata "BET FN Quality Check Criteria" = RIMD,
                 tabledata "BET FN Quality Check Header" = RIMD,

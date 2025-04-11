@@ -37,16 +37,6 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             {
                 ApplicationArea = All;
             }
-            field("BET FN Vendor Item No"; Rec."BET FN Vendor Item No")
-            {
-                ApplicationArea = All;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
-                ObsoleteTag = '23.1';
-
-            }
             field("BET FN Vendor Item No 50"; Rec."BET FN Vendor Item No 50")
             {
                 ApplicationArea = All;

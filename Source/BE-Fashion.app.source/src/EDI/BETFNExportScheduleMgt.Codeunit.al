@@ -147,9 +147,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT."Posting Date" := EDIExportEntry_LT."Posting Date";
             EDIExportLine_LT."Item No." := EDIExportEntry_LT."Item No.";
             EDIExportLine_LT."Variant Code" := EDIExportEntry_LT."Variant Code";
-#pragma warning disable AL0432
-            EDIExportLine_LT."Vendor Item No." := EDIExportEntry_LT."Vendor Item No.";
-#pragma warning restore AL0432
             EDIExportLine_LT."Vendor Item No. 50" := EDIExportEntry_LT."Vendor Item No. 50";
             EDIExportLine_LT."Size Run" := EDIExportEntry_LT."Size Run";
             EDIExportLine_LT.Size := EDIExportEntry_LT.Size;
@@ -366,16 +363,12 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT."Posting Date" := EDIExportEntry_LT."Posting Date";
             EDIExportLine_LT."Item No." := EDIExportEntry_LT."Item No.";
             EDIExportLine_LT."Variant Code" := EDIExportEntry_LT."Variant Code";
-#pragma warning disable AL0432
-            EDIExportLine_LT."Vendor Item No." := EDIExportEntry_LT."Vendor Item No.";
-#pragma warning restore AL0432
             EDIExportLine_LT."Vendor Item No. 50" := EDIExportEntry_LT."Vendor Item No. 50";
             EDIExportLine_LT."Size Run" := EDIExportEntry_LT."Size Run";
             EDIExportLine_LT.Size := EDIExportEntry_LT.Size;
             EDIExportLine_LT.Colour := EDIExportEntry_LT.Colour;
             EDIExportLine_LT."EDI Partner Code" := EDIExportEntry_LT."EDI Partner Code";
             EDIExportLine_LT.EAN := EDIExportEntry_LT.EAN;
-            //EDIExportLine_LT.Quantity := Abs(EDIExportEntry_LT.Quantity);
 
             case EDIExportHeader_PT."OUT INVRPT Type" of
                 EDIExportHeader_PT."OUT INVRPT Type"::Transfer:

@@ -273,22 +273,16 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
-    [Obsolete('Replaced by Decide2CorrectSourceLine2()', '23.1')]
-    procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
-    var
-        BETFNOrderCorrectionType: Enum "BET FN Order Correction Type";
-    begin
-        BETFNOrderCorrectionType := Enum::"BET FN Order Correction Type".FromInteger(CorrectionType_P);
-        Decide2CorrectSourceLine2(BETFNOrderCorrectionType, SourceType_P, DocumentType_P, DocumentNo_P, DocumentLineNo_P, OutStandingQty_P, OldShipmentDate_P, NewShipmentDate_P, QtyToCorrect_P);
-    end;
-
-    local procedure Decide2CorrectSourceLine2(CorrectionType: Enum "BET FN Order Correction Type"; SourceType_P: Integer;
-                                                            DocumentType: Enum "Sales Document Type";
-                                                            DocumentNo: Code[20];
-                                                            DocumentLineNo: Integer;
-                                                            OutStandingQty: Decimal;
-                                                            OldShipmentDate: Date;
-                                                            NewShipmentDate_P: Date; var QtyToCorrect: Decimal) CorrectSourceLine: Boolean
+    local procedure Decide2CorrectSourceLine2(
+        CorrectionType: Enum "BET FN Order Correction Type";
+        SourceType_P: Integer;
+        DocumentType: Enum "Sales Document Type";
+        DocumentNo: Code[20];
+        DocumentLineNo: Integer;
+        OutStandingQty: Decimal;
+        OldShipmentDate: Date;
+        NewShipmentDate_P: Date; var QtyToCorrect: Decimal
+    ) CorrectSourceLine: Boolean
     var
         SalesLine: Record "Sales Line";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";

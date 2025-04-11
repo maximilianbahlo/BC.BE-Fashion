@@ -29,22 +29,6 @@ page 5232715 "BET FN Picking Proposal List"
                     BlankZero = true;
                     Visible = false;
                 }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created by User"; Rec."Created by User")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field(Description; Rec.Description)
                 {
                 }

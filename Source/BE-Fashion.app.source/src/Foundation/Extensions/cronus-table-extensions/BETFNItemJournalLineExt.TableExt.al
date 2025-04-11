@@ -116,53 +116,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field BET FN Vendor Item No 50';
             ObsoleteTag = '23.1';
-
-            trigger OnLookup()
-            var
-                Item_LT: Record Item;
-            begin
-                if "BET FN Vendor Item No" <> '' then begin
-                    Item_LT.SetCurrentKey("Vendor Item No.");
-                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No");
-                    if "BET FN Vendor No" <> '' then
-                        Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
-                        Validate("Item No.", Item_LT."No.");
-                end else begin
-                    Item_LT.SetCurrentKey("Vendor No.");
-                    if "BET FN Vendor No" <> '' then
-                        Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
-                        Validate("Item No.", Item_LT."No.");
-                end;
-            end;
-
-            trigger OnValidate()
-            var
-                Item_LT: Record Item;
-                ItemHasVendorItemNoErr: Label 'Item %1 has a Vendor Item No. %2, and not %3.', Comment = '%1, %2, %3';
-            begin
-                if "BET FN Vendor Item No" <> '' then begin
-                    if "Item No." <> '' then begin
-                        Item_LT.Get("Item No.");
-                        if "BET FN Vendor Item No" <> Item_LT."Vendor Item No." then
-                            Error(ItemHasVendorItemNoErr, "Item No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No");
-                    end;
-                    Item_LT.SetCurrentKey("Vendor Item No.");
-                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No");
-                    if "BET FN Vendor No" <> '' then
-                        Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
-                    if Item_LT.Find('-') then
-                        if Item_LT.Next() = 0 then
-                            Validate("Item No.", Item_LT."No.")
-                        else
-                            if Page.RunModal(Page::"Item List", Item_LT) = Action::LookupOK then
-                                Validate("Item No.", Item_LT."No.");
-                end;
-            end;
         }
         field(5079227; "BET FN Vendor Item No 50"; Code[50])
         {

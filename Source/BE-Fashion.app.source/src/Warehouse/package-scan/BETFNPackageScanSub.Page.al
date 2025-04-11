@@ -28,13 +28,6 @@ page 5232683 "BET FN Package Scan Sub"
                 field("Shipment No."; Rec."Shipment No.")
                 {
                 }
-                field("Tracking ID"; Rec."Tracking ID")
-                {
-                    ObsoleteTag = '23.3';
-                    ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-                    ObsoleteState = Pending;
-                    Visible = false;
-                }
                 field("Tracking ID No."; Rec."Tracking ID No.")
                 {
                     Visible = ShowPackageInfo;

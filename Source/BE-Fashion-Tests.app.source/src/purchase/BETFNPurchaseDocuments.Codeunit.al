@@ -580,10 +580,6 @@ codeunit 92005 "BET FN Purchase Documents"
             WarehouseEntry.TestField("BET FN Size Run", PurchaseLine."BET FN Size Run");
             WarehouseEntry.TestField("BET FN Size", PurchaseLine."BET FN Size");
             WarehouseEntry.TestField("BET FN Colour", PurchaseLine."BET FN Colour");
-            // WarehouseEntry.TestField("EAN Code", PurchaseLine."EAN-Code");
-#pragma warning disable AL0432
-            WarehouseEntry.TestField("BET FN Vendor Item No", CopyStr(PurchaseLine."Vendor Item No.", 1, 35));
-#pragma warning restore AL0432
             WarehouseEntry.TestField("BET FN Vendor Item No 50", PurchaseLine."Vendor Item No.");
             WarehouseEntry.TestField("BET FN Item Category Code", PurchaseLine."Item Category Code");
             WarehouseEntry.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
@@ -757,9 +753,6 @@ codeunit 92005 "BET FN Purchase Documents"
             WarehouseEntry.TestField("BET FN Size", PurchaseLine."BET FN Size");
             WarehouseEntry.TestField("BET FN Colour", PurchaseLine."BET FN Colour");
             // WarehouseEntry.TestField("EAN Code", PurchaseLine."EAN-Code");
-#pragma warning disable AL0432
-            WarehouseEntry.TestField("BET FN Vendor Item No", CopyStr(PurchaseLine."Vendor Item No.", 1, 35));
-#pragma warning restore AL0432
             WarehouseEntry.TestField("BET FN Vendor Item No 50", PurchaseLine."Vendor Item No.");
             WarehouseEntry.TestField("BET FN Item Category Code", PurchaseLine."Item Category Code");
             WarehouseEntry.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");

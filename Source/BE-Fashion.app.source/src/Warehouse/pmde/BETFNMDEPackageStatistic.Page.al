@@ -76,16 +76,6 @@ page 5407694 "BET FN MDE Package Statistic"
                     Editable = false;
                     ToolTip = 'Specifies the total quantity no. of Package in Whs. Shipment.';
                 }
-                field(TrackingID; PackageHeader_GT."Tracking ID")
-                {
-                    ObsoleteTag = '23.3';
-                    ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-                    ObsoleteState = Pending;
-                    Caption = 'Tracking ID No.';
-                    Editable = false;
-                    Visible = false;
-                    ToolTip = 'Specifies the current Tracking ID number from Shipping Agent.';
-                }
                 field(TrackingIDNo; PackageHeader_GT."Tracking ID No.")
                 {
                     Caption = 'Tracking ID No.';

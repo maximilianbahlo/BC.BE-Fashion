@@ -63,10 +63,11 @@ page 5232670 "BET FN Quality Checksum"
                 field("First Shipment Date"; Rec."First Shipment Date")
                 {
                 }
-#pragma warning disable AL0432
                 field("Creation Date"; Rec."Creation Date")
-#pragma warning restore AL0432
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending - field will be replaced with System field (29.0)';
+                    ObsoleteTag = '26.0';
                 }
                 field("Withdrawal exists"; Rec."Withdrawal exists")
                 {

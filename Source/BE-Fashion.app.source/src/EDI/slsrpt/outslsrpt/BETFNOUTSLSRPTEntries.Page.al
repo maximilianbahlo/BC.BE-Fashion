@@ -27,14 +27,6 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 field("Location Code"; Rec."Location Code")
                 {
                 }
-                field("Vendor Item No."; Rec."Vendor Item No.")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
-                    ObsoleteTag = '23.1';
-                }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
                 }

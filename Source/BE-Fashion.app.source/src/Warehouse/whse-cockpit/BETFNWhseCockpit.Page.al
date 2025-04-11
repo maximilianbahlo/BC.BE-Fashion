@@ -242,17 +242,6 @@ page 5594062 "BET FN Whse. Cockpit"
                     Image = BarCode;
                     RunObject = page "BET FN Scanpage";
                 }
-                action(MDEActivities)
-                {
-                    Caption = 'MDE Activities';
-                    ToolTip = 'MDE Activities.';
-                    Image = Category;
-                    RunObject = page "BET FN MDE Activities";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#28419 - Pending removal - action will be removed in the future';
-                    ObsoleteTag = '23.0';
-                    Visible = false;
-                }
                 action(MDEControlLines)
                 {
                     Caption = 'MDE Control Lines';
@@ -366,15 +355,6 @@ page 5594062 "BET FN Whse. Cockpit"
 
                 actionref(ScanPage_Promoted; ScanPage)
                 {
-                }
-#pragma warning disable AL0432
-                actionref(MDEActivities_Promoted; MDEActivities)
-#pragma warning restore AL0432
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32150 - Pending removal - action will be removed in the future';
-                    ObsoleteTag = '24.2';
-                    Visible = false;
                 }
                 actionref(MDEControlLines_Promoted; MDEControlLines)
                 {

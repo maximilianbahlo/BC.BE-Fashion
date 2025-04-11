@@ -132,8 +132,8 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
             Caption = 'Vendor Item No.';
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Vendor Item No.';
         }

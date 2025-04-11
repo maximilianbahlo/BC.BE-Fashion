@@ -204,19 +204,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             group("BET FN Information")
             {
                 Caption = 'Information';
-                action("BET FN Pu&rchase Order Statistic")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Order Statistic';
-                    ToolTip = 'Purchase Order Statistic';
-                    Ellipsis = true;
-                    Image = Statistics;
-                    RunObject = page "BET FN Purchase Ord Stats Fltr";
-                    RunPageLink = "Buy-from Vendor No. Filter" = field("No.");
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
-                    ObsoleteTag = '23.5';
-                }
                 action("BET FN Purchase Lines Selection")
                 {
                     ApplicationArea = All;

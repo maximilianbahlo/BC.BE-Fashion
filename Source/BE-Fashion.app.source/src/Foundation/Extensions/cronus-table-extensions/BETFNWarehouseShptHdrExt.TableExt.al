@@ -398,8 +398,8 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5232720; "BET FN Last Tracking ID"; Code[20])
         {
             ObsoleteTag = '23.3';
-            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-            ObsoleteState = Pending;
+            ObsoleteReason = '#32217 Removed - field too short for most tracking numbers';
+            ObsoleteState = Removed;
             DataClassification = CustomerContent;
             Caption = 'Last Tracking ID';
         }
@@ -513,8 +513,8 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Pick From Bin';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
-            ObsoleteState = Pending;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '23.0';
         }
         field(5407527; "BET FN 1MP Document No"; Code[20])
@@ -522,7 +522,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = '1 Step Multip. Doc. No.';
             ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteReason = '#1144 Removed - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
         field(5407528; "BET FN Customer Block Rsn Code"; Code[10])

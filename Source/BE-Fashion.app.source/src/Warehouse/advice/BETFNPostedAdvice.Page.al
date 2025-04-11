@@ -39,22 +39,6 @@ page 5232560 "BET FN Posted Advice"
                 field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created by User"; Rec."Created by User")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                 }

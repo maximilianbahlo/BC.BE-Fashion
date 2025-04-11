@@ -457,9 +457,6 @@ table 5079211 "BET FN Lot Header"
             end;
             BETFNEAN."Item No." := Item."No.";
             BETFNEAN."Vendor No." := Item."Vendor No.";
-#pragma warning disable AL0432
-            BETFNEAN."Vendor Item No." := CopyStr(Item."Vendor Item No.", 1, 35);
-#pragma warning restore AL0432
             BETFNEAN."Vendor Item No. 50" := Item."Vendor Item No.";
 
             BETFNEAN.Description := Item.Description;

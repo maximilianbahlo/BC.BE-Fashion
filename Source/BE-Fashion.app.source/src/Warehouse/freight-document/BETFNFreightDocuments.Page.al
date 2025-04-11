@@ -68,13 +68,6 @@ page 5079334 "BET FN Freight Documents"
                 field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                 }
-                field("Created Date"; Rec."Created Date")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#33507 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '24.4';
-                }
                 field("Printed Date"; Rec."Printed Date")
                 {
                 }

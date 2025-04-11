@@ -92,15 +92,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     {
                         Visible = false;
                     }
-                    field("Vendor Item No."; Rec."Vendor Item No.")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#31313 Pending removal - field will be replaced with field Vendor Item No. 50';
-                        ObsoleteTag = '23.5';
-                    }
                     field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                     {
                         Editable = false;

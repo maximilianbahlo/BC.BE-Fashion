@@ -108,52 +108,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             group("BET FN Item Scan")
             {
                 Caption = 'Item Scan';
-                field("BET FN ScannField"; Barcode_G)
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the Scanfield.';
-                    Caption = 'Scanfield';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
-                    ObsoleteTag = '23.5';
-
-                    trigger OnValidate()
-                    var
-                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
-                        Barcode_L: Code[20];
-                    begin
-                        Clear(LastScanItemNo_G);
-                        Clear(LastScanItemDescription_G);
-                        Clear(LastScanSize_G);
-                        Clear(LastScanColour_G);
-                        Clear(LastScanColourText_G);
-                        Clear(LastEAN_G);
-
-                        Rec.Modify(true);
-
-                        Barcode_L := Barcode_G;
-                        BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_G, Rec, Cancel_G, '', Factor_G);
-                        Barcode_G := Barcode_L;
-                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,
-                                                LastScanItemNo_G,
-                                                LastScanItemDescription_G,
-                                                LastScanSize_G,
-                                                LastScanColour_G,
-                                                LastScanColourText_G,
-                                                LastEAN_G,
-                                                QtyScannedLastSKU_G,
-                                                QtyTotalScanned_G);
-
-                        Clear(Barcode_G);
-                        Cancel_G := false;
-
-                        Rec.Modify();
-                        CurrPage.Update(false);
-                    end;
-                }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;

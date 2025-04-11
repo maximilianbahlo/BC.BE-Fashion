@@ -45,39 +45,8 @@ page 5232550 "BET FN Package"
                 field("Shipping Unit"; Rec."Shipping Unit")
                 {
                 }
-                field("Tracking ID"; Rec."Tracking ID")
-                {
-                    ObsoleteTag = '23.3';
-                    ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-                    ObsoleteState = Pending;
-                    Visible = false;
-                }
                 field("Tracking ID No."; Rec."Tracking ID No.")
                 {
-                }
-                field("Created Date"; Rec."Created Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created Time"; Rec."Created Time")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
-                }
-                field("Created by user"; Rec."Created by user")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-                    ObsoleteTag = '23.1';
                 }
                 field("Manual Package"; Rec."Manual Package")
                 {

@@ -4,21 +4,6 @@
 /// </summary>
 tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal Line"
 {
-    // Fashion Key:
-    // key(Key2; "Item No.", "Location Code", "Entry Type", "From Bin Type Code", "Variant Code", "Unit of Measure Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. (Absolute, Base)", "Qty. (Absolute)";
-    // }
-
-    // Fashion WHS
-    // 
-    //                                       - FN-Code in COD5079433 ausgelagert
-    //                                       - Fkt. "CheckTemplateName", "FindExistingBatch" und "IsWarehouseEmployeeLocationDirectPutAwayAndPick" aus zukünftigem Release eingefügt
-    //                                             - VerifyFashionAttributes_FN
-    //                                             - GetItemVariant_FN
-    //                                       - FN-Funktion SetPhysInvtEntered_FN wegen Nichtverwendung gelöscht
-
     fields
     {
         field(5232650; "BET FN Vendor Item No"; Code[35])
@@ -26,8 +11,8 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             TableRelation = Item."Vendor Item No.";
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field BET FN Vendor Item No 50';
             ObsoleteTag = '23.1';
         }
         field(5232655; "BET FN Vendor Item No 50"; Code[50])

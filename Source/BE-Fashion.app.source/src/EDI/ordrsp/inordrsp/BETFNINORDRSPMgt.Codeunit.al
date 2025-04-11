@@ -24,12 +24,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         EDIPartner_GT: Record "BET FN EDI Partner";
         HideDialog_G: Boolean;
 
-    [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
-    procedure ImportFromFile(FileName_P: Text[250])
-    begin
-        ImportFromFile2(FileName_P);
-    end;
-
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";

@@ -28,16 +28,9 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         Campaign_LT: Record Campaign;
         Item_LT: Record Item;
     begin
-#pragma warning disable AL0432
-        RetailActionAssigned_PT."Vendor Item No." := '';
-#pragma warning restore AL0432
         RetailActionAssigned_PT."Vendor Item No. 50" := '';
-        if Item_LT.Get(RetailActionAssigned_PT."Item No.") then begin
-#pragma warning disable AL0432
-            RetailActionAssigned_PT."Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
-#pragma warning restore AL0432
+        if Item_LT.Get(RetailActionAssigned_PT."Item No.") then
             RetailActionAssigned_PT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
-        end;
 
         if Campaign_LT.Get(RetailActionAssigned_PT.Action) then begin
             RetailActionAssigned_PT.Description := Campaign_LT.Description;

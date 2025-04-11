@@ -154,7 +154,7 @@ table 5079474 "BET FN OUT ORDRSP Line"
         {
             Caption = 'Colour Description';
             ObsoleteReason = '#29640 Deprecated because of field lenght';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '23.3';
             ToolTip = 'Specifies the Colour Description.';
         }
@@ -162,7 +162,7 @@ table 5079474 "BET FN OUT ORDRSP Line"
         {
             Caption = 'Item Description';
             ObsoleteReason = '#29640 Deprecated because of field lenght';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '23.3';
             ToolTip = 'Specifies the Item Description.';
         }

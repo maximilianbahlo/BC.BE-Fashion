@@ -22,16 +22,6 @@ table 5407672 "BET FN Transport Medium"
             Caption = 'Description';
             ToolTip = 'Specifies the Description.';
         }
-        field(10; "In Use in Whse. Act. Header"; Boolean)
-        {
-            CalcFormula = exist("Warehouse Activity Header" where("BET FN Transport Medium" = field(Code)));
-            Caption = 'In Use in Whse. Act. Header';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'field BET FN Transport Medium removed';
-            ObsoleteTag = '23.0';
-        }
     }
 
     keys
@@ -40,10 +30,6 @@ table 5407672 "BET FN Transport Medium"
         {
             Clustered = true;
         }
-    }
-
-    fieldgroups
-    {
     }
 }
 

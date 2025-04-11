@@ -601,14 +601,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         until PackageLine_LT.Next() = 0;
     end;
 
-    [Obsolete('#28617 Pending removal - procedure will be removed in future updates', '23.1')]
-    procedure ArchivePackage(BETFNPackageHeader: Record "BET FN Package Header")
-    var
-        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
-    begin
-        BETFNPackageHeaderArchive.ArchivePackage(BETFNPackageHeader);
-    end;
-
     procedure PropposalQtyManualPackage(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";

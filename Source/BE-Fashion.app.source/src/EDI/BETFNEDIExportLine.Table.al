@@ -35,8 +35,8 @@ table 5407712 "BET FN EDI Export Line"
         {
             Caption = 'Vendor Item No.';
             TableRelation = Item."No. 2" where("No." = field("Item No."));
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Vendor Item No.';
         }

@@ -33,54 +33,6 @@ table 5079241 "BET FN Price Classification"
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Price Ranges.';
         }
-        field(21; "No. of Low"; Integer)
-        {
-
-            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
-                                                            "Price Class Sign" = const(low)));
-            Caption = 'No. of Low';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Removed';
-            ObsoleteTag = '23.0';
-        }
-        field(22; "No. of Normal"; Integer)
-        {
-
-            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
-                                                            "Price Class Sign" = const(middle)));
-            Caption = 'No. of Normal';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Removed';
-            ObsoleteTag = '23.0';
-        }
-        field(23; "No. of High"; Integer)
-        {
-
-            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
-                                                            "Price Class Sign" = const(high)));
-            Caption = 'No. of High';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Removed';
-            ObsoleteTag = '23.0';
-        }
-        field(24; "No. of Exclusiv"; Integer)
-        {
-
-            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
-                                                            "Price Class Sign" = const(exclusive)));
-            Caption = 'No. of Exclusiv';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Removed';
-            ObsoleteTag = '23.0';
-        }
         field(25; "No. of Low Signs"; Integer)
         {
 

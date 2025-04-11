@@ -116,17 +116,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     end;
 
     /// <summary>
-    /// SetVendorItemNoToUppercase.
-    /// </summary>
-    /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>
-    [Obsolete('#30470', '23.4')]
-    procedure SetVendorItemNoToUppercase(var RequisitionLine_PT: Record "Requisition Line")
-    begin
-        // Übernommen aus TAB246 Vendor Item No. - OnValidate().
-        RequisitionLine_PT."Vendor Item No." := UpperCase(RequisitionLine_PT."Vendor Item No.");
-    end;
-
-    /// <summary>
     /// SetFNAttributesFromItemVariant.
     /// </summary>
     /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>

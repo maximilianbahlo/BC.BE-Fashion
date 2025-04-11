@@ -117,8 +117,8 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
             Caption = 'Qty. to overship';
             DecimalPlaces = 0 : 3;
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#30848 Removed - field will be replaced with field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
         }
         field(5079229; "BET FN Quantity Overshipped"; Decimal)
@@ -127,8 +127,8 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
             Caption = 'Qty. overshipped';
             DecimalPlaces = 0 : 3;
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#30848 Removed - field will be replaced with field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
         }
         field(5079230; "BET FN Season"; Code[10])

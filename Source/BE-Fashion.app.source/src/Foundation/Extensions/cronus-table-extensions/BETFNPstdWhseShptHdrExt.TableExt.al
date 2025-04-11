@@ -305,8 +305,8 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         field(5232720; "BET FN Last Tracking ID"; Code[20])
         {
             ObsoleteTag = '23.3';
-            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-            ObsoleteState = Pending;
+            ObsoleteReason = '#32217 Removed - field too short for most tracking numbers';
+            ObsoleteState = Removed;
             DataClassification = CustomerContent;
             Caption = 'Last Tracking ID';
         }

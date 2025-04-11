@@ -55,24 +55,24 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(8; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Date.';
         }
         field(9; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Time.';
         }
         field(10; "Created by User"; Code[50])
         {
             Caption = 'Errichtet von';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating User.';
         }

@@ -462,18 +462,6 @@ codeunit 5079459 "BET FN EDI Mgt"
           StrLen(Format(InternalWeight_P * Multiplicator_L, 0, 1)) - (DecLength_L - 3)) + Filler_L);
     end;
 
-    [Obsolete('#28593 Pending - replaced by procedure ConvertOutCharacters2', '23.0')]
-    procedure ConvertOutCharacters(var Line_P: Text[1024])
-    begin
-        Line_P := ConvertStr(Line_P, 'Ä', '');
-        Line_P := ConvertStr(Line_P, 'ä', 'õ');
-        Line_P := ConvertStr(Line_P, 'Ö', 'Í');
-        Line_P := ConvertStr(Line_P, 'ö', '÷');
-        Line_P := ConvertStr(Line_P, 'Ü', 'œ');
-        Line_P := ConvertStr(Line_P, 'ü', '³');
-        Line_P := ConvertStr(Line_P, 'ß', '');
-    end;
-
     procedure ConvertOutCharacters2(var Line_P: Text)
     begin
         Line_P := ConvertStr(Line_P, 'Ä', '');
@@ -891,42 +879,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         Currency_LT.Get(CurrencyCode_P);
         Currency_LT.TestField(Currency_LT."ISO Code");
         exit(Currency_LT."ISO Code");
-    end;
-
-    [Obsolete('#28325 Pending - replaced by GetEdiMessageType2', '23.0.')]
-    procedure GetEdiMessageType(MessageType_P: Text): Integer
-    var
-        EDIEventJournal_LT: Record "BET FN EDI Event Journal";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        IsHandled: Boolean;
-    begin
-        // Gibt die Nachrichtenart zurück..
-        EDISetup_LT.Get();
-        case MessageType_P of
-            EDISetup_LT."PRICAT Message Name":
-                exit(EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
-            EDISetup_LT."ORDRSP Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN ORDRSP".AsInteger());
-            EDISetup_LT."DESADV Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN DESADV".AsInteger());
-            EDISetup_LT."SLSRPT Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN SLSRPT".AsInteger());
-            EDISetup_LT."INVRPT Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
-            EDISetup_LT."ORDERS Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN ORDERS".AsInteger());
-            EDISetup_LT."INVOIC Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN INVOIC".AsInteger());
-            else begin
-                IsHandled := false;
-                this.OnGetEdiMessageTypeElseCase(MessageType_P, EDISetup_LT, EDIEventJournal_LT."Document Type", IsHandled);
-
-                if IsHandled then
-                    exit(EDIEventJournal_LT."Document Type".AsInteger());
-
-                exit(0);
-            end;
-        end;
     end;
 
     /// <summary>

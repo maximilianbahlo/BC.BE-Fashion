@@ -26,12 +26,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         TextInFieldIsNotValidErr: Label 'Text in Field %1 is not valid', Comment = '%1';
         HideDialog: Boolean;
 
-    [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
-    procedure ImportFromFile(FileName_P: Text[250])
-    begin
-        this.ImportFromFile2(FileName_P);
-    end;
-
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
@@ -1569,11 +1563,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNEAN.Size := BETFNINPRICATLine."Size (internal)";
         BETFNEAN."Colour Code" := BETFNINPRICATLine."Colour (internal)";
         BETFNEAN."Vendor Colour" := BETFNINPRICATLine."Vendor Colour (int.)";
-#pragma warning disable AL0432
-#pragma warning disable AA0139
-        BETFNEAN."Vendor Item No." := BETFNINPRICATLine."Vendor Item No. (internal)";
-#pragma warning restore AA0139
-#pragma warning restore AL0432
         BETFNEAN."Vendor Item No. 50" := BETFNINPRICATLine."Vendor Item No. (internal)";
         BETFNEAN.Description := CopyStr(BETFNINPRICATLine."Vendor Item Description", 1, 30);
         BETFNEAN."Vendor Size Run" := BETFNINPRICATLine."Size 1";

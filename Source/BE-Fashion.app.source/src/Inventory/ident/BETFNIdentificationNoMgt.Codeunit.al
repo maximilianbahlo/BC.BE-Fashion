@@ -838,9 +838,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_PT."Document No." := PurchaseLine_PT."Document No.";
         IdentCard_PT."Posting Date" := WorkDate();
         IdentCard_PT."Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
-#pragma warning disable AL0432
-        IdentCard_PT."Vendor Item No." := CopyStr(PurchaseLine_PT."Vendor Item No.", 1, 35);
-#pragma warning restore AL0432
         IdentCard_PT."Vendor Item No. 50" := PurchaseLine_PT."Vendor Item No.";
 
         IdentCard_PT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost";
@@ -887,9 +884,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_PT."Document No." := ItemJournalLine_PT."Document No.";
         IdentCard_PT."Posting Date" := WorkDate();
         IdentCard_PT."Vendor No." := ItemJournalLine_PT."BET FN Vendor No";
-#pragma warning disable AL0432
-        IdentCard_PT."Vendor Item No." := CopyStr(ItemJournalLine_PT."BET FN Vendor Item No", 1, 35);
-#pragma warning restore AL0432
         IdentCard_PT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
 
         IdentCard_PT."Unit Cost (LCY)" := ItemJournalLine_PT."Unit Cost";

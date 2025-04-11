@@ -30,9 +30,6 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
         ItemJnlLine_PT."BET FN Main Waregroup" := ReturnShptLine_PT."BET FN Main Waregroup";
         ItemJnlLine_PT."BET FN Campaign No" := ReturnShptLine_PT."BET FN Campaign No";
         ItemJnlLine_PT."BET FN Label Type" := ReturnShptLine_PT."BET FN Label Type";
-#pragma warning disable AL0432
-        ItemJnlLine_PT."BET FN Vendor Item No" := CopyStr(ReturnShptLine_PT."Vendor Item No.", 1, MaxStrLen(ItemJnlLine_PT."BET FN Vendor Item No"));
-#pragma warning restore AL0432
         ItemJnlLine_PT."BET FN Vendor Item No 50" := ReturnShptLine_PT."Vendor Item No.";
         ItemJnlLine_PT."BET FN Vendor No" := ReturnShptLine_PT."Buy-from Vendor No.";
         ItemJnlLine_PT."BET FN Source Document No" := ReturnShptLine_PT."Document No.";

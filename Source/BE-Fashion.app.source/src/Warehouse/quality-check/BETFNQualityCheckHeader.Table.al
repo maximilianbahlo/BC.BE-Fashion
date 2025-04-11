@@ -63,23 +63,23 @@ table 5407590 "BET FN Quality Check Header"
         {
             Caption = 'Creation Date';
             ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
-            ObsoleteTag = '23.1';
+            ObsoleteReason = '#29179 Pending - field will be replaced with System field (29.0)';
+            ObsoleteTag = '26.0';
             ToolTip = 'Specifies the Creation Date.';
         }
         field(5; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the Creation Time.';
         }
         field(6; "Created By User"; Code[50])
         {
             Caption = 'Created By User';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29179 Removed - field will be replaced with System field';
             ObsoleteTag = '23.1';
             ToolTip = 'Specifies the creating User.';
         }

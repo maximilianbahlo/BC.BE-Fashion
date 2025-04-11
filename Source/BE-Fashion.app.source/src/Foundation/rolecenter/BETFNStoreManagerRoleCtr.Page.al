@@ -131,17 +131,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     RunObject = page "BET FN Whole Sale Availability";
                     ToolTip = 'Wholesale Availibility';
                 }
-                action("Purchase Order Statistic")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Order Statistic';
-                    Image = Statistics;
-                    RunObject = page "BET FN Purchase Ord Stats Fltr";
-                    ToolTip = 'Purchase Order Statistic';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
-                    ObsoleteTag = '23.5';
-                }
                 action("Item Search")
                 {
                     ApplicationArea = All;

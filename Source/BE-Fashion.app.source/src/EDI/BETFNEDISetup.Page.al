@@ -397,14 +397,6 @@ page 5079440 "BET FN EDI Setup"
                 field("INVRPT Message name"; Rec."INVRPT Message name")
                 {
                 }
-                field("<OUT DESADV Source Type_2>"; Rec."OUT DESADV Source Type")
-                {
-                    Enabled = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29596 Pending removal - Duplicate field.';
-                    ObsoleteTag = '23.3';
-                }
 #pragma warning disable AL0432 // Task#37394 
                 field("REMADV Message Name"; Rec."REMADV Message Name")
 #pragma warning restore AL0432 // Task#37394 

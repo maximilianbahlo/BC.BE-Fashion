@@ -69,15 +69,6 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         Style = Strong;
                         StyleExpr = true;
                     }
-                    field("Tracking ID"; this.PackageHeader_GT."Tracking ID")
-                    {
-                        ObsoleteTag = '23.3';
-                        ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
-                        ObsoleteState = Pending;
-                        Caption = 'Tracking-ID No.';
-                        Editable = false;
-                        Visible = false;
-                    }
                     field("Tracking ID No."; this.PackageHeader_GT."Tracking ID No.")
                     {
                         Caption = 'Tracking-ID No.';
@@ -157,11 +148,6 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     Clear(this.WarehouseShipmentHeader_GT);
                     if not TestPackageHeader_LT.Get(this.Input_G) then begin
                         this.PackageHeader_GT.Validate("Tracking ID No.", this.Input_G);
-#pragma warning disable AA0248
-#pragma warning disable AL0432
-                        PackageHeader_GT."Tracking ID" := CopyStr(Input_G, 1, MaxStrLen(PackageHeader_GT."Tracking ID"));
-#pragma warning restore AL0432
-#pragma warning restore AA0248
                         this.PackageHeader_GT.Modify();
 
                         PackageLine_LT.Reset();

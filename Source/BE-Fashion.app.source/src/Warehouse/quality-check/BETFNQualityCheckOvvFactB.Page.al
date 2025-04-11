@@ -20,14 +20,6 @@ page 5232678 "BET FN Quality Check Ovv FactB"
                 field("No."; Rec."No.")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#32150 Pending removal - field will be replaced by System field.';
-                    ObsoleteTag = '24.2';
-                }
                 field("Creation DateTime"; Rec.SystemCreatedAt)
                 {
                     ToolTip = 'Specifies the Creation Date.';

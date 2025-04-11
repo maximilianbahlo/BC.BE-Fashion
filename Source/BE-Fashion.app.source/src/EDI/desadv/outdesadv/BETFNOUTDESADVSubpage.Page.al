@@ -70,22 +70,6 @@ page 5079497 "BET FN OUT DESADV Subpage"
                 field(Colour; Rec.Colour)
                 {
                 }
-                field("Colour Description"; Rec."Colour Description")
-                {
-                    ObsoleteReason = '#29641 Deprecated because of field lenght';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '23.3';
-                    Visible = false;
-                    Enabled = false;
-                }
-                field("Item Description"; Rec."Item Description")
-                {
-                    ObsoleteReason = '#29641 Deprecated because of field lenght';
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '23.3';
-                    Visible = false;
-                    Enabled = false;
-                }
                 field("Colour Descr."; Rec."Colour Descr.")
                 {
                 }

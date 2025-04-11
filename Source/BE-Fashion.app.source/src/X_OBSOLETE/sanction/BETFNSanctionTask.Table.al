@@ -5,8 +5,6 @@
 table 5407669 "BET FN Sanction Task"
 {
     Caption = 'Sanction Task';
-    // DrillDownPageID = "BET FN Sanction Task";
-    // LookupPageID = "BET FN Sanction Task";
     ObsoleteState = Removed;
     ObsoleteReason = 'Removed';
     ObsoleteTag = '23.0';

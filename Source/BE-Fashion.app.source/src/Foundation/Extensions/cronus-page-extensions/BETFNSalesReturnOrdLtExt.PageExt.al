@@ -81,18 +81,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
 
     actions
     {
-        addafter("F&unctions")
-        {
-            group("BET FN Print")
-            {
-                Caption = 'Print';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal';
-                ObsoleteTag = '23.0';
-            }
-        }
-
         addlast("&Return Order")
         {
             action(BETFNExtDocsNew)

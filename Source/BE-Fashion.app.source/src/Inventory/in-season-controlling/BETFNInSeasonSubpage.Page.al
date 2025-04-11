@@ -31,14 +31,6 @@ page 5232688 "BET FN In Season Subpage"
                         ShowDetails();
                     end;
                 }
-                field("Vendor Item No."; Rec."Vendor Item No.")
-                {
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#31313 Pending removal - field will be replaced with field Vendor Item No. 50';
-                    ObsoleteTag = '23.5';
-                }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
                 }

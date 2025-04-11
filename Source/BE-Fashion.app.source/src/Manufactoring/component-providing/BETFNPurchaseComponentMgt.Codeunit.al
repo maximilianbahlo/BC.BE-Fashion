@@ -931,20 +931,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
-    [Obsolete('Replaced by OnAfterFilterProductionBOMLine2. Parameter purchase line is missing', '23.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterFilterProductionBOMLine(var ProductionBOMLine: Record "Production BOM Line")
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterProductionBOMLine2(var ProductionBOMLine: Record "Production BOM Line"; PurchaseLine: Record "Purchase Line"; ProductionBOMHeader: Record "Production BOM Header")
-    begin
-    end;
-
-    [Obsolete('Replaced by OnAfterFilterBomComponent2. Parameter purchase line is missing', '23.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterFilterBomComponent(var BomComponent: Record "BOM Component")
     begin
     end;
 
@@ -969,20 +957,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
-    [Obsolete('Replaced by OnBeforeModifyPurchaseComponentLine2. Parameter var is missing', '23.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyPurchaseComponentLine(PurchaseComponentLine: Record "BET FN Purchase Component Line"; var ProductionBOMLine: Record "Production BOM Line"; ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line")
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseComponentLine2(var PurchaseComponentLine: Record "BET FN Purchase Component Line"; var ProductionBOMLine: Record "Production BOM Line"; ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line")
-    begin
-    end;
-
-    [Obsolete('Replaced by OnBeforeModifyPurchaseComponentLineWithBomComponent2. Parameter missing VAR', '23.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyPurchaseComponentLineWithBomComponent(PurchaseComponentLine: Record "BET FN Purchase Component Line"; BomComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 

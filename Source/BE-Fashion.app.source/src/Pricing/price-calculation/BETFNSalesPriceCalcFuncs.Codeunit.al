@@ -245,26 +245,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                 end;
         end;
     end;
-
-    /// <summary>
-    /// Brutto VK-Preis (MW) Ermittlung für übergebene Parameter.
-    /// Aus COD7000 "Sales Price Calc. Mgt."
-    /// </summary>
-    /// <param name="SalesLineType"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="ItemVariantCode"></param>
-    /// <param name="LocationCode"></param>
-    /// <param name="PriceDate"></param>
-    /// <returns></returns>
-    [Obsolete('#29558 replaced by GetGrossSalesPriceForLocation_FN with additional parameter UnitOfMeasure', '23.4.')]
-    procedure GetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20];
-                                                                 ItemVariantCode: Code[10];
-                                                                 LocationCode: Code[10];
-                                                                 PriceDate: Date): Decimal
-    begin
-        exit(GetGrossSalesPriceForLocation_FN(SalesLineType, SourceNo, ItemVariantCode, LocationCode, '', PriceDate));
-    end;
-
     #endregion v16
 
     #region salespricecalc_eh

@@ -38,13 +38,6 @@ page 5407567 "BET FN Contact Statistic View"
                 {
                     Visible = ShowItemInfo;
                 }
-                field(ItemDescription; Rec."Item Description")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#28332 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '23.0';
-                }
                 field(ItemDescription2; Rec."Item Description 2")
                 {
                     Visible = ShowItemInfo;
