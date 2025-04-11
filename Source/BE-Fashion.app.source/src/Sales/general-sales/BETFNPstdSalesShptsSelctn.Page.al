@@ -13,7 +13,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
     SourceTable = "Sales Shipment Header";
     SourceTableView = sorting("Posting Date")
                       order(descending);
-    UsageCategory = History;
+    UsageCategory = None;
     Extensible = true;
 
     layout
