@@ -14,5 +14,16 @@ codeunit 5407854 "BET FN C5772WhsePurchReleaseEH"
         // [cronus-object-functions] Fill "Currency Code" in WhseRqst.
         WarehouseRequestFunctions_LC.InsertCurrencyCodeFromPurchHeader(WhseRqst, PurchHeader);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Purch. Release", OnBeforeRelease, '', false, false)]
+    local procedure OnBeforeRelease(var PurchaseHeader: Record "Purchase Header")
+    var
+        WarehouseRequestFunctions_LC: Codeunit "BET FN Warehouse Request Funcs";
+    begin
+        // [cronus-object-functions] Delete WhseRqst.
+        WarehouseRequestFunctions_LC.DeleteExistingWhseRqstByPurchase(PurchaseHeader);
+    end;
+
+
 }
 

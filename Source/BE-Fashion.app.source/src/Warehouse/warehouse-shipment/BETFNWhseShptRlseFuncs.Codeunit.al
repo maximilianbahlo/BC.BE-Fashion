@@ -265,5 +265,22 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     end;
 
     #endregion [pmde]
+
+    /// <summary>
+    /// Checks and deletes existing Whse Pick Rqst.
+    /// </summary>
+    /// <param name="WhseShipmentHeader"></param>
+    internal procedure CheckAndDeleteExistingWhsePickRqst(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        WhsePickRequest: Record "Whse. Pick Request";
+    begin
+        WhsePickRequest.Reset();
+        WhsePickRequest.SetCurrentKey("Document No.", "Document Type", Status);
+        WhsePickRequest.SetRange("Document Type", WhsePickRequest."Document Type"::Shipment);
+        WhsePickRequest.SetRange("Document No.", WarehouseShipmentHeader."No.");
+        WhsePickRequest.SetRange(Status, WhsePickRequest.Status::Open);
+        if not WhsePickRequest.IsEmpty() then
+            WhsePickRequest.DeleteAll(true);
+    end;
 }
 

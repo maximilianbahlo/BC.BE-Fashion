@@ -18,6 +18,7 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
 
         // [cronus-object-functions] Prüfung Kreditlimit.
         WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
+        WhseShipmentReleFunctions_LC.CheckAndDeleteExistingWhsePickRqst(WarehouseShipmentHeader);
 
         // [prepayment] Prüfung Vorauskasse notwendig.
         PrepaymentFNMgt_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);
