@@ -190,8 +190,13 @@ table 5079317 "BET FN Mob Storemanager Setup"
         #endregion Job Queues
         field(32; "Price Notif. auto complete"; Boolean)
         {
-            Caption = 'Price Notif. auto complete';
+            Caption = 'Auto Complete Price Notification';
             ToolTip = 'Specifies if a Price Notifications should automaticlly marked as "complete" after an Label Print Jobs was printed.';
+        }
+        field(35; "Auto Warehouse Receipt"; Boolean)
+        {
+            Caption = 'Auto Warehouse Receipt';
+            ToolTip = 'Specifies if a Warehouse Receipt should be created automatically after a Transfer Order is shipped.';
         }
     }
 

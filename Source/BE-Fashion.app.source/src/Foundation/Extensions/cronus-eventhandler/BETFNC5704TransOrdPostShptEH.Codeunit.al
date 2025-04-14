@@ -88,5 +88,13 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         BETFNConsgtAdjmtMgt.SetTransferShipmentHeaderNoFromTransferHeaderShipmentNo(TransferShipmentHeader, TransferHeader);
     end;
 
-}
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransferOrderPostShipment, '', false, false)]
 
+    local procedure OnAfterTransferOrderPostShipment(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
+    var
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+    begin
+        // [storemanager] Create Warehouse Receipt for Transfer Shipment
+        BETFNMobileStoremanagerMgt.CreateWarehouseReceiptForTransferShipment(TransferHeader);
+    end;
+}

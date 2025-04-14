@@ -33,6 +33,9 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 field("Price Notif. auto complete"; Rec."Price Notif. auto complete")
                 {
                 }
+                field("Auto Warehouse Receipt"; Rec."Auto Warehouse Receipt")
+                {
+                }
             }
 
             group("Date formulas for cues")

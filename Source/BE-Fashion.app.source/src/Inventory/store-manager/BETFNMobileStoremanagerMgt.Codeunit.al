@@ -569,4 +569,23 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
         BETFNLabelPrintJob.Run();
     end;
+
+    /// <summary>
+    /// Creates a Warehouse Receipt for a Transfer Order (Shipment) if this was configured in the Store Manager Setup.
+    /// </summary>
+    /// <param name="TransferHeader">The Warehouse Receipt will created for this Transfer Order (Ship)</param>
+    internal procedure CreateWarehouseReceiptForTransferShipment(var TransferHeader: Record "Transfer Header")
+    var
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+        GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
+    begin
+        BETFNMobStoremanagerSetup.Get();
+        if not BETFNMobStoremanagerSetup."Auto Warehouse Receipt" then
+            exit;
+
+        if TransferHeader."In-Transit Code" = '' then
+            exit;
+
+        GetSourceDocInbound.CreateFromInbndTransferOrderHideDialog(TransferHeader);
+    end;
 }
