@@ -2783,13 +2783,13 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         MustBeUniqueErr: Label '%1 must be unique.', Comment = '%1';
     begin
         CustomerPriceGroup_LT.Reset();
-        CustomerPriceGroup_LT.SetFilter(Code, ControllingMatrix_PT."Price Group Filter");
+        CustomerPriceGroup_LT.SetFilter(Code, ControllingMatrix_PT.GetFilter("Price Group Filter"));
         if CustomerPriceGroup_LT.Find('-') and (CustomerPriceGroup_LT.Next() <> 0) then
             Error(MustBeUniqueErr, ControllingMatrix_PT.FieldCaption("Price Group Filter"));
         if CustomerPriceGroup_LT.IsEmpty() then
             Error(DoesNotExistErr, ControllingMatrix_PT.FieldCaption("Price Group Filter"), ControllingMatrix_PT."Price Group Filter");
 
-        PriceGroup_G := ControllingMatrix_PT."Price Group Filter";
+        PriceGroup_G := CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, MaxStrLen(PriceGroup_G));
     end;
 
     local procedure GetLocationFilterFromPriceGroup(PriceGroup_P: Code[10]; CompanyFilter_P: Text): Text

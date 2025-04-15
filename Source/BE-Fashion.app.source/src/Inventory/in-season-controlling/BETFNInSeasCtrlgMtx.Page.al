@@ -57,18 +57,19 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         CurrPage.Subpage.Page.SetCompressionType(InSeasonControllingMatrix_GT."Compression Type");
                     end;
                 }
-                field(CompanyFilter; InSeasonControllingMatrix_GT."Company Filter")
+                field(CompanyFilter; CompanyFilterGlobal)
                 {
                     Caption = 'Company Filter';
                     Enabled = false;
                     Importance = Additional;
                     Visible = false;
+                    ToolTip = 'Specifies the Company Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
 
                         if Page.RunModal(0, Company_GT) = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetRange("Company Filter", Company_GT.Name);
+                            CompanyFilterGlobal := Company_GT.Name;
                             GOnAfterValidate(VarType_G::Company);
                         end;
                     end;
@@ -78,18 +79,18 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::Company);
                     end;
                 }
-                field(ItemCategoryFilter; InSeasonControllingMatrix_GT."Item Category Filter")
+                field(ItemCategoryFilter; ItemCategoryFilterGlobal)
                 {
                     Caption = 'Item Category Filter';
                     Importance = Additional;
-
+                    ToolTip = 'Specifies the Item Category Filter.';
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         ItemCategories_LP: Page "Item Categories";
                     begin
                         ItemCategories_LP.LookupMode(true);
                         if ItemCategories_LP.RunModal() = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetFilter("Item Category Filter", CopyStr(ItemCategories_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Item Category Filter")));
+                            ItemCategoryFilterGlobal := CopyStr(ItemCategories_LP.GetSelectionFilter(), 1, MaxStrLen(ItemCategoryFilterGlobal));
                             GOnAfterValidate(VarType_G::ItemCategory);
                         end;
                     end;
@@ -99,24 +100,25 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::ItemCategory);
                     end;
                 }
-                field(ItemFilter; InSeasonControllingMatrix_GT."Item No. Filter")
+                field(ItemFilter; ItemNoFilterGlobal)
                 {
                     Caption = 'Item Filter';
+                    ToolTip = 'Specifies the Item Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         ItemList_LP: Page "Item List";
                     begin
-                        if InSeasonControllingMatrix_GT."Item Category Filter" <> '' then begin
+                        if ItemCategoryFilterGlobal <> '' then begin
                             Item_GT.Reset();
                             Item_GT.SetCurrentKey("Item Category Code", "No.", "BET FN In Seas Show Item Trkg");
-                            Item_GT.SetFilter("Item Category Code", InSeasonControllingMatrix_GT."Item Category Filter");
+                            Item_GT.SetFilter("Item Category Code", ItemCategoryFilterGlobal);
                         end else
                             Item_GT.Reset();
                         ItemList_LP.LookupMode(true);
                         ItemList_LP.SetTableView(Item_GT);
                         if ItemList_LP.RunModal() = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetFilter("Item No. Filter", CopyStr(ItemList_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Item No. Filter")));
+                            ItemNoFilterGlobal := CopyStr(ItemList_LP.GetSelectionFilter(), 1, MaxStrLen(ItemNoFilterGlobal));
                             GOnAfterValidate(VarType_G::ItemNo);
                         end;
                     end;
@@ -126,18 +128,18 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::ItemNo);
                     end;
                 }
-                field(ColourFiler; InSeasonControllingMatrix_GT."Colour Filter")
+                field(ColourFiler; ColourFilterGlobal)
                 {
                     Caption = 'Colour Filter';
                     Importance = Additional;
-
+                    ToolTip = 'Specifies the Colour Filter.';
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         Colours_LP: Page "BET FN Colours";
                     begin
                         Colours_LP.LookupMode(true);
                         if Colours_LP.RunModal() = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetFilter("Colour Filter", CopyStr(Colours_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Colour Filter")));
+                            ColourFilterGlobal := CopyStr(Colours_LP.GetSelectionFilter(), 1, MaxStrLen(ColourFilterGlobal));
                             ;
                             GOnAfterValidate(VarType_G::Colour);
                         end;
@@ -148,30 +150,18 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::Colour);
                     end;
                 }
-                field(SeasonFilter; InSeasonControllingMatrix_GT."Season Filter")
+                field(SeasonFilter; SeasonFilterGlobal)
                 {
                     Caption = 'Season Filter';
                     Importance = Promoted;
-
+                    ToolTip = 'Specifies the Season Filter.';
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         Season_LP: Page "BET FN Season";
                     begin
                         Season_LP.LookupMode(true);
                         if Season_LP.RunModal() = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetFilter("Season Filter", CopyStr(Season_LP.GetSelectionFilter_FN(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Season Filter")));
-                            GOnAfterValidate(VarType_G::Season);
-                        end;
-                        Season_GT.FilterGroup(2);
-                        Season_GT.FilterGroup(0);
-                        if Page.RunModal(0, Season_GT) = Action::LookupOK then begin
-                            if (StrPos(InSeasonControllingMatrix_GT."Season Filter", '..') <> 0) or
-                               (StrPos(InSeasonControllingMatrix_GT."Season Filter", '|') <> 0) or
-                               (StrPos(InSeasonControllingMatrix_GT."Season Filter", '&') <> 0)
-                            then
-                                InSeasonControllingMatrix_GT.SetFilter("Season Filter", CopyStr(InSeasonControllingMatrix_GT."Season Filter" + Season_GT.Code, 1, MaxStrLen(InSeasonControllingMatrix_GT."Season Filter")))
-                            else
-                                InSeasonControllingMatrix_GT.SetRange("Season Filter", Season_GT.Code);
+                            SeasonFilterGlobal := CopyStr(Season_LP.GetSelectionFilter_FN(), 1, MaxStrLen(SeasonFilterGlobal));
                             GOnAfterValidate(VarType_G::Season);
                         end;
                     end;
@@ -181,10 +171,11 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::Season);
                     end;
                 }
-                field(VendorFilter; InSeasonControllingMatrix_GT."Vendor Filter")
+                field(VendorFilter; VendorFilterGlobal)
                 {
                     Caption = 'Vendor Filter';
                     Importance = Promoted;
+                    ToolTip = 'Specifies the Vendor Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -192,7 +183,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                     begin
                         VendorList_LP.LookupMode(true);
                         if VendorList_LP.RunModal() = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetFilter("Vendor Filter", CopyStr(VendorList_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Vendor Filter")));
+                            VendorFilterGlobal := CopyStr(VendorList_LP.GetSelectionFilter(), 1, MaxStrLen(VendorFilterGlobal));
                             GOnAfterValidate(VarType_G::Vendor);
                         end;
                     end;
@@ -202,10 +193,11 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::Vendor);
                     end;
                 }
-                field(LocationFilter; InSeasonControllingMatrix_GT."Location Filter")
+                field(LocationFilter; LocationFilterGlobal)
                 {
                     Caption = 'Location / Branch Filter';
                     Importance = Additional;
+                    ToolTip = 'Specifies the Location Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -213,7 +205,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                     begin
                         LocationList_LP.LookupMode(true);
                         if LocationList_LP.RunModal() = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT.SetFilter("Location Filter", CopyStr(LocationList_LP.GetSelectionFilter(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Location Filter")));
+                            LocationFilterGlobal := CopyStr(LocationList_LP.GetSelectionFilter(), 1, MaxStrLen(LocationFilterGlobal));
                             GOnAfterValidate(VarType_G::Location);
                         end;
                     end;
@@ -223,14 +215,15 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::Location);
                     end;
                 }
-                field(PriceGroupFilter; InSeasonControllingMatrix_GT."Price Group Filter")
+                field(PriceGroupFilter; PriceGroupFilterGlobal)
                 {
                     Caption = 'Price Group Filter';
+                    ToolTip = 'Specifies the Price Group Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         if Page.RunModal(0, CustomerPriceGroup_GT) = Action::LookupOK then begin
-                            InSeasonControllingMatrix_GT."Price Group Filter" := CustomerPriceGroup_GT.Code;
+                            PriceGroupFilterGlobal := CustomerPriceGroup_GT.Code;
                             GOnAfterValidate(VarType_G::PriceGroup);
                         end;
                     end;
@@ -240,9 +233,10 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::PriceGroup);
                     end;
                 }
-                field(DateFilter; InSeasonControllingMatrix_GT."Date Filter")
+                field(DateFilter; DateFilterGlobal)
                 {
                     Caption = 'Start Date Filter';
+                    ToolTip = 'Specifies the Date Filter.';
 
                     trigger OnValidate()
                     begin
@@ -426,7 +420,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        Season_GT: Record "BET FN Season";
         Company_GT: Record Company;
         CustomerPriceGroup_GT: Record "Customer Price Group";
         Item_GT: Record Item;
@@ -439,6 +432,15 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         UseAssignedColours: Boolean;
         ReductionSum_G: Decimal;
         VarType_G: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,,,,,Location,,Company,StartDate,PriceGroup;
+        ItemCategoryFilterGlobal: Code[100];
+        ItemNoFilterGlobal: Code[150];
+        ColourFilterGlobal: Code[100];
+        SeasonFilterGlobal: Code[50];
+        VendorFilterGlobal: Code[150];
+        LocationFilterGlobal: Code[100];
+        CompanyFilterGlobal: Text[30];
+        DateFilterGlobal: Date;
+        PriceGroupFilterGlobal: Code[10];
 
     /// <summary>
     /// CallMatrixCreation.
@@ -596,7 +598,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         InSeasonControllingMatrix_LTT.Init();
                         InSeasonControllingMatrix_LTT.TransferFields(Rec);
                         InSeasonControllingMatrix_LTT.Insert();
-                        InSeasonControllingMatrix_LTT.SetFilter("Price Group Filter", InSeasonControllingMatrix_GT."Price Group Filter");
+                        InSeasonControllingMatrix_LTT.SetFilter("Price Group Filter", PriceGroupFilterGlobal);
                         InSeasonControllingMgt_LC.CallCreateReduction(InSeasonControllingMatrix_LTT, InSeasonControllingMatrix_GT."Compression Type", true);
                     until Rec.Next() = 0;
                 EntriesModified_G := false;
@@ -608,16 +610,16 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     local procedure CopyFiltersFromPage()
     begin
-        SetFlowFilters(Rec.FieldNo("Item No. Filter"), InSeasonControllingMatrix_GT."Item No. Filter");
-        SetFlowFilters(Rec.FieldNo("Item Category Filter"), InSeasonControllingMatrix_GT."Item Category Filter");
-        SetFlowFilters(Rec.FieldNo("Colour Filter"), InSeasonControllingMatrix_GT."Colour Filter");
-        SetFlowFilters(Rec.FieldNo("Season Filter"), InSeasonControllingMatrix_GT."Season Filter");
-        SetFlowFilters(Rec.FieldNo("Vendor Filter"), InSeasonControllingMatrix_GT."Vendor Filter");
-        SetFlowFilters(Rec.FieldNo("Location Filter"), InSeasonControllingMatrix_GT."Location Filter");
-        SetFlowFilters(Rec.FieldNo("Company Filter"), InSeasonControllingMatrix_GT."Company Filter");
-        if InSeasonControllingMatrix_GT."Date Filter" <> 0D then
-            SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(InSeasonControllingMatrix_GT."Date Filter")));
-        SetFlowFilters(Rec.FieldNo("Location Filter"), InSeasonControllingMatrix_GT."Location Filter");
+        SetFlowFilters(Rec.FieldNo("Item No. Filter"), ItemNoFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Item Category Filter"), ItemCategoryFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Colour Filter"), ColourFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Season Filter"), SeasonFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Vendor Filter"), VendorFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Location Filter"), LocationFilterGlobal);
+        SetFlowFilters(Rec.FieldNo("Company Filter"), CompanyFilterGlobal);
+        if DateFilterGlobal <> 0D then
+            SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(DateFilterGlobal)));
+        SetFlowFilters(Rec.FieldNo("Location Filter"), LocationFilterGlobal);
     end;
 
     local procedure CopyValuesToRec()
@@ -630,10 +632,11 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         Rec."Reduction Sum" := InSeasonControllingMatrix_GT."Reduction Sum";
         Rec."Gross Sales Profit Cumulative" := InSeasonControllingMatrix_GT."Gross Sales Profit Cumulative";
         Rec.Summary := InSeasonControllingMatrix_GT.Summary;
-        Rec.SetRange("Company Filter", InSeasonControllingMatrix_GT."Company Filter");
-        Rec.SetFilter("Date Filter", Format(InSeasonControllingMatrix_GT."Date Filter"));
-        Rec.SetFilter("Location Filter", InSeasonControllingMatrix_GT."Location Filter");
-        Rec."Price Group Filter" := InSeasonControllingMatrix_GT."Price Group Filter";
+        Rec.SetRange("Company Filter", CompanyFilterGlobal);
+        if DateFilterGlobal <> 0D then
+            Rec.SetFilter("Date Filter", StrSubstNo('>=%1', Format(DateFilterGlobal)));
+        Rec.SetFilter("Location Filter", LocationFilterGlobal);
+        Rec.SetFilter("Price Group Filter", PriceGroupFilterGlobal);
         Rec."Sales Rate To Filter" := InSeasonControllingMatrix_GT."Sales Rate To Filter";
     end;
 
@@ -656,9 +659,9 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         Clear(ControllingMatrixMgt_GC);
         if not ExternalCall_G then begin
             InSeasonControllingMatrix_GT."Compression Type" := InSeasonControllingMatrix_GT."Compression Type"::"Item Colour";
-            InSeasonControllingMatrix_GT.SetFilter("Company Filter", CopyStr(CompanyName(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Company Filter")));
-            InSeasonControllingMatrix_GT.SetRange("Season Filter", ControllingMatrixMgt_GC.GetCurrentSeason());
-            InSeasonControllingMatrix_GT."Price Group Filter" := FashionSetup_LT."Retail Price Group";
+            CompanyFilterGlobal := CopyStr(CompanyName(), 1, MaxStrLen(CompanyFilterGlobal));
+            SeasonFilterGlobal := ControllingMatrixMgt_GC.GetCurrentSeason();
+            PriceGroupFilterGlobal := FashionSetup_LT."Retail Price Group";
         end;
 
         EntriesModified_G := false;
@@ -685,9 +688,9 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     begin
         TempInSeasonLocContMatrix_LTT.Reset();
         InSeasonControllingMatrix_LT := Rec;
-        InSeasonControllingMatrix_LT.SetFilter("Location Filter", InSeasonControllingMatrix_GT."Location Filter");
-        InSeasonControllingMatrix_LT.SetFilter("Price Group Filter", InSeasonControllingMatrix_GT."Price Group Filter");
-        InSeasonControllingMatrix_LT.SetFilter("Company Filter", InSeasonControllingMatrix_GT."Company Filter");
+        InSeasonControllingMatrix_LT.SetFilter("Location Filter", LocationFilterGlobal);
+        InSeasonControllingMatrix_LT.SetFilter("Price Group Filter", PriceGroupFilterGlobal);
+        InSeasonControllingMatrix_LT.SetFilter("Company Filter", CompanyFilterGlobal);
 
         InSeasonControllingMgt_LC.FillInSeasonLocationContMatrix(TempInSeasonLocContMatrix_LTT, InSeasonControllingMatrix_LT);
         Page.RunModal(Page::"BET FN In Season Loc Ctrlg Mtx", TempInSeasonLocContMatrix_LTT);
