@@ -664,7 +664,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Caption = 'Distribution Assigned Orders';
                     ToolTip = 'Distribution Assigned Orders';
                     Image = View;
-
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37729 Pending - no longer needed';
+                    ObsoleteTag = '26.0';
                     trigger OnAction()
                     var
                         SalesHeader_LT: Record "Sales Header";
