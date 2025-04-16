@@ -25595,7 +25595,7 @@
         </trans-unit>
         <trans-unit id="Table 2089052684 - Field 3871973662 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of IN PRICAT.</source>
-          <target state="translated">Gibt die Nummer der in PRCAT an.</target>
+          <target state="translated">Gibt die Nummer der IN PRCAT an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Cue - Field EDI IN PRICAT - Property ToolTip</note>
         </trans-unit>
@@ -25607,13 +25607,13 @@
         </trans-unit>
         <trans-unit id="Table 2089052684 - Field 1883539374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of EDI IN PRICAT with Error.</source>
-          <target state="translated">Gibt die Nummer der EDI in PRCAT mit Fehlern an.</target>
+          <target state="translated">Gibt die Nummer der EDI IN PRCAT mit Fehlern an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Cue - Field EDI IN PRICAT Error - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2089052684 - Field 1883539374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI IN PRICAT Error</source>
-          <target state="translated">In PRICAT fehlerhaft</target>
+          <target state="translated">IN PRICAT fehlerhaft</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Cue - Field EDI IN PRICAT Error - Property Caption</note>
         </trans-unit>
@@ -26615,7 +26615,7 @@
         </trans-unit>
         <trans-unit id="Table 2650959934 - Field 2474928481 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN PRICAT EAN Diff. V. Item No.</source>
-          <target state="translated">Gibt die in PRICAT EAN diff. V an Artikelnr.</target>
+          <target state="translated">Gibt die IN PRICAT EAN diff. V an Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Error Codes Setup - Field IN PRICAT EAN Diff. V. Item No - Property ToolTip</note>
         </trans-unit>
@@ -26639,7 +26639,7 @@
         </trans-unit>
         <trans-unit id="Table 2650959934 - Field 662394948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN PRICAT No Brand Conversion.</source>
-          <target state="translated">Gibt die in PRICAT keine Markenkonvertierung an.</target>
+          <target state="translated">Gibt die IN PRICAT keine Markenkonvertierung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Error Codes Setup - Field IN PRICAT No Brand Conversion - Property ToolTip</note>
         </trans-unit>
@@ -30671,15 +30671,27 @@
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2696949507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the encoding of the export file</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Kodierung der Exportdatei an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ExportFileEncoding - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2696949507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export File Encoding</source>
-          <target state="needs-translation"/>
+          <target state="translated">Export Dateikodierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ExportFileEncoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2720291109 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which line break type (windows-style/unix-style) is used in the export file.</source>
+          <target state="translated">Gibt an, welcher Zeilenumbruchtyp (Windows-Stil/Unix-Stil) in der Exportdatei verwendet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ExportFileLineBreak - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2720291109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Break in Export File</source>
+          <target state="translated">Zeilenumbruch in Exportdateien</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ExportFileLineBreak - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1113847718 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Freight Charge Sign.</source>
@@ -30725,13 +30737,13 @@
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 722970372 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the encoding of the import file</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Kodierung der Importdatei an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ImportFileEncoding - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 722970372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import File Encoding</source>
-          <target state="needs-translation"/>
+          <target state="translated">Import Dateikodierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ImportFileEncoding - Property Caption</note>
         </trans-unit>
@@ -299711,33 +299723,51 @@
         </trans-unit>
         <trans-unit id="Enum 1164367058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI File Encoding</source>
-          <target state="needs-translation"/>
+          <target state="translated">EDI Dateikodierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Encoding - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1164367058 - EnumValue 3520923613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MS-DOS</source>
-          <target state="needs-translation"/>
+          <target state="translated">MS-DOS</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Encoding - EnumValue MS-DOS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1164367058 - EnumValue 1732381183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>UTF-16</source>
-          <target state="needs-translation"/>
+          <target state="translated">UTF-16</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Encoding - EnumValue UTF-16 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1164367058 - EnumValue 1914882022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>UTF-8</source>
-          <target state="needs-translation"/>
+          <target state="translated">UTF-8</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Encoding - EnumValue UTF-8 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1164367058 - EnumValue 1443907065 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>WINDOWS</source>
-          <target state="needs-translation"/>
+          <target state="translated">WINDOWS</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Encoding - EnumValue WINDOWS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 236447448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI File Line Break</source>
+          <target state="translated">EDI Datei Zeilenumbruch</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Line Break - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 236447448 - EnumValue 3098403518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unix/Linux/Android (LF)</source>
+          <target state="translated">Unix/Linux/Android (LF)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Line Break - EnumValue Unix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 236447448 - EnumValue 2571292921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Windows (CR LF)</source>
+          <target state="translated">Windows (CR LF)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI File Line Break - EnumValue Windows - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1154107198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT Document Type</source>
