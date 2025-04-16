@@ -780,6 +780,15 @@ table 5079440 "BET FN EDI Setup"
             OptionCaption = 'Windows (CR LF),Unix/Linux/Android (LF)';
             InitValue = "Windows";
             ToolTip = 'Specifies which line break type (windows-style/unix-style) is used in the export file.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37883 Pending - Replaced by enum: use ExportFileLineBreak instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
+        }
+        field(3140; "ExportFileLineBreak"; Enum "BET FN EDI File Line Break")
+        {
+            Caption = 'Line Break in Export File';
+            ToolTip = 'Specifies which line break type (windows-style/unix-style) is used in the export file.';
+            InitValue = "Windows";
         }
         field(315; "Export File Add BOM"; Boolean)
         {

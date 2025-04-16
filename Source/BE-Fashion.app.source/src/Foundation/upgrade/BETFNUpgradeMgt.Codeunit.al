@@ -255,6 +255,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetEDIFileEncodingToEnumTag());
         end;
 
+
+        // Change Export File Line Break Option to Enum in "BET FN EDI Setup"
+        if not UpgradeTagMgt.HasUpgradeTag(GetExportFileLineBreakToEnumTag()) then begin
+            ChangeExportFileLineBreakToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetExportFileLineBreakToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -1942,6 +1948,36 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion EDISetupFileEncoding
 
+
+    #region ExportFileLineBreakToEnum
+
+    /// <summary>
+    /// Change Export File Line Break to Enum. #37883
+    /// </summary>
+    procedure ChangeExportFileLineBreakToEnum()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Reset();
+
+        if not BETFNEDISetup.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDISetup.ExportFileLineBreak := Enum::"BET FN EDI File Line Break".FromInteger(BETFNEDISetup."Export File Line Break" + 1);
+            BETFNEDISetup.Modify();
+        until BETFNEDISetup.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetExportFileLineBreakToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37883-EDILineBreakEnum-20250415');
+    end;
+
+    #endregion ExportFileLineBreakToEnum
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -1985,5 +2021,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetEDIEventTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetSendPackageDataOptionToEnumTag());
         PerCompanyUpgradeTags.Add(GetEDIFileEncodingToEnumTag());
+        PerCompanyUpgradeTags.Add(GetExportFileLineBreakToEnumTag());
     end;
 }

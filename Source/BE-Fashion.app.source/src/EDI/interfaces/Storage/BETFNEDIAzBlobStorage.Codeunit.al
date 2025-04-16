@@ -336,10 +336,10 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
 
         // add line break
         CRLF := '';
-        case this.BETFNEDISetup."Export File Line Break" of
-            this.BETFNEDISetup."Export File Line Break"::Windows:
+        case this.BETFNEDISetup."ExportFileLineBreak" of
+            this.BETFNEDISetup."ExportFileLineBreak"::Windows:
                 CRLF := TypeHelper.CRLFSeparator();
-            this.BETFNEDISetup."Export File Line Break"::Unix:
+            this.BETFNEDISetup."ExportFileLineBreak"::Unix:
                 CRLF := TypeHelper.LFSeparator();
         end;
 

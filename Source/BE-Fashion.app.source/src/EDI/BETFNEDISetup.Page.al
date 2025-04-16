@@ -252,6 +252,13 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("Export File Line Break"; Rec."Export File Line Break")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#37883 Pending - Replaced by enum: use ExportFileLineBreak instead (Removed-On-Version)';
+                        ObsoleteTag = '26.0';
+                        Visible = false;
+                    }
+                    field("ExportFileLineBreak"; Rec."ExportFileLineBreak")
+                    {
                     }
                     field("Export File Add BOM"; Rec."Export File Add BOM")
                     {
