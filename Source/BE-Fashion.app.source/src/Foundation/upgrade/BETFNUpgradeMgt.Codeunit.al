@@ -248,6 +248,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeSendPackageDataToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetSendPackageDataOptionToEnumTag());
         end;
+
+        // Change Import/Export File Encoding Option to Enum in "BET FN EDI Setup"
+        if not UpgradeTagMgt.HasUpgradeTag(GetEDIFileEncodingToEnumTag()) then begin
+            ChangeEDIFileEncodingToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetEDIFileEncodingToEnumTag());
+        end;
+
     end;
 
     #region MoveBrandPictures
@@ -1904,6 +1911,37 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     #endregion  UpgradeSendPackageDataToEnum
+
+    #region EDISetupFileEncoding
+
+    /// <summary>
+    /// Change File Encoding Option to Enum. #37882
+    /// </summary>
+    procedure ChangeEDIFileEncodingToEnum()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Reset();
+
+        if not BETFNEDISetup.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDISetup."ImportFileEncoding" := Enum::"BET FN EDI File Encoding".FromInteger(BETFNEDISetup."Import File Encoding" + 1);
+            BETFNEDISetup."ExportFileEncoding" := Enum::"BET FN EDI File Encoding".FromInteger(BETFNEDISetup."Export File Encoding" + 1);
+            BETFNEDISetup.Modify();
+        until BETFNEDISetup.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetEDIFileEncodingToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37882-FileEncodingToEnum-20250415');
+    end;
+
+    #endregion EDISetupFileEncoding
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -1946,5 +1984,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetEDIEventJournalFieldTag());
         PerCompanyUpgradeTags.Add(GetEDIEventTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetSendPackageDataOptionToEnumTag());
+        PerCompanyUpgradeTags.Add(GetEDIFileEncodingToEnumTag());
     end;
 }

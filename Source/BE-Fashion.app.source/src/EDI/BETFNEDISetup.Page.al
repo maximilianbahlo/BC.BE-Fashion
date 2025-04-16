@@ -232,8 +232,22 @@ page 5079440 "BET FN EDI Setup"
                     Caption = 'File Encoding';
                     field("Import File Encoding"; Rec."Import File Encoding")
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#37882 Pending - Replace by enum: use ImportFileEncoding instead (Removed-On-Version)';
+                        ObsoleteTag = '26.0';
+                        Visible = false;
+                    }
+                    field("ImportFileEncoding"; Rec."ImportFileEncoding")
+                    {
                     }
                     field("Export File Encoding"; Rec."Export File Encoding")
+                    {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#37882 Pending - Replace by enum: use ExportFileEncoding instead (Removed-On-Version)';
+                        ObsoleteTag = '26.0';
+                        Visible = false;
+                    }
+                    field("ExportFileEncoding"; Rec."ExportFileEncoding")
                     {
                     }
                     field("Export File Line Break"; Rec."Export File Line Break")

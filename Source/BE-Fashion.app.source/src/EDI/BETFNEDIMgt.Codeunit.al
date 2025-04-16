@@ -26,7 +26,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         CharBuffer: Char;
     begin
         BETFNEDISetup.Get();
-        if BETFNEDISetup."Export File Encoding" <> BETFNEDISetup."Export File Encoding"::"UTF-8" then
+        if BETFNEDISetup."ExportFileEncoding" <> BETFNEDISetup."ExportFileEncoding"::"UTF-8" then
             exit;
 
         if Line[1] = 65279 then

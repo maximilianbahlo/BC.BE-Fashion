@@ -254,14 +254,14 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         CopyStream(TempBlobOutStream, FileInstream);
         Clear(FileInstream);
 
-        case this.BETFNEDISetup."Import File Encoding" of
-            this.BETFNEDISetup."Import File Encoding"::"MS-DOS":
+        case this.BETFNEDISetup."ImportFileEncoding" of
+            this.BETFNEDISetup."ImportFileEncoding"::"MS-DOS":
                 TempBlob.CreateInStream(FileInstream, TextEncoding::MSDos);
-            this.BETFNEDISetup."Import File Encoding"::"UTF-8":
+            this.BETFNEDISetup."ImportFileEncoding"::"UTF-8":
                 TempBlob.CreateInStream(FileInstream, TextEncoding::UTF8);
-            this.BETFNEDISetup."Import File Encoding"::"UTF-16":
+            this.BETFNEDISetup."ImportFileEncoding"::"UTF-16":
                 TempBlob.CreateInStream(FileInstream, TextEncoding::UTF16);
-            this.BETFNEDISetup."Import File Encoding"::WINDOWS:
+            this.BETFNEDISetup."ImportFileEncoding"::WINDOWS:
                 TempBlob.CreateInStream(FileInstream, TextEncoding::Windows);
         end;
 
@@ -323,14 +323,14 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
             exit(false);
         end;
 
-        case this.BETFNEDISetup."Export File Encoding" of
-            this.BETFNEDISetup."Export File Encoding"::"MS-DOS":
+        case this.BETFNEDISetup."ExportFileEncoding" of
+            this.BETFNEDISetup."ExportFileEncoding"::"MS-DOS":
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::MSDos);
-            this.BETFNEDISetup."Export File Encoding"::"UTF-8":
+            this.BETFNEDISetup."ExportFileEncoding"::"UTF-8":
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
-            this.BETFNEDISetup."Export File Encoding"::"UTF-16":
+            this.BETFNEDISetup."ExportFileEncoding"::"UTF-16":
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF16);
-            this.BETFNEDISetup."Export File Encoding"::WINDOWS:
+            this.BETFNEDISetup."ExportFileEncoding"::WINDOWS:
                 TempBlob.CreateOutStream(FileOutStream, TextEncoding::Windows);
         end;
 

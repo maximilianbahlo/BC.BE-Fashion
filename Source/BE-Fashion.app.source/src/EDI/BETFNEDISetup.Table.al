@@ -746,6 +746,15 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Import File Encoding';
             InitValue = "UTF-8";
             ToolTip = 'Specifies the encoding of the import file';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37882 Pending - Replaced by enum: use ImportFileEncoding instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
+        }
+        field(3120; "ImportFileEncoding"; Enum "BET FN EDI File Encoding")
+        {
+            Caption = 'Import File Encoding';
+            InitValue = "UTF-8";
+            ToolTip = 'Specifies the encoding of the import file';
         }
         field(313; "Export File Encoding"; Option)
         {
@@ -754,6 +763,15 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Export File Encoding';
             InitValue = "UTF-8";
             ToolTip = 'Specifies the encoding of the export file.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37882 Pending - Replaced by enum: use ExportFileEncoding instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
+        }
+        field(3130; "ExportFileEncoding"; Enum "BET FN EDI File Encoding")
+        {
+            Caption = 'Export File Encoding';
+            InitValue = "UTF-8";
+            ToolTip = 'Specifies the encoding of the export file';
         }
         field(314; "Export File Line Break"; Option)
         {
@@ -771,7 +789,7 @@ table 5079440 "BET FN EDI Setup"
             trigger OnValidate()
             begin
                 if "Export File Add BOM" then
-                    Rec.TestField("Export File Encoding", Rec."Export File Encoding"::"UTF-8");
+                    Rec.TestField("ExportFileEncoding", Rec."ExportFileEncoding"::"UTF-8");
             end;
         }
     }
