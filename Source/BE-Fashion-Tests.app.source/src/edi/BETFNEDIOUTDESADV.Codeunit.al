@@ -38,6 +38,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header";
         BETFNOUTDESADVLine: Record "BET FN OUT DESADV Line";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTDESADVSourceType: Enum "BET FN EDI OUTDESADV SrcTyp.";
         PostedSaleShipmentNo: Code[20];
     begin
         // [FEATURE] [EDI]
@@ -47,7 +48,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] OUT DESADV Source Type Sales Shipment
         BETFNEDISetup.Get();
-        BETFNEDISetup."OUT DESADV Source Type" := 0;
+        BETFNEDISetup."OUT DESADV SourceType" := BETFNOUTDESADVSourceType::"Sales Shipment";
         BETFNEDISetup.Modify();
 
         // [GIVEN] Central Warehouse Location
@@ -154,6 +155,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         SalesShipmentHeader: Record "Sales Shipment Header";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTDESADVSourceType: Enum "BET FN EDI OUTDESADV SrcTyp.";
         PostedSaleShipmentNo: Code[20];
     begin
         // [FEATURE] [EDI]
@@ -163,7 +165,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] OUT DESADV Source Type Sales Shipment
         BETFNEDISetup.Get();
-        BETFNEDISetup."OUT DESADV Source Type" := 0;
+        BETFNEDISetup."OUT DESADV SourceType" := BETFNOUTDESADVSourceType::"Sales Shipment";
         BETFNEDISetup.Modify();
 
         // [GIVEN] Central Warehouse Location
@@ -215,6 +217,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTDESADVSourceType: Enum "BET FN EDI OUTDESADV SrcTyp.";
         PostedSaleShipmentNo: Code[20];
     begin
         // [FEATURE] [EDI]
@@ -224,7 +227,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] OUT DESADV Source Type Sales Shipment
         BETFNEDISetup.Get();
-        BETFNEDISetup."OUT DESADV Source Type" := 0;
+        BETFNEDISetup."OUT DESADV SourceType" := BETFNOUTDESADVSourceType::"Sales Shipment";
         BETFNEDISetup.Modify();
 
         // [GIVEN] Central Warehouse Location
@@ -281,6 +284,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         SalesShipmentHeader: Record "Sales Shipment Header";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTDESADVSourceType: Enum "BET FN EDI OUTDESADV SrcTyp.";
         PostedSaleShipmentNo: Code[20];
     begin
         // [FEATURE] [EDI]
@@ -290,7 +294,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] OUT DESADV Source Type Posted Warehouse Shipment
         BETFNEDISetup.Get();
-        BETFNEDISetup."OUT DESADV Source Type" := 1;
+        BETFNEDISetup."OUT DESADV SourceType" := BETFNOUTDESADVSourceType::"Posted Warehouse Shipment";
         BETFNEDISetup.Modify();
 
         // [GIVEN] Central Warehouse Location
@@ -348,6 +352,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTDESADVSourceType: Enum "BET FN EDI OUTDESADV SrcTyp.";
     begin
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Posted Warehouse Shipment]
@@ -356,7 +361,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] OUT DESADV Source Type Posted Warehouse Shipment
         BETFNEDISetup.Get();
-        BETFNEDISetup."OUT DESADV Source Type" := 1;
+        BETFNEDISetup."OUT DESADV SourceType" := BETFNOUTDESADVSourceType::"Posted Warehouse Shipment";
         BETFNEDISetup.Modify();
 
         // [GIVEN] Central Warehouse Location
@@ -482,6 +487,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         ReturnShipmentHeader: Record "Return Shipment Header";
         ReturnShipmentLine: Record "Return Shipment Line";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTDESADVSourceType: Enum "BET FN EDI OUTDESADV SrcTyp.";
     begin
         // [FEATURE] [EDI]
         // [SCENARIO] [Create OUT DESADV from Return Shipment]
@@ -490,7 +496,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
 
         // [GIVEN] OUT DESADV Source Type Purchase Return Shipment
         BETFNEDISetup.Get();
-        BETFNEDISetup."OUT DESADV Source Type" := 2;
+        BETFNEDISetup."OUT DESADV SourceType" := BETFNOUTDESADVSourceType::"Purchase Return Shipment";
         BETFNEDISetup.Modify();
 
         // [GIVEN] Central Warehouse Location

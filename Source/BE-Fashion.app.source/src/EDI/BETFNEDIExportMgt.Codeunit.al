@@ -316,8 +316,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 case SourceType of
                     Database::"Posted Whse. Shipment Header":
                         begin
-                            if BETFNEDISetup."OUT DESADV Source Type" <> BETFNEDISetup."OUT DESADV Source Type"::"Posted Warehouse Shipment" then begin
-                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV Source Type"), BETFNEDISetup."OUT DESADV Source Type", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV Source Type"::"Posted Warehouse Shipment");
+                            if BETFNEDISetup."OUT DESADV SourceType" <> BETFNEDISetup."OUT DESADV SourceType"::"Posted Warehouse Shipment" then begin
+                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV SourceType"), BETFNEDISetup."OUT DESADV SourceType", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV SourceType"::"Posted Warehouse Shipment");
                                 exit(false);
                             end;
 
@@ -344,8 +344,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
                     Database::"Sales Shipment Header":
                         begin
-                            if BETFNEDISetup."OUT DESADV Source Type" <> BETFNEDISetup."OUT DESADV Source Type"::"Sales Shipment" then begin
-                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV Source Type"), BETFNEDISetup."OUT DESADV Source Type", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV Source Type"::"Sales Shipment");
+                            if BETFNEDISetup."OUT DESADV SourceType" <> BETFNEDISetup."OUT DESADV SourceType"::"Sales Shipment" then begin
+                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV SourceType"), BETFNEDISetup."OUT DESADV SourceType", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV SourceType"::"Sales Shipment");
                                 exit(false);
                             end;
 
@@ -372,8 +372,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
                     Database::"Return Shipment Header":
                         begin
-                            if not (BETFNEDISetup."OUT DESADV Source Type" = BETFNEDISetup."OUT DESADV Source Type"::"Purchase Return Shipment") then begin
-                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV Source Type"), BETFNEDISetup."OUT DESADV Source Type", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV Source Type"::"Purchase Return Shipment");
+                            if not (BETFNEDISetup."OUT DESADV SourceType" = BETFNEDISetup."OUT DESADV SourceType"::"Purchase Return Shipment") then begin
+                                ErrorText := StrSubstNo(ValueMustBeErr, BETFNEDISetup.FieldCaption("OUT DESADV SourceType"), BETFNEDISetup."OUT DESADV SourceType", BETFNEDISetup.TableCaption(), '', BETFNEDISetup."OUT DESADV SourceType"::"Purchase Return Shipment");
                                 exit(false);
                             end;
 

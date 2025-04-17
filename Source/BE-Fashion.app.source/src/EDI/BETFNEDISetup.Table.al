@@ -416,6 +416,14 @@ table 5079440 "BET FN EDI Setup"
             OptionCaption = 'Sales Shipment,Posted Warehouse Shipment,Purchase Return Shipment';
             OptionMembers = "Sales Shipment","Posted Warehouse Shipment","Purchase Return Shipment";
             ToolTip = 'Specifies the OUT DESADV Source Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37921 Pending - Replaced by enum: use OUT DESADV SourceType instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
+        }
+        field(1270; "OUT DESADV SourceType"; Enum "BET FN EDI OUTDESADV SrcTyp.")
+        {
+            Caption = 'OUT DESADV Source Type';
+            ToolTip = 'Specifies the OUT DESADV Source Type.';
         }
         field(128; "Check BTE Key Sequence"; Boolean)
         {

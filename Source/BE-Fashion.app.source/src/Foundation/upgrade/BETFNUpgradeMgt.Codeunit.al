@@ -255,11 +255,16 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetEDIFileEncodingToEnumTag());
         end;
 
-
         // Change Export File Line Break Option to Enum in "BET FN EDI Setup"
         if not UpgradeTagMgt.HasUpgradeTag(GetExportFileLineBreakToEnumTag()) then begin
             ChangeExportFileLineBreakToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetExportFileLineBreakToEnumTag());
+        end;
+
+        // Change OUT DESADV Source Type Option to Enum in "BET FN EDI Setup"
+        if not UpgradeTagMgt.HasUpgradeTag(GetOUTDESADVSourceTypeToEnumTag()) then begin
+            ChangeOUTDESADVSourceTypeToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetOUTDESADVSourceTypeToEnumTag());
         end;
     end;
 
@@ -1978,6 +1983,35 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion ExportFileLineBreakToEnum
 
+    #region OUTDESADVSourceTypeToEnum
+
+    /// <summary>
+    /// Change OUT DESADV Source Type to Enum. #37921
+    /// </summary>
+    procedure ChangeOUTDESADVSourceTypeToEnum()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Reset();
+
+        if not BETFNEDISetup.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDISetup."OUT DESADV SourceType" := Enum::"BET FN EDI OUTDESADV SrcTyp.".FromInteger(BETFNEDISetup."OUT DESADV Source Type" + 1);
+            BETFNEDISetup.Modify();
+        until BETFNEDISetup.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetOUTDESADVSourceTypeToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-36313-OUTDESADVSourceTypeEnum-20250305');
+    end;
+
+    #endregion OUTDESADVSourceTypeToEnum
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2022,5 +2056,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetSendPackageDataOptionToEnumTag());
         PerCompanyUpgradeTags.Add(GetEDIFileEncodingToEnumTag());
         PerCompanyUpgradeTags.Add(GetExportFileLineBreakToEnumTag());
+        PerCompanyUpgradeTags.Add(GetOUTDESADVSourceTypeToEnumTag());
     end;
 }

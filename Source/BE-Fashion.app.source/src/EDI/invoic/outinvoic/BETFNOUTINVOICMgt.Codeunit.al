@@ -2029,14 +2029,14 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 begin
                     RecRef_P.SetTable(SalesInvoiceLine_LT);
                     EDISetup_LT.Get();
-                    case EDISetup_LT."OUT DESADV Source Type" of
-                        EDISetup_LT."OUT DESADV Source Type"::"Sales Shipment":
+                    case EDISetup_LT."OUT DESADV SourceType" of
+                        EDISetup_LT."OUT DESADV SourceType"::"Sales Shipment":
                             begin
                                 ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
                                 if SalesShipmentLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.") then
                                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date");
                             end;
-                        EDISetup_LT."OUT DESADV Source Type"::"Posted Warehouse Shipment":
+                        EDISetup_LT."OUT DESADV SourceType"::"Posted Warehouse Shipment":
                             if PostedWhseShipmentLine_LT.Get(SalesInvoiceLine_LT."BET FN Posted Whse Shpt No", SalesInvoiceLine_LT."BET FN Posted Whse Shpt Ln No") then begin
                                 ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
                                 ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");

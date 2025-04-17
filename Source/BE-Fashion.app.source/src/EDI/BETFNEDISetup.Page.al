@@ -49,6 +49,13 @@ page 5079440 "BET FN EDI Setup"
                 }
                 field("OUT DESADV Source Type"; Rec."OUT DESADV Source Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37921 Pending - Replaced by enum: use OUT DESADV SourceType instead (Removed-On-Version)';
+                    ObsoleteTag = '26.0';
+                    Visible = true;
+                }
+                field("OUT DESADV SourceType"; Rec."OUT DESADV SourceType")
+                {
                 }
                 field("Default EDI Order Type"; Rec."Default EDI Order Type")
                 {
