@@ -996,7 +996,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                               '',
                                               '',
                                               0,
-                                              0, //Entry Type Transfer
+                                              Enum::"BET FN EDI Inv. Entry Type"::Transfer,
                                               PostingDate_L,
                                               ININVRPTLine_LT."Transfer Qty. (internal)",
                                               ININVRPTHeader_PT."Transfer-From Loc. Code (int.)",
@@ -1011,7 +1011,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                               '',
                                               '',
                                               0,
-                                              2, //Entry Type Negative Adjmt.
+                                              Enum::"BET FN EDI Inv. Entry Type"::NegativeAdj,
                                               PostingDate_L,
                                               ININVRPTLine_LT."Transfer Qty. (internal)",
                                               ININVRPTHeader_PT."Transfer-From Loc. Code (int.)",
@@ -1024,7 +1024,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                               '',
                                               '',
                                               0,
-                                              1, //Entry Type Positive Adjmt.
+                                              Enum::"BET FN EDI Inv. Entry Type"::PositiveAdj, //Entry Type Positive Adjmt.
                                               PostingDate_L,
                                               ININVRPTLine_LT."Transfer Qty. (internal)",
                                               ININVRPTHeader_PT."Transfer-To Loc. Code (int.)",
@@ -1046,7 +1046,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 
-    procedure CreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Option Transfer,PositiveAdj,NegativeAdj; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
+    procedure CreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Enum "BET FN EDI Inv. Entry Type"; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Location_LT: Record Location;
@@ -1201,7 +1201,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                   '',
                                    '',
                                   0,
-                                  0, //Entry Type Transfer
+                                  Enum::"BET FN EDI Inv. Entry Type"::Transfer,
                                   PostingDate_L,
                                   TransferQty_P,
                                   TransferFromLocation_P,
@@ -1216,7 +1216,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                   '',
                                    '',
                                   0,
-                                  2, //Entry Type Negative Adjmt.
+                                  Enum::"BET FN EDI Inv. Entry Type"::NegativeAdj,
                                   PostingDate_L,
                                   TransferQty_P,
                                   TransferFromLocation_P,
@@ -1229,7 +1229,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                   '',
                                    '',
                                   0,
-                                  1, //Entry Type Positive Adjmt.
+                                  Enum::"BET FN EDI Inv. Entry Type"::PositiveAdj,
                                   PostingDate_L,
                                   TransferQty_P,
                                   TransferToLocation_P,
@@ -1501,7 +1501,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                                   '',
                                                   '',
                                                   0,
-                                                  2, //Entry Type Negative Adjmt.
+                                                  Enum::"BET FN EDI Inv. Entry Type"::NegativeAdj,
                                                   PostingDate_L,
                                                   -ININVRPTLine_LT."Inv. Correction Qty. (int.)",
                                                   ININVRPTHeader_PT."Location Code (internal)",
@@ -1514,7 +1514,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                                   '',
                                                   '',
                                                   0,
-                                                  1, //Entry Type Positive Adjmt.
+                                                  Enum::"BET FN EDI Inv. Entry Type"::PositiveAdj,
                                                   PostingDate_L,
                                                   ININVRPTLine_LT."Inv. Correction Qty. (int.)",
                                                   ININVRPTHeader_PT."Location Code (internal)",
@@ -1851,7 +1851,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Option Transfer,PositiveAdj,NegativeAdj; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
+    local procedure OnAfterCreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Enum "BET FN EDI Inv. Entry Type"; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
     begin
     end;
 }
