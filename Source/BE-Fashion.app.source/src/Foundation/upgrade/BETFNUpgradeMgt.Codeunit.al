@@ -266,6 +266,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ChangeOUTDESADVSourceTypeToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetOUTDESADVSourceTypeToEnumTag());
         end;
+
+        // Change Recurrence Option to Interval Enum in "BET FN Export Schedule"
+        if not UpgradeTagMgt.HasUpgradeTag(GetRecurrenceOptionToEnumTag()) then begin
+            UpgradeRecurrenceToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetRecurrenceOptionToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2012,6 +2018,47 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion OUTDESADVSourceTypeToEnum
 
+
+    #region  UpgradeEDIRecurrenceToEnum
+    procedure UpgradeRecurrenceToEnum()
+    var
+        EDIExportSchedule: Record "BET FN Export Schedule";
+        OldOptionValue: Integer;
+    begin
+        EDIExportSchedule.Reset();
+        if not EDIExportSchedule.FindSet(true) then
+            exit;
+
+        repeat
+            OldOptionValue := EDIExportSchedule.Recurrence;
+
+            case OldOptionValue of
+                0:
+                    EDIExportSchedule.Interval := Enum::"BET FN EDI Interval"::Day;
+                1:
+                    EDIExportSchedule.Interval := Enum::"BET FN EDI Interval"::Week;
+                2:
+                    EDIExportSchedule.Interval := Enum::"BET FN EDI Interval"::"Monthly First";
+                3:
+                    EDIExportSchedule.Interval := Enum::"BET FN EDI Interval"::Year;
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            EDIExportSchedule.Modify();
+        until EDIExportSchedule.Next() = 0;
+
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetRecurrenceOptionToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37884-RecurrenceOptionToIntervalEnumChange-20250415');
+    end;
+
+    #endregion  UpgradeSendPackageDataToEnum
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2057,5 +2104,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetEDIFileEncodingToEnumTag());
         PerCompanyUpgradeTags.Add(GetExportFileLineBreakToEnumTag());
         PerCompanyUpgradeTags.Add(GetOUTDESADVSourceTypeToEnumTag());
+        PerCompanyUpgradeTags.Add(GetRecurrenceOptionToEnumTag());
     end;
 }

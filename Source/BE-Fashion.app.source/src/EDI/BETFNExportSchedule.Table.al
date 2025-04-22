@@ -30,6 +30,15 @@ table 5407708 "BET FN Export Schedule"
             OptionCaption = 'Day,Week,Monthly First,Year';
             OptionMembers = Day,Week,"Monthly First",Year;
             ToolTip = 'Specifies the Recurrence.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37884 Pending - Replaced by enum: use Interval instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
+        }
+        field(60; Interval; Enum "BET FN EDI Interval")
+        {
+            Caption = 'Interval';
+            InitValue = Week;
+            ToolTip = 'Specifies the Interval.';
         }
         field(7; "Export on Mondays"; Boolean)
         {
@@ -132,10 +141,10 @@ table 5407708 "BET FN Export Schedule"
         EDIExportSchedule_LT.Reset();
         EDIExportSchedule_LT.SetRange(Code, EDIExportSchedule_PT.Code);
         EDIExportSchedule_LT.FindSet(true);
-        case EDIExportSchedule_LT.Recurrence of
-            EDIExportSchedule_LT.Recurrence::Day:
+        case EDIExportSchedule_LT.Interval of
+            EDIExportSchedule_LT.Interval::Day:
                 EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<+1D>', WorkDate());
-            EDIExportSchedule_LT.Recurrence::Week:
+            EDIExportSchedule_LT.Interval::Week:
                 begin
                     CurrWeekDay_L := Date2DWY(WorkDate(), 1);
                     NoOfDays_L := 0;
@@ -162,9 +171,9 @@ table 5407708 "BET FN Export Schedule"
                     else
                         EDIExportSchedule_LT."Earliest Export Date" := CalcDate(StrSubstNo(EarliestExportDateFormularTxt, NoOfDays_L), WorkDate())
                 end;
-            EDIExportSchedule_LT.Recurrence::"Monthly First":
+            EDIExportSchedule_LT.Interval::"Monthly First":
                 EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<CM+1D>', WorkDate());
-            EDIExportSchedule_LT.Recurrence::Year:
+            EDIExportSchedule_LT.Interval::Year:
                 EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<+1Y>', WorkDate());
         end;
         EDIExportSchedule_LT."Last Export Date" := WorkDate();

@@ -27,9 +27,21 @@ page 5407764 "BET FN Export Schedule List"
                 }
                 field(Recurrence; Rec.Recurrence)
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37884 Pending - Replaced by enum: use Interval instead (Removed-On-Version)';
+                    ObsoleteTag = '26.0';
+
                     trigger OnValidate()
                     begin
                         DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week);
+                    end;
+                }
+                field(Interval; Rec.Interval)
+                {
+                    trigger OnValidate()
+                    begin
+                        DaysEditable_G := (Rec.Interval = Rec.Interval::Week);
                     end;
                 }
                 field("Export on Mondays"; Rec."Export on Mondays")
@@ -120,7 +132,7 @@ page 5407764 "BET FN Export Schedule List"
 
     trigger OnAfterGetCurrRecord()
     begin
-        DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week);
+        DaysEditable_G := (Rec.Interval = Rec.Interval::Week);
     end;
 
     trigger OnAfterGetRecord()
