@@ -205,4 +205,12 @@ page 5079201 "BET FN Fashion Documents Pics"
     begin
         SourceRecordRef := RecordRef;
     end;
+
+    internal procedure SetSourceTable(TableID: Integer; SystemID: Guid)
+    begin
+        if Rec."Source Table" = 0 then
+            Rec."Source Table" := TableID;
+        if IsNullGuid(Rec."Source SystemId") then
+            Rec."Source SystemId" := SystemID;
+    end;
 }

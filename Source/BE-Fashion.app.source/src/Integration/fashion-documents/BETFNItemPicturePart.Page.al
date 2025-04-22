@@ -350,6 +350,7 @@ page 5232583 "BET FN Item Picture Part"
         BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
         BETFNFashionDocumentsPics.SetTableView(BETFNFashionDocument);
         BETFNFashionDocumentsPics.SetShowColour(false);
+        BETFNFashionDocumentsPics.SetSourceTable(Database::Item, Rec.SystemId);
         BETFNFashionDocumentsPics.Run();
     end;
 
