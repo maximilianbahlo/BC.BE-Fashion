@@ -1,0 +1,26 @@
+name: 'Publish2Fashion-DEV-QA'
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *" # Every day at 01:00 am 
+
+env:
+  appVersion: 'Latest'
+  environmentName: 'Fashion-DEV-QA'
+
+jobs:
+  Initialization:
+    runs-on: [ ubuntu-latest ]
+    steps:
+      - name: Trigger Publish To Environment
+        uses: octokit/request-action@v2.x
+        with:
+          route: POST /repos/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment/dispatches
+          owner: ${{ github.repository_owner }}
+          repo: ${{ github.event.repository.name }}
+          workflow_id: PublishToEnvironment.yaml
+          ref: main
+          inputs: '{"appVersion": ${{ env.appVersion }}, "environmentName": ${{ env.environmentName}} }'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GHTOKENWORKFLOW }}

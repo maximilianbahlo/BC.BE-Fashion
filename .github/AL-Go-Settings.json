@@ -15,8 +15,8 @@
       "release/*"
     ]
   },
-  "deployToBE-Fashion-QA": {
-    "EnvironmentName": "BE-Fashion-QA",
+  "deployToFashion-Dev-QA": {
+    "EnvironmentName": "Fashion-Dev-QA",
     "DependencyInstallMode": "ignore",
     "ContinuousDeployment": false,
     "Scope": "Dev",
