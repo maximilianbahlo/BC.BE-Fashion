@@ -9,7 +9,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
     DataCaptionFields = "Item No.";
     DeleteAllowed = false;
     InsertAllowed = false;
-    ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Inventory Matrix";
     SourceTableTemporary = true;
