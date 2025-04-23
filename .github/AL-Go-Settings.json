@@ -12,7 +12,6 @@
   },
   "DeliverToGithubPackages": {
     "Branches": [
-      "main",
       "release/*"
     ]
   },
