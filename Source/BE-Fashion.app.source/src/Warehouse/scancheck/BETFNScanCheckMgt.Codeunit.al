@@ -103,7 +103,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
 
     begin
-        BETFNScanCheckSourceTable.Get(Database::"Transfer Header");
+        GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Transfer Header");
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
@@ -197,7 +197,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferReceiptLine: Record "Transfer Receipt Line";
         LineNo: Integer;
     begin
-        BETFNScanCheckSourceTable.Get(Database::"Transfer Receipt Header");
+        GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Transfer Receipt Header");
 
         TransferReceiptLine.Reset();
         TransferReceiptLine.SetRange("Document No.", TransferReceiptHeader."No.");
@@ -265,7 +265,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         LineNo: Integer;
     begin
-        BETFNScanCheckSourceTable.Get(Database::"Warehouse Receipt Header");
+        GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Warehouse Receipt Header");
 
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
@@ -329,7 +329,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
     begin
-        BETFNScanCheckSourceTable.Get(Database::"BET FN Label Print Job Header");
+        GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"BET FN Label Print Job Header");
 
         //Lagerort muss gefüllt sein, sonst keine Zuordnung im Store Manager möglich
         if BETFNLabelPrintjobHeader."Location Code" = '' then
@@ -361,7 +361,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Item: Record "Item";
         LineNo: Integer;
     begin
-        BETFNScanCheckSourceTable.Get(Database::"Phys. Invt. Record Header");
+        GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Phys. Invt. Record Header");
 
         PhysInvtRecordLine.Reset();
         PhysInvtRecordLine.SetRange("Order No.", PhysInvtRecordHeader."Order No.");
@@ -431,7 +431,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         LineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
     begin
-        BETFNScanCheckSourceTable.Get(Database::"Purchase Header");
+        GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Purchase Header");
 
         // Find Lines
         BETFNPurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -1652,7 +1652,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         NotScannedErr: Label 'Please Scan Items first!';
         ProcessLineTxt: Label 'Processing lines';
     begin
-        ScanCheckSourceTable.Get(BETFNScanCheckHeader."Source Type");
+        GetScanCheckSourceTable(ScanCheckSourceTable, BETFNScanCheckHeader."Source Type");
         ScanCheckSourceTable.TestField("Correction Journal Template");
         ScanCheckSourceTable.TestField("Correction Journal Batch");
 
@@ -1990,7 +1990,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                             if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
                                 // if Overshippment is allowed, modify total quantity and add remaining QtyToAssign to Qty. To Ship
-                                BETFNScanCheckSourceTable.Get(Database::"Purchase Header");
+                                GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Purchase Header");
                                 if BETFNScanCheckSourceTable."Allow Overship" then begin
                                     PurchaseLine.Validate("Over-Receipt Quantity", PurchaseLine."Over-Receipt Quantity" + QtyToAssign);
                                     PurchaseLine.Validate(Quantity, PurchaseLine.Quantity + QtyToAssign);
@@ -2413,6 +2413,22 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     #endregion Kopiert aus CU 6503
 
     #region Hilfsfunktionen
+    internal procedure GetScanCheckSourceTable(var BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table"; DatabaseId: Integer): Boolean
+    var
+        PageManagement: Codeunit "Page Management";
+        ErrorInfo: ErrorInfo;
+        ActionLbl: Label 'Open Scan Check Setup';
+    begin
+        if BETFNScanCheckSourceTable.Get(DatabaseId) then
+            exit(true);
+
+        ErrorInfo.Title := 'Source Table not found';
+        ErrorInfo.Message := 'The source table %1 is not found in the system.';
+        ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
+        ErrorInfo.PageNo(PageManagement.GetPageID(BETFNScanCheckSourceTable));
+        ErrorInfo.AddNavigationAction(ActionLbl);
+        Error(ErrorInfo);
+    end;
 
     procedure OpenScanCheck(DocumentNo: Code[20])
     var

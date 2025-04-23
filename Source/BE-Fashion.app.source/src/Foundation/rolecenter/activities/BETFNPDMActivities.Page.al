@@ -188,4 +188,3 @@ page 5232619 "BET FN PDM Activities"
                 Rec.SetFilter("Salesperson Filter", '%1', UserSetup."Salespers./Purch. Code");
     end;
 }
-

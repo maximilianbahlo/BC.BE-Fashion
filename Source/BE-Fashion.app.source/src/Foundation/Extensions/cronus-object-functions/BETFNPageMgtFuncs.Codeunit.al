@@ -43,6 +43,8 @@ codeunit 5079367 "BET FN Page Mgt Funcs"
                 CardPageID := Page::"BET FN Posted Advice";
             Database::"BET FN Package Header Archive":
                 CardPageID := Page::"BET FN Package Archive";
+            Database::"BET FN Scan Check Source Table":
+                CardPageID := Page::"BET FN Scan Check Source Tabs";
         end;
     end;
 }
