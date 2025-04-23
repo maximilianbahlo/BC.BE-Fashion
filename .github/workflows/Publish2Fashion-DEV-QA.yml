@@ -1,4 +1,7 @@
 name: 'Publish2Fashion-DEV-QA'
+# Github docu: https://docs.github.com/de/rest/actions/workflows?apiVersion=2022-11-28#create-a-workflow-dispatch-event 
+# AL-GO Inspiration: https://github.com/microsoft/AL-Go/issues/1408
+# Action Docu https://github.com/octokit/request-action
 
 on:
   workflow_dispatch:
@@ -16,7 +19,7 @@ jobs:
       - name: Trigger Publish To Environment
         uses: octokit/request-action@v2.x
         with:
-          route: POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
+          route: POST /repos/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment.yaml/dispatches
           owner: ${{ github.repository_owner }}
           repo: ${{ github.event.repository.name }}
           workflow_id: PublishToEnvironment.yml
