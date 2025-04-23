@@ -16,7 +16,7 @@ jobs:
       - name: Trigger Publish To Environment
         uses: octokit/request-action@v2.x
         with:
-          route: POST /repos/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment.yml/dispatches
+          route: POST /repos/BE-terna-OneBC/BC.BE-Fashion/actions/workflows/PublishToEnvironment
           owner: ${{ github.repository_owner }}
           repo: ${{ github.event.repository.name }}
           workflow_id: PublishToEnvironment.yml
