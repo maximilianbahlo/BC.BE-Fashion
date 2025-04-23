@@ -104,6 +104,7 @@ table 5232715 "BET FN Picking Proposal Line"
                         "Quantity man. updated Time" := Time();
                         "Quantity man. updated OrigQty" := xRec.Quantity;
                     end;
+                    PickingPropMgt_LC.UpdatePreselectionSumFieldsFromPickingProposalLine(Rec);
                 end;
             end;
         }

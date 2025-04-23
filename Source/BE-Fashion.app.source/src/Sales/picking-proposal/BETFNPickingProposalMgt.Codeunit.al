@@ -1480,17 +1480,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     until PickingProposalPreselDet_LT.Next() = 0;
 
                     //Menge/Wert zugeteilt auf Zeile Vorauswahl schreiben
-                    PickingProposalLine_LT.Reset();
-                    PickingProposalLine_LT.SetCurrentKey("Document No.", "Source Document", "Source No.", "Sell-to Customer No.");
-                    PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
-                    PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_LT."Document No.");
-                    PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_LT."No.");
-                    PickingProposalLine_LT.CalcSums(Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated");
-
-                    PickingProposalPreselection_LT."Allocable Amount (LCY)" := PickingProposalLine_LT."Amount (LCY)";
-                    PickingProposalPreselection_LT."Allocable Quantity" := PickingProposalLine_LT.Quantity;
-                    PickingProposalPreselection_LT."Not Allocable Amount (LCY)" := PickingProposalLine_LT."Amount (LCY) not allocated";
-                    PickingProposalPreselection_LT."Not Allocable Quantity" := PickingProposalLine_LT."Qty. not allocated";
+                    CalculateAllocationSumFields(PickingProposalPreselection_LT);
                     PickingProposalPreselection_LT.Allocated := true;
                     PickingProposalPreselection_LT.Modify();
                 until PickingProposalPreselection_LT.Next() = 0;
@@ -1576,35 +1566,13 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     procedure PreselectionSetAllocated(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
     var
         PickingProposalPresCust_LT: Record "BET FN Picking Proposal Presel";
-        PickingProposalPresOrder2_LT: Record "BET FN Picking Proposal Presel";
-        PickingProposalPresOrder_LT: Record "BET FN Picking Proposal Presel";
     begin
         PickingProposalPresCust_LT.Reset();
         PickingProposalPresCust_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPresCust_LT.SetRange("Line Type", PickingProposalPresCust_LT."Line Type"::Customer);
         if PickingProposalPresCust_LT.FindSet(true) then
             repeat
-                PickingProposalPresOrder_LT.Reset();
-                PickingProposalPresOrder_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
-                PickingProposalPresOrder_LT.SetRange("Line Type", PickingProposalPresOrder_LT."Line Type"::"Sales Order");
-                PickingProposalPresOrder_LT.SetRange("Sell-to Customer No.", PickingProposalPresCust_LT."Sell-to Customer No.");
-                PickingProposalPresOrder_LT.SetRange("Ship-to Code", PickingProposalPresCust_LT."Ship-to Code");
-                PickingProposalPresOrder_LT.SetRange(Allocated, false);
-                PickingProposalPresCust_LT.Allocated := PickingProposalPresOrder_LT.IsEmpty();
-
-                PickingProposalPresOrder2_LT.Reset();
-                PickingProposalPresOrder2_LT.SetCurrentKey("Document No.", "Line Type", "Sell-to Customer No.");
-                PickingProposalPresOrder2_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
-                PickingProposalPresOrder2_LT.SetRange("Line Type", PickingProposalPresOrder2_LT."Line Type"::"Sales Order");
-                PickingProposalPresOrder2_LT.SetRange("Sell-to Customer No.", PickingProposalPresCust_LT."Sell-to Customer No.");
-                PickingProposalPresOrder2_LT.SetRange("Ship-to Code", PickingProposalPresCust_LT."Ship-to Code");
-                PickingProposalPresOrder2_LT.CalcSums("Allocable Amount (LCY)", "Allocable Quantity",
-                                                      "Not Allocable Amount (LCY)", "Not Allocable Quantity");
-
-                PickingProposalPresCust_LT."Allocable Amount (LCY)" := PickingProposalPresOrder2_LT."Allocable Amount (LCY)";
-                PickingProposalPresCust_LT."Allocable Quantity" := PickingProposalPresOrder2_LT."Allocable Quantity";
-                PickingProposalPresCust_LT."Not Allocable Amount (LCY)" := PickingProposalPresOrder2_LT."Not Allocable Amount (LCY)";
-                PickingProposalPresCust_LT."Not Allocable Quantity" := PickingProposalPresOrder2_LT."Not Allocable Quantity";
+                CalculateSumFieldsLineTypeCustomer(PickingProposalPresCust_LT);
                 PickingProposalPresCust_LT.Modify();
             until PickingProposalPresCust_LT.Next() = 0;
     end;
@@ -2128,6 +2096,85 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             exit(true);
 
         exit(false);
+    end;
+
+    local procedure CalculateAllocationSumFields(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel")
+    var
+        BETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
+
+
+    begin
+        BETFNPickingProposalLine.Reset();
+        BETFNPickingProposalLine.SetCurrentKey("Document No.", "Source Document", "Source No.", "Sell-to Customer No.");
+        BETFNPickingProposalLine.SetRange("Source Document", BETFNPickingProposalLine."Source Document"::"Sales Order");
+        BETFNPickingProposalLine.SetRange("Document No.", BETFNPickingProposalPresel."Document No.");
+        BETFNPickingProposalLine.SetRange("Source No.", BETFNPickingProposalPresel."No.");
+        BETFNPickingProposalLine.CalcSums(Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated");
+
+        BETFNPickingProposalPresel."Allocable Amount (LCY)" := BETFNPickingProposalLine."Amount (LCY)";
+        BETFNPickingProposalPresel."Allocable Quantity" := BETFNPickingProposalLine.Quantity;
+        BETFNPickingProposalPresel."Not Allocable Amount (LCY)" := BETFNPickingProposalLine."Amount (LCY) not allocated";
+        BETFNPickingProposalPresel."Not Allocable Quantity" := BETFNPickingProposalLine."Qty. not allocated";
+    end;
+
+    local procedure CalculateSumFieldsLineTypeCustomer(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel")
+    var
+        BETFNPickingProposalPreselOrder: Record "BET FN Picking Proposal Presel";
+    begin
+        BETFNPickingProposalPreselOrder.Reset();
+        BETFNPickingProposalPreselOrder.SetCurrentKey("Document No.", "Line Type", "Sell-to Customer No.");
+        BETFNPickingProposalPreselOrder.SetRange("Document No.", BETFNPickingProposalPresel."Document No.");
+        BETFNPickingProposalPreselOrder.SetRange("Line Type", BETFNPickingProposalPreselOrder."Line Type"::"Sales Order");
+        BETFNPickingProposalPreselOrder.SetRange("Sell-to Customer No.", BETFNPickingProposalPresel."Sell-to Customer No.");
+        BETFNPickingProposalPreselOrder.SetRange("Ship-to Code", BETFNPickingProposalPresel."Ship-to Code");
+        BETFNPickingProposalPreselOrder.SetRange(Allocated, false);
+        BETFNPickingProposalPresel.Allocated := BETFNPickingProposalPreselOrder.IsEmpty();
+
+        BETFNPickingProposalPreselOrder.SetRange(Allocated);
+        BETFNPickingProposalPreselOrder.CalcSums("Allocable Amount (LCY)", "Allocable Quantity",
+                                              "Not Allocable Amount (LCY)", "Not Allocable Quantity");
+
+        BETFNPickingProposalPresel."Allocable Amount (LCY)" := BETFNPickingProposalPreselOrder."Allocable Amount (LCY)";
+        BETFNPickingProposalPresel."Allocable Quantity" := BETFNPickingProposalPreselOrder."Allocable Quantity";
+        BETFNPickingProposalPresel."Not Allocable Amount (LCY)" := BETFNPickingProposalPreselOrder."Not Allocable Amount (LCY)";
+        BETFNPickingProposalPresel."Not Allocable Quantity" := BETFNPickingProposalPreselOrder."Not Allocable Quantity";
+    end;
+
+    procedure UpdatePreselectionSumFieldsFromPickingProposalLine(BETFNPickingProposalLine: Record "BET FN Picking Proposal Line")
+
+    var
+        BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel";
+        xRecBETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
+    begin
+        xRecBETFNPickingProposalLine.Get(BETFNPickingProposalLine."Document No.", BETFNPickingProposalLine."Line No.");
+
+        BETFNPickingProposalPresel.Reset();
+        BETFNPickingProposalPresel.SetRange("Document No.", BETFNPickingProposalLine."Document No.");
+        BETFNPickingProposalPresel.SetRange("Line Type", BETFNPickingProposalPresel."Line Type"::"Sales Order");
+        BETFNPickingProposalPresel.SetRange("No.", BETFNPickingProposalLine."Source No.");
+        if BETFNPickingProposalPresel.FindSet(true) then
+            repeat
+                CalculateAllocationSumFields(BETFNPickingProposalPresel);
+                BETFNPickingProposalPresel."Allocable Amount (LCY)" += (BETFNPickingProposalLine."Amount (LCY)" - xRecBETFNPickingProposalLine."Amount (LCY)");
+                BETFNPickingProposalPresel."Allocable Quantity" += (BETFNPickingProposalLine.Quantity - xRecBETFNPickingProposalLine.Quantity);
+                BETFNPickingProposalPresel."Not Allocable Amount (LCY)" += (BETFNPickingProposalLine."Amount (LCY) not allocated" - xRecBETFNPickingProposalLine."Amount (LCY) not allocated");
+                BETFNPickingProposalPresel."Not Allocable Quantity" += (BETFNPickingProposalLine."Qty. not allocated" - xRecBETFNPickingProposalLine."Qty. not allocated");
+                BETFNPickingProposalPresel.Modify();
+            until BETFNPickingProposalPresel.Next() = 0;
+
+        BETFNPickingProposalPresel.Reset();
+        BETFNPickingProposalPresel.SetRange("Document No.", BETFNPickingProposalLine."Document No.");
+        BETFNPickingProposalPresel.SetRange("Line Type", BETFNPickingProposalPresel."Line Type"::Customer);
+        BETFNPickingProposalPresel.SetRange("Sell-to Customer No.", BETFNPickingProposalLine."Sell-to Customer No.");
+        BETFNPickingProposalPresel.SetRange("Ship-to Code", BETFNPickingProposalLine."Ship-to Code");
+        if BETFNPickingProposalPresel.FindSet(true) then
+            repeat
+                CalculateSumFieldsLineTypeCustomer(BETFNPickingProposalPresel);
+                BETFNPickingProposalPresel."Allocable Quantity" += (BETFNPickingProposalLine.Quantity - xRecBETFNPickingProposalLine.Quantity);
+                BETFNPickingProposalPresel."Not Allocable Amount (LCY)" += (BETFNPickingProposalLine."Amount (LCY) not allocated" - xRecBETFNPickingProposalLine."Amount (LCY) not allocated");
+                BETFNPickingProposalPresel."Not Allocable Quantity" += (BETFNPickingProposalLine."Qty. not allocated" - xRecBETFNPickingProposalLine."Qty. not allocated");
+                BETFNPickingProposalPresel.Modify();
+            until BETFNPickingProposalPresel.Next() = 0;
     end;
 
     procedure SetSkipAskConfirm(SkipAskConfirm_P: Boolean)
