@@ -2,6 +2,9 @@
   "artifact": "////nextmajor",
   "cacheImageName": "",
   "versioningStrategy": 15,
+  "workflowSchedule": {
+    "cron": "0 2 1,15 * *"
+  },
   "customCodeCops": [
     "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.next.dll"
   ]
