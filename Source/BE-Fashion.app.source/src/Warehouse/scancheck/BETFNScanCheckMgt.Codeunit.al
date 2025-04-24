@@ -1515,6 +1515,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
         ReleaseTransferDocument: Codeunit "Release Transfer Document";
+        BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NotScannedErr: Label 'Please Scan Items first!';
@@ -1628,8 +1629,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferHeader.Get(TransferLine."Document No.");
         case BETFNScanCheckHeader."Scan Check Process Type" of
             BETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
-
-                BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
+                if (this.CheckFashionStandardPostDirectTransfer() and (TransferLine."In-Transit Code" = '')) then
+                    BETFNTransfOrdWithoutTrans.Run(TransferHeader)
+                else
+                    BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
             BETFNScanCheckHeader."Scan Check Process Type"::Receive:
                 BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransferHeader);
             else
@@ -2882,6 +2885,17 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ItemLedgerEntry.CalcSums(Quantity);
             Quantity := ItemLedgerEntry.Quantity;
         end;
+    end;
+
+    local procedure CheckFashionStandardPostDirectTransfer(): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Post direct Transfer with FN" then
+            exit(true)
+        else
+            exit(false);
     end;
 
     #endregion Hilfsfunktionen
