@@ -335,7 +335,8 @@ table 5079200 "BET FN Fashion Setup"
         field(66; "Use Calendar for Sale"; Boolean)
         {
             Caption = 'Use Calendar for Sale';
-            ToolTip = 'Specifies if the Calendar is used for Sale.';
+            ToolTip = 'If this value is not set Promised Delivery Date, Requested Delivery Date and Shipment Date on the sales line are not calculated based on another. When entering Promised Delivery Date on the Sales Header, Shipment Date is filled with the same value.';
+            InitValue = true;
         }
         field(68; "Save Lot-No.-Info-Record"; Boolean)
         {

@@ -98,10 +98,13 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, "Promised Delivery Date", false, false)]
     local procedure OnAfterValidatePromisedDeliveryDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
     begin
         // [cronus-object-functions] Validate "Shipmend Date" with "Promised Delivery Date".
-        SalesHeaderFunctions_LC.OnAfterValidatePromisedDeliveryDate_FN(Rec, xRec, CurrFieldNo);
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use Calendar for Sale" then
+            SalesHeaderFunctions_LC.OnAfterValidatePromisedDeliveryDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, "Ship-to Country/Region Code", false, false)]
