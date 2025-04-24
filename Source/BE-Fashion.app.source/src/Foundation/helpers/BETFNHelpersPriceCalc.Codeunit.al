@@ -162,7 +162,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
 
         PriceListHeader."Amount Type" := AmountType;
         PriceListHeader."Source Type" := SourceType;
-        PriceListHeader."Source No." := SourceNo;
+        PriceListHeader.Validate("Source No.", SourceNo);
         PriceListHeader."Price Type" := PriceType;
         PriceListHeader."Currency Code" := CurrencyCode;
         PriceListHeader.Validate("Starting Date", StartingDate);
