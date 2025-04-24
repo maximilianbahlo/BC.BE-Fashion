@@ -220,9 +220,9 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
-            Caption = 'Qty. Of Proposal Lines';
+            Caption = 'No. Of Proposal Lines';
             InitValue = 2;
-            ToolTip = 'Specifies the Quantity of Proposal Lines.';
+            ToolTip = 'Specifies the number of Proposal Lines.';
         }
         field(23; "Distribution Option"; Option)
         {
