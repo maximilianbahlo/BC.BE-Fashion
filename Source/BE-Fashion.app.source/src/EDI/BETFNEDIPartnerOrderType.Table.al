@@ -19,18 +19,18 @@ table 5407707 "BET FN EDI Partner Order Type"
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
-        field(2; "Order Type"; Option)
+        field(2; "Order Type"; Enum "BET FN EDI Partner Order Type")
         {
             Caption = 'Order Type';
-            OptionCaption = 'Purchase,Sale';
-            OptionMembers = Purchase,Sale;
             ToolTip = 'Specifies the Order Type.';
         }
         field(3; "Order Code"; Code[10])
         {
             Caption = 'Code';
             NotBlank = true;
+#pragma warning disable AL0603 // #37785 Type Option in "BET FN Order Type" will be replaced in the future
             TableRelation = "BET FN Order Type".Code where(Type = field("Order Type"));
+#pragma warning restore AL0603
             ToolTip = 'Specifies the Order Code.';
         }
         field(5; "OUT ORDERS Code"; Code[3])
