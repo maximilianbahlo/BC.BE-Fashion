@@ -9,6 +9,7 @@ codeunit 5079499 "BET FN OnInstall"
         this.AddFashionFeatureKeys();
         this.InsertCueSetup();
         this.SetupReports();
+        this.SetAutoTestMode();
     end;
 
     procedure FirstInsertAllSetups()
@@ -220,5 +221,19 @@ codeunit 5079499 "BET FN OnInstall"
             ReportSelections.Validate("Report ID", ReportID);
             ReportSelections.Insert(true);
         end;
+    end;
+
+    procedure SetAutoTestMode()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        EnvironmentInformation: Codeunit "Environment Information";
+    begin
+        if not BETFNFashionSetup.Get() then
+            exit;
+
+        if EnvironmentInformation.IsSandbox() then begin
+            BETFNFashionSetup."Test Database" := true;
+            BETFNFashionSetup.Modify();
+        end
     end;
 }
