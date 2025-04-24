@@ -272,6 +272,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeRecurrenceToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetRecurrenceOptionToEnumTag());
         end;
+
+        // Change OUT INVOIC Source Type Option to Enum in "BET FN OUT INVOIC Hdr Ext"
+        if not UpgradeTagMgt.HasUpgradeTag(GetOUTINVOICSourceTypeToEnumTag()) then begin
+            ChangeOUTINVOICSourceTypeToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetOUTINVOICSourceTypeToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2013,7 +2019,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure GetOUTDESADVSourceTypeToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit('BeFashion-36313-OUTDESADVSourceTypeEnum-20250305');
+        exit('BeFashion-37921-OUTDESADVSourceTypeEnum-20250417');
     end;
 
     #endregion OUTDESADVSourceTypeToEnum
@@ -2058,6 +2064,37 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     #endregion  UpgradeSendPackageDataToEnum
+
+    #region OUTINVOICSourceTypeToEnum
+
+    /// <summary>
+    /// Change OUT DESADV Source Type to Enum. #37921
+    /// </summary>
+    procedure ChangeOUTINVOICSourceTypeToEnum()
+    var
+        BETFNOUTINVOICHdrExt: Record "BET FN OUT INVOIC Hdr Ext";
+    begin
+        BETFNOUTINVOICHdrExt.Reset();
+
+        if not BETFNOUTINVOICHdrExt.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNOUTINVOICHdrExt."SourceType" := Enum::"BET FN EDI OUT INVOIC SrcType".FromInteger(BETFNOUTINVOICHdrExt."Source Type" + 1);
+            BETFNOUTINVOICHdrExt.Modify();
+        until BETFNOUTINVOICHdrExt.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetOUTINVOICSourceTypeToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37924-OUTINVOICSourceTypeEnum-20250422');
+    end;
+
+    #endregion OUTINVOICSourceTypeToEnum
+
+
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
@@ -2105,5 +2142,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetExportFileLineBreakToEnumTag());
         PerCompanyUpgradeTags.Add(GetOUTDESADVSourceTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetRecurrenceOptionToEnumTag());
+        PerCompanyUpgradeTags.Add(GetOUTINVOICSourceTypeToEnumTag());
     end;
 }

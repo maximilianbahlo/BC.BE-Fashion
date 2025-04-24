@@ -1281,7 +1281,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         OUTINVOICHeaderExtension_LT."Source No." := OUTINVOICHeader_PT."Source No.";
         OUTINVOICHeaderExtension_LT."Source Subtype" := OUTINVOICHeader_PT."Source Subtype";
-        OUTINVOICHeaderExtension_LT."Source Type" := OUTINVOICHeader_PT."Source Type";
+        OUTINVOICHeaderExtension_LT."SourceType" := Enum::"BET FN EDI OUT INVOIC SrcType".FromInteger(OUTINVOICHeader_PT."Source Type");
 
         //1 - 10
         OUTINVOICHeaderExtension_LT."Record Key" := 'INVKO2';
@@ -1760,7 +1760,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         OUTINVOICHeaderExtension_LT."Source No." := OUTINVOICHeader_PT."Source No.";
         OUTINVOICHeaderExtension_LT."Source Subtype" := OUTINVOICHeader_PT."Source Subtype";
-        OUTINVOICHeaderExtension_LT."Source Type" := OUTINVOICHeader_PT."Source Type";
+        OUTINVOICHeaderExtension_LT."SourceType" := Enum::"BET FN EDI OUT INVOIC SrcType".FromInteger(OUTINVOICHeader_PT."Source Type");
 
         //1 - 10
         OUTINVOICHeaderExtension_LT."Record Key" := 'INVKO2';

@@ -26,14 +26,22 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
             Editable = false;
             OptionCaption = 'Sales Invoice,Sales Credit Memo';
             OptionMembers = "Sales Invoice","Sales Credit Memo";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37924 Pending - Replaced by enum: use SourceType instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
+        }
+        field(60; "SourceType"; Enum "BET FN EDI OUT INVOIC SrcType")
+        {
+            Caption = 'Source Type';
+            Editable = false;
         }
         field(7; "Source No."; Code[20])
         {
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = if ("Source Type" = const("Sales Invoice")) "Sales Invoice Header"."No."
+            TableRelation = if ("SourceType" = const("Sales Invoice")) "Sales Invoice Header"."No."
             else
-            if ("Source Type" = const("Sales Credit Memo")) "Sales Cr.Memo Header"."No.";
+            if ("SourceType" = const("Sales Credit Memo")) "Sales Cr.Memo Header"."No.";
         }
         field(8; "Source Subtype"; Integer)
         {
