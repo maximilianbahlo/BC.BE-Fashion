@@ -301,6 +301,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Use Calendar for Purchase"; Rec."Use Calendar for Purchase")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37944 Pending - No functionality behind field (will be removed on version 29)';
+                    ObsoleteTag = '26.0';
                 }
                 field("Img Attachment Type (Purchase)"; Rec."Img Attachment Type (Purchase)")
                 {

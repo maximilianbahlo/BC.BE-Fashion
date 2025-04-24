@@ -774,6 +774,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// EnableUseCalendarForPurchase.
     /// </summary>
+    [Obsolete('#37944 Pending removal - No functionality behind field (will be removed on version 29)', '26.0')]
     procedure EnableUseCalendarForPurchase()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -787,6 +788,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// DisableUseCalendarForPurchase.
     /// </summary>
+    [Obsolete('#37944 Pending removal - No functionality behind field (will be removed on version 29)', '26.0')]
     procedure DisableUseCalendarForPurchase()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

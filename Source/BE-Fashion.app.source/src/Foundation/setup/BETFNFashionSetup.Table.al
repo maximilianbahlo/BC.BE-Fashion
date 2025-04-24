@@ -329,6 +329,9 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(65; "Use Calendar for Purchase"; Boolean)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37944 Pending - No functionality behind field (will be removed on version 29)';
+            ObsoleteTag = '26.0';
             Caption = 'Use Calendar for Purchase';
             ToolTip = 'Specifies if Calendar is used for Purchase.';
         }
