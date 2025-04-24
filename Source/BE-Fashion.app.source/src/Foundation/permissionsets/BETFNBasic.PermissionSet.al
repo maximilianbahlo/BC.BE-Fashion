@@ -488,7 +488,9 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Stock Shlf Prot Ln" = RIMD,
                 tabledata "BET FN Stocktaking Depr" = RIMD,
                 tabledata "BET FN Stocktaking Depr Invt" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN Transfer Order Stats" = RIMD,
+#pragma warning restore AL0432
                 tabledata "BET FN Value Added Serv. Ass." = RIMD,
                 tabledata "BET FN Value Added Serv.GrLine" = RIMD,
                 tabledata "BET FN Value Added Serv. Group" = RIMD,

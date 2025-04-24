@@ -4,9 +4,11 @@
 /// </summary>
 page 5407540 "BET FN Transfer Order Stats"
 {
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#36361 Pending - Module not used/ not working properly (Will be removed-On-Version 29)';
+    ObsoleteTag = '26.0';
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Transfer Order Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;
