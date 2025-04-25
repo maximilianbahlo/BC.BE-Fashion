@@ -21,8 +21,8 @@ BE-terna Fashion providing solutions for the fashion industry using Business Cen
     - [Commit Message Guidelines](https://github.com/BE-terna-OneBC/BC.BE-Fashion/blob/22ba0ff35973978a767ac19f77d9c325fa475773/.github/copilot/CopilotCommitMessageInstructions.yml)
  
 ## Testing
-- [BE-Fashion Cloud Environemnt](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/BE-Fashion)
-- [QA](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/BE-Fashion-QA)
+- [BE-Fashion Cloud Environemnt](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/Fashion-DEV)
+- [QA](https://businesscentral.dynamics.com/ff76d581-3569-4f50-9fe6-81d7f3166345/Fashion-DEV-QA)
 
 ## Delivery
 - Feed: https://nuget.pkg.github.com/be-terna-onebc/index.json
