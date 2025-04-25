@@ -37,4 +37,50 @@
 		],
 		"description": "Snippet: Obsolete Reason, Tag, State"
 	},
+	"AL-LaunchLocalhost": {
+		"prefix": "BE-Dev-LaunchLocalHostInit",
+		"description": "Snippet: Launch configuration for a BC AL server on localhost with customizable server parameter",
+		"body": [
+			"{",
+			"\t\"version\": \"0.2.0\",",
+			"\t\"configurations\": [",
+			"\t\t{",
+			"\t\t\t\"type\": \"al\",",
+			"\t\t\t\"request\": \"launch\",",
+			"\t\t\t\"name\": \"Local Docker\",",
+			"\t\t\t\"server\": \"http://${1:ContainerName}\",",
+			"\t\t\t\"port\": 7049,",
+			"\t\t\t\"serverInstance\": \"BC\",",
+			"\t\t\t\"authentication\": \"${2|Windows, UserPassword|}\",",
+			"\t\t\t\"startupObjectId\": ${3:22},",
+			"\t\t\t\"startupObjectType\": \"Page\",",
+			"\t\t\t\"breakOnError\": \"ExcludeTry\",",
+			"\t\t\t\"launchBrowser\": true,",
+			"\t\t\t\"schemaUpdateMode\": \"ForceSync\"",
+			"\t\t}",
+			"\t]",
+			"}"
+		]
+	},
+	"AL-Fashion-DEV-QA": {
+		"prefix": "BE-Dev-LaunchFashionDEVQA",
+		"description": "Snippet: Launch configuration for Fashion DEV QA",
+		"body": [
+			"{",
+			"\t\"name\": \"Fashion-DEV-QA\",",
+			"\t\"request\": \"launch\",",
+			"\t\"type\": \"al\",",
+			"\t\"environmentType\": \"Sandbox\",",
+			"\t\"environmentName\": \"Fashion-DEV-QA\",",
+			"\t\"startupObjectId\": 22,",
+			"\t\"startupObjectType\": \"Page\",",
+			"\t\"breakOnError\": \"All\",",
+			"\t\"tenant\": \"ff76d581-3569-4f50-9fe6-81d7f3166345\",",
+			"\t\"launchBrowser\": true,",
+			"\t\"enableLongRunningSqlStatements\": true,",
+			"\t\"enableSqlInformationDebugger\": true,",
+			"\t\"schemaUpdateMode\": \"ForceSync\"",
+			"}"
+		]
+	}
 }

@@ -16,8 +16,8 @@ codeunit 92042 "BET FN Posting Group Helper"
         // Fashion AG Buchungsgruppen
         Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
         Item.Validate("VAT Prod. Posting Group", 'VAT19');
-        Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
-        Item.Validate("Inventory Posting Group", '1');
+        Item.Validate("VAT Bus. Posting Gr. (Price)", 'INLAND');
+        Item.Validate("Inventory Posting Group", 'FERTIG');
     end;
 
     procedure SetDefaultPostinggroupsToItemCategory(var ItemCategory: Record "Item Category")
@@ -28,9 +28,9 @@ codeunit 92042 "BET FN Posting Group Helper"
         if IsHandled then
             exit;
 
-        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'BET FN HANDEL');
-        ItemCategory.Validate("BET FN Def Inventory Post Gr", '1');
-        ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'NATIONAL');
+        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'HANDEL');
+        ItemCategory.Validate("BET FN Def Inventory Post Gr", 'FERTIG');
+        ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'INLAND');
     end;
 
     procedure GetDefaultVendorVATBusPostingGroup() VATBusPostingGroup: Code[20]
@@ -41,7 +41,7 @@ codeunit 92042 "BET FN Posting Group Helper"
         if IsHandled then
             exit;
 
-        VATBusPostingGroup := 'NATIONAL';
+        VATBusPostingGroup := 'INLAND';
         exit(VATBusPostingGroup);
     end;
 
@@ -53,7 +53,7 @@ codeunit 92042 "BET FN Posting Group Helper"
         if IsHandled then
             exit;
 
-        VATBusPostingGroup := 'NATIONAL';
+        VATBusPostingGroup := 'INLAND';
         exit(VATBusPostingGroup);
     end;
 

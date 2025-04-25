@@ -202,7 +202,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -358,7 +358,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -513,7 +513,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ShadowLocation.Modify();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -881,7 +881,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ShadowLocation.Modify();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);

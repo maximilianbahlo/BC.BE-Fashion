@@ -195,7 +195,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Customer.Modify();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
@@ -325,7 +325,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Customer.Modify();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
@@ -450,7 +450,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Customer.Modify();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');
@@ -571,7 +571,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNEAN.FindFirst();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -720,7 +720,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNEAN.FindFirst();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -868,7 +868,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNEAN.FindFirst();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -1109,7 +1109,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Customer.Modify();
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] GLN for Customer
         BETFNLibraryEDI.CreateGLN(BETFNGLNSender, '9529869130457');

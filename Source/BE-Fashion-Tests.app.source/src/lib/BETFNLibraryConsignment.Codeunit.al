@@ -31,7 +31,7 @@ codeunit 92059 "BET FN Library - Consignment"
             exit;
 
         ItemCategory."BET FN Rtl Con Def Gen Prod PG" := 'HANDEL';
-        ItemCategory."BET FN Rtl Con Def Inv Prod PG" := '1';
+        ItemCategory."BET FN Rtl Con Def Inv Prod PG" := 'FERTIG';
         ItemCategory.Modify(true);
     end;
 

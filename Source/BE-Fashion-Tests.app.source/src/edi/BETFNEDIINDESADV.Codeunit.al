@@ -397,7 +397,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] GLN for Vendor
         BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');

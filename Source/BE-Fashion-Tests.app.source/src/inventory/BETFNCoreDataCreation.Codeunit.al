@@ -249,7 +249,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -370,7 +370,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -474,7 +474,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -597,7 +597,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -700,7 +700,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine."No." := ItemNo;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -812,7 +812,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -906,7 +906,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
@@ -1009,7 +1009,7 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
         TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
         TempPurchaseLine."Vendor Item No." := VendorItemNo;
-        TempPurchaseLine."Posting Group" := '1';
+        TempPurchaseLine."Posting Group" := 'FERTIG';
         TempPurchaseLine.Description := ItemDescription;
         TempPurchaseLine."Order Date" := WorkDate();
         TempPurchaseLine."Buy-from Vendor No." := Vendor."No.";
