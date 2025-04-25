@@ -26,6 +26,17 @@
       "feature/*"
     ]
   },
+  "deployToFashion-Dev": {
+    "EnvironmentName": "Fashion-Dev",
+    "DependencyInstallMode": "ignore",
+    "ContinuousDeployment": false,
+    "Scope": "Dev",
+    "SyncMode": "ForceSync",
+    "Branches": [
+      "main",
+      "feature/*"
+    ]
+  },
   "deliverToAppSource": {
     "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
     "continuousDelivery": false,

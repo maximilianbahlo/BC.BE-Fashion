@@ -1,4 +1,4 @@
-name: 'Publish2Fashion-DEV-QA'
+name: 'Publish2Fashion-DEV'
 # Github docu: https://docs.github.com/de/rest/actions/workflows?apiVersion=2022-11-28#create-a-workflow-dispatch-event 
 # AL-GO Inspiration: https://github.com/microsoft/AL-Go/issues/1408
 # Action Docu https://github.com/octokit/request-action
@@ -10,7 +10,7 @@ on:
 
 env:
   appVersion: 'Latest'
-  environmentName: 'Fashion-DEV-QA'
+  environmentName: 'Fashion-DEV'
 
 jobs:
   Initialization:
