@@ -77,54 +77,55 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         SalesHeader_PT.Validate("Shipping Agent Code", SalesShipmentHeader_PT."Shipping Agent Code");
         SalesHeader_PT.Validate("Shipping Agent Service Code", SalesShipmentHeader_PT."Shipping Agent Service Code");
         SalesHeader_PT."Shipment Method Code" := SalesShipmentHeader_PT."Shipment Method Code";
+        if UpdateInvoiceHeaderWithFieldsFromShipment() then begin
+            if (SalesShipmentHeader_PT."Ship-to Name" <> SalesHeader_PT."Ship-to Name") or
+               (SalesShipmentHeader_PT."Ship-to Name 2" <> SalesHeader_PT."Ship-to Name 2") or
+               (SalesShipmentHeader_PT."Ship-to Address" <> SalesHeader_PT."Ship-to Address") or
+               (SalesShipmentHeader_PT."Ship-to Address 2" <> SalesHeader_PT."Ship-to Address 2") or
+               (SalesShipmentHeader_PT."Ship-to City" <> SalesHeader_PT."Ship-to City") or
+               (SalesShipmentHeader_PT."Ship-to Post Code" <> SalesHeader_PT."Ship-to Post Code") or
+               (SalesShipmentHeader_PT."Ship-to County" <> SalesHeader_PT."Ship-to County") or
+               (SalesShipmentHeader_PT."Ship-to Country/Region Code" <> SalesHeader_PT."Ship-to Country/Region Code")
+            then begin
+                SalesHeader_PT."Ship-to Code" := SalesShipmentHeader_PT."Ship-to Code";
+                SalesHeader_PT."Ship-to Name" := SalesShipmentHeader_PT."Ship-to Name";
+                SalesHeader_PT."Ship-to Name 2" := SalesShipmentHeader_PT."Ship-to Name 2";
+                SalesHeader_PT."Ship-to Address" := SalesShipmentHeader_PT."Ship-to Address";
+                SalesHeader_PT."Ship-to Address 2" := SalesShipmentHeader_PT."Ship-to Address 2";
+                SalesHeader_PT."Ship-to City" := SalesShipmentHeader_PT."Ship-to City";
+                SalesHeader_PT."Ship-to Post Code" := SalesShipmentHeader_PT."Ship-to Post Code";
+                SalesHeader_PT.Validate("Ship-to County", SalesShipmentHeader_PT."Ship-to County");
+                SalesHeader_PT.Validate("Ship-to Country/Region Code", SalesShipmentHeader_PT."Ship-to Country/Region Code");
+            end;
 
-        if (SalesShipmentHeader_PT."Ship-to Name" <> SalesHeader_PT."Ship-to Name") or
-           (SalesShipmentHeader_PT."Ship-to Name 2" <> SalesHeader_PT."Ship-to Name 2") or
-           (SalesShipmentHeader_PT."Ship-to Address" <> SalesHeader_PT."Ship-to Address") or
-           (SalesShipmentHeader_PT."Ship-to Address 2" <> SalesHeader_PT."Ship-to Address 2") or
-           (SalesShipmentHeader_PT."Ship-to City" <> SalesHeader_PT."Ship-to City") or
-           (SalesShipmentHeader_PT."Ship-to Post Code" <> SalesHeader_PT."Ship-to Post Code") or
-           (SalesShipmentHeader_PT."Ship-to County" <> SalesHeader_PT."Ship-to County") or
-           (SalesShipmentHeader_PT."Ship-to Country/Region Code" <> SalesHeader_PT."Ship-to Country/Region Code")
-        then begin
-            SalesHeader_PT."Ship-to Code" := SalesShipmentHeader_PT."Ship-to Code";
-            SalesHeader_PT."Ship-to Name" := SalesShipmentHeader_PT."Ship-to Name";
-            SalesHeader_PT."Ship-to Name 2" := SalesShipmentHeader_PT."Ship-to Name 2";
-            SalesHeader_PT."Ship-to Address" := SalesShipmentHeader_PT."Ship-to Address";
-            SalesHeader_PT."Ship-to Address 2" := SalesShipmentHeader_PT."Ship-to Address 2";
-            SalesHeader_PT."Ship-to City" := SalesShipmentHeader_PT."Ship-to City";
-            SalesHeader_PT."Ship-to Post Code" := SalesShipmentHeader_PT."Ship-to Post Code";
-            SalesHeader_PT.Validate("Ship-to County", SalesShipmentHeader_PT."Ship-to County");
-            SalesHeader_PT.Validate("Ship-to Country/Region Code", SalesShipmentHeader_PT."Ship-to Country/Region Code");
+            SalesHeader_PT."Bill-to Name" := SalesShipmentHeader_PT."Bill-to Name";
+            SalesHeader_PT."Bill-to Name 2" := SalesShipmentHeader_PT."Bill-to Name 2";
+            SalesHeader_PT."Bill-to Address" := SalesShipmentHeader_PT."Bill-to Address";
+            SalesHeader_PT."Bill-to Address 2" := SalesShipmentHeader_PT."Bill-to Address 2";
+            SalesHeader_PT."Bill-to City" := SalesShipmentHeader_PT."Bill-to City";
+            SalesHeader_PT."Bill-to Contact" := SalesShipmentHeader_PT."Bill-to Contact";
+            SalesHeader_PT."Bill-to Post Code" := SalesShipmentHeader_PT."Bill-to Post Code";
+            SalesHeader_PT."Bill-to County" := SalesShipmentHeader_PT."Bill-to County";
+            SalesHeader_PT."Bill-to Country/Region Code" := SalesShipmentHeader_PT."Bill-to Country/Region Code";
+
+            SalesHeader_PT."Sell-to Customer Name" := SalesShipmentHeader_PT."Sell-to Customer Name";
+            SalesHeader_PT."Sell-to Customer Name 2" := SalesShipmentHeader_PT."Sell-to Customer Name 2";
+            SalesHeader_PT."Sell-to Address" := SalesShipmentHeader_PT."Sell-to Address";
+            SalesHeader_PT."Sell-to Address 2" := SalesShipmentHeader_PT."Sell-to Address 2";
+            SalesHeader_PT."Sell-to City" := SalesShipmentHeader_PT."Sell-to City";
+            SalesHeader_PT."Sell-to Contact" := SalesShipmentHeader_PT."Sell-to Contact";
+            SalesHeader_PT."Sell-to Post Code" := SalesShipmentHeader_PT."Sell-to Post Code";
+            SalesHeader_PT."Sell-to County" := SalesShipmentHeader_PT."Sell-to County";
+            SalesHeader_PT."Sell-to Country/Region Code" := SalesShipmentHeader_PT."Sell-to Country/Region Code";
+
+            SalesHeader_PT."BET FN Agent No" := SalesShipmentHeader_PT."BET FN Agent No";
+            SalesHeader_PT."Invoice Disc. Code" := SalesShipmentHeader_PT."Invoice Disc. Code";
+            SalesHeader_PT."Invoice Discount Calculation" := SalesShipmentHeader_PT."BET FN Invoice Discount Calcu";
+            SalesHeader_PT."Invoice Discount Value" := SalesShipmentHeader_PT."BET FN Invoice Discount Value";
+            SalesHeader_PT."BET FN Order Season" := SalesShipmentHeader_PT."BET FN Order Season";
+            SalesHeader_PT."BET FN Order Type Variable" := SalesShipmentHeader_PT."BET FN Order Type Variable";
+            SalesHeader_PT."BET FN Freight Cost From Shop" := SalesShipmentHeader_PT."BET FN Freight Cost From Shop";
         end;
-
-        SalesHeader_PT."Bill-to Name" := SalesShipmentHeader_PT."Bill-to Name";
-        SalesHeader_PT."Bill-to Name 2" := SalesShipmentHeader_PT."Bill-to Name 2";
-        SalesHeader_PT."Bill-to Address" := SalesShipmentHeader_PT."Bill-to Address";
-        SalesHeader_PT."Bill-to Address 2" := SalesShipmentHeader_PT."Bill-to Address 2";
-        SalesHeader_PT."Bill-to City" := SalesShipmentHeader_PT."Bill-to City";
-        SalesHeader_PT."Bill-to Contact" := SalesShipmentHeader_PT."Bill-to Contact";
-        SalesHeader_PT."Bill-to Post Code" := SalesShipmentHeader_PT."Bill-to Post Code";
-        SalesHeader_PT."Bill-to County" := SalesShipmentHeader_PT."Bill-to County";
-        SalesHeader_PT."Bill-to Country/Region Code" := SalesShipmentHeader_PT."Bill-to Country/Region Code";
-
-        SalesHeader_PT."Sell-to Customer Name" := SalesShipmentHeader_PT."Sell-to Customer Name";
-        SalesHeader_PT."Sell-to Customer Name 2" := SalesShipmentHeader_PT."Sell-to Customer Name 2";
-        SalesHeader_PT."Sell-to Address" := SalesShipmentHeader_PT."Sell-to Address";
-        SalesHeader_PT."Sell-to Address 2" := SalesShipmentHeader_PT."Sell-to Address 2";
-        SalesHeader_PT."Sell-to City" := SalesShipmentHeader_PT."Sell-to City";
-        SalesHeader_PT."Sell-to Contact" := SalesShipmentHeader_PT."Sell-to Contact";
-        SalesHeader_PT."Sell-to Post Code" := SalesShipmentHeader_PT."Sell-to Post Code";
-        SalesHeader_PT."Sell-to County" := SalesShipmentHeader_PT."Sell-to County";
-        SalesHeader_PT."Sell-to Country/Region Code" := SalesShipmentHeader_PT."Sell-to Country/Region Code";
-
-        SalesHeader_PT."BET FN Agent No" := SalesShipmentHeader_PT."BET FN Agent No";
-        SalesHeader_PT."Invoice Disc. Code" := SalesShipmentHeader_PT."Invoice Disc. Code";
-        SalesHeader_PT."Invoice Discount Calculation" := SalesShipmentHeader_PT."BET FN Invoice Discount Calcu";
-        SalesHeader_PT."Invoice Discount Value" := SalesShipmentHeader_PT."BET FN Invoice Discount Value";
-        SalesHeader_PT."BET FN Order Season" := SalesShipmentHeader_PT."BET FN Order Season";
-        SalesHeader_PT."BET FN Order Type Variable" := SalesShipmentHeader_PT."BET FN Order Type Variable";
-        SalesHeader_PT."BET FN Freight Cost From Shop" := SalesShipmentHeader_PT."BET FN Freight Cost From Shop";
 
         OnFillSalesHeaderInvFieldsFromSaleShpHeader_FNBeforeModifySalesHeader(SalesHeader_PT, SalesShipmentHeader_PT);
 
@@ -292,6 +293,15 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                 DialogMgt_LC.CloseDialog();
             end;
         end;
+    end;
+
+    local procedure UpdateInvoiceHeaderWithFieldsFromShipment(): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        exit(not BETFNFashionSetup."Skip update address on Sls Inv");
+
     end;
 
     [IntegrationEvent(false, false)]

@@ -620,6 +620,11 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
             ToolTip = 'Specifies the number-series for Registered Freight Lists.';
         }
+        field(132; "Skip update address on Sls Inv"; Boolean)
+        {
+            Caption = 'Skip update address info on sales invoice';
+            ToolTip = 'Specifies if updating the address info on sales invoice from sales shipment header should be skipped. Activate this switch if Sell-to Customer and Bill-to Customer are different.';
+        }
         field(140; "Package Scan Nos."; Code[20])
         {
             Caption = 'Package Scans';

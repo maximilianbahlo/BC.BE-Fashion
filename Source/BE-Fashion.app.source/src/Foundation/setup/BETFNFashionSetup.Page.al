@@ -258,6 +258,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Overwrite ExtDocNo on SlsHdr"; Rec."Overwrite ExtDocNo on SlsHdr")
                 {
                 }
+                field("Skip update address on Sls Inv"; Rec."Skip update address on Sls Inv")
+                {
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';
