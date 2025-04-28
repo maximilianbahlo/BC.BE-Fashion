@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   # TODO activate Schedule again when we have a solution for the dependency tree problem (Fashion Demo Data --> Fashion; FashionCommerceConnector --> Fashion)
   # schedule:
-  #   - cron: "0 1 * * *" # Every day at 01:00 am 
+  #   - cron: "0 2 * * 1-5"
 
 env:
   appVersion: 'Latest'
