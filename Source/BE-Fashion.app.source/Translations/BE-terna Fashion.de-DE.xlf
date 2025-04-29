@@ -36659,13 +36659,13 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 5050846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if updating the address info on sales invoice from sales shipment header should be skipped. Activate this switch if Sell-to Customer and Bill-to Customer are different.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert, ob eine Aktualisierung der Adressinformationen auf einer Verkaufsrechnung aus der Verkaufslieferung übersprungen werden soll. Aktivieren Sie den Schalter falls Verk. an Deb.-Nr. und Rech. an Deb.-Nr. unterschiedlich sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip update address on Sls Inv - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 5050846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skip update address info on sales invoice</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kein Update von Adressinformationen auf Verkaufsrechnung aus der Verkaufslieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip update address on Sls Inv - Property Caption</note>
         </trans-unit>
