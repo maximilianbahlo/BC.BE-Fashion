@@ -31055,13 +31055,13 @@
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3936921926 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the OUT DESADV Source Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'OUT DESADV Herkunftsart' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT DESADV SourceType - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3936921926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT DESADV Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">OUT DESADV Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT DESADV SourceType - Property Caption</note>
         </trans-unit>
@@ -32189,13 +32189,13 @@
         </trans-unit>
         <trans-unit id="Table 1839218334 - Field 2809088769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Interval.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Wiederholung' an</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Export Schedule - Field Interval - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1839218334 - Field 2809088769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Interval</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wiederholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Export Schedule - Field Interval - Property Caption</note>
         </trans-unit>
@@ -86087,7 +86087,7 @@
         </trans-unit>
         <trans-unit id="Table 1199988538 - Field 3996861631 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT INVOIC Hdr Ext - Field SourceType - Property Caption</note>
         </trans-unit>
@@ -299813,55 +299813,55 @@
         </trans-unit>
         <trans-unit id="Enum 1212875848 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BET FN EDI Interval</source>
-          <target state="needs-translation"/>
+          <target state="translated">BET FN EDI Interval</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Interval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1212875848 - EnumValue 765772952 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Day</source>
-          <target state="needs-translation"/>
+          <target state="translated">Tag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Interval - EnumValue Day - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1212875848 - EnumValue 293603713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Monthly First</source>
-          <target state="needs-translation"/>
+          <target state="translated">Monatserster</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Interval - EnumValue Monthly First - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1212875848 - EnumValue 572629000 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Week</source>
-          <target state="needs-translation"/>
+          <target state="translated">Woche</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Interval - EnumValue Week - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1212875848 - EnumValue 2832340769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Year</source>
-          <target state="needs-translation"/>
+          <target state="translated">Jahr</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Interval - EnumValue Year - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 537391140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Inventory Entry Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">EDI Bestandsumlagerungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Inv. Entry Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 537391140 - EnumValue 2331585408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Negative Adjustment</source>
-          <target state="needs-translation"/>
+          <target state="translated">Abgang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Inv. Entry Type - EnumValue NegativeAdj - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 537391140 - EnumValue 2528498008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Positive Adjustment</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zugang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Inv. Entry Type - EnumValue PositiveAdj - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 537391140 - EnumValue 4224198349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer</source>
-          <target state="needs-translation"/>
+          <target state="translated">Umlagerung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Inv. Entry Type - EnumValue Transfer - Property Caption</note>
         </trans-unit>
@@ -299873,19 +299873,19 @@
         </trans-unit>
         <trans-unit id="Enum 502358757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT INVOIC Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">OUT INVOIC Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVOIC SrcType - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 502358757 - EnumValue 1708100201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Credit Memo</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufsgutschrift</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVOIC SrcType - EnumValue Sales Credit Memo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 502358757 - EnumValue 4034894651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Invoice</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufsrechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUT INVOIC SrcType - EnumValue Sales Invoice - Property Caption</note>
         </trans-unit>
@@ -299933,43 +299933,43 @@
         </trans-unit>
         <trans-unit id="Enum 18609231 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT DESADV Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">OUT DESADV Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUTDESADV SrcTyp. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 18609231 - EnumValue 3823601336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Warehouse Shipment</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gebuchter Warenausgang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUTDESADV SrcTyp. - EnumValue Posted Warehouse Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 18609231 - EnumValue 3593461227 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Return Shipment</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkaufsrücklieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUTDESADV SrcTyp. - EnumValue Purchase Return Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 18609231 - EnumValue 2746818404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Shipment</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufslieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI OUTDESADV SrcTyp. - EnumValue Sales Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 366179245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Partner Order Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Partner Auftragsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Order Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 366179245 - EnumValue 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Order Type - EnumValue Purchase - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 366179245 - EnumValue 2315137949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Partner Order Type - EnumValue Sale - Property Caption</note>
         </trans-unit>
