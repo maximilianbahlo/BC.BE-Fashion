@@ -21408,14 +21408,12 @@
         <trans-unit id="Table 1683961293 - Field 3751779878 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of Proposal Lines.</source>
           <target state="needs-adaptation">Gibt die Menge der Vorschlagszeilen an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Qty. of Proposal Lines - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1683961293 - Field 3751779878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Of Proposal Lines</source>
           <target state="needs-adaptation">Anzahl Mengenvorschlagszeilen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Hdr Purch - Field Qty. of Proposal Lines - Property Caption</note>
         </trans-unit>
@@ -36659,6 +36657,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip manual whse event test - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 5050846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if updating the address info on sales invoice from sales shipment header should be skipped. Activate this switch if Sell-to Customer and Bill-to Customer are different.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip update address on Sls Inv - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 5050846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skip update address info on sales invoice</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip update address on Sls Inv - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1991071364 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Source for the Colour Description.</source>
           <target state="translated">Gibt die Quelle für die Farbbeschreibung an.</target>
@@ -36836,7 +36846,6 @@
         <trans-unit id="Table 3778302012 - Field 1323133667 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>If this value is not set Promised Delivery Date, Requested Delivery Date and Shipment Date on the sales line are not calculated based on another. When entering Promised Delivery Date on the Sales Header, Shipment Date is filled with the same value.</source>
           <target state="translated">Wenn "Kalender für Verkauf nutzen" nicht aktiviert ist, werden die Felder zugesagtes Lieferdatum, gewünschtes Lieferdatum und Warenausgangsdatum nicht in Abhängigkeit der anderen Felder  berechnet. Wird das zugesagte Lieferdatum auf dem Verkaufskopf eingegeben, wird der eingegebene Wert auch in das Feld Warenausgangsdatum geschrieben. Ist "Kalender für Verkauf nutzen" aktiv greift das Business Central Standardverhalten.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use Calendar for Sale - Property ToolTip</note>
         </trans-unit>
@@ -191708,7 +191717,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 184293840 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Colour Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zu filternden Artikelfarben an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control ColourFiler - Property ToolTip</note>
         </trans-unit>
@@ -191720,7 +191729,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 1982178049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Company Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den zu filternden Mandanten an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control CompanyFilter - Property ToolTip</note>
         </trans-unit>
@@ -191738,7 +191747,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 539546824 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Date Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Datumsfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control DateFilter - Property ToolTip</note>
         </trans-unit>
@@ -191750,7 +191759,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 1430287263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelkategoriefilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control ItemCategoryFilter - Property ToolTip</note>
         </trans-unit>
@@ -191762,7 +191771,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 1553686271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control ItemFilter - Property ToolTip</note>
         </trans-unit>
@@ -191774,7 +191783,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 3267737623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Lagerortfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control LocationFilter - Property ToolTip</note>
         </trans-unit>
@@ -191786,7 +191795,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 2642279814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Price Group Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Preisgruppenfilter zur Filterung der Lagerorte an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control PriceGroupFilter - Property ToolTip</note>
         </trans-unit>
@@ -191828,7 +191837,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 733261799 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Season Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Saisonfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control SeasonFilter - Property ToolTip</note>
         </trans-unit>
@@ -191846,7 +191855,7 @@
         </trans-unit>
         <trans-unit id="Page 3681566809 - Control 1151459472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Vendor Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Kreditorenfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx - Control VendorFilter - Property ToolTip</note>
         </trans-unit>
@@ -200774,7 +200783,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1982178049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Company Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den zu filternden Mandanten an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control CompanyFilter - Property ToolTip</note>
         </trans-unit>
@@ -200792,7 +200801,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 539546824 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Date Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Datumsfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control DateFilter - Property ToolTip</note>
         </trans-unit>
@@ -200804,7 +200813,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1430287263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelkategoriefilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control ItemCategoryFilter - Property ToolTip</note>
         </trans-unit>
@@ -200816,7 +200825,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1553686271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control ItemFilter - Property ToolTip</note>
         </trans-unit>
@@ -200828,7 +200837,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 3267737623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Lagerortfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control LocationFilter - Property ToolTip</note>
         </trans-unit>
@@ -200888,7 +200897,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 733261799 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Season Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Saisonfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control SeasonFilter - Property ToolTip</note>
         </trans-unit>
@@ -200906,7 +200915,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1151459472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Vendor Filter.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Kreditorenfilter an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control VendorFilter - Property ToolTip</note>
         </trans-unit>
