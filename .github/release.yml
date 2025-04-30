@@ -4,6 +4,7 @@ changelog:
       - devops
       - events
       - internal
+      - test
   categories:
     - title: New Features
       labels: 
