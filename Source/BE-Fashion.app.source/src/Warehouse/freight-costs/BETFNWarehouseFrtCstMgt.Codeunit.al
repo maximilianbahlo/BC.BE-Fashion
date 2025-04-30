@@ -636,7 +636,8 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                                 ShippingCost_LT.SetRange("Country Code", GetShipmentperShippingUnits_LQ.Ship_to_Country_Region_Code);
                                 ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetShipmentperShippingUnits_LQ.Count_);
                                 ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
-
+                                ShippingCost_LT.SetRange("Shipping Unit", ShippingUnit_P);
+                                
                                 FindShippingCosts_L := ShippingCost_LT.FindFirst();
                                 if FindShippingCosts_L then begin
                                     FindShippingCosts_P := FindShippingCosts_L;
