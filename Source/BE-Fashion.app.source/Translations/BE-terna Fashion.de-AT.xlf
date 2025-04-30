@@ -32189,7 +32189,7 @@
         </trans-unit>
         <trans-unit id="Table 1839218334 - Field 2809088769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Interval.</source>
-          <target state="translated">Gibt 'Wiederholung' an</target>
+          <target state="translated">Gibt 'Wiederholung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Export Schedule - Field Interval - Property ToolTip</note>
         </trans-unit>
@@ -34163,13 +34163,13 @@
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 2061769581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if an image will be adjusted for the thumbnail, so that it isn't cut off.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob ein Bild für die Miniaturansicht angepasst werden soll, damit es nicht abgeschnitten wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Adjust Resolution - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 2061769581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Adjust Resolution</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auflösung anpassen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Adjust Resolution - Property Caption</note>
         </trans-unit>
@@ -34247,13 +34247,13 @@
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 3889848687 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the heigth/width default resolution for the thumbnail.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Standardauflösung (Höhe/Breite) für das Thumbnail an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Default Resolution - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 3889848687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Resolution</source>
-          <target state="needs-translation"/>
+          <target state="translated">Standardauflösung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Default Resolution - Property Caption</note>
         </trans-unit>
