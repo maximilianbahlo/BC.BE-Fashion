@@ -15,7 +15,9 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37729 - Page is no longer needed. It will be removed in a future release.';
+    ObsoleteTag = '26.0';
     layout
     {
         area(Content)
