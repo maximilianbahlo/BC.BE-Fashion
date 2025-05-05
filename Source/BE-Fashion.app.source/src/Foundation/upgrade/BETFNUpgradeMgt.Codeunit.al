@@ -1895,7 +1895,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                     EDIPartner."SendPackageData" := Enum::"BET FN EDI Send Package Data"::"No Package";
                 1:
                     EDIPartner."SendPackageData" := Enum::"BET FN EDI Send Package Data"::Basic;
-                2:
+                2, 3:
                     EDIPartner."SendPackageData" := Enum::"BET FN EDI Send Package Data"::Detail;
                 else
                     Error('Unexpected Option Value: %1', OldOptionValue);
@@ -1916,7 +1916,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                     OUTDESADVHeader."SendPackageData" := Enum::"BET FN EDI Send Package Data"::"No Package";
                 1:
                     OUTDESADVHeader."SendPackageData" := Enum::"BET FN EDI Send Package Data"::Basic;
-                2:
+                2, 3:
                     OUTDESADVHeader."SendPackageData" := Enum::"BET FN EDI Send Package Data"::Detail;
                 else
                     Error('Unexpected Option Value: %1', OldOptionValue);
