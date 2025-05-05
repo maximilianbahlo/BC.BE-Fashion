@@ -362,6 +362,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     /// </summary>
     /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
     /// <param name="AskConfirm_P">Boolean.</param>
+    [Obsolete('#37669 Pending removal - moved to EDI (29.0)', '26.0')]
     procedure CreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; AskConfirm_P: Boolean)
     var
         InvoiceListLine2_LT: Record "BET FN Collective Inv Lt Ln";
@@ -384,7 +385,9 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             if not ConfirmManagement.GetResponse(DoYouWantToSendContainedDataQst, false) then
                 exit;
 
+#pragma warning disable AL0432
         CheckCreateEDIINVOIC(InvoiceListHeader_PT);
+#pragma warning restore AL0432
 
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
@@ -438,6 +441,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     /// CheckCreateEDIINVOIC.
     /// </summary>
     /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
+    [Obsolete('#37669 Pending removal - moved to EDI (29.0)', '26.0')]
     procedure CheckCreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";

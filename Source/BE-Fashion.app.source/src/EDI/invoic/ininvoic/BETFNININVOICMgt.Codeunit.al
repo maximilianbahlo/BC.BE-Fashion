@@ -2101,4 +2101,114 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         Purchaseline_PT."BET FN Diff Amt IN INVOIC" := InvoiceLineAmount_L - Purchaseline_PT."BET FN IN INVOICE Amount";
 
     end;
+
+    /// <summary>
+    /// CreateEDIINVOIC.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
+    internal procedure CreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; AskConfirm_P: Boolean)
+    var
+        InvoiceListLine2_LT: Record "BET FN Collective Inv Lt Ln";
+        InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
+        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        SalesCreditMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
+        DocumentCreated_L: Boolean;
+        Database_L: Integer;
+        CreateOUTINVOICTxt: Label 'Create OUT INVOIC';
+        DoYouWantToSendContainedDataQst: Label 'Do you really want to send the contained data as EDI INVOIC?';
+        NoDocumentCreatedMsg: Label 'No Document created.';
+    begin
+        InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
+
+        if AskConfirm_P then
+            if not ConfirmManagement.GetResponse(DoYouWantToSendContainedDataQst, false) then
+                exit;
+
+        CheckCreateEDIINVOIC(InvoiceListHeader_PT);
+
+        InvoiceListLine_LT.Reset();
+        InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
+        InvoiceListLine_LT.SetRange("OUT INVOIC Created", false);
+        if InvoiceListLine_LT.FindSet(true) then begin
+            DialogMgt_LC.OpenDialog(InvoiceListLine_LT.Count(), CreateOUTINVOICTxt);
+            repeat
+                Clear(EDIExportHandler_LT);
+                Clear(EDIExportMgt_LC);
+                Clear(Database_L);
+                case InvoiceListLine_LT."Source Document Type" of
+                    InvoiceListLine_LT."Source Document Type"::Invoice:
+                        begin
+                            SalesInvoiceHeader_LT.Get(InvoiceListLine_LT."Source Document No.");
+                            Database_L := Database::"Sales Invoice Header";
+                        end;
+                    InvoiceListLine_LT."Source Document Type"::"Credit Memo":
+                        begin
+                            SalesCreditMemoHeader_LT.Get(InvoiceListLine_LT."Source Document No.");
+                            Database_L := Database::"Sales Cr.Memo Header";
+                        end;
+                    else
+                        InvoiceListLine_LT.FieldError("Source Document Type");
+                end;
+
+                if EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database_L,
+                                                               0,
+                                                               InvoiceListLine_LT."Source Document No.",
+                                                               EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",
+                                                               EDIExportHandler_LT,
+                                                               EDIExportHandler_LT.Status::Create,
+                                                               true,
+                                                               Enum::"BET FN EDI OUT Processing Type"::" ")
+                then begin
+                    InvoiceListLine2_LT.Get(InvoiceListLine_LT."Document No.", InvoiceListLine_LT."Line No.");
+                    InvoiceListLine2_LT."EDI Export Entry No." := EDIExportHandler_LT."Entry No.";
+                    InvoiceListLine2_LT."OUT INVOIC Created" := true;
+                    InvoiceListLine2_LT.Modify();
+                    DocumentCreated_L := true;
+                end;
+
+                DialogMgt_LC.UpdateDialog(0);
+            until InvoiceListLine_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+            if not DocumentCreated_L and GuiAllowed() then
+                Message(NoDocumentCreatedMsg);
+        end;
+    end;
+
+    /// <summary>
+    /// CheckCreateEDIINVOIC.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
+    internal procedure CheckCreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
+    var
+        InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
+        Customer_LT: Record Customer;
+        SalesCreditMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+    begin
+        InvoiceListLine_LT.Reset();
+        InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
+        InvoiceListLine_LT.SetRange("OUT INVOIC Created", false);
+        if InvoiceListLine_LT.FindSet(true) then
+            repeat
+                case InvoiceListLine_LT."Source Document Type" of
+                    InvoiceListLine_LT."Source Document Type"::Invoice:
+                        begin
+                            SalesInvoiceHeader_LT.Get(InvoiceListLine_LT."Source Document No.");
+                            Customer_LT.Get(SalesInvoiceHeader_LT."Sell-to Customer No.");
+                            Customer_LT.TestField("BET FN EDI Partner Code");
+                        end;
+                    InvoiceListLine_LT."Source Document Type"::"Credit Memo":
+                        begin
+                            SalesCreditMemoHeader_LT.Get(InvoiceListLine_LT."Source Document No.");
+                            Customer_LT.Get(SalesCreditMemoHeader_LT."Sell-to Customer No.");
+                            Customer_LT.TestField("BET FN EDI Partner Code");
+                        end;
+                end;
+            until InvoiceListLine_LT.Next() = 0;
+    end;
 }

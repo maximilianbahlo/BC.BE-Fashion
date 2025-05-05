@@ -388,8 +388,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
         if ReturnRecHeader."BET FN Intercompany Source No" <> '' then
             exit;
-        if ReturnRecHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
-            exit;
 
         SalesHeader.Reset();
         SalesHeader.Init();

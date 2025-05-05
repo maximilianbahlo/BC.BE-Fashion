@@ -4,24 +4,6 @@
 /// </summary>
 tableextension 5407857 "BET FN Item Ext" extends Item
 {
-
-    // EDI, [fashion-documents], KBS, [consignment], NOS, PDM, [adv-text]
-    // 
-    //                        - Keys "Item Category Code,Product Group Code" und "Ingredient,Item Category Code,Product Group Code" angepasst
-    //                          "CheckTransactionData_FN", "AssistEditIngredients_FN", "CheckItemNo2_FN" ausgelagert in COD5079410
-    //                          Ident Numbers Type - OnValidate(), Season - OnValidate(), Brand - OnValidate(),
-    //                          DeleteRelatedData(), Replenishment by - OnValidate(), Division - OnValidate(),
-    //                          Main Waregroup - OnValidate(), NOS Starting Date - OnValidate(),
-    //                          NOS Ending Date - OnValidate(), NOS - OnValidate(), FDim1 - OnValidate(),
-    //                          FDim2 - OnValidate(), FDim3 - OnValidate(), FDim4 - OnValidate(), FDim5 - OnValidate(),
-    //                          FDim6 - OnValidate(), FDim7 - OnValidate(), FDim8 - OnValidate(), FDim9 - OnValidate(),
-    //                          FDim10 - OnValidate(), Purchase Type - OnValidate(), Ingredient - OnValidate(),
-    //                          Depository Item - OnValidate(), No Check Unit Cost necessary - OnValidate(),
-    //                          Webshop Item - OnValidate(), Retail Consigment Type - OnValidate(),
-    //                          Item Category Code - OnValidate(), Vendor No. - OnValidate(),
-    //                          Base Unit of Measure - OnValidate() in COD5407812 ausgelagert
-    //                        - Product Group Code: ObsoleteState=Removed gesetzt
-
     fields
     {
         field(5079204; "BET FN Identification Nos Type"; Option)
@@ -562,13 +544,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             ToolTip = 'Specifies the Collection.';
         }
         #endregion FN Manufacturing
-        #region [edi]
-        field(5079440; "BET FN Created From IN PRICAT"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Created from IN PRICAT';
-        }
-        #endregion [edi]
         field(5079441; "BET FN Creation Date"; Date)
         {
             DataClassification = CustomerContent;
