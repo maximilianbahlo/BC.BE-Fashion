@@ -232,7 +232,7 @@ WithLotNo: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNLibraryIndent: Codeunit "BET FN Library Indent";
@@ -243,8 +243,8 @@ WithLotNo: Boolean)
         if IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series
         BETFNFashionSetup.Get();

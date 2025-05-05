@@ -919,6 +919,45 @@ codeunit 5079260 "BET FN Helpers - Setup"
     end;
 
     /// <summary>
+    /// Set the retail price group in the BE-terna Fashion Setup.
+    /// </summary>
+    internal procedure SetRetailPriceGroup(CustomerPriceGroupCode: Code[10])
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Retail Price Group" := CustomerPriceGroupCode;
+        BETFNFashionSetup.Modify();
+    end;
+
+    internal procedure GetRetailPriceGroup(): Code[10]
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if BETFNFashionSetup.Get() then
+            exit(BETFNFashionSetup."Retail Price Group");
+    end;
+
+    internal procedure SetItemCreationSalesPriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Item Creation Sales Price" := NewType;
+        BETFNFashionSetup.Modify();
+    end;
+
+    internal procedure SetItemCreationPurchasePriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Item Creation Purchase Price" := NewType;
+        BETFNFashionSetup.Modify();
+    end;
+
+    /// <summary>
     /// Initialize EDI Setup with default BTE message names.
     /// </summary>
     procedure SetBTEEDIMessageNames()

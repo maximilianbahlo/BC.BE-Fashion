@@ -279,7 +279,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
     local procedure Initialize()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -294,8 +294,8 @@ codeunit 92060 "BET FN Warehouse Shipment"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

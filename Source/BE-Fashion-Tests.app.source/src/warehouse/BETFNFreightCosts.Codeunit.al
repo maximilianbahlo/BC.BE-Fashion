@@ -304,7 +304,7 @@ codeunit 92026 "BET FN Freight Costs"
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -318,8 +318,8 @@ codeunit 92026 "BET FN Freight Costs"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No. Series
         BETFNFashionSetup.Get();

@@ -8,7 +8,6 @@ codeunit 92030 "BET FN Item Journal Line"
 
     var
         Assert: Codeunit Assert;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryTransfer: Codeunit "BET FN Library - Transfer";
         LibraryInventory: Codeunit "Library - Inventory";
@@ -17,6 +16,7 @@ codeunit 92030 "BET FN Item Journal Line"
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         isInitialized: Boolean;
 
 
@@ -109,8 +109,12 @@ codeunit 92030 "BET FN Item Journal Line"
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
-        PriceListLine: Record "Price List Line";
         Location: Record Location;
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [price-calculation]
         // [SCENARIO] Check if Gross Sales Price LCY fields on item journal line are filled when unit price includes VAT.
@@ -124,13 +128,24 @@ codeunit 92030 "BET FN Item Journal Line"
         // [GIVEN] Create item with variant with sales price 10
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
+        // [GIVEN] Create sales price list for item with customer price group
+        BETFNLibPricing.CreateSalesPriceListForItem(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            BETFNHelpersSetup.GetRetailPriceGroup(),
+            Item."No.",
+            LibraryRandom.RandDecInRange(71, 100, 2),
+            LibraryRandom.RandDecInRange(71, 100, 2)
+        );
+
         // [WHEN] Post negative adjustment
         LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", Location.Code, '', 1);
         ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Sale");
         ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
         ItemJournalLine.Modify();
 
-        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", '');
+        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup(), Item."No.", '');
 
         // [THEN] Unit price must be set as unit amount in item jnl line
         Assert.AreEqual(ItemJournalLine."BET FN Gross Sales Price LCY", PriceListLine."Unit Price", 'sales price differs');
@@ -155,8 +170,8 @@ codeunit 92030 "BET FN Item Journal Line"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         PriceListHeader: Record "Price List Header";
-        PriceListLine: Record "Price List Line";
         ItemLedgerEntry: Record "Item Ledger Entry";
+        PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NullGuid: Guid;
         NextLineNo: Integer;
@@ -167,6 +182,7 @@ codeunit 92030 "BET FN Item Journal Line"
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+        CustomerPriceGroup.Get(BETFNHelpersSetup.GetRetailPriceGroup());
 
         // [GIVEN] Create item and add unit of measure in addition to base unit of measure.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -174,30 +190,29 @@ codeunit 92030 "BET FN Item Journal Line"
 
         // [GIVEN] Create location and add customer price group
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
-        // CustomerPriceGroup.Validate("Price Includes VAT", true);
-        // CustomerPriceGroup.Modify();
-        Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        Location."BET FN Location Price Group" := BETFNHelpersSetup.GetRetailPriceGroup();
         Location.Modify();
 
         // [GIVEN] Create sales prices within the customer price group for base unit of measure and the additional UoM with quantity = 3
-        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                                        '', // Description
-                                        PriceListHeader."Source Group"::Customer, // SourceGroup
-                                        PriceListHeader."Source Type"::"Customer Price Group", // SourceType
-                                        CustomerPriceGroup.Code, // SourceNo
-                                        PriceListHeader."Price Type"::Sale, // PriceType
-                                        CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
-                                        WorkDate(), // StartingDate
-                                        WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Draft, // PriceStatus
-                                        PriceListHeader."Amount Type"::Price, //PriceAmountType
-                                        false,
-                                        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
-                                        '', // BET FN Source No
-                                        0, // BET FN Source Line No
-                                        NullGuid, // BET FN Source ID
-                                        false);
+        BETFNHelpersPriceCalc.CreatePriceListHeader(
+            PriceListHeader,
+            '', // Description
+            PriceListHeader."Source Group"::Customer, // SourceGroup
+            PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+            CustomerPriceGroup.Code, // SourceNo
+            PriceListHeader."Price Type"::Sale, // PriceType
+            CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+            WorkDate(), // StartingDate
+            WorkDate(), // EndingDate
+            PriceListHeader.Status::Draft, // PriceStatus
+            PriceListHeader."Amount Type"::Price, //PriceAmountType
+            false,
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid, // BET FN Source ID
+            false
+        );
         // PriceListHeader."Price Includes VAT" := true;
         // PriceListHeader.Modify();
 
@@ -205,60 +220,62 @@ codeunit 92030 "BET FN Item Journal Line"
         // unit price: 49.95
         // Suggested Retail Price: 49.95
         NextLineNo := 0;
-        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
-        NextLineNo, // LineNo
-        PriceListHeader.Code, // PriceListCode
-        PriceListHeader."Price Type", // PriceType
-        PriceListHeader."Source Type", // SourceType
-        PriceListHeader."Parent Source No.", // ParentSourceNo
-        PriceListHeader."Source No.", // SourceNo
-        PriceListHeader."Amount Type", // AmountType
-        PriceListLine."Asset Type"::Item, // AssetType
-        Item."No.", // AssetNo
-        ItemVariant.Code, // VariantCode
-        PriceListHeader."Starting Date", // StartingDate
-        PriceListHeader."Ending Date", // EndingDate 
-        49.95, // LineValue (Unit Price)
-        0,  // DiscountValue (Line Discount)
-        PriceListHeader.Status,
-        '', // Currency Code
-        Item."Base Unit of Measure", // Unit of Measure Code
-        49.95, // Suggested Retail Price
-        CustomerPriceGroup."Price Includes VAT",
-        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
-        '', // BET FN Source No
-        0, // BET FN Source Line No
-        NullGuid // BET FN Source ID
+        BETFNHelpersPriceCalc.CreatePriceListLine(
+            PriceListLine, // PriceListLine
+            NextLineNo, // LineNo
+            PriceListHeader.Code, // PriceListCode
+            PriceListHeader."Price Type", // PriceType
+            PriceListHeader."Source Type", // SourceType
+            PriceListHeader."Parent Source No.", // ParentSourceNo
+            PriceListHeader."Source No.", // SourceNo
+            PriceListHeader."Amount Type", // AmountType
+            PriceListLine."Asset Type"::Item, // AssetType
+            Item."No.", // AssetNo
+            ItemVariant.Code, // VariantCode
+            PriceListHeader."Starting Date", // StartingDate
+            PriceListHeader."Ending Date", // EndingDate 
+            49.95, // LineValue (Unit Price)
+            0,  // DiscountValue (Line Discount)
+            PriceListHeader.Status,
+            '', // Currency Code
+            Item."Base Unit of Measure", // Unit of Measure Code
+            49.95, // Suggested Retail Price
+            CustomerPriceGroup."Price Includes VAT",
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid // BET FN Source ID
         );
 
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
         Clear(PriceListLine);
-        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
-        NextLineNo, // LineNo
-        PriceListHeader.Code, // PriceListCode
-        PriceListHeader."Price Type", // PriceType
-        PriceListHeader."Source Type", // SourceType
-        PriceListHeader."Parent Source No.", // ParentSourceNo
-        PriceListHeader."Source No.", // SourceNo
-        PriceListHeader."Amount Type", // AmountType
-        PriceListLine."Asset Type"::Item, // AssetType
-        Item."No.", // AssetNo
-        ItemVariant.Code, // VariantCode
-        PriceListHeader."Starting Date", // StartingDate
-        PriceListHeader."Ending Date", // EndingDate 
-        129.95, // LineValue (Unit Price)
-        0,  // DiscountValue (Line Discount)
-        PriceListHeader.Status,
-        '', // Currency Code
-        ItemUnitOfMeasureQty3.Code, // Unit of Measure Code
-        129.95, // Suggested Retail Price
-        CustomerPriceGroup."Price Includes VAT",
-        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
-        '', // BET FN Source No
-        0, // BET FN Source Line No
-        NullGuid // BET FN Source ID
+        BETFNHelpersPriceCalc.CreatePriceListLine(
+            PriceListLine, // PriceListLine
+            NextLineNo, // LineNo
+            PriceListHeader.Code, // PriceListCode
+            PriceListHeader."Price Type", // PriceType
+            PriceListHeader."Source Type", // SourceType
+            PriceListHeader."Parent Source No.", // ParentSourceNo
+            PriceListHeader."Source No.", // SourceNo
+            PriceListHeader."Amount Type", // AmountType
+            PriceListLine."Asset Type"::Item, // AssetType
+            Item."No.", // AssetNo
+            ItemVariant.Code, // VariantCode
+            PriceListHeader."Starting Date", // StartingDate
+            PriceListHeader."Ending Date", // EndingDate 
+            129.95, // LineValue (Unit Price)
+            0,  // DiscountValue (Line Discount)
+            PriceListHeader.Status,
+            '', // Currency Code
+            ItemUnitOfMeasureQty3.Code, // Unit of Measure Code
+            129.95, // Suggested Retail Price
+            CustomerPriceGroup."Price Includes VAT",
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid // BET FN Source ID
         );
 
         PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
@@ -318,6 +335,7 @@ codeunit 92030 "BET FN Item Journal Line"
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+        CustomerPriceGroup.Get(BETFNHelpersSetup.GetRetailPriceGroup());
 
         // [GIVEN] Create item and add unit of measure in addition to base unit of measure.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -325,9 +343,6 @@ codeunit 92030 "BET FN Item Journal Line"
 
         // [GIVEN] Create location and add customer price group
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
-        // CustomerPriceGroup.Validate("Price Includes VAT", true);
-        // CustomerPriceGroup.Modify();
         Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
         Location.Modify();
         LibraryWarehouse.CreateLocationWMS(ToLocation, false, false, false, false, false);
@@ -501,10 +516,12 @@ codeunit 92030 "BET FN Item Journal Line"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        CustomerPriceGroup: Record "Customer Price Group";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -514,8 +531,12 @@ codeunit 92030 "BET FN Item Journal Line"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
+
+        // Create customer price group and set it on fashion setup
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

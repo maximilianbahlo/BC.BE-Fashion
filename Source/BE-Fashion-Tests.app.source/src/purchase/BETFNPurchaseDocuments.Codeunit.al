@@ -1984,7 +1984,7 @@ codeunit 92005 "BET FN Purchase Documents"
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -1998,8 +1998,8 @@ codeunit 92005 "BET FN Purchase Documents"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

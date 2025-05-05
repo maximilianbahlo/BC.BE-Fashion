@@ -227,7 +227,7 @@ codeunit 92037 "BET FN Supplier Portal"
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -240,8 +240,8 @@ codeunit 92037 "BET FN Supplier Portal"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -51,6 +51,7 @@ codeunit 92010 "BET FN Library - Transfer"
         LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation, ToLocation_P, InTransitLocation_P);
         for Counter := 1 to 2 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariantSingleIdent(Item, ItemVariant);
+
             Quantity := LibraryRandom.RandInt(100);
             if PostTransfer_P then
 #pragma warning disable AL0603

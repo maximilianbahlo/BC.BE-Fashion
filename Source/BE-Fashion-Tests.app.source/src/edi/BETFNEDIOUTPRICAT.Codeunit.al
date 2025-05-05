@@ -116,7 +116,7 @@ codeunit 92049 "BET FN EDI OUT PRICAT"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNEDISnglInstBuffer: Codeunit "BET FN EDI Sngl Inst Buffer";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -124,7 +124,7 @@ codeunit 92049 "BET FN EDI OUT PRICAT"
         if IsInitialized then
             exit;
 
-        BETFNCreateFNDemoData.Run();
+        BETFNLazySetup.Run();
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // No Series 

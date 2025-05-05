@@ -761,7 +761,7 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNEDISetup: Record "BET FN EDI Setup";
         SalesHeader: Record "Sales Header";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         LibraryApplicationArea: Codeunit "Library - Application Area";
@@ -781,8 +781,8 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series 
         BETFNEDISetup.Get();

@@ -1454,7 +1454,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         PurchaseHeader: Record "Purchase Header";
         LibraryERM: Codeunit "Library - ERM";
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
@@ -1467,8 +1467,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         if IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series 
         BETFNEDISetup.Get();

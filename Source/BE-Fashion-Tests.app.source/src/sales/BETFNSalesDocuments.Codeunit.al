@@ -949,7 +949,11 @@ codeunit 92003 "BET FN Sales Documents"
         ItemVariant: Record "Item Variant";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
+        PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        CustomerPriceGroup: Record "Customer Price Group";
+        LibraryRandom: Codeunit "Library - Random";
         CustomerNo: Code[20];
     begin
         // [FEATURE] [Sales]
@@ -961,11 +965,22 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create Item. Sales Price has Suggested Retail Price.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNLibPricing.CreateSalesPriceListForItem(
+           PriceListHeader,
+           PriceListLine,
+           PriceListHeader."Source Type"::"Customer Price Group",
+           CustomerPriceGroup.Code,
+           Item."No.",
+           LibraryRandom.RandDecInRange(71, 100, 2),
+           LibraryRandom.RandDecInRange(71, 100, 2)
+       );
+
         // [GIVEN] Create Customer with same Customer Price Group as Sales Price
         CustomerNo := BETFNLibrarySales.CreateCustomerNo();
 
         PriceListLine.Reset();
-        PriceListLine.SetRange("Source No.", 'RETAIL');
+        PriceListLine.SetRange("Source No.", CustomerPriceGroup.Code);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         PriceListLine.SetRange("Price Includes VAT", true);
@@ -1528,21 +1543,25 @@ codeunit 92003 "BET FN Sales Documents"
     procedure CheckGrossSalesPrice()
     var
         SalesHeader: Record "Sales Header";
+        CustomerPriceGroup: Record "Customer Price Group";
         SalesLine: Record "Sales Line";
         Location: Record Location;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // [FEATURE] [Sales]
         // [SCENARIO] Create Sales Order and check gross sales price calculation.
 
         Initialize();
 
-        // [GIVEN] Create location with customer price group 'RETAIL'.
+        // [GIVEN] Create location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        Location.Validate("BET FN Location Price Group", 'RETAIL');
-        Location.Modify();
 
         // [GIVEN] Create Sales Order.
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+
+        // [GIVEN] Update Locaion with Retail Price Group.
+        Location.Validate("BET FN Location Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
+        Location.Modify();
 
         // [WHEN] Find first created sales line
         SalesLine.Reset();
@@ -3624,7 +3643,7 @@ codeunit 92003 "BET FN Sales Documents"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -3641,8 +3660,8 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

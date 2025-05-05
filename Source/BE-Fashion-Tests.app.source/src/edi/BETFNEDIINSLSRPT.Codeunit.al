@@ -158,6 +158,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNEAN: Record "BET FN EAN";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
@@ -172,8 +173,13 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesShipmentHeader: Record "Sales Shipment Header";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and posts Sales Order
@@ -183,6 +189,17 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
 
         // [GIVEN] Item
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+        // [GIVEN] Price List Header and Line
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNLibPricing.CreateSalesPriceListForItem(
+           PriceListHeader,
+           PriceListLine,
+           PriceListHeader."Source Type"::"Customer Price Group",
+           CustomerPriceGroup.Code,
+           Item."No.",
+           LibraryRandom.RandDecInRange(71, 100, 2),
+           LibraryRandom.RandDecInRange(71, 100, 2)
+       );
 
         // [GIVEN] Item EAN
         BETFNEAN.Reset();
@@ -214,7 +231,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNEDIPartner.Modify();
 
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
-        Customer."Customer Price Group" := 'RETAIL';
+        Customer."Customer Price Group" := CustomerPriceGroup.Code;
         Customer."BET FN Transfer Cust Loc Code" := Location.Code;
         Customer."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Customer.Modify();
@@ -314,6 +331,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNEAN: Record "BET FN EAN";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
@@ -328,8 +346,13 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesShipmentHeader: Record "Sales Shipment Header";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and ships Sales Order
@@ -339,6 +362,18 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
 
         // [GIVEN] Item
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Price List Header and Line
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNLibPricing.CreateSalesPriceListForItem(
+           PriceListHeader,
+           PriceListLine,
+           PriceListHeader."Source Type"::"Customer Price Group",
+           CustomerPriceGroup.Code,
+           Item."No.",
+           LibraryRandom.RandDecInRange(71, 100, 2),
+           LibraryRandom.RandDecInRange(71, 100, 2)
+       );
 
         // [GIVEN] Item EAN
         BETFNEAN.Reset();
@@ -370,7 +405,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNEDIPartner.Modify();
 
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
-        Customer."Customer Price Group" := 'RETAIL';
+        Customer."Customer Price Group" := CustomerPriceGroup.Code;
         Customer."BET FN Transfer Cust Loc Code" := Location.Code;
         Customer."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Customer.Modify();
@@ -471,6 +506,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         ShadowLocation: Record Location;
         Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNEAN: Record "BET FN EAN";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
@@ -484,6 +520,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         InventoryPostingSetup: Record "Inventory Posting Setup";
         ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT creates IN SLSRPT Statistic Entries and posts Item Jnl Line
@@ -524,8 +561,9 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNEDIPartner."Realized Sales Price incl. VAT" := true;
         BETFNEDIPartner.Modify();
 
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
-        Customer."Customer Price Group" := 'RETAIL';
+        Customer."Customer Price Group" := CustomerPriceGroup.Code;
         Customer.Validate("BET FN Transfer Cust Loc Code", Location.Code);
         Customer.Validate("BET FN Transfer Customer", true);
         Customer.Validate("BET FN Shadow Location Code", ShadowLocation.Code);
@@ -841,6 +879,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         ShadowLocation: Record Location;
         Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNEAN: Record "BET FN EAN";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
@@ -852,6 +891,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNEDISetup: Record "BET FN EDI Setup";
         InventoryPostingSetup: Record "Inventory Posting Setup";
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         // [FEATURE] [edi]
         // [SCENARIO] Processing IN SLSRPT fails because of missing Customer setup
@@ -892,8 +932,9 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNEDIPartner."Realized Sales Price incl. VAT" := true;
         BETFNEDIPartner.Modify();
 
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
-        Customer."Customer Price Group" := 'RETAIL';
+        Customer."Customer Price Group" := CustomerPriceGroup.Code;
         Customer."BET FN Transfer Cust Loc Code" := '';
         Customer."BET FN Shadow Location Code" := '';
         Customer."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
@@ -973,7 +1014,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNOrderType: Record "BET FN Order Type";
         LibraryERM: Codeunit "Library - ERM";
         BETFNLibSales: Codeunit "BET FN Lib Sales";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
@@ -986,8 +1027,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         if IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series 
         BETFNEDISetup.Get();

@@ -393,7 +393,7 @@ codeunit 92043 "BET FN Order Split"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -407,8 +407,8 @@ codeunit 92043 "BET FN Order Split"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series 
         BETFNFashionSetup.Get();

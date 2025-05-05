@@ -1046,7 +1046,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
     local procedure Initialize()
     var
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
@@ -1056,8 +1056,8 @@ codeunit 92011 "BET FN Transfer Documents"
         if IsInitialized_G then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -101,7 +101,7 @@ codeunit 92035 "BET FN Phys. Inventory"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -114,8 +114,8 @@ codeunit 92035 "BET FN Phys. Inventory"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -411,7 +411,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -424,8 +424,8 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series 
         BETFNEDISetup.Get();

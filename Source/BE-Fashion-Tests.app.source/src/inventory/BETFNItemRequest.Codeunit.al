@@ -668,12 +668,14 @@ codeunit 92032 "BET FN Item Request"
     local procedure Initialize()
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNLocationGroup: Record "BET FN Location Group";
         TransferRoutes: Record "Transfer Route";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         if IsInitialized then
             exit;
@@ -682,13 +684,16 @@ codeunit 92032 "BET FN Item Request"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series
         BETFNItemRequestSetup.get();
         BETFNItemRequestSetup.Validate("Item Request Nos.", LibraryERM.CreateNoSeriesCode());
         BETFNItemRequestSetup.Modify();
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -12,6 +12,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         isInitialized: Boolean;
 
     [Test]
@@ -261,7 +262,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListLine.SetRange("Price List Code", PriceListHeader2.Code);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
@@ -525,7 +526,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListLine.SetRange("Price List Code", PriceListHeader2.Code);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
@@ -797,7 +798,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
@@ -1072,7 +1073,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
@@ -1340,7 +1341,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
                              '',
                              Enum::"Price Source Group"::Customer,
                              Enum::"Price Source Type"::"Customer Price Group",
-                             BETFNFashionSetup."Retail Price Group",
+                             BETFNHelpersSetup.GetRetailPriceGroup(),
                              Enum::"Price Type"::Sale,
                              BETFNINPRICATLine."Currency Code (Sale)", // always LCY
                              BETFNINPRICATLine."Starting Date Price (int.)",
@@ -1395,7 +1396,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
 
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
@@ -1665,7 +1666,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
                              '',
                              Enum::"Price Source Group"::Customer,
                              Enum::"Price Source Type"::"Customer Price Group",
-                             BETFNFashionSetup."Retail Price Group",
+                             BETFNHelpersSetup.GetRetailPriceGroup(),
                              Enum::"Price Type"::Sale,
                              BETFNINPRICATLine."Currency Code (Sale)", // always LCY
                              BETFNINPRICATLine."Starting Date Price (int.)",
@@ -1720,7 +1721,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
 
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
@@ -2551,10 +2552,12 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDISetup: Record "BET FN EDI Setup";
         LibraryERM: Codeunit "Library - ERM";
         PurchaseHeader: Record "Purchase Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        CustomerPriceGroup: Record "Customer Price Group";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -2565,13 +2568,17 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series
         BETFNEDISetup.Get();
         BETFNEDISetup.Validate("IN PRICAT-Nos.", LibraryERM.CreateNoSeriesCode());
         BETFNEDISetup.Modify();
+
+        // Create Customer Price Group and assign to Fashio nSetup
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, '', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

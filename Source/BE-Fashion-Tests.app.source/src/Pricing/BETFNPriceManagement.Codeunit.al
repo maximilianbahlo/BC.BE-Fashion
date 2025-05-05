@@ -12,6 +12,7 @@ codeunit 92022 "BET FN Price Management"
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -23,6 +24,7 @@ codeunit 92022 "BET FN Price Management"
     procedure CheckPostedPriceManagementV16()
     var
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
         BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln";
@@ -30,6 +32,7 @@ codeunit 92022 "BET FN Price Management"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         PriceListHeader: Record "Price List Header";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post price management
@@ -40,6 +43,9 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
         SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create new price management
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -86,16 +92,21 @@ codeunit 92022 "BET FN Price Management"
     procedure UpdateReductionDate()
     var
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Update reduction date on price management and check updated lines
 
         Initialize();
         SetFNSetupReductionLevel(0); // item reduction
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create price management with reduction date = workdate
         BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
@@ -144,6 +155,7 @@ codeunit 92022 "BET FN Price Management"
     procedure PostPriceManagementAndCheckPriceMgtEntriesV16()
     var
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
         BETFNPostedPriceMgtDtlLn: Record "BET FN Posted Price Mgt Dtl Ln";
@@ -152,6 +164,7 @@ codeunit 92022 "BET FN Price Management"
         BETFNPriceMgtEntry: Record "BET FN Price Mgt Entry";
         ItemLedgerEntry: Record "Item Ledger Entry";
         PriceListHeader: Record "Price List Header";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Post price management and check price management entries
@@ -162,6 +175,8 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
         SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create new price management
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -224,7 +239,12 @@ codeunit 92022 "BET FN Price Management"
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
+        PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item
@@ -237,6 +257,19 @@ codeunit 92022 "BET FN Price Management"
 
         // [GIVEN] Create new item and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
+        BETFNLibPricing.CreateSalesPriceListForItem(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            CustomerPriceGroup.Code,
+            Item."No.",
+            LibraryRandom.RandDecInRange(71, 100, 2),
+            LibraryRandom.RandDecInRange(71, 100, 2)
+        );
+
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
 
         // [WHEN] Create new line
@@ -265,7 +298,12 @@ codeunit 92022 "BET FN Price Management"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
+        PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants
@@ -278,6 +316,19 @@ codeunit 92022 "BET FN Price Management"
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
+        BETFNLibPricing.CreateSalesPriceListForItem(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            CustomerPriceGroup.Code,
+            Item."No.",
+            LibraryRandom.RandDecInRange(71, 100, 2),
+            LibraryRandom.RandDecInRange(71, 100, 2)
+        );
+
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
 
         // [WHEN] Create new line
@@ -308,7 +359,12 @@ codeunit 92022 "BET FN Price Management"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
+        PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants and check detail lines
@@ -320,6 +376,19 @@ codeunit 92022 "BET FN Price Management"
 
         // [GIVEN] Create new price mgt line
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
+        BETFNLibPricing.CreateSalesPriceListForItem(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            CustomerPriceGroup.Code,
+            Item."No.",
+            LibraryRandom.RandDecInRange(71, 100, 2),
+            LibraryRandom.RandDecInRange(71, 100, 2)
+        );
+
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
         BETFNPriceMgtLine.Validate("Perform Reduction", true);
@@ -365,8 +434,8 @@ codeunit 92022 "BET FN Price Management"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
-        PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
     begin
         // [FEATURE] [Inventory] [WHS]
         // [SCENARIO] Create price management for one item with item variants that have different sales prices
@@ -380,6 +449,7 @@ codeunit 92022 "BET FN Price Management"
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
         AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
@@ -922,15 +992,6 @@ codeunit 92022 "BET FN Price Management"
         ItemVariant.SetRange("Item No.", Item."No.");
         ItemVariant.FindSet();
         repeat
-            // SalesPrice.Init();
-            // SalesPrice."Sales Type" := SalesPrice."Sales Type"::"Customer Price Group";
-            // SalesPrice."Sales Code" := BETFNPriceMgtHeader."Customer Price Group";
-            // SalesPrice.Validate("Item No.", Item."No.");
-            // SalesPrice.Validate("Variant Code", ItemVariant.Code);
-            // SalesPrice.Validate("Unit Price", BaseUnitPrice);
-            // BaseUnitPrice := BaseUnitPrice + BaseUnitPrice * 0.1;
-            // SalesPrice.insert(true);
-
             CustomerPriceGroup.Get(BETFNPriceMgtHeader."Customer Price Group");
 
             NextLineNo := 0;
@@ -978,9 +1039,9 @@ codeunit 92022 "BET FN Price Management"
     /// <param name="BETFNPriceMgtHeader"></param>
     /// <param name="RedDate"></param>
     /// <param name="CustPriceGroupCode"></param>
-    local procedure CreatePriceManagementHeader(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; RedDate: Date; CustPriceGroupCode: Code[10])
+    internal procedure CreatePriceManagementHeader(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; RedDate: Date; CustPriceGroupCode: Code[10])
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNPriceMgtHeader.Init();
         BETFNPriceMgtHeader."No." := '';
@@ -992,8 +1053,7 @@ codeunit 92022 "BET FN Price Management"
         if CustPriceGroupCode <> '' then
             BETFNPriceMgtHeader.Validate("Customer Price Group", CustPriceGroupCode)
         else begin
-            BETFNFashionSetup.Get();
-            BETFNPriceMgtHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
+            BETFNPriceMgtHeader.Validate("Customer Price Group", BETFNHelpersSetup.GetRetailPriceGroup());
         end;
         BETFNPriceMgtHeader.Modify();
     end;
@@ -1029,7 +1089,7 @@ codeunit 92022 "BET FN Price Management"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
@@ -1042,8 +1102,8 @@ codeunit 92022 "BET FN Price Management"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series for Retail Price Reductions Setup
         BETFNFashionSetup.Get();

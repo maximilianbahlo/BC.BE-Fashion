@@ -59,7 +59,7 @@ codeunit 92101 "BET FN Storemanager"
 
     local procedure Initialize()
     var
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -69,8 +69,8 @@ codeunit 92101 "BET FN Storemanager"
         if IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Activate FN default checks
         BETFNFashionInitialize.EnableDefaultFNChecks();

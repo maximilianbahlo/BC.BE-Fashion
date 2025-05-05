@@ -193,14 +193,14 @@ codeunit 92023 "BET FN Label Print Job"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         if IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series
         BETFNFashionSetup.Get();

@@ -117,6 +117,11 @@ codeunit 92033 "BET FN Library - Item Request"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemJournalLine: Record "Item Journal Line";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo: Integer;
         Counter: Integer;
         Quantity: Integer;
@@ -130,6 +135,17 @@ codeunit 92033 "BET FN Library - Item Request"
         for Counter := 1 to LinesAmount do begin
             Quantity := LibraryRandom.RandIntInRange(10, 20);
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+            BETFNLibPricing.CreateSalesPriceListForItem(
+                PriceListHeader,
+                PriceListLine,
+                PriceListHeader."Source Type"::"Customer Price Group",
+                BETFNHelpersSetup.GetRetailPriceGroup(),
+                Item."No.",
+                LibraryRandom.RandDecInRange(71, 100, 2),
+                LibraryRandom.RandDecInRange(71, 100, 2)
+            );
+
             BETFNLocationAssigned.Reset();
             BETFNLocationAssigned.SetRange("Location Group Code", LocationGroupCodeGlobal);
             BETFNLocationAssigned.FindSet();

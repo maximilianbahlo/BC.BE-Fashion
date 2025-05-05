@@ -42,8 +42,6 @@ codeunit 92001 "BET FN Library - Inventory"
         FashionSetup: Record "BET FN Fashion Setup";
         BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
         BETFNEDISnglInstBuffer: Codeunit "BET FN EDI Sngl Inst Buffer";
-        RandomRetailSalesPrice: Decimal;
-        RandomWSSalesPrice: Decimal;
         IsHandled: Boolean;
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
@@ -56,20 +54,6 @@ codeunit 92001 "BET FN Library - Inventory"
 
             // Fashion AG posting groups
             BETFNPostingGroupHelper.SetDefaultPostingGroupsToItem(Item);
-
-            // LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup, VATPostingSetup."VAT Calculation Type"::"Normal VAT", 19);
-            // LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
-
-            // Item.Validate("Gen. Prod. Posting Group", GeneralPostingSetup."Gen. Prod. Posting Group");
-            // Item.Validate("VAT Prod. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
-            // Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
-            //Item.Validate("Inventory Posting Group", '1');
-
-            // LibraryERM.CreateGeneralPostingSetupInvt(GeneralPostingSetup);
-            // LibraryERM.SetGeneralPostingSetupPurchAccounts(GeneralPostingSetup);
-            // LibraryERM.SetGeneralPostingSetupSalesAccounts(GeneralPostingSetup);
-            // LibraryERM.SetGeneralPostingSetupMfgAccounts(GeneralPostingSetup);
-            // GeneralPostingSetup.Modify(true);
 
             CreateBrand(BETFNBrand);
             Item.Validate("BET FN Brand", BETFNBrand.Code);
@@ -109,23 +93,6 @@ codeunit 92001 "BET FN Library - Inventory"
             end;
             OnCreateItemFNBeforeModifyItem(Item);
             Item.Modify(true);
-        end;
-
-        // Sales Price
-        RandomRetailSalesPrice := LibraryRandom.RandDecInRange(71, 100, 2);
-        RandomWSSalesPrice := LibraryRandom.RandDecInRange(51, 70, 2);
-
-        IsHandled := false;
-        OnBeforeValidateCustomerPriceGroups(CustomerPriceGroup, IsHandled);
-        if not IsHandled then begin
-            CustomerPriceGroup.Get('RETAIL');
-            CustomerPriceGroup.Get('WS');
-
-            // Sales Price - V16
-            CustomerPriceGroup.Get('RETAIL');
-            CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", RandomRetailSalesPrice, RandomRetailSalesPrice);
-            CustomerPriceGroup.Get('WS');
-            CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'WS', Item."No.", RandomWSSalesPrice, RandomWSSalesPrice);
         end;
 
         // EDI Unit Of Measure
@@ -952,98 +919,6 @@ codeunit 92001 "BET FN Library - Inventory"
         BinContent.SetRange("Zone Code", Bin."Zone Code");
         BinContent.SetRange("Bin Code", Bin.Code);
         BinContent.SetRange("Item No.", ItemNo);
-    end;
-
-    /// <summary>
-    /// Create price list header with a single line for the given params.
-    /// </summary>
-    /// <param name="PriceListHeader"></param>
-    /// <param name="PriceListLine"></param>
-    /// <param name="PriceType"></param>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="PriceAssetType"></param>
-    /// <param name="AssetNo"></param>
-    /// <param name="PriceStatus"></param>
-    /// <param name="UnitPrice"></param>
-    /// <param name="SuggestedUnitPrice"></param>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
-    begin
-        LibraryPriceCalculation.CreatePriceHeader(
-    PriceListHeader, PriceType, SourceType, SourceNo);
-        LibraryPriceCalculation.CreateSalesPriceLine(
-            PriceListLine, PriceListHeader.Code, PriceListHeader."Source Type", PriceListHeader."Source No.",
-            PriceAssetType, AssetNo);
-        PriceListLine."Unit Price" := UnitPrice;
-        PriceListLine.Status := PriceStatus;
-        PriceListLine."BET FN Suggested Retail Price" := SuggestedUnitPrice;
-        PriceListLine.Modify();
-    end;
-
-    /// <summary>
-    /// Create price list header with a single line for the given params.
-    /// </summary>
-    /// <param name="PriceListHeader"></param>
-    /// <param name="PriceListLine"></param>
-    /// <param name="PriceType"></param>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="PriceAssetType"></param>
-    /// <param name="AssetNo"></param>
-    /// <param name="PriceStatus"></param>
-    /// <param name="UnitPrice"></param>
-    /// <param name="SuggestedUnitPrice"></param>
-    /// <param name="StartingDate"></param>
-    /// <param name="EndingDate"></param>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
-    begin
-        LibraryPriceCalculation.CreatePriceHeader(PriceListHeader, PriceType, SourceType, SourceNo);
-        PriceListHeader.Validate("Starting Date", StartingDate);
-        PriceListHeader.Validate("Ending Date", EndingDate);
-        PriceListHeader.Modify();
-
-        LibraryPriceCalculation.CreateSalesPriceLine(PriceListLine,
-                                                    PriceListHeader.Code,
-                                                    PriceListHeader."Source Type",
-                                                    PriceListHeader."Source No.",
-                                                    PriceAssetType,
-                                                    AssetNo);
-        PriceListLine."Unit Price" := UnitPrice;
-        PriceListLine.Status := PriceStatus;
-        PriceListLine."BET FN Suggested Retail Price" := SuggestedUnitPrice;
-        PriceListLine.Modify();
-    end;
-
-    /// <summary>
-    /// Create an active sales price list for an item.
-    /// </summary>
-    /// <param name="PriceListHeader"></param>
-    /// <param name="PriceListLine"></param>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="ItemNo"></param>
-    /// <param name="UnitPrice"></param>
-    /// <param name="SuggestedUnitPrice"></param>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
-    begin
-        CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice);
-    end;
-
-    /// <summary>
-    /// Create an active sales price list for an item.
-    /// </summary>
-    /// <param name="PriceListHeader"></param>
-    /// <param name="PriceListLine"></param>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="ItemNo"></param>
-    /// <param name="UnitPrice"></param>
-    /// <param name="SuggestedUnitPrice"></param>
-    /// <param name="StartingDate"></param>
-    /// <param name="EndingDate"></param>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
-    begin
-        CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice, StartingDate, EndingDate);
     end;
 
     /// <summary>

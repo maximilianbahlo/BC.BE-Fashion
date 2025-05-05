@@ -69,6 +69,7 @@ codeunit 92029 "BET FN Item Correction"
         PriceListLine: Record "Price List Line";
         CustomerPriceGroup: Record "Customer Price Group";
         PriceListHeader: Record "Price List Header";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
         CurrentSalesPrice: Decimal;
     begin
         // [FEATURE] [item-correction]
@@ -86,7 +87,7 @@ codeunit 92029 "BET FN Item Correction"
 
         // [GIVEN] Create new Price List for Item
         CurrentSalesPrice := 10;
-        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice, CurrentSalesPrice);
+        BETFNLibPricing.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice, CurrentSalesPrice);
 
         // Double check origin description
         Assert.AreEqual(PriceListLine.Description, Item.Description, 'Description not copied from item.');
@@ -127,6 +128,8 @@ codeunit 92029 "BET FN Item Correction"
         BETFNPostingPriceMgt: Codeunit "BET FN Posting Price Mgt";
         BETFNPriceMgt: Codeunit "BET FN Price Mgt";
         BETFNPriceManagement: Codeunit "BET FN Price Management";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // [FEATURE] [item-correction]
         // [SCENARIO] Create price mgt line for item and post it. Change item description. Process correction entry and check if posted price mgt line has been updated.
@@ -144,10 +147,11 @@ codeunit 92029 "BET FN Item Correction"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Customer price group
-        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, '', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] New price mgt for item
-        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        BETFNPriceManagement.CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
         AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
         AddStockForItem(Item, 100, BETFNPriceMgtHeader."Customer Price Group");
         BETFNPriceManagement.CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
@@ -191,32 +195,6 @@ codeunit 92029 "BET FN Item Correction"
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
         BETFNCorrectionMgtItem.StartItemCorrection(ItemNoFilter, false);
-    end;
-
-    /// <summary>
-    /// Create Price Management Header
-    /// </summary>
-    /// <param name="BETFNPriceMgtHeader"></param>
-    /// <param name="RedDate"></param>
-    /// <param name="CustPriceGroupCode"></param>
-    local procedure CreatePriceManagementHeader(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; RedDate: Date; CustPriceGroupCode: Code[10])
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNPriceMgtHeader.Init();
-        BETFNPriceMgtHeader."No." := '';
-        BETFNPriceMgtHeader.Insert(true);
-        if RedDate <> 0D then
-            BETFNPriceMgtHeader.Validate("Reduction Date", RedDate)
-        else
-            BETFNPriceMgtHeader.Validate("Reduction Date", WorkDate());
-        if CustPriceGroupCode <> '' then
-            BETFNPriceMgtHeader.Validate("Customer Price Group", CustPriceGroupCode)
-        else begin
-            BETFNFashionSetup.Get();
-            BETFNPriceMgtHeader.Validate("Customer Price Group", BETFNFashionSetup."Retail Price Group");
-        end;
-        BETFNPriceMgtHeader.Modify();
     end;
 
     local procedure AddStockForItem(Item: Record Item; Quantity: Decimal; CustPriceGr: Code[10])
@@ -323,7 +301,7 @@ codeunit 92029 "BET FN Item Correction"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -336,8 +314,8 @@ codeunit 92029 "BET FN Item Correction"
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // No Series for Retail Price Reductions Setup
         BETFNFashionSetup.Get();

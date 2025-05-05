@@ -1540,7 +1540,7 @@ codeunit 92020 "BET FN Transfer Customer"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesHeader: Record "Sales Header";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryApplicationArea: Codeunit "Library - Application Area";
@@ -1558,8 +1558,8 @@ codeunit 92020 "BET FN Transfer Customer"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

@@ -183,7 +183,7 @@ codeunit 92102 "BET FN Replenishment"
     local procedure Initialize()
     var
         BETFNOrderTypeSales: Record "BET FN Order Type";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERM: Codeunit "Library - ERM";
@@ -194,8 +194,8 @@ codeunit 92102 "BET FN Replenishment"
         if this.IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

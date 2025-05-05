@@ -159,15 +159,15 @@ codeunit 92046 "BET FN MDE"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNShippingUnit: Record "BET FN Shipping Unit";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if isInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();  // Must be refactored, called from every Testcodeunit
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();  // Must be refactored, called from every Testcodeunit
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();

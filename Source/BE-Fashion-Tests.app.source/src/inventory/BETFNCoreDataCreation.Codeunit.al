@@ -18,18 +18,23 @@ codeunit 92002 "BET FN Core Data Creation"
         LibraryRandom: Codeunit "Library - Random";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         isInitialized_G: Boolean;
 
     [Test]
     procedure TestCreateFNItemAndVariant()
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        CustomerPriceGroupRetail, CustomerPriceGroupWS : Record "Customer Price Group";
         BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
     begin
         // [FEATURE] [Item]
         // [SCENARIO] Create full FN item with item variant.
@@ -37,10 +42,34 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Setup demonstration data.
         Initialize();
 
-        // [WHEN] Create FN item with item variant.
+        // [GIVEN] Create Customer Price Groups
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroupRetail, 'INLAND', false, true, true);
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroupWS, '', true, true, false);
+
+        // [GIVEN] Create FN item with item variant.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-        // [THEN] Item must be created wit Division, "Main Waregroup", "Item Category Code", ..
+        BETFNLibPricing.CreateSalesPriceListForItem(
+           PriceListHeader,
+           PriceListLine,
+           PriceListHeader."Source Type"::"Customer Price Group",
+           CustomerPriceGroupRetail.Code,
+           Item."No.",
+           LibraryRandom.RandDecInRange(71, 100, 2),
+           LibraryRandom.RandDecInRange(71, 100, 2)
+       );
+
+        BETFNLibPricing.CreateSalesPriceListForItem(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            CustomerPriceGroupWS.Code,
+            Item."No.",
+            LibraryRandom.RandDecInRange(51, 70, 2),
+            LibraryRandom.RandDecInRange(51, 70, 2)
+        );
+
+        // [THEN] Item must be created with Division, "Main Waregroup", "Item Category Code", ..
         Item.TestField("BET FN Division");
         Item.TestField("BET FN Main Waregroup");
         Item.TestField("Item Category Code");
@@ -76,7 +105,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", 'RETAIL');
+        PriceListLine.SetRange("Source No.", CustomerPriceGroupRetail.Code);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -84,7 +113,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", 'WS');
+        PriceListLine.SetRange("Source No.", CustomerPriceGroupWS.Code);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -134,12 +163,15 @@ codeunit 92002 "BET FN Core Data Creation"
     procedure TestCreateFNItemVariants()
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
     begin
         // [FEATURE] [Item]
         // [SCENARIO] Create full FN item with different variants including sequence
@@ -147,8 +179,22 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Setup demonstration data.
         Initialize();
 
+        // [GIVEN] Create Customer Price Groups
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+
         // [WHEN] Create a FN item with at least 11 item variants
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+
+        // [GIVEN] Create sales price list for item
+        BETFNLibPricing.CreateSalesPriceListForItem(
+           PriceListHeader,
+           PriceListLine,
+           PriceListHeader."Source Type"::"Customer Price Group",
+           CustomerPriceGroup.Code,
+           Item."No.",
+           LibraryRandom.RandDecInRange(71, 100, 2),
+           LibraryRandom.RandDecInRange(71, 100, 2)
+       );
 
         // [THEN] Item must be created wit Division, "Main Waregroup", "Item Category Code", ..
         Item.TestField("BET FN Division");
@@ -193,7 +239,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", 'RETAIL');
+        PriceListLine.SetRange("Source No.", CustomerPriceGroup.Code);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange("Asset No.", Item."No.");
         Assert.RecordIsNotEmpty(PriceListLine);
@@ -218,6 +264,7 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNSizesTotal: Record "BET FN Sizes Total";
         Item: Record Item;
         ItemCategory: Record "Item Category";
+        CustomerPriceGroup: Record "Customer Price Group";
         TempPurchaseLine: Record "Purchase Line" temporary;
         Vendor: Record Vendor;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
@@ -232,6 +279,10 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300.
 
         Initialize();
+
+        // [GIVEN] Setup Fashion Setup
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -263,9 +314,6 @@ codeunit 92002 "BET FN Core Data Creation"
         TempPurchaseLine."BET FN Brand" := BETFNBrand.Code;
         TempPurchaseLine."BET FN Division" := ItemCategory."BET FN Division";
         TempPurchaseLine."BET FN Main Waregroup" := ItemCategory."BET FN Main Waregroup";
-        // TempPurchaseLine."Product Group Code" := '';
-        // TempPurchaseLine."BET FN Vendor Colour Code" := '';
-        // TempPurchaseLine."BET FN Vendor Colour Desc" := '';
         TempPurchaseLine."BET FN Colour" := BETFNColour.Code;
         TempPurchaseLine."BET FN Colour Description" := BETFNColour.Description;
         TempPurchaseLine."BET FN Size Run" := BETFNSizeRunsTotal.Code;
@@ -335,6 +383,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Vendor: Record Vendor;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         VendorItemNo: Code[50];
         BETFNGrossSalesPriceLCY: Decimal;
@@ -347,9 +396,13 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use new price list for the created sales price. 
 
         Initialize();
-        BETFNFashionSetup.Get();
+
+        // [GIVEN] Setup Fashion Setup
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
+        BETFNHelpersSetup.SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -398,7 +451,7 @@ codeunit 92002 "BET FN Core Data Creation"
         // [THEN] Price list line in new price list header must exist.
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
@@ -437,6 +490,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine: Record "Price List Line";
         TempPurchaseLine: Record "Purchase Line" temporary;
         Vendor: Record Vendor;
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         VendorItemNo: Code[50];
@@ -451,9 +505,13 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use existing price list for the created sales price. 
 
         Initialize();
-        BETFNFashionSetup.Get();
+
+        // [GIVEN] Setup Fashion Setup
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
+        BETFNHelpersSetup.SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -501,23 +559,25 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNCreateItemsFromOrder.CreateItemFromOrderLine(TempPurchaseLine);
 
         // [GIVEN] Create Price List
-        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                             '',
-                             Enum::"Price Source Group"::Customer,
-                             Enum::"Price Source Type"::"Customer Price Group",
-                             BETFNFashionSetup."Retail Price Group",
-                             Enum::"Price Type"::Sale,
-                             '', // always LCY
-                             0D,
-                             0D,
-                             Enum::"Price Status"::Draft,
-                             Enum::"Price Amount Type"::Price,
-                             false,
-                            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
-                            '', // BET FN Source No
-                            0, // BET FN Source Line No
-                            NullGuid, // BET FN Source ID
-                            false);
+        BETFNHelpersPriceCalc.CreatePriceListHeader(
+            PriceListHeader,
+            '',
+            Enum::"Price Source Group"::Customer,
+            Enum::"Price Source Type"::"Customer Price Group",
+            BETFNHelpersSetup.GetRetailPriceGroup(),
+            Enum::"Price Type"::Sale,
+            '', // always LCY
+            0D,
+            0D,
+            Enum::"Price Status"::Draft,
+            Enum::"Price Amount Type"::Price,
+            false,
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid, // BET FN Source ID
+            false
+        );
 
         // [WHEN] Execute CreatePrices() for item creation
         BETFNCreateItemsFromOrder.CreatePrices(TempPurchaseLine);
@@ -525,7 +585,7 @@ codeunit 92002 "BET FN Core Data Creation"
         // [THEN] Price list line in new price list header must exist.
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
@@ -562,6 +622,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Vendor: Record Vendor;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         VendorItemNo: Code[50];
         BETFNGrossSalesPriceLCY: Decimal;
@@ -574,9 +635,13 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use default price list for the created sales price. 
 
         Initialize();
-        BETFNFashionSetup.Get();
+
+        // [GIVEN] Setup Fashion Setup
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+        BETFNHelpersSetup.SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -626,7 +691,7 @@ codeunit 92002 "BET FN Core Data Creation"
         // [THEN] Price list line in default price list header must exist.
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
@@ -662,6 +727,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine: Record "Price List Line";
         TempPurchaseLine: Record "Purchase Line" temporary;
         Vendor: Record Vendor;
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         ItemNo: Code[20];
         VendorItemNo: Code[50];
@@ -675,8 +741,11 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use predefined item no. 
 
         Initialize();
-        BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
+
+        // [GIVEN] Setup Fashion Setup
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -690,7 +759,7 @@ codeunit 92002 "BET FN Core Data Creation"
 
         // [GIVEN] Setup default sales price list header
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+        BETFNHelpersSetup.SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create purchase line with fixed item no
         ItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("No."), Database::"Purchase Line");
@@ -731,7 +800,7 @@ codeunit 92002 "BET FN Core Data Creation"
         // [THEN] Sales Prices must exist.
         PriceListLine.Reset();
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
+        PriceListLine.SetRange("Source No.", BETFNHelpersSetup.GetRetailPriceGroup());
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
         PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
@@ -777,6 +846,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Vendor: Record Vendor;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         VendorItemNo: Code[50];
         BETFNGrossSalesPriceLCY: Decimal;
@@ -789,9 +859,13 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use default price list for the created sales price. 
 
         Initialize();
-        BETFNFashionSetup.Get();
+
+        // [GIVEN] Setup Fashion Setup
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+        BETFNHelpersSetup.SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -871,6 +945,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Vendor: Record Vendor;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         VendorItemNo: Code[50];
         BETFNGrossSalesPriceLCY: Decimal;
@@ -883,9 +958,13 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use default price list for the created sales price. 
 
         Initialize();
-        BETFNFashionSetup.Get();
+
+        // [GIVEN] Setup Fashion Setup
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
+        BETFNHelpersSetup.SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -970,6 +1049,7 @@ codeunit 92002 "BET FN Core Data Creation"
         ItemCategory: Record "Item Category";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
         TempPurchaseLine: Record "Purchase Line" temporary;
         Vendor: Record Vendor;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
@@ -986,9 +1066,13 @@ codeunit 92002 "BET FN Core Data Creation"
         // [SCENARIO] Create an item from a purchase line using the wrapper codeunit 5079300. Use existing price list for the created purch price. 
 
         Initialize();
-        BETFNFashionSetup.Get();
+
+        // [GIVEN] Setup Fashion Setup
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
+        BETFNHelpersSetup.SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
+
+        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -1036,23 +1120,25 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNCreateItemsFromOrder.CreateItemFromOrderLine(TempPurchaseLine);
 
         // [GIVEN] Create Price List
-        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                                                    '',
-                                                    Enum::"Price Source Group"::Vendor,
-                                                    Enum::"Price Source Type"::Vendor,
-                                                    TempPurchaseLine."Buy-from Vendor No.",
-                                                    Enum::"Price Type"::Purchase,
-                                                    GeneralLedgerSetup.GetCurrencyCode(TempPurchaseLine."Currency Code"),
-                                                    TempPurchaseLine."Order Date",
-                                                    0D,
-                                                    Enum::"Price Status"::Draft,
-                                                    Enum::"Price Amount Type"::Price,
-                                                    false,
-                                                    Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
-                                                    '', // BET FN Source No
-                                                    0, // BET FN Source Line No
-                                                    NullGuid, // BET FN Source ID
-                                                    false);
+        BETFNHelpersPriceCalc.CreatePriceListHeader(
+            PriceListHeader,
+            '',
+            Enum::"Price Source Group"::Vendor,
+            Enum::"Price Source Type"::Vendor,
+            TempPurchaseLine."Buy-from Vendor No.",
+            Enum::"Price Type"::Purchase,
+            GeneralLedgerSetup.GetCurrencyCode(TempPurchaseLine."Currency Code"),
+            TempPurchaseLine."Order Date",
+            0D,
+            Enum::"Price Status"::Draft,
+            Enum::"Price Amount Type"::Price,
+            false,
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid, // BET FN Source ID
+            false
+        );
 
         // [WHEN] Execute CreatePrices() for item creation
         BETFNCreateItemsFromOrder.CreatePrices(TempPurchaseLine);
@@ -1082,20 +1168,6 @@ codeunit 92002 "BET FN Core Data Creation"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
-    local procedure SetItemCreationSalesPriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
-    begin
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Item Creation Sales Price" := NewType;
-        BETFNFashionSetup.Modify();
-    end;
-
-    local procedure SetItemCreationPurchasePriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
-    begin
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Item Creation Purchase Price" := NewType;
-        BETFNFashionSetup.Modify();
-    end;
-
     local procedure CreateItemCoreData(var ItemCategory: Record "Item Category"; var BETFNSizesTotal: Record "BET FN Sizes Total"; var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; var BETFNColour: Record "BET FN Colour"; var BETFNSeason: Record "BET FN Season"; var BETFNBrand: Record "BET FN Brand")
     begin
         BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
@@ -1116,7 +1188,7 @@ codeunit 92002 "BET FN Core Data Creation"
 
     local procedure Initialize()
     var
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
         // Lazy Setup.
@@ -1128,8 +1200,8 @@ codeunit 92002 "BET FN Core Data Creation"
         LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer);
         LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor);
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Activate FN default checks
         BETFNFashionInitialize.EnableDefaultFNChecks();

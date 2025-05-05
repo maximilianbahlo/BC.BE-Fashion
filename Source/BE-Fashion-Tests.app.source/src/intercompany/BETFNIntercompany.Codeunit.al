@@ -1302,7 +1302,7 @@ codeunit 92009 "BET FN Intercompany"
         BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
         BETFNOrderType: Record "BET FN Order Type";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
-        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -1311,8 +1311,8 @@ codeunit 92009 "BET FN Intercompany"
         if IsInitialized then
             exit;
 
-        // Create FN Demo Data
-        BETFNCreateFNDemoData.Run();
+        // Execute standard data creation common for every Test
+        BETFNLazySetup.Run();
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
