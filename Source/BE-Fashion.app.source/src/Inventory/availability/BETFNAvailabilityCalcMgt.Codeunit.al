@@ -2718,6 +2718,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(ItemVariant_LT.IsEmpty());
     end;
 
+    [Obsolete('#37852 Pending removal - Reason (29.0)', '26.0')]
     procedure ShowSalesCrMemoFromReturnOrder(SalesReturnOrderNo_P: Code[20])
     var
         ReturnReceiptHeader_LT: Record "Return Receipt Header";

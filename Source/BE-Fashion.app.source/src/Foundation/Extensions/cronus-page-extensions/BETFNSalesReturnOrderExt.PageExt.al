@@ -266,11 +266,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
     actions
     {
-        modify("Cred&it Memos")
-        {
-            Visible = false;
-        }
-
         addafter("Cred&it Memos")
         {
             action("BET FN Cred&it Memos")
@@ -279,6 +274,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 Caption = 'Credit Memos';
                 ToolTip = 'Credit Memos';
                 Image = CreditMemo;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37852 Pending removal - Reason (29.0)';
+                ObsoleteTag = '26.0';
 
                 trigger OnAction()
                 var
@@ -288,7 +286,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     CheckLicence();
 
                     Clear(AvailabilityCalcMgt_LC);
+#pragma warning disable AL0432
                     AvailabilityCalcMgt_LC.ShowSalesCrMemoFromReturnOrder(Rec."No.");
+#pragma warning restore AL0432
                 end;
             }
         }
