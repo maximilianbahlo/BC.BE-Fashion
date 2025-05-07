@@ -327,7 +327,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
             else begin
                 WarehouseShipmentHeader."BET FN Source Type" := Database::"Purchase Line";
                 WarehouseShipmentHeader."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
-                WarehouseShipmentHeader."BET FN Source No" := PurchaseLine."No.";
+                WarehouseShipmentHeader."BET FN Source No" := PurchaseLine."Document No.";
                 WarehouseShipmentHeader.Modify();
             end;
     end;
