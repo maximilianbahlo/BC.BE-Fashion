@@ -308,6 +308,15 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'Allow partly posting';
             ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
         }
+        field(28; "No. of Create Scan Document"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = count("BET FN Pull Back Scan Request" where("Document No." = field("No.")));
+            Caption = 'No. of Create Scan Document';
+            Editable = false;
+            FieldClass = FlowField;
+            ToolTip = 'Specifies the Count of created Scan Documents for this process. It is used for status calculation.';
+        }
     }
 
     keys

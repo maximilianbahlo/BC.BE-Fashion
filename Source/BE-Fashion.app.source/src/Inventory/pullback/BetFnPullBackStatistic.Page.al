@@ -75,11 +75,11 @@ page 5594106 "BET FN Pull Back Statistic"
 
     procedure CalcValues()
     begin
-        Rec.CalcFields("No. of From Locations");
+        Rec.CalcFields("No. of Create Scan Document");
         Rec.CalcFields("No. of Loc. Scan finished");
 
-        if Rec."No. of From Locations" > 0 then
-            IndicatorScanFinished_G := Rec."No. of Loc. Scan finished" / Rec."No. of From Locations" * 10000;
+        if Rec."No. of Create Scan Document" > 0 then
+            IndicatorScanFinished_G := Rec."No. of Loc. Scan finished" / Rec."No. of Create Scan Document" * 10000;
     end;
 }
 
