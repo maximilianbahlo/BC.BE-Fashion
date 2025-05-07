@@ -1445,7 +1445,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             NOSSalesEntryToReplenish_LT."Source Type" := NOSSalesEntryToReplenish_LT."Source Type"::"Item Ledger Entry";
         end else begin
             NOSSalesEntryToReplenish_LT."Posting Date" := WorkDate();
-            NOSSalesEntryToReplenish_LT."Entry Type" := NOSSalesEntryToReplenish_LT."Entry Type"::" ";
+            NOSSalesEntryToReplenish_LT."Entry Type" := NOSSalesEntryToReplenish_LT."Entry Type"::Sale;
             NOSSalesEntryToReplenish_LT."Item No." := ReplenishmentLine_PT."Item No.";
             NOSSalesEntryToReplenish_LT."Variant Code" := ReplenishmentLine_PT."Variant Code";
             NOSSalesEntryToReplenish_LT."Size Run" := ReplenishmentLine_PT."Size Run";
