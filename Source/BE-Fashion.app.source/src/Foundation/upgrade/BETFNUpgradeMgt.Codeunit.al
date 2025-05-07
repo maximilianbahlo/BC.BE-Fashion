@@ -278,6 +278,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ChangeOUTINVOICSourceTypeToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetOUTINVOICSourceTypeToEnumTag());
         end;
+
+        // Change "Create OUT ORDER" and "Create OUT PRICAT" Option to Enum in "BET FN EDI Partner Order Type"
+        if not UpgradeTagMgt.HasUpgradeTag(GetOUTProcessingOptionToEnumTag()) then begin
+            UpgradeOUTProcessingTypeOptionsToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetOUTProcessingOptionToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2095,6 +2101,60 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion OUTINVOICSourceTypeToEnum
 
 
+
+    #region UpgradeOUTProcessingTypeOptionsToEnum
+
+    procedure UpgradeOUTProcessingTypeOptionsToEnum()
+
+    var
+        EDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        OldOptionValue: Integer;
+
+    begin
+
+        EDIPartnerOrderType.Reset();
+
+        if not EDIPartnerOrderType.FindSet(true) then
+            exit;
+
+        repeat
+
+            OldOptionValue := EDIPartnerOrderType."Create OUT PRICAT";
+            case OldOptionValue of
+                0:
+                    EDIPartnerOrderType."CreateOUTPRICAT" := Enum::"BET FN EDI OUT Processing Type"::" ";
+                1:
+                    EDIPartnerOrderType."CreateOUTPRICAT" := Enum::"BET FN EDI OUT Processing Type"::"Sales Order Release";
+                2:
+                    EDIPartnerOrderType."CreateOUTPRICAT" := Enum::"BET FN EDI OUT Processing Type"::"Whse. Shipment Post";
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            OldOptionValue := EDIPartnerOrderType."Create OUT ORDER";
+            case OldOptionValue of
+                0:
+                    EDIPartnerOrderType."CreateOUTORDERS" := Enum::"BET FN EDI OUT Processing Type"::Manual;
+                1:
+                    EDIPartnerOrderType."CreateOUTORDERS" := Enum::"BET FN EDI OUT Processing Type"::"Purchase Order Release";
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            EDIPartnerOrderType.Modify();
+
+        until EDIPartnerOrderType.Next() = 0;
+
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetOUTProcessingOptionToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37987-OUTProcessingOptionsToEnumChange-20250424');
+    end;
+
+    #endregion UpgradeOUTProcessingTypeOptionsToEnum
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]

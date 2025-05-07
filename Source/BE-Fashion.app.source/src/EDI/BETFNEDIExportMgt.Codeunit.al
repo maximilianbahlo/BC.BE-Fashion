@@ -25,7 +25,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     procedure SendPurchHeaderAsEDI(var PurchHeader_PT: Record "Purchase Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        EDIPartnerOrderType_LT: Record "BET FN EDI Partner Order Type";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
         // Als EDI-Dokument versenden
@@ -43,7 +42,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                                         false,
                                                         // autom. Erstellung
                                                         // must be done this way, since the option values do not match the enum values
-                                                        Enum::"BET FN EDI OUT Processing Type".FromInteger(EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release")); // OUT Order Erstellung bei Release
+                                                        Enum::"BET FN EDI OUT Processing Type"::"Purchase Order Release"); // OUT Order Erstellung bei Release
     end;
 
     procedure SendSalesHeaderAsEDI(SalesHeader_LT: Record "Sales Header")
@@ -236,8 +235,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                         exit(false);
 
                     if not IsManualCall then
-                        // must be done this way since the option values do not match the enum values
-                        if not (BETFNEDIPartnerOrderType."Create OUT ORDER" = CalledBy.AsInteger()) then
+                        if not (BETFNEDIPartnerOrderType."CreateOUTORDERS" = CalledBy) then
                             exit(false);
 
                     exit(true);

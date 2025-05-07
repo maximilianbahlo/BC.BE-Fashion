@@ -798,7 +798,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNEDIPartnerOrderType."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerOrderType."Order Type" := BETFNEDIPartnerOrderType."Order Type"::Purchase;
         BETFNEDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
-        BETFNEDIPartnerOrderType."Create OUT ORDER" := BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
+        BETFNEDIPartnerOrderType."CreateOUTORDERS" := BETFNEDIPartnerOrderType."CreateOUTORDERS"::"Purchase Order Release";
         BETFNEDIPartnerOrderType.Insert();
 
         // [WHEN] Freigabe der Einkaufsbestellung
@@ -845,7 +845,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNEDIPartnerOrderType."EDI Partner Code" := BETFNEDIPartner.Code;
         BETFNEDIPartnerOrderType."Order Type" := BETFNEDIPartnerOrderType."Order Type"::Purchase;
         BETFNEDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
-        BETFNEDIPartnerOrderType."Create OUT ORDER" := BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
+        BETFNEDIPartnerOrderType."CreateOUTORDERS" := BETFNEDIPartnerOrderType."CreateOUTORDERS"::"Purchase Order Release";
         BETFNEDIPartnerOrderType.Insert();
 
         // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren

@@ -56,8 +56,8 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
-                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Sales Order Release".AsInteger(), BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
-                                                BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release");
+                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Sales Order Release".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
+                                                BETFNEDIPartnerOrderType."CreateOUTORDERS"::"Purchase Order Release".AsInteger());
 
         // [GIVEN] Location
         BETFNLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, false, false);
@@ -169,8 +169,8 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
-                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(), BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
-                                                BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release");
+                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
+                                                BETFNEDIPartnerOrderType."CreateOUTPRICAT"::"Purchase Order Release".AsInteger());
 
         // [GIVEN] Location
         BETFNLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, false);
@@ -225,8 +225,8 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
-                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(), BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
-                                                BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release");
+                                                BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
+                                                BETFNEDIPartnerOrderType."CreateOUTPRICAT"::"Purchase Order Release".AsInteger());
 
         // [GIVEN] Location
         BETFNLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, false);
@@ -292,8 +292,8 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
             BETFNEDIPartnerOrderType."Order Type"::Sale,
             BETFNOrderType.Code,
             BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(),
-            BETFNEDIPartnerOrderType."Create OUT PRICAT"::" ",
-            BETFNEDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release"
+            BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
+            BETFNEDIPartnerOrderType."CreateOUTPRICAT"::"Purchase Order Release".AsInteger()
         );
 
         // [GIVEN] Central Warehouse Location

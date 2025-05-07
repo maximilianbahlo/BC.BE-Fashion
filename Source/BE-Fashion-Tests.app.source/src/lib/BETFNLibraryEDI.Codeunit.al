@@ -205,8 +205,8 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIPartnerOrderType."Order Type" := OrderType;
         BETFNEDIPartnerOrderType."Order Code" := OrderTypeCode;
         BETFNEDIPartnerOrderType."Create OUT ORDRSP" := Enum::"BET FN EDI OUT Processing Type".FromInteger(CreateOUTORDRSP);
-        BETFNEDIPartnerOrderType."Create OUT PRICAT" := CreateOUTPRICAT;
-        BETFNEDIPartnerOrderType."Create OUT ORDER" := CreateOUTORDER;
+        BETFNEDIPartnerOrderType."CreateOUTPRICAT" := Enum::"BET FN EDI OUT Processing Type".FromInteger(CreateOUTPRICAT);
+        BETFNEDIPartnerOrderType."CreateOUTORDERS" := Enum::"BET FN EDI OUT Processing Type".FromInteger(CreateOUTORDER);
         BETFNEDIPartnerOrderType.Insert();
     end;
     #region Initialize Functions

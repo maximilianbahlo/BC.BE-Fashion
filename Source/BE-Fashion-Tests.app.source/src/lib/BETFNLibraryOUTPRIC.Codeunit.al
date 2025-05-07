@@ -44,7 +44,7 @@ codeunit 92050 "BET FN Library OUT PRIC"
         BETFNEDIPartnerOrderType.Validate("Order Type", BETFNEDIPartnerOrderType."Order Type"::Sale);
         BETFNEDIPartnerOrderType.Validate("Order Code", OrderTypeCode);
 
-        BETFNEDIPartnerOrderType.Validate("Create OUT PRICAT", BETFNEDIPartnerOrderType."Create OUT PRICAT"::"Sales Order Release");
+        BETFNEDIPartnerOrderType.Validate("CreateOUTPRICAT", BETFNEDIPartnerOrderType."CreateOUTPRICAT"::"Sales Order Release");
         BETFNEDIPartnerOrderType.Insert();
     end;
 

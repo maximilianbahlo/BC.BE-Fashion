@@ -941,7 +941,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
                             EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(TempSalesHeader_LTT."Sell-to Customer No.", 0);
                             if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, TempSalesHeader_LTT."BET FN Order Type Variable")) and
-                               (EDIPartnerOrderTypes_LT."Create OUT PRICAT" = EDIPartnerOrderTypes_LT."Create OUT PRICAT"::"Whse. Shipment Post")
+                               (EDIPartnerOrderTypes_LT."CreateOUTPRICAT" = EDIPartnerOrderTypes_LT."CreateOUTPRICAT"::"Whse. Shipment Post")
                             then
                                 exit(true);
                         end;
@@ -955,7 +955,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             exit(true);
                         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
                         if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LT."BET FN Order Type Variable")) and
-                           (EDIPartnerOrderTypes_LT."Create OUT PRICAT" = EDIPartnerOrderTypes_LT."Create OUT PRICAT"::"Sales Order Release")
+                           (EDIPartnerOrderTypes_LT."CreateOUTPRICAT" = EDIPartnerOrderTypes_LT."CreateOUTPRICAT"::"Sales Order Release")
                         then
                             exit(true);
                     end;

@@ -18,4 +18,18 @@ enum 5079328 "BET FN EDI OUT Processing Type"
     {
         Caption = 'Whse. Shipment Creation';
     }
+
+    value(3; "Whse. Shipment Post")
+    {
+        Caption = 'Whse. Shipment Post';
+    }
+
+    value(4; "Manual")
+    {
+        Caption = 'Manual';
+    }
+    value(5; "Purchase Order Release")
+    {
+        Caption = 'Purchase Order Release';
+    }
 }
