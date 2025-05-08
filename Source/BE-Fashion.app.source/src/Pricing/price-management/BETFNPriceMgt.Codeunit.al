@@ -1453,6 +1453,7 @@ codeunit 5079252 "BET FN Price Mgt"
         IsHandled: Boolean;
         Result: Boolean;
         OldEntryNo_L: Integer;
+        NewValue_L: Text;
     begin
 
         IsHandled := false;
@@ -1461,11 +1462,14 @@ codeunit 5079252 "BET FN Price Mgt"
             exit(Result);
 
         OldEntryNo_L := MatrixBuffer_PTT."Entry No.";
+        RecRef_LTR.GetTable(MatrixBuffer_PTT);
+        FieldRef_L := RecRef_LTR.Field(FieldNo_P);
+        NewValue_L := Format(FieldRef_L);
         MatrixBuffer_PTT.Get(OldEntryNo_L - 1);
         RecRef_LTR.GetTable(MatrixBuffer_PTT);
         FieldRef_L := RecRef_LTR.Field(FieldNo_P);
         MatrixBuffer_PTT.Get(OldEntryNo_L);
-        exit(Format(FieldRef_L) <> '');
+        exit((Format(FieldRef_L) <> '') or (NewValue_L <> ''));
     end;
 
     procedure UpdateSizePricesFromColourPrice(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer")

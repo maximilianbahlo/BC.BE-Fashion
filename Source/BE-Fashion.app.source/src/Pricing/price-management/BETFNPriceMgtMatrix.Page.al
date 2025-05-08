@@ -640,13 +640,11 @@ page 5232625 "BET FN Price Mgt Matrix"
                     ShortcutKey = 'Ctrl+W';
 
                     trigger OnAction()
-                    var
-                        GrossSalesPriceRedMgt_LC: Codeunit "BET FN Price Mgt";
                     begin
-                        Clear(GrossSalesPriceRedMgt_LC);
-                        GrossSalesPriceRedMgt_LC.DisbandPriceMatrixIntoDetLine(Rec, PriceManagementLine_GT);
-
-                        CurrPage.Close();
+                        if DisbandMatrix(false) then begin
+                            MatrixDisbandedFromActionMenu := true;
+                            CurrPage.Close();
+                        end;
                     end;
                 }
             }
@@ -679,6 +677,12 @@ page 5232625 "BET FN Price Mgt Matrix"
     trigger OnOpenPage()
     begin
         ShowCaption();
+    end;
+
+    trigger OnClosePage()
+    begin
+        if not MatrixDisbandedFromActionMenu then
+            if DisbandMatrix(true) then;
     end;
 
     var
@@ -727,6 +731,7 @@ page 5232625 "BET FN Price Mgt Matrix"
         Field38Edtiable: Boolean;
         Field39Edtiable: Boolean;
         Field40Edtiable: Boolean;
+        MatrixDisbandedFromActionMenu: Boolean;
         ColourCaption_G: Text;
         PriceStyle_G: Text;
         SizeCaption_G: array[40] of Text;
@@ -898,6 +903,22 @@ page 5232625 "BET FN Price Mgt Matrix"
                 PriceStyle_G := 'Standard';
             end;
         end;
+    end;
+
+    local procedure DisbandMatrix(AskConfirm_P: Boolean): Boolean
+    var
+        GrossSalesPriceRedMgt_LC: Codeunit "BET FN Price Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
+        DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
+    begin
+        if AskConfirm_P then
+            if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
+                exit(false);
+
+        Clear(GrossSalesPriceRedMgt_LC);
+        GrossSalesPriceRedMgt_LC.DisbandPriceMatrixIntoDetLine(Rec, PriceManagementLine_GT);
+
+        exit(true);
     end;
 }
 
