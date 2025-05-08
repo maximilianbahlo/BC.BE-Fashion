@@ -278,7 +278,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Loop_L: Integer;
         Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
-        PstdShptNo_Lbl: Label 'Pstd. Shpt. No. %1', Comment = '%1 = Posted Shipment No.';
+        PstdShptNo_Lbl: Label 'Document No. %1', Comment = '%1 = Document No.';
         ShptDate_Lbl: Label 'Shipment Date';
         Descr_L: array[6] of Text;
     begin
@@ -289,6 +289,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Location_LT."BET FN Global Dim 1 Code" := EDS_SalesOrder_PQ.Global_Dimension_1_Code;
         Location_LT."BET FN Global Dim 1 Code" := EDS_SalesOrder_PQ.Global_Dimension_2_Code;
         Location_LT."BET FN Location Price Group" := EDS_SalesOrder_PQ.Location_Price_Group;
+        DocNo_L := EDS_SalesOrder_PQ.Document_No;
 
         // create grouping
         for Loop_L := 1 to ArrayLen(Grouping_P) do
@@ -296,11 +297,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-#pragma warning disable AA0248
-#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
-#pragma warning restore AA0205
-#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -443,7 +440,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        PstdShptNo_Lbl: Label 'Pstd. Shpt. No. %1', Comment = '%1 = Posted Shipment No.';
+        PstdShptNo_Lbl: Label 'Return Rcpt. No. %1', Comment = '%1 = Return Receipt No.';
         Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_SalesCrM_PQ.ItemNo_2;
@@ -453,6 +450,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Location_LT."BET FN Global Dim 1 Code" := EDS_SalesCrM_PQ.Global_Dimension_1_Code;
         Location_LT."BET FN Global Dim 2 Code" := EDS_SalesCrM_PQ.Global_Dimension_2_Code;
         Location_LT."BET FN Location Price Group" := EDS_SalesCrM_PQ.Location_Price_Group;
+        DocNo_L := EDS_SalesCrM_PQ.Return_Receipt_No;
 
         // create grouping
         for Loop_L := 1 to ArrayLen(Grouping_P) do
@@ -460,11 +458,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-#pragma warning disable AA0248
-#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
-#pragma warning restore AA0205
-#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -617,6 +611,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Location_LT."BET FN Global Dim 1 Code" := EDS_SalesInv_PQ.Global_Dimension_1_Code;
         Location_LT."BET FN Global Dim 2 Code" := EDS_SalesInv_PQ.Global_Dimension_2_Code;
         Location_LT."BET FN Location Price Group" := EDS_SalesInv_PQ.Location_Price_Group;
+        DocNo_L := EDS_SalesInv_PQ.Shipment_No;
 
         // create grouping
         for Loop_L := 1 to ArrayLen(Grouping_P) do
@@ -624,11 +619,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-#pragma warning disable AA0248
-#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
-#pragma warning restore AA0205
-#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -771,7 +762,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         ReceiptDate_Lbl: Label 'Receipt Date';
-        VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        VendorShptNo_Lbl: Label 'Document No. %1', Comment = '%1 = Document No.';
         Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_PurchOrder_PQ.ItemNo_2;
@@ -781,6 +772,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Location_LT."BET FN Global Dim 1 Code" := EDS_PurchOrder_PQ.Global_Dimension_1_Code;
         Location_LT."BET FN Global Dim 2 Code" := EDS_PurchOrder_PQ.Global_Dimension_2_Code;
         Location_LT."BET FN Location Price Group" := EDS_PurchOrder_PQ.Location_Price_Group;
+        DocNo_L := EDS_PurchOrder_PQ.Document_No;
 
         // create grouping
         for Loop_L := 1 to ArrayLen(Grouping_P) do
@@ -788,11 +780,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-#pragma warning disable AA0248
-#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
-#pragma warning restore AA0205
-#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -935,7 +923,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        ReturnShptNo_Lbl: Label 'Return Shpt. No. %1', Comment = '%1 = Return Shipment No.';
         Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_PurchCrM_PQ.ItemNo_2;
@@ -945,6 +933,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Location_LT."BET FN Global Dim 1 Code" := EDS_PurchCrM_PQ.Global_Dimension_1_Code;
         Location_LT."BET FN Global Dim 2 Code" := EDS_PurchCrM_PQ.Global_Dimension_2_Code;
         Location_LT."BET FN Location Price Group" := EDS_PurchCrM_PQ.Location_Price_Group;
+        DocNo_L := EDS_PurchCrM_PQ.Return_Shipment_No;
 
         // create grouping
         for Loop_L := 1 to ArrayLen(Grouping_P) do
@@ -952,11 +941,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-#pragma warning disable AA0248
-#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
-#pragma warning restore AA0205
-#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -981,7 +966,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Descr_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Descr_L[Loop_L] := StrSubstNo(VendorShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
+                    Descr_L[Loop_L] := StrSubstNo(ReturnShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_PurchCrM_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:
@@ -1099,7 +1084,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        RcptNo_Lbl: Label 'Receipt No. %1', Comment = '%1 = Receipt No.';
         Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_PurchInv_PQ.ItemNo_2;
@@ -1109,6 +1094,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Location_LT."BET FN Global Dim 1 Code" := EDS_PurchInv_PQ.Global_Dimension_1_Code;
         Location_LT."BET FN Global Dim 2 Code" := EDS_PurchInv_PQ.Global_Dimension_2_Code;
         Location_LT."BET FN Location Price Group" := EDS_PurchInv_PQ.Location_Price_Group;
+        DocNo_L := EDS_PurchInv_PQ.Receipt_No;
 
         // create grouping
         for Loop_L := 1 to ArrayLen(Grouping_P) do
@@ -1116,11 +1102,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-#pragma warning disable AA0248
-#pragma warning disable AA0205
                     Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
-#pragma warning restore AA0205
-#pragma warning restore AA0248
                 Grouping_P::Location:
                     Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
@@ -1145,7 +1127,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Descr_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Descr_L[Loop_L] := StrSubstNo(VendorShptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
+                    Descr_L[Loop_L] := StrSubstNo(RcptNo_Lbl, Groups_L[Loop_L]);                                                 // document total line
                 Grouping_P::Location:
                     Descr_L[Loop_L] := CopyStr(StrSubstNo(Description_Lbl, Location_LT.TableCaption, Groups_L[Loop_L], EDS_PurchInv_PQ.Location_Name), 1, 250);     // location
                 Grouping_P::Division:

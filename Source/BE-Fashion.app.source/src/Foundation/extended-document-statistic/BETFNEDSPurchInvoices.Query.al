@@ -41,6 +41,9 @@ query 5594136 "BET FN EDS Purch. Invoices"
             column(Amount_Including_VAT; "Amount Including VAT")
             {
             }
+            column(Receipt_No; "Receipt No.")
+            {
+            }
             column(Due_Date; "BET FN Due Date")
             {
             }
