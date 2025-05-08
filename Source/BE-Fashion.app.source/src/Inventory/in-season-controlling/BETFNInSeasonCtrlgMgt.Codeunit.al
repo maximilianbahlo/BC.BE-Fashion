@@ -342,10 +342,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         Item_LT.SetFilter("Vendor No.", VendorFilter_L);
 
         CheckPriceGroupFilter(ControllingMatrix_PT);
-        if (ControllingMatrix_PT."Price Group Filter" <> '') and
+        if (ControllingMatrix_PT.GetFilter("Price Group Filter") <> '') and
            (ControllingMatrix_PT.GetFilter("Location Filter") = '')
         then
-            LocationFilter_L := GetLocationFilterFromPriceGroup(ControllingMatrix_PT."Price Group Filter", CompanyFilter_L);
+            LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
 
         GetFilterForAdviceLocation(LocationFilter_L);
         ControllingMatrix_PT.SetFilter("Location Filter", LocationFilter_L);
@@ -482,10 +482,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         Item_LT.SetFilter("Item Category Code", ItemCatFilter_L);
 
         CheckPriceGroupFilter(ControllingMatrix_PT);
-        if (ControllingMatrix_PT."Price Group Filter" <> '') and
+        if (ControllingMatrix_PT.GetFilter("Price Group Filter") <> '') and
            (ControllingMatrix_PT.GetFilter("Location Filter") = '')
         then
-            LocationFilter_L := GetLocationFilterFromPriceGroup(ControllingMatrix_PT."Price Group Filter", CompanyFilter_L);
+            LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
 
         GetFilterForAdviceLocation(LocationFilter_L);
         ControllingMatrix_PT.SetFilter("Location Filter", LocationFilter_L);
@@ -616,10 +616,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             ItemCategory_LT.SetFilter(Code, ItemCatFilter_L);
 
         CheckPriceGroupFilter(ControllingMatrix_PT);
-        if (ControllingMatrix_PT."Price Group Filter" <> '') and
+        if (ControllingMatrix_PT.GetFilter("Price Group Filter") <> '') and
            (ControllingMatrix_PT.GetFilter("Location Filter") = '')
         then
-            LocationFilter_L := GetLocationFilterFromPriceGroup(ControllingMatrix_PT."Price Group Filter", CompanyFilter_L);
+            LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
 
         GetFilterForAdviceLocation(LocationFilter_L);
         ControllingMatrix_PT.SetFilter("Location Filter", LocationFilter_L);
@@ -1394,7 +1394,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         TotalNoOfWeeks_L: Integer;
         PriceGroupCode: Code[10];
     begin
-        PriceGroupCode := ControllingMatrix_PT."Price Group Filter";    // save price group code
+        PriceGroupCode := CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, MaxStrLen(PriceGroupCode));    // save price group code
         ControllingMatrix_PT.Init();
         ControllingMatrix_PT."Entry No." := NextLineNo_P;
         ControllingMatrix_PT."Price Group Filter" := PriceGroupCode;    // restore price group code
@@ -3024,6 +3024,86 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             exit(InSeasonItemTracking_LT."From Date")
         else
             exit(0D);
+    end;
+
+    /// <summary>   
+    /// Creates or updates price reductions for items in the "In-Season Controlling Matrix".
+    /// </summary>
+    /// <param name="BETFNInSeasonCtrlgMtx">VAR Record "BET FN In Season Ctrlg Mtx".</param>
+    /// <param name="BETFNInSeasonCtrlgMtxGlobal">Record "BET FN In Season Ctrlg Mtx".</param>
+    /// <param name="EntriesModified">VAR Boolean.</param>
+    procedure CreateReductions(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx"; BETFNInSeasonCtrlgMtxGlobal: Record "BET FN In Season Ctrlg Mtx"; var EntriesModified: Boolean)
+    var
+        TempBETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary;
+        TempBETFNInSeasonCtrlgMtx2: Record "BET FN In Season Ctrlg Mtx" temporary;
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNInSeasonCtrlgMgt: Codeunit "BET FN In Season Ctrlg Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
+        CreateReduction: Boolean;
+        UpdateReduction: Boolean;
+        ProposeGrossSalesPriceValue: Decimal;
+        CalculateLbl: Label 'Calculate';
+        ContinueQst: Label 'There are %1 with value 0. Continue?', Comment = '%1';
+        UpdateItemReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
+    begin
+        PriceGroup_G := BETFNInSeasonCtrlgMtx."Price Group Filter";
+        Clear(BETFNDialogMgt);
+        Clear(BETFNInSeasonCtrlgMgt);
+        TempBETFNInSeasonCtrlgMtx.Copy(BETFNInSeasonCtrlgMtx, true);
+        TempBETFNInSeasonCtrlgMtx2.Copy(BETFNInSeasonCtrlgMtx, true);
+
+        if BETFNInSeasonCtrlgMgt.CheckIfNewPriceIsZero(TempBETFNInSeasonCtrlgMtx2) then
+            Error(ContinueQst, TempBETFNInSeasonCtrlgMtx.FieldCaption("New Gr. Sales Price"));
+
+        TempBETFNInSeasonCtrlgMtx.SetFilter("New Gr. Sales Price", '>%1', 0);
+
+        //ML CZ 28.12.12 ...
+        BETFNDialogMgt.OpenDialog(TempBETFNInSeasonCtrlgMtx.Count(), CalculateLbl);
+        if TempBETFNInSeasonCtrlgMtx.Find('-') then
+            repeat
+                TempBETFNInSeasonCtrlgMtx2.Reset();
+                TempBETFNInSeasonCtrlgMtx2.Get(TempBETFNInSeasonCtrlgMtx."Entry No.");
+                if BETFNInSeasonCtrlgMgt.CheckIfRedExist(TempBETFNInSeasonCtrlgMtx2, TempBETFNInSeasonCtrlgMtx2."Gr. Sales Price Red Doc. No.",
+                                                           TempBETFNInSeasonCtrlgMtx2."Gr. Sales Price Red Line No.", ProposeGrossSalesPriceValue)
+                then begin
+
+                    if ProposeGrossSalesPriceValue <> TempBETFNInSeasonCtrlgMtx2."New Gr. Sales Price" then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(UpdateItemReductionQst, TempBETFNInSeasonCtrlgMtx2."Item No.", TempBETFNInSeasonCtrlgMtx2."Colour Code",
+                                   TempBETFNInSeasonCtrlgMtx2."New Gr. Sales Price", ProposeGrossSalesPriceValue), false)
+                        then begin
+                            UpdateReduction := true;
+                            CreateReduction := false;
+                        end else begin
+                            UpdateReduction := false;
+                            CreateReduction := false;
+                            TempBETFNInSeasonCtrlgMtx2."New Gr. Sales Price" := ProposeGrossSalesPriceValue;
+                        end;
+                    end else begin
+                        UpdateReduction := false;
+                        CreateReduction := false;
+                    end;
+                    TempBETFNInSeasonCtrlgMtx2.Modify();
+
+                end else begin
+                    UpdateReduction := false;
+                    CreateReduction := true;
+                end;
+
+                if CreateReduction then begin
+                    TempBETFNInSeasonCtrlgMtx2.SetFilter("Price Group Filter", PriceGroup_G);
+                    BETFNInSeasonCtrlgMgt.CallCreateReduction(TempBETFNInSeasonCtrlgMtx2, BETFNInSeasonCtrlgMtxGlobal."Compression Type", true);
+                end else
+                    if UpdateReduction then begin
+                        BETFNInSeasonCtrlgMgt.UpdateGrSalesPriceRedLine(TempBETFNInSeasonCtrlgMtx2, BETFNPriceMgtLine, true);
+                        TempBETFNInSeasonCtrlgMtx2."New Gr. Sales Price" := BETFNPriceMgtLine.Value;
+                        TempBETFNInSeasonCtrlgMtx2.Modify();
+                    end;
+                BETFNDialogMgt.UpdateDialog(0);
+            until TempBETFNInSeasonCtrlgMtx.Next() = 0;
+        BETFNDialogMgt.CloseDialog();
+
+        EntriesModified := false;
     end;
 
     [IntegrationEvent(false, false)]

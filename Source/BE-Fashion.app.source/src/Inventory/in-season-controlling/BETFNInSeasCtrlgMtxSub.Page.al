@@ -298,75 +298,9 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
 
                 trigger OnAction()
                 var
-                    TempControllingMatrix2_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
-                    TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
-                    GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
-                    DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-                    ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    CreateReduction_L: Boolean;
-                    UpdateReduction_L: Boolean;
-                    ProposeGrossSalesPriceValue_L: Decimal;
-                    CalculateLbl: Label 'Calculate';
-                    ContinueQst: Label 'There are %1 with value 0. Continue?', Comment = '%1';
-                    UpdateItemReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
+                    BETFNInSeasonCtrlgMgt: Codeunit "BET FN In Season Ctrlg Mgt";
                 begin
-                    Clear(DialogMgt_LC);
-                    Clear(ControllingMatrixMgt_LC);
-                    TempControllingMatrix_LTT.Copy(Rec, true);
-                    TempControllingMatrix2_LTT.Copy(Rec, true);
-
-                    if ControllingMatrixMgt_LC.CheckIfNewPriceIsZero(TempControllingMatrix2_LTT) then
-                        Error(ContinueQst, TempControllingMatrix_LTT.FieldCaption("New Gr. Sales Price"));
-
-                    TempControllingMatrix_LTT.SetFilter("New Gr. Sales Price", '>%1', 0);
-
-                    //ML CZ 28.12.12 ...
-                    DialogMgt_LC.OpenDialog(TempControllingMatrix_LTT.Count(), CalculateLbl);
-                    if TempControllingMatrix_LTT.Find('-') then
-                        repeat
-                            TempControllingMatrix2_LTT.Reset();
-                            TempControllingMatrix2_LTT.Get(TempControllingMatrix_LTT."Entry No.");
-                            if ControllingMatrixMgt_LC.CheckIfRedExist(TempControllingMatrix2_LTT, TempControllingMatrix2_LTT."Gr. Sales Price Red Doc. No.",
-                                                                       TempControllingMatrix2_LTT."Gr. Sales Price Red Line No.", ProposeGrossSalesPriceValue_L)
-                            then begin
-
-                                if ProposeGrossSalesPriceValue_L <> TempControllingMatrix2_LTT."New Gr. Sales Price" then begin
-                                    if ConfirmManagement.GetResponse(StrSubstNo(UpdateItemReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
-                                               TempControllingMatrix2_LTT."New Gr. Sales Price", ProposeGrossSalesPriceValue_L), false)
-                                    then begin
-                                        UpdateReduction_L := true;
-                                        CreateReduction_L := false;
-                                    end else begin
-                                        UpdateReduction_L := false;
-                                        CreateReduction_L := false;
-                                        TempControllingMatrix2_LTT."New Gr. Sales Price" := ProposeGrossSalesPriceValue_L;
-                                    end;
-                                end else begin
-                                    UpdateReduction_L := false;
-                                    CreateReduction_L := false;
-                                end;
-                                TempControllingMatrix2_LTT.Modify();
-
-                            end else begin
-                                UpdateReduction_L := false;
-                                CreateReduction_L := true;
-                            end;
-
-                            if CreateReduction_L then begin
-                                TempControllingMatrix2_LTT.SetFilter("Price Group Filter", Rec."Price Group Filter");
-                                ControllingMatrixMgt_LC.CallCreateReduction(TempControllingMatrix2_LTT, BETFNInSeasonCtrlgMtx_GT."Compression Type", true);
-                            end else
-                                if UpdateReduction_L then begin
-                                    ControllingMatrixMgt_LC.UpdateGrSalesPriceRedLine(TempControllingMatrix2_LTT, GrossSalesPriceRedLine_LT, true);
-                                    TempControllingMatrix2_LTT."New Gr. Sales Price" := GrossSalesPriceRedLine_LT.Value;
-                                    TempControllingMatrix2_LTT.Modify();
-                                end;
-                            DialogMgt_LC.UpdateDialog(0);
-                        until TempControllingMatrix_LTT.Next() = 0;
-                    DialogMgt_LC.CloseDialog();
-
-                    EntriesModified_G := false;
+                    BETFNInSeasonCtrlgMgt.CreateReductions(Rec, BETFNInSeasonCtrlgMtx_GT, EntriesModified_G);
                 end;
             }
             action("Price Managements")
