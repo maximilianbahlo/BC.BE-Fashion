@@ -30,6 +30,13 @@ page 5407751 "BET FN EDI Partner Card"
                 }
                 field("Message Sender Type"; Rec."Message Sender Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
+                    ObsoleteTag = '26.0';
+                    Visible = false;
+                }
+                field(MessageSenderType; Rec.MessageSenderType)
+                {
                 }
                 field("Message Sender"; Rec."Message Sender")
                 {
@@ -38,6 +45,13 @@ page 5407751 "BET FN EDI Partner Card"
                 {
                 }
                 field("Message Receiver Type"; Rec."Message Receiver Type")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37902 Pending - Replace by enum: use MessageReceiverType instead (Removed-On-Version)';
+                    ObsoleteTag = '26.0';
+                    Visible = false;
+                }
+                field(MessageReceiverType; Rec.MessageReceiverType)
                 {
                 }
                 field("Message Receiver"; Rec."Message Receiver")

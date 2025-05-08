@@ -1992,7 +1992,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         Clear(EDIMgt_LC);
         EDIMgt_LC.SetSkipError(true);
-        case EDIPartner_LT."Message Receiver Type" of
+        case EDIPartner_LT.MessageReceiverType of
             EDIPartner_LT."Message Receiver Type INVOIC"::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, EDIPartner_LT."Message Receiver INVOIC", '', ErrorText_P);
             EDIPartner_LT."Message Receiver Type INVOIC"::Vendor:

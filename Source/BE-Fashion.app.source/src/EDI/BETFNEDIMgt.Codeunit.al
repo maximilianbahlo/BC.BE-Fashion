@@ -1377,13 +1377,13 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         Clear(EDIMgt_LC);
         EDIMgt_LC.SetSkipError(true);
-        case EDIPartner_LT."Message Receiver Type" of
+        case EDIPartner_LT.MessageReceiverType of
 #pragma warning disable AL0432
-            EDIPartner_LT."Message Receiver Type"::"Own GLN":
+            EDIPartner_LT.MessageReceiverType::"Own GLN":
                 GLN_RP := EDIMgt_LC.GetGLN(5, '', '', Parameter_P, ErrorText_P);
-            EDIPartner_LT."Message Receiver Type"::Customer:
+            EDIPartner_LT.MessageReceiverType::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Receiver", '', Parameter_P, ErrorText_P);
-            EDIPartner_LT."Message Receiver Type"::Vendor:
+            EDIPartner_LT.MessageReceiverType::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Receiver", '', Parameter_P, ErrorText_P);
 #pragma warning restore AL0432
         end;
@@ -1406,12 +1406,12 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         Clear(EDIMgt_LC);
         EDIMgt_LC.SetSkipError(true);
-        case EDIPartner_LT."Message Receiver Type" of
-            EDIPartner_LT."Message Receiver Type"::"Own GLN":
+        case EDIPartner_LT.MessageReceiverType of
+            EDIPartner_LT.MessageReceiverType::"Own GLN":
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_P); // Mark
-            EDIPartner_LT."Message Receiver Type"::Customer:
+            EDIPartner_LT.MessageReceiverType::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, EDIPartner_LT."Message Receiver", '', ErrorText_P);
-            EDIPartner_LT."Message Receiver Type"::Vendor:
+            EDIPartner_LT.MessageReceiverType::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIPartner_LT."Message Receiver", '', ErrorText_P);
         end;
 
@@ -1434,13 +1434,13 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         Clear(EDIMgt_LC);
         EDIMgt_LC.SetSkipError(true);
-        case EDIPartner_LT."Message Sender Type" of
-            EDIPartner_LT."Message Sender Type"::"Own GLN":
+        case EDIPartner_LT.MessageSenderType of
+            EDIPartner_LT.MessageSenderType::"Own GLN":
 #pragma warning disable AL0432
                 GLN_RP := EDIMgt_LC.GetGLN(5, '', '', Parameter_P, ErrorText_P);
-            EDIPartner_LT."Message Sender Type"::Customer:
+            EDIPartner_LT.MessageSenderType::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Sender", '', Parameter_P, ErrorText_P);
-            EDIPartner_LT."Message Sender Type"::Vendor:
+            EDIPartner_LT.MessageSenderType::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Sender", '', Parameter_P, ErrorText_P);
 #pragma warning restore AL0432
         end;
@@ -1463,12 +1463,12 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         Clear(EDIMgt_LC);
         EDIMgt_LC.SetSkipError(true);
-        case EDIPartner_LT."Message Sender Type" of
-            EDIPartner_LT."Message Sender Type"::"Own GLN":
+        case EDIPartner_LT.MessageSenderType of
+            EDIPartner_LT.MessageSenderType::"Own GLN":
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_P);
-            EDIPartner_LT."Message Sender Type"::Customer:
+            EDIPartner_LT.MessageSenderType::Customer:
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, EDIPartner_LT."Message Sender", '', ErrorText_P);
-            EDIPartner_LT."Message Sender Type"::Vendor:
+            EDIPartner_LT.MessageSenderType::Vendor:
                 GLN_RP := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Vendor, EDIPartner_LT."Message Sender", '', ErrorText_P);
         end;
 

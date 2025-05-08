@@ -284,6 +284,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeOUTProcessingTypeOptionsToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetOUTProcessingOptionToEnumTag());
         end;
+
+        // Change Message Sender Type and Message Receiver Type Option to Enum in "BET FN EDI Partner"
+        if not UpgradeTagMgt.HasUpgradeTag(GetMessageEntityTypesToEnumTag()) then begin
+            ChangeMessageEntityTypesToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetMessageEntityTypesToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2156,6 +2162,70 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion UpgradeOUTProcessingTypeOptionsToEnum
 
+
+    #region  UpgradeParticipantSourceTypeToEnum
+    procedure ChangeMessageEntityTypesToEnum()
+    var
+        EDIPartner: Record "BET FN EDI Partner";
+        OldOptionValue: Integer;
+    begin
+
+        EDIPartner.Reset();
+        if not EDIPartner.FindSet(true) then
+            exit;
+
+        repeat
+            OldOptionValue := EDIPartner."Message Sender Type";
+
+            case OldOptionValue of
+                0:
+                    EDIPartner.MessageSenderType := Enum::"BET FN EDI Message Entity Type"::"Own GLN";
+                1:
+                    EDIPartner.MessageSenderType := Enum::"BET FN EDI Message Entity Type"::Customer;
+                2:
+                    EDIPartner.MessageSenderType := Enum::"BET FN EDI Message Entity Type"::Vendor;
+                3:
+                    EDIPartner.MessageSenderType := Enum::"BET FN EDI Message Entity Type"::" ";
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            EDIPartner.Modify();
+        until EDIPartner.Next() = 0;
+
+        EDIPartner.Reset();
+        if not EDIPartner.FindSet(true) then
+            exit;
+
+        repeat
+            OldOptionValue := EDIPartner."Message Receiver Type";
+
+            case OldOptionValue of
+                0:
+                    EDIPartner.MessageReceiverType := Enum::"BET FN EDI Message Entity Type"::"Own GLN";
+                1:
+                    EDIPartner.MessageReceiverType := Enum::"BET FN EDI Message Entity Type"::Customer;
+                2:
+                    EDIPartner.MessageReceiverType := Enum::"BET FN EDI Message Entity Type"::Vendor;
+                3, 4:
+                    EDIPartner.MessageReceiverType := Enum::"BET FN EDI Message Entity Type"::" ";
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            EDIPartner.Modify();
+        until EDIPartner.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetMessageEntityTypesToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-37902-MessageEntityTypesToEnumChange-20250416');
+    end;
+
+    #endregion  UpgradeParticipantSourceTypeToEnum
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2203,5 +2273,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetOUTDESADVSourceTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetRecurrenceOptionToEnumTag());
         PerCompanyUpgradeTags.Add(GetOUTINVOICSourceTypeToEnumTag());
+        PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
     end;
 }

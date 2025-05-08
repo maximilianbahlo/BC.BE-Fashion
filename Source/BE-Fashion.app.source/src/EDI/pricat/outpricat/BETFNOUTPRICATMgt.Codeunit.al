@@ -722,7 +722,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L);
 
         //Empfänger ID - Kein Nachrichtenempfänger am EDI Partner des Debitors hinterlegt, direkt mit Verk. an Deb. in GLN Tabelle suchen
-        if (EDIPartner_LT."Message Receiver" <> '') and (EDIPartner_LT."Message Receiver Type" <> EDIPartner_LT."Message Receiver Type"::"Own GLN") then
+        if (EDIPartner_LT."Message Receiver" <> '') and (EDIPartner_LT.MessageReceiverType <> EDIPartner_LT.MessageReceiverType::"Own GLN") then
             OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L)
         else
             OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);

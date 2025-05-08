@@ -82,6 +82,13 @@ page 5407750 "BET FN EDI Partner List"
                 }
                 field("Message Sender Type"; Rec."Message Sender Type")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
+                    ObsoleteTag = '26.0';
+                    Visible = false;
+                }
+                field(MessageSenderType; Rec.MessageSenderType)
+                {
                 }
                 field("Message Sender"; Rec."Message Sender")
                 {

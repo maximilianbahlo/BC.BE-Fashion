@@ -27,22 +27,35 @@ table 5407700 "BET FN EDI Partner"
         }
         field(3; "Message Sender Type"; Option)
         {
-            Caption = 'EDI Nachrichtensenderart';
+            Caption = 'EDI Message Sender Type';
             OptionCaption = 'Own GLN,Customer,Vendor, ';
             OptionMembers = "Own GLN",Customer,Vendor," ";
             ToolTip = 'Specifies the Message Sender Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
             trigger OnValidate()
             begin
                 if xRec."Message Sender Type" <> "Message Sender Type" then
                     "Message Sender" := '';
             end;
         }
+        field(30; MessageSenderType; Enum "BET FN EDI Message Entity Type")
+        {
+            Caption = 'EDI Message Sender Type';
+            ToolTip = 'Specifies the Message Sender Type.';
+            trigger OnValidate()
+            begin
+                if xRec.MessageSenderType <> MessageSenderType then
+                    "Message Sender" := '';
+            end;
+        }
         field(4; "Message Sender"; Code[20])
         {
             Caption = 'Message Sender';
-            TableRelation = if ("Message Sender Type" = const(Customer)) Customer
+            TableRelation = if (MessageSenderType = const(Customer)) Customer
             else
-            if ("Message Sender Type" = const(Vendor)) Vendor;
+            if (MessageSenderType = const(Vendor)) Vendor;
             ToolTip = 'Specifies the Message Sender.';
         }
         field(5; "No. of Vendors Assigned"; Integer)
@@ -57,9 +70,9 @@ table 5407700 "BET FN EDI Partner"
         field(6; "Message Receiver"; Code[20])
         {
             Caption = 'EDI Message Receiver Code';
-            TableRelation = if ("Message Receiver Type" = const(Customer)) Customer
+            TableRelation = if (MessageReceiverType = const(Customer)) Customer
             else
-            if ("Message Receiver Type" = const(Vendor)) Vendor;
+            if (MessageReceiverType = const(Vendor)) Vendor;
             ToolTip = 'Specifies the Message Receiver.';
         }
         field(7; "Message Receiver Type"; Option)
@@ -69,9 +82,23 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Own GLN,Customer,Vendor,, ';
             OptionMembers = "Own GLN",Customer,Vendor,," ";
             ToolTip = 'Specifies the Message Receiver Type.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageReceiverType instead (Removed-On-Version)';
+            ObsoleteTag = '26.0';
             trigger OnValidate()
             begin
                 if "Message Receiver Type" <> xRec."Message Receiver Type" then
+                    "Message Receiver" := '';
+            end;
+        }
+        field(70; MessageReceiverType; Enum "BET FN EDI Message Entity Type")
+        {
+            Caption = 'EDI Message Receiver Type';
+            ToolTip = 'Specifies the Message Receiver Type.';
+
+            trigger OnValidate()
+            begin
+                if MessageReceiverType <> xRec.MessageReceiverType then
                     "Message Receiver" := '';
             end;
         }
@@ -471,15 +498,22 @@ table 5407700 "BET FN EDI Partner"
             if ("Message Receiver Type INVOIC" = const(Vendor)) Vendor;
             ToolTip = 'Specifies the Message Receiver for "INVOIC".';
         }
-        field(1302; "Message Receiver Type INVOIC"; Option)
+        field(1302; "Message Receiver Type INVOIC"; Enum "BET FN EDI Message Entity Type")
         {
             Caption = 'EDI Message Receiver Type';
-            OptionCaption = ' ,Customer,Vendor';
-            OptionMembers = " ",Customer,Vendor;
             ToolTip = 'Specifies the Message Receiver Type for "INVOIC".';
+            ValuesAllowed = " ", Customer, Vendor;
+            /// <summary>
+            /// Specifies the type of entity that receives the INVOIC message.
+            /// Allowed values: " " (unspecified), Customer, Vendor.
+            /// </summary>
+
             trigger OnValidate()
             begin
-                if "Message Receiver Type" <> xRec."Message Receiver Type" then
+                if not ("Message Receiver Type INVOIC" in ["Message Receiver Type INVOIC"::" ", "Message Receiver Type INVOIC"::Customer, "Message Receiver Type INVOIC"::Vendor]) then
+                    Error('The value "%1" is not allowed for the field "Message Receiver Type INVOIC".', Format("Message Receiver Type INVOIC"));
+
+                if MessageReceiverType <> xRec.MessageReceiverType then
                     "Message Receiver" := '';
             end;
         }
@@ -584,8 +618,10 @@ table 5407700 "BET FN EDI Partner"
     end;
 
     trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename not allowed.';
     begin
-        Error('Verboten.');
+        Error(RenameNotAllowedErr);
     end;
 
     var
