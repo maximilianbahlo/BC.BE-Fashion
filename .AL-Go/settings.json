@@ -1,5 +1,8 @@
 {
   "country": "de",
+  "enableAppSourceCop": true,
+  "enableCodeCop": true,
+  "enableUICop": true,
   "appFolders": [
     "Source\\BE-Fashion.app.source"
   ],
@@ -7,10 +10,6 @@
     "Source\\BE-Fashion-Tests.app.source"
   ],
   "bcpTestFolders": [],
-  "enableAppSourceCop": true,
-  "enableCodeCop": true,
-  "enableUICop": true,
-  "vsixFile": "latest",
   "appSourceCopMandatoryAffixes": [
     "BET FN",
     "BETFN"
@@ -18,8 +17,7 @@
   "customCodeCops": [
     "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
-  "doNotRunTests": false,
-  "doNotBuildTests": false,
+  "vsixFile": "latest",
   "failOn": "Warning",
   "rulesetFile": "Source\\BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
   "repoVersion": "26.0",

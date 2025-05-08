@@ -1,16 +1,14 @@
 {
   "type": "AppSource App",
+  "templateSha": "0a3467404bc45069db7856c4c7f5cfd6b80a3eee",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
+  "runNumberOffset": 200000,
+  "installOnlyReferencedApps": true,
   "CICDPushBranches": [
     "main",
     "release/*"
   ],
   "DeliverToNugetSourceCode": {
-    "Branches": [
-      "release/*"
-    ]
-  },
-  "DeliverToGithubPackages": {
     "Branches": [
       "release/*"
     ]
@@ -47,11 +45,5 @@
       "BE-terna_BE-terna Controladdins_26.0.*.app",
       "BE-terna_BE-terna Shipping Labels_26.0.*.app"
     ]
-  },
-  "generateDependencyArtifact": true,
-  "installOnlyReferencedApps": true,
-  "runNumberOffset": 200000,
-  "githubRunner": "BC-1",
-  "memoryLimit": "20G",
-  "templateSha": "0a3467404bc45069db7856c4c7f5cfd6b80a3eee"
+  }
 }
