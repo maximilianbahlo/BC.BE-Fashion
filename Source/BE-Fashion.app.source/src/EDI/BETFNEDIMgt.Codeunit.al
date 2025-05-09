@@ -1832,7 +1832,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     INORDRSPHeaderArchive_LT.Reset();
                     INORDRSPHeaderArchive_LT.SetRange("No.", INORDRSPHeader_LT."No.");
-                    IntegerBuffer_L := INORDRSPHeaderArchive_LT.Count();
+                    if INORDRSPHeaderArchive_LT.FindLast() then
+                        IntegerBuffer_L := INORDRSPHeaderArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INORDRSPHeaderArchive_LT.Reset();
 
                     INORDRSPHeaderArchive_LT.Init();
@@ -1853,7 +1856,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDRSPLineArchive_LT.Reset();
                     INORDRSPLineArchive_LT.SetRange("Document No.", INORDRSPLine_LT."Document No.");
                     INORDRSPLineArchive_LT.SetRange("Line No.", INORDRSPLine_LT."Line No.");
-                    IntegerBuffer_L := INORDRSPLineArchive_LT.Count();
+                    if INORDRSPLineArchive_LT.FindLast() then
+                        IntegerBuffer_L := INORDRSPLineArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INORDRSPLineArchive_LT.Reset();
 
                     INORDRSPLineArchive_LT.Init();
@@ -1871,7 +1877,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     INDESADVHeaderArchive_LT.Reset();
                     INDESADVHeaderArchive_LT.SetRange("No.", INDESADVHeader_LT."No.");
-                    IntegerBuffer_L := INDESADVHeaderArchive_LT.Count();
+                    if INDESADVHeaderArchive_LT.FindLast() then
+                        IntegerBuffer_L := INDESADVHeaderArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INDESADVHeaderArchive_LT.Reset();
 
                     INDESADVHeaderArchive_LT.Init();
@@ -1892,7 +1901,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INDESADVLineArchive_LT.Reset();
                     INDESADVLineArchive_LT.SetRange("Document No.", INDESADVLine_LT."Document No.");
                     INDESADVLineArchive_LT.SetRange("Line No.", INDESADVLine_LT."Line No.");
-                    IntegerBuffer_L := INDESADVLineArchive_LT.Count();
+                    if INDESADVLineArchive_LT.FindLast() then
+                        IntegerBuffer_L := INDESADVLineArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INDESADVLineArchive_LT.Reset();
 
                     INDESADVLineArchive_LT.Init();
@@ -1913,7 +1925,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INPRICATLineArchive_LT.Reset();
                     INPRICATLineArchive_LT.SetRange("Document No.", INPRICATLine_LT."Document No.");
                     INPRICATLineArchive_LT.SetRange("Line No.", INPRICATLine_LT."Line No.");
-                    IntegerBuffer_L := INPRICATLineArchive_LT.Count();
+                    if INPRICATLineArchive_LT.FindLast() then
+                        IntegerBuffer_L := INPRICATLineArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INPRICATLineArchive_LT.Reset();
 
                     INPRICATLineArchive_LT.Init();
@@ -1931,7 +1946,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     ININVOICHeaderArchive_LT.Reset();
                     ININVOICHeaderArchive_LT.SetRange("No.", ININVOICHeader_LT."No.");
-                    IntegerBuffer_L := ININVOICHeaderArchive_LT.Count();
+                    if ININVOICHeaderArchive_LT.FindLast() then
+                        IntegerBuffer_L := ININVOICHeaderArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     ININVOICHeaderArchive_LT.Reset();
 
                     ININVOICHeaderArchive_LT.Init();
@@ -1949,7 +1967,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     ININVOICHeaderExtArchive_LT.Reset();
                     ININVOICHeaderExtArchive_LT.SetRange("No.", ININVOICHeaderExtension_LT."No.");
-                    IntegerBuffer_L := ININVOICHeaderExtArchive_LT.Count();
+                    if ININVOICHeaderExtArchive_LT.FindLast() then
+                        IntegerBuffer_L := ININVOICHeaderExtArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     ININVOICHeaderExtArchive_LT.Reset();
 
                     ININVOICHeaderExtArchive_LT.Init();
@@ -1970,7 +1991,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICLineArchive_LT.Reset();
                     ININVOICLineArchive_LT.SetRange("Document No.", ININVOICLine_LT."Document No.");
                     ININVOICLineArchive_LT.SetRange("Line No.", ININVOICLine_LT."Line No.");
-                    IntegerBuffer_L := ININVOICLineArchive_LT.Count();
+                    if ININVOICLineArchive_LT.FindLast() then
+                        IntegerBuffer_L := ININVOICLineArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     ININVOICLineArchive_LT.Reset();
 
                     ININVOICLineArchive_LT.Init();
@@ -1988,7 +2012,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     INORDERSHeaderArchive_LT.Reset();
                     INORDERSHeaderArchive_LT.SetRange("No.", INORDERSHeader_LT."No.");
-                    IntegerBuffer_L := INORDERSHeaderArchive_LT.Count();
+                    if INORDERSHeaderArchive_LT.FindLast() then
+                        IntegerBuffer_L := INORDERSHeaderArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INORDERSHeaderArchive_LT.Reset();
 
                     INORDERSHeaderArchive_LT.Init();
@@ -2009,7 +2036,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDERSLineArchive2_LT.Reset();
                     INORDERSLineArchive2_LT.SetRange("Document No.", INORDERSLine_LT."Document No.");
                     INORDERSLineArchive2_LT.SetRange("Line No.", INORDERSLine_LT."Line No.");
-                    IntegerBuffer_L := INORDERSLineArchive2_LT.Count();
+                    if INORDERSLineArchive2_LT.FindLast() then
+                        IntegerBuffer_L := INORDERSLineArchive2_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INORDERSLineArchive2_LT.Reset();
 
                     INORDERSLineArchive2_LT.Init();
@@ -2027,7 +2057,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     INSLSRPTHeaderArchive_LT.Reset();
                     INSLSRPTHeaderArchive_LT.SetRange("No.", INSLSRPTHeader_LT."No.");
-                    IntegerBuffer_L := INSLSRPTHeaderArchive_LT.Count();
+                    if INSLSRPTHeaderArchive_LT.FindLast() then
+                        IntegerBuffer_L := INSLSRPTHeaderArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INSLSRPTHeaderArchive_LT.Reset();
 
                     INSLSRPTHeaderArchive_LT.Init();
@@ -2048,7 +2081,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INSLSRPTLineArchive_LT.Reset();
                     INSLSRPTLineArchive_LT.SetRange("Document No.", INSLSRPTLine_LT."Document No.");
                     INSLSRPTLineArchive_LT.SetRange("Line No.", INSLSRPTLine_LT."Line No.");
-                    IntegerBuffer_L := INSLSRPTLineArchive_LT.Count();
+                    if INSLSRPTLineArchive_LT.FindLast() then
+                        IntegerBuffer_L := INSLSRPTLineArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     INSLSRPTLineArchive_LT.Reset();
 
                     INSLSRPTLineArchive_LT.Init();
@@ -2066,7 +2102,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     ININVRPTHeaderArchive_LT.Reset();
                     ININVRPTHeaderArchive_LT.SetRange("No.", ININVRPTHeader_LT."No.");
-                    IntegerBuffer_L := ININVRPTHeaderArchive_LT.Count();
+                    if ININVRPTHeaderArchive_LT.FindLast() then
+                        IntegerBuffer_L := ININVRPTHeaderArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     ININVRPTHeaderArchive_LT.Reset();
 
                     ININVRPTHeaderArchive_LT.Init();
@@ -2087,7 +2126,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVRPTLineArchive_LT.Reset();
                     ININVRPTLineArchive_LT.SetRange("Document No.", ININVRPTLine_LT."Document No.");
                     ININVRPTLineArchive_LT.SetRange("Line No.", ININVRPTLine_LT."Line No.");
-                    IntegerBuffer_L := ININVRPTLineArchive_LT.Count();
+                    if ININVRPTLineArchive_LT.FindLast() then
+                        IntegerBuffer_L := ININVRPTLineArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     ININVRPTLineArchive_LT.Reset();
 
                     ININVRPTLineArchive_LT.Init();
@@ -2114,7 +2156,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                     EDIErrorCodesAssArchive_LT.SetRange("Source No.", EDIErrorCodesAssigned_LT."Source No.");
                     EDIErrorCodesAssArchive_LT.SetRange("Source Line No.", EDIErrorCodesAssigned_LT."Source Line No.");
                     EDIErrorCodesAssArchive_LT.SetRange("Entry No.", EDIErrorCodesAssigned_LT."Entry No.");
-                    IntegerBuffer_L := EDIErrorCodesAssArchive_LT.Count();
+                    if EDIErrorCodesAssArchive_LT.FindLast() then
+                        IntegerBuffer_L := EDIErrorCodesAssArchive_LT."Version No."
+                    else
+                        IntegerBuffer_L := 0;
                     EDIErrorCodesAssArchive_LT.Reset();
 
                     EDIErrorCodesAssArchive_LT.Init();
