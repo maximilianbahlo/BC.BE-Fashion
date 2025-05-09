@@ -1784,6 +1784,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT.Modify();
     end;
 
+    [Obsolete('#38183 Pending removal - Reason (will be removed on version 29.0)', '26.0')]
     procedure ShowSalesInvoicesFromOrder(SalesOrderNo_P: Code[20])
     var
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";

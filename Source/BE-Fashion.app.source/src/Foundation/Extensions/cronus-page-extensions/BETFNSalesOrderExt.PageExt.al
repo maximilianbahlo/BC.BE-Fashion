@@ -592,16 +592,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
         }
 
-        modify(Invoices)
-        {
-            trigger OnBeforeAction()
-            var
-                AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
-            begin
-                AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder(Rec."No.");
-            end;
-        }
-
         addlast(Warehouse)
         {
             action("BET FN Posted Warehouse Shipments")

@@ -115,12 +115,17 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 Caption = 'Invoices';
                 Image = Invoice;
                 ToolTip = 'View a list of ongoing sales invoices for the order.';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38183 Pending removal - Reason (will be removed on version 29.0)';
+                ObsoleteTag = '26.0';
 
                 trigger OnAction()
                 var
                     AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                 begin
+#pragma warning disable AL0432
                     AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder(Rec."No.");
+#pragma warning restore AL0432
                 end;
             }
         }
@@ -145,9 +150,11 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
         }
         addlast(Category_Category9)
         {
+#pragma warning disable AL0432
             actionref("BET FN PostedSalesInvoices_FN_Promoted"; "BET FN PostedSalesInvoices_FN")
             {
             }
+#pragma warning restore AL0432
         }
     }
 
