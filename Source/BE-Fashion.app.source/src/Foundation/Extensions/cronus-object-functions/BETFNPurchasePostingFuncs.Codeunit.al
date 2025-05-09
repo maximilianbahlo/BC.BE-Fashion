@@ -431,19 +431,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     procedure FillFNFieldsInInsertReceiptLine(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchLine_PT: Record "Purchase Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
     var
         PurchaseLine_LT: Record "Purchase Line";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
         PurchRcptLine_PT."BET FN Warehouse Receipt No" := PostedWhseRcptLine."Whse. Receipt No.";
         PurchRcptLine_PT."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
-
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
-#pragma warning disable AL0432
-            PurchRcptLine_PT."BET FN Quantity Overshipped" := PurchLine_PT."BET FN Quantity To Overship";
-            PurchRcptLine_PT."BET FN Quantity To Overship" := 0;
-#pragma warning restore AL0432
-        end;
-
         PurchRcptLine_PT."BET FN Vendor Shipment No" := PurchRcptHeader."Vendor Shipment No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt No" := PostedWhseRcptLine."No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
@@ -524,94 +515,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         Clear(SalesPostFunctions_LC);
         SalesShptLine_PT."BET FN Amount LCY" := SalesPostFunctions_LC.CalcAmountLCYSalesShptLine_FN(SalesLine_PT, SalesShptLine_PT);
 
-    end;
-
-    /// <summary>
-    /// FillFNFieldsInPostUpdateOrderLine.
-    /// </summary>
-    /// <param name="TempPurchaseLine_PTT">Temporary VAR Record "Purchase Line".</param>
-    /// <param name="WhseShip_P">Boolean.</param>
-    /// <param name="WhseReceive_P">Boolean.</param>
-    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
-    [Obsolete('#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.')]
-    procedure FillFNFieldsInPostUpdateOrderLine(var TempPurchaseLine_PTT: Record "Purchase Line" temporary; WhseShip_P: Boolean; WhseReceive_P: Boolean; PurchHeader_PT: Record "Purchase Header")
-    begin
-        // betera SKe 09.05.2019
-        // FN Felder füllen in Purchase Line Update bei Buchung
-        if PurchHeader_PT.Receive then begin
-            TempPurchaseLine_PTT."BET FN Quantity Overshipped" += TempPurchaseLine_PTT."BET FN Quantity To Overship";
-            TempPurchaseLine_PTT."BET FN Quantity To Overship" := 0;
-        end;
-    end;
-
-    /// <summary>
-    /// OvershipQtyCorrection_FN.
-    /// </summary>
-    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
-    [Obsolete('#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.')]
-    procedure OvershipQtyCorrection_FN(var PurchaseHeader_PT: Record "Purchase Header")
-    var
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
-        AtLeastOneLineCorrected_L: Boolean;
-        IsHandled: Boolean;
-        QtyToCorrect_L: Decimal;
-        QtyToReceive_L: Decimal;
-        SourceQty_L: Decimal;
-    begin
-        // Überlieferte Menge aktualisieren
-        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then begin
-            IsHandled := false;
-
-#pragma warning disable AA0248
-#pragma warning disable AL0432
-            OnBeforeOvershipQtyCorrection_FN(PurchaseHeader_PT, IsHandled);
-#pragma warning restore AL0432
-#pragma warning restore AA0248
-
-            if IsHandled then
-                exit;
-
-            PurchaseLine_LT.Reset();
-            PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-            PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
-            PurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
-            PurchaseLine_LT.SetFilter("BET FN Quantity To Overship", '<>%1', 0);
-            PurchaseLine_LT.SetFilter("Qty. to Receive", '<>%1', 0);
-            if PurchaseLine_LT.FindSet(true) then begin
-                repeat
-                    Clear(ReleasePurchaseDocument_LC);
-                    QtyToCorrect_L := PurchaseLine_LT."Outstanding Quantity" - PurchaseLine_LT."Qty. to Receive";
-                    if QtyToCorrect_L <> 0 then begin
-                        if PurchaseHeader_PT.Status = PurchaseHeader_PT.Status::Released then
-                            ReleasePurchaseDocument_LC.Reopen(PurchaseHeader_PT);
-
-                        SourceQty_L := PurchaseLine_LT.Quantity - PurchaseLine_LT."BET FN Quantity To Overship";
-                        QtyToReceive_L := PurchaseLine_LT."Qty. to Receive";
-                        // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
-                        // PurchaseHeader_PT."Whse. Allow Change Qty." := true;
-                        // PurchaseHeader_PT.Modify();
-                        PurchaseLineFlags_LC.SetWhseAllowOvership(true);
-                        PurchaseLineFlags_LC.SetSupressQuantityValidationCheck(true);
-                        if Abs(PurchaseLine_LT.Quantity) - Abs(QtyToCorrect_L) <= Abs(SourceQty_L) then
-                            PurchaseLine_LT.Validate(Quantity, SourceQty_L)
-                        else
-                            PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity - QtyToCorrect_L);
-
-                        PurchaseLine_LT.Validate("Qty. to Receive", QtyToReceive_L);
-                        PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT.Quantity - SourceQty_L;
-                        PurchaseLine_LT.Modify();
-
-                        PurchaseLineFlags_LC.SetWhseAllowOvership(false);
-                        PurchaseLineFlags_LC.SetSupressQuantityValidationCheck(false);
-
-                        AtLeastOneLineCorrected_L := true;
-                    end;
-                until PurchaseLine_LT.Next() = 0;
-                if AtLeastOneLineCorrected_L then;
-            end;
-        end;
     end;
 
     /// <summary>

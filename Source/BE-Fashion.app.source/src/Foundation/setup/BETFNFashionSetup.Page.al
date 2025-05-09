@@ -190,8 +190,6 @@ page 5079200 "BET FN Fashion Setup"
                 group("Over-Receipt")
                 {
                     Caption = 'Over-Receipt';
-                    Visible = ShowOverReceiptFields;
-                    Enabled = ShowOverReceiptFields;
 
                     field("Over-Receipt Percent Handling"; Rec."Over-Receipt Percent Handling")
                     {
@@ -859,7 +857,6 @@ page 5079200 "BET FN Fashion Setup"
     trigger OnOpenPage()
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [licence]
         BETFNLicenseCheckMgt.CheckLicense();
@@ -873,11 +870,9 @@ page 5079200 "BET FN Fashion Setup"
 #pragma warning disable AL0432
         UsePriceNotifEntryEnabled := not Rec."Use Price Notif. Entry";
 #pragma warning restore AL0432
-        ShowOverReceiptFields := BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
     end;
 
     var
         UsePriceNotifEntryEnabled: Boolean;
-        ShowOverReceiptFields: Boolean;
 }
 

@@ -56,43 +56,6 @@ codeunit 92048 "BET FN Warehouse Receipt"
     end;
 
     [Test]
-    procedure FashionOverReceipt()
-    var
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        Location: Record Location;
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        WarehouseEmployee: Record "Warehouse Employee";
-    begin
-        // [FEATURE] [PURCHASE] [WAREHOUSE]
-        // [SCENARIO] Create, process and post warehouse receipt from purchase order with over-receipt
-        // [GIVEN] FN Test Setup
-        Initialize();
-
-        // [GIVEN] Purchase Order for location that requires whse. receipt
-        BETFNOverReceiptHelper.ClearBuffer();
-        BETFNOverReceiptHelper.SetOverReceiptEnabled(false);
-        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false);
-        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
-        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
-        BETFNLibraryWhseReceipt.SetWhseQtyToReceive(Database::"Purchase Line", PurchaseHeader."No.", true, WarehouseReceiptHeader);
-
-        // [WHEN] Post Whse. Receipt
-        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
-
-        // [THEN] Check that Overreceipt quantity exists in Purchase Order 
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-#pragma warning disable AL0432
-        PurchaseLine.SetRange("BET FN Quantity Overshipped", 0);
-#pragma warning restore AL0432
-        Assert.RecordIsEmpty(PurchaseLine);
-    end;
-
-    [Test]
     procedure CronusOverReceipt()
     var
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";

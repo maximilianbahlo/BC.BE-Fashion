@@ -5,7 +5,6 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     var
         BETFNFeatureMgtFacade: Codeunit "BET FN Feature Mgt Facade";
         CronusWhseShipmentPostingLbl: Label 'Be-Fashion-20742-CronusWhseShipPosting-20240108', Locked = true;
-        CronusOverReceiptHandlingLbl: Label 'Be-Fashion-32384-CronusOverReceipt-20240726', Locked = true;
         CronusEDIFieldLengthLbl: Label 'Be-Fashion-32422-EDIFieldLength-20241108', Locked = true;
         IngredientContentFibreLbl: Label 'Be-Fashion-34007-IngredientContentFibre-20241210', Locked = true;
         CancelEntryLbl: Label 'Be-Fashion-21730-CancelEntry-20250110', Locked = true;
@@ -19,10 +18,9 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         this.OnIsCronusWhseShipmentPostingEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
+    [Obsolete('#37755 Pending removal - will be removed (29.0)', '26.0')]
     procedure IsCronusOverReceiptHandlingEnabled() FeatureEnabled: Boolean;
     begin
-        FeatureEnabled := this.BETFNFeatureMgtFacade.IsEnabled(this.GetCronusOverReceiptHandlingFeatureKey());
-        this.OnIsCronusOverReceiptHandlingEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     procedure IsCronusEDIFieldLengthEnabled() FeatureEnabled: Boolean;
@@ -72,26 +70,6 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
         BETFNFeatureKey.Description := '[BETA] Use cronus codeunit 5763 "Whse.-Post Shipment" to post warehouse shipments';
         BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/20742';
-        BETFNFeatureKey."Is One Way" := false;
-        BETFNFeatureKey."Data Update Required" := false;
-        BETFNFeatureKey.Insert();
-    end;
-
-    internal procedure CreateCronusOverReceiptHandlingFeatureKey()
-    var
-        BETFNFeatureKey: Record "BET FN Feature Key";
-        FeatureKeyLbl: Text[50];
-    begin
-        FeatureKeyLbl := this.GetCronusOverReceiptHandlingFeatureKey();
-
-        if BETFNFeatureKey.Get(FeatureKeyLbl) then
-            exit;
-
-        BETFNFeatureKey.Init();
-        BETFNFeatureKey.ID := FeatureKeyLbl;
-        BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
-        BETFNFeatureKey.Description := 'Use cronus over receipt handling in whse. receipts';
-        BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/32384';
         BETFNFeatureKey."Is One Way" := false;
         BETFNFeatureKey."Data Update Required" := false;
         BETFNFeatureKey.Insert();
@@ -201,11 +179,6 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         exit(this.CronusWhseShipmentPostingLbl);
     end;
 
-    internal procedure GetCronusOverReceiptHandlingFeatureKey(): Text[50]
-    begin
-        exit(this.CronusOverReceiptHandlingLbl);
-    end;
-
     internal procedure GetCronusEDIFieldLengthFeatureKey(): Text[50]
     begin
         exit(this.CronusEDIFieldLengthLbl);
@@ -221,7 +194,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         exit(CancelEntryLbl);
     end;
 
-internal procedure GetShippingStationFeatureKey(): Text[50]
+    internal procedure GetShippingStationFeatureKey(): Text[50]
     begin
         exit(ShippingStationLbl);
     end;
@@ -240,8 +213,6 @@ internal procedure GetShippingStationFeatureKey(): Text[50]
                 this.DisableCronusWhseShipmentPosting();
             this.CancelEntryLbl:
                 this.DisableCancelEntry();
-            this.CronusOverReceiptHandlingLbl:
-                this.DisableCronusOverReceiptHandling();
             this.ShippingStationLbl:
                 this.DisableShippingStation();
             this.IngredientContentFibreLbl:
@@ -254,8 +225,6 @@ internal procedure GetShippingStationFeatureKey(): Text[50]
         case BETFNFeatureKey.ID of
             this.CancelEntryLbl:
                 this.BETFNCancelEntryConversion();
-            this.CronusOverReceiptHandlingLbl:
-                this.ShowOverReceiptBIMessage();
             this.CronusEDIFieldLengthLbl:
                 this.BETFNEDIItemCategoryConvUpgrade();
             this.PurchasingBlockedLbl:
@@ -294,16 +263,6 @@ internal procedure GetShippingStationFeatureKey(): Text[50]
     begin
         BETFNFeatureDataUpdateSts.Reset();
         BETFNFeatureDataUpdateSts.SetRange("Feature Key", this.GetCronusWhseShipmentPostingFeatureKey());
-        BETFNFeatureDataUpdateSts.DeleteAll();
-    end;
-
-
-    local procedure DisableCronusOverReceiptHandling()
-    var
-        BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
-    begin
-        BETFNFeatureDataUpdateSts.Reset();
-        BETFNFeatureDataUpdateSts.SetRange("Feature Key", this.GetCronusOverReceiptHandlingFeatureKey());
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
 
@@ -542,14 +501,6 @@ internal procedure GetShippingStationFeatureKey(): Text[50]
                 PurchaseLineArchive.Modify();
             until PurchaseLineArchive.Next() = 0;
     end;
-    
-local procedure ShowOverReceiptBIMessage()
-    var
-        OverReceiptBIMsg: Label 'Please check if any BI reports must be changed to use the cronus Over-Receipt Quantity field in the purchase line tables.';
-    begin
-        if GuiAllowed() then
-            Message(OverReceiptBIMsg);
-    end;
 
     #region [publisher]
     [IntegrationEvent(false, false)]
@@ -557,6 +508,7 @@ local procedure ShowOverReceiptBIMessage()
     begin
     end;
 
+    [Obsolete('#37755 Pending removal - will be removed (29.0)', '26.0')]
     [IntegrationEvent(false, false)]
     local procedure OnIsCronusOverReceiptHandlingEnabled(var Result: Boolean)
     begin
@@ -592,5 +544,5 @@ local procedure ShowOverReceiptBIMessage()
     begin
     end;
     #endregion [publisher]
-    
+
 }

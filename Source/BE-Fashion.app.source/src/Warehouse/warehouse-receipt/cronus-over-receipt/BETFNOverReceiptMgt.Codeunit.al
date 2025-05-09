@@ -8,12 +8,8 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
 
     procedure CheckMinMaxValue(var OverReceiptCode: Record "Over-Receipt Code"): Boolean
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         BETFNOverReceiptCheck: Interface "BET FN Over Receipt Check";
     begin
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-            exit(false);
-
         BETFNOverReceiptCheck := OverReceiptCheckTypeFactory();
 
         exit(BETFNOverReceiptCheck.IsOverReceiptPercentAllowedForOverReceiptCode(OverReceiptCode));
@@ -23,16 +19,12 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
     var
         OverReceiptCode: Record "Over-Receipt Code";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         OverReceiptMgt: Codeunit "Over-Receipt Mgt.";
         BETFNPurchaseLineFlags: Codeunit "BET FN Purchase Line Flags";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNOverReceiptCheck: Interface "BET FN Over Receipt Check";
         OverReceiptIsOnlyAllowedFromWhseReceiptErr: Label 'Over-Receipt is only allowed from Warehouse Receipt.';
     begin
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-            exit(false);
-
         if not BETFNPurchaseLineFlags.GetWhseAllowOvership() then begin
             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
@@ -57,11 +49,7 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
     var
         PurchaseLine: Record "Purchase Line";
         OverReceiptMgt: Codeunit "Over-Receipt Mgt.";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-            exit(false);
-
         if not OverReceiptMgt.IsOverReceiptAllowed() then begin
             WarehouseReceiptLine."Over-Receipt Quantity" := 0;
             exit(true);
@@ -130,12 +118,8 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
 
     procedure OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent(PurchaseLine: Record "Purchase Line"; var PurchLine2: Record "Purchase Line")
     var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         BETFNPurchaseLineFlags: Codeunit "BET FN Purchase Line Flags";
     begin
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-            exit;
-
         if BETFNPurchaseLineFlags.GetWhseAllowOvership() then
             PurchLine2.SuspendStatusCheck(true);    // suspend status check from whse. over-receipt since the status is not reset there
     end;

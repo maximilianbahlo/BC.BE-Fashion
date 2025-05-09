@@ -339,7 +339,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             PurchaseLineFunctions_LC.ValidateItemCategoryCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    
+
     [Obsolete('#37216 Pending removal - replaced by Default G/L Account Quantity in  Purchases & Payables Setup', '25.4')]
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignGLAccountValues, '', false, false)]
     local procedure OnAfterAssignGLAccountValues_FN(var PurchLine: Record "Purchase Line"; GLAccount: Record "G/L Account")
@@ -405,21 +405,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if not PurchaseLine.IsTemporary() then
             // [cronus-object-functions] Skip price calculation if qty is updated from matrix
             BETFNPurchPriceCalcFuncs.SkipPurchPriceCalculation(PurchaseHeader, PurchaseLine, CalledByFieldNo, CallingFieldNo, IsHandled);
-    end;
-
-    [Obsolete('#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.')]
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateQtyToReceiveOnAfterCheck, '', false, false)]
-    local procedure OnValidateQtyToReceiveOnAfterCheck_FN(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
-    var
-        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        if not PurchaseLine.IsTemporary() then
-            if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-                // [cronus-object-functions] Calc "Qty. To Overship".
-#pragma warning disable AL0432
-                PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
-#pragma warning restore AL0432
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Vendor Item No.", false, false)]

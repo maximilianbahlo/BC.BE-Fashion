@@ -320,8 +320,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Qty. to overship';
             DecimalPlaces = 0 : 3;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#30848 Pending - field will be replaced wih field Over-Receipt Quantity.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#30848 Removed - field will be replaced wih field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
             ToolTip = 'Specifies the Qty. to overship.';
         }
@@ -331,8 +331,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Qty. overshipped';
             DecimalPlaces = 0 : 3;
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#30848 Pending - field will be replaced wih field Over-Receipt Quantity.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#30848 Removed - field will be replaced wih field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
             ToolTip = 'Specifies the overshipped quantity.';
         }

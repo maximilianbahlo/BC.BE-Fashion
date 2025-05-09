@@ -11,17 +11,10 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         // does not work, since BE-Fashion does not suppress the commit in all cases where it would be necessary. 
         //PurchPostFunctions_LC.ShowNoSuppressCommitError(CommitIsSupressed);
-
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-            // [cronus-object-functions] überlieferte Menge auf Einkaufsbestellung aktualisieren.
-#pragma warning disable AL0432
-            PurchPostFunctions_LC.OvershipQtyCorrection_FN(PurchaseHeader);
-#pragma warning restore AL0432
 
         // [cronus-object-functions] Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift.
         PurchPostFunctions_LC.CheckReturnReason_FN(PurchaseHeader);
@@ -223,20 +216,6 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     begin
         // [cronus-object-functions] FN Felder füllen in Sales Shipment Line InsertSalesShptLine().
         PurchPostFunctions_LC.FillFNFieldsInsertSalesShptLine(SalesShptLine, SalesShptHeader, SalesLine);
-    end;
-
-    [Obsolete('#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.')]
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostUpdateOrderLineModifyTempLine, '', false, false)]
-    local procedure OnBeforePostUpdateOrderLineModifyTempLine_FN(var TempPurchaseLine: Record "Purchase Line" temporary; WhseShip: Boolean; WhseReceive: Boolean; PurchHeader: Record "Purchase Header"; CommitIsSuppressed: Boolean)
-    var
-        PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        // [cronus-object-functions] FN Felder füllen in Purchase Line Update bei Buchung.
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-#pragma warning disable AL0432
-            PurchPostFunctions_LC.FillFNFieldsInPostUpdateOrderLine(TempPurchaseLine, WhseShip, WhseReceive, PurchHeader);
-#pragma warning restore AL0432
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeSendICDocument, '', false, false)]

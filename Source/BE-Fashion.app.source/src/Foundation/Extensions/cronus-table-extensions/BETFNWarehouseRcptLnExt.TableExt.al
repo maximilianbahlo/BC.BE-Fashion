@@ -202,91 +202,45 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 PurchaseLine_LT: Record "Purchase Line";
                 PurchaseLineBuffer_LT: Record "Purchase Line";
                 PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
                 ConfirmManagement: Codeunit "Confirm Management";
                 BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
                 BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                 SetOutstandingQtyToZeroQst: Label 'Do You really want to set the outstanding quantity to "0"?';
             begin
-                if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
-                    if Rec."BET FN Change Outstanding Qty" then
-                        if Rec."Qty. to Receive" + Rec."Qty. Received" < Rec.Quantity then begin
-                            if CurrFieldNo <> 0 then
-                                if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
-                                    Error('');
-
-                            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-                            BETFNFashionSetup.TestField("Under-Rec. Cancel Reason Code");
-
-                            Rec.Validate(Quantity, Rec."Qty. to Receive" + Rec."Qty. Received");
-
-                            PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
-
-                            if (Rec."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then
-                                if Abs(Rec.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin
-                                    // Restmenge stornieren
-                                    PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
-                                    PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-
-                                    PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
-                                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                                        PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity))
-                                    else
-                                        PurchaseLine_LT.Validate("BET FN Qty. to Cancel", Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity));
-
-                                    PurchaseLineBuffer_LT := PurchaseLine_LT;
-                                    PurchaseLine_LT.Validate(Quantity, Rec.Quantity);
-                                    PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
-                                    PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
-                                    PurchaseLine_LT.Modify();
-
-                                    PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
-                                end;
-                        end;
-                end else begin
-                    TestField("Source Document", "Source Document"::"Purchase Order");
-
-                    if "BET FN Change Outstanding Qty" then begin
+                if Rec."BET FN Change Outstanding Qty" then
+                    if Rec."Qty. to Receive" + Rec."Qty. Received" < Rec.Quantity then begin
                         if CurrFieldNo <> 0 then
-                            if "Qty. to Receive" + "Qty. Received" = 0 then
-                                if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
-                                    Error('');
+                            if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
+                                Error('');
 
-                        Validate(Quantity, "Qty. to Receive" + "Qty. Received");
+                        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                        BETFNFashionSetup.TestField("Under-Rec. Cancel Reason Code");
 
-#pragma warning disable AL0432
-                        WhseRcptLineFunctions_LC.ChangeOutstandQty_FN(Rec);
-#pragma warning restore AL0432
-                        "BET FN Change Outstanding Qty" := true;
+                        Rec.Validate(Quantity, Rec."Qty. to Receive" + Rec."Qty. Received");
 
-                        if ("Source Type" = 39) and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then begin
-                            // PurchaseLine_LT.SetCallFromWhsReceipt_FN(true);
-                            // PurchaseLine_LT.Get("Source Subtype","Source No.","Source Line No.");
-                            // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
-                            // PurchaseHeader_LT.Get("Source Subtype", "Source No.");                        
-                            // PurchaseHeader_LT."Whse. Allow Change Qty." := true;
-                            // PurchaseHeader_LT.Modify();
-                            PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
-                            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-                            if Abs(Quantity) < Abs(PurchaseLine_LT.Quantity) then
-#pragma warning disable AL0432
-                                PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" + (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity))
-#pragma warning restore AL0432
-                            else
-#pragma warning disable AL0432
-                                PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" - (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity));
-#pragma warning restore AL0432
+                        PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
 
-                            PurchaseLineBuffer_LT := PurchaseLine_LT;
-                            PurchaseLine_LT.Validate(Quantity, Quantity);
-                            PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
-                            PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
-                            PurchaseLine_LT.Modify();
+                        if (Rec."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then
+                            if Abs(Rec.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin
+                                // Restmenge stornieren
+                                PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
+                                PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
 
-                            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
-                        end;
+                                PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
+                                if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                                    PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity))
+                                else
+                                    PurchaseLine_LT.Validate("BET FN Qty. to Cancel", Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity));
+
+                                PurchaseLineBuffer_LT := PurchaseLine_LT;
+                                PurchaseLine_LT.Validate(Quantity, Rec.Quantity);
+                                PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
+                                PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
+                                PurchaseLine_LT.Modify();
+
+                                PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+                            end;
                     end;
-                end;
             end;
         }
 

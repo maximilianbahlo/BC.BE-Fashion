@@ -552,15 +552,10 @@ table 5407831 "BET FN Purchase Component Line"
     end;
 
     local procedure TestProviding()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         TestField("Quantity Provided", 0);
         TestField("Consumed Quantity", 0);
         TestField("In Providing Document", false);
-
-        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-            TestPurchStatus();
     end;
 
     local procedure TestPurchStatus()

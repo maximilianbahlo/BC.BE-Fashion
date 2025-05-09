@@ -197,29 +197,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
         }
 
-        addafter("Quantity Invoiced")
-        {
-            field("BET FN Quantity To Overship"; Rec."BET FN Quantity To Overship")
-            {
-                ApplicationArea = All;
-                Visible = ShowOvershippingFields;
-                Enabled = ShowOvershippingFields;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
-                ObsoleteTag = '23.5';
-            }
-            field("BET FN Quantity Overshipped"; Rec."BET FN Quantity Overshipped")
-            {
-                ApplicationArea = All;
-                Visible = ShowOvershippingFields;
-                Enabled = ShowOvershippingFields;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
-                ObsoleteTag = '23.5';
-            }
-        }
-
-
         addafter("Job Line Disc. Amount (LCY)")
         {
             field("BET FN Advertised Quantity"; Rec."BET FN Advertised Quantity")
@@ -351,18 +328,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 Editable = false;
             }
-        }
-
-        modify("Over-Receipt Code")
-        {
-            Visible = not ShowOvershippingFields;
-            Enabled = not ShowOvershippingFields;
-        }
-
-        modify("Over-Receipt Quantity")
-        {
-            Visible = not ShowOvershippingFields;
-            Enabled = not ShowOvershippingFields;
         }
     }
 
@@ -613,14 +578,11 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
-        ShowOvershippingFields: Boolean;
         UseCancelEntries: Boolean;
 
     trigger OnOpenPage()
     begin
-        ShowOvershippingFields := not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
         UseCancelEntries := BETFNFeatureKeyMgt.IsCancelEntryEnabled()
-
     end;
 
     /// <summary>

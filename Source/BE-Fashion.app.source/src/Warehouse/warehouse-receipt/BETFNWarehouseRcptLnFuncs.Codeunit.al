@@ -135,7 +135,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ConfirmManagement: Codeunit "Confirm Management";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         IsHandled: Boolean;
         IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
     begin
@@ -150,55 +149,15 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         case WarehouseReceiptLine_PT."Source Type" of
             Database::"Purchase Line":
                 begin
-                    if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
-                        WarehouseReceiptLine_PT."BET FN Change Outstanding Qty" := false;
-
                     if WarehouseReceiptLine_PT."Qty. to Receive" > WarehouseReceiptLine_PT."Qty. Outstanding" then
-                        if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
-                            WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
-                            if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
-                                if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then begin
-                                    // OverShipAllowed_G :=true;
-                                    WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
-                                    WarehouseReceiptHeader_LT.Modify();
-                                end else
-                                    Error('');  // this is necessary here since no error here would result in an endless loop
-                        end else begin
-                            // if (not OverShipAllowed_G) and (CurrFieldNo = FieldNo("Qty. to Receive")) then
-                            WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
-                            if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then begin
-#pragma warning disable AL0432
-                                OnBeforeConfirmIncreaseOrderQty(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, WarehouseReceiptHeader_LT, CurrFieldNo_P, IsHandled);
-#pragma warning restore AL0432
-                                if IsHandled then
-                                    exit;
-                                if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then
-                                    // OverShipAllowed_G :=true;
-                                    WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
-
-                                WarehouseReceiptHeader_LT.Modify();
-                            end;
-                            // if OverShipAllowed_G then begin
-
-                            if WarehouseReceiptHeader_LT."BET FN Allowance Overship" then begin
-
-                                IsHandled := false;
-#pragma warning disable AL0432
-                                OnBeforeOvershipPurchaseOrderLine(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, CurrFieldNo_P, IsHandled);
-#pragma warning restore AL0432
-
-                                if not IsHandled then begin
-                                    WarehouseReceiptLine_PT.Quantity := WarehouseReceiptLine_PT."Qty. to Receive" + WarehouseReceiptLine_PT."Qty. Received";
-                                    WarehouseReceiptLine_PT."Qty. Outstanding" := WarehouseReceiptLine_PT.Quantity - WarehouseReceiptLine_PT."Qty. Received";
-                                    WarehouseReceiptLine_PT."Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT.Quantity);
-                                    WarehouseReceiptLine_PT."Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT."Qty. Outstanding");
-#pragma warning disable AL0432
-                                    ChangeOutstandQty_FN(WarehouseReceiptLine_PT);
-#pragma warning restore AL0432
-                                    WarehouseReceiptLine_PT."BET FN Change Outstanding Qty" := true;
-                                end;
-                            end;
-                        end;
+                        WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
+                    if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
+                        if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then begin
+                            // OverShipAllowed_G :=true;
+                            WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
+                            WarehouseReceiptHeader_LT.Modify();
+                        end else
+                            Error('');  // this is necessary here since no error here would result in an endless loop
                 end;
 
             Database::"BET FN Advice Line":
