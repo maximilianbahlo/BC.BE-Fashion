@@ -2714,20 +2714,28 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     /// CheckOpenItemDistribution.
     /// </summary>
     /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
-    procedure CheckOpenItemDistribution(PurchHeader_PT: Record "Purchase Header")
+    procedure CheckOpenItemDistribution(PurchaseHeader: Record "Purchase Header")
     var
-        DistributionHeaderPurchase_LT: Record "BET FN Distribution Hdr Purch";
+        BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch";
+        IsHandled: Boolean;
         PurchaseOrderCannotBeReopenedErr: Label 'Item Distribution existing for purchase order ''%1'' %2. Purchase order cannot be reopened.', Comment = '%1 %2';
     begin
         // Prüfen, ob Einkaufsverteiler existiert bei Reopen
-        if PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order then
+        if PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order then
             exit;
 
-        DistributionHeaderPurchase_LT.Reset();
-        DistributionHeaderPurchase_LT.SetRange("Allocation Type", DistributionHeaderPurchase_LT."Allocation Type"::Purchase);
-        DistributionHeaderPurchase_LT.SetRange("Source Document No.", PurchHeader_PT."No.");
-        if not DistributionHeaderPurchase_LT.IsEmpty() then
-            Error(PurchaseOrderCannotBeReopenedErr, PurchHeader_PT."No.", DistributionHeaderPurchase_LT.TableCaption());
+        BETFNDistributionHdrPurch.Reset();
+        BETFNDistributionHdrPurch.SetRange("Allocation Type", BETFNDistributionHdrPurch."Allocation Type"::Purchase);
+        BETFNDistributionHdrPurch.SetRange("Source Document No.", PurchaseHeader."No.");
+
+        IsHandled := false;
+        this.OnBeforeCheckErrorCheckOpenItemDistribution(PurchaseHeader, BETFNDistributionHdrPurch, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        if not BETFNDistributionHdrPurch.IsEmpty() then
+            Error(PurchaseOrderCannotBeReopenedErr, PurchaseHeader."No.", BETFNDistributionHdrPurch.TableCaption());
     end;
 
     [IntegrationEvent(false, false)]
@@ -2777,6 +2785,11 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcAvailability(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var InvRecordRef: RecordRef; Field: Record Field; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckErrorCheckOpenItemDistribution(var PurchaseHeader: Record "Purchase Header"; var BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var IsHandled: Boolean)
     begin
     end;
 }
