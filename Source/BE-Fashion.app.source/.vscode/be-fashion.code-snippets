@@ -56,7 +56,8 @@
 			"\t\t\t\"startupObjectType\": \"Page\",",
 			"\t\t\t\"breakOnError\": \"ExcludeTry\",",
 			"\t\t\t\"launchBrowser\": true,",
-			"\t\t\t\"schemaUpdateMode\": \"ForceSync\"",
+			"\t\t\t\"schemaUpdateMode\": \"ForceSync\",",
+			"\t\t\t\"tenant\": \"default\"",
 			"\t\t}",
 			"\t]",
 			"}"
