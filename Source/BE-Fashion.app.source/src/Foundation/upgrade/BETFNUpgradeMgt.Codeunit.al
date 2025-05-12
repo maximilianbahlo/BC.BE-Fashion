@@ -284,6 +284,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ChangeMessageEntityTypesToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetMessageEntityTypesToEnumTag());
         end;
+
+        // Change Item Hierarchy and Product Group Conversion Allocation Type to Enum and switch to new Table + Page
+        if not UpgradeTagMgt.HasUpgradeTag(GetEDIPtnrAllocTypeEnumTag()) then begin
+            CreateEDIPtnrAllocTypeEnumFeature();
+            UpgradeTagMgt.SetUpgradeTag(GetEDIPtnrAllocTypeEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2082,6 +2088,24 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion OUTINVOICSourceTypeToEnum
 
+    #region EDIPtnrAllocTypeEnumChange
+
+    local procedure CreateEDIPtnrAllocTypeEnumFeature()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateEDIPtnrAllocTypeEnumFeatureKey();
+    end;
+
+    local procedure GetEDIPtnrAllocTypeEnumTag(): Code[50]
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        // #37881-ItemHrchyConvEnumFeature
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit(BETFNFeatureKeyMgt.GetEDIPtnrAllocTypeEnumFeatureKey());
+    end;
+    #endregion EDIPtnrAllocTypeEnumChange
 
 
     #region UpgradeOUTProcessingTypeOptionsToEnum
@@ -2249,5 +2273,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRecurrenceOptionToEnumTag());
         PerCompanyUpgradeTags.Add(GetOUTINVOICSourceTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
+        PerCompanyUpgradeTags.Add(GetEDIPtnrAllocTypeEnumTag());
     end;
 }

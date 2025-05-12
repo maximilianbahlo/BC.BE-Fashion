@@ -6,11 +6,13 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EDI Product Group Conversions';
     DelayedInsert = true;
     PageType = List;
+#pragma warning disable AL0432
     SourceTable = "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
     Extensible = true;
 
     layout

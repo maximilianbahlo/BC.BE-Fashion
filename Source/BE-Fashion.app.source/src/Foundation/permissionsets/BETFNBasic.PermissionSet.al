@@ -116,8 +116,14 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN EDI Partner Order Type" = RIMD,
                 tabledata "BET FN EDI Partner Season Conv" = RIMD,
                 tabledata "BET FN EDI Ptnr INVRPT Doc Typ" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN EDI Ptnr ItemHrchy Conv" = RIMD,
+#pragma warning restore AL0432
+                tabledata "BET FN EDI Ptnr ItemHrchyConv" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN EDI Ptnr Prod Gr Conv" = RIMD,
+#pragma warning restore AL0432
+                tabledata "BET FN EDI Ptnr ProdGrConv" = RIMD,
                 tabledata "BET FN EDI Season Conversion" = RIMD,
                 tabledata "BET FN EDI Size Conversion" = RIMD,
                 tabledata "BET FN Export Schedule" = RIMD,

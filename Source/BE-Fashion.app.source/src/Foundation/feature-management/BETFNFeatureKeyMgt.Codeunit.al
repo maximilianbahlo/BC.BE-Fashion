@@ -10,6 +10,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         CancelEntryLbl: Label 'Be-Fashion-21730-CancelEntry-20250110', Locked = true;
         PurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
         ShippingStationLbl: Label 'Be-Fashion-5407509-ShippingStation-20250214', Locked = true;
+        EDIPartnerAllocationTypeEnumLbl: Label 'Be-Fashion-37881-EDIPtnrAllocTypeEnum-20250409', Locked = true;
 
     #region [enabled functions]
     procedure IsCronusWhseShipmentPostingEnabled() FeatureEnabled: Boolean;
@@ -47,6 +48,13 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetShippingStationFeatureKey());
         OnIsShippingStationEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
+
+    internal procedure IsEDIPtnrAllocTypeEnumEnabled() FeatureEnabled: Boolean;
+    begin
+        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetEDIPtnrAllocTypeEnumFeatureKey());
+        OnIsEDIPtnrAllocTypeEnumEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
+    end;
+
     #endregion [enabled functions]
 
     procedure IsCancelEntryEnabled() FeatureEnabled: Boolean;
@@ -171,6 +179,24 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey.Insert();
     end;
 
+    internal procedure CreateEDIPtnrAllocTypeEnumFeatureKey()
+    var
+        BETFNFeatureKey: Record "BET FN Feature Key";
+        FeatureKeyLbl: Text[50];
+    begin
+        FeatureKeyLbl := GetEDIPtnrAllocTypeEnumFeatureKey();
+        if BETFNFeatureKey.Get(FeatureKeyLbl) then
+            exit;
+        BETFNFeatureKey.Init();
+        BETFNFeatureKey.ID := FeatureKeyLbl;
+        BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
+        BETFNFeatureKey.Description := 'Use new Allocation Type Enum for EDI Partner Conversion Tables.';
+        BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC%20DACH/_workitems/edit/37881/';
+        BETFNFeatureKey."Is One Way" := true;
+        BETFNFeatureKey."Data Update Required" := false;
+        BETFNFeatureKey.Insert();
+    end;
+
     #endregion
 
     #region [get feature key functions]
@@ -203,6 +229,11 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     begin
         exit(this.PurchasingBlockedLbl);
     end;
+
+    internal procedure GetEDIPtnrAllocTypeEnumFeatureKey(): Text[50]
+    begin
+        exit(this.EDIPartnerAllocationTypeEnumLbl);
+    end;
     #endregion [get feature key functions]
 
     #region [handle feature enable/disable confirmed]
@@ -231,6 +262,8 @@ codeunit 5079386 "BET FN Feature Key Mgt"
                 this.UsePurchasingBlockedOnVariant();
             this.ShippingStationLbl:
                 this.ShowShippingStationHint();
+            this.EDIPartnerAllocationTypeEnumLbl:
+                this.EDIPtnrAllocTypeEnumUpgrade();
         end;
     end;
 
@@ -502,6 +535,84 @@ codeunit 5079386 "BET FN Feature Key Mgt"
             until PurchaseLineArchive.Next() = 0;
     end;
 
+    local procedure EDIPtnrAllocTypeEnumUpgrade()
+    var
+#pragma warning disable AL0432
+        BETFNEDIPtnrItemHrchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        BETFNEDIPtnrProdGrConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
+        BETFNEDIPtnrItemHrchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
+        BETFNEDIPtnrProdGrConvNew: Record "BET FN EDI Ptnr ProdGrConv";
+        OldOptionValue: Integer;
+        IsHandled: Boolean;
+    begin
+        // Update Code for BETFNEDIPtnrItemHrchyConv
+        OnIsEDIPtnrAllocTypeEnumEnabled(IsHandled);
+        if IsHandled then
+            exit;
+
+        BETFNEDIPtnrItemHrchyConvNew.DeleteAll();
+
+        if not BETFNEDIPtnrItemHrchyConvOld.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDIPtnrItemHrchyConvNew.TransferFields(BETFNEDIPtnrItemHrchyConvOld);
+            BETFNEDIPtnrItemHrchyConvNew.Reset();
+            OldOptionValue := BETFNEDIPtnrItemHrchyConvOld."Allocation Type";
+
+            case OldOptionValue of
+                0:
+                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
+                1:
+                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
+                2:
+                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
+                3:
+                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
+                4:
+                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
+                5:
+                    BETFNEDIPtnrItemHrchyConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            BETFNEDIPtnrItemHrchyConvNew.Insert();
+        until BETFNEDIPtnrItemHrchyConvOld.Next() = 0;
+
+        // Update Code for BETFNEDIPtnrItemHrchyConv
+        BETFNEDIPtnrProdGrConvNew.DeleteAll();
+
+        if not BETFNEDIPtnrProdGrConvOld.FindSet(true) then
+            exit;
+
+        repeat
+            BETFNEDIPtnrProdGrConvNew.TransferFields(BETFNEDIPtnrProdGrConvOld);
+
+            BETFNEDIPtnrProdGrConvNew.Reset();
+            OldOptionValue := BETFNEDIPtnrProdGrConvOld."Allocation Type";
+
+            case OldOptionValue of
+                0:
+                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"All Items";
+                1:
+                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::" ";
+                2:
+                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Division";
+                3:
+                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Main Waregroup";
+                4:
+                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item Category";
+                5:
+                    BETFNEDIPtnrProdGrConvNew."Allocation Type" := Enum::"BET FN EDI Allocation Type"::"Item";
+                else
+                    Error('Unexpected Option Value: %1', OldOptionValue);
+            end;
+
+            BETFNEDIPtnrProdGrConvNew.Insert();
+        until BETFNEDIPtnrProdGrConvOld.Next() = 0;
+    end;
     #region [publisher]
     [IntegrationEvent(false, false)]
     local procedure OnIsCronusWhseShipmentPostingEnabled(var Result: Boolean)
@@ -541,6 +652,11 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeBETFNCancelEntryConversion(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnIsEDIPtnrAllocTypeEnumEnabled(var IsHandled: Boolean)
     begin
     end;
     #endregion [publisher]

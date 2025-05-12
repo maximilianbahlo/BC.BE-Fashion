@@ -159,6 +159,7 @@ codeunit 5079499 "BET FN OnInstall"
         BETFNFeatureKeyMgt.CreatePurchasingBlockedFeatureKey();
         BETFNFeatureKeyMgt.CreateShippingStationFeatureKey();
         BETFNFeatureKeyMgt.CreateCancelEntryFeatureKey();
+        BETFNFeatureKeyMgt.CreateEDIPtnrAllocTypeEnumFeatureKey();
     end;
 
     local procedure InsertCueSetup()

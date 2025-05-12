@@ -18,54 +18,110 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 
     procedure GetEDIPartnerProductGroup(EDIPartnerCode_P: Code[10]; ItemNo_P: Code[20]): Text[30]
     var
-        EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning disable AL0432
+        EDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
+        EDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
         Item_LT: Record Item;
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+
     begin
-        if EDIPartnerProductGroupConv_LT.Get(EDIPartnerCode_P, EDIPartnerProductGroupConv_LT."Allocation Type"::Item, ItemNo_P) then
-            exit(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
+            if EDIPartnerProductGroupConvNew.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvNew."Allocation Type"::Item, ItemNo_P) then
+                exit(EDIPartnerProductGroupConvNew."EDI Partner Product Group");
 
-        if not Item_LT.Get(ItemNo_P) then
+            if not Item_LT.Get(ItemNo_P) then
+                exit('');
+
+            if EDIPartnerProductGroupConvNew.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvNew."Allocation Type"::"Item Category", Item_LT."Item Category Code") then
+                exit(EDIPartnerProductGroupConvNew."EDI Partner Product Group");
+
+            if EDIPartnerProductGroupConvNew.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvNew."Allocation Type"::"Main Waregroup", Item_LT."BET FN Main Waregroup") then
+                exit(EDIPartnerProductGroupConvNew."EDI Partner Product Group");
+
+            if EDIPartnerProductGroupConvNew.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvNew."Allocation Type"::Division, Item_LT."BET FN Division") then
+                exit(EDIPartnerProductGroupConvNew."EDI Partner Product Group");
+
+            if EDIPartnerProductGroupConvNew.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvNew."Allocation Type"::"All Items", '') then
+                exit(EDIPartnerProductGroupConvNew."EDI Partner Product Group");
+
             exit('');
+        end
+        else begin
+            if EDIPartnerProductGroupConvOld.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvOld."Allocation Type"::Item, ItemNo_P) then
+                exit(EDIPartnerProductGroupConvOld."EDI Partner Product Group");
 
-        if EDIPartnerProductGroupConv_LT.Get(EDIPartnerCode_P, EDIPartnerProductGroupConv_LT."Allocation Type"::"Item Category", Item_LT."Item Category Code") then
-            exit(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+            if not Item_LT.Get(ItemNo_P) then
+                exit('');
 
-        if EDIPartnerProductGroupConv_LT.Get(EDIPartnerCode_P, EDIPartnerProductGroupConv_LT."Allocation Type"::"Main Waregroup", Item_LT."BET FN Main Waregroup") then
-            exit(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+            if EDIPartnerProductGroupConvOld.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvOld."Allocation Type"::"Item Category", Item_LT."Item Category Code") then
+                exit(EDIPartnerProductGroupConvOld."EDI Partner Product Group");
 
-        if EDIPartnerProductGroupConv_LT.Get(EDIPartnerCode_P, EDIPartnerProductGroupConv_LT."Allocation Type"::Division, Item_LT."BET FN Division") then
-            exit(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+            if EDIPartnerProductGroupConvOld.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvOld."Allocation Type"::"Main Waregroup", Item_LT."BET FN Main Waregroup") then
+                exit(EDIPartnerProductGroupConvOld."EDI Partner Product Group");
 
-        if EDIPartnerProductGroupConv_LT.Get(EDIPartnerCode_P, EDIPartnerProductGroupConv_LT."Allocation Type"::"All Items", '') then
-            exit(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+            if EDIPartnerProductGroupConvOld.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvOld."Allocation Type"::Division, Item_LT."BET FN Division") then
+                exit(EDIPartnerProductGroupConvOld."EDI Partner Product Group");
 
-        exit('');
+            if EDIPartnerProductGroupConvOld.Get(EDIPartnerCode_P, EDIPartnerProductGroupConvOld."Allocation Type"::"All Items", '') then
+                exit(EDIPartnerProductGroupConvOld."EDI Partner Product Group");
+
+            exit('');
+        end
     end;
 
     procedure GetEDIPartnerItemHierarchy(EDIPartnerCode_P: Code[10]; ItemNo_P: Code[20]): Text[30]
     var
-        EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
+#pragma warning disable AL0432
+        EDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+#pragma warning restore AL0432
+        EDIPartnerItemHierachyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
         Item_LT: Record Item;
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+
     begin
-        if EDIPartnerItemHirarchyConv_LT.Get(EDIPartnerCode_P, EDIPartnerItemHirarchyConv_LT."Allocation Type"::Item, ItemNo_P) then
-            exit(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
+            if EDIPartnerItemHierachyConvNew.Get(EDIPartnerCode_P, EDIPartnerItemHierachyConvNew."Allocation Type"::Item, ItemNo_P) then
+                exit(EDIPartnerItemHierachyConvNew."EDI Partner Waregroup");
 
-        if not Item_LT.Get(ItemNo_P) then
+            if not Item_LT.Get(ItemNo_P) then
+                exit('');
+
+            if EDIPartnerItemHierachyConvNew.Get(EDIPartnerCode_P, EDIPartnerItemHierachyConvNew."Allocation Type"::"Item Category", Item_LT."Item Category Code") then
+                exit(EDIPartnerItemHierachyConvNew."EDI Partner Waregroup");
+
+            if EDIPartnerItemHierachyConvNew.Get(EDIPartnerCode_P, EDIPartnerItemHierachyConvNew."Allocation Type"::"Main Waregroup", Item_LT."BET FN Main Waregroup") then
+                exit(EDIPartnerItemHierachyConvNew."EDI Partner Waregroup");
+
+            if EDIPartnerItemHierachyConvNew.Get(EDIPartnerCode_P, EDIPartnerItemHierachyConvNew."Allocation Type"::Division, Item_LT."BET FN Division") then
+                exit(EDIPartnerItemHierachyConvNew."EDI Partner Waregroup");
+
+            if EDIPartnerItemHierachyConvNew.Get(EDIPartnerCode_P, EDIPartnerItemHierachyConvNew."Allocation Type"::"All Items", '') then
+                exit(EDIPartnerItemHierachyConvNew."EDI Partner Waregroup");
+
             exit('');
+        end
+        else begin
+            if EDIPartnerItemHierarchyConvOld.Get(EDIPartnerCode_P, EDIPartnerItemHierarchyConvOld."Allocation Type"::Item, ItemNo_P) then
+                exit(EDIPartnerItemHierarchyConvOld."EDI Partner Waregroup");
 
-        if EDIPartnerItemHirarchyConv_LT.Get(EDIPartnerCode_P, EDIPartnerItemHirarchyConv_LT."Allocation Type"::"Item Category", Item_LT."Item Category Code") then
-            exit(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+            if not Item_LT.Get(ItemNo_P) then
+                exit('');
 
-        if EDIPartnerItemHirarchyConv_LT.Get(EDIPartnerCode_P, EDIPartnerItemHirarchyConv_LT."Allocation Type"::"Main Waregroup", Item_LT."BET FN Main Waregroup") then
-            exit(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+            if EDIPartnerItemHierarchyConvOld.Get(EDIPartnerCode_P, EDIPartnerItemHierarchyConvOld."Allocation Type"::"Item Category", Item_LT."Item Category Code") then
+                exit(EDIPartnerItemHierarchyConvOld."EDI Partner Waregroup");
 
-        if EDIPartnerItemHirarchyConv_LT.Get(EDIPartnerCode_P, EDIPartnerItemHirarchyConv_LT."Allocation Type"::Division, Item_LT."BET FN Division") then
-            exit(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+            if EDIPartnerItemHierarchyConvOld.Get(EDIPartnerCode_P, EDIPartnerItemHierarchyConvOld."Allocation Type"::"Main Waregroup", Item_LT."BET FN Main Waregroup") then
+                exit(EDIPartnerItemHierarchyConvOld."EDI Partner Waregroup");
 
-        if EDIPartnerItemHirarchyConv_LT.Get(EDIPartnerCode_P, EDIPartnerItemHirarchyConv_LT."Allocation Type"::"All Items", '') then
-            exit(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+            if EDIPartnerItemHierarchyConvOld.Get(EDIPartnerCode_P, EDIPartnerItemHierarchyConvOld."Allocation Type"::Division, Item_LT."BET FN Division") then
+                exit(EDIPartnerItemHierarchyConvOld."EDI Partner Waregroup");
 
-        exit('');
+            if EDIPartnerItemHierarchyConvOld.Get(EDIPartnerCode_P, EDIPartnerItemHierarchyConvOld."Allocation Type"::"All Items", '') then
+                exit(EDIPartnerItemHierarchyConvOld."EDI Partner Waregroup");
+
+            exit('');
+        end;
     end;
 
     procedure GetEDIPartnerOrderTypeFromINOrderType(EDIPartnerCode_P: Code[10]; INORDERSOrderType_P: Code[10]; OrderDate_P: Date; ShipmentDate_P: Date; var TransferCustomer_P: Boolean; var NoSalesOrderRelease_P: Boolean): Code[10]
@@ -100,10 +156,17 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
         CopyEDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
         EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
-        CopyEDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        CopyEDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
-        EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning disable AL0432
+        CopyEDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        EDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        CopyEDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+        EDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
+        CopyEDIPartnerItemHierarchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
+        EDIPartnerItemHierarchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
+        CopyEDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
+        EDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         EDIPartnerList_LP: Page "BET FN EDI Partner List";
         CancelledByUserErr: Label 'No Copy created. Cancelled by User.';
@@ -176,26 +239,49 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                 CopyEDIPartnerOUTORDERTypes_LT.Insert();
             until EDIPartnerOUTORDERTypes_LT.Next() = 0;
 
-        ////Umschlüsselungen kopieren
-        //Artikelhirachie
-        EDIPartnerItemHirarchyConv_LT.Reset();
-        EDIPartnerItemHirarchyConv_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerItemHirarchyConv_LT.FindSet() then
-            repeat
-                CopyEDIPartnerItemHirarchyConv_LT.TransferFields(EDIPartnerItemHirarchyConv_LT);
-                CopyEDIPartnerItemHirarchyConv_LT."EDI Partner Code" := EDIPartner_PT.Code;
-                CopyEDIPartnerItemHirarchyConv_LT.Insert();
-            until EDIPartnerItemHirarchyConv_LT.Next() = 0;
+        ////Copy Conversions
+        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
+            //Articlehierarchy new
+            EDIPartnerItemHierarchyConvNew.Reset();
+            EDIPartnerItemHierarchyConvNew.SetRange("EDI Partner Code", EDIPartner_LT.Code);
+            if EDIPartnerItemHierarchyConvNew.FindSet() then
+                repeat
+                    CopyEDIPartnerItemHierarchyConvNew.TransferFields(EDIPartnerItemHierarchyConvNew);
+                    CopyEDIPartnerItemHierarchyConvNew."EDI Partner Code" := EDIPartner_PT.Code;
+                    CopyEDIPartnerItemHierarchyConvNew.Insert();
+                until EDIPartnerItemHierarchyConvNew.Next() = 0;
 
-        //Produktgruppe
-        EDIPartnerProductGroupConv_LT.Reset();
-        EDIPartnerProductGroupConv_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerProductGroupConv_LT.FindSet() then
-            repeat
-                CopyEDIPartnerProductGroupConv_LT.TransferFields(EDIPartnerProductGroupConv_LT);
-                CopyEDIPartnerProductGroupConv_LT."EDI Partner Code" := EDIPartner_PT.Code;
-                CopyEDIPartnerProductGroupConv_LT.Insert();
-            until EDIPartnerProductGroupConv_LT.Next() = 0;
+            //Productgroup new
+            EDIPartnerProductGroupConvNew.Reset();
+            EDIPartnerProductGroupConvNew.SetRange("EDI Partner Code", EDIPartner_LT.Code);
+            if EDIPartnerProductGroupConvNew.FindSet() then
+                repeat
+                    CopyEDIPartnerProductGroupConvNew.TransferFields(EDIPartnerProductGroupConvNew);
+                    CopyEDIPartnerProductGroupConvNew."EDI Partner Code" := EDIPartner_PT.Code;
+                    CopyEDIPartnerProductGroupConvNew.Insert();
+                until EDIPartnerProductGroupConvNew.Next() = 0;
+        end
+        else begin
+            //Articlehierarchy old
+            EDIPartnerItemHierarchyConvOld.Reset();
+            EDIPartnerItemHierarchyConvOld.SetRange("EDI Partner Code", EDIPartner_LT.Code);
+            if EDIPartnerItemHierarchyConvOld.FindSet() then
+                repeat
+                    CopyEDIPartnerItemHierarchyConvOld.TransferFields(EDIPartnerItemHierarchyConvOld);
+                    CopyEDIPartnerItemHierarchyConvOld."EDI Partner Code" := EDIPartner_PT.Code;
+                    CopyEDIPartnerItemHierarchyConvOld.Insert();
+                until EDIPartnerItemHierarchyConvOld.Next() = 0;
+
+            //Productgroup old
+            EDIPartnerProductGroupConvOld.Reset();
+            EDIPartnerProductGroupConvOld.SetRange("EDI Partner Code", EDIPartner_LT.Code);
+            if EDIPartnerProductGroupConvOld.FindSet() then
+                repeat
+                    CopyEDIPartnerProductGroupConvOld.TransferFields(EDIPartnerProductGroupConvOld);
+                    CopyEDIPartnerProductGroupConvOld."EDI Partner Code" := EDIPartner_PT.Code;
+                    CopyEDIPartnerProductGroupConvOld.Insert();
+                until EDIPartnerProductGroupConvOld.Next() = 0;
+        end;
 
         //Saison
         EDIPartnerSeasonConversion_LT.Reset();

@@ -527,16 +527,46 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Item Hierarchy Conversion';
                     ToolTip = 'Item Hierarchy Conversion';
                     Image = Category;
-                    RunObject = page "BET FN EDI Ptnr ItemHrchy Conv";
-                    RunPageLink = "EDI Partner Code" = field(Code);
+                    trigger OnAction()
+                    var
+#pragma warning disable AL0432
+                        BETFNItemHrchyConvRecOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+#pragma warning restore AL0432
+                        BETFNItemHrchyConvRecNew: Record "BET FN EDI Ptnr ItemHrchyConv";
+                        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                    begin
+                        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
+                            BETFNItemHrchyConvRecNew.SetRange("EDI Partner Code", Rec.Code); // Apply filter
+                            PAGE.Run(PAGE::"BET FN EDI Ptnr ItemHrchyConv", BETFNItemHrchyConvRecNew);
+                        end
+                        else begin
+                            BETFNItemHrchyConvRecOld.SetRange("EDI Partner Code", Rec.Code); // Apply filter
+                            PAGE.Run(PAGE::"BET FN EDI Ptnr ItemHrchy Conv", BETFNItemHrchyConvRecOld);
+                        end
+                    end;
                 }
                 action("Product Group")
                 {
                     Caption = 'Product Group';
                     ToolTip = 'Product Group';
                     Image = Category;
-                    RunObject = page "BET FN EDI Ptnr Prod Gr Convs";
-                    RunPageLink = "EDI Partner Code" = field(Code);
+                    trigger OnAction()
+                    var
+#pragma warning disable AL0432
+                        BETFNProdGrConvRecOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
+                        BETFNProdGrConvRecNew: Record "BET FN EDI Ptnr ProdGrConv";
+                        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                    begin
+                        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
+                            BETFNProdGrConvRecNew.SetRange("EDI Partner Code", Rec.Code); // Apply filter
+                            PAGE.Run(PAGE::"BET FN EDI Ptnr ProdGrConv", BETFNProdGrConvRecNew);
+                        end
+                        else begin
+                            BETFNProdGrConvRecOld.SetRange("EDI Partner Code", Rec.Code); // Apply filter
+                            PAGE.Run(PAGE::"BET FN EDI Ptnr Prod Gr Convs", BETFNProdGrConvRecOld);
+                        end
+                    end;
                 }
                 action(Season)
                 {

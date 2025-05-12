@@ -2,12 +2,12 @@
 /// [edi]
 /// Modules: 
 /// </summary>
-table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
+table 5138646 "BET FN EDI Ptnr ProdGrConv"
 {
 
     Caption = 'EDI Product Group Conversion';
-    LookupPageId = "BET FN EDI Ptnr Prod Gr Convs";
-    DrillDownPageId = "BET FN EDI Ptnr Prod Gr Convs";
+    LookupPageId = "BET FN EDI Ptnr ProdGrConv";
+    DrillDownPageId = "BET FN EDI Ptnr ProdGrConv";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
@@ -21,11 +21,9 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
             TableRelation = "BET FN EDI Partner";
             ToolTip = 'Specifies the EDI Partner Code.';
         }
-        field(2; "Allocation Type"; Option)
+        field(2; "Allocation Type"; Enum "BET FN EDI Allocation Type")
         {
             Caption = 'Allocation Type';
-            OptionCaption = 'All Items,,Division,Main Waregroup,Item Category,Item';
-            OptionMembers = "All Items",,Division,"Main Waregroup","Item Category",Item;
             ToolTip = 'Specifies the Allocation Type.';
             trigger OnValidate()
             begin

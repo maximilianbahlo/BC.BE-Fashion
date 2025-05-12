@@ -2,7 +2,7 @@
 /// [edi]
 /// Modules: 
 /// </summary>
-page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
+page 5407813 "BET FN EDI Ptnr ItemHrchyConv"
 {
 
     ApplicationArea = All;
@@ -10,7 +10,7 @@ page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
     Caption = 'EDI Partner Item Hierarchy Conversions';
     DelayedInsert = true;
     PageType = List;
-    SourceTable = "BET FN EDI Ptnr ItemHrchy Conv";
+    SourceTable = "BET FN EDI Ptnr ItemHrchyConv";
     Extensible = true;
 
     layout
