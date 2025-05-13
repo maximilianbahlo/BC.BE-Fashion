@@ -513,6 +513,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         HideDialog_G := HideDialog_P;
     end;
 
+    [Obsolete('#38174 Pending removal - Use ResetForNewExport in BET FN EDI OUT EDI Message Mgt. instead. (will be removed on version 29.0)', '26.0')]
     procedure ReExportToFile(var BETFNOUTORDERSHeader: Record "BET FN OUT ORDERS Header")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";

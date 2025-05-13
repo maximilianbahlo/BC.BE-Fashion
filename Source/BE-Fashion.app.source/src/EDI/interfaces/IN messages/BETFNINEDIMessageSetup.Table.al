@@ -132,7 +132,24 @@ table 5079343 "BET FN IN EDI Message Setup"
             Clear(BETFNINEDIMessageSetup);
             BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."ORDERS Message name";
             BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN ORDERS";
-            if BETFNINEDIMessageSetup.Insert() then;
+            BETFNINEDIMessageSetup."OUT EDI Message Implementation" := Enum::"BET FN OUT EDI Message"::"OUT ORDERS";
+
+            if not BETFNINEDIMessageSetup.Find('=') then
+                BETFNINEDIMessageSetup.Insert()
+            else begin
+                if BETFNINEDIMessageSetup."IN EDI Message Implementation" = BETFNINEDIMessageSetup."IN EDI Message Implementation"::Default then begin
+                    BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN ORDERS";
+                    ModifyRecord := true;
+                end;
+
+                if BETFNINEDIMessageSetup."OUT EDI Message Implementation" = BETFNINEDIMessageSetup."OUT EDI Message Implementation"::Default then begin
+                    BETFNINEDIMessageSetup."OUT EDI Message Implementation" := Enum::"BET FN OUT EDI Message"::"OUT ORDERS";
+                    ModifyRecord := true;
+                end;
+
+                if ModifyRecord then
+                    BETFNINEDIMessageSetup.Modify();
+            end;
         end;
     end;
 }

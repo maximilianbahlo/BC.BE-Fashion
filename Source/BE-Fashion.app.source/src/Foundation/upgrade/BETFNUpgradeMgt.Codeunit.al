@@ -744,7 +744,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         //exit('Be-Fashion-25603-InsertEDIINInterfaceImplementations-20230828');
         //exit('Be-Fashion-36314-InsertEDIINInterfaceImplementations-20250129');
         // exit('Be-Fashion-36315-InsertEDIINInterfaceImplementations-20250327');
-        exit('Be-Fashion-37720-InsertEDIINInterfaceImplementations-20250407');
+        // exit('Be-Fashion-37720-InsertEDIINInterfaceImplementations-20250407');
+        exit('Be-Fashion-38174-InsertEDIINInterfaceImplementations-20250512');
+
     end;
     #endregion edi interface    
 

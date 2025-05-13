@@ -248,7 +248,7 @@ codeunit 5232595 "BET FN OUT ORDRSP EDI Msg." implements "BET FN OUT EDI Message
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ExportOutOrdrspLbl: Label 'Export OUT ORDRSP: ';
     begin
-        //Exportiert alle Out ORDRSP die zum Export Posten gehören...
+        //Exportiert alle OUT ORDRSP die zum Export Posten gehören...
         BETFNEDIExportHandler.SetRange(Status, BETFNEDIExportHandler.Status::Export);
         BETFNEDIExportHandler.SetRange("EDI Document Type", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP");
 
