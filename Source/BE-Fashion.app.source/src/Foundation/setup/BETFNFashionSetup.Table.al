@@ -1346,6 +1346,57 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Create Item from Vendor Item No.';
             ToolTip = 'If set, you can create a new item from the purchase line after specifying the Vendor Item No. ';
         }
+        #region [consignment]
+        field(156; "Consignment Cleanup Type"; Enum "BET FN Cons. Cleanup Type")
+        {
+            Caption = 'Consignment Cleanup Type';
+            ToolTip = 'Specifies the Consignment Cleanup Type.';
+
+            trigger OnValidate()
+            begin
+                if Rec."Consignment Cleanup Type" <> xRec."Consignment Cleanup Type" then begin
+                    Clear(Rec."Cons. Cleanup G/L Account No.");
+                    Clear(Rec."Cons. Cleanup Paym. Meth. Code");
+                end;
+            end;
+        }
+
+        field(153; "Cons. Cleanup G/L Account No."; Code[20])
+        {
+            Caption = 'Consignment Cleanup G/L Account No.';
+            ToolTip = 'Specifies the G/L Account No. to use for consignment cleanup.';
+            TableRelation = "G/L Account"."No." where("Direct Posting" = const(true));
+
+            trigger OnValidate()
+            begin
+                if Rec."Cons. Cleanup G/L Account No." <> '' then begin
+                    Rec.TestField("Consignment Cleanup Type", Rec."Consignment Cleanup Type"::"G/L Account Application");
+                    Clear(Rec."Cons. Cleanup Paym. Meth. Code");
+                end;
+            end;
+        }
+
+        field(154; "Cons. Cleanup Paym. Meth. Code"; Code[10])
+        {
+            Caption = 'Consignment Cleanup Payment Method Code';
+            ToolTip = 'Specifies the Payment Method Code to use for consignment cleanup.';
+            TableRelation = "Payment Method".Code;
+
+            trigger OnValidate()
+            begin
+                if Rec."Cons. Cleanup Paym. Meth. Code" <> '' then begin
+                    Rec.TestField("Consignment Cleanup Type", Rec."Consignment Cleanup Type"::"Payment Method Application");
+                    Clear(Rec."Cons. Cleanup G/L Account No.");
+                end;
+            end;
+        }
+
+        field(155; "Post Cons. Cleanup Documents"; Boolean)
+        {
+            Caption = 'Post Consignment Cleanup Documents';
+            ToolTip = 'Specifies whether the consignment cleanup documents should be posted.';
+        }
+        #endregion [consignment]
         field(152; "No Cr.Memo Creat. for Ret.Rec."; Boolean)
         {
             Caption = 'No Credit Memo Creation for Return Receipt';

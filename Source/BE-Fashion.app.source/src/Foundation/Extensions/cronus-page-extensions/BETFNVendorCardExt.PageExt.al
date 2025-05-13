@@ -384,6 +384,26 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
         }
 
+        addlast(processing)
+        {
+            action("BET FN Vendor Consignment Cleanup")
+            {
+                ApplicationArea = All;
+                Caption = 'Consignment Cleanup';
+                Image = "Report";
+                ToolTip = 'Start the consignment cleanup process.';
+
+                trigger OnAction()
+                var
+                    BETFNConsCleanupMgt: Codeunit "BET FN Cons. Cleanup Mgt.";
+                begin
+                    Rec.TestField("No.");
+
+                    BETFNConsCleanupMgt.StartConsignmentCleanupFromVendor(Rec."No.", true);
+                end;
+            }
+        }
+
         addlast(Category_Process)
         {
             actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
@@ -399,6 +419,9 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             {
             }
             actionref("BET FN Brands_Promoted"; "BET FN Brands")
+            {
+            }
+            actionref("BET FN Vendor Consignment Cleanup_Promoted"; "BET FN Vendor Consignment Cleanup")
             {
             }
         }

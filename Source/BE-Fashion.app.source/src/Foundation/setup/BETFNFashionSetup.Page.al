@@ -708,6 +708,26 @@ page 5079200 "BET FN Fashion Setup"
                     field("Consignment Invoicing"; Rec."Consignment Invoicing")
                     {
                     }
+
+                    group("Consignment Cleanup")
+                    {
+                        Caption = 'Consignment Cleanup';
+
+                        field("Consignment Cleanup Type"; Rec."Consignment Cleanup Type")
+                        {
+                        }
+                        field("Cons. Cleanup G/L Account No."; Rec."Cons. Cleanup G/L Account No.")
+                        {
+                            Enabled = Rec."Consignment Cleanup Type" = Rec."Consignment Cleanup Type"::"G/L Account Application";
+                        }
+                        field("Cons. Cleanup Paym. Meth. Code"; Rec."Cons. Cleanup Paym. Meth. Code")
+                        {
+                            Enabled = Rec."Consignment Cleanup Type" = Rec."Consignment Cleanup Type"::"Payment Method Application";
+                        }
+                        field("Post Cons. Cleanup Documents"; Rec."Post Cons. Cleanup Documents")
+                        {
+                        }
+                    }
                 }
 
                 group("Currency planning")

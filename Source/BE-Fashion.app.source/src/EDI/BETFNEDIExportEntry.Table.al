@@ -341,6 +341,11 @@ table 5407709 "BET FN EDI Export Entry"
         key(Key8; "Vendor No.", "EDI Export Entry Type", "OUT Document Exported", Invoiced) { }
 
         key(Key9; "Vendor No.", "Location Code", "Create Purch. Diff. Order", "Posting Date") { }
+
+        key(Key10; "Purch. Diff. Ord neg. Entry No", "EDI Export Entry Type")
+        {
+            MaintainSiftIndex = false;
+        }
     }
 
     fieldgroups

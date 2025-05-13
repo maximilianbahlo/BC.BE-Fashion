@@ -56,21 +56,27 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchInvLineInsert, '', false, false)]
-    local procedure OnAfterPurchInvLineInsert_FN(var PurchInvLine: Record "Purch. Inv. Line"; PurchInvHeader: Record "Purch. Inv. Header"; PurchLine: Record "Purchase Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean)
+    local procedure OnAfterPurchInvLineInsert_FN(var PurchInvLine: Record "Purch. Inv. Line"; PurchInvHeader: Record "Purch. Inv. Header"; PurchLine: Record "Purchase Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean; CommitIsSupressed: Boolean; PurchHeader: Record "Purchase Header"; PurchRcptHeader: Record "Purch. Rcpt. Header"; TempWhseRcptHeader: Record "Warehouse Receipt Header"; var ItemJnlPostLine: Codeunit "Item Jnl.-Post Line")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+        BETFNConsignmentCleanup: Codeunit "BET FN Consignment Cleanup";
     begin
         // [commission] Provisionsabrechnung.
-        CommissionMgt_LC.CreateCommissionEntryPurchaseInv(PurchInvLine, PurchInvHeader, PurchLine);
+        BETFNCommissionMgt.CreateCommissionEntryPurchaseInv(PurchInvLine, PurchInvHeader, PurchLine);
+
+        BETFNConsignmentCleanup.HandlePurchasePost(PurchHeader, PurchLine, PurchInvLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchCrMemoLineInsert, '', false, false)]
-    local procedure OnAfterPurchCrMemoLineInsert_FN(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line")
+    local procedure OnAfterPurchCrMemoLineInsert_FN(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; CommitIsSupressed: Boolean; var PurchaseHeader: Record "Purchase Header"; GenJnlLineDocNo: Code[20]; RoundingLineInserted: Boolean; var ItemJnlPostLine: Codeunit "Item Jnl.-Post Line")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+        BETFNConsignmentCleanup: Codeunit "BET FN Consignment Cleanup";
     begin
         // [commission] Provisionsabrechnung.
-        CommissionMgt_LC.CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine, PurchCrMemoHdr, PurchLine);
+        BETFNCommissionMgt.CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine, PurchCrMemoHdr, PurchLine);
+
+        BETFNConsignmentCleanup.HandlePurchasePost(PurchaseHeader, PurchLine, PurchCrMemoLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterFinalizePosting, '', false, false)]

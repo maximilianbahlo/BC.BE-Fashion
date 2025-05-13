@@ -2036,7 +2036,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <param name="PurchaseLine">Record "Purchase Line".</param>
     procedure PreventPostingConsignmentDocuments(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
     var
-        NoCorresOUTSLSRPTErr: Label 'For line no. %1 no corresponding OUT SLSRPT entry could be found. Posting is therefore not possible.', Comment = '%1 Line No.';
+        NoCorresOUTSLSRPTErr: Label 'For line no. %1 no corresponding OUT SLSRPT entry or Consignment cleanup entry could be found. Posting is therefore not possible.', Comment = '%1 Line No.';
     begin
         if PurchaseLine.Type <> PurchaseLine.Type::Item then
             exit;
@@ -2045,6 +2045,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
             exit;
 
         if (PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry") and (PurchaseLine."BET FN Source Entry No" <> 0) then
+            exit;
+
+        if (PurchaseLine."BET FN Source Type" = Database::"BET FN Cons. Cleanup Entry") and (PurchaseLine."BET FN Source Entry No" <> 0) then
             exit;
 
         Error(NoCorresOUTSLSRPTErr, PurchaseLine."Line No.")
