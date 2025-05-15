@@ -39,10 +39,16 @@ table 5079215 "BET FN Colour"
         field(5; "Transfer To Cash Reg."; Boolean)
         {
             Caption = 'Transfer To Cash Reg.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38220 Pending removal - not needed anymore (29.0)';
+            ObsoleteTag = '26.0';
         }
         field(3; Dummy; Boolean)
         {
             Caption = 'Dummy';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38220 Pending removal - not needed anymore (29.0)';
+            ObsoleteTag = '26.0';
         }
         field(6; "Statistic Colour Description"; Text[50])
         {
