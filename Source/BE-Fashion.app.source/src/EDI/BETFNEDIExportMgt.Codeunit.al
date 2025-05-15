@@ -148,8 +148,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         BETFNEDISetup: Record "BET FN EDI Setup";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         ReturnShipmentHeader: Record "Return Shipment Header";
-        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
-        SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesShipmentHeader: Record "Sales Shipment Header";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
         BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
@@ -360,57 +358,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 end;
 
             BETFNEDIExportHandler."EDI Document Type"::"OUT INVOIC":
-                begin
-                    case SourceType of
-                        Database::"Sales Cr.Memo Header":
-                            begin
-                                if not SalesCrMemoHeader.Get(SourceNo) then begin
-                                    ErrorText := StrSubstNo(DoesNotExistErr, SalesCrMemoHeader.TableCaption(), SourceNo);
-                                    exit(false);
-                                end;
-
-                                EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesCrMemoHeader."Sell-to Customer No.", 0);
-
-                                if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
-                                    ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
-                                    exit(false);
-                                end;
-
-                                if not BETFNEDIPartner."Create OUT INVOIC for Cr. Memo" then begin
-                                    ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVOIC for Cr. Memo"), EDIPartnerCode);
-                                    exit(false);
-                                end;
-                                if SalesCrMemoHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
-                                    exit(false);
-                            end;
-
-                        Database::"Sales Invoice Header":
-                            begin
-                                if not SalesInvoiceHeader.Get(SourceNo) then
-                                    ErrorText := StrSubstNo(DoesNotExistErr, SalesInvoiceHeader.TableCaption(), SourceNo);
-
-                                EDIPartnerCode := BETFNEDIPartnerMgt.GetEdiPartnerCode(SalesInvoiceHeader."Sell-to Customer No.", 0);
-
-                                if not BETFNEDIPartner.Get(EDIPartnerCode) then begin
-                                    ErrorText := StrSubstNo(DoesNotExistErr, BETFNEDIPartner.TableCaption(), EDIPartnerCode);
-                                    exit(false);
-                                end;
-
-                                if not BETFNEDIPartner."Create OUT INVOIC for Sls Inv" then begin
-                                    ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT INVOIC for Sls Inv"), EDIPartnerCode);
-                                    exit(false);
-                                end;
-
-                                if SalesInvoiceHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
-                                    exit(false);
-                            end;
-
-                        else
-                            exit(false);
-                    end;
-
-                    exit(true);
-                end;
+                exit(BETFNOUTEDIMessageMgt.CheckSendEdiDocument(MessageName, SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText));
         end;
 
         exit(false);
@@ -515,6 +463,8 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
+
+    [Obsolete('#38215 Pending removal - Use ProcessEntryForCreation in BET FN EDI OUT EDI Message Mgt. instead. (will be removed on version 29.0)', '26.0')]
     procedure CreateExportDocumentForOutInvoic(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -825,6 +775,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 
+    [Obsolete('#38215 Pending removal - Use ExportOutInvoic in "BET FN OUT INVOIC EDI Msg." instead (will be removed on version - 29.0)', '26.0')]
     procedure ExportOutInvoic(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
@@ -1023,7 +974,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     procedure OpenDocuments(EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
-        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
         PageManagement: Codeunit "Page Management";
@@ -1068,12 +1018,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                         Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTDESADVHeader_LT), OUTDESADVHeader_LT);
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
-                begin
-                    OUTINVOICHeader_LT.Reset();
-                    OUTINVOICHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                    if not OUTINVOICHeader_LT.IsEmpty() then
-                        Page.Run(PageManagement.GetDefaultLookupPageIDByVar(OUTINVOICHeader_LT), OUTINVOICHeader_LT);
-                end;
+                BETFNOUTEDIMessageMgt.OpenDocuments(MessageName, EDIExportHandler_PT);
         end;
     end;
 
@@ -1082,8 +1027,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         PageManagement: Codeunit "Page Management";
         BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
@@ -1142,22 +1085,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                         end;
                 end;
             EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
-                case EDIExportHandler_PT."Source Type" of
-                    Database::"Sales Invoice Header":
-                        begin
-                            SalesInvoiceHeader_LT.Reset();
-                            SalesInvoiceHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
-                            if not SalesInvoiceHeader_LT.IsEmpty() then
-                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesInvoiceHeader_LT), SalesInvoiceHeader_LT);
-                        end;
-                    Database::"Sales Cr.Memo Header":
-                        begin
-                            SalesCrMemoHeader_LT.Reset();
-                            SalesCrMemoHeader_LT.SetRange("No.", EDIExportHandler_PT."Source No.");
-                            if not SalesCrMemoHeader_LT.IsEmpty() then
-                                Page.Run(PageManagement.GetDefaultLookupPageIDByVar(SalesCrMemoHeader_LT), SalesCrMemoHeader_LT);
-                        end;
-                end;
+                BETFNOUTEDIMessageMgt.OpenSourceDocument(MessageName, EDIExportHandler_PT);
         end;
     end;
 
@@ -1185,7 +1113,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
                 CreateExportDocumentForOutDesadv(EDIExportHandler_PT);
             EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
-                CreateExportDocumentForOutInvoic(EDIExportHandler_PT);
+                BETFNOUTEDIMessageMgt.ProcessEntryForCreation(MessageName, EDIExportHandler_PT);
         end;
     end;
 
@@ -1250,7 +1178,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         // 6. OUT INVOIC
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC");
         if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutInvoic(EDIExportHandler_PT);
+            BETFNOUTEDIMessageMgt.ProcessEntryForExport(MessageName, EDIExportHandler_PT, true, ErrorText);
 
         EDIExportHandler_PT.Reset();
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
@@ -1366,10 +1294,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
         // 6. OUT INVOIC
         if EDISetup_LT."OUT INVOIC Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT INVOIC Header", '', 0, false, HideDialog_G) then begin
+            BETFNEDIExportHandler.Reset();
+            if not BETFNOUTEDIMessageMgt.ProcessEntryForExport(EDISetup_LT."INVOIC Message name", BETFNEDIExportHandler, false, ErrorText) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT INVOIC");
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, ErrorText, "BET FN EDI Ev. Jnl. Doc. Type"::"OUT INVOIC");
             end;
         end;
     end;

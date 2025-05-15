@@ -270,11 +270,9 @@ codeunit 5232595 "BET FN OUT ORDRSP EDI Msg." implements "BET FN OUT EDI Message
             until BETFNEDIExportHandler.Next() = 0;
 
             BETFNDialogMgt.CloseDialog();
+
+            BETFNOUTORDRSPMgt.ExportGlobalTempRecToFile(BETFNEDIMgt.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT ORDRSP Header"));
         end;
-
-        BETFNOUTORDRSPMgt.ExportGlobalTempRecToFile(BETFNEDIMgt.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT ORDRSP Header"));
-
-        exit(true);
     end;
 
     local procedure RecordVariant2OUTORDRSPHeader(var RecordVariant: Variant; var BETFNOUTORDRSPHeader: Record "BET FN OUT ORDRSP Header")

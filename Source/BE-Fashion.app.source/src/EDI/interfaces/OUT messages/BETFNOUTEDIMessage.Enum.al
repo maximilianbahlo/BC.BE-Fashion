@@ -26,4 +26,9 @@ enum 5079330 "BET FN OUT EDI Message" implements "BET FN OUT EDI Message"
         Caption = 'OUT ORDERS', Locked = true;
         Implementation = "BET FN OUT EDI Message" = "BET FN OUT ORDERS EDI Msg.";
     }
+    value(4; "OUT INVOIC")
+    {
+        Caption = 'OUT INVOIC', Locked = true;
+        Implementation = "BET FN OUT EDI Message" = "BET FN OUT INVOIC EDI Msg.";
+    }
 }
