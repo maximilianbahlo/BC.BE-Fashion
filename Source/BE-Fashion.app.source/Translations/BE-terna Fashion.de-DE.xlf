@@ -16469,115 +16469,115 @@
         </trans-unit>
         <trans-unit id="Table 1593907988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Entry</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The document line no. of the cleanup document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Belegzeilennr. des Bereinigungsbelegs.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Document Line No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belegzeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Document Line No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The document no. of the cleanup document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Belegnr. des Bereinigungsbelegs.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Document No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Document No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The type of the cleanup document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Art des Bereinigungsbelegs.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Document Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belegart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Document Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The entry number of the consignment cleanup entry.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die lfd. Nr, des Konsignationsbereinigungspostens.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Entry No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Entry No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lfd. Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 2684044605 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The entry number of the source item ledger entry.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die lfd. Nr. des Herkunftsartikelpostens.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Item Ledger Entry No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 2684044605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Ledger Entry No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsartikelposten lfd. Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Item Ledger Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 3710982960 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The posting date of the cleanup document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Buchungsdatum des Bereinigungsbelegs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Posting Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Buchungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Posting Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 3890631958 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The quantity that was cleaned up.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die bereinigte Menge.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Quantity Cleaned up - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 3890631958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Quantity Cleaned up - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 650759716 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The quantity to clean up.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Menge, die bereinigt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Quantity to clean up - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 650759716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity to clean up</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge zu bereinigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Quantity to clean up - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The vendor number of the source item ledger entry.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Kreditorennr. des Herkunftsartikelpostens.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Vendor No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Vendor No. - Property Caption</note>
         </trans-unit>
@@ -35417,25 +35417,25 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 4100743231 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the G/L Account No. to use for consignment cleanup.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Sachkontonr. für die Konsignationsbereinigung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Cons. Cleanup G/L Account No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 4100743231 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup G/L Account No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sachkontonr. Konsignationsbereinigung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Cons. Cleanup G/L Account No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1975560493 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Payment Method Code to use for consignment cleanup.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Zahlungsformcode für Konsignationsbereinigung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Cons. Cleanup Paym. Meth. Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1975560493 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Payment Method Code</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zahlungsformcode Konsignationsbereinigung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Cons. Cleanup Paym. Meth. Code - Property Caption</note>
         </trans-unit>
@@ -35453,13 +35453,13 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3016439805 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Consignment Cleanup Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Art der Konsignationsbereinigung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Consignment Cleanup Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3016439805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Consignment Cleanup Type - Property Caption</note>
         </trans-unit>
@@ -36479,13 +36479,13 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 944520245 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the consignment cleanup documents should be posted.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob Konsignationsbereinigungsbelege automatisch gebucht werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Post Cons. Cleanup Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 944520245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Post Consignment Cleanup Documents</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsbelege automatisch buchen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Post Cons. Cleanup Documents - Property Caption</note>
         </trans-unit>
@@ -152555,67 +152555,67 @@
         </trans-unit>
         <trans-unit id="Codeunit 3865603430 - NamedType 2851628066" size-unit="char" translate="yes" xml:space="preserve">
           <source>The default implementation of the Consignment Calculation interface does not implement anything and must not be used.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Standardimplementierung des Interfaces Consignment Cleanup stellt keine Funktionalität zur Verfügung und darf nicht verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cl. Def. Impl. - NamedType NotImplementedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 3097999680 - NamedType 3626020967" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document type must be %1 or %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Belegart muss %1 oder %2 sein.</target>
           <note from="Developer" annotates="general" priority="2">%1 invoice, %2 credit memo</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method CheckVendorDocumentNo - NamedType DocumentTypeMustBeInvoiceOrCrMemoErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 3097999680 - NamedType 112290407" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No. must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Eine Kreditorennr. muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method CheckVendorDocumentNo - NamedType VendorMustNoBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 3097999680 - NamedType 2983709717" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Document No. must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Eine Kreditorenbelegnr. muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method CheckVendorDocumentNo - NamedType VendorDocumentNoMustNoBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 2782714252 - NamedType 3172811853" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Document Type %1 is invalid.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Belegart %1 ist ungültig.</target>
           <note from="Developer" annotates="general" priority="2">%1 document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method CreatePurchaseHeader - NamedType InvalidDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 2685264264 - NamedType 878696788" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Documents were created.</source>
-          <target state="needs-translation"/>
+          <target state="translated">%1 Belege wurden errichtet.</target>
           <note from="Developer" annotates="general" priority="2">%1 number of documents</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method FindItemLedgerEntriesToCleanup - NamedType DocumentsWereCreatedMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 2685264264 - NamedType 4063201974" size-unit="char" translate="yes" xml:space="preserve">
           <source>No documents were created.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es wurden keine Beleg errichtet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method FindItemLedgerEntriesToCleanup - NamedType NoDocumentWereCreatedMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 2685264264 - NamedType 2075819615" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finding Item Ledger Entries to clean up #1##### ...</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelposten für Bereinigung suchen #1##### ...</target>
           <note from="Developer" annotates="general" priority="2">progress dialog #1 current record</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method FindItemLedgerEntriesToCleanup - NamedType ProgressDialogTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 368733011 - NamedType 3223909678" size-unit="char" translate="yes" xml:space="preserve">
           <source>The RecordVariant parameter is not a valid record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der RecordVariant-Parameter enthält keinen gültigen Datensatz.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method HandlePurchasePost - NamedType NotAValidRecordErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 368733011 - NamedType 3517169147" size-unit="char" translate="yes" xml:space="preserve">
           <source>The RecordVariant contains a %1 record. Only %2 and %3 records are valid.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der RecordVariant-Parameter enthält einen Datensatz vom Typ %1. Es sind nur die Typen %2 und %3 erlaubt.</target>
           <note from="Developer" annotates="general" priority="2">%1 table caption, %2 table caption, %3 table caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method HandlePurchasePost - NamedType InvalidRecordErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 294625792 - Method 3943921467 - NamedType 3585125968" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Vendor No. must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Kreditorennr. muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Cons. Cleanup Mgt. - Method StartConsignmentCleanupFromVendor - NamedType VendorNoMustNoBeEmptyErr</note>
         </trans-unit>
@@ -152783,8 +152783,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 2224888059 - NamedType 2378550134" size-unit="char" translate="yes" xml:space="preserve">
           <source>For line no. %1 no corresponding OUT SLSRPT entry or Consignment cleanup entry could be found. Posting is therefore not possible.</source>
-          <target state="needs-adaptation">Für die Zeilen-Nr. %1 konnte kein entsprechender OUT SLSRPT-Posten gefunden werden. Eine Buchung ist daher nicht möglich.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Für die Zeilennr. %1 konnte kein entsprechender OUT SLSRPT- oder Konsignationsbereinigungsposten gefunden werden. Eine Buchung ist daher nicht möglich.</target>
           <note from="Developer" annotates="general" priority="2">%1 Line No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method PreventPostingConsignmentDocuments - NamedType NoCorresOUTSLSRPTErr</note>
         </trans-unit>
@@ -154992,7 +154991,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 394142055 - Method 1129947262 - NamedType 2787181386" size-unit="char" translate="yes" xml:space="preserve">
           <source>Adding G/L Account Lines to %1 %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sachkontozeilen in %1 %2 einfügen.</target>
           <note from="Developer" annotates="general" priority="2">%1 document type, %2 document no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN G/L Acc. Appl. Impl. - Method AddGLAccountLinesToDocument - NamedType AddGLAccountLinesTxt</note>
         </trans-unit>
@@ -174306,19 +174305,19 @@
         </trans-unit>
         <trans-unit id="Page 407037546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Entries</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cons. Cleanup Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 407037546 - Control 577209412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The creation timestamp of the entry.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Erstellungszeitstempel des Postens an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cons. Cleanup Entries - Control SystemCreatedAt - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 407037546 - Control 4000648066 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The user who created the entry.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Benutzer an, der den Posten erstellt hat.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Cons. Cleanup Entries - Control SystemCreatedBy - Property ToolTip</note>
         </trans-unit>
@@ -186840,7 +186839,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2408505637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Consignment Cleanup - Property Caption</note>
         </trans-unit>
@@ -248544,97 +248543,97 @@
         </trans-unit>
         <trans-unit id="Report 371161920 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Filter</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsfilter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - NamedType 807844370" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Document No. %1 is already used for vendor no. %2 and document type %3.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Kreditorenbelegnr. %1 wurde für den Kreditor %2 und die Belegart %3 bereits benutzt.</target>
           <note from="Developer" annotates="general" priority="2">%1 vendor document no., %2 vendor no., %3 document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - NamedType VendorDocumentNoAlreadyUsedErr</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - ReportDataItem 3276313895 - Method 72583909 - NamedType 3585125968" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No. must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Eine Kreditorennr. muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - ReportDataItem Item - Method OnPreDataItem - NamedType VendorNoMustNoBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - ReportDataItem 3276313895 - Method 72583909 - NamedType 2343082919" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting Date must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Ein Buchungsdatum muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - ReportDataItem Item - Method OnPreDataItem - NamedType PostingDateMustNoBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - ReportDataItem 3276313895 - Method 72583909 - NamedType 1260643827" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter must not be empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Ein Buchungsdatumsfilter muss festgelegt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - ReportDataItem Item - Method OnPreDataItem - NamedType DateFilterMustNotBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - RequestPage 2516438534 - Property 1064389655" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consigment cleanup parameters</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsparameter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - RequestPage RequestOptionsPage - Property AboutTitle</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - RequestPage 2516438534 - Property 247559172" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set the parameters for consignment cleanup</source>
-          <target state="needs-translation"/>
+          <target state="translated">Geben Sie die Parameter für die Konsignationsbereinigung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - RequestPage RequestOptionsPage - Property AboutText</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - RequestPage 2516438534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consigment cleanup parameters</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsparameter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - RequestPage RequestOptionsPage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 3622531306 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Buchungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control PostingDateField - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 3622531306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Buchungsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control PostingDateField - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 181770692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Credit Memo No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorengutschriftsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control VendorCreditMemoNoField - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 181770692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Credit Memo No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorengutschriftsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control VendorCreditMemoNoField - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 280523050 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control VendorField - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 280523050 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control VendorField - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 232758306 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Invoice No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorenrechnungsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control VendorInvoiceNoField - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 371161920 - Control 232758306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Invoice No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kreditorenrechnungsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Cons. Cleanup Filter - Control VendorInvoiceNoField - Property Caption</note>
         </trans-unit>
@@ -265236,7 +265235,7 @@
         </trans-unit>
         <trans-unit id="Query 157337908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Find Consignment Cleanup Entries</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelposten für Konsignationsbereinigung suchen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Find C. Cleanup Entr. - Property Caption</note>
         </trans-unit>
@@ -272538,13 +272537,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 15040694 - Action 1703296688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Start the consignment cleanup process.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigung starten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Action BET FN Vendor Consignment Cleanup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 15040694 - Action 1703296688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Consignment Cleanup</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Action BET FN Vendor Consignment Cleanup - Property Caption</note>
         </trans-unit>
@@ -299880,37 +299879,37 @@
         </trans-unit>
         <trans-unit id="Enum 1323521190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Document Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsbelegart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Cons. Cleanup Doc. Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1323521190 - EnumValue 4042331808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Credit Memo</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkaufsgutschrift</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Cons. Cleanup Doc. Type - EnumValue Purchase Credit Memo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1323521190 - EnumValue 2437096118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Invoice</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkaufsrechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Cons. Cleanup Doc. Type - EnumValue Purchase Invoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 228164608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Cleanup Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationsbereinigungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Cons. Cleanup Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 228164608 - EnumValue 1081291985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>G/L Account Application</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sachkontoausgleich</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Cons. Cleanup Type - EnumValue G/L Account Application - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 228164608 - EnumValue 285477137 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payment Method Application</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zahlungsformausgleich</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Cons. Cleanup Type - EnumValue Payment Method Application - Property Caption</note>
         </trans-unit>
