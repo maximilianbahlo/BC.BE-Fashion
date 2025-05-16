@@ -189,12 +189,23 @@ page 5079475 "BET FN OUT INVRPT"
 
                 trigger OnAction()
                 var
-                    BETFNOUTINVRPTMgt: Codeunit "BET FN OUT INVRPT Mgt";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                    BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
                     ConfirmManagement: Codeunit "Confirm Management";
+                    RecordVariant: Variant;
                     ReExportToFileQst: Label 'This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?';
                 begin
-                    if ConfirmManagement.GetResponse(ReExportToFileQst, false) then
-                        BETFNOUTINVRPTMgt.ReExportToFile(Rec);
+                    if not ConfirmManagement.GetResponse(ReExportToFileQst, false) then
+                        exit;
+
+                    BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+                    if BETFNEDISetup."INVRPT Message name" = '' then
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("INVRPT Message name"));
+
+                    RecordVariant := Rec;
+                    BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."INVRPT Message name", RecordVariant);
+                    Rec := RecordVariant;
                 end;
             }
         }
