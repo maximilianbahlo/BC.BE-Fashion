@@ -62,13 +62,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         CustLedgerEntry_LT.Reset();
         CustLedgerEntry_LT.SetFilter("Document Date", InvoiceListHeader_PT."Date Filter");
         CustLedgerEntry_LT.SetFilter("Document Type", '%1 | %2', CustLedgerEntry_LT."Document Type"::Invoice, CustLedgerEntry_LT."Document Type"::"Credit Memo");
-        // if InvoiceListHeader_PT."Association No." <> '' then begin
-        //  CustLedgerEntry_LT.SetCurrentKey("OPP Association No.",Open,"Document Date");
-        //  CustLedgerEntry_LT.SetRange("OPP Association No.",InvoiceListHeader_PT."Association No.");
-        // end else begin
-        //  CustLedgerEntry_LT.SetCurrentKey("Customer No.",Open,"Document Date");
-        //  CustLedgerEntry_LT.SetRange("Customer No.",InvoiceListHeader_PT."Bill-to Customer No.");
-        // end;
         CustLedgerEntry_LT.SetCurrentKey("Customer No.", Open, "Document Date");
         CustLedgerEntry_LT.SetRange("Customer No.", InvoiceListHeader_PT."Bill-to Customer No.");
 
@@ -248,6 +241,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                 if SalesCrMemoHeader_LT.Get(InvoiceListLine_LT."Source Document No.") then
                     SalesCrMemoHeader_LT.Mark(true);
             until InvoiceListLine_LT.Next() = 0;
+
             //print all a lines as report
             ReportSelections_LT.Reset();
             ReportSelections_LT.SetRange(Usage, ReportSelections_LT.Usage::"S.Cr.Memo");
@@ -480,7 +474,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     procedure CancelInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; Cancel_P: Boolean; AskConfirm_P: Boolean)
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         ConfirmManagement: Codeunit "Confirm Management";
         CancelCollectiveInvoiceQst: Label 'Do you really want to cancel the collective invoice list ''%1''?', Comment = '%1';
         ResetCancelCollectiveInvoiceQst: Label 'Do you really want to reset the cancel for collecting invoice list ''%1''?', Comment = '%1';
@@ -500,17 +493,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
             if InvoiceListLine_LT.FindSet(true) then
                 repeat
-                    if InvoiceListLine_LT."OUT INVOIC Created" then begin
-                        EDIExportHandler_LT.Get(InvoiceListLine_LT."EDI Export Entry No.");
-                        EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Create);
-
-                        EDIExportHandler_LT.Validate(Status, EDIExportHandler_LT.Status::Canceled);
-                        EDIExportHandler_LT.Validate("Cancel User", UserId());
-                        EDIExportHandler_LT.Modify();
-                    end;
-
-                    InvoiceListLine_LT."OUT INVOIC Created" := false;
                     InvoiceListLine_LT.Canceled := true;
+
+                    OnBeforeModifyInvoiceListLine(InvoiceListHeader_PT, InvoiceListLine_LT, Cancel_P, AskConfirm_P);
+
                     InvoiceListLine_LT.Modify();
                 until InvoiceListLine_LT.Next() = 0;
         end else begin
@@ -554,6 +540,11 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
         InvoiceListHeader_PT.Status := InvoiceListHeader_PT.Status::Open;
         InvoiceListHeader_PT.Modify();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyInvoiceListLine(var InvoiceListHeader: Record "BET FN Collective Inv Lt Hdr"; var InvoiceListLine: Record "BET FN Collective Inv Lt Ln"; Cancel: Boolean; AskConfirm: Boolean)
+    begin
     end;
 }
 
