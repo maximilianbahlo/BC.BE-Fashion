@@ -2247,14 +2247,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         Location: Record Location;
         Customer: Record Customer;
     begin
-        Customer.Reset();
         Customer.SetRange("BET FN Transfer Customer", true);
         if Customer.FindSet() then
             repeat
-                Location.Reset();
-                Location.Get(Customer."BET FN Transfer Cust Loc Code");
-                Location."BET FN Consignment Location" := true;
-                Location.Modify();
+                if (Location.Get(Customer."BET FN Transfer Cust Loc Code")) and (Location."BET FN Consignment Location" <> true) then begin
+                    Location."BET FN Consignment Location" := true;
+                    Location.Modify();
+                end
             until Customer.Next() = 0;
     end;
 

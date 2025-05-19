@@ -42,11 +42,12 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 if CurrFieldNo = FieldNo("BET FN Transfer Cust Loc Code") then
                     Validate("BET FN Transfer Customer", "BET FN Transfer Cust Loc Code" <> '');
 
-                if "BET FN Transfer Cust Loc Code" <> '' then begin
-                    Location.Get("BET FN Transfer Cust Loc Code");
-                    Location."BET FN Consignment Location" := true;
-                    Location.Modify();
-                end;
+                if "BET FN Transfer Cust Loc Code" <> '' then
+                    if (Location.Get("BET FN Transfer Cust Loc Code")) and (Location."BET FN Consignment Location" <> true) then begin
+                        Location."BET FN Consignment Location" := true;
+                        Location.Modify();
+                    end;
+
             end;
         }
         #region [customer-structure]
