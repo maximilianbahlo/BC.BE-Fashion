@@ -36,9 +36,17 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             TableRelation = Location where("Use As In-Transit" = const(false));
             ToolTip = 'Specifies the Location Code of the Transfer Customer.';
             trigger OnValidate()
+            var
+                Location: Record Location;
             begin
                 if CurrFieldNo = FieldNo("BET FN Transfer Cust Loc Code") then
                     Validate("BET FN Transfer Customer", "BET FN Transfer Cust Loc Code" <> '');
+
+                if "BET FN Transfer Cust Loc Code" <> '' then begin
+                    Location.Get("BET FN Transfer Cust Loc Code");
+                    Location."BET FN Consignment Location" := true;
+                    Location.Modify();
+                end;
             end;
         }
         #region [customer-structure]

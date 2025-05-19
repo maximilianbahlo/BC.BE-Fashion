@@ -120,6 +120,10 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     ApplicationArea = All;
                 }
                 #endregion [shadow-stock]
+                field("BET FN Consignment Location"; Rec."BET FN Consignment Location")
+                {
+                    ApplicationArea = All;
+                }
                 field("BET FN Location Price Group"; Rec."BET FN Location Price Group")
                 {
                     ApplicationArea = All;

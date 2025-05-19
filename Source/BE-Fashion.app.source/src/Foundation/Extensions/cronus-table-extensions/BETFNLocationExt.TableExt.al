@@ -721,6 +721,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies the Gen. Business Posting Group for Automatic Adjustment effects by Transfer Shipment with negative inventory for this location.';
         }
         #endregion [Adjustment for Transfer Shipment]
+
+        field(5079207; "BET FN Consignment Location"; Boolean)
+        {
+            Caption = 'Consignment Location';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the Consignment Location.';
+        }
     }
 
     keys

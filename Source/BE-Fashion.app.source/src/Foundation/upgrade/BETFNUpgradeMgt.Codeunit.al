@@ -290,6 +290,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             CreateEDIPtnrAllocTypeEnumFeature();
             UpgradeTagMgt.SetUpgradeTag(GetEDIPtnrAllocTypeEnumTag());
         end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetConsignmentLocationTag()) then begin
+            SetConsignmentLocationField();
+            UpgradeTagMgt.SetUpgradeTag(GetConsignmentLocationTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2229,6 +2234,30 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     #endregion  UpgradeParticipantSourceTypeToEnum
+
+
+    local procedure GetConsignmentLocationTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-38136-ConsignmentLocation-20250514');
+    end;
+
+    local procedure SetConsignmentLocationField()
+    var
+        Location: Record Location;
+        Customer: Record Customer;
+    begin
+        Customer.Reset();
+        Customer.SetRange("BET FN Transfer Customer", true);
+        if Customer.FindSet() then
+            repeat
+                Location.Reset();
+                Location.Get(Customer."BET FN Transfer Cust Loc Code");
+                Location."BET FN Consignment Location" := true;
+                Location.Modify();
+            until Customer.Next() = 0;
+    end;
+
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
