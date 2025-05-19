@@ -14,7 +14,7 @@ $secrets = $env:Secrets | ConvertFrom-Json
 $githubPackagesCredential = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($secrets.NugetSourceCodeContext )) | ConvertFrom-Json
 
 # Clean previous archive
-$archiveDir = "D:\archive"
+$archiveDir = "C:\archive"
 if (Test-Path -Path $archiveDir -PathType Container) {
     Remove-Item -Path $archiveDir -Recurse -Force
 }
