@@ -663,6 +663,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                     GeneralPostingSetup_LT.Get(Vendor_LT."Gen. Bus. Posting Group", Item_LT."Gen. Prod. Posting Group");
                     GeneralPostingSetup_LT.TestField("Purch. Credit Memo Account");
                     PurchaseLine_LT.Validate("No.", GeneralPostingSetup_LT."Purch. Credit Memo Account");
+                    OnAfterValidateNo(PurchaseLine_LT, PurchaseHeader_LT, RcptDiffBuffer_PT, Item_LT, Vendor_LT);
                     if PurchaseHeader_LT."Language Code" in ['', 'DEU'] then
                         PurchaseLine_LT.Description := CopyStr(StrSubstNo(DiffItemTxt, RcptDiffBuffer_PT."Order No.", Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT.Size), 1, 50)
                     else
@@ -850,6 +851,10 @@ table 5407691 "BET FN Receipt Difference Buf"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterValidateNo(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf"; Item: Record Item; Vendor: Record Vendor)
+    begin
+    end;
 
 }
 
