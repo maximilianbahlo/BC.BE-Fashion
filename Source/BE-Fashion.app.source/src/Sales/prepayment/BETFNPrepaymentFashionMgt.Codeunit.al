@@ -305,6 +305,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             WhseShipmentRelease_LC.SetSuppressCommit(true);
             WhseShipmentRelease_LC.Release(WarehouseShipmentHeader_PT);
         end;
+
+        OnAfterReleaseWhseShipment(WarehouseShipmentHeader_PT);
     end;
 
     procedure FindAndSetWhsShipFromCustLedgerEntry(CustLedgerEntryNo_P: Integer)
@@ -484,6 +486,11 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateOriginSalesLine(var SalesLine: Record "Sales Line"; var SalesLine2: Record "Sales Line"; var SalesLine3: Record "Sales Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterReleaseWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
     end;
 
