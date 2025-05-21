@@ -34,8 +34,9 @@ codeunit 92060 "BET FN Warehouse Shipment"
         // [GIVEN] Create warehouse shipment.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibraryWhseShipment.CreateInventory(SalesHeader);
         LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        BETFNLibraryWhseShipment.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Activate Status = Release check in fashion setup
         BETFNFashionSetup.Get();
@@ -66,8 +67,9 @@ codeunit 92060 "BET FN Warehouse Shipment"
         // [GIVEN] Create warehouse shipment
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibraryWhseShipment.CreateInventory(SalesHeader);
         LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        BETFNLibraryWhseShipment.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse document and check create/post invoice
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -95,8 +97,9 @@ codeunit 92060 "BET FN Warehouse Shipment"
         // [GIVEN] Create warehouse shipment
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        BETFNLibraryWhseShipment.CreateInventory(SalesHeader);
         LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        BETFNLibraryWhseShipment.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse document and don't create/post invoice
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -283,6 +286,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        LibraryERM: Codeunit "Library - ERM";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -313,6 +317,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
         // Do NOT use fashion warehouse posting codeunit
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use FN Whse. Posting CODs" := false;
+        BETFNFashionSetup.Validate(Allocations, LibraryERM.CreateNoSeriesCode());
         BETFNFashionSetup.Modify();
 
         // Enable cronus whse shipment posting codeunit

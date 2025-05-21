@@ -186,6 +186,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         ICInboxTransaction: Record "IC Inbox Transaction";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
     begin
         // [FEATURE] [Sales] [Intercompany] [Drop Shipment] [Whse. Shipment]
         // [SCENARIO] Create documents, allocate, create and post whse. shipment
@@ -214,7 +215,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         // [WHEN] Allocate, Create and Post Whse. Shipment, Process IC-Inbox-Transaction
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");  // Refresh
         SalesHeader2.Get(SalesHeader2."Document Type"::Order, SalesHeader."BET FN ICDS Sales Doc. No.");
-        CreateInventory(SalesHeader2);
+        BETFNLibraryWhseShipment.CreateInventory(SalesHeader2);
         BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(SalesHeader2, false, true, false);
         PostWhseShipmentLine(SalesHeader2);
 
@@ -350,37 +351,6 @@ codeunit 92041 "BET FN IC Drop Shipping"
                 SalesLine.Validate("Unit Price", 100);  // for example
                 SalesLine.Modify();
             until SalesLine.Next() = 0;
-    end;
-
-    local procedure CreateInventory(SalesHeader: Record "Sales Header")
-    var
-        Bin: Record Bin;
-        ItemJournalBatch: Record "Item Journal Batch";
-        ItemJournalLine: Record "Item Journal Line";
-        ItemJournalTemplate: Record "Item Journal Template";
-        SalesLine: Record "Sales Line";
-        ItemJournalTemplateType: Enum "Item Journal Template Type";
-        ItemLedgerEntryType: Enum "Item Ledger Entry Type";
-    begin
-        LibraryInventory.CreateItemJournalTemplate(ItemJournalTemplate);
-        LibraryInventory.CreateItemJournalTemplateByType(ItemJournalTemplate, ItemJournalTemplateType::Item);
-        LibraryInventory.CreateItemJournalBatch(ItemJournalBatch, ItemJournalTemplate.Name);
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange(Type, SalesLine.Type::Item);
-        SalesLine.SetFilter("Outstanding Quantity", '<>%1', 0);
-        SalesLine.FindSet(false);
-        repeat
-            LibraryInventory.CreateItemJournalLine(ItemJournalLine, ItemJournalTemplate.Name, ItemJournalBatch.Name, ItemLedgerEntryType::"Positive Adjmt.", SalesLine."No.", SalesLine.Quantity);
-            ItemJournalLine.Validate("Variant Code", SalesLine."Variant Code");
-            ItemJournalLine.Validate("Location Code", SalesLine."Location Code");
-            ItemJournalLine.Validate("Unit Cost", 10);  // for example
-            ItemJournalLine.Validate("Bin Code", Bin.Code); // SKe
-            ItemJournalLine.Modify();
-        until SalesLine.Next() = 0;
-        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
     end;
 
     local procedure PostWhseShipmentLine(SalesHeader: Record "Sales Header")

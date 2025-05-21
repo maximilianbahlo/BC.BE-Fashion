@@ -853,7 +853,6 @@ codeunit 92003 "BET FN Sales Documents"
         ExpErrorMsgENLbl: Label 'Customer';
         ExpErrorMsgDELbl: Label 'Debitor';
     begin
-        exit; //procedure BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, Customer."No."); does not set blocking reason on whse shipment. needs to be refactored.
         // [FEATURE] [Sales]
         // [SCENARIO] WA erstellen für Debitor der für Lieferung gesperrt ist. Das darf nicht möglich sein.
 
@@ -869,8 +868,9 @@ codeunit 92003 "BET FN Sales Documents"
         Customer.Modify();
 
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, Customer."No.");
+        BETFNLibraryWhseShipment.CreateInventory(SalesHeader);
         LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        BETFNLibraryWhseShipment.CreateWhseShipmentFromSO(SalesHeader);
 
         NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
@@ -3643,10 +3643,12 @@ codeunit 92003 "BET FN Sales Documents"
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        LibraryERM: Codeunit "Library - ERM";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -3677,6 +3679,11 @@ codeunit 92003 "BET FN Sales Documents"
 
         // No sales price check for posted pos. adjustments
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use FN Whse. Posting CODs" := false;
+        BETFNFashionSetup.Validate(Allocations, LibraryERM.CreateNoSeriesCode());
+        BETFNFashionSetup.Modify();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();

@@ -132,4 +132,39 @@ codeunit 92067 "BET FN Library - Whse Shipment"
         WhsePostShipment.Run(WarehouseShipmentLine);
     end;
 
+    procedure CreateWhseShipmentFromSO(SalesHeader: Record "Sales Header")
+    var
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(SalesHeader, false, false, false);
+    end;
+
+    procedure CreateInventory(SalesHeader: Record "Sales Header")
+    var
+        ItemJournalBatch: Record "Item Journal Batch";
+        ItemJournalLine: Record "Item Journal Line";
+        ItemJournalTemplate: Record "Item Journal Template";
+        SalesLine: Record "Sales Line";
+        ItemJournalTemplateType: Enum "Item Journal Template Type";
+        ItemLedgerEntryType: Enum "Item Ledger Entry Type";
+    begin
+        LibraryInventory.CreateItemJournalTemplate(ItemJournalTemplate);
+        LibraryInventory.CreateItemJournalTemplateByType(ItemJournalTemplate, ItemJournalTemplateType::Item);
+        LibraryInventory.CreateItemJournalBatch(ItemJournalBatch, ItemJournalTemplate.Name);
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.SetFilter("Outstanding Quantity", '<>%1', 0);
+        SalesLine.FindSet(false);
+        repeat
+            LibraryInventory.CreateItemJournalLine(ItemJournalLine, ItemJournalTemplate.Name, ItemJournalBatch.Name, ItemLedgerEntryType::"Positive Adjmt.", SalesLine."No.", SalesLine.Quantity);
+            ItemJournalLine.Validate("Variant Code", SalesLine."Variant Code");
+            ItemJournalLine.Validate("Location Code", SalesLine."Location Code");
+            ItemJournalLine.Validate("Unit Cost", 10);  // for example            
+            ItemJournalLine.Modify();
+        until SalesLine.Next() = 0;
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+    end;
 }
