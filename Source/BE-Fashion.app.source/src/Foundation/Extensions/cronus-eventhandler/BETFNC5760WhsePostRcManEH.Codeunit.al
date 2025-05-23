@@ -310,6 +310,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         ItemJnlLine: Record "Item Journal Line";
         PostedWhsRecHeader: Record "Posted Whse. Receipt Header";
         PostedWhsRecLine: Record "Posted Whse. Receipt Line";
+        TempWarehouseReceiptHeader: Record "Warehouse Receipt Header" temporary;
         AdviceMgt: Codeunit "BET FN Advice Mgt";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         Dialog: Dialog;
@@ -346,6 +347,9 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
                 Clear(AdviceMgt);
                 Clear(ItemJnlLine);
+                Clear(TempWarehouseReceiptHeader);
+                TempWarehouseReceiptHeader."Posting Date" := PostedWhsRecHeader."Posting Date";
+                AdviceMgt.SetWhseReceiptHeader(TempWarehouseReceiptHeader);
                 AdviceMgt.CreateItemJnlLineTransferQM(TempAdviceHeader, TempAdviceLine, ItemJnlLine, TempAdviceLine."Document No.");
                 Clear(ItemJnlPostLine);
                 ItemJnlPostLine.Run(ItemJnlLine);
