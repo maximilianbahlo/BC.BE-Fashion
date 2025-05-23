@@ -220,12 +220,13 @@ page 5407720 "BET FN MDE SKU Information"
             Sleep(50); // Sound vollständig abspielen
         end;
 
-        case ErrorOption_G of
-            ErrorOption_G::"Ungültiger Wert":
-                Message_P := NoValidValueScannedErr;
-            ErrorOption_G::Lagerort:
-                Message_P := LocationMustBeChoosedErr;
-        end;
+        if (BETFNAudioType <> BETFNAudioType::Success) then
+            case ErrorOption_G of
+                ErrorOption_G::"Ungültiger Wert":
+                    Message_P := NoValidValueScannedErr;
+                ErrorOption_G::Lagerort:
+                    Message_P := LocationMustBeChoosedErr;
+            end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;
