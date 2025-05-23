@@ -307,7 +307,11 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure ConvertEDIPrice(EDIPriceString: Text; CutToLength: Integer): Text
     var
         IntBuffer: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeConvertEDIPrice(EDIPriceString, CutToLength, IsHandled);
+        if IsHandled then
+            exit(EDIPriceString);
         if CutToLength > 0 then
             EDIPriceString := CopyStr(EDIPriceString, 1, CutToLength);
         EDIPriceString := DelChr(EDIPriceString, '<', '0');
@@ -2491,6 +2495,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLineFieldWriteField(var RecRef_PTR: RecordRef; var Line_P: Text; ColIndex_L: Integer; ConstSeparator_P: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConvertEDIPrice(var EDIPriceString: Text; var CutToLength: Integer; var IsHandled: Boolean)
     begin
     end;
 }
