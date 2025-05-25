@@ -770,7 +770,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         Vendor_LT: Record Vendor;
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         CreateVariantsAndMore_LC: Codeunit "BET FN Create Vrnts And More";
-        IsHandled, ItemVariantTestFieldPurchBlockedIsHandled : Boolean;
+        IsHandled: Boolean;
     begin
         OnBeforeVerifyFashionAttributes_FN(PurchaseLine, PurchHeader, CalledByFieldNo, IsHandled);
         if IsHandled then
@@ -791,12 +791,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalledByFieldNo in [PurchaseLine.FieldNo("Variant Code"), PurchaseLine.FieldNo("BET FN EAN Code")]:
                 if PurchaseLine."Variant Code" <> '' then begin
                     ItemVariant_LT.Get(PurchaseLine."No.", PurchaseLine."Variant Code");
-                    ItemVariantTestFieldPurchBlockedIsHandled := false;
-                    OnBeforeVerfiyFnAttrTestFieldVariantPurchBlocked(PurchaseLine, PurchHeader, ItemVariant_LT, Vendor_LT, CalledByFieldNo, ItemVariantTestFieldPurchBlockedIsHandled);
-                    if not ItemVariantTestFieldPurchBlockedIsHandled then
-                        if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
-                            ItemVariant_LT.TestField("Purchasing Blocked", false)
-                        else
+                    if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
+                        ItemVariant_LT.TestField("Purchasing Blocked", false)
+                    else
 #pragma warning disable AL0432
                         ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
 #pragma warning restore AL0432
@@ -831,17 +828,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     end else
                         CheckItemVariantExists_FN(ItemVariant_LT, PurchaseLine."No.", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size", PurchaseLine."BET FN Colour", true);
 
-                    if ItemVariant_LT.Code <> PurchaseLine."Variant Code" then begin
-                        ItemVariantTestFieldPurchBlockedIsHandled := false;
-                        OnBeforeVerfiyFnAttrTestFieldVariantPurchBlocked(PurchaseLine, PurchHeader, ItemVariant_LT, Vendor_LT, CalledByFieldNo, ItemVariantTestFieldPurchBlockedIsHandled);
-                        if not ItemVariantTestFieldPurchBlockedIsHandled then
-                            if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
-                                ItemVariant_LT.TestField("Purchasing Blocked", false)
-                            else
+                    if ItemVariant_LT.Code <> PurchaseLine."Variant Code" then
+                        if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
+                            ItemVariant_LT.TestField("Purchasing Blocked", false)
+                        else
 #pragma warning disable AL0432
                         ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
 #pragma warning restore AL0432
-                    end;
                     PurchaseLine.Validate("Variant Code", ItemVariant_LT.Code);
                 end else
                     if PurchaseLine."Variant Code" <> '' then
@@ -1643,11 +1636,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyFashionAttributes_FN(var PurchaseLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; CalledByFieldNo: Integer; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeVerfiyFnAttrTestFieldVariantPurchBlocked(var PurchaseLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; ItemVariant_LT: Record "Item Variant"; Vendor_LT: Record Vendor; CalledByFieldNo: Integer; var ItemVariantTestFieldPurchBlockedIsHandled: Boolean)
     begin
     end;
 }
