@@ -468,7 +468,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         if PurchaseLine.FindSet() then
             repeat
                 if PurchaseLine."BET FN Canceled Quantity" <> 0 then begin
-                    Clear(BETFNSalesCancelEntry);
+                    Clear(BETFNPurchaseCancelEntry);
                     BETFNPurchaseCancelEntry.Init();
                     BETFNPurchaseCancelEntry."Document Type" := PurchaseLine."Document Type";
                     BETFNPurchaseCancelEntry."Document No." := PurchaseLine."Document No.";
@@ -504,7 +504,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         if PurchaseLineArchive.FindSet() then
             repeat
                 if PurchaseLineArchive."BET FN Canceled Quantity" <> 0 then begin
-                    Clear(BETFNSalesCancEntryAr);
+                    Clear(BETFNPurchCancEntryAr);
                     BETFNPurchCancEntryAr.Init();
                     BETFNPurchCancEntryAr."Document Type" := PurchaseLineArchive."Document Type";
                     BETFNPurchCancEntryAr."Document No." := PurchaseLineArchive."Document No.";
