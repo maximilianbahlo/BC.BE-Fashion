@@ -2731,6 +2731,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
         Field: Record "Field";
+        IsHandled: Boolean;
         MustNotBeLessThanErr: Label 'must not be less than %1 + %2 in company %3', Comment = '%1 %2 %3';
         YouCannotChangeAlreadyAdvisedOrPostedErr: Label 'You cannot change %1, because the %2 was already advised or posted in company %3.', Comment = '%1 %2 %3';
         YouCannotChangeAlreadyAllocatedOrPostedErr: Label 'You cannot change %1, because the %2 was already allocated or posted in company %3.', Comment = '%1 %2 %3';
@@ -2741,7 +2742,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
            (NewSalesLine_PT."BET FN Intercompany Source No" = '')
         then
             exit;
-
+        OnBeforeSalesLineCheckChange(NewSalesLine_PT, ChangedFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
         SalesLine.Get(NewSalesLine_PT."Document Type", NewSalesLine_PT."Document No.", NewSalesLine_PT."Line No.");
 
         if PurchaseLine.Get(PurchaseLine."Document Type"::Order, SalesLine."Purchase Order No.",
@@ -3535,6 +3538,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteSalesHeaderUpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesLineCheckChange(var NewSalesLine_PT: Record "Sales Line"; var ChangedFieldNo_P: Integer; var IsHandled: Boolean)
     begin
     end;
 
