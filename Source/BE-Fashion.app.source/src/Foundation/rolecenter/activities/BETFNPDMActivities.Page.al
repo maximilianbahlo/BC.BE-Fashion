@@ -175,6 +175,7 @@ page 5232619 "BET FN PDM Activities"
     trigger OnOpenPage()
     var
         UserSetup: Record "User Setup";
+        WMSManagement: Codeunit "WMS Management";
     begin
         Rec.Reset();
         if not Rec.Get() then begin
@@ -183,6 +184,7 @@ page 5232619 "BET FN PDM Activities"
         end;
 
         Rec.SetFilter("Overdue Date Filter", '<%1', WorkDate());
+        Rec.SetFilter("Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId, 1, 50)));
         if UserSetup.Get(UserId) then
             if UserSetup."Salespers./Purch. Code" <> '' then
                 Rec.SetFilter("Salesperson Filter", '%1', UserSetup."Salespers./Purch. Code");

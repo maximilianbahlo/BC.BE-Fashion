@@ -209,6 +209,7 @@ page 5232608 "BET FN Sales Agent Activities"
     trigger OnOpenPage()
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        WMSManagement: Codeunit "WMS Management";
     begin
         Rec.Reset();
         if not Rec.Get() then begin
@@ -217,6 +218,7 @@ page 5232608 "BET FN Sales Agent Activities"
         end;
 
         Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());
+        Rec.SetFilter("BET FN Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId, 1, 50)));
 
         // [license]
         BETFNLicenseCheckMgt.CheckLicense();

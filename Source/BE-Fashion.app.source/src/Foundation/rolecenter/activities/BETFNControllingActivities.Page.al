@@ -93,12 +93,15 @@ page 5232612 "BET FN Controlling Activities"
     }
 
     trigger OnOpenPage()
+    var
+        WMSManagement: Codeunit "WMS Management";
     begin
         Rec.Reset();
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert();
         end;
+        Rec.SetFilter("Location Filter WHS", WMSManagement.GetWarehouseEmployeeLocationFilter(CopyStr(UserId, 1, 50)));
     end;
 }
 

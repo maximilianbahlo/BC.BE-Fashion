@@ -186,7 +186,7 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = count("Warehouse Shipment Header" where("Shipment Date" = field("Date Filter"),
-                                                                   "Location Code" = field("Location Filter")));
+                                                                   "Location Code" = field("Location Filter WHS")));
             Caption = 'Shipments - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -195,7 +195,7 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = count("Posted Whse. Shipment Header" where("Posting Date" = field("Date Filter"),
-                                                                      "Location Code" = field("Location Filter")));
+                                                                      "Location Code" = field("Location Filter WHS")));
             Caption = 'Posted Shipments - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -214,7 +214,7 @@ table 5232580 "BET FN Fashion Cue"
         field(36; Arrivals; Integer)
         {
 
-            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter")));
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter WHS")));
             Caption = 'Arrivals';
             Editable = false;
             FieldClass = FlowField;
@@ -224,7 +224,7 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = count("Posted Whse. Receipt Header" where("Posting Date" = field("Date Filter2"),
-                                                                     "Location Code" = field("Location Filter")));
+                                                                     "Location Code" = field("Location Filter WHS")));
             Caption = 'Posted Receipts - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -234,7 +234,7 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = count("Warehouse Shipment Header" where("Shipment Date" = field("Date Filter"),
-                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Location Code" = field("Location Filter WHS"),
                                                                    "Document Status" = filter("Partially Picked" | "Completely Picked")));
             Caption = 'Picked Shipments - Today';
             Editable = false;
@@ -280,6 +280,13 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             Caption = 'Location Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
+        field(206; "Location Filter WHS"; Code[10])
+        {
+
+            Caption = 'Location Filter WHS';
             Editable = false;
             FieldClass = FlowFilter;
         }

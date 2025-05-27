@@ -14,6 +14,13 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(5079201; "BET FN Location Filter WHS"; Code[10])
+        {
+
+            Caption = 'Location Filter WHS';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(5079205; "BET FN Purchase Invoices All"; Integer)
         {
 
@@ -128,7 +135,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079267; "BET FN Warehouse Receipts All"; Integer)
         {
 
-            CalcFormula = count("Warehouse Receipt Header");
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("BET FN Location Filter WHS")));
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;

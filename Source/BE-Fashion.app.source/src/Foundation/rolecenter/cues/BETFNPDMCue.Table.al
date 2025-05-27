@@ -46,9 +46,15 @@ table 5232582 "BET FN PDM Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(15; "Location Filter WHS"; Code[10])
+        {
+            Caption = 'Location Filter WHS';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(51; "Warehouse Receipts"; Integer)
         {
-            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter")));
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter WHS")));
             Caption = 'Warehouse Receipts';
             Editable = false;
             FieldClass = FlowField;

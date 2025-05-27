@@ -35,6 +35,14 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Sales Orders - Overdue field.';
         }
+        field(5079252; "BET FN Location Filter WHS"; Code[10])
+        {
+
+            Caption = 'Location Filter WHS';
+            Editable = false;
+            FieldClass = FlowFilter;
+            ToolTip = 'Specifies the value of the Location Filter WHS field.';
+        }
         field(5079255; "BET FN Sales Invoices All"; Integer)
         {
 
@@ -68,7 +76,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         {
 
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
-                                                                   "BET FN Prepayment Invoice Pstd" = const(false)));
+                                                                   "BET FN Prepayment Invoice Pstd" = const(false),
+                                                                   "Location Code" = field("BET FN Location Filter WHS")));
             Caption = 'Whse.Ship.Prepayment to Create';
             Editable = false;
             FieldClass = FlowField;
@@ -79,7 +88,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
                                                                    "BET FN Prepayment Invoice Pstd" = const(true),
-                                                                   "BET FN Advance Prepayments" = const(false)));
+                                                                   "BET FN Advance Prepayments" = const(false),
+                                                                   "Location Code" = field("BET FN Location Filter WHS")));
             Caption = 'Whse.Ship.Prepayment not Payed';
             Editable = false;
             FieldClass = FlowField;
@@ -127,7 +137,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         }
         field(5079264; "BET FN Whse Shpt All"; Integer)
         {
-            CalcFormula = count("Warehouse Shipment Header");
+            CalcFormula = count("Warehouse Shipment Header" where("Location Code" = field("BET FN Location Filter WHS")));
             Caption = 'Whse. Shipments - All';
             Editable = false;
             FieldClass = FlowField;
@@ -135,7 +145,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
-            CalcFormula = count("Warehouse Shipment Header" where(Status = filter(Open)));
+            CalcFormula = count("Warehouse Shipment Header" where(Status = filter(Open),
+                                                                  "Location Code" = field("BET FN Location Filter WHS")));
             Caption = 'Whse. Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
@@ -145,7 +156,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         {
 
             CalcFormula = count("Warehouse Shipment Header" where(Status = filter(Open),
-                                                                 "Shipment Date" = field("BET FN Overdue Date Filter")));
+                                                                 "Shipment Date" = field("BET FN Overdue Date Filter"),
+                                                                 "Location Code" = field("BET FN Location Filter WHS")));
             Caption = 'Whse. Shipments - Overdue';
             Editable = false;
             FieldClass = FlowField;

@@ -45,8 +45,14 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(14; "Location Filter"; Code[10])
         {
-
             Caption = 'Location Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
+        field(15; "Location Filter WHS"; Code[10])
+        {
+
+            Caption = 'Location Filter WHS';
             Editable = false;
             FieldClass = FlowFilter;
         }
@@ -61,8 +67,7 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(30; "Warehouse Receipts - All"; Integer)
         {
-
-            CalcFormula = count("Warehouse Receipt Header");
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter WHS")));
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;
@@ -71,7 +76,8 @@ table 5232581 "BET FN Logistician Cue"
         field(40; "Warehouse Shipments - All"; Integer)
         {
 
-            CalcFormula = count("Warehouse Shipment Header");
+            CalcFormula = count("Warehouse Shipment Header" where("Location Code" = field("Location Filter WHS")));
+            ;
             Caption = 'Warehouse Shipments - All';
             Editable = false;
             FieldClass = FlowField;
@@ -243,6 +249,7 @@ table 5232581 "BET FN Logistician Cue"
             ToolTip = 'Specifies the value of the Logistic Corrections - Open field.';
         }
     }
+
 
     keys
     {

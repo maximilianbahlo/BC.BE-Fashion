@@ -29,6 +29,13 @@ table 5232651 "BET FN BE Warehouse Cue"
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
+        field(22; "Location Filter WHS"; Code[10])
+        {
+
+            Caption = 'Location Filter WHS';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(100; "Purchase Orders"; Integer)
         {
 
@@ -57,7 +64,7 @@ table 5232651 "BET FN BE Warehouse Cue"
 
             BlankZero = true;
             CalcFormula = count("Warehouse Receipt Header" where("BET FN Expected Receipt Date" = field("Date Filter"),
-                                                                  "Location Code" = field("Location Filter")));
+                                                                  "Location Code" = field("Location Filter WHS")));
             Caption = 'Whse. Receipt Documents';
             Editable = false;
             FieldClass = FlowField;
@@ -78,7 +85,7 @@ table 5232651 "BET FN BE Warehouse Cue"
 
             BlankZero = true;
             CalcFormula = count("Warehouse Shipment Header" where("Shipment Date" = field("Date Filter"),
-                                                                   "Location Code" = field("Location Filter")));
+                                                                   "Location Code" = field("Location Filter WHS")));
             Caption = 'Whse. Shipments Documents';
             Editable = false;
             FieldClass = FlowField;
