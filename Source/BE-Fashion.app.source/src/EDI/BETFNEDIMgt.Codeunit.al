@@ -551,10 +551,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure CreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean): Boolean
     var
+        OUTORDRSPLine: Record "BET FN OUT ORDRSP Line";
         FieldRef_LFR: FieldRef;
         EventPubReturn: Boolean;
         IsHandled: Boolean;
-        ColIndex_L: Integer;
+        ColIndex_L, TempColIndex : Integer;
     begin
         this.OnBeforeCreateLine(RecRef_PTR, Line_P, StartFieldNo_P, EndFieldNo_P, ConstSeparator_P, AddBOM_P, ConvertCharacters_P, EventPubReturn, IsHandled);
         if IsHandled then
@@ -565,7 +566,20 @@ codeunit 5079459 "BET FN EDI Mgt"
         if StartFieldNo_P = 0 then
             exit(false);
 
-        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do
+        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do begin
+
+            // quick fix for issue #38288
+            if RecRef_PTR.Number = Database::"BET FN OUT ORDRSP Line" then begin
+                if ColIndex_L = 1026 then begin  // Old Colour Description field
+                    TempColIndex := ColIndex_L;
+                    ColIndex_L := OUTORDRSPLine.FieldNo("Colour Descr."); // New Colour Description field
+                end;
+                if ColIndex_L = 1027 then begin // Old Item Description field
+                    TempColIndex := ColIndex_L;
+                    ColIndex_L := OUTORDRSPLine.FieldNo("Item Descr."); // New Item Description field 
+                end;
+            end;
+
             if RecRef_PTR.FieldExist(ColIndex_L) then begin
                 IsHandled := false;
                 OnBeforeCreateLineFieldWriteField(RecRef_PTR, Line_P, ColIndex_L, ConstSeparator_P, IsHandled);
@@ -577,6 +591,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                         Line_P := Line_P + Format(FieldRef_LFR.Value());
                 end;
             end;
+
+            if (ColIndex_L = 1039) or (ColIndex_L = 1040) then
+                ColIndex_L := TempColIndex; // restore original column index
+        end;
 
         if AddBOM_P then
             this.AddBOM(Line_P);
