@@ -1006,6 +1006,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT.Modify();
     end;
 
+    [Obsolete('#38284 Pending removal - Use ResetForNewExport in "BET FN OUT EDI Message Mgt." instead. (will be removed on version 29.0)', '26.1')]
     procedure ReExportToFile(var BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";

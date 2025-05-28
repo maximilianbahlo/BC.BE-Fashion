@@ -137,12 +137,23 @@ page 5079496 "BET FN OUT DESADV"
 
                 trigger OnAction()
                 var
-                    BETFNOUTDESADVMgt: Codeunit "BET FN OUT DESADV Mgt";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                    BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
                     ConfirmManagement: Codeunit "Confirm Management";
+                    RecordVariant: Variant;
                     ReExportToFileQst: Label 'This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?';
                 begin
-                    if ConfirmManagement.GetResponse(ReExportToFileQst, false) then
-                        BETFNOUTDESADVMgt.ReExportToFile(Rec);
+                    if not ConfirmManagement.GetResponse(ReExportToFileQst, false) then
+                        exit;
+
+                    BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+                    if BETFNEDISetup."DESADV Message name" = '' then
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("DESADV Message name"));
+
+                    RecordVariant := Rec;
+                    BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."DESADV Message name", RecordVariant);
+                    Rec := RecordVariant;
                 end;
             }
         }
