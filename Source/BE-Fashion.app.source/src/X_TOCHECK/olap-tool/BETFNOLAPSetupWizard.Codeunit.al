@@ -17,14 +17,15 @@ codeunit 5232699 "BET FN OLAP Setup Wizard"
     var
         GuidedExperienceAssistedSetup: Codeunit "Guided Experience";
         Language: Codeunit Language;
+        TranslationHelper: Codeunit "Translation Helper";
         CurrentGlobalLanguage: Integer;
     begin
         CurrentGlobalLanguage := GlobalLanguage();
         GuidedExperienceAssistedSetup.InsertAssistedSetup(SetupTxt, SetupTxt, SetupTxt, 1000, ObjectType::Page, Page::"BET FN OLAP Setup Wizard",
         "Assisted Setup Group"::"BET FN Setup BE OLAP", '', "Video Category"::Uncategorized, '');
-        GlobalLanguage(Language.GetDefaultApplicationLanguageId());
+        TranslationHelper.SetGlobalLanguageById(Language.GetDefaultApplicationLanguageId());
         GuidedExperienceAssistedSetup.AddTranslationForSetupObjectDescription(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, Page::"BET FN OLAP Setup Wizard", Language.GetDefaultApplicationLanguageId(), SetupTxt);
-        GlobalLanguage(CurrentGlobalLanguage);
+        TranslationHelper.SetGlobalLanguageById(CurrentGlobalLanguage);
     end;
 
     /// <summary>
