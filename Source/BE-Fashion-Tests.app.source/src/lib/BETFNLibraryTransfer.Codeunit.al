@@ -35,9 +35,6 @@ codeunit 92010 "BET FN Library - Transfer"
         end;
     end;
 
-    /// <summary>
-    /// Fashion Transfer Header
-    /// </summary>
     procedure CreateTransferOrderWithSerialNos(var TransferHeader: Record "Transfer Header"; FromLocation: Code[10]; ToLocation_P: Code[10]; InTransitLocation_P: Code[10]; PostTransfer_P: Boolean)
     var
         TransferLine: Record "Transfer Line";
@@ -81,11 +78,11 @@ codeunit 92010 "BET FN Library - Transfer"
     /// <param name="Cost_P"></param>
     /// <param name="LocationCode_P"></param>
     /// <param name="VariantCode_P"></param>
-    procedure CreateAndPostItemJrnlWithLocationAndCost_FN(EntryType: Option; ItemNo: Code[20]; Qty_P: Decimal; Cost_P: Decimal; LocationCode_P: Code[10]; VariantCode_P: Code[10])
+    procedure CreateAndPostItemJrnlWithLocationAndCost_FN(ItemLedgerEntryType: Enum "Item Ledger Entry Type"; ItemNo: Code[20]; Qty_P: Decimal; Cost_P: Decimal; LocationCode_P: Code[10]; VariantCode_P: Code[10])
     var
         ItemJournalLine: Record "Item Journal Line";
     begin
-        CreateItemJrnl_FN(ItemJournalLine, EntryType, ItemNo, Qty_P);
+        CreateItemJrnl_FN(ItemJournalLine, ItemLedgerEntryType, ItemNo, Qty_P);
         ItemJournalLine.Validate(ItemJournalLine."Location Code", LocationCode_P);
         ItemJournalLine.Validate(ItemJournalLine."Variant Code", VariantCode_P);
         ItemJournalLine.Validate(ItemJournalLine."Unit Cost", Cost_P);
@@ -98,7 +95,7 @@ codeunit 92010 "BET FN Library - Transfer"
     /// <summary>
     /// Artikelbuchblattzeile erstellen
     /// </summary>
-    procedure CreateItemJrnl_FN(var ItemJournalLine: Record "Item Journal Line"; EntryType: Option; ItemNo: Code[20]; Qty_P: Decimal)
+    procedure CreateItemJrnl_FN(var ItemJournalLine: Record "Item Journal Line"; ItemLedgerEntryType: Enum "Item Ledger Entry Type"; ItemNo: Code[20]; Qty_P: Decimal)
     var
         ItemJournalTemplate: Record "Item Journal Template";
         ItemJournalBatch: Record "Item Journal Batch";
@@ -110,7 +107,7 @@ codeunit 92010 "BET FN Library - Transfer"
             ItemJournalLine,
             ItemJournalBatch."Journal Template Name",
             ItemJournalBatch.Name,
-            EntryType,
+            ItemLedgerEntryType,
             ItemNo,
             Qty_P
         );

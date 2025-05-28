@@ -46,6 +46,39 @@ codeunit 92036 "BET FN Scan Check"
     end;
 
     [Test]
+    [HandlerFunctions('StrMenuTransferOrderPostTypeHandler,ScanCheckBrickPageHandler,MessageHandler')]
+    procedure CreateAndPostTransferOrderWithoutTransit()
+    var
+        TransferHeader: Record "Transfer Header";
+        FromLocation: Record Location;
+        ToLocation: Record Location;
+        InTransitLocation: Record Location;
+        ScanCheckHeader: Record "BET FN Scan Check Header";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+        ScanCheckDocPosted: Boolean;
+    begin
+        // [FEATURE] [Scan Check Mgt.]
+        // [SCENARIO] create scan check document from transfer order without transit
+
+        // [GIVEN] transfer order + scan document + qty. on stock
+
+        Initialize(false, false);
+
+        LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, '', false);
+        LibraryScanCheck.CreateStockQtysForTransferLines(TransferHeader, FromLocation);
+        StrMenuTransferOrderPostTypeHandlerChoice := 1; // shipment
+        LibraryScanCheck.CreateScanDocument(TransferHeader, ScanCheckHeader);
+
+        // [WHEN] Scan Lines
+        LibraryScanCheck.CreateScanLinesForAllQty(ScanCheckHeader);
+
+        // [THEN] ScanCheck Document can be posted
+        ScanCheckDocPosted := ScanCheckMgt.FinishScanPostDocDeleteScan(ScanCheckHeader, false);
+        Assert.Equal(ScanCheckDocPosted, true);
+    end;
+
+    [Test]
     [HandlerFunctions('StrMenuTransferOrderPostTypeHandler,ScanCheckBrickPageHandler')]
     procedure CreateScanCheckForTransferOrderShipmentSingleIdent()
     var
@@ -99,6 +132,7 @@ codeunit 92036 "BET FN Scan Check"
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
         BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
         LibraryScanCheck.CreateStockQtysForTransferLines(TransferHeader, FromLocation);
+        StrMenuTransferOrderPostTypeHandlerChoice := 1; // shipment
         LibraryScanCheck.CreateScanDocument(TransferHeader, ScanCheckHeader);
 
         // [WHEN] Scan Lines
@@ -107,7 +141,6 @@ codeunit 92036 "BET FN Scan Check"
         // [THEN] ScanCheck Document can be posted
         ScanCheckDocPosted := ScanCheckMgt.FinishScanPostDocDeleteScan(ScanCheckHeader, false);
         Assert.Equal(ScanCheckDocPosted, true);
-
     end;
 
     [Test]
@@ -120,22 +153,19 @@ codeunit 92036 "BET FN Scan Check"
         ToLocation: Record Location;
         ScanCheckHeader: Record "BET FN Scan Check Header";
         ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-
-
         ScanCheckDocPosted: Boolean;
     begin
         // [FEATURE] [Scan Check Mgt.]
         // [SCENARIO] create scan check document from transfer order
-
-        // [GIVEN] transfer order + scan document + qty. on stock
-
         Initialize(true, false);
 
+        // [GIVEN] transfer order + scan document + qty. on stock
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
         BETFNLibraryTransfer.CreateTransferOrderWithSerialNos(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
         LibraryScanCheck.CreateStockQtysForTransferLines(TransferHeader, FromLocation);
         StrMenuTransferOrderPostTypeHandlerChoice := 1; // shipment
 
+        // [GIVEN] Scan Document exists
         LibraryScanCheck.CreateScanDocument(TransferHeader, ScanCheckHeader);
 
         // [WHEN] Scan Lines
@@ -144,7 +174,6 @@ codeunit 92036 "BET FN Scan Check"
         // [THEN] ScanCheck Document can be posted
         ScanCheckDocPosted := ScanCheckMgt.FinishScanPostDocDeleteScan(ScanCheckHeader, false);
         Assert.Equal(ScanCheckDocPosted, true);
-
     end;
 
     [Test]
@@ -237,6 +266,7 @@ WithLotNo: Boolean)
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         BETFNLibraryIndent: Codeunit "BET FN Library Indent";
     begin
+
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
@@ -260,7 +290,6 @@ WithLotNo: Boolean)
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
 
-        LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
@@ -285,6 +314,11 @@ WithLotNo: Boolean)
 
     [PageHandler]
     procedure ScanCheckBrickPageHandler(var ScanCheckBrick: Page "BET FN Scan Check Brick")
+    begin
+    end;
+
+    [MessageHandler]
+    procedure MessageHandler(Message: Text[1024])
     begin
     end;
 
