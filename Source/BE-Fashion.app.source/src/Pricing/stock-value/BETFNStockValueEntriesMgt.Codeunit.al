@@ -7,9 +7,9 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     Access = Public;
 
     var
-        GotFashionSetup: Boolean;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         StockValueEntry_GT: Record "BET FN Stock Value Entry";
+        GotFashionSetup: Boolean; 
 
     procedure InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
@@ -30,8 +30,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT.Reset();
         StockValueEntry_GT.ReadIsolation := StockValueEntry_GT.ReadIsolation::UpdLock;
 
-        if StockValueEntry_GT.FindLast() then
             NextEntryNo_L := StockValueEntry_GT."Entry No." + 1;
+        if StockValueEntry_GT.FindLast() then
 
         StockValueEntry_GT.Init();
         StockValueEntry_GT."Entry No." := NextEntryNo_L;
