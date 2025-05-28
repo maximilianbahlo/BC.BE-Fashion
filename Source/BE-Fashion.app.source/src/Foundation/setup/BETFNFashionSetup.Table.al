@@ -648,6 +648,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Check Current Sales Season';
             ToolTip = 'Specifies the Check Current Sales Season.';
         }
+        field(303; "Skip Stock Value Entries"; Boolean)
+        {
+            Caption = 'Skip Stock Value Entries';
+            ToolTip = 'Specifies if the creation of stock value entries should be skipped for the posting of price mgt documents and item ledger entries.';
+        }
         field(308; "Current Season Of Evaluation"; Code[10])
         {
             Caption = 'Current Season Of Evaluation';

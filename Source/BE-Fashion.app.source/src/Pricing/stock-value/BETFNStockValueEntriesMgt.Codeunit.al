@@ -7,14 +7,16 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     Access = Public;
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
+        GotFashionSetup: Boolean;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         StockValueEntry_GT: Record "BET FN Stock Value Entry";
 
     procedure InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
-        FashionSetup_GT.Get();
+        GetFashionSetup();
+        if BETFNFashionSetup."Skip Stock Value Entries" then
+            exit;
 
-        //exit; //Test
         InitGrossSalesValueEntry(ItemLedgerEntry_PT);
         InsertGrossSalesValueEntry(ItemLedgerEntry_PT);
     end;
@@ -104,13 +106,13 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valuation Price" * StockValueEntry_GT."Valued Quantity";
         end else begin
             // Transfer
-            FashionSetup_GT.Get();
+            BETFNFashionSetup.Get();
             StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::"Stock Value";
             StockValueEntry_GT."Valued Quantity" := ItemLedgerEntry_PT.Quantity;
             FindAppliedEntries(ItemLedgerEntry_PT, ValuationPrice_L, ReductionExp_L, ReductionAct_L, TotalApplQty_L);
             StockValueEntry_GT."Valuation Price" := ValuationPrice_L;
             StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valuation Price" * StockValueEntry_GT."Valued Quantity";
-            if FashionSetup_GT."Reduction realized by transfer" then begin
+            if BETFNFashionSetup."Reduction realized by transfer" then begin
                 // abgebender Lagerort realisiert die geplante Abschrift
                 if ItemLedgerEntry_PT.Quantity < 0 then begin
                     // Abgang
@@ -134,7 +136,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         end;
         // Prüfung, dass bei Zugängen jeglicher Art ein Lagerwert VK-Eingetragen ist....
         if StockValueEntry_GT."Valued Quantity" > 0 then
-            if not FashionSetup_GT."Non Gross Sales Price necess." then
+            if not BETFNFashionSetup."Non Gross Sales Price necess." then
                 if StockValueEntry_GT."Sales Stock Value" = 0 then
                     Error(NonGrossSalesValueFoundForPostingErr, StockValueEntry_GT."Item Ledger Entry Type", StockValueEntry_GT."Item No.", StockValueEntry_GT."Variant Code", StockValueEntry_GT."Valued Quantity");
 
@@ -207,7 +209,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
                 ToLocation_LT.Get(ItemLedgerEntry_PT."Location Code");
                 if FromLocation_LT."BET FN Location Price Group" <> ToLocation_LT."BET FN Location Price Group" then begin
 
-                    FashionSetup_GT.TestField("Reduction realized by transfer");
+                    BETFNFashionSetup.TestField("Reduction realized by transfer");
                     // Werte von der Artikelbuchblattzeile neu holen und nicht aus den Ausgleich Lagerwertposten
                     // Hier können zu einem späteren Zeitpunkt die Differenzen zwischengespeichert und weiter unten behandelt werden....
                     //OldTotalQuantity_L := TotalQuantity_L;
@@ -384,6 +386,9 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         NewValuationPrice_L: Decimal;
         OldValuationPrice_L: Decimal;
     begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Skip Stock Value Entries" then
+            exit;
         // Insert stock value entries for posted price mgt detail line.
         StockValueEntry_LT.Reset();
         StockValueEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
@@ -422,7 +427,16 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             exit(StockValueEntry_LT."Entry No." + 1)
         else
             exit(1);
+    end;
 
+    local procedure GetFashionSetup()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        if not GotFashionSetup then begin
+            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+            GotFashionSetup := true;
+        end;
     end;
 }
 

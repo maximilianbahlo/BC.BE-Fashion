@@ -81,6 +81,9 @@ page 5079200 "BET FN Fashion Setup"
                 field(GenBusPostingGroupReval; Rec."Gen. Bus. Posting Group Reval.")
                 {
                 }
+                field("Skip Stock Value Entries"; Rec."Skip Stock Value Entries")
+                {
+                }
             }
             #endregion [inventory-valuation]
             group(Posting)
