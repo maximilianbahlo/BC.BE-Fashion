@@ -269,8 +269,8 @@
         },
         {
             "id": "LC0054",
-            "action": "Info",
-            "justification": "Interface name must start with the capital 'I' without any spaces following it."
+            "action": "None",
+            "justification": "[modified from Info] Interface name must start with the capital 'I' without any spaces following it."
         },
         {
             "id": "LC0055",
