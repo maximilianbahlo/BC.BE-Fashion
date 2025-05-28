@@ -155,14 +155,24 @@ codeunit 5407700 "BET FN EDI Process Mgt"
 
     local procedure ProcessOutSlsrpt()
     var
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
+        MessageName: Text[6];
+        ErrorText: Text;
+        NoMessageNameForEDIDocumentTypeErr: Label 'There is no message name configured for the EDI document type %1.', Comment = '%1 EDI document type';
     begin
-        EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-        EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
-        EDIExportMgt_LC.ExportOutSlsrpt(EDIExportHandler_LT);
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetRange(Status, BETFNEDIExportHandler.Status::Export);
+        BETFNEDIExportHandler.SetRange("EDI Document Type", BETFNEDIExportHandler."EDI Document Type"::"OUT SLSRPT");
+        MessageName := BETFNEDIExportMgt.GetMessageNameFromOUTDocumentType(BETFNEDIExportHandler."EDI Document Type"::"OUT SLSRPT");
+
+        if MessageName = '' then
+            Error(NoMessageNameForEDIDocumentTypeErr, BETFNEDIExportHandler."EDI Document Type"::"OUT SLSRPT");
+
+        BETFNOUTEDIMessageMgt.ProcessEntryForExport(MessageName, BETFNEDIExportHandler, true, ErrorText);
     end;
+
 
     local procedure ProcessOutInvrpt()
     var

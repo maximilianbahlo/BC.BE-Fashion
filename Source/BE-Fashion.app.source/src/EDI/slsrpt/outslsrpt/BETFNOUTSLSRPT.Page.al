@@ -166,12 +166,23 @@ page 5079424 "BET FN OUT SLSRPT"
 
                 trigger OnAction()
                 var
-                    OUTSLSRPTMgt: Codeunit "BET FN OUT SLSRPT Mgt";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                    BETFNOUTEDIMessageMgt: Codeunit "BET FN OUT EDI Message Mgt.";
                     ConfirmManagement: Codeunit "Confirm Management";
+                    RecordVariant: Variant;
                     ReExportToFileQst: Label 'This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?';
                 begin
-                    if ConfirmManagement.GetResponse(ReExportToFileQst, false) then
-                        OUTSLSRPTMgt.ReExportToFile(Rec);
+                    if not ConfirmManagement.GetResponse(ReExportToFileQst, false) then
+                        exit;
+
+                    BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
+                    if BETFNEDISetup."SLSRPT Message name" = '' then
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("SLSRPT Message name"));
+
+                    RecordVariant := Rec;
+                    BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."SLSRPT Message name", RecordVariant);
+                    Rec := RecordVariant;
                 end;
             }
         }

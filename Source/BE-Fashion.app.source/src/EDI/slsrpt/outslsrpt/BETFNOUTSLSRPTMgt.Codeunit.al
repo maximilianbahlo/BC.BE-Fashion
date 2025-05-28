@@ -804,6 +804,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     end;
 
+    [Obsolete('#38245 Pending removal - Replaced; use ResetForNewExport in "BET FN OUT EDI Message" instead (will be removed on version 29.0)', '26.1')]
     procedure ReExportToFile(var BETFNOUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
