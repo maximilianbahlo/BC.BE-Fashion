@@ -173,22 +173,30 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         FNDocAzSharedKeyTok: Label 'FNDoc-AzSharedKey', Locked = true;
         FNDocAzSharedAccessSignatureTok: Label 'FNDoc-AzSharedAccessSignature', Locked = true;
 
+    /// <summary>
+    /// Sets the Azure Shared Key for the specified Storage Account.
+    /// </summary>
+    /// <param name="AzSharedKey"></param>
     [NonDebuggable]
-    internal procedure SetAzSharedKey(AzSharedKey: Text)
+    procedure SetAzSharedKey(AzSharedKey: Text)
     var
         AzSharedKeySecretText: SecretText;
     begin
         AzSharedKeySecretText := Format(AzSharedKey);
-        IsolatedStorage.Set(FNDocAzSharedKeyTok, AzSharedKeySecretText, DataScope::Module);
+        IsolatedStorage.Set(this.GetIsolatedStorageKey(Rec."Az Storage Account"), AzSharedKeySecretText, DataScope::Module);
     end;
 
+    /// <summary>
+    /// Sets the Azure Shared Access Signature for the specified Storage Account and Container.
+    /// </summary>
+    /// <param name="AzSharedAccessSignature"></param>
     [NonDebuggable]
-    internal procedure SetAzSharedAccessSignature(AzSharedAccessSignature: Text)
+    procedure SetAzSharedAccessSignature(AzSharedAccessSignature: Text)
     var
         AzSharedAccessSignatureSecret: SecretText;
     begin
         AzSharedAccessSignatureSecret := Format(AzSharedAccessSignature);
-        IsolatedStorage.Set(FNDocAzSharedAccessSignatureTok, AzSharedAccessSignatureSecret, DataScope::Module);
+        IsolatedStorage.Set(this.GetIsolatedStorageKey(Rec."Az Storage Account", Rec."Az Storage Container"), AzSharedAccessSignatureSecret, DataScope::Module);
     end;
 
     [Obsolete('#35642 Pending removal - use GetAzSharedKeySecretText()', '25.2')]
@@ -197,7 +205,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     var
         AzSharedKey: Text;
     begin
-        if IsolatedStorage.Get(FNDocAzSharedKeyTok, DataScope::Module, AzSharedKey) then
+        if IsolatedStorage.Get(this.FNDocAzSharedKeyTok, DataScope::Module, AzSharedKey) then
             exit(AzSharedKey);
     end;
 
@@ -207,25 +215,43 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     var
         AzSharedAccessSignature: Text;
     begin
-        if IsolatedStorage.Get(FNDocAzSharedAccessSignatureTok, DataScope::Module, AzSharedAccessSignature) then
+        if IsolatedStorage.Get(this.FNDocAzSharedAccessSignatureTok, DataScope::Module, AzSharedAccessSignature) then
             exit(AzSharedAccessSignature);
     end;
 
+    /// <summary>
+    /// Gets the Azure Shared Access Signature Secret Text for the specified Storage Account and Container.
+    /// </summary>
+    /// <returns>Returns the Azure Shared Access Signature as Secret Text.</returns>
     [NonDebuggable]
-    internal procedure GetAzSharedAccessSignatureSecret(): SecretText
+    procedure GetAzSharedAccessSignatureSecret(): SecretText
     var
         AzSharedAccessSignature: SecretText;
     begin
-        if IsolatedStorage.Get(FNDocAzSharedAccessSignatureTok, DataScope::Module, AzSharedAccessSignature) then
+        if IsolatedStorage.Get(this.GetIsolatedStorageKey(Rec."Az Storage Account", Rec."Az Storage Container"), DataScope::Module, AzSharedAccessSignature) then
             exit(AzSharedAccessSignature);
     end;
 
+    /// <summary>
+    /// Gets the Azure Shared Key Secret Text for the specified Storage Account.
+    /// </summary>
+    /// <returns>Returns the Azure Shared Key as Secret Text.</returns>
     [NonDebuggable]
     procedure GetAzSharedKeySecretText(): SecretText
     var
         AzSharedKey: SecretText;
     begin
-        if IsolatedStorage.Get(FNDocAzSharedKeyTok, DataScope::Module, AzSharedKey) then
+        if IsolatedStorage.Get(this.GetIsolatedStorageKey(Rec."Az Storage Account"), DataScope::Module, AzSharedKey) then
             exit(AzSharedKey);
+    end;
+
+    internal procedure GetIsolatedStorageKey(StorageAccount: Text[50]): Text
+    begin
+        exit(this.FNDocAzSharedKeyTok + '_' + StorageAccount);
+    end;
+
+    internal procedure GetIsolatedStorageKey(StorageAccount: Text[50]; StorageContainer: Text[50]): Text
+    begin
+        exit(this.FNDocAzSharedAccessSignatureTok + '_' + StorageAccount + '_' + StorageContainer);
     end;
 }
