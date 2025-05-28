@@ -102,7 +102,7 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
             if SalesHeader."Document Type" = SalesHeader."Document Type"::Order then begin
                 PurchaseHeader.Validate("Expected Receipt Date", SalesHeader."Shipment Date");
                 PurchaseHeader.Validate("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
-                PurchaseHeader.Validate("Ship-to Code", '');
+                PurchaseHeader.Validate("Ship-to Code", SalesHeader."Ship-to Code");
             end;
         end;
 
