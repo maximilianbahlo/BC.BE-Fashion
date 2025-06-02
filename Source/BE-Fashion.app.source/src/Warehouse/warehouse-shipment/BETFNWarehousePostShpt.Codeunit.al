@@ -52,6 +52,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         PreviewMode: Boolean;
         Print: Boolean;
         SuppressCommit: Boolean;
+        HideValidationDialog: Boolean;
         CounterSourceDocOK: Integer;
         CounterSourceDocTotal: Integer;
         FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
@@ -587,6 +588,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     if TransHeader."In-Transit Code" = '' then begin
                         BETFNTransfOrdWithoutTrans.SetWhseShptHeader(WhseShptHeader);
+                        BETFNTransfOrdWithoutTrans.SetHideValidationDialog(HideValidationDialog);
+
                         case WhseSetup."Shipment Posting Policy" of
                             WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
                                 begin
@@ -727,6 +730,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         OnBeforeTryPostSourceTransferDocument(TransferPostShipment, TransHeader);
 
+        TransferPostShipment.SetHideValidationDialog(HideValidationDialog);
         if TransferPostShipment.Run(TransHeader) then begin
             CounterSourceDocOK := CounterSourceDocOK + 1;
             Result := true;
@@ -739,6 +743,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         OnBeforePostSourceTransferDocument(TransferPostShipment, TransHeader);
 
+        TransferPostShipment.SetHideValidationDialog(HideValidationDialog);
         TransferPostShipment.Run(TransHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
 
@@ -1177,6 +1182,16 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     procedure SetSuppressCommit(NewSuppressCommit: Boolean)
     begin
         SuppressCommit := NewSuppressCommit;
+    end;
+
+    /// <summary>
+    /// Set hide Dialog to hide update dialogs during the transfer posting.
+    /// </summary>
+    /// <param name="NewHideValidationDialog">Boolean.</param>
+    procedure SetHideValidationDialog(NewHideValidationDialog: Boolean)
+    var
+    begin
+        HideValidationDialog := NewHideValidationDialog;
     end;
 
     /// <summary>
