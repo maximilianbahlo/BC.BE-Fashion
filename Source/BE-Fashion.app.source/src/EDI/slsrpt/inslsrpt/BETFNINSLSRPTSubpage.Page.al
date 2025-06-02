@@ -58,6 +58,9 @@ page 5079468 "BET FN IN SLSRPT Subpage"
                 field("Real. Gross Sales Price (int.)"; Rec."Real. Gross Sales Price (int.)")
                 {
                 }
+                field("Realized Sls. Price (LCY int.)"; Rec."Realized Sls. Price (LCY int.)")
+                {
+                }
                 field("Real. Gross Sales Price VAT %"; Rec."Real. Gross Sales Price VAT %")
                 {
                     Visible = false;

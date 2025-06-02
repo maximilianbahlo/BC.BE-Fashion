@@ -159,6 +159,9 @@ table 5407709 "BET FN EDI Export Entry"
         field(116; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37433 - is nowhere used and will be removed in future updates';
+            ObsoleteTag = '26.1';
         }
         field(118; Brand; Code[10])
         {

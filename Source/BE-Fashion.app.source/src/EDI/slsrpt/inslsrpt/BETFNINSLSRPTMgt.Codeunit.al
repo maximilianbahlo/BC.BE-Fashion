@@ -1256,6 +1256,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         SalesLine_LT: Record "Sales Line";
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
         IsHandled: Boolean;
     begin
         OnBeforeCreateSalesLine(INSLSRPTLine_PT, SalesHeader_PT, NextLineNo_P, IsHandled);
@@ -1290,7 +1291,17 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesLine_LT.Validate(Quantity, INSLSRPTLine_PT."Sales Quantity (internal)");
 
         SalesLine_LT.Validate("Unit Price", INSLSRPTLine_PT."Unit Price");
-        SalesLine_LT."BET FN Real Gs Sales Pr LCY" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
+
+        if INSLSRPTLine_PT."Realized Sls. Price (LCY int.)" = 0 then begin
+            if SalesHeader_PT."Currency Code" <> '' then
+                INSLSRPTLine_PT."Realized Sls. Price (LCY int.)" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(SalesHeader_PT."Posting Date", SalesHeader_PT."Currency Code", INSLSRPTLine_PT."Real. Gross Sales Price (int.)", SalesHeader_PT."Currency Factor"))
+            else
+                INSLSRPTLine_PT."Realized Sls. Price (LCY int.)" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
+
+            INSLSRPTLine_PT.Modify();
+        end;
+
+        SalesLine_LT."BET FN Real Gs Sales Pr LCY" := INSLSRPTLine_PT."Realized Sls. Price (LCY int.)";
 
         if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
           or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
@@ -1319,8 +1330,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         ItemJournalLine_LT: Record "Item Journal Line";
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
+        CurrencyFactor: Decimal;
+        PostingDate: Date;
         CreateDocumentLbl: Label 'Create Document';
     begin
         INSLSRPTLine_LT.Reset();
@@ -1328,9 +1342,20 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         if INSLSRPTLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CreateDocumentLbl);
+
+            if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+                PostingDate := INSLSRPTHeader_PT."New Posting Date"
+            else
+                PostingDate := INSLSRPTLine_LT."Sales Period End (internal)";
+
+            CurrencyFactor := 1;
+
+            if INSLSRPTHeader_PT."Currency Code (internal)" <> '' then
+                CurrencyFactor := CurrencyExchangeRate.ExchangeRate(PostingDate, INSLSRPTHeader_PT."Currency Code (internal)");
+
             repeat
                 if not INSLSRPTLine_LT."Ignore Line" then begin //HB AxS 24.07.14
-                    CreateItemJournalLine(INSLSRPTHeader_PT, INSLSRPTLine_LT, ItemJournalLine_LT);
+                    CreateItemJournalLineEx(INSLSRPTHeader_PT, INSLSRPTLine_LT, ItemJournalLine_LT, CurrencyFactor);
                     Clear(ItemJnlPostLine_LC);
                     ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
 
@@ -1349,6 +1374,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_PT.Modify();
     end;
 
+    [Obsolete('use CreateItemJournalLineEx instead', '26.1')]
     procedure CreateItemJournalLine(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Customer_LT: Record Customer;
@@ -1418,6 +1444,91 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         #endregion [shadow-stock]
 
         OnAfterCreateItemJournalLine(ItemJournalLine_PT, INSLSRPTLine_PT, INSLSRPTHeader_PT);
+    end;
+
+    procedure CreateItemJournalLineEx(BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var ItemJournalLine: Record "Item Journal Line"; CurrencyFactor: Decimal)
+    var
+        Customer: Record Customer;
+        Location: Record Location;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        LocationCodesNotDefinedErr: Label '%1 and %2 not defined', Comment = 'DEU=%1 und %2 nicht definiert;ENU=%1 and %2 not defined';
+        LocationCode: Code[10];
+        EqualValueErr: Label 'The value of field "%1" of record "%2" must not be the same as the value of field "%3" of record "%4".', Comment = '%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId';
+        NotEqualValueErr: Label 'The value of field "%1" of record "%2" must be the same as the value of field "%3" of record "%4".', Comment = '%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId';
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        Customer.Get(BETFNINSLSRPTLine."Sell-to Customer No.");
+
+        if (Customer."BET FN Transfer Cust Loc Code" = '') and (Customer."BET FN Shadow Location Code" = '') then
+            Error(LocationCodesNotDefinedErr, Customer.FieldCaption("BET FN Transfer Cust Loc Code"), Customer.FieldCaption("BET FN Shadow Location Code"));
+
+        LocationCode := Customer."BET FN Transfer Cust Loc Code";
+        if LocationCode = '' then
+            LocationCode := Customer."BET FN Shadow Location Code";
+
+        Location.Get(LocationCode);
+
+        if Customer."BET FN Transfer Customer" = Location."BET FN Shadow Location" then
+            Error(EqualValueErr, Customer.FieldCaption("BET FN Transfer Customer"), Customer.RecordId(), Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+
+        if Customer."BET FN Shadow Loc Customer" <> Location."BET FN Shadow Location" then
+            Error(NotEqualValueErr, Customer.FieldCaption("BET FN Shadow Loc Customer"), Customer.RecordId(), Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+
+        if Location."BET FN Shadow Location" then begin
+            BETFNFashionSetup.Get();
+
+            if BETFNFashionSetup."Pos.Adj.Shadow Posting Group" = '' then
+                Error(ValueMustNotBeEmptyErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
+
+            if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                Error(ValueMustNotBeEmptyErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+        end;
+
+        ItemJournalLine.Init();
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::Sale);
+        ItemJournalLine."Document No." := BETFNINSLSRPTLine."Document No.";
+        ItemJournalLine."Document Line No." := BETFNINSLSRPTLine."Line No.";
+
+        if BETFNINSLSRPTHeader."New Posting Date" <> 0D then
+            ItemJournalLine.Validate("Posting Date", BETFNINSLSRPTHeader."New Posting Date")
+        else
+            ItemJournalLine.Validate("Posting Date", BETFNINSLSRPTLine."Sales Period End (internal)");
+
+        ItemJournalLine."Source Type" := ItemJournalLine."Source Type"::Customer;
+        ItemJournalLine."Source No." := BETFNINSLSRPTLine."Sell-to Customer No.";
+        Customer.TestField("Gen. Bus. Posting Group");
+        ItemJournalLine.Validate("Gen. Bus. Posting Group", Customer."Gen. Bus. Posting Group");
+
+        ItemJournalLine.Validate("Item No.", BETFNINSLSRPTLine."Item No. (internal)");
+        ItemJournalLine.Validate("Variant Code", BETFNINSLSRPTLine."Variant Code (internal)");
+        ItemJournalLine."BET FN EAN Code" := BETFNINSLSRPTLine.EAN;
+
+        ItemJournalLine.Validate("Location Code", Location.Code);
+
+        ItemJournalLine.Validate(Quantity, BETFNINSLSRPTLine."Sales Quantity (internal)");
+
+        if BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" <> 0 then begin
+            if BETFNINSLSRPTHeader."Currency Code (internal)" <> '' then
+                BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(ItemJournalLine."Posting Date", BETFNINSLSRPTHeader."Currency Code (internal)", BETFNINSLSRPTLine."Real. Gross Sales Price (int.)", CurrencyFactor))
+            else
+                BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" := BETFNINSLSRPTLine."Real. Gross Sales Price (int.)";
+
+            BETFNINSLSRPTLine.Modify();
+        end;
+
+        ItemJournalLine.Validate("BET FN Real Gs Sales Pr LCY", BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)");
+        ItemJournalLine.Validate("Unit Amount", BETFNINSLSRPTLine."Unit Price");
+
+        #region [shadow-stock]
+        // Bei Zugang auf Schattenlager werden die Buchungsgruppen verwendet. das muss dann beim verkauf auch so sein!
+        if Location."BET FN Shadow Location" then begin
+            ItemJournalLine.Validate("Gen. Bus. Posting Group", BETFNFashionSetup."Pos.Adj.Shadow Posting Group");
+            ItemJournalLine.Validate("Inventory Posting Group", BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
+        end;
+        #endregion [shadow-stock]
+
+        OnAfterCreateItemJournalLine(ItemJournalLine, BETFNINSLSRPTLine, BETFNINSLSRPTHeader);
     end;
 
     procedure UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var SalesInvoiceBuffer_PTT: Record "Sales Header" temporary)

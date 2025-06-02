@@ -70,6 +70,12 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             Caption = 'Sell-to Customer No.';
             TableRelation = Customer;
         }
+
+        field(107; "Realized Sls. Price (LCY int.)"; Decimal)
+        {
+            Caption = 'Realized Sales Price (LCY int.)';
+            ToolTip = 'Specifies the Realized Sales Price (LCY internal).';
+        }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
