@@ -1,0 +1,3 @@
+DevTool/.Config/*
+!DevTool/.Config/_Template.ps1
+!DevTool/.Config/CronusMain.ps1
