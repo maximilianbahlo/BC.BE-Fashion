@@ -137,12 +137,12 @@ table 5407832 "BET FN Component Providing Hdr"
     var
         NoSeries: Codeunit "No. Series";
     begin
-        if "No." = '' then begin
+        if Rec."No." = '' then begin
             TestNoSeries();
             if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
-                Rec."No." := xRec."No. Series"
+                Rec."No. Series" := xRec."No. Series"
             else
-                Rec."No." := GetNoSeriesCode();
+                Rec."No. Series" := GetNoSeriesCode();
             Rec."No." := NoSeries.GetNextNo(Rec."No. Series", WorkDate());
         end;
     end;
