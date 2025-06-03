@@ -7911,6 +7911,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Cue - Field Location Filter - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 933878678 - Field 4125261491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Filter WHS</source>
+          <target state="translated">Lagerortfilter Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Cue - Field Location Filter WHS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 933878678 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Primary Key</source>
           <target state="translated">Primärschlüssel</target>
@@ -16511,7 +16517,7 @@
         </trans-unit>
         <trans-unit id="Table 1593907988 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The entry number of the consignment cleanup entry.</source>
-          <target state="translated">Die lfd. Nr, des Konsignationsbereinigungspostens.</target>
+          <target state="translated">Die lfd. Nr. des Konsignationsbereinigungspostens.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Cons. Cleanup Entry - Field Entry No. - Property ToolTip</note>
         </trans-unit>
@@ -30233,7 +30239,7 @@
         </trans-unit>
         <trans-unit id="Table 4236521958 - Field 3751959505 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation No.</source>
-          <target state="translated">Zurodnungsnr.</target>
+          <target state="translated">Zuordnungsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Ptnr ItemHrchyConv - Field Allocation No. - Property Caption</note>
         </trans-unit>
@@ -30347,7 +30353,7 @@
         </trans-unit>
         <trans-unit id="Table 3752591253 - Field 3751959505 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation No.</source>
-          <target state="translated">Zurodnungsnr.</target>
+          <target state="translated">Zuordnungsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Ptnr ProdGrConv - Field Allocation No. - Property Caption</note>
         </trans-unit>
@@ -33626,6 +33632,12 @@
           <target state="translated">Lagerortfilter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Cue - Field Location Filter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2114717184 - Field 4125261491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Filter WHS</source>
+          <target state="translated">Lagerortfilter Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Cue - Field Location Filter WHS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2114717184 - Field 3391271678 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the No. of Errors EMail CrMemo field.</source>
@@ -36974,6 +36986,18 @@
           <target state="translated">Manuellen Whse.-Event-Test überspringen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip manual whse event test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 2090393948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the creation of stock value entries should be skipped for the posting of price mgt documents and item ledger entries.</source>
+          <target state="translated">Spezifiziert, ob die Erstellung von VK-Lagerwertposten übersprungen werden soll. Die Einstellung greift bei der Buchung von Preisverwaltungen und bei der Erzeugung von Artikelposten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip Stock Value Entries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 2090393948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skip Stock Value Entries</source>
+          <target state="translated">VK-Lagerwertposten nicht erzeugen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip Stock Value Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 5050846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if updating the address info on sales invoice from sales shipment header should be skipped. Activate this switch if Sell-to Customer and Bill-to Customer are different.</source>
@@ -75099,6 +75123,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistician Cue - Field Location Filter - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3088741922 - Field 4125261491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Filter WHS</source>
+          <target state="translated">Lagerortfilter Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistician Cue - Field Location Filter WHS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3088741922 - Field 3565646635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Logistic Corrections - Open field.</source>
           <target state="translated">Gibt 'Lagerkorrekturbelege - Offen' an.</target>
@@ -98330,6 +98360,12 @@
           <target state="translated">Lagerortfilter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN PDM Cue - Field Location Filter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 165326547 - Field 4125261491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Filter WHS</source>
+          <target state="translated">Lagerortfilter Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN PDM Cue - Field Location Filter WHS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 165326547 - Field 2257021428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Model Procedure Tasks - Open field.</source>
@@ -153939,29 +153975,12 @@
           <note from="Developer" annotates="general" priority="2">%1 count</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CancelExportEntry - NamedType CancelExportEntriesQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 533847288" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 does not exist.</source>
-          <target state="translated">%1 existiert nicht.</target>
-          <note from="Developer" annotates="general" priority="2">%1 table caption</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExist2Err</note>
-        </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 %2 does not exist.</source>
-          <target state="translated">%1 %2 existiert nicht.</target>
-          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <source>%1 does not exist.</source>
+          <target state="needs-adaptation">%1 %2 existiert nicht.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2">%1 table caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExistErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Table %1, Field '%2' is empty. (%3)</source>
-          <target state="translated">Das Feld '%2' in der Tabelle %1 ist leer. (%3)</target>
-          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 field caption, %3 primary key</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType TableIsEmptyErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 1714098330" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Value for %1 is %2 (%3 %4). The value must be %5.</source>
-          <target state="translated">Der Wert für %1 ist %2 (%3 %4). Der Wert muss %5 sein.</target>
-          <note from="Developer" annotates="general" priority="2">%1 field caption, %2 source type, %3 table caption, %4, %5 enum value</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType ValueMustBeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 1997059819 - NamedType 1007128808" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Export Entry created. \%1</source>
@@ -154239,6 +154258,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessEdiExportHandler - NamedType NoValidStatusErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1392225402 - Method 4177018360 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no message name configured for the EDI document type %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutDesadv - NamedType NoMessageNameForEDIDocumentTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1392225402 - Method 133795867 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no message name configured for the EDI document type %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutInvoic - NamedType NoMessageNameForEDIDocumentTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1392225402 - Method 2403438382 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no message name configured for the EDI document type %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutInvrpt - NamedType NoMessageNameForEDIDocumentTypeErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1392225402 - Method 430265364 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no message name configured for the EDI document type %1.</source>
           <target state="needs-translation"/>
@@ -154256,6 +154293,12 @@
           <target state="translated">Für die EDI OUT-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
           <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutPricat - NamedType NoMessageNameForEDIDocumentTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1392225402 - Method 307352769 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no message name configured for the EDI document type %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutSlsrpt - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 381251782 - NamedType 2510853505" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invalid value assigned for %1. Please assign a new value in %2.</source>
@@ -159165,6 +159208,48 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Order Proposal Mgt - NamedType SalesOrderQuantityLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 4014477999 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 does not exist.</source>
+          <target state="translated">%1 %2 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 4014477999 - NamedType 533847288" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 does not exist.</source>
+          <target state="translated">%1 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExist2Err</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 4014477999 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1, Field '%2' is empty. (%3)</source>
+          <target state="translated">Das Feld '%2' in der Tabelle %1 ist leer. (%3)</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 field caption, %3 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method CheckSendEdiDocument - NamedType TableIsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 4014477999 - NamedType 1714098330" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value for %1 is %2 (%3 %4). The value must be %5.</source>
+          <target state="translated">Der Wert für %1 ist %2 (%3 %4). Der Wert muss %5 sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 field caption, %2 source type, %3 table caption, %4, %5 enum value</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method CheckSendEdiDocument - NamedType ValueMustBeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 2042378789 - NamedType 3092888531" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export OUT DESADV: </source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method ExportOutDesadv - NamedType ExportOutDesadvLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 3252736103 - NamedType 1232241421" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order %1 does not exist.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method ProcessEntryForCreation - NamedType PurchaseOrderDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2231630189 - Method 234029540 - NamedType 3492851284" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid OUT DESADV Header record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method RecordVariant2OUTDESADVHeader - NamedType RecordVariantIsNotOUTDESADVHeaderErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3707466870 - Method 447156110 - NamedType 3268585282" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no package information for posted whse. shipment %1. According to EDI Partner %2, package information is required.</source>
           <target state="translated">Für den geb. Warenausgang %1 existieren keine Paketinformationen. Laut EDI Partner %2 müssen aber Paketinformationen gesendet werden.</target>
@@ -159218,6 +159303,36 @@
           <target state="translated">Die Standardimplementierung des Interfaces OUT EDI-Nachricht stellt keine Funktionalität zur Verfügung und darf nicht verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT EDI Msg. Def. Impl. - NamedType NotImplementedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3990923506 - Method 4014477999 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 does not exist.</source>
+          <target state="translated">%1 %2 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3990923506 - Method 4014477999 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1, Field '%2' is empty. (%3)</source>
+          <target state="translated">Das Feld '%2' in der Tabelle %1 ist leer. (%3)</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 field caption, %3 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method CheckSendEdiDocument - NamedType TableIsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3990923506 - Method 2309523010 - NamedType 2717923208" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export OUT INVOIC: </source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method ExportOutInvoic - NamedType ExportOutInvoicLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3990923506 - Method 3252736103 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 '%2' does not exist.</source>
+          <target state="translated">%1 %2 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method ProcessEntryForCreation - NamedType DoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3990923506 - Method 3574389535 - NamedType 804494071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid OUT INVOIC Header record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method RecordVariant2OUTINVOICHeader - NamedType RecordVariantIsNotOUTINVOICHeaderErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1461882385 - Method 1026613298 - NamedType 4007201414" size-unit="char" translate="yes" xml:space="preserve">
           <source>No %1 in %2 %3.</source>
@@ -159350,6 +159465,36 @@
           <target state="translated">%1 in %2 %3 ist leer oder konnte nicht gefunden werden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC Mgt - Method UpdateChargeSignBuffer - NamedType IsEmptyOrCannotBeFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 561739271 - Method 4014477999 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 does not exist.</source>
+          <target state="translated">%1 %2 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 561739271 - Method 4014477999 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1, Field '%2' is empty. (%3)</source>
+          <target state="translated">Das Feld '%2' in der Tabelle %1 ist leer. (%3)</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 field caption, %3 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method CheckSendEdiDocument - NamedType TableIsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 561739271 - Method 482417215 - NamedType 1172459937" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export OUT INVRPT: </source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method ExportOutInvrpt - NamedType ExportOutInvrptLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 561739271 - Method 3252736103 - NamedType 3244001854" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Export-Doc. %1 does not exist.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method ProcessEntryForCreation - NamedType EdiExportDocDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 561739271 - Method 2523498658 - NamedType 4280978194" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid OUT INVRPT Header record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method RecordVariant2OUTINVRPTHeader - NamedType RecordVariantIsNotOUTINVRPTHeaderErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3364362880 - Method 2034458734 - NamedType 2097917391" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document %1, Line %2, Field %3 is empty.</source>
@@ -159572,6 +159717,36 @@
           <target state="translated">Erstelle OUT RECADV</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT RECADV Mgt - Method CreateRECADVFromWhseReceipt - NamedType CreatingOutRecadvLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652839884 - Method 4014477999 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 does not exist.</source>
+          <target state="translated">%1 %2 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption %2 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method CheckSendEdiDocument - NamedType DoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652839884 - Method 4014477999 - NamedType 3127846600" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1, Field '%2' is empty. (%3)</source>
+          <target state="translated">Das Feld '%2' in der Tabelle %1 ist leer. (%3)</target>
+          <note from="Developer" annotates="general" priority="2">%1 table caption, %2 field caption, %3 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method CheckSendEdiDocument - NamedType TableIsEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652839884 - Method 3623717804 - NamedType 3364211430" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export OUT SLSRPT: </source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method ExportOutSlsrpt - NamedType ExportOutSlsrptLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652839884 - Method 3252736103 - NamedType 3204249214" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Export-Doc. %1 does not exist.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 primary key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method ProcessEntryForCreation - NamedType EDIExportDocDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652839884 - Method 3234187901 - NamedType 1433444165" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid OUT SLSRPT Header record.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method RecordVariant2OUTSLSRPTHeader - NamedType RecordVariantIsNotOUTSLSRPTHeaderErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3277445915 - Method 2034458734 - NamedType 2097917391" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document %1, Line %2, Field %3 is empty.</source>
@@ -278103,6 +278278,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Colour Filter - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 2990496495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Specifies the Consignment Location.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Consignment Location - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 2990496495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Consignment Location</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Consignment Location - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 1711103929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Date Filter</source>
           <target state="translated">Datumsfilter</target>
@@ -282710,6 +282897,12 @@
           <target state="translated">Komponentenbereitstellungen - nicht registriert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cue Ext - Field BET FN Component Providing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2439447294 - Field 3453153534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3630819116">
+          <source>Location Filter WHS</source>
+          <target state="translated">Lagerortfilter Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cue Ext - Field BET FN Location Filter WHS - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2439447294 - Field 2115089959 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3630819116">
           <source>Specifies the value of the Not Finished QC Documents field.</source>
@@ -290216,6 +290409,18 @@
           <target state="translated">Rechnung - Frachtkostenprüfung notwendig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Invoice Nd Frt Cst Chk - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4205580619 - Field 3453153534 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
+          <source>Specifies the value of the Location Filter WHS field.</source>
+          <target state="translated">Spezifiziert den Lagerortfilter Logistik. Der Filter wird benutzt, um einen Stapel im Rollencenter auf Lagerorte abzufiltern für die der aktuelle Benutzer als Lagermitarbeiter eingetragen ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Location Filter WHS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4205580619 - Field 3453153534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
+          <source>Location Filter WHS</source>
+          <target state="translated">Lagerortfilter Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Location Filter WHS - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4205580619 - Field 2115089959 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
           <source>Specifies the value of the Not Finished QC Documents field.</source>
