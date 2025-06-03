@@ -243,6 +243,8 @@ codeunit 5079298 "BET FN Item Request Process"
         TransferLine.Validate("BET FN Source Type", Database::"BET FN Item Request Line");
         TransferLine.Validate("BET FN Source No", BETFNItemRequestLine."Document No.");
         TransferLine.Validate("BET FN Source Line No", BETFNItemRequestLine."Line No.");
+
+        OnBeforeInsertTransferLine(TransferHeader, TransferLine, BETFNItemRequestLine, IsForwarding);
         TransferLine.Insert();
 
         BETFNItemRequestLine."Target Type" := Database::"Transfer Header";
@@ -341,6 +343,11 @@ codeunit 5079298 "BET FN Item Request Process"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateTransferOder(var Location: Record Location; var BETFNItemRequestHeader: Record "BET FN Item Request Header"; var Counter: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferLine(var TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; var BETFNItemRequestLine: Record "BET FN Item Request Line"; IsForwarding: Boolean)
     begin
     end;
 }
