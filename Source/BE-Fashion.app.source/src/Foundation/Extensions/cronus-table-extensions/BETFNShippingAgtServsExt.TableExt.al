@@ -5,7 +5,7 @@
 tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent Services"
 {
     // Fashion SAL
-    // 
+    //   
 
     fields
     {
@@ -16,21 +16,33 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             InitValue = "Lie Goods";
             OptionCaption = 'Hang Goods,Lie Goods';
             OptionMembers = "Hang Goods","Lie Goods";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(5079202; "BET FN Free Of Charge"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Free of Charge';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(5079203; "BET FN Our Account No"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Our Account No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(5079204; "BET FN Bill Of Freight"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Bill of Lading';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(5079206; "BET FN Bill Of Freight Form"; Option)
         {
@@ -38,6 +50,9 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             Caption = 'Bill of Lading Form';
             OptionCaption = ' ,General,Nedlloyd,Fashionet';
             OptionMembers = " ",General,Nedlloyd,Fashionet;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         #region [shipping-agent-label]
         field(5079207; "BET FN DPD Label"; Boolean)
@@ -54,18 +69,27 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             DataClassification = CustomerContent;
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(5079209; "BET FN Entry Point Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Entry Point Code';
             TableRelation = "Entry/Exit Point";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(5079210; "BET FN Exit Point Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Exit Point Code';
             TableRelation = "Entry/Exit Point";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         #region [shipping-agent-label]
         field(5079300; "BET FN DHL Product Code"; Code[10])

@@ -390,9 +390,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                     Clear("Lead Time Calculation");
                 end else begin
                     ShippingAgentServices_LT.Get("BET FN Shipping Agent Code", "BET FN Shipping Agt Serv Code");
-                    "BET FN Shipping Cntry Rgn Code" := ShippingAgentServices_LT."BET FN Country Region Code";
-                    "Entry Point" := ShippingAgentServices_LT."BET FN Entry Point Code";
-                    "BET FN Exit Point" := ShippingAgentServices_LT."BET FN Exit Point Code";
                     "Lead Time Calculation" := ShippingAgentServices_LT."Shipping Time";
                 end;
                 Validate("Lead Time Calculation");

@@ -172,6 +172,9 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
             Caption = 'Shipping Agent Service Description';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
+            ObsoleteTag = '26.1';
         }
         field(20; "Shipping Agent Name"; Text[50])
         {
