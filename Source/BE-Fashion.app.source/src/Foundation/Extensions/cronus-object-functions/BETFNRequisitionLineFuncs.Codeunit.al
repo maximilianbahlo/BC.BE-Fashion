@@ -17,23 +17,23 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         // Übernommen aus TAB246
         if (ReqLine_PT."BET FN Identification Nos Type" <> ReqLine_PT."BET FN Identification Nos Type"::Default) then
             if ReqLine_PT."No." <> '' then
-                if (ReqLine_PT."BET FN Colour" = '') or (ReqLine_PT."BET FN Size Run" = '') or (ReqLine_PT."BET FN Size" = '') then
+                if (ReqLine_PT."BET FN Colour" = '') or (ReqLine_PT."BET FN Size Run" = '') or (ReqLine_PT."BET FN Size" = '') then begin
                     if ReqLine_PT."Variant Code" <> '' then
-                        ReqLine_PT."Variant Code" := ''
-                    else
-                        if ReqLine_PT."Variant Code" <> '' then begin
-                            Variant_LT.Get(ReqLine_PT."No.", ReqLine_PT."Variant Code");
-                            ReqLine_PT.TestField("BET FN Colour", Variant_LT."BET FN Colour");
-                            ReqLine_PT.TestField("BET FN Size Run", Variant_LT."BET FN Size Run");
-                            ReqLine_PT.TestField("BET FN Size", Variant_LT."BET FN Size");
-                        end else begin
-                            Variant_LT.SetRange("Item No.", ReqLine_PT."No.");
-                            Variant_LT.SetRange("BET FN Colour", ReqLine_PT."BET FN Colour");
-                            Variant_LT.SetRange("BET FN Size Run", ReqLine_PT."BET FN Size Run");
-                            Variant_LT.SetRange("BET FN Size", ReqLine_PT."BET FN Size");
-                            Variant_LT.FindFirst();
-                            ReqLine_PT."Variant Code" := Variant_LT.Code;
-                        end;
+                        ReqLine_PT."Variant Code" := '';
+                end else
+                    if ReqLine_PT."Variant Code" <> '' then begin
+                        Variant_LT.Get(ReqLine_PT."No.", ReqLine_PT."Variant Code");
+                        ReqLine_PT.TestField("BET FN Colour", Variant_LT."BET FN Colour");
+                        ReqLine_PT.TestField("BET FN Size Run", Variant_LT."BET FN Size Run");
+                        ReqLine_PT.TestField("BET FN Size", Variant_LT."BET FN Size");
+                    end else begin
+                        Variant_LT.SetRange("Item No.", ReqLine_PT."No.");
+                        Variant_LT.SetRange("BET FN Colour", ReqLine_PT."BET FN Colour");
+                        Variant_LT.SetRange("BET FN Size Run", ReqLine_PT."BET FN Size Run");
+                        Variant_LT.SetRange("BET FN Size", ReqLine_PT."BET FN Size");
+                        Variant_LT.FindFirst();
+                        ReqLine_PT."Variant Code" := Variant_LT.Code;
+                    end;
     end;
 
     /// <summary>
