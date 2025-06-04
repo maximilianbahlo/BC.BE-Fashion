@@ -451,6 +451,11 @@
             "id": "LC0090",
             "action": "Hidden",
             "justification": "[modified from Info] Show Cognitive Complexity diagnostics for methods above threshold."
+        },
+        {
+            "id": "LC0091",
+            "action": "None",
+            "justification": "[modified from Info] Translatable texts should be translated"
         }
     ]
 }
