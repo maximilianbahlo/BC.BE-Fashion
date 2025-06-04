@@ -12,6 +12,9 @@ page 5232582 "BET FN Purchase Order Lines"
     SourceTable = "Purchase Line";
     SourceTableTemporary = true;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38484 Pending removal - Use page 518 Purchase Lines instead (will be removed on version 29)';
+    ObsoleteTag = '26.1';
 
     layout
     {
@@ -174,6 +177,7 @@ page 5232582 "BET FN Purchase Order Lines"
         PrevColour_G: Code[35];
         DocType_G: Integer;
 
+    [Obsolete('#38484 Pending removal - Use page 518 Purchase Lines instead (will be removed on version 29)', '26.1')]
     procedure SetDocNo(DocType_P: Integer; DocNo_P: Code[20])
     begin
         DocType_G := DocType_P;
