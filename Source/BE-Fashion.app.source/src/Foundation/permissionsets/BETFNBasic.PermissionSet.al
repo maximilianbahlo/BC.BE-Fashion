@@ -463,7 +463,9 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Retail Action Assigned" = RIMD,
                 tabledata "BET FN Rounded Prices Header" = RIMD,
                 tabledata "BET FN Rounded Prices Line" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN BE Warehouse Cue" = RIMD,
+#pragma warning restore AL0432
                 tabledata "BET FN EDI Cue" = RIMD,
                 tabledata "BET FN Fashion Cue" = RIMD,
                 tabledata "BET FN Intercompany Cue" = RIMD,

@@ -10,6 +10,9 @@ page 5232653 "BET FN BE Warehouse Activities"
     PageType = CardPart;
     SourceTable = "BET FN BE Warehouse Cue";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38399 Pending removal - Page is not used in any Role Center (will be removed on version 29)';
+    ObsoleteTag = '26.1';
 
     layout
     {
