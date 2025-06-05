@@ -799,13 +799,25 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
         IsHandled: Boolean;
         LocationIsDirectShipment_L: Boolean;
+        StrMenuResult: Integer;
+        CreateDocumentOptionLbl: Label '&Transfer Header,&Sales Order';
+        CreateDocumentsChoiceQst: Label 'Please choose the type of documents you would like to create.';
         CreateDocumentsLbl: Label 'Create Documents';
         CreateDocumentsQst: Label 'Would you like to create the documents?';
     begin
         if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"From Location" then
+            if AskConfirm_P then begin
+                StrMenuResult := StrMenu(CreateDocumentOptionLbl, 1, CreateDocumentsChoiceQst);
+                if StrMenuResult = 0 then
+                    exit;
+            end else
+                StrMenuResult := 1
+        else
             if AskConfirm_P then
                 if not ConfirmManagement.GetResponse(CreateDocumentsQst, false) then
                     exit;
+
+        ReplenishmentHeader_PT.TestField("Documents Created", false);
 
         case ReplenishmentHeader_PT."Type of Replenishment" of
             ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
@@ -848,29 +860,30 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 CreatePurchLine(PurchHeader_LT, ReplenishmentLine_LT);
                             end;
                         ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
-                            begin
-                                Location_LT.Get(ReplenishmentLine_LT."Location Code");
-                                if Location_LT."BET FN Shadow Location" or Location_LT."BET FN Consignment Location" then begin
-                                    //Aufträge
-                                    this.CreateSalesHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
-                                    if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
-                                        TempSalesHeaderToRelease.Init();
-                                        TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
-                                        TempSalesHeaderToRelease."No." := SalesHeader."No.";
-                                        TempSalesHeaderToRelease.Insert();
+                            case StrMenuResult of
+                                1:
+                                    begin
+                                        //Umlagerungsaufträge
+                                        CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
+                                        if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
+                                            TempTransferHeaderToRelease_LTT.Init();
+                                            TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
+                                            TempTransferHeaderToRelease_LTT.Insert();
+                                        end;
+                                        CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
                                     end;
-                                    CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
-                                end
-                                else begin
-                                    //Umlagerungsaufträge
-                                    this.CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
-                                    if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
-                                        TempTransferHeaderToRelease_LTT.Init();
-                                        TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
-                                        TempTransferHeaderToRelease_LTT.Insert();
+                                2:
+                                    begin
+                                        //Aufträge
+                                        this.CreateSalesHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
+                                        if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
+                                            TempSalesHeaderToRelease.Init();
+                                            TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
+                                            TempSalesHeaderToRelease."No." := SalesHeader."No.";
+                                            TempSalesHeaderToRelease.Insert();
+                                        end;
+                                        CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
                                     end;
-                                    this.CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
-                                end;
                             end;
                     end;
 
