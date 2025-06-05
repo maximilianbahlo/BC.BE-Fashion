@@ -193,7 +193,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                     OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                     Clear(ExportFileList);
-                end;
+                end else
+                    OnSummarizedExportGlobalTempRecToFile_OnAfterExportRec_FN(TempOUTINVOICHeader_GTT);
             until TempOUTINVOICHeader_GTT.Next() = 0;
 
         if SummarizedExport_P then begin
@@ -2404,6 +2405,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckEDIInfoOnSlsInvHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var EdiMgt_PC: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSummarizedExportGlobalTempRecToFile_OnAfterExportRec_FN(var TempOUTINVOICHeader: Record "BET FN OUT INVOIC Header" temporary)
     begin
     end;
 
