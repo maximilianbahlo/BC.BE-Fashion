@@ -548,65 +548,67 @@ codeunit 5232597 "BET FN Cons. Cleanup Mgt."
             InboundItemLedgerEntry.Get(ItemApplicationEntry."Inbound Item Entry No.");
             InboundItemLedgerEntry.TestField(Positive, true);
 
-            // if there are other applications than Purchase or transfer, we cannot do anything
-            case InboundItemLedgerEntry."Entry Type" of
-                InboundItemLedgerEntry."Entry Type"::Purchase:
-                    begin
-                        InboundItemLedgerEntry.TestField("Document Type", InboundItemLedgerEntry."Document Type"::"Purchase Receipt");
+            // see codeunit 5801 "Show Applied Entries"
+            if -ItemApplicationEntry.Quantity * InboundItemLedgerEntry.Quantity >= 0 then
+                // if there are other applications than Purchase or transfer, we cannot do anything
+                case InboundItemLedgerEntry."Entry Type" of
+                    InboundItemLedgerEntry."Entry Type"::Purchase:
+                        begin
+                            InboundItemLedgerEntry.TestField("Document Type", InboundItemLedgerEntry."Document Type"::"Purchase Receipt");
 
-                        if CanItemLedgerEntryBeCleanedUp(InboundItemLedgerEntry) then begin
-                            BETFNItemLedgerEntryTemp.Init();
-                            BETFNItemLedgerEntryTemp."Item Ledger Entry No." := InboundItemLedgerEntry."Entry No.";
-                            BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
-                            BETFNItemLedgerEntryTemp.Insert();
+                            if CanItemLedgerEntryBeCleanedUp(InboundItemLedgerEntry) then begin
+                                BETFNItemLedgerEntryTemp.Init();
+                                BETFNItemLedgerEntryTemp."Item Ledger Entry No." := InboundItemLedgerEntry."Entry No.";
+                                BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
+                                BETFNItemLedgerEntryTemp.Insert();
+                            end;
                         end;
-                    end;
 
-                InboundItemLedgerEntry."Entry Type"::Transfer:
-                    begin
-                        AppliedQuantity := -ItemApplicationEntry.Quantity;
+                    InboundItemLedgerEntry."Entry Type"::Transfer:
+                        begin
+                            AppliedQuantity := -ItemApplicationEntry.Quantity;
 
-                        ItemApplicationEntry2.Reset();
-                        ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.");
-                        ItemApplicationEntry2.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
-                        ItemApplicationEntry2.SetRange("Inbound Item Entry No.", InboundItemLedgerEntry."Entry No.");
-                        ItemApplicationEntry2.SetFilter("Outbound Item Entry No.", '<>0');
-                        ItemApplicationEntry2.FindFirst();
-                        ItemApplicationEntry2.TestField("BET FN Fashion Old Entry No");
-
-                        if ItemApplicationEntry2.Quantity < AppliedQuantity then
-                            AppliedQuantity := ItemApplicationEntry2.Quantity;
-
-                        repeat
                             ItemApplicationEntry2.Reset();
-                            ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.");
-                            ItemApplicationEntry2.SetRange("Item Ledger Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
-                            ItemApplicationEntry2.SetRange("Inbound Item Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                            ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.");
+                            ItemApplicationEntry2.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
+                            ItemApplicationEntry2.SetRange("Inbound Item Entry No.", InboundItemLedgerEntry."Entry No.");
+                            ItemApplicationEntry2.SetFilter("Outbound Item Entry No.", '<>0');
                             ItemApplicationEntry2.FindFirst();
+                            ItemApplicationEntry2.TestField("BET FN Fashion Old Entry No");
 
                             if ItemApplicationEntry2.Quantity < AppliedQuantity then
                                 AppliedQuantity := ItemApplicationEntry2.Quantity;
-                        until ItemApplicationEntry2."BET FN Fashion Old Entry No" = 0;
 
-                        ItemLedgerEntry.Get(ItemApplicationEntry2."Item Ledger Entry No."); // must exist
+                            repeat
+                                ItemApplicationEntry2.Reset();
+                                ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.");
+                                ItemApplicationEntry2.SetRange("Item Ledger Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                                ItemApplicationEntry2.SetRange("Inbound Item Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                                ItemApplicationEntry2.FindFirst();
 
-                        // if there are other applications than Purchase, we cannot do anything
-                        if ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Purchase then
-                            if CanItemLedgerEntryBeCleanedUp(ItemLedgerEntry) then begin
-                                ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+                                if ItemApplicationEntry2.Quantity < AppliedQuantity then
+                                    AppliedQuantity := ItemApplicationEntry2.Quantity;
+                            until ItemApplicationEntry2."BET FN Fashion Old Entry No" = 0;
 
-                                if not BETFNItemLedgerEntryTemp.Get(ItemLedgerEntry."Entry No.") then begin
-                                    BETFNItemLedgerEntryTemp.Init();
-                                    BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemLedgerEntry."Entry No.";
-                                    BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
-                                    BETFNItemLedgerEntryTemp.Insert();
-                                end else begin
-                                    BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
-                                    BETFNItemLedgerEntryTemp.Modify();
+                            ItemLedgerEntry.Get(ItemApplicationEntry2."Item Ledger Entry No."); // must exist
+
+                            // if there are other applications than Purchase, we cannot do anything
+                            if ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Purchase then
+                                if CanItemLedgerEntryBeCleanedUp(ItemLedgerEntry) then begin
+                                    ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+
+                                    if not BETFNItemLedgerEntryTemp.Get(ItemLedgerEntry."Entry No.") then begin
+                                        BETFNItemLedgerEntryTemp.Init();
+                                        BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemLedgerEntry."Entry No.";
+                                        BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
+                                        BETFNItemLedgerEntryTemp.Insert();
+                                    end else begin
+                                        BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
+                                        BETFNItemLedgerEntryTemp.Modify();
+                                    end;
                                 end;
-                            end;
-                    end;
-            end;
+                        end;
+                end;
         until ItemApplicationEntry.Next() = 0;
     end;
 

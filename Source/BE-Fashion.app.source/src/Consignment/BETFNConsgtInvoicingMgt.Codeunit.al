@@ -134,29 +134,31 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                 repeat
                     OutboundItemLedgerEntry.Get(ItemApplicationEntry."Outbound Item Entry No.");
 
-                    // a check on the entry type is not enough here. There can be an application with the wrong document type, too.
-                    if (OutboundItemLedgerEntry."Entry Type" = OutboundItemLedgerEntry."Entry Type"::Purchase) and (OutboundItemLedgerEntry."Document Type" = ItemLedgerDocumentTypeReturn) then begin
-                        if not BETFNItemLedgerEntryTemp.Get(ItemApplicationEntry."Outbound Item Entry No.") then begin
+                    // see codeunit 5801 "Show Applied Entries"
+                    if ItemApplicationEntry.Quantity * OutboundItemLedgerEntry.Quantity >= 0 then
+                        // a check on the entry type is not enough here. There can be an application with the wrong document type, too.
+                        if (OutboundItemLedgerEntry."Entry Type" = OutboundItemLedgerEntry."Entry Type"::Purchase) and (OutboundItemLedgerEntry."Document Type" = ItemLedgerDocumentTypeReturn) then begin
+                            if not BETFNItemLedgerEntryTemp.Get(ItemApplicationEntry."Outbound Item Entry No.") then begin
+                                BETFNItemLedgerEntryTemp.Init();
+                                BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
+                                BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
+                                BETFNItemLedgerEntryTemp.Insert()
+                            end;
+                        end else begin
+                            BETFNEDIExportEntry.Reset();
+                            BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
+                            BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                            BETFNEDIExportEntry.FindFirst();
+                            BETFNEDIExportEntry.TestField("Purch. Diff. Ord neg. Entry No");
                             BETFNItemLedgerEntryTemp.Init();
-                            BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
-                            BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
-                            BETFNItemLedgerEntryTemp.Insert()
-                        end;
-                    end else begin
-                        BETFNEDIExportEntry.Reset();
-                        BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
-                        BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
-                        BETFNEDIExportEntry.FindFirst();
-                        BETFNEDIExportEntry.TestField("Purch. Diff. Ord neg. Entry No");
-                        BETFNItemLedgerEntryTemp.Init();
 
-                        if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No") then begin
-                            BETFNItemLedgerEntryTemp.Init();
-                            BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No";
-                            BETFNItemLedgerEntryTemp."Applied Quantity" := BETFNEDIExportEntry.Quantity;
-                            BETFNItemLedgerEntryTemp.Insert();
+                            if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No") then begin
+                                BETFNItemLedgerEntryTemp.Init();
+                                BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No";
+                                BETFNItemLedgerEntryTemp."Applied Quantity" := BETFNEDIExportEntry.Quantity;
+                                BETFNItemLedgerEntryTemp.Insert();
+                            end;
                         end;
-                    end;
                 until ItemApplicationEntry.Next() = 0;
             end else begin
                 OutboundItemLedgerEntry.Get(BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No");  // must exist
@@ -179,79 +181,85 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                 InboundItemLedgerEntry.Get(ItemApplicationEntry."Inbound Item Entry No.");
                 InboundItemLedgerEntry.TestField(Positive, true);
 
-                if InboundItemLedgerEntry."Entry Type" <> InboundItemLedgerEntry."Entry Type"::Transfer then begin
-                    if InboundItemLedgerEntry."Entry Type" = InboundItemLedgerEntry."Entry Type"::Purchase then begin
-                        InboundItemLedgerEntry.TestField("Document Type", InboundItemLedgerEntry."Document Type"::"Purchase Receipt");
-                        BETFNItemLedgerEntryTemp.Init();
-                        BETFNItemLedgerEntryTemp."Item Ledger Entry No." := InboundItemLedgerEntry."Entry No.";
-                        BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
-                        BETFNItemLedgerEntryTemp.Insert();
-                    end else begin
-                        InboundItemLedgerEntry.TestField("Entry Type", InboundItemLedgerEntry."Entry Type"::Sale);
-                        BETFNEDIExportEntry.Reset();
-                        BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
-                        BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
-                        BETFNEDIExportEntry.FindFirst();
-                        BETFNEDIExportEntry.TestField("Purch. Diff. Ord pos. Entry No");
-                        BETFNItemLedgerEntryTemp.Init();
-                        BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No";
-                        BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
-                        BETFNItemLedgerEntryTemp.Insert();
-                    end;
-                end else begin
-                    AppliedQuantity := -ItemApplicationEntry.Quantity;
-
-                    ItemApplicationEntry2.Reset();
-                    ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.");
-                    ItemApplicationEntry2.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
-                    ItemApplicationEntry2.SetRange("Inbound Item Entry No.", InboundItemLedgerEntry."Entry No.");
-                    ItemApplicationEntry2.SetFilter("Outbound Item Entry No.", '<>0');
-                    ItemApplicationEntry2.FindFirst();
-                    ItemApplicationEntry2.TestField("BET FN Fashion Old Entry No");
-
-                    if ItemApplicationEntry2.Quantity < AppliedQuantity then
-                        AppliedQuantity := ItemApplicationEntry2.Quantity;
-
-                    repeat
-                        ItemApplicationEntry2.Reset();
-                        ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.");
-                        ItemApplicationEntry2.SetRange("Item Ledger Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
-                        ItemApplicationEntry2.SetRange("Inbound Item Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
-                        ItemApplicationEntry2.FindFirst();
-                        if ItemApplicationEntry2.Quantity < AppliedQuantity then
-                            AppliedQuantity := ItemApplicationEntry2.Quantity;
-                    until ItemApplicationEntry2."BET FN Fashion Old Entry No" = 0;
-
-                    ItemLedgerEntry.Get(ItemApplicationEntry2."Item Ledger Entry No.");
-                    if ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Purchase then begin
-                        ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
-                        if not BETFNItemLedgerEntryTemp.Get(ItemLedgerEntry."Entry No.") then begin
+                // see codeunit 5801 "Show Applied Entries"
+                if -ItemApplicationEntry.Quantity * InboundItemLedgerEntry.Quantity >= 0 then
+                    if InboundItemLedgerEntry."Entry Type" <> InboundItemLedgerEntry."Entry Type"::Transfer then begin
+                        if InboundItemLedgerEntry."Entry Type" = InboundItemLedgerEntry."Entry Type"::Purchase then begin
+                            InboundItemLedgerEntry.TestField("Document Type", InboundItemLedgerEntry."Document Type"::"Purchase Receipt");
                             BETFNItemLedgerEntryTemp.Init();
-                            BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemLedgerEntry."Entry No.";
-                            BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
+                            BETFNItemLedgerEntryTemp."Item Ledger Entry No." := InboundItemLedgerEntry."Entry No.";
+                            BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
                             BETFNItemLedgerEntryTemp.Insert();
                         end else begin
-                            BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
-                            BETFNItemLedgerEntryTemp.Modify();
-                        end;
-                    end else begin
-                        ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
-                        BETFNEDIExportEntry.Reset();
-                        BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
-                        BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
-                        BETFNEDIExportEntry.FindFirst();
-                        BETFNEDIExportEntry.TestField("Purch. Diff. Ord pos. Entry No");
-                        if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No") then begin
+                            InboundItemLedgerEntry.TestField("Entry Type", InboundItemLedgerEntry."Entry Type"::Sale);
+                            BETFNEDIExportEntry.Reset();
+                            BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
+                            BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
+                            BETFNEDIExportEntry.FindFirst();
+                            BETFNEDIExportEntry.TestField("Purch. Diff. Ord pos. Entry No");
                             BETFNItemLedgerEntryTemp.Init();
                             BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No";
-                            BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
+                            BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
                             BETFNItemLedgerEntryTemp.Insert();
+                        end;
+                    end else begin
+                        AppliedQuantity := -ItemApplicationEntry.Quantity;
+
+                        ItemApplicationEntry2.Reset();
+                        ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.");
+                        ItemApplicationEntry2.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
+                        ItemApplicationEntry2.SetRange("Inbound Item Entry No.", InboundItemLedgerEntry."Entry No.");
+                        ItemApplicationEntry2.SetFilter("Outbound Item Entry No.", '<>0');
+                        ItemApplicationEntry2.FindFirst();
+                        ItemApplicationEntry2.TestField("BET FN Fashion Old Entry No");
+
+                        if ItemApplicationEntry2.Quantity < AppliedQuantity then
+                            AppliedQuantity := ItemApplicationEntry2.Quantity;
+
+                        repeat
+                            ItemApplicationEntry2.Reset();
+                            ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.");
+                            ItemApplicationEntry2.SetRange("Item Ledger Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                            ItemApplicationEntry2.SetRange("Inbound Item Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                            ItemApplicationEntry2.FindFirst();
+                            if ItemApplicationEntry2.Quantity < AppliedQuantity then
+                                AppliedQuantity := ItemApplicationEntry2.Quantity;
+                        until ItemApplicationEntry2."BET FN Fashion Old Entry No" = 0;
+
+                        ItemLedgerEntry.Get(ItemApplicationEntry2."Item Ledger Entry No.");
+
+                        if ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Purchase then begin
+                            ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+
+                            if not BETFNItemLedgerEntryTemp.Get(ItemLedgerEntry."Entry No.") then begin
+                                BETFNItemLedgerEntryTemp.Init();
+                                BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemLedgerEntry."Entry No.";
+                                BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
+                                BETFNItemLedgerEntryTemp.Insert();
+                            end else begin
+                                BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
+                                BETFNItemLedgerEntryTemp.Modify();
+                            end;
                         end else begin
-                            BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
-                            BETFNItemLedgerEntryTemp.Modify();
+                            ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+
+                            BETFNEDIExportEntry.Reset();
+                            BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
+                            BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                            BETFNEDIExportEntry.FindFirst();
+                            BETFNEDIExportEntry.TestField("Purch. Diff. Ord pos. Entry No");
+
+                            if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No") then begin
+                                BETFNItemLedgerEntryTemp.Init();
+                                BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No";
+                                BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
+                                BETFNItemLedgerEntryTemp.Insert();
+                            end else begin
+                                BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
+                                BETFNItemLedgerEntryTemp.Modify();
+                            end;
                         end;
                     end;
-                end;
             until ItemApplicationEntry.Next() = 0;
         end;
     end;
