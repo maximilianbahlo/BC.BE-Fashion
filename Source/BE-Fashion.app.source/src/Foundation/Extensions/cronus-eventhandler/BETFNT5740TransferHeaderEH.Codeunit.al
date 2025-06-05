@@ -17,6 +17,9 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
 
         // [intercompany] Set direct Transfer if order is IC
         BETFNICTransferOrder.SetDirectTransfer(Rec, false);
+
+
+        TransferHeaderFunctions_LC.CheckIfShadowTransfer(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, "Transfer-to Code", false, false)]
@@ -30,6 +33,8 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
 
         // [intercompany] Set direct Transfer if order is IC
         BETFNICTransferOrder.SetDirectTransfer(Rec, false);
+
+        TransferHeaderFunctions_LC.CheckIfShadowTransfer(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, "In-Transit Code", false, false)]

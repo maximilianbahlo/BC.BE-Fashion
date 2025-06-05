@@ -473,6 +473,28 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
     end;
 
+    /// <summary>
+    /// Validates whether a transfer is between shadow locations and sets the appropriate posting group.
+    /// </summary>
+    /// <param name="TransferHeader">VAR Record "Transfer Header".</param>
+    procedure CheckIfShadowTransfer(var TransferHeader: Record "Transfer Header")
+    var
+        FromLocation: Record Location;
+        ToLocation: Record Location;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        ShadowLocationErr: Label 'You can not transfer from a shadow location to a non shadow location.';
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if FromLocation.Get(TransferHeader."Transfer-from Code") and ToLocation.Get(TransferHeader."Transfer-to Code") then begin
+            if FromLocation."BET FN Shadow Location" and ToLocation."BET FN Shadow Location" then
+                TransferHeader."BET FN General Bus Post Gr" := BETFNFashionSetup."Transfer Shadow Posting Group";
+            if (FromLocation."BET FN Shadow Location" <> ToLocation."BET FN Shadow Location") then
+                Error(ShadowLocationErr);
+        end;
+    end;
+
+
     #region error handling
     /// <summary>
     /// OpenTransferRoutes.

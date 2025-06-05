@@ -40,6 +40,9 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
 
         // [intercompany] Consignment items are not allowed.
         BETFNICTransferOrder.CheckForConsignmentItemOnTransferLine(Rec, xRec, CurrFieldNo);
+
+
+        TransferLineFunctions_LC.SetLineInvPostGroupShadow(Rec);
     end;
 
 

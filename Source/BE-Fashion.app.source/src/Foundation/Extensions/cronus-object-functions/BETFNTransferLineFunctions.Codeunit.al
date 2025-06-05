@@ -562,6 +562,28 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         exit(true);
     end;
 
+
+    /// <summary>
+    /// Sets the Inventory Posting Group on the transfer line to the shadow posting group if both the source and destination locations are shadow locations.
+    /// </summary>
+    /// <param name="TransferLine">VAR Record "Transfer Line".</param>
+    procedure SetLineInvPostGroupShadow(var TransferLine: Record "Transfer Line")
+    var
+        TransferHeader: Record "Transfer Header";
+        FromLocation: Record Location;
+        ToLocation: Record Location;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if TransferHeader.Get(TransferLine."Document No.") then
+            if FromLocation.Get(TransferHeader."Transfer-from Code") and ToLocation.Get(TransferHeader."Transfer-to Code") then
+                if FromLocation."BET FN Shadow Location" and ToLocation."BET FN Shadow Location" then
+                    TransferLine."Inventory Posting Group" := BETFNFashionSetup."Transfer Shadow Inv.PostingGrp";
+    end;
+
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetFashionAtrributes(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     begin
