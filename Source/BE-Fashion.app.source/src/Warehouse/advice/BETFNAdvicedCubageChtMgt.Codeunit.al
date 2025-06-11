@@ -14,6 +14,7 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     /// <summary>
     /// OnInitPage.
     /// </summary>
+    [Obsolete('#38521 Pending removal - procedure not used (will be removed on version 29)', '26.1')]
     procedure OnInitPage()
     begin
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
@@ -25,9 +26,11 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
+        BETFNUserChartPeriodSetup: Record "BET FN User Chart Period Setup";
         NoOfPeriods_L: Integer;
     begin
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
+        BETFNUserChartPeriodSetup.Get(UserId());
 
         BusChartBuf_PT.Initialize();
         BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
@@ -46,11 +49,13 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
+        BETFNUserChartPeriodSetup: Record "BET FN User Chart Period Setup";
         FromDate_L: Date;
         ToDate_L: Date;
         MeasureValueString_L: Text;
     begin
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
+        BETFNUserChartPeriodSetup.Get(UserId());
 
         BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
         ToDate_L := BusChartBuf_PT.GetXValueAsDate(BusChartBuf_PT."Drill-Down X Index");

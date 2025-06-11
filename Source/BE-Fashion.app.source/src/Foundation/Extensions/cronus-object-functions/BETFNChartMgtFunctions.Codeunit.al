@@ -297,15 +297,15 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     /// </summary>
     procedure GetChartSetupForCurrentUser()
     var
-        UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
+        BETFNUserChartPeriodSetup: Record "BET FN User Chart Period Setup";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
     begin
-        if not UserChartPeriodSetup_GT.Get(UserId()) then begin
-            UserChartPeriodSetup_GT.Init();
-            UserChartPeriodSetup_GT."User ID" := BETFNHelpersGeneral.ReturnUserId();
-            UserChartPeriodSetup_GT."Start Date" := WorkDate();
-            UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
-            UserChartPeriodSetup_GT.Insert();
+        if not BETFNUserChartPeriodSetup.Get(UserId()) then begin
+            BETFNUserChartPeriodSetup.Init();
+            BETFNUserChartPeriodSetup."User ID" := BETFNHelpersGeneral.ReturnUserId();
+            BETFNUserChartPeriodSetup."Start Date" := WorkDate();
+            BETFNUserChartPeriodSetup."Period Length" := BETFNUserChartPeriodSetup."Period Length"::Week;
+            BETFNUserChartPeriodSetup.Insert();
         end;
     end;
 

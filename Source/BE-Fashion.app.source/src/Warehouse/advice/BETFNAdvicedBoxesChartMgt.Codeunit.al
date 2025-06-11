@@ -8,13 +8,13 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
 
     var
-        UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
         BETFNChartMgtFunctions: Codeunit "BET FN Chart Mgt Functions";
         TotalBoxesTxt: Label 'Total No. of Boxes';
 
     /// <summary>
     /// OnInitPage.
     /// </summary>
+    [Obsolete('#38521 Pending removal - procedure not used (will be removed on version 29)', '26.1')]
     procedure OnInitPage()
     begin
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
@@ -26,13 +26,15 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
     /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
+        BETFNUserChartPeriodSetup: Record "BET FN User Chart Period Setup";
         NoOfPeriods_L: Integer;
     begin
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
+        BETFNUserChartPeriodSetup.Get(UserId());
 
         BusChartBuf_PT.Initialize();
-        BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
-        BusChartBuf_PT."Period Filter Start Date" := UserChartPeriodSetup_GT."Start Date";
+        BusChartBuf_PT."Period Length" := BETFNUserChartPeriodSetup."Period Length";
+        BusChartBuf_PT."Period Filter Start Date" := BETFNUserChartPeriodSetup."Start Date";
         BusChartBuf_PT."Period Filter End Date" := 0D;
 
         NoOfPeriods_L := 5;
@@ -46,14 +48,16 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
     /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
-        AdviceHeader_LT: Record "BET FN Advice Header";
+        BETFNAdviceHeader: Record "BET FN Advice Header";
+        BETFNUserChartPeriodSetup: Record "BET FN User Chart Period Setup";
         FromDate_L: Date;
         ToDate_L: Date;
         MeasureValueString_L: Text;
     begin
         BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
+        BETFNUserChartPeriodSetup.Get(UserId());
 
-        BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
+        BusChartBuf_PT."Period Length" := BETFNUserChartPeriodSetup."Period Length";
         ToDate_L := BusChartBuf_PT.GetXValueAsDate(BusChartBuf_PT."Drill-Down X Index");
         FromDate_L := BusChartBuf_PT.CalcFromDate(ToDate_L);
         MeasureValueString_L := BusChartBuf_PT.GetMeasureValueString(BusChartBuf_PT."Drill-Down Measure Index");
@@ -61,10 +65,10 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
         if MeasureValueString_L <> '' then begin
             MeasureValueString_L := CopyStr(MeasureValueString_L, 1, StrPos(MeasureValueString_L, '-') - 1);
-            AdviceHeader_LT.SetRange("Transport Method", MeasureValueString_L);
+            BETFNAdviceHeader.SetRange("Transport Method", MeasureValueString_L);
         end;
-        AdviceHeader_LT.SetRange("Expected Receipt Date", FromDate_L, ToDate_L);
-        Page.RunModal(Page::"BET FN Advice List", AdviceHeader_LT);
+        BETFNAdviceHeader.SetRange("Expected Receipt Date", FromDate_L, ToDate_L);
+        Page.RunModal(Page::"BET FN Advice List", BETFNAdviceHeader);
     end;
 
     local procedure CalcExpectedReceipts(var BusChartBuf_PT: Record "Business Chart Buffer"; NoOfPeriods_P: Decimal)
