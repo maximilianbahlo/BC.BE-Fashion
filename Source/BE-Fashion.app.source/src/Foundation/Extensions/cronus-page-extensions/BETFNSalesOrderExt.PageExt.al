@@ -204,6 +204,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             group("BET FN Receiver Address")
             {
                 Caption = 'Receiving';
+                Editable = ReceivingAddressFieldsEditable;
 
                 field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
                 {
@@ -526,6 +527,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             field("BET FN Sales Channel Code"; Rec."BET FN Sales Channel Code")
             {
                 ApplicationArea = All;
+
+                trigger OnValidate()
+                begin
+                    SetReceivingAddressFieldsEditable();
+                end;
             }
         }
     }
@@ -1121,6 +1127,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     begin
         CurrPage."BET FN ICDS Factbox".Page.SetSourceRecord(Rec);
         SetVASVisibility();
+        SetReceivingAddressFieldsEditable();
     end;
 
     var
@@ -1130,6 +1137,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         UseAssignedColours: Boolean;
         VASFactboxVisibleDocument: Boolean;
         VASFactboxVisibleItem: Boolean;
+
+        ReceivingAddressFieldsEditable: Boolean;
         LastScanSize_G: Code[10];
         ItemNo2_G: Code[20];
         LastEAN_G: Code[20];
@@ -1140,6 +1149,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[50];
 
+
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
@@ -1149,6 +1159,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         Clear(ItemNo2_G);
         CurrPage.Update(false);
     end;
+
 
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
@@ -1189,5 +1200,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 end;
             until SalesLine.Next() = 0;
         VASFactboxVisibleItem := false;
+    end;
+
+    local procedure SetReceivingAddressFieldsEditable()
+    var
+        BETFNSalesChannel: Record "BET FN Sales Channel";
+    begin
+        ReceivingAddressFieldsEditable := BETFNSalesChannel.Get(Rec."BET FN Sales Channel Code") and BETFNSalesChannel."Use Receiving Address";
     end;
 }

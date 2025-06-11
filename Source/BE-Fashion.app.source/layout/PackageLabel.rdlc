@@ -1,5 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-06-05T09:30:22.3942278Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -7,6 +18,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>9877c241-413f-4119-b7fd-d2827bb41fce</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -1028,6 +1040,9 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
+                          <Visibility>
+                            <Hidden>=((Fields!ConsigneeAddr_1.Value) &amp; (Fields!ConsigneeAddr_2.Value) &amp; (Fields!ConsigneeAddr_3.Value) &amp; (Fields!ConsigneeAddr_4.Value) &amp; (Fields!ConsigneeAddr_5.Value) &amp; (Fields!ConsigneeAddr_6.Value)) = ""</Hidden>
+                          </Visibility>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                           </Style>
@@ -1301,10 +1316,6 @@
       <Page>
         <PageHeight>14.8cm</PageHeight>
         <PageWidth>10.5cm</PageWidth>
-        <LeftMargin>0cm</LeftMargin>
-        <RightMargin>0cm</RightMargin>
-        <TopMargin>0cm</TopMargin>
-        <BottomMargin>0cm</BottomMargin>
         <Style />
       </Page>
     </ReportSection>
