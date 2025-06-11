@@ -6,7 +6,7 @@ codeunit 92102 "BET FN Replenishment"
     #region Testcases
 
     [Test]
-    [HandlerFunctions('StrMenuHandler')]
+    [HandlerFunctions('ConfirmHandler')]
     procedure ReplenishmentBySalesHeaderForShadowLocation()
     var
         ReplenishmentHeader: Record "BET FN Replenishment Header";
@@ -62,7 +62,7 @@ codeunit 92102 "BET FN Replenishment"
 
 
         // [WHEN] create sales header documents
-        this.StrMenuHandlerChoice := 2; // select sales header
+        this.ConfirmHandlerChoice := true;
         ReplenishmentMgt_LC.CreateDocuments(ReplenishmentHeader, true);
 
         // [THEN] sales header was created
@@ -78,7 +78,7 @@ codeunit 92102 "BET FN Replenishment"
     end;
 
     [Test]
-    [HandlerFunctions('StrMenuHandler')]
+    [HandlerFunctions('ConfirmHandler')]
     procedure ReplenishmentBySalesHeaderForShadowLocation_NoInventory()
     var
         ReplenishmentHeader: Record "BET FN Replenishment Header";
@@ -137,7 +137,7 @@ codeunit 92102 "BET FN Replenishment"
 
 
         // [WHEN] create sales header documents
-        this.StrMenuHandlerChoice := 2; // select sales header
+        this.ConfirmHandlerChoice := true;
         ReplenishmentMgt_LC.CreateDocuments(ReplenishmentHeader, true);
 
         // [THEN] sales header was created
@@ -178,6 +178,7 @@ codeunit 92102 "BET FN Replenishment"
         LibrarySales: Codeunit "Library - Sales";
         IsInitialized: Boolean;
         StrMenuHandlerChoice: Integer;
+        ConfirmHandlerChoice: Boolean;
     #endregion Global Variables
     #region Helpers
     local procedure Initialize()
@@ -338,6 +339,12 @@ codeunit 92102 "BET FN Replenishment"
     end;
     #endregion handlers
 
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+
+        Reply := this.ConfirmHandlerChoice;
+    end;
 
 
 }
