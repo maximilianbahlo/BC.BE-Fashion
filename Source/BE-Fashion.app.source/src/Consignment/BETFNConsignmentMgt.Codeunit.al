@@ -304,6 +304,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure SetConsignmentValuesOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CurrFieldNo_P: Integer)
     var
+        Location: Record Location;
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
         RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
@@ -313,6 +314,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
         // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
         if CurrFieldNo_P <> ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."Item No.") then
             exit;
+
+        if Location.Get(ItemJournalLine_PT."Location Code") then
+            if Location."BET FN Shadow Location" then
+                exit;
 
         SetConsignmentValues(ItemJournalLine_PT."Item No.", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
