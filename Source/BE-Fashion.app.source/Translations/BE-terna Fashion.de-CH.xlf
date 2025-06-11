@@ -29165,7 +29165,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3914954932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Message Sender Type.</source>
-          <target state="translated">Gibt den Typ "Nachrichtensender" an.</target>
+          <target state="translated">Gibt die Art des Nachrichtensenders an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Message Sender Type - Property ToolTip</note>
         </trans-unit>
@@ -29183,25 +29183,25 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1968066422 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Message Receiver Type.</source>
-          <target state="translated">Gibt den Typ des Nachrichtenempfängers an.</target>
+          <target state="translated">Gibt die Art des Nachrichtenempfängers an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field MessageReceiverType - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1968066422 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Message Receiver Type</source>
-          <target state="translated">EDI-Nachrichten-Empfängertyp</target>
+          <target state="translated">EDI Nachrichtenempfängerart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field MessageReceiverType - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1458839180 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Message Sender Type.</source>
-          <target state="translated">Gibt den Typ des Nachrichtenabsenders an.</target>
+          <target state="translated">Gibt die Art des Nachrichtenabsenders an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field MessageSenderType - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 1458839180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Message Sender Type</source>
-          <target state="translated">EDI-Nachricht Absendertyp</target>
+          <target state="translated">EDI Nachrichtensenderart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field MessageSenderType - Property Caption</note>
         </trans-unit>
@@ -65139,6 +65139,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field Realized Sales Price incl. VAT - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1052468324 - Field 3364599919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Realized Sales Price (LCY internal).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field Realized Sls. Price (LCY int.) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1052468324 - Field 3364599919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Realized Sales Price (LCY int.)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field Realized Sls. Price (LCY int.) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1052468324 - Field 10237230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Record Key.</source>
           <target state="translated">Gibt 'Satzschlüssel' an.</target>
@@ -65672,6 +65684,18 @@
           <target state="translated">Realisierter VK-Preis inkl. MwSt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field Realized Sales Price incl. VAT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3896865126 - Field 3364599919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Realized Sales Price (LCY internal).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field Realized Sls. Price (LCY int.) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3896865126 - Field 3364599919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Realized Sales Price (LCY int.)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field Realized Sls. Price (LCY int.) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3896865126 - Field 10237230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Record Key.</source>
@@ -153978,7 +154002,6 @@
         <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 does not exist.</source>
           <target state="needs-adaptation">%1 %2 existiert nicht.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 table caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExistErr</note>
         </trans-unit>
@@ -154050,7 +154073,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 482417215 - NamedType 1172459937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT INVRPT: </source>
-          <target state="translated">Exportiere OUT INVRPT: </target>
+          <target state="translated">Exportiere OUT INVRPT:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method ExportOutInvrpt - NamedType ExportOutInvrptLbl</note>
         </trans-unit>
@@ -154074,7 +154097,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 3623717804 - NamedType 3364211430" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT SLSRPT: </source>
-          <target state="translated">Exportiere OUT SLSRPT: </target>
+          <target state="translated">Exportiere OUT SLSRPT:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method ExportOutSlsrpt - NamedType ExportOutSlsrptLbl</note>
         </trans-unit>
@@ -154113,6 +154136,12 @@
           <target state="translated">Unbekannter Nachrichtenname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI File Browser Mgt - Method InitFileImportFromBrowser - NamedType UnknownMessageNameTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1924840497 - Method 4188288813 - NamedType 470879915" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File can't be read. Check if file is empty.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI File Browser Mgt - Method UpdateFileBrowser - NamedType FileSizeZeroTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2911429831 - NamedType 2658768683" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not find GLN for internal participant no. %1, type %2 %3.</source>
@@ -154260,25 +154289,25 @@
         </trans-unit>
         <trans-unit id="Codeunit 1392225402 - Method 4177018360 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no message name configured for the EDI document type %1.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die EDI-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
           <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutDesadv - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1392225402 - Method 133795867 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no message name configured for the EDI document type %1.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die EDI-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
           <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutInvoic - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1392225402 - Method 2403438382 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no message name configured for the EDI document type %1.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die EDI-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
           <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutInvrpt - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1392225402 - Method 430265364 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no message name configured for the EDI document type %1.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die EDI-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
           <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutOrders - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
@@ -154296,7 +154325,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1392225402 - Method 307352769 - NamedType 1661930728" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no message name configured for the EDI document type %1.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für die EDI-Belegart %1 ist kein Nachrichtenname konfiguriert.</target>
           <note from="Developer" annotates="general" priority="2">%1 EDI document type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Process Mgt - Method ProcessOutSlsrpt - NamedType NoMessageNameForEDIDocumentTypeErr</note>
         </trans-unit>
@@ -156880,6 +156909,30 @@
           <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLine - NamedType ValueMustNotBeEmptyErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 1622057301 - NamedType 1938711214" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 and %2 not defined</source>
+          <target state="translated">%1 und %2 sind nicht definiert</target>
+          <note from="Developer" annotates="general" priority="2">DEU=%1 und %2 nicht definiert;ENU=%1 and %2 not defined</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLineEx - NamedType LocationCodesNotDefinedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 1622057301 - NamedType 2524064278" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field "%1" of record "%2" must not be the same as the value of field "%3" of record "%4".</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss den gleichen Wert haben wie der Wert des Feldes "%3" des Datensatzes "%4".</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLineEx - NamedType EqualValueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 1622057301 - NamedType 1610577377" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field "%1" of record "%2" must be the same as the value of field "%3" of record "%4".</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss den gleichen Wert haben wie der Wert des Feldes "%3" des Datensatzes "%4".</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLineEx - NamedType NotEqualValueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 1622057301 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLineEx - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1193015460 - Method 997454135 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
           <source>The value of the field "%1" of record "%2" must not be empty.</source>
           <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
@@ -159234,19 +159287,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 2231630189 - Method 2042378789 - NamedType 3092888531" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT DESADV: </source>
-          <target state="needs-translation"/>
+          <target state="translated">Exportiere OUT DESADV:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method ExportOutDesadv - NamedType ExportOutDesadvLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2231630189 - Method 3252736103 - NamedType 1232241421" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order %1 does not exist.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die EK-Bestellung %1 ist nicht mehr vorhanden.</target>
           <note from="Developer" annotates="general" priority="2">%1 primary key</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method ProcessEntryForCreation - NamedType PurchaseOrderDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2231630189 - Method 234029540 - NamedType 3492851284" size-unit="char" translate="yes" xml:space="preserve">
           <source>The given RecordVariant is not a valid OUT DESADV Header record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">In der RecordVariant-Variable ist kein gültiger OUT DESADV-Kopf-Datensatz enthalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT DESADV EDI Msg. - Method RecordVariant2OUTDESADVHeader - NamedType RecordVariantIsNotOUTDESADVHeaderErr</note>
         </trans-unit>
@@ -159318,7 +159371,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3990923506 - Method 2309523010 - NamedType 2717923208" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT INVOIC: </source>
-          <target state="needs-translation"/>
+          <target state="translated">Exportiere OUT INVOIC:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method ExportOutInvoic - NamedType ExportOutInvoicLbl</note>
         </trans-unit>
@@ -159330,7 +159383,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3990923506 - Method 3574389535 - NamedType 804494071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The given RecordVariant is not a valid OUT INVOIC Header record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">In der RecordVariant-Variable ist kein gültiger OUT INVOIC-Kopf-Datensatz enthalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVOIC EDI Msg. - Method RecordVariant2OUTINVOICHeader - NamedType RecordVariantIsNotOUTINVOICHeaderErr</note>
         </trans-unit>
@@ -159480,19 +159533,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 561739271 - Method 482417215 - NamedType 1172459937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT INVRPT: </source>
-          <target state="needs-translation"/>
+          <target state="translated">Exportiere OUT INVRPT:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method ExportOutInvrpt - NamedType ExportOutInvrptLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 561739271 - Method 3252736103 - NamedType 3244001854" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Export-Doc. %1 does not exist.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der EDI Export-Beleg %1 ist nicht mehr vorhanden.</target>
           <note from="Developer" annotates="general" priority="2">%1 primary key</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method ProcessEntryForCreation - NamedType EdiExportDocDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 561739271 - Method 2523498658 - NamedType 4280978194" size-unit="char" translate="yes" xml:space="preserve">
           <source>The given RecordVariant is not a valid OUT INVRPT Header record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">In der RecordVariant-Variable ist kein gültiger OUT INVRPT-Kopf-Datensatz enthalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT INVRPT EDI Msg. - Method RecordVariant2OUTINVRPTHeader - NamedType RecordVariantIsNotOUTINVRPTHeaderErr</note>
         </trans-unit>
@@ -159732,19 +159785,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 3652839884 - Method 3623717804 - NamedType 3364211430" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT SLSRPT: </source>
-          <target state="needs-translation"/>
+          <target state="translated">Exportiere OUT SLSRPT:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method ExportOutSlsrpt - NamedType ExportOutSlsrptLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3652839884 - Method 3252736103 - NamedType 3204249214" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Export-Doc. %1 does not exist.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der EDI Export-Beleg %1 ist nicht mehr vorhanden.</target>
           <note from="Developer" annotates="general" priority="2">%1 primary key</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method ProcessEntryForCreation - NamedType EDIExportDocDoesNotExistErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3652839884 - Method 3234187901 - NamedType 1433444165" size-unit="char" translate="yes" xml:space="preserve">
           <source>The given RecordVariant is not a valid OUT SLSRPT Header record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">In der RecordVariant-Variable ist kein gültiger OUT SLSRPT-Kopf-Datensatz enthalten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT EDI Msg. - Method RecordVariant2OUTSLSRPTHeader - NamedType RecordVariantIsNotOUTSLSRPTHeaderErr</note>
         </trans-unit>
@@ -163611,6 +163664,12 @@
           <target state="translated">Umlagerungsdebitor nur für Auftrag und Reklamation.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Transfer Customer Mgt - Method SetPostingFlags - NamedType DocTypeNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1424205974 - Method 2983857288 - NamedType 2414092978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You can not transfer from a shadow location to a non shadow location.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Transfer Header Funcs - Method CheckIfShadowTransfer - NamedType ShadowLocationErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1424205974 - Method 1663451208 - NamedType 936292760" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Inventory</source>
