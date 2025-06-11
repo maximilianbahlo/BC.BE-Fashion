@@ -24,21 +24,18 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(11; "Overdue Date Filter"; Date)
         {
-
             Caption = 'Overdue Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(12; "Date Filter"; Date)
         {
-
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(13; "Date Filter2"; Date)
         {
-
             Caption = 'Date Filter2';
             Editable = false;
             FieldClass = FlowFilter;
@@ -51,14 +48,12 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(15; "Location Filter WHS"; Code[10])
         {
-
             Caption = 'Location Filter WHS';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(20; "Advices - All"; Integer)
         {
-
             CalcFormula = count("BET FN Advice Header");
             Caption = 'Advices - Alle';
             Editable = false;
@@ -75,9 +70,7 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(40; "Warehouse Shipments - All"; Integer)
         {
-
             CalcFormula = count("Warehouse Shipment Header" where("Location Code" = field("Location Filter WHS")));
-            ;
             Caption = 'Warehouse Shipments - All';
             Editable = false;
             FieldClass = FlowField;
@@ -127,7 +120,6 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(60; "Whse.Ship.Prepayment to Create"; Integer)
         {
-
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
                                                                    "BET FN Prepayment Invoice Pstd" = const(false)));
             Caption = 'Whse.Ship.Prepayment to Create';
@@ -137,7 +129,6 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(61; "Whse.Ship.Prepayment not Payed"; Integer)
         {
-
             CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
                                                                    "BET FN Prepayment Invoice Pstd" = const(true),
                                                                    "BET FN Advance Prepayments" = const(false)));
@@ -158,7 +149,6 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(63; "Not Finished QC Documents"; Integer)
         {
-
             CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
                                                               Finished = const(false)));
             Caption = 'Not Finished QC Documents';
@@ -168,7 +158,6 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(5079221; "BET FN Advices Overdue"; Integer)
         {
-
             CalcFormula = count("BET FN Advice Header" where("Expected Receipt Date" = field("Overdue Date Filter")));
             Caption = 'Advices - Overdue';
             Editable = false;
@@ -177,7 +166,8 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
-            CalcFormula = count("Warehouse Shipment Header" where(Status = const(Open)));
+            CalcFormula = count("Warehouse Shipment Header" where(Status = const(Open),
+                                                                 "Location Code" = field("Location Filter WHS")));
             Caption = 'Warehouse Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
@@ -186,6 +176,7 @@ table 5232581 "BET FN Logistician Cue"
         field(5079266; "BET FN Whse Shpt Overdued"; Integer)
         {
             CalcFormula = count("Warehouse Shipment Header" where(Status = const(Open),
+                                                                 "Location Code" = field("Location Filter WHS"),
                                                                  "Shipment Date" = field("Overdue Date Filter")));
             Caption = 'Warehouse Shipments - Overdue';
             Editable = false;
