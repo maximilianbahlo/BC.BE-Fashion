@@ -29171,7 +29171,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 3914954932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Message Sender Type</source>
-          <target state="needs-adaptation">EDI Nachrichtensenderart</target>
+          <target state="translated">EDI Nachrichtensenderart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Message Sender Type - Property Caption</note>
         </trans-unit>
@@ -65141,13 +65141,13 @@
         </trans-unit>
         <trans-unit id="Table 1052468324 - Field 3364599919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Sales Price (LCY internal).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den realisierten VK-Preis (MW internal) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field Realized Sls. Price (LCY int.) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1052468324 - Field 3364599919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Sales Price (LCY int.)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Realisierter VK-Preis (MW int.)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field Realized Sls. Price (LCY int.) - Property Caption</note>
         </trans-unit>
@@ -65687,13 +65687,13 @@
         </trans-unit>
         <trans-unit id="Table 3896865126 - Field 3364599919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Sales Price (LCY internal).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den realisierten VK-Preis (MW internal) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field Realized Sls. Price (LCY int.) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3896865126 - Field 3364599919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Sales Price (LCY int.)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Realisierter VK-Preis (MW int.)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field Realized Sls. Price (LCY int.) - Property Caption</note>
         </trans-unit>
@@ -78455,13 +78455,13 @@
         </trans-unit>
         <trans-unit id="Table 3748066428 - Field 1852380154 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a Warehouse Receipt should be created automatically after a Transfer Order is shipped.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert, ob ein Wareneingang automatisch erstellt werden soll nach Buchung des Umlagerungsausgangs.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Auto Warehouse Receipt - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3748066428 - Field 1852380154 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Auto Warehouse Receipt</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auto. Wareneingang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Auto Warehouse Receipt - Property Caption</note>
         </trans-unit>
@@ -154001,7 +154001,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 2707827724 - NamedType 878240090" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 does not exist.</source>
-          <target state="needs-adaptation">%1 %2 existiert nicht.</target>
+          <target state="translated">%1 existiert nicht.</target>
           <note from="Developer" annotates="general" priority="2">%1 table caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method CheckSendEdiDocumentEx - NamedType DoesNotExistErr</note>
         </trans-unit>
@@ -154073,7 +154073,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 482417215 - NamedType 1172459937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT INVRPT: </source>
-          <target state="translated">Exportiere OUT INVRPT:</target>
+          <target state="translated">Exportiere OUT INVRPT: </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method ExportOutInvrpt - NamedType ExportOutInvrptLbl</note>
         </trans-unit>
@@ -154097,7 +154097,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 3623717804 - NamedType 3364211430" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export OUT SLSRPT: </source>
-          <target state="translated">Exportiere OUT SLSRPT:</target>
+          <target state="translated">Exportiere OUT SLSRPT: </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Export Mgt - Method ExportOutSlsrpt - NamedType ExportOutSlsrptLbl</note>
         </trans-unit>
@@ -154139,7 +154139,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1924840497 - Method 4188288813 - NamedType 470879915" size-unit="char" translate="yes" xml:space="preserve">
           <source>File can't be read. Check if file is empty.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Datei kann nicht gelesen werden. Bitte prüfen, ob die Datei leer ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI File Browser Mgt - Method UpdateFileBrowser - NamedType FileSizeZeroTxt</note>
         </trans-unit>
@@ -156917,7 +156917,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1193015460 - Method 1622057301 - NamedType 2524064278" size-unit="char" translate="yes" xml:space="preserve">
           <source>The value of field "%1" of record "%2" must not be the same as the value of field "%3" of record "%4".</source>
-          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss den gleichen Wert haben wie der Wert des Feldes "%3" des Datensatzes "%4".</target>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht den gleichen Wert haben wie der Wert des Feldes "%3" des Datensatzes "%4".</target>
           <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLineEx - NamedType EqualValueErr</note>
         </trans-unit>
@@ -163235,7 +163235,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3315125320 - NamedType 3552262928" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Scan Check Setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffne Scanprüfung Herkunftstabellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetScanCheckSourceTable - NamedType ActionLbl</note>
         </trans-unit>
@@ -163667,7 +163667,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1424205974 - Method 2983857288 - NamedType 2414092978" size-unit="char" translate="yes" xml:space="preserve">
           <source>You can not transfer from a shadow location to a non shadow location.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Umlagerung von Schattenlagerort zu nicht Schattenlagerort nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Transfer Header Funcs - Method CheckIfShadowTransfer - NamedType ShadowLocationErr</note>
         </trans-unit>
@@ -176069,31 +176069,31 @@
         </trans-unit>
         <trans-unit id="Page 509126664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Currency Balance by Periods</source>
-          <target state="needs-translation"/>
+          <target state="translated">Währungsbedarf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 3692350270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Banc Account Name field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert den Wert des Feldes Bankkonto Name.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccountName_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 3692350270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Banc Account Name</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bankkonto Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccountName_G2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2219084351 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Banc Account field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert den Wert des Feldes Bankkonto.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccount_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2219084351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Banc Account</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bankkonto</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccount_G2 - Property Caption</note>
         </trans-unit>
@@ -176111,13 +176111,13 @@
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2375988945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Periodenstart field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert den Wert des Feldes Periodenstart.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2375988945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Periodenstart</source>
-          <target state="needs-translation"/>
+          <target state="translated">Periodenstart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart_G2 - Property Caption</note>
         </trans-unit>
@@ -176141,19 +176141,19 @@
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1899252402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Währungseinkauf field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert den Wert des Feldes Währungseinkauf.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyPurchase_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1899252402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Währungseinkauf</source>
-          <target state="needs-translation"/>
+          <target state="translated">Währungseinkauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyPurchase_G2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 254815071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Differenz field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert den Wert des Feldes Differenz.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Difference_G2 - Property ToolTip</note>
         </trans-unit>
@@ -176189,13 +176189,13 @@
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1141144959 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Betrag Bestellung field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spezifiziert den Wert des Feldes Betrag Bestellung.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PurchaseAmount_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1141144959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Betrag Bestellung</source>
-          <target state="needs-translation"/>
+          <target state="translated">Betrag Bestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PurchaseAmount_G2 - Property Caption</note>
         </trans-unit>
@@ -275147,7 +275147,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 404780465 - Field 894503377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Created from IN PRICAT</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstellt aus IN PRICAT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI Item Ext - Field BET FN Created From IN PRICAT - Property Caption</note>
         </trans-unit>
@@ -278339,13 +278339,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 2990496495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies the Consignment Location.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt Konsignationslagerort an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Consignment Location - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 2990496495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Consignment Location</source>
-          <target state="needs-translation"/>
+          <target state="translated">Konsignationslagerort</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Consignment Location - Property Caption</note>
         </trans-unit>
