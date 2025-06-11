@@ -13,9 +13,11 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
     procedure UpdateFileBrowser(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
     var
         TempNameValueBuffer: Record "Name/Value Buffer" temporary;
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         NextEntryNo: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
+        FileSizeZeroTxt: Label 'File can''t be read. Check if file is empty.';
     begin
         BETFNEDIMgt.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.ReadImportDirectory(TempNameValueBuffer);
@@ -31,7 +33,12 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 NextEntryNo := NextEntryNo + 1;
                 BETFNEDIFileBrowser."Entry No." := NextEntryNo;
                 GetFileInformation(TempNameValueBuffer."Value Long", BETFNEDIFileBrowser);
-                BETFNEDIFileBrowser.Insert();
+                if BETFNEDIFileBrowser."Full File Name" <> '' then
+                    BETFNEDIFileBrowser.Insert()
+                else begin
+                    BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
+                    BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, TempNameValueBuffer."Value Long", true, FileSizeZeroTxt, "BET FN EDI Ev. Jnl. Doc. Type"::" ");
+                end;
             until TempNameValueBuffer.Next() = 0;
     end;
 
