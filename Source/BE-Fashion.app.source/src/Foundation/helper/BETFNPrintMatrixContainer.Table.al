@@ -146,6 +146,7 @@ table 5079403 "BET FN Print Matrix Container"
         {
             Caption = 'VAT Identifier';
         }
+        
         field(101; "Quantity 1"; Decimal)
         {
             BlankZero = true;
@@ -944,6 +945,12 @@ table 5079403 "BET FN Print Matrix Container"
 
             Caption = 'Source Table';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
+        }
+
+        field(36; "Lot Quantity Base"; Decimal)
+        {
+            Caption = 'Lot Quantity Base';
+            DecimalPlaces = 0 : 0;
         }
     }
 

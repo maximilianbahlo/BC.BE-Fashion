@@ -6394,6 +6394,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         QuantityBuffer_L: Decimal;
         NextEntryNo_L: Integer;
     begin
+
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -6417,6 +6418,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainer_PT.SetRange("Document No.", TempPurchaseLine_LTT."Document No.");
                     PrintMatrixContainer_PT.SetRange(Type, TempPurchaseLine_LTT.Type);
                     PrintMatrixContainer_PT.SetRange("No.", TempPurchaseLine_LTT."No.");
+                    PrintMatrixContainer_PT.SetRange("Lot Code", TempPurchaseLine_LTT."BET FN Lot Code");
 
                     PrintMatrixContainer_PT.SetRange(Colour, TempPurchaseLine_LTT."BET FN Colour");
                     PrintMatrixContainer_PT.SetRange("Size Run", TempPurchaseLine_LTT."BET FN Size Run");
@@ -6455,6 +6457,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Allow Invoice Disc." := TempPurchaseLine_LTT."Allow Invoice Disc.";
                     PrintMatrixContainerBuffer_LT."Lot Code" := TempPurchaseLine_LTT."BET FN Lot Code";
                     PrintMatrixContainerBuffer_LT."Lot Quantity" := TempPurchaseLine_LTT."BET FN Lot Quantity";
+                    PrintMatrixContainerBuffer_LT."Lot Quantity Base" := CalcTotalLotQuantityBase(TempPurchaseLine_LTT);
                     PrintMatrixContainerBuffer_LT."VAT Calculation Type" := TempPurchaseLine_LTT."VAT Calculation Type";
                     PrintMatrixContainerBuffer_LT."VAT Identifier" := TempPurchaseLine_LTT."VAT Identifier";
                     PrintMatrixContainerBuffer_LT."Colour Description" := TempPurchaseLine_LTT."BET FN Colour Description";
@@ -7585,6 +7588,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
             until PrintMatrixContainerEntry_PT.Next() = 0;
     end;
 
+    local procedure CalcTotalLotQuantityBase(TempPurchaseLine: Record "Purchase Line" temporary) TotalLotQuantityBase: Decimal
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", TempPurchaseLine."Document Type");
+        PurchaseLine.SetRange("Document No.", TempPurchaseLine."Document No.");
+        PurchaseLine.SetRange("BET FN Colour", TempPurchaseLine."BET FN Colour");
+        PurchaseLine.SetRange("BET FN Lot Code", TempPurchaseLine."BET FN Lot Code");
+        PurchaseLine.CalcSums("BET FN Lot Quantity Base");
+
+        TotalLotQuantityBase := PurchaseLine."BET FN Lot Quantity Base";
+    end;
+
     local procedure AddQuantity_FN(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; Size_P: Code[10]; Quantity_P: Decimal)
     var
         RecRef_LTR: RecordRef;
@@ -7610,7 +7627,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
         DecimalBuffer_L := 0;
         Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(1000)));
         FieldRef_LFR := RecRef_LTR.Field(1000);
-        FieldRef_LFR.Value(DecimalBuffer_L + Quantity_P);
+        if PrintMatrixContainer_PT."Lot Code" = '' then
+            FieldRef_LFR.Value(DecimalBuffer_L + Quantity_P)
+        else
+            FieldRef_LFR.Value(DecimalBuffer_L + Quantity_P * PrintMatrixContainer_PT."Lot Quantity");
+
 
         RecRef_LTR.SetTable(PrintMatrixContainer_PT);
     end;

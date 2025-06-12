@@ -1,5 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-06-10T09:48:32.4991858Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -24,7 +35,7 @@
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>55.9483cm</Height>
+                  <Height>56.5833cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -9214,7 +9225,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>35.99496cm</Top>
+                              <Top>36.62996cm</Top>
                               <Left>0.00053cm</Left>
                               <Height>2.89994cm</Height>
                               <Width>17.99cm</Width>
@@ -9698,7 +9709,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>42.12462cm</Top>
+                              <Top>42.75962cm</Top>
                               <Left>9.00053cm</Left>
                               <Height>4.58614cm</Height>
                               <Width>8.99cm</Width>
@@ -10977,7 +10988,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>38.91253cm</Top>
+                              <Top>39.54753cm</Top>
                               <Left>0.00053cm</Left>
                               <Height>3.17502cm</Height>
                               <Width>17.99cm</Width>
@@ -11457,7 +11468,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>42.1193cm</Top>
+                              <Top>42.7543cm</Top>
                               <Left>0.00053cm</Left>
                               <Height>4.58614cm</Height>
                               <Width>9cm</Width>
@@ -13233,7 +13244,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>46.71252cm</Top>
+                              <Top>47.34752cm</Top>
                               <Left>0.00053cm</Left>
                               <Height>5.64448cm</Height>
                               <Width>17.97878cm</Width>
@@ -14661,7 +14672,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>52.38875cm</Top>
+                              <Top>53.02375cm</Top>
                               <Left>0.00053cm</Left>
                               <Height>2.82224cm</Height>
                               <Width>17.99cm</Width>
@@ -14808,7 +14819,7 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>55.24274cm</Top>
+                              <Top>55.87774cm</Top>
                               <Height>0.70556cm</Height>
                               <Width>17.99cm</Width>
                               <ZIndex>7</ZIndex>
@@ -16060,7 +16071,249 @@
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.6cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MatrixLine_LotCode_Caption4">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!MatrixLine_LotCode_Caption.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
                                                   <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>2</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MatrixLine_LotCode">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!MatrixLine_LotCode.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <Format>d</Format>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>2</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MatrixLine_LotBaseQuantity_Caption2">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!MatrixLine_LotBaseQuantity_Caption.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>3</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MatrixLine_LotBaseQuantity">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!MatrixLine_LotBaseQuantity.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>5pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>2</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox91">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox91</rd:DefaultName>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MatrixLine_LotQuantity_Caption3">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!MatrixLine_LotQuantitity_Caption.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>2</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MatrixLine_LotQuantity">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Fields!MatrixLine_LotQuantitity.Value</Value>
+                                                    <Style>
+                                                      <FontFamily>Segoe UI</FontFamily>
+                                                      <FontSize>8pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <Format>=Fields!MatrixLine_LotQuantitityFormat.Value</Format>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -18801,7 +19054,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!MatrixLine_Size28.Value</Value>
+                                                    <Value>=Fields!MatrixLine_Size29.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -25825,6 +26078,7 @@
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
+                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
@@ -28110,6 +28364,12 @@
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
+                                              <Hidden>=Fields!MatrixLine_LotCode.Value=""</Hidden>
+                                            </Visibility>
+                                            <KeepWithGroup>After</KeepWithGroup>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <Visibility>
                                               <Hidden>=Fields!MatrixLine_Type.Value &lt;&gt; 2</Hidden>
                                             </Visibility>
                                             <KeepWithGroup>After</KeepWithGroup>
@@ -28347,7 +28607,7 @@
                                 </Filter>
                               </Filters>
                               <Top>21.26313cm</Top>
-                              <Height>14.70008cm</Height>
+                              <Height>15.30008cm</Height>
                               <Width>17.99cm</Width>
                               <ZIndex>8</ZIndex>
                               <Visibility>
@@ -29855,12 +30115,12 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet_Result</DataSetName>
-            <Height>55.9483cm</Height>
+            <Height>56.5833cm</Height>
             <Width>17.99053cm</Width>
             <Style />
           </Tablix>
         </ReportItems>
-        <Height>55.9483cm</Height>
+        <Height>56.5833cm</Height>
         <Style>
           <Border>
             <Style>None</Style>
@@ -29931,7 +30191,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
           <Style />
         </PageHeader>
         <PageFooter>
-          <Height>1.72685cm</Height>
+          <Height>2.75873cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -30975,6 +31235,30 @@ End Function
         </Field>
         <Field Name="MatrixLine_UnitOfMeasure">
           <DataField>MatrixLine_UnitOfMeasure</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotCode_Caption">
+          <DataField>MatrixLine_LotCode_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotCode">
+          <DataField>MatrixLine_LotCode</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotBaseQuantity_Caption">
+          <DataField>MatrixLine_LotBaseQuantity_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotBaseQuantity">
+          <DataField>MatrixLine_LotBaseQuantity</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotBaseQuantityFormat">
+          <DataField>MatrixLine_LotBaseQuantityFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotQuantitity_Caption">
+          <DataField>MatrixLine_LotQuantitity_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotQuantitity">
+          <DataField>MatrixLine_LotQuantitity</DataField>
+        </Field>
+        <Field Name="MatrixLine_LotQuantitityFormat">
+          <DataField>MatrixLine_LotQuantitityFormat</DataField>
         </Field>
         <Field Name="MatrixLine_Quantity_Caption">
           <DataField>MatrixLine_Quantity_Caption</DataField>

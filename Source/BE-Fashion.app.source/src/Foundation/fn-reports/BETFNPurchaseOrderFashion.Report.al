@@ -662,6 +662,30 @@ report 5079320 "BET FN Purchase Order Fashion"
                     column(MatrixLine_UnitOfMeasure; TempPrintMatrixContainer_GTT."Unit of Measure")
                     {
                     }
+
+                    column(MatrixLine_LotCode_Caption; TempPrintMatrixContainer_GTT.FieldCaption("Lot Code"))
+                    {
+                    }
+
+                    column(MatrixLine_LotCode; TempPrintMatrixContainer_GTT."Lot Code")
+                    {
+                    }
+
+                    column(MatrixLine_LotBaseQuantity_Caption; TempPrintMatrixContainer_GTT.FieldCaption("Lot Quantity Base"))
+                    {
+                    }
+
+                    column(MatrixLine_LotBaseQuantity; TempPrintMatrixContainer_GTT."Lot Quantity Base")
+                    {
+                    }
+
+                    column(MatrixLine_LotQuantity_Caption; TempPrintMatrixContainer_GTT.FieldCaption("Lot Quantity"))
+                    {
+                    }
+
+                    column(MatrixLine_LotQuantitity; TempPrintMatrixContainer_GTT."Lot Quantity")
+                    {
+                    }
                     column(MatrixLine_Quantity_Caption; QuantityLbl)
                     {
                     }
