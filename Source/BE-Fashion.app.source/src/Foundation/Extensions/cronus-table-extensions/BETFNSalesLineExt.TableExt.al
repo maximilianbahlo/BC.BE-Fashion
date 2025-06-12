@@ -12,6 +12,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatType = 1;
             Caption = 'Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
@@ -19,6 +20,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
 
             trigger OnValidate()
             var
@@ -80,6 +82,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
+            ToolTip = 'Specifies the Statistic Colour Code.';
             TableRelation = "BET FN Statistic Colour";
         }
         field(5079215; "BET FN Colour"; Code[35])
@@ -203,30 +206,35 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Season Code';
+            ToolTip = 'Specifies the Season Code.';
             TableRelation = "BET FN Season";
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Order Season Code';
+            ToolTip = 'Specifies the Order Season Code.';
             TableRelation = "BET FN Season";
         }
         field(5079265; "BET FN Brand"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Brand Code';
+            ToolTip = 'Specifies the Brand Code.';
             TableRelation = "BET FN Brand";
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
+            ToolTip = 'Specifies the Order Type (variable).';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079280; "BET FN Division"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Divison Code';
+            ToolTip = 'Specifies the Division Code.';
             Editable = false;
             TableRelation = "BET FN Division";
         }
@@ -234,6 +242,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
+            ToolTip = 'Specifies the Main Waregroup Code.';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
         }
@@ -241,6 +250,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Item';
+            ToolTip = 'Specifies the attached item line.';
         }
         field(5079310; "BET FN Label Price LCY"; Decimal)
         {
@@ -248,6 +258,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             Caption = 'Label Price (LCY)';
+            ToolTip = 'Specifies the Label Price (LCY).';
         }
         field(5079315; "BET FN Gross Sales Price LCY"; Decimal)
         {
@@ -262,6 +273,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,1,1';
             Caption = 'Fashion Dimension 1 Code';
+            ToolTip = 'Specifies the Fashion Dimension 1 Code.';
             TableRelation = "BET FN Fashion Dimension 1".Code;
         }
         field(5079352; "BET FN FDim2"; Code[20])
@@ -269,6 +281,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,2,1';
             Caption = 'Fashion Dimension 2 Code';
+            ToolTip = 'Specifies the Fashion Dimension 2 Code.';
             TableRelation = "BET FN Fashion Dimension 2".Code;
         }
         field(5079353; "BET FN FDim3"; Code[20])
@@ -276,6 +289,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,3,1';
             Caption = 'Fashion Dimension 3 Code';
+            ToolTip = 'Specifies the Fashion Dimension 3 Code.';
             TableRelation = "BET FN Fashion Dimension 3".Code;
         }
         field(5079354; "BET FN FDim4"; Code[20])
@@ -283,6 +297,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,4,1';
             Caption = 'Fashion Dimension 4 Code';
+            ToolTip = 'Specifies the Fashion Dimension 4 Code.';
             TableRelation = "BET FN Fashion Dimension 4".Code;
         }
         field(5079355; "BET FN FDim5"; Code[20])
@@ -290,6 +305,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,5,1';
             Caption = 'Fashion Dimension 5 Code';
+            ToolTip = 'Specifies the Fashion Dimension 5 Code.';
             TableRelation = "BET FN Fashion Dimension 5".Code;
         }
         field(5079356; "BET FN FDim6"; Code[20])
@@ -297,6 +313,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,6,1';
             Caption = 'Fashion Dimension 6 Code';
+            ToolTip = 'Specifies the Fashion Dimension 6 Code.';
             TableRelation = "BET FN Fashion Dimension 6".Code;
         }
         field(5079357; "BET FN FDim7"; Code[20])
@@ -304,6 +321,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,7,1';
             Caption = 'Fashion Dimension 7 Code';
+            ToolTip = 'Specifies the Fashion Dimension 7 Code.';
             TableRelation = "BET FN Fashion Dimension 7".Code;
         }
         field(5079358; "BET FN FDim8"; Code[20])
@@ -311,6 +329,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,8,1';
             Caption = 'Fashion Dimension 8 Code';
+            ToolTip = 'Specifies the Fashion Dimension 8 Code.';
             TableRelation = "BET FN Fashion Dimension 8".Code;
         }
         field(5079359; "BET FN FDim9"; Code[20])
@@ -318,6 +337,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,9,1';
             Caption = 'Fashion Dimension 9 Code';
+            ToolTip = 'Specifies the Fashion Dimension 9 Code.';
             TableRelation = "BET FN Fashion Dimension 9".Code;
         }
         field(5079360; "BET FN FDim10"; Code[20])
@@ -325,6 +345,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,10,1';
             Caption = 'Fashion Dimension 10 Code';
+            ToolTip = 'Specifies the Fashion Dimension 10 Code.';
             TableRelation = "BET FN Fashion Dimension 10".Code;
         }
         #region [commission]
@@ -347,16 +368,19 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Option Order';
+            ToolTip = 'Specifies if the sales document line is an Option Order.';
         }
         field(5079363; "BET FN Option Order End Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Option Order End Date';
+            ToolTip = 'Specifies the Option Order End Date.';
         }
         field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
+            ToolTip = 'Specifies the Customer Type.';
         }
         field(5079365; "BET FN Business Type"; Option)
         {
@@ -365,6 +389,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Editable = false;
             OptionCaption = 'Whole Sale,Retail';
             OptionMembers = "Whole Sale",Retail;
+            ToolTip = 'Specifies the Business Type.';
         }
         field(5079366; "BET FN Order Type Fix"; Option)
         {
@@ -375,6 +400,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ObsoleteState = Removed;
             ObsoleteReason = '#27081 Removed - field will be removed in the future.';
             ObsoleteTag = '22.4';
+            ToolTip = 'Specifies the Order Type (fix).';
         }
         field(5079367; "BET FN Commission Code"; Code[20])
         {
@@ -407,6 +433,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Order Date';
+            ToolTip = 'Specifies the Sales Order Date.';
         }
         field(5079377; "BET FN Canceled"; Boolean)
         {
@@ -472,11 +499,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Due Date';
+            ToolTip = 'Specifies the Due Date.';
         }
         field(5079381; "BET FN Quantity To Package"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Qty. to Pack';
+            ToolTip = 'Specifies the quantity to pack.';
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -488,6 +517,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Qty. to Pack (Base)';
+            ToolTip = 'Specifies the quantity to pack (Base).';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
@@ -499,6 +529,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 "Source No." = field("Document No."),
                 "Source Line No." = field("Line No.")));
             Caption = 'Outst. Qty. in Warehouse';
+            ToolTip = 'Specifies the outstanding quantity in warehouse.';
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
@@ -514,6 +545,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 "Source No." = field("Document No."),
                 "Source Line No." = field("Line No.")));
             Caption = 'Outst. Qty. in Whs. (Base)';
+            ToolTip = 'Specifies the outstanding quantity in warehouse (Base).';
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
@@ -523,17 +555,20 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order Quantity';
+            ToolTip = 'Specifies the Block Order Quantity.';
         }
         field(5079386; "BET FN Attached To Blk Ord No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order No.';
+            ToolTip = 'Specifies the attached Block Order No.';
             TableRelation = "Sales Line"."Document No." where("Document Type" = const(Order));
         }
         field(5079387; "BET FN Attached To Blk Ord Ln"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order Line';
+            ToolTip = 'Specifies the attached Block Order Line.';
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
         }
@@ -543,7 +578,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
-            ToolTip = 'Specifies the value of the Cancel Reason Code field.';
+            ToolTip = 'Specifies the Cancel Reason Code.';
         }
         field(5079389; "BET FN Canceled Amount LCY"; Decimal)
         {
@@ -551,12 +586,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatType = 1;
             Caption = 'Canceled Amount (LCY)';
             Editable = false;
-            ToolTip = 'Specifies the value of the Canceled Amount (LCY) field.';
+            ToolTip = 'Specifies the Canceled Amount (LCY).';
         }
         field(5079390; "BET FN Substitute Order No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Order No.';
+            ToolTip = 'Specifies the Substitute Order No.';
             Editable = false;
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order),
                                                         "No." = field("BET FN Substitute Order No"));
@@ -565,12 +601,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Order Line No.';
+            ToolTip = 'Specifies the Substitute Order Line No.';
             Editable = false;
         }
         field(5079392; "BET FN From Return Order No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order No.';
+            ToolTip = 'Specifies the From Return Order No.';
             Editable = false;
             TableRelation = "Sales Header" where("Document Type" = const("Return Order"),
                                                   "No." = field("BET FN From Return Order No"));
@@ -579,12 +617,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order Line No.';
+            ToolTip = 'Specifies the From Return Order Line No.';
             Editable = false;
         }
         field(5079394; "BET FN Last Modn User ID"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
+            ToolTip = 'Specifies the User ID of the user who last modified the record.';
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = '#15009 Removed - field will be replaced with System field';
@@ -594,6 +634,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
+            ToolTip = 'Specifies the date when the record was last modified.';
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = '#15009 Removed - field will be replaced with System field';
@@ -603,6 +644,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
+            ToolTip = 'Specifies the time when the record was last modified.';
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = '#15009 Removed - field will be replaced with System field';
@@ -612,6 +654,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Price from Sls. Inv. No.';
+            ToolTip = 'Specifies the Sales Invoice No. from which the price is taken.';
             Editable = false;
             TableRelation = "Sales Invoice Header";
         }
@@ -619,6 +662,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Price from Sls. Inv. Line No.';
+            ToolTip = 'Specifies the Sales Invoice Line No. from which the price is taken.';
             Editable = false;
             TableRelation = "Sales Invoice Line"."Line No." where("Document No." = field("BET FN Price From Sales Inv No"));
         }
@@ -628,6 +672,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Net Outstanding Amount';
+            ToolTip = 'Specifies the Net Outstanding Amount.';
             Editable = false;
 
             trigger OnValidate()
@@ -653,6 +698,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Net Outstanding Amount (LCY)';
+            ToolTip = 'Specifies the Net Outstanding Amount (LCY).';
             Editable = false;
         }
         field(5079401; "BET FN Colour Description"; Text[50])
@@ -676,23 +722,27 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
+            ToolTip = 'Specifies the Latest Shipment Date.';
         }
         field(5079404; "BET FN Status"; Enum "Sales Document Status")
         {
             DataClassification = CustomerContent;
             Caption = 'Status';
+            ToolTip = 'Specifies the Status of the Sales Document Line.';
             Editable = false;
         }
         field(5079405; "BET FN Priority"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Priority';
+            ToolTip = 'Specifies the Priority.';
         }
         #region [distribution]
         field(5079406; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order';
+            ToolTip = 'Specifies if the sales document line is part of a Block Order.';
         }
         #endregion [distribution]
         field(5079407; "BET FN Suggested Retail Price"; Decimal)
@@ -707,18 +757,21 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Inv. Discount Amount (LCY)';
+            ToolTip = 'Specifies the Invoice Discount Amount (LCY).';
             Editable = false;
         }
         field(5079409; "BET FN Ship To Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
+            ToolTip = 'Specifies the Ship-to Code.';
             TableRelation = "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."));
         }
         field(5079410; "BET FN Ship To Cntry Rgn Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Country/Region Code';
+            ToolTip = 'Specifies the Ship-to Country/Region Code.';
             TableRelation = "Country/Region";
         }
         field(5079411; "BET FN No 2"; Code[20])
@@ -773,11 +826,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Discount Amount Gross (LCY)';
+            ToolTip = 'Specifies the Discount Amount Gross (LCY).';
         }
         field(5079414; "BET FN Real Gs Sales Pr LCY"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Realized Gross Sales Price (LCY)';
+            ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
 
             trigger OnValidate()
             var
@@ -792,11 +847,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Shipm. No.';
+            ToolTip = 'Specifies the Posted Warehouse Shipment No.';
         }
         field(5079416; "BET FN Posted Whse Shpt Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Shipm. Line No.';
+            ToolTip = 'Specifies the Posted Warehouse Shipment Line No.';
         }
         field(5079417; "BET FN Return Reason Desc"; Text[100])
         {
@@ -811,6 +868,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Geb. Warenausgangsnr.';
+            ToolTip = 'Specifies the Posted Whse Shipment No. 2.';
             ObsoleteState = Pending;
             ObsoleteReason = '#19306 Pending removal - field will be removed in the future. Use Field 5079415 "BET FN Posted Whse Shpt No", references to old field also modified.';
             ObsoleteTag = '24.5';
@@ -819,10 +877,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Whse.Ship.FreigtCost Line No.';
+            ToolTip = 'Specifies the Warehouse Shipment Freight Cost Line No.';
         }
         field(5079420; "BET FN Quantity in Request"; Decimal)
         {
             Caption = 'Quantity in Item Request';
+            ToolTip = 'Specifies the quantity in the Item Request.';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
@@ -831,6 +891,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Company';
+            ToolTip = 'Specifies the Intercompany Source Company.';
             Editable = false;
             TableRelation = Company;
         }
@@ -838,18 +899,21 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Subtype';
+            ToolTip = 'Specifies the Intercompany Source Subtype.';
             Editable = false;
         }
         field(5232602; "BET FN Intercompany Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source No.';
+            ToolTip = 'Specifies the Intercompany Source No.';
             Editable = false;
         }
         field(5232603; "BET FN Intercompany Src Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Line No.';
+            ToolTip = 'Specifies the Intercompany Source Line No.';
             Editable = false;
         }
         #endregion [intercompany]
@@ -858,33 +922,39 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
+            ToolTip = 'Specifies if the sales line is an innercompany posting.';
         }
         #endregion [innercompany-posting]
         #region [ic-drop-shipping]
         field(5232605; "BET FN ICDS Company Name"; Text[30])
         {
             Caption = 'IC Drop Shipping Company Name';
+            ToolTip = 'Specifies the Intercompany Drop Shipping Company Name.';
             DataClassification = CustomerContent;
             TableRelation = Company;
         }
         field(5232606; "BET FN ICDS Sales Doc. No."; Code[20])
         {
             Caption = 'IC Drop Shipping Sales Doc. No.';
+            ToolTip = 'Specifies the Intercompany Drop Shipping Sales Document No.';
             DataClassification = CustomerContent;
         }
         field(5232607; "BET FN ICDS Sales Doc. L. No."; Integer)
         {
             Caption = 'IC Drop Shipping Sales Doc. Line No.';
+            ToolTip = 'Specifies the Intercompany Drop Shipping Sales Document Line No.';
             DataClassification = CustomerContent;
         }
         field(5232608; "BET FN Purch. Return O. No."; Code[20])
         {
             Caption = 'Purchase Return Order No.';
+            ToolTip = 'Specifies the Purchase Return Order No.';
             DataClassification = CustomerContent;
         }
         field(5232609; "BET FN Purch. Return O. L. No."; Integer)
         {
             Caption = 'Purchase Return Order Line No.';
+            ToolTip = 'Specifies the Purchase Return Order Line No.';
             DataClassification = CustomerContent;
         }
         #endregion [ic-drop-shipping]
@@ -893,37 +963,44 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consignment Type';
+            ToolTip = 'Specifies the Retail Consignment Type.';
         }
         #endregion [consignment]
         field(5407701; "BET FN Source Type"; Integer)
         {
             Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type.';
             DataClassification = CustomerContent;
         }
         field(5407702; "BET FN Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
+            ToolTip = 'Specifies the Source Subtype.';
             DataClassification = CustomerContent;
         }
         field(5407703; "BET FN Source No"; Code[20])
         {
             Caption = 'Source No.';
+            ToolTip = 'Specifies the Source No.';
             DataClassification = CustomerContent;
         }
         field(5407704; "BET FN Source Line No"; Integer)
         {
             Caption = 'Source Line No.';
+            ToolTip = 'Specifies the Source Line No.';
             DataClassification = CustomerContent;
         }
         field(5407705; "BET FN Source Table No."; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Table No.';
+            ToolTip = 'Specifies the Source Table No.';
         }
         field(5407706; "BET FN Source Record ID"; RecordId)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Record ID';
+            ToolTip = 'Specifies the Source Record ID.';
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
             ObsoleteTag = '22.3';
@@ -932,6 +1009,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source System ID';
+            ToolTip = 'Specifies the Source System ID.';
         }
         #region [return-registration]
         field(5407710; "BET FN Registered Quantity"; Decimal)
@@ -946,12 +1024,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {
             Caption = 'Comp. Document No.';
+            ToolTip = 'Specifies the Component Document No.';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         field(5407833; "BET FN Component Prov Line No"; Integer)
         {
             Caption = 'Purch. Comp. Document Line No.';
+            ToolTip = 'Specifies the Purchase Component Document Line No.';
             DataClassification = CustomerContent;
         }
         #endregion FN KBS

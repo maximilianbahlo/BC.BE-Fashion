@@ -11,6 +11,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Amount (LCY)';
+            ToolTip = 'Specifies the Amount (LCY).';
             Editable = false;
         }
         field(5079204; "BET FN Identification Nos Type"; Option)
@@ -374,11 +375,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Season Type';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
+            ToolTip = 'Specifies the Season Type.';
         }
         field(5079260; "BET FN Cancel Posting"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Cancel Posting';
+            ToolTip = 'Specifies if the purchase document line should be canceled.';
         }
         field(5079261; "BET FN Canceled"; Boolean)
         {
@@ -449,6 +452,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Cancel User';
+            ToolTip = 'Specifies the User that canceled purchase document line.';
             Editable = false;
         }
         field(5079265; "BET FN Brand"; Code[10])
@@ -468,12 +472,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
+            ToolTip = 'Specifies the Order Type (variable).';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(5079280; "BET FN Division"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Divison Code';
+            Caption = 'Division Code';
+            ToolTip = 'Specifies the Division Code.';
             TableRelation = "BET FN Division";
 
             trigger OnValidate()
@@ -488,6 +494,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
+            ToolTip = 'Specifies the Main Waregroup Code.';
             Editable = false;
             TableRelation = if ("BET FN Division" = filter(<> '')) "BET FN Main Waregroup" where(Division = field("BET FN Division"))
             else
@@ -510,11 +517,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned Order Line No.';
+            ToolTip = 'Specifies the Assigned Order Line No.';
         }
         field(5079306; "BET FN Attached To Item Line"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Item';
+            ToolTip = 'Specifies the attached Item Line.';
         }
         field(5079310; "BET FN Label Price LCY"; Decimal)
         {
@@ -565,6 +574,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,1,1';
             Caption = 'Fashion Dimension 1 Code';
+            ToolTip = 'Specifies the Fashion Dimension 1 Code.';
             TableRelation = "BET FN Fashion Dimension 1";
         }
         field(5079352; "BET FN FDim2"; Code[20])
@@ -572,6 +582,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,2,1';
             Caption = 'Fashion Dimension 2 Code';
+            ToolTip = 'Specifies the Fashion Dimension 2 Code.';
             TableRelation = "BET FN Fashion Dimension 2";
         }
         field(5079353; "BET FN FDim3"; Code[20])
@@ -579,6 +590,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,3,1';
             Caption = 'Fashion Dimension 3 Code';
+            ToolTip = 'Specifies the Fashion Dimension 3 Code.';
             TableRelation = "BET FN Fashion Dimension 3";
         }
         field(5079354; "BET FN FDim4"; Code[20])
@@ -586,6 +598,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,4,1';
             Caption = 'Fashion Dimension 4 Code';
+            ToolTip = 'Specifies the Fashion Dimension 4 Code.';
             TableRelation = "BET FN Fashion Dimension 4";
         }
         field(5079355; "BET FN FDim5"; Code[20])
@@ -593,6 +606,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,5,1';
             Caption = 'Fashion Dimension 5 Code';
+            ToolTip = 'Specifies the Fashion Dimension 5 Code.';
             TableRelation = "BET FN Fashion Dimension 5";
         }
         field(5079356; "BET FN FDim6"; Code[20])
@@ -600,6 +614,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,6,1';
             Caption = 'Fashion Dimension 6 Code';
+            ToolTip = 'Specifies the Fashion Dimension 6 Code.';
             TableRelation = "BET FN Fashion Dimension 6";
         }
         field(5079357; "BET FN FDim7"; Code[20])
@@ -607,6 +622,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,7,1';
             Caption = 'Fashion Dimension 7 Code';
+            ToolTip = 'Specifies the Fashion Dimension 7 Code.';
             TableRelation = "BET FN Fashion Dimension 7";
         }
         field(5079358; "BET FN FDim8"; Code[20])
@@ -614,6 +630,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,8,1';
             Caption = 'Fashion Dimension 8 Code';
+            ToolTip = 'Specifies the Fashion Dimension 8 Code.';
             TableRelation = "BET FN Fashion Dimension 8";
         }
         field(5079359; "BET FN FDim9"; Code[20])
@@ -621,6 +638,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,9,1';
             Caption = 'Fashion Dimension 9 Code';
+            ToolTip = 'Specifies the Fashion Dimension 9 Code.';
             TableRelation = "BET FN Fashion Dimension 9";
         }
         field(5079360; "BET FN FDim10"; Code[20])
@@ -628,6 +646,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             CaptionClass = '12,10,1';
             Caption = 'Fashion Dimension 10 Code';
+            ToolTip = 'Specifies the Fashion Dimension 10 Code.';
             TableRelation = "BET FN Fashion Dimension 10";
         }
         #region [commission]
@@ -635,6 +654,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
+            ToolTip = 'Specifies the Agent No.';
             TableRelation = "BET FN Agent";
 
             trigger OnValidate()
@@ -649,6 +669,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
+            ToolTip = 'Specifies the Commission Code.';
             TableRelation = "BET FN Commission";
 
             trigger OnValidate()
@@ -668,6 +689,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 "Document No." = field("Document No."),
                 "Document Line No." = field("Line No.")));
             Caption = 'No. of Commission Lines';
+            ToolTip = 'Specifies the number of Commission Lines.';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -686,6 +708,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Proposal No.';
+            ToolTip = 'Specifies the Order Proposal No.';
             Editable = false;
         }
         field(5079368; "BET FN No Of Order"; Integer)
@@ -700,6 +723,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Net Outstanding Amount';
+            ToolTip = 'Specifies the Net Outstanding Amount.';
             Editable = false;
 
             trigger OnValidate()
@@ -728,6 +752,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Net Outstanding Amount (LCY)';
+            ToolTip = 'Specifies the Net Outstanding Amount (LCY).';
             Editable = false;
         }
         field(5079372; "BET FN Gross Sales Profit Pctg"; Decimal)
@@ -742,27 +767,32 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Outstanding Gross Sales Amount';
+            ToolTip = 'Specifies the Outstanding Gross Sales Amount.';
         }
         field(5079374; "BET FN Outstd Gs Sales Amt LCY"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Outst. Gross Sales Amt. (LCY)';
+            ToolTip = 'Specifies the Outstanding Gross Sales Amount (LCY).';
         }
         field(5079379; "BET FN Purchaser Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
+            ToolTip = 'Specifies the Purchaser Code.';
             TableRelation = "Salesperson/Purchaser";
         }
         field(5079380; "BET FN Purchase Matrix"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Matrix';
+            ToolTip = 'Specifies if the purchase line is a matrix line.';
         }
         field(5079381; "BET FN Due Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Due Date';
+            ToolTip = 'Specifies the Due Date.';
         }
         field(5079382; "BET FN Purchase Type"; Option)
         {
@@ -770,6 +800,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Purchase Type';
             OptionCaption = 'Default,Consigned Goods';
             OptionMembers = Default,"Consigned Goods";
+            ToolTip = 'Specifies the Purchase Type.';
         }
         field(5079383; "BET FN Cancel Reason Code"; Code[10])
         {
@@ -843,16 +874,19 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Created From Advice Line No.';
+            ToolTip = 'Specifies the Created From Advice Line No.';
         }
         field(5079389; "BET FN Created From Advice No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Created From Advice No.';
+            ToolTip = 'Specifies the Created From Advice No.';
         }
         field(5079390; "BET FN Sales Order No Ord Prop"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Order No. Order Proposal';
+            ToolTip = 'Specifies the Sales Order No. Order Proposal.';
             Editable = false;
             TableRelation = if ("Drop Shipment" = const(true)) "Sales Header"."No." where("Document Type" = const(Order));
 
@@ -871,6 +905,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Order Line No. Order Proposal';
+            ToolTip = 'Specifies the Sales Order Line No. Order Proposal.';
             Editable = false;
             TableRelation = if ("Drop Shipment" = const(true)) "Sales Line"."Line No." where("Document Type" = const(Order),
                                                                                             "Document No." = field("Sales Order No."));
@@ -894,6 +929,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 "Source No." = field("Document No."),
                 "Source Line No." = field("Line No.")));
             Caption = 'Outst. Qty. in Warehouse';
+            ToolTip = 'Specifies the Outstanding Quantity in Warehouse.';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -901,12 +937,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Receipt No.';
+            ToolTip = 'Specifies the Posted Warehouse Receipt No.';
             Enabled = false;
         }
         field(5079394; "BET FN Posted Whse Rcpt Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Receipt Line No.';
+            ToolTip = 'Specifies the Posted Warehouse Receipt Line No.';
             Enabled = false;
         }
         field(5079395; "BET FN Vendor Colour Code"; Code[35])
@@ -971,6 +1009,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Company';
+            ToolTip = 'Specifies the Intercompany Destination Company.';
             Editable = false;
             TableRelation = Company;
         }
@@ -978,42 +1017,49 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Subtype';
+            ToolTip = 'Specifies the Intercompany Destination Subtype.';
             Editable = false;
         }
         field(5232602; "BET FN Intercompany Dest No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination No.';
+            ToolTip = 'Specifies the Intercompany Destination No.';
             Editable = false;
         }
         field(5232603; "BET FN Intercompany Dest Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Line No.';
+            ToolTip = 'Specifies the Intercompany Destination Line No.';
             Editable = false;
         }
         field(5232604; "BET FN Shipment No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment No.';
+            ToolTip = 'Specifies the Shipment No.';
             Editable = false;
         }
         field(5232605; "BET FN Shipment Line No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment Line No.';
+            ToolTip = 'Specifies the Shipment Line No.';
             Editable = false;
         }
         field(5232606; "BET FN Posted Sales Doc No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Sales Doc. No.';
+            ToolTip = 'Specifies the Posted Sales Document No.';
             Editable = false;
         }
         field(5232607; "BET FN Posted Sales Doc Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Sales Doc. Line No.';
+            ToolTip = 'Specifies the Posted Sales Document Line No.';
             Editable = false;
         }
         #endregion [intercompany]
@@ -1022,17 +1068,20 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
+            ToolTip = 'Specifies if the purchase line is an innercompany posting.';
         }
         #endregion [innercompany-posting]
         #region [ic-drop-shipping]
         field(5232609; "BET FN Sales Return O. No."; Code[20])
         {
             Caption = 'Sales Return Order No.';
+            ToolTip = 'Specifies the Sales Return Order No.';
             DataClassification = CustomerContent;
         }
         field(5232610; "BET FN Sales Return O. L. No."; Integer)
         {
             Caption = 'Sales Return Order Line No.';
+            ToolTip = 'Specifies the Sales Return Order Line No.';
             DataClassification = CustomerContent;
         }
         #endregion [ic-drop-shipping]
@@ -1041,48 +1090,57 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consignment Type';
+            ToolTip = 'Specifies the Retail Consignment Type.';
         }
         field(5407701; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5407702; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(5407703; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
+            ToolTip = 'Specifies the Source No.';
         }
         field(5407704; "BET FN Source Line No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Line No.';
+            ToolTip = 'Specifies the Source Line No.';
         }
         field(5407705; "BET FN Source Entry No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
+            ToolTip = 'Specifies the Source Entry No.';
         }
         field(5407706; "BET FN Phys. Inventory"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Phys. Inventory';
+            ToolTip = 'Specifies if the purchase line is related to a physical inventory.';
             Editable = false;
         }
         field(5407707; "BET FN Phys. Inv. Doc. No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Doc. No.';
+            ToolTip = 'Specifies the Physical Inventory Document No.';
             Editable = false;
         }
         field(5407708; "BET FN Phys. Qty. (Calculated)"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Qty. (Calculated)';
+            ToolTip = 'Specifies the quantity calculated for the physical inventory.';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
@@ -1090,6 +1148,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Qty. (Phys. Inventory)';
+            ToolTip = 'Specifies the quantity from the physical inventory.';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
@@ -1097,12 +1156,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Charge Line';
+            ToolTip = 'Specifies if the purchase line is a freight charge line.';
         }
         field(5407711; "BET FN IN INVOICE Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVOIC Qty.';
+            ToolTip = 'Specifies the IN INVOIC Quantity.';
             DecimalPlaces = 0 : 5;
         }
         field(5407712; "BET FN Diff Qty IN INVOIC"; Decimal)
@@ -1110,6 +1171,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference Qty. IN INVOIC';
+            ToolTip = 'Specifies the Difference Quantity IN INVOIC.';
             DecimalPlaces = 0 : 5;
         }
         field(5407713; "BET FN IN INVOICE Dir Ut Cst"; Decimal)
@@ -1119,6 +1181,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'IN INVOIC Direct Unit Cost';
+            ToolTip = 'Specifies the IN INVOIC Direct Unit Cost.';
         }
         field(5407714; "BET FN IN INVOICE Amount"; Decimal)
         {
@@ -1127,12 +1190,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'IN INVOIC Amount';
+            ToolTip = 'Specifies the IN INVOIC Amount.';
         }
         field(5407715; "BET FN Diff Amt IN INVOIC"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference Amount IN INVOIC';
+            ToolTip = 'Specifies the Difference Amount IN INVOIC.';
             DecimalPlaces = 2 : 5;
         }
         field(5407716; "BET FN IN INVOIC Line DiscPctg"; Decimal)
@@ -1140,6 +1205,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVOIC Line Discount %';
+            ToolTip = 'Specifies the IN INVOIC Line Discount %.';
             DecimalPlaces = 0 : 5;
             MaxValue = 100;
             MinValue = 0;
@@ -1165,6 +1231,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Last Item Ledger Entry No.';
+            ToolTip = 'Specifies the Last Item Ledger Entry No.';
             TableRelation = "Item Ledger Entry"."Entry No.";
             Editable = false;
         }
@@ -1212,12 +1279,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
 
             Caption = 'Comp. Document No.';
+            ToolTip = 'Specifies the Component Document No.';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         field(5407833; "BET FN Component Prov Line No"; Integer)
         {
             Caption = 'Purch. Comp. Document Line No.';
+            ToolTip = 'Specifies the Component Providing Line No.';
             DataClassification = CustomerContent;
         }
         #endregion FN KBS
@@ -1297,6 +1366,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Plan Document';
+            ToolTip = 'Specifies the Currency Plan Document.';
             TableRelation = "BET FN Currency Plan Header";
         }
         #endregion currency-planning
