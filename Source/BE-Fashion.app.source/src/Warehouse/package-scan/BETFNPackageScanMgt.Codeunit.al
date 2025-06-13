@@ -62,6 +62,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         PackageNotFoundErr: Label 'There is no posted package %1.', Comment = '%1: Package ID';
         PackageScannedErr: Label 'Package %1 was already scanned.', Comment = '%1: Package ID';
     begin
+        OnBeforeInsertPackageFromScanfield(ScannedNo, BETFNPackageScanHeader, Cancel);
         if ScannedNo = '' then
             exit;
 
@@ -534,4 +535,10 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     local procedure OnAfterSetFlagOnPackageArchive(var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPackageFromScanfield(var ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; var Cancel: Boolean)
+    begin
+    end;
+
 }
