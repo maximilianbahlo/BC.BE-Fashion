@@ -585,14 +585,16 @@ codeunit 5079459 "BET FN EDI Mgt"
                 OnBeforeCreateLineFieldWriteField(RecRef_PTR, Line_P, ColIndex_L, ConstSeparator_P, IsHandled);
                 if not IsHandled then begin
                     FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
-                    if ColIndex_L < EndFieldNo_P then
+                    if ((ColIndex_L < EndFieldNo_P)
+                    or (ColIndex_L = OUTORDRSPLine.FieldNo("Colour Descr.")) // quick fix for issue #38288
+                    or (ColIndex_L = OUTORDRSPLine.FieldNo("Item Descr."))) then
                         Line_P := Line_P + Format(FieldRef_LFR.Value()) + ConstSeparator_P
                     else
                         Line_P := Line_P + Format(FieldRef_LFR.Value());
                 end;
             end;
 
-            if (ColIndex_L = 1039) or (ColIndex_L = 1040) then
+            if (ColIndex_L = OUTORDRSPLine.FieldNo("Colour Descr.")) or (ColIndex_L = OUTORDRSPLine.FieldNo("Item Descr.")) then // quick fix for issue #38288
                 ColIndex_L := TempColIndex; // restore original column index
         end;
 
