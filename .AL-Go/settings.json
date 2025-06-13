@@ -19,7 +19,7 @@
     "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
   "vsixFile": "latest",
-  "failOn": "Warning",
+  "failOn": "warning",
   "rulesetFile": "Source\\BE-Fashion.app.source\\rulesets\\BE-Fashion.ruleset.json",
   "repoVersion": "26.2",
   "artifact": "//*//latest",
