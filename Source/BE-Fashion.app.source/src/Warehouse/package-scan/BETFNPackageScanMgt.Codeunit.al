@@ -113,6 +113,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
             BETFNPackageScanLine."Ship-to Country/Region Code" := BETFNPackageHeaderArchive."Ship-to Country/Region Code";
             BETFNPackageScanLine."Destination No." := BETFNPackageHeaderArchive."Destination No.";
             BETFNPackageScanLine."Ship-to Code" := BETFNPackageHeaderArchive."Ship-to Code";
+            OnBeforeInsertPackageScanLine(BETFNPackageScanLine, BETFNPackageHeaderArchive, BETFNPackageScanHeader);
             BETFNPackageScanLine.Insert(true);
         end;
 
@@ -538,6 +539,11 @@ codeunit 5079316 "BET FN Package Scan Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertPackageFromScanfield(var ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; var Cancel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPackageScanLine(var BETFNPackageScanLine: Record "BET FN Package Scan Line"; BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header")
     begin
     end;
 
