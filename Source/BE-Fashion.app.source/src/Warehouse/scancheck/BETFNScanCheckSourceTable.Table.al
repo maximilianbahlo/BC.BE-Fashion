@@ -138,6 +138,13 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Allow Overship';
             ToolTip = 'Specifies if overshipping should be allowed.';
+
+            trigger OnValidate()
+            begin
+                if "Allow Overship" then
+                    if not ("Source Table No." in [Database::"Warehouse Receipt Header", Database::"Purchase Header"]) then
+                        Error(OverShipmentErr);
+            end;
         }
         field(30; "Info Field No. 1"; Integer)
         {
@@ -233,6 +240,9 @@ table 5407680 "BET FN Scan Check Source Table"
     fieldgroups
     {
     }
+
+    var
+        OverShipmentErr: Label 'Overship is only allowed for Warehouse Receipt and Purchase documents.';
 
     local procedure GetFieldname(FieldNo_P: Integer): Text
     var

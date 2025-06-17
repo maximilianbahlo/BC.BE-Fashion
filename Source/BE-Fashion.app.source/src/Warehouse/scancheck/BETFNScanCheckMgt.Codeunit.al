@@ -836,6 +836,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
         ItemVariant: Record "Item Variant";
+        ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
         Size: Code[10];
         SizeRun: Code[10];
@@ -848,8 +849,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
         UnkownBarcodeErr: Label 'Unknown Barcode "%1"', Comment = '%1';
         SingleIdentHaveToBeUniqueErr: Label '%1 already scanned - Singleident Items have to be unique', Comment = 'SerialNo %1';
+        OvershipErr: Label 'Overship not allowed for this document. Qty. Recorded: %1, Qty. Expected: %2', Comment = '%1; %2';
     begin
         BETFNScanCheckHeader.TestField("Scan Finished", false);
+        ScanCheckSourceTable.Get(BETFNScanCheckHeader."Source Type");
 
         if Qty = 0 then
             Qty := 1;
@@ -975,6 +978,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             // 3. Update quantity for the line
         end else begin
             BETFNScanCheckLine.TestField("Line processed", false);
+
+            if not ScanCheckSourceTable."Allow Overship" and not Cancel then
+                if (BETFNScanCheckLine."Qty. Recorded" + Qty) > BETFNScanCheckLine."Qty. Expected" then
+                    Error(OvershipErr, BETFNScanCheckLine."Qty. Recorded" + Qty, BETFNScanCheckLine."Qty. Expected");
 
             if Cancel then
                 BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" - Qty)
