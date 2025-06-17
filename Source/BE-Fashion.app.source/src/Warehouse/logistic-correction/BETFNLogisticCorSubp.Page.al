@@ -17,17 +17,29 @@ page 5407659 "BET FN Logistic Cor Subp"
         {
             repeater(Group)
             {
+                field("Entry Type"; Rec."Entry Type")
+                {
+                }
                 field("Item No."; Rec."Item No.")
                 {
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
+                    Visible = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
                     Editable = false;
+                    Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
+                {
+                    Visible = false;
+                }
+                field(Colour; Rec.Colour)
+                {
+                }
+                field("Colour Text"; Rec."Colour Text")
                 {
                     Visible = false;
                 }
@@ -37,37 +49,31 @@ page 5407659 "BET FN Logistic Cor Subp"
                 field(Size; Rec.Size)
                 {
                 }
-                field(Colour; Rec.Colour)
-                {
-                }
-                field("Colour Text"; Rec."Colour Text")
-                {
-                }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
+                    Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
                     Visible = false;
-                }
-                field("Unit of Measure Code"; Rec."Unit of Measure Code")
-                {
-                    Editable = false;
-                }
-                field("Entry Type"; Rec."Entry Type")
-                {
-                }
-                field(Quantity; Rec.Quantity)
-                {
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                 }
                 field("Zone Code"; Rec."Zone Code")
                 {
+                    Visible = false;
                 }
                 field("Bin Code"; Rec."Bin Code")
                 {
+                    Visible = false;
+                }
+                field(Quantity; Rec.Quantity)
+                {
+                }
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
+                {
+                    Editable = false;
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
@@ -91,9 +97,11 @@ page 5407659 "BET FN Logistic Cor Subp"
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
+                    Visible = false;
                 }
                 field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
+                    Visible = false;
                 }
             }
         }

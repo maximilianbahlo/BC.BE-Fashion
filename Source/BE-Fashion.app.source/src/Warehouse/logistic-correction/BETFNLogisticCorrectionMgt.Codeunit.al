@@ -107,6 +107,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         QtyTotalScanned_P := LogisticCorrectionLine_LT.Quantity;
     end;
 
+    [Obsolete('replaced by BETFNLogisticCorrection.Report', '26.2')]
     procedure GetCompletlyInventory(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; Confirm_P: Boolean)
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";

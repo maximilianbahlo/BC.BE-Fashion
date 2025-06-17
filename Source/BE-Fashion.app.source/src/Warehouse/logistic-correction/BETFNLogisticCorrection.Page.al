@@ -63,7 +63,23 @@ page 5407658 "BET FN Logistic Correction"
                     Editable = false;
                     Importance = Additional;
                 }
+                field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
+                {
+                    Importance = Additional;
+                    Editable = false;
+                }
+                field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
+                {
+                    Importance = Additional;
+                    Editable = false;
+                }
             }
+
+
+
+
+
+
             part(Lines; "BET FN Logistic Cor Subp")
             {
                 Caption = 'Lines';
@@ -139,6 +155,7 @@ page 5407658 "BET FN Logistic Correction"
                         ToolTip = 'Specifies the Item Description.';
                         Caption = 'Item Description';
                         Editable = false;
+                        Importance = Additional;
                     }
                     field("Last Scan Colour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
@@ -165,6 +182,7 @@ page 5407658 "BET FN Logistic Correction"
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
+                        Importance = Additional;
                     }
                     field("Qty. Total Scanned"; QtyTotalScanned_G)
                     {
@@ -173,24 +191,22 @@ page 5407658 "BET FN Logistic Correction"
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
+                        Importance = Additional;
                     }
                 }
             }
+
             group(Informationen)
             {
-                Editable = false;
-                group(Values)
-                {
-                    Caption = 'Values';
-                    field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
-                    {
-                        Importance = Promoted;
-                    }
-                    field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
-                    {
-                        Importance = Promoted;
-                    }
-                }
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37900 - Pending removal -  Group is removed (Refactoring)';
+                ObsoleteTag = '26.2';
+            }
+            group(Values)
+            {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37900 - Pending removal -  Group is removed (Refactoring)';
+                ObsoleteTag = '26.2';
             }
         }
         area(FactBoxes)
@@ -249,15 +265,43 @@ page 5407658 "BET FN Logistic Correction"
                     Caption = 'Get completly Inventory';
                     ToolTip = 'Get completly Inventory';
                     Image = GetEntries;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37900 - Pending removal -  Action is replaced by Get Inventory (Refactoring)';
+                    ObsoleteTag = '26.2';
 
                     trigger OnAction()
                     var
                         LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
+
                     begin
                         Clear(LogisticCorrectionMgt_LC);
+#pragma warning disable AL0432 //Req #37900
                         LogisticCorrectionMgt_LC.GetCompletlyInventory(Rec, true);
+#pragma warning restore AL0432 //Req #37900
                     end;
                 }
+
+                action("Get Inventory")
+                {
+                    Caption = 'Get Inventory';
+                    ToolTip = 'Calculates the inventory of the selected items.';
+                    Image = GetEntries;
+
+                    trigger OnAction()
+                    var
+                        Item: Record Item;
+                        BETFNLogisticCorrection: Report "BET FN Logistic Correction";
+                    begin
+                        Item.Reset();
+                        Item.SetFilter("Location Filter", Rec."Location Code");
+                        Clear(BETFNLogisticCorrection);
+                        BETFNLogisticCorrection.SetBETFNLogisticCorrectionHdr(Rec);
+                        BETFNLogisticCorrection.SetTableView(Item);
+                        BETFNLogisticCorrection.RunModal();
+                    end;
+                }
+
             }
             group("P&osting")
             {
@@ -285,8 +329,15 @@ page 5407658 "BET FN Logistic Correction"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432 //Req #37900
                 actionref("Get completly Inventory_Promoted"; "Get completly Inventory")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37900 - Pending removal -  Action is replaced by Get Inventory (Refactoring)';
+                    ObsoleteTag = '26.2';
+                }
+#pragma warning restore AL0432 //Req #37900
+                actionref("Get Inventory_Promoted"; "Get Inventory")
                 {
                 }
                 actionref(Post_Promoted; Post)

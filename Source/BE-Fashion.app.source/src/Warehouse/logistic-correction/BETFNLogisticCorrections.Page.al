@@ -36,12 +36,14 @@ page 5407657 "BET FN Logistic Corrections"
                 }
                 field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
+                    Visible = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
                 }
                 field("Document Date"; Rec."Document Date")
                 {
+                    Visible = false;
                 }
                 field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                 {
