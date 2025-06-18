@@ -79,13 +79,23 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
     procedure CreateKeepInStockQtyFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; DoNotDeleteExistingKeepInStockQty_P: Boolean)
     var
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
-        Customer_LT: Record Customer;
         SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        LocationCode_L: Code[10];
     begin
-        Customer_LT.Get(SalesHeader_PT."Sell-to Customer No.");
-        Customer_LT.TestField(Customer_LT."BET FN Transfer Customer", true);
-        Customer_LT.TestField(Customer_LT."BET FN Transfer Cust Loc Code");
+        if not SalesHeader_PT."BET FN Transfer Customer" and not SalesHeader_PT."BET FN Shadow Loc Customer" then
+            exit;
+
+        Clear(LocationCode_L);
+        if SalesHeader_PT."BET FN Transfer Customer" then begin
+            SalesHeader_PT.TestField("BET FN Transfer Cust Loc Code");
+            LocationCode_L := SalesHeader_PT."BET FN Transfer Cust Loc Code";
+        end;
+
+        if SalesHeader_PT."BET FN Shadow Loc Customer" then begin
+            SalesHeader_PT.TestField("BET FN Shadow Location Code");
+            LocationCode_L := SalesHeader_PT."BET FN Shadow Location Code"
+        end;
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document Type", "Document No.", Type, "No.");
@@ -100,15 +110,15 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
                     KeepinStockQuantities_LT.Reset();
                     KeepinStockQuantities_LT.SetRange("Item No.", SalesLine_LT."No.");
                     KeepinStockQuantities_LT.SetRange("Variant Code", SalesLine_LT."Variant Code");
-                    KeepinStockQuantities_LT.SetRange("Location Code", SalesLine_LT."Location Code");
+                    KeepinStockQuantities_LT.SetRange("Location Code", LocationCode_L);
                     if not KeepinStockQuantities_LT.IsEmpty() then
                         KeepinStockQuantities_LT.DeleteAll();
                 end;
-                if not KeepinStockQuantities_LT.Get(SalesLine_LT."No.", SalesLine_LT."Variant Code", Customer_LT."BET FN Transfer Cust Loc Code", SalesHeader_PT."Shipment Date") then begin
+                if not KeepinStockQuantities_LT.Get(SalesLine_LT."No.", SalesLine_LT."Variant Code", LocationCode_L, SalesHeader_PT."Shipment Date") then begin
                     KeepinStockQuantities_LT.Init();
                     KeepinStockQuantities_LT.Validate("Item No.", SalesLine_LT."No.");
                     KeepinStockQuantities_LT.Validate("Variant Code", SalesLine_LT."Variant Code");
-                    KeepinStockQuantities_LT.Validate("Location Code", Customer_LT."BET FN Transfer Cust Loc Code");
+                    KeepinStockQuantities_LT.Validate("Location Code", LocationCode_L);
                     KeepinStockQuantities_LT."Starting Date" := SalesHeader_PT."Shipment Date";
                     KeepinStockQuantities_LT."Keep in Stock Quantity" := SalesLine_LT.Quantity;
 
