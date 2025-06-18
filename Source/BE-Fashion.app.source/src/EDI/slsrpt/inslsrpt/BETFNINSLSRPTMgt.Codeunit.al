@@ -560,6 +560,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         IsNotEqualToMasterDataErr: Label '%1 is not equal to Master Data', Comment = '%1';
         PostingDateNotAllowedErr: Label 'Posting Date not allowed.';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
 
         EDIErrorCodesSetup_LT.Get();
@@ -711,12 +712,14 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 exit(false);
             end;
 
-        if Customer_LT."Currency Code" <> INSLSRPTHeader_PT."Currency Code (internal)" then begin
-            INSLSRPTLine_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IsNotEqualToMasterDataErr, INSLSRPTHeader_PT.FieldCaption("Currency Code (internal)"));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-        end;
+        OnCheckInternalCustomerCodesBeforeCheckCurrency(Customer_LT, INSLSRPTHeader_PT, INSLSRPTLine_PT, IsHandled);
+        if not IsHandled then
+            if Customer_LT."Currency Code" <> INSLSRPTHeader_PT."Currency Code (internal)" then begin
+                INSLSRPTLine_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(IsNotEqualToMasterDataErr, INSLSRPTHeader_PT.FieldCaption("Currency Code (internal)"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
 
         Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
         CheckedCustomer_PTT.Init();
@@ -1884,5 +1887,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalculateUnitPrice(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; Customer: Record Customer; Currency: Record Currency; ItemVariant_LT: Record "Item Variant")
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckInternalCustomerCodesBeforeCheckCurrency(Customer: Record Customer; var INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line"; var IsHandled: Boolean)
+    begin
+
     end;
 }
