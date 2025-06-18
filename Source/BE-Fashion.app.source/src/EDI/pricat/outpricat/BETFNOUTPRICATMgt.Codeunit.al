@@ -485,28 +485,37 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Größengnag
-        if SalesLine_PT."BET FN Size Run" = '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Size 1"));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Size 1"));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeCheckSizeRun(SalesLine_PT, IsHandled);
+        if not IsHandled then
+            if SalesLine_PT."BET FN Size Run" = '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Size 1"));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                  EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Size 1"));
+            end;
 
         //Größe
-        if SalesLine_PT."BET FN Size" = '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Size 2"));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Size 2"));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeCheckSize(SalesLine_PT, IsHandled);
+        if not IsHandled then
+            if SalesLine_PT."BET FN Size" = '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Size 2"));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Size 2"));
+            end;
 
         //Farbe Beschreibung
-        if (not ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour")) or (ColoursAssigned_LT."Colour Description" = '') then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Colour Description"));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Colour Description"));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeCheckColourDescription(SalesLine_PT, ColoursAssigned_LT, IsHandled);
+        if not IsHandled then
+            if (not ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour")) or (ColoursAssigned_LT."Colour Description" = '') then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Colour Description"));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Colour Description"));
+            end;
 
         //Lieferanten Artikelbezeichnung
         if (not Item_LT.Get(SalesLine_PT."No.")) or (Item_LT.Description = '') then begin
@@ -517,12 +526,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Listenpreis EK
-        if SalesLine_PT."Unit Price" = 0 then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Catalog Price Purchase"));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Catalog Price Purchase"));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeCatalogPricePurchase(SalesLine_PT, IsHandled);
+        if not IsHandled then
+            if SalesLine_PT."Unit Price" = 0 then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Catalog Price Purchase"));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Catalog Price Purchase"));
+            end;
 
         //Währung, codiert (EK)
         if EDIMgt_PC.GetEDICurrency(SalesLine_PT."Currency Code") = '' then begin
@@ -533,12 +545,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Empf. VK-Preis
-        if EDIPartner_LT."Sugg. Retail Price Mandatory" and (SalesLine_PT."BET FN Suggested Retail Price" = 0) and (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Quote) then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeSuggestedRetailPrice(SalesLine_PT, IsHandled);
+        if not IsHandled then
+            if EDIPartner_LT."Sugg. Retail Price Mandatory" and (SalesLine_PT."BET FN Suggested Retail Price" = 0) and (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Quote) then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                  EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
+            end;
 
         //Währung, codiert (VK)
         if EDIMgt_PC.GetEDICurrency(SalesLine_PT."Currency Code") = '' then begin
@@ -565,12 +580,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //Farbcode
-        if SalesLine_PT."BET FN Colour" = '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption(Colour));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption(Colour));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeColour(SalesLine_PT, IsHandled);
+        if not IsHandled then
+            if SalesLine_PT."BET FN Colour" = '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption(Colour));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                    EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption(Colour));
+            end;
 
         //Produktgruppe des Lieferanten
         if (not Item_LT.Get(SalesLine_PT."No.")) or (Item_LT."Item Category Code" = '') then begin
@@ -753,20 +771,24 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(SalesLine_PT."Sell-to Customer No.", 0));
 
-        OUTPRICATLine_LT.Init();
-        OUTPRICATLine_LT."Document No." := OUTPRICATHeader_PT."No.";
-        OUTPRICATLine_LT."Line No." := NextLineNo_P * 10000;
-        OUTPRICATLine_LT.Insert();
-
-        //Artikel-Infos holen
-        Item_LT.Get(SalesLine_PT."No.");
-        ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour");
         IsHandled := false;
-        OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT, EAN_LT, IsHandled);
-        if not IsHandled then
-            EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
-        Season_LT.Get(SalesLine_PT."BET FN Season");
-        Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
+        OnBeforeCreatePRICATLineFromSalesLine(SalesLine_PT, OUTPRICATLine_LT, EDIPartner_LT, Item_LT, ColoursAssigned_LT, EAN_LT, Season_LT, Customer_LT, IsHandled);
+        if not IsHandled then begin
+            OUTPRICATLine_LT.Init();
+            OUTPRICATLine_LT."Document No." := OUTPRICATHeader_PT."No.";
+            OUTPRICATLine_LT."Line No." := NextLineNo_P * 10000;
+            OUTPRICATLine_LT.Insert();
+
+            //Artikel-Infos holen
+            Item_LT.Get(SalesLine_PT."No.");
+            ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour");
+            IsHandled := false;
+            OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT, EAN_LT, IsHandled);
+            if not IsHandled then
+                EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
+            Season_LT.Get(SalesLine_PT."BET FN Season");
+            Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
+        end;
 
         //Zeile befüllen
         OUTPRICATLine_LT."Record Key" := ConstMessageName_L;
@@ -1135,6 +1157,41 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePRICATFromSalesQuoteOrOrderAfterCreatePRICATLineFromSalesLine(var OUTPRICATHeader: Record "BET FN OUT PRICAT Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeCheckSizeRun(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeCheckSize(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeCheckColourDescription(var SalesLine: Record "Sales Line"; var ColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeCatalogPricePurchase(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeSuggestedRetailPrice(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeColour(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePRICATLineFromSalesLine(var SalesLine: Record "Sales Line"; var OUTPRICATLine: Record "BET FN OUT PRICAT Line"; EDIPartner: Record "BET FN EDI Partner"; var Item: Record Item; var ColoursAssigned: Record "BET FN Colours Assigned"; var EAN: Record "BET FN EAN"; var Season: Record "BET FN Season"; var Customer: Record Customer; var IsHandled: Boolean)
     begin
     end;
 }
