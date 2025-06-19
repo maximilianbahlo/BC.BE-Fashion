@@ -149,15 +149,17 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         case WarehouseReceiptLine_PT."Source Type" of
             Database::"Purchase Line":
                 begin
+                    if not WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.") then
+                        exit;
+
                     if WarehouseReceiptLine_PT."Qty. to Receive" > WarehouseReceiptLine_PT."Qty. Outstanding" then
-                        WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
-                    if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
-                        if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then begin
-                            // OverShipAllowed_G :=true;
-                            WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
-                            WarehouseReceiptHeader_LT.Modify();
-                        end else
-                            Error('');  // this is necessary here since no error here would result in an endless loop
+                        if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
+                            if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then begin
+                                // OverShipAllowed_G :=true;
+                                WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
+                                WarehouseReceiptHeader_LT.Modify();
+                            end else
+                                Error('');  // this is necessary here since no error here would result in an endless loop
                 end;
 
             Database::"BET FN Advice Line":
