@@ -118829,7 +118829,7 @@
         </trans-unit>
         <trans-unit id="Table 2403248914 - Field 3123079171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lot Quantity Base</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lotbasismenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Print Matrix Container - Field Lot Quantity Base - Property Caption</note>
         </trans-unit>
@@ -140672,6 +140672,12 @@
           <target state="translated">Scanprüfung Herkunfstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3652086203 - NamedType 394944741" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overship is only allowed for Warehouse Receipt and Purchase documents.</source>
+          <target state="needs-translation"></target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - NamedType OverShipmentErr</note>
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 1932731961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Allow complete confirmation field.</source>
@@ -163124,6 +163130,12 @@
           <target state="translated">%1 wurde bereits gescannt - Artikel von Typ Einzelident müssen eindeutig sein.</target>
           <note from="Developer" annotates="general" priority="2">SerialNo %1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ControlScan - NamedType SingleIdentHaveToBeUniqueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 17461940 - NamedType 3167964059" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overship not allowed for this document. Qty. Recorded: %1, Qty. Expected: %2</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ControlScan - NamedType OvershipErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 1040123187 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Type %1 is not valid for the Document %2</source>
@@ -269339,13 +269351,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3492133784 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1558565962">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelkategorie Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Lines Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3492133784 - Control 104465623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1558565962">
           <source>Specifies the Vendor Item No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Kreditoren-Artikelnr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Lines Ext - Control BET FN Vendor Item No. - Property ToolTip</note>
         </trans-unit>
@@ -270803,7 +270815,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3410655049 - Control 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2047188335">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelkategorie Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Lines Ext - Control BET FN Item Category Code - Property ToolTip</note>
         </trans-unit>
@@ -285665,7 +285677,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2910931933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Agent No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Vertreternr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Agent No - Property ToolTip</note>
         </trans-unit>
@@ -285677,7 +285689,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 122614835 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Amount (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Betrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Amount LCY - Property ToolTip</note>
         </trans-unit>
@@ -285689,7 +285701,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1334012374 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Assigned Order Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zugeordnete Bestellzeilennr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Assigned Order Line No - Property ToolTip</note>
         </trans-unit>
@@ -285701,7 +285713,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 397147563 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the attached Item Line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zugeordnete Artikelzeile an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Attached To Item Line - Property ToolTip</note>
         </trans-unit>
@@ -285755,7 +285767,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4081266047 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies if the purchase document line should be canceled.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an ob die Bestelldokumentenzeile storniert werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Cancel Posting - Property ToolTip</note>
         </trans-unit>
@@ -285779,7 +285791,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2640380808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the User that canceled purchase document line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Benutzer an, der die Bestelldokumentenzeile storniert hat.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Cancel User - Property ToolTip</note>
         </trans-unit>
@@ -285869,7 +285881,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 694380109 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Commission Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Kommissionscode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Commission Code - Property ToolTip</note>
         </trans-unit>
@@ -285893,7 +285905,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 810505410 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Component Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. des Komponentendokuments an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Prov Doc No - Property ToolTip</note>
         </trans-unit>
@@ -285905,7 +285917,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1903333932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Component Providing Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Zeilen-Nr. der Komponenten-Bereitstellung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Component Prov Line No - Property ToolTip</note>
         </trans-unit>
@@ -285929,7 +285941,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3143421930 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Created From Advice Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die "Erstellt aus Aviszeile Nr." an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Created From Advc Ln No - Property ToolTip</note>
         </trans-unit>
@@ -285941,7 +285953,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3532033068 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Created From Advice No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die "Erstellt aus Avis Nr." an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Created From Advice No - Property ToolTip</note>
         </trans-unit>
@@ -285953,7 +285965,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 699422748 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Currency Plan Document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Währungsplan Dokument an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Currency Plan Document - Property ToolTip</note>
         </trans-unit>
@@ -285965,7 +285977,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3532779703 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Difference Amount IN INVOIC.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Differenzbetrag der IN INVOIC an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Diff Amt IN INVOIC - Property ToolTip</note>
         </trans-unit>
@@ -285977,7 +285989,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4088054643 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Difference Quantity IN INVOIC.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Differenzmenge der IN INVOIC an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Diff Qty IN INVOIC - Property ToolTip</note>
         </trans-unit>
@@ -285989,19 +286001,19 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1454096406 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Division Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Abteilungscode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Division - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1454096406 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Division Code</source>
-          <target state="needs-adaptation">Abteilungscode</target>
+          <target state="translated">Abteilungscode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Division - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 84624621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Due Date.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Fälligkeitsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Due Date - Property ToolTip</note>
         </trans-unit>
@@ -286025,7 +286037,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 376633152 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 1 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 1 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim1 - Property ToolTip</note>
         </trans-unit>
@@ -286037,7 +286049,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3019200344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 10 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 10 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim10 - Property ToolTip</note>
         </trans-unit>
@@ -286049,7 +286061,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1014329769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 2 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 2 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim2 - Property ToolTip</note>
         </trans-unit>
@@ -286061,7 +286073,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1652026386 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 3 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 3 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim3 - Property ToolTip</note>
         </trans-unit>
@@ -286073,7 +286085,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2289723003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 4 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 4 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim4 - Property ToolTip</note>
         </trans-unit>
@@ -286085,7 +286097,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2927419620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 5 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 5 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim5 - Property ToolTip</note>
         </trans-unit>
@@ -286097,7 +286109,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3565116237 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 6 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 6 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim6 - Property ToolTip</note>
         </trans-unit>
@@ -286109,7 +286121,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4202812854 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 7 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 7 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim7 - Property ToolTip</note>
         </trans-unit>
@@ -286121,7 +286133,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3227298191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 8 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 8 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim8 - Property ToolTip</note>
         </trans-unit>
@@ -286133,7 +286145,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3864994808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Fashion Dimension 9 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 9 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN FDim9 - Property ToolTip</note>
         </trans-unit>
@@ -286145,7 +286157,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3624029528 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies if the purchase line is a freight charge line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Bestelldokumentenzeile eine Frachtkostenzeile ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Freight Charge Line - Property ToolTip</note>
         </trans-unit>
@@ -286205,7 +286217,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2487648701 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the IN INVOIC Line Discount %.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den IN INVOIC Zeilenrabatt in % an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOIC Line DiscPctg - Property ToolTip</note>
         </trans-unit>
@@ -286217,7 +286229,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2024130899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the IN INVOIC Amount.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den IN INVOIC Betrag an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOICE Amount - Property ToolTip</note>
         </trans-unit>
@@ -286229,7 +286241,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4078769025 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the IN INVOIC Direct Unit Cost.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den EK-Preis ohne Mwst. aus der IN INVOIC an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOICE Dir Ut Cst - Property ToolTip</note>
         </trans-unit>
@@ -286241,7 +286253,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3291595722 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the IN INVOIC Quantity.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die IN INVOIC Menge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOICE Quantity - Property ToolTip</note>
         </trans-unit>
@@ -286253,7 +286265,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1979968918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Intercompany Destination Company.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Zielfirma an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Intercompany Dest Co - Property ToolTip</note>
         </trans-unit>
@@ -286265,7 +286277,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 823875183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Intercompany Destination Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Ziel-Zeilennr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Intercompany Dest Ln No - Property ToolTip</note>
         </trans-unit>
@@ -286277,7 +286289,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2320403097 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Intercompany Destination No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Ziel-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Intercompany Dest No - Property ToolTip</note>
         </trans-unit>
@@ -286289,7 +286301,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1065050746 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Intercompany Destination Subtype.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Ziel-Unterart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Intercompany Dest Subt - Property ToolTip</note>
         </trans-unit>
@@ -286301,7 +286313,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 380316740 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies if the purchase line is an innercompany posting.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an ob die Bestelldokumentenzeile eine Intercompany Buchung ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Is Innercompany Posting - Property ToolTip</note>
         </trans-unit>
@@ -286337,7 +286349,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4076420048 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Last Item Ledger Entry No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die "Letzte Artikelposten-Nr." an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Last Item Ledg. E. No. - Property ToolTip</note>
         </trans-unit>
@@ -286391,7 +286403,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3507797810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Main Waregroup Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Hauptwarengruppe Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Main Waregroup - Property ToolTip</note>
         </trans-unit>
@@ -286403,7 +286415,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4007814550 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Net Outstanding Amount.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Netto Restbetrag an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Net Outstanding Amount - Property ToolTip</note>
         </trans-unit>
@@ -286415,7 +286427,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1787387020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Net Outstanding Amount (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Netto Restbetrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Net Outstanding Amt LCY - Property ToolTip</note>
         </trans-unit>
@@ -286445,7 +286457,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 419232949 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the number of Commission Lines.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Anzahl an Kommissionszeilen an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN No Of Commission Lines - Property ToolTip</note>
         </trans-unit>
@@ -286463,7 +286475,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4285768652 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Order Proposal No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Bestellvorschlags-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Order Proposal No - Property ToolTip</note>
         </trans-unit>
@@ -286487,7 +286499,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2373913989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Order Type (variable).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Bestelltyp (variabel) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Order Type Variable - Property ToolTip</note>
         </trans-unit>
@@ -286499,7 +286511,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 712201469 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Outstanding Quantity in Warehouse.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Restmenge im Lager an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Outstanding Qty In Whse - Property ToolTip</note>
         </trans-unit>
@@ -286511,7 +286523,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 476101542 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Outstanding Gross Sales Amount.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Restbetrag des Bruttoverkaufsbetrag an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Outstd Gs Sales Amt - Property ToolTip</note>
         </trans-unit>
@@ -286523,7 +286535,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2543049080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Outstanding Gross Sales Amount (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Restbetrag des Bruttoverkaufsbetrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Outstd Gs Sales Amt LCY - Property ToolTip</note>
         </trans-unit>
@@ -286535,7 +286547,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3070993715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Physical Inventory Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. des Inventurauftrages an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Phys. Inv. Doc. No. - Property ToolTip</note>
         </trans-unit>
@@ -286547,7 +286559,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 921061183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies if the purchase line is related to a physical inventory.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Bestelldokumentenzeile mit einem Inventurauftrag verknüpft ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Phys. Inventory - Property ToolTip</note>
         </trans-unit>
@@ -286559,7 +286571,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2455876072 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the quantity calculated for the physical inventory.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die berechnete Menge des Inventurauftrages an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Phys. Qty. (Calculated) - Property ToolTip</note>
         </trans-unit>
@@ -286571,7 +286583,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2291955801 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the quantity from the physical inventory.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Menge des Inventurauftrages an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Phys. Qty. (Phys. Inv.) - Property ToolTip</note>
         </trans-unit>
@@ -286583,7 +286595,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2366829363 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Posted Sales Document Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. der gebuchten Verkaufsdokumentenzeile an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Posted Sales Doc Ln No - Property ToolTip</note>
         </trans-unit>
@@ -286595,7 +286607,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 187218621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Posted Sales Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. des gebuchten Verkaufsdokuments an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Posted Sales Doc No - Property ToolTip</note>
         </trans-unit>
@@ -286607,7 +286619,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 765307527 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Posted Warehouse Receipt Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. der gebuchten Wareneingangszeile an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Posted Whse Rcpt Ln No - Property ToolTip</note>
         </trans-unit>
@@ -286619,7 +286631,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2579882449 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Posted Warehouse Receipt No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. des gebuchten Wareneingangs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Posted Whse Rcpt No - Property ToolTip</note>
         </trans-unit>
@@ -286631,7 +286643,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 80893109 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies if the purchase line is a matrix line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Bestelldokumentenzeile eine Matrixzeile ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Purchase Matrix - Property ToolTip</note>
         </trans-unit>
@@ -286643,7 +286655,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2208985836 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Purchase Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Bestellart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Purchase Type - Property ToolTip</note>
         </trans-unit>
@@ -286661,7 +286673,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2152325409 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Purchaser Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Einkäufer Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Purchaser Code - Property ToolTip</note>
         </trans-unit>
@@ -286703,7 +286715,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 626673873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Retail Consignment Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Einzelhandelkonsignationstyp an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Retail Consignment Type - Property ToolTip</note>
         </trans-unit>
@@ -286715,7 +286727,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 535808375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Sales Order Line No. Order Proposal.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Verkaufsauftragszeilen-Nr. (Bestellvorschlag) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Sales Ord LnNo OrdPrpsl - Property ToolTip</note>
         </trans-unit>
@@ -286727,7 +286739,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1558458988 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Sales Order No. Order Proposal.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Verkaufsauftrags-Nr. (Bestellvorschlag) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Sales Order No Ord Prop - Property ToolTip</note>
         </trans-unit>
@@ -286739,7 +286751,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 877511183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Sales Return Order Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Verkaufsreklamationszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Sales Return O. L. No. - Property ToolTip</note>
         </trans-unit>
@@ -286751,7 +286763,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1051823753 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Sales Return Order No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Verkaufsreklamations-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Sales Return O. No. - Property ToolTip</note>
         </trans-unit>
@@ -286787,7 +286799,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1686729666 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Season Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Saisonart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Season Type - Property ToolTip</note>
         </trans-unit>
@@ -286817,7 +286829,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3452742776 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Shipment Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Lieferungszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment Line No - Property ToolTip</note>
         </trans-unit>
@@ -286829,7 +286841,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2603618022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Shipment No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Lieferungs-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment No - Property ToolTip</note>
         </trans-unit>
@@ -286865,7 +286877,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3642352541 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Source Entry No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunfts Lfd. Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Source Entry No - Property ToolTip</note>
         </trans-unit>
@@ -286877,7 +286889,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4019785915 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Source Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Source Line No - Property ToolTip</note>
         </trans-unit>
@@ -286889,7 +286901,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 618464921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunfts-Nr. an</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Source No - Property ToolTip</note>
         </trans-unit>
@@ -286901,7 +286913,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2622965614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Source Subtype.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftsunterart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Source Subtype - Property ToolTip</note>
         </trans-unit>
@@ -286913,7 +286925,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 1917784426 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Source Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftsart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Source Type - Property ToolTip</note>
         </trans-unit>
@@ -294083,7 +294095,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 122614835 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Amount (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Betrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Amount LCY - Property ToolTip</note>
         </trans-unit>
@@ -294095,7 +294107,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2605110992 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the attached Block Order Line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zugeordnete Blockauftragszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Attached To Blk Ord Ln - Property ToolTip</note>
         </trans-unit>
@@ -294107,7 +294119,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3965136297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the attached Block Order No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zugeordnete Blockauftrags-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Attached To Blk Ord No - Property ToolTip</note>
         </trans-unit>
@@ -294119,7 +294131,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 397147563 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the attached item line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zugeordnete Artikelzeile an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Attached To Item Line - Property ToolTip</note>
         </trans-unit>
@@ -294131,7 +294143,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2825899512 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies if the sales document line is part of a Block Order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Verkaufsdokumentenzeile teil eines Blockauftrages ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Block Order - Property ToolTip</note>
         </trans-unit>
@@ -294143,7 +294155,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 245404273 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Block Order Quantity.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Blockauftragsmenge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Block Order Quantity - Property ToolTip</note>
         </trans-unit>
@@ -294155,7 +294167,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 550801012 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Brand Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Markencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Brand - Property ToolTip</note>
         </trans-unit>
@@ -294167,7 +294179,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 601592855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Business Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Geschäftstyp an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Business Type - Property ToolTip</note>
         </trans-unit>
@@ -294197,7 +294209,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1071804776 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Cancel Reason Code.</source>
-          <target state="needs-adaptation">Gibt den Wert des Feldes Stornogrundcode an.</target>
+          <target state="translated">Gibt den Stornogrund Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Cancel Reason Code - Property ToolTip</note>
         </trans-unit>
@@ -294233,7 +294245,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2545458810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Canceled Amount (LCY).</source>
-          <target state="needs-adaptation">Gibt den Wert des Feldes Stornobetrag (MW) an. </target>
+          <target state="translated">Gibt den Stornobetrag (MW) an. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Canceled Amount LCY - Property ToolTip</note>
         </trans-unit>
@@ -294305,7 +294317,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 810505410 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Component Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Komponenten Dokumenten-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Component Prov Doc No - Property ToolTip</note>
         </trans-unit>
@@ -294317,7 +294329,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1903333932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Purchase Component Document Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Bestellkomponenten Dokumentenzeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Component Prov Line No - Property ToolTip</note>
         </trans-unit>
@@ -294329,7 +294341,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 4292978809 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Customer Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Kundentyp an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Customer Type - Property ToolTip</note>
         </trans-unit>
@@ -294341,7 +294353,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3489408044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Discount Amount Gross (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Brutto Rabattbetrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Discount Amount Gs LCY - Property ToolTip</note>
         </trans-unit>
@@ -294353,7 +294365,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1454096406 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Division Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Abteilungscode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Division - Property ToolTip</note>
         </trans-unit>
@@ -294365,7 +294377,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 84624621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Due Date.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Fälligkeitsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Due Date - Property ToolTip</note>
         </trans-unit>
@@ -294389,7 +294401,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 376633152 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 1 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 1 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim1 - Property ToolTip</note>
         </trans-unit>
@@ -294401,7 +294413,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3019200344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 10 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 10 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim10 - Property ToolTip</note>
         </trans-unit>
@@ -294413,7 +294425,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1014329769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 2 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 2 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim2 - Property ToolTip</note>
         </trans-unit>
@@ -294425,7 +294437,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1652026386 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 3 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 3 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim3 - Property ToolTip</note>
         </trans-unit>
@@ -294437,7 +294449,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2289723003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 4 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 4 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim4 - Property ToolTip</note>
         </trans-unit>
@@ -294449,7 +294461,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2927419620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 5 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 5 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim5 - Property ToolTip</note>
         </trans-unit>
@@ -294461,7 +294473,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3565116237 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 6 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 6 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim6 - Property ToolTip</note>
         </trans-unit>
@@ -294473,7 +294485,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 4202812854 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 7 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 7 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim7 - Property ToolTip</note>
         </trans-unit>
@@ -294485,7 +294497,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3227298191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 8 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 8 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim8 - Property ToolTip</note>
         </trans-unit>
@@ -294497,7 +294509,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3864994808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Fashion Dimension 9 Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Fashion Dimension 9 Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN FDim9 - Property ToolTip</note>
         </trans-unit>
@@ -294509,7 +294521,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1215010974 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the From Return Order Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die "Von Reklamationszeilen-Nr." an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN From Return Order Ln No - Property ToolTip</note>
         </trans-unit>
@@ -294521,7 +294533,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 674455676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the From Return Order No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die "Von Reklamations-Nr." an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN From Return Order No - Property ToolTip</note>
         </trans-unit>
@@ -294545,7 +294557,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1276707434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Drop Shipping Company Name.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Intercompany Drop Shipping Firmenname an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN ICDS Company Name - Property ToolTip</note>
         </trans-unit>
@@ -294557,7 +294569,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 289681343 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Drop Shipping Sales Document Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Drop Shipping Verkaufsdokumentenzeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN ICDS Sales Doc. L. No. - Property ToolTip</note>
         </trans-unit>
@@ -294569,7 +294581,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3758918713 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Drop Shipping Sales Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Intercompany Drop Shipping Verkaufsdokumenten-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN ICDS Sales Doc. No. - Property ToolTip</note>
         </trans-unit>
@@ -294581,7 +294593,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Ident Numbers Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Identifikationsnummern Typ an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Identification Nos Type - Property ToolTip</note>
         </trans-unit>
@@ -294599,7 +294611,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 484347723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Source Company.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Herkunftsfirma an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Intercompany Source Co - Property ToolTip</note>
         </trans-unit>
@@ -294611,7 +294623,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 639018688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Herkunfts-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Intercompany Source No - Property ToolTip</note>
         </trans-unit>
@@ -294623,7 +294635,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2229656515 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Source Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Herkunftszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Intercompany Src Ln No - Property ToolTip</note>
         </trans-unit>
@@ -294635,7 +294647,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1311880142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Source Subtype.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Intercompany Herkunftsunterart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Intercompany Src Subt - Property ToolTip</note>
         </trans-unit>
@@ -294647,7 +294659,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2201276995 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Invoice Discount Amount (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Rechnungsrabattbetrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Invoice Disc Amt LCY - Property ToolTip</note>
         </trans-unit>
@@ -294659,7 +294671,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 380316740 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies if the sales line is an innercompany posting.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Verkaufsdokumentenzeile ein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Is Innercompany Posting - Property ToolTip</note>
         </trans-unit>
@@ -294671,7 +294683,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2699863858 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Label Price (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Etikettenpreis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Label Price LCY - Property ToolTip</note>
         </trans-unit>
@@ -294683,7 +294695,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 274651168 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Latest Shipment Date.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das späteste Warenausgangsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Latest Shipment Date - Property ToolTip</note>
         </trans-unit>
@@ -294737,7 +294749,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3507797810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Main Waregroup Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Hauptwarengruppen Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Main Waregroup - Property ToolTip</note>
         </trans-unit>
@@ -294749,7 +294761,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 4007814550 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Net Outstanding Amount.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Netto Restbetrag an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Net Outstanding Amount - Property ToolTip</note>
         </trans-unit>
@@ -294761,7 +294773,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1787387020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Net Outstanding Amount (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Netto Restbetrag (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Net Outstanding Amt LCY - Property ToolTip</note>
         </trans-unit>
@@ -294803,7 +294815,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 520556522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies if the sales document line is an Option Order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Verkaufsdokumentenzeile ein Optionsauftrag ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Option Order - Property ToolTip</note>
         </trans-unit>
@@ -294815,7 +294827,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2573902711 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Option Order End Date.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Enddatum des Optionsauftrags an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Option Order End Date - Property ToolTip</note>
         </trans-unit>
@@ -294827,7 +294839,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1497268739 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Sales Order Date.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Verkaufsauftragsdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Order Date - Property ToolTip</note>
         </trans-unit>
@@ -294839,7 +294851,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3685401076 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Order Season Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Auftragssaison Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Order Season - Property ToolTip</note>
         </trans-unit>
@@ -294851,7 +294863,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2373913989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Order Type (variable).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Auftragstyp (variable) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Order Type Variable - Property ToolTip</note>
         </trans-unit>
@@ -294863,7 +294875,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 369037379 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the outstanding quantity in warehouse (Base).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Restmenge im Lager (Basis) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Outstd Qty In Whse Base - Property ToolTip</note>
         </trans-unit>
@@ -294875,7 +294887,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1658218909 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Warehouse Shipment Freight Cost Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. der Warenausgangs-Frachtkostenzeile an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Post Whse Shpt FrtCstLn - Property ToolTip</note>
         </trans-unit>
@@ -294887,7 +294899,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1209949161 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Posted Warehouse Shipment Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. des gebuchten Warenausgangszeile an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Posted Whse Shpt Ln No - Property ToolTip</note>
         </trans-unit>
@@ -294899,7 +294911,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 990709087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Posted Warehouse Shipment No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. des gebuchten Warenausgangs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Posted Whse Shpt No - Property ToolTip</note>
         </trans-unit>
@@ -294911,7 +294923,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2743354017 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Posted Whse Shipment No. 2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. 2 des gebuchten Warenausgangs an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Posted Whse Shpt No2 - Property ToolTip</note>
         </trans-unit>
@@ -294923,7 +294935,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3921768830 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Sales Invoice Line No. from which the price is taken.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. der Verkaufsrechnungszeile an von der der Preis stammt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Pr Frm Sales Inv Ln No - Property ToolTip</note>
         </trans-unit>
@@ -294935,7 +294947,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2050980516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Sales Invoice No. from which the price is taken.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Nr. der Verkaufsrechnung an von der der Preis stammt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Price From Sales Inv No - Property ToolTip</note>
         </trans-unit>
@@ -294947,7 +294959,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 647902827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Priority.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Priorität an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Priority - Property ToolTip</note>
         </trans-unit>
@@ -294959,7 +294971,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3048488969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Purchase Return Order Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Einkaufsreklamationszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Purch. Return O. L. No. - Property ToolTip</note>
         </trans-unit>
@@ -294971,7 +294983,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3553308975 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Purchase Return Order No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Einkaufsreklamations-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Purch. Return O. No. - Property ToolTip</note>
         </trans-unit>
@@ -295013,7 +295025,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1016333338 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the quantity in the Item Request.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Menge in der Artikelanfrage an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Quantity in Request - Property ToolTip</note>
         </trans-unit>
@@ -295025,7 +295037,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2203671387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the quantity to pack.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Packmenge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Quantity To Package - Property ToolTip</note>
         </trans-unit>
@@ -295037,7 +295049,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3119984110 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the quantity to pack (Base).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Packmenge (Basis) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Quantity To Pkg Base - Property ToolTip</note>
         </trans-unit>
@@ -295049,7 +295061,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 243406011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Realized Gross Sales Price (LCY).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den realisierten Bruttoverkaufspreis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Real Gs Sales Pr LCY - Property ToolTip</note>
         </trans-unit>
@@ -295073,7 +295085,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 626673873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Retail Consignment Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Einzelhandelkonsignationstyp an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Retail Consignment Type - Property ToolTip</note>
         </trans-unit>
@@ -295097,7 +295109,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 833446146 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Season Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Saisoncode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Season - Property ToolTip</note>
         </trans-unit>
@@ -295109,7 +295121,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2280898802 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Ship-to Country/Region Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Liefer-an Länder/Regionscode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Ship To Cntry Rgn Code - Property ToolTip</note>
         </trans-unit>
@@ -295121,7 +295133,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1860486353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Ship-to Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Liefer-an Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Ship To Code - Property ToolTip</note>
         </trans-unit>
@@ -295157,7 +295169,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 4019785915 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Source Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftszeilen-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source Line No - Property ToolTip</note>
         </trans-unit>
@@ -295169,7 +295181,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 618464921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunfts-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source No - Property ToolTip</note>
         </trans-unit>
@@ -295181,7 +295193,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2622965614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Source Subtype.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftsunterart an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source Subtype - Property ToolTip</note>
         </trans-unit>
@@ -295193,7 +295205,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 833904202 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Source System ID.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunfts-System ID an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source System ID - Property ToolTip</note>
         </trans-unit>
@@ -295205,7 +295217,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 958166913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Source Table No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftstabellen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source Table No. - Property ToolTip</note>
         </trans-unit>
@@ -295217,7 +295229,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1917784426 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Source Type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Herkunftstyp an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source Type - Property ToolTip</note>
         </trans-unit>
@@ -295229,7 +295241,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2707630788 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Statistic Colour Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den statistischen Farbcode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Statistic Colour Code - Property ToolTip</note>
         </trans-unit>
@@ -295241,7 +295253,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 706284969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Status of the Sales Document Line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Status der Verkaufsauftragszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Status - Property ToolTip</note>
         </trans-unit>
@@ -295253,7 +295265,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2002261448 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Substitute Order Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Ersatzauftragszeilen-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Substitute Order Ln No - Property ToolTip</note>
         </trans-unit>
@@ -295265,7 +295277,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1557135770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Substitute Order No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Ersatzauftrags-Nr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Substitute Order No - Property ToolTip</note>
         </trans-unit>
