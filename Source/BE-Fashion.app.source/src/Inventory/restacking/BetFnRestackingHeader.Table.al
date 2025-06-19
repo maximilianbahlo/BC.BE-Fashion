@@ -423,7 +423,10 @@ table 5594111 "BET FN Restacking Header"
         RestackColourFromLocation_LT: Record "BET FN Restacking Outbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         RestackingToLocation_LT: Record "BET FN Restacking To-Loc.";
+        RestackingMgt: Codeunit "BET FN Restacking Mgt.";
     begin
+        RestackingMgt.RestackingVerifyDelete(Rec);
+
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", "No.");
         RestackingItemColour_LT.DeleteAll();

@@ -393,6 +393,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         key("BET FN Key9"; "Item No.")
         {
         }
+        key("BET FN Key10"; "BET FN Source No", "BET FN Source Type")
+        {
+        }
     }
 
     trigger OnDelete()

@@ -1186,7 +1186,6 @@ codeunit 5594111 "BET FN Restacking Mgt."
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         TransferQty_LT: Record "BET FN Restacking Inbound";
-        ScanRequest2_LT: Record "BET FN Restacking Scan Request";
         ScanRequest_LT: Record "BET FN Restacking Scan Request";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoSeries: Codeunit "No. Series";
@@ -1229,15 +1228,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 ScanRequest_LT."Document No." := RestackingHeader_PT."No.";
                 ScanRequest_LT.Validate("From Location Code", TransferQty_LT."From-Location Code");
                 ScanRequest_LT.Validate("To Location Code", TransferQty_LT."To-Location Code");
-
-                ScanRequest2_LT.Reset();
-                // Teilbelegnr. finden
-                ScanRequest2_LT.Init();
-                ScanRequest2_LT."No. Series" := FashionSetup_LT."Restacking Scan Nos.";
-                if NoSeries.AreRelated(ScanRequest2_LT."No. Series",
-                                          ScanRequest_LT."No. Series") then
-                    ScanRequest_LT."No. Series" := ScanRequest2_LT."No. Series";
-                ScanRequest_LT."Sub Document No." := ScanRequest2_LT."Sub Document No.";
+                ScanRequest_LT."No. Series" := FashionSetup_LT."Restacking Scan Nos.";
+                Clear(NoSeries);
+                ScanRequest_LT."Sub Document No." := NoSeries.GetNextNo(ScanRequest_LT."No. Series");
                 ScanRequest_LT.Insert(true);
 
             end;
@@ -2150,6 +2143,26 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferHeader.TestField("Transfer-to Code", BETFNRestackingScanRequest."To Location Code");
 
         PullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", false, false);
+    end;
+
+    internal procedure RestackingVerifyDelete(var RestackingHeader_PT: Record "BET FN Restacking Header")
+    var
+        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        TransferLine_LT: Record "Transfer Line";
+        OpenTransferDetectedErr: Label 'Delete not allowed. There are outstanding transfer lines for this restacking document (Scan Request %1).', Comment = '%1="Sub Document No."';
+    begin
+        RestackingScanRequest_LT.Reset();
+        RestackingScanRequest_LT.SetRange("Document No.", RestackingHeader_PT."No.");
+        if RestackingScanRequest_LT.FindSet() then
+            repeat
+                TransferLine_LT.Reset();
+                TransferLine_LT.SetCurrentKey("BET FN Source No", "BET FN Source Type");
+                TransferLine_LT.SetRange("BET FN Source No", RestackingScanRequest_LT."Sub Document No.");
+                TransferLine_LT.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
+                TransferLine_LT.SetFilter("Outstanding Qty. (Base)", '>%1', 0);
+                if TransferLine_LT.FindFirst() then
+                    Error(OpenTransferDetectedErr, RestackingScanRequest_LT."Sub Document No.");
+            until RestackingScanRequest_LT.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]
