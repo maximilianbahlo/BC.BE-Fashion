@@ -244,7 +244,7 @@ page 5079440 "BET FN EDI Setup"
                         ObsoleteTag = '26.0';
                         Visible = false;
                     }
-                    field("ImportFileEncoding"; Rec."ImportFileEncoding")
+                    field(ImportFileEncoding; Rec."ImportFileEncoding")
                     {
                     }
                     field("Export File Encoding"; Rec."Export File Encoding")
@@ -254,7 +254,7 @@ page 5079440 "BET FN EDI Setup"
                         ObsoleteTag = '26.0';
                         Visible = false;
                     }
-                    field("ExportFileEncoding"; Rec."ExportFileEncoding")
+                    field(ExportFileEncoding; Rec."ExportFileEncoding")
                     {
                     }
                     field("Export File Line Break"; Rec."Export File Line Break")
@@ -264,7 +264,7 @@ page 5079440 "BET FN EDI Setup"
                         ObsoleteTag = '26.0';
                         Visible = false;
                     }
-                    field("ExportFileLineBreak"; Rec."ExportFileLineBreak")
+                    field(ExportFileLineBreak; Rec."ExportFileLineBreak")
                     {
                     }
                     field("Export File Add BOM"; Rec."Export File Add BOM")
@@ -689,6 +689,20 @@ page 5079440 "BET FN EDI Setup"
                 begin
                     if BETFNEDIMgt.CheckStorageConnection() then
                         Message(FilePathsValidMsg);
+                end;
+            }
+
+            action(DeleteABSConnectionInfo)
+            {
+                Caption = 'Delete Storage Connection information';
+                ToolTip = 'Deletes Storage Connection information (Token and Shared Key).';
+                Image = AboutNav;
+
+                trigger OnAction()
+                var
+                    BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                begin
+                    BETFNEDIMgt.DeleteABSStorageConnection();
                 end;
             }
         }

@@ -175,6 +175,13 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(BETFNEDIStorage.CheckStorageConnection());
     end;
 
+    procedure DeleteABSStorageConnection()
+    var
+        BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";
+    begin
+        BETFNEDIAzBlobStorage.DeleteABSStorageConnection();
+    end;
+
     procedure CheckProcess(var ErrorText_P: Text; TableID_P: Integer): Boolean
     var
         EDISetup_LT: Record "BET FN EDI Setup";

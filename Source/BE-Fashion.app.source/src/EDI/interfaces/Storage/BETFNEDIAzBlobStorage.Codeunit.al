@@ -519,6 +519,36 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         exit(Authorization);
     end;
 
+    procedure DeleteABSStorageConnection()
+    begin
+        this.GetEDISetup();
+        this.GetFashionSetup();
+
+        if this.BETFNFashionSetup."Test Database" then
+            if this.BETFNEDISetup.DeleteABSSAStokenTestSecret() and this.BETFNEDISetup.DeleteABSSharedKeyImportTestSecretText() then
+                this.CreateConnectionDeletedNotification(this.BETFNEDISetup."ABS StgAcc. Test", true)
+            else
+                this.CreateConnectionDeletedNotification(this.BETFNEDISetup."ABS StgAcc. Test", false)
+        else
+            if this.BETFNEDISetup.DeleteABSSAStokenSecret() and this.BETFNEDISetup.DeleteABSSharedKeyImportSecretText() then
+                this.CreateConnectionDeletedNotification(this.BETFNEDISetup."ABS StgAcc.", true)
+            else
+                this.CreateConnectionDeletedNotification(this.BETFNEDISetup."ABS StgAcc.", false);
+    end;
+
+    local procedure CreateConnectionDeletedNotification(FieldCaption: Text; Successful: Boolean)
+    var
+        SPNotification: Notification;
+        SuccessMsg: Label 'Connection to az container %1 deleted.', Comment = '%1: name of container';
+        ErrorMsg: Label 'Connection to az container %1 not deleted.', Comment = '%1: name of container';
+    begin
+        if Successful then
+            SPNotification.Message := StrSubstNo(SuccessMsg, FieldCaption).Replace('\\', ' ')
+        else
+            SPNotification.Message := StrSubstNo(ErrorMsg, FieldCaption).Replace('\\', ' ');
+        SPNotification.Send();
+    end;
+
     local procedure GetEDISetup()
     begin
         if not this.GotEDISetup then begin

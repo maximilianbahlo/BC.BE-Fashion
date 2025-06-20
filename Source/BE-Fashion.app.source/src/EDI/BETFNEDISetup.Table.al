@@ -758,7 +758,7 @@ table 5079440 "BET FN EDI Setup"
             ObsoleteReason = '#37882 Pending - Replaced by enum: use ImportFileEncoding instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
-        field(3120; "ImportFileEncoding"; Enum "BET FN EDI File Encoding")
+        field(3120; ImportFileEncoding; Enum "BET FN EDI File Encoding")
         {
             Caption = 'Import File Encoding';
             InitValue = "UTF-8";
@@ -775,7 +775,7 @@ table 5079440 "BET FN EDI Setup"
             ObsoleteReason = '#37882 Pending - Replaced by enum: use ExportFileEncoding instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
-        field(3130; "ExportFileEncoding"; Enum "BET FN EDI File Encoding")
+        field(3130; ExportFileEncoding; Enum "BET FN EDI File Encoding")
         {
             Caption = 'Export File Encoding';
             InitValue = "UTF-8";
@@ -792,7 +792,7 @@ table 5079440 "BET FN EDI Setup"
             ObsoleteReason = '#37883 Pending - Replaced by enum: use ExportFileLineBreak instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
-        field(3140; "ExportFileLineBreak"; Enum "BET FN EDI File Line Break")
+        field(3140; ExportFileLineBreak; Enum "BET FN EDI File Line Break")
         {
             Caption = 'Line Break in Export File';
             ToolTip = 'Specifies which line break type (windows-style/unix-style) is used in the export file.';
@@ -1030,5 +1030,41 @@ table 5079440 "BET FN EDI Setup"
     begin
         if IsolatedStorage.Get(this.EDIABSSharedKeyImportTestSecretTextTok, DataScope::Module, ABSSharedKeyImportTest) then
             exit(ABSSharedKeyImportTest);
+    end;
+
+    [NonDebuggable]
+    internal procedure DeleteABSSAStokenSecret(): Boolean
+    begin
+        if IsolatedStorage.Contains(this.EDIABSSAStokenTok, DataScope::Module) then
+            exit(IsolatedStorage.Delete(this.EDIABSSAStokenTok, DataScope::Module))
+        else
+            exit(true);
+    end;
+
+    [NonDebuggable]
+    internal procedure DeleteABSSAStokenTestSecret(): Boolean
+    begin
+        if IsolatedStorage.Contains(this.EDIABSSAStokenTestTok, DataScope::Module) then
+            exit(IsolatedStorage.Delete(this.EDIABSSAStokenTestTok, DataScope::Module))
+        else
+            exit(true);
+    end;
+
+    [NonDebuggable]
+    internal procedure DeleteABSSharedKeyImportSecretText(): Boolean
+    begin
+        if IsolatedStorage.Contains(this.EDIABSSharedKeyImportSecretTextTok, DataScope::Module) then
+            exit(IsolatedStorage.Delete(this.EDIABSSharedKeyImportSecretTextTok, DataScope::Module))
+        else
+            exit(true);
+    end;
+
+    [NonDebuggable]
+    internal procedure DeleteABSSharedKeyImportTestSecretText(): Boolean
+    begin
+        if IsolatedStorage.Contains(this.EDIABSSharedKeyImportTestSecretTextTok, DataScope::Module) then
+            exit(IsolatedStorage.Delete(this.EDIABSSharedKeyImportTestSecretTextTok, DataScope::Module))
+        else
+            exit(true);
     end;
 }
