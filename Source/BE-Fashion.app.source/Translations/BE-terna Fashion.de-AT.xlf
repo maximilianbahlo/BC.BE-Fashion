@@ -140675,7 +140675,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - NamedType 394944741" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overship is only allowed for Warehouse Receipt and Purchase documents.</source>
-          <target state="needs-translation"></target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - NamedType OverShipmentErr</note>
         </trans-unit>
@@ -153969,6 +153969,18 @@
           <note from="Developer" annotates="general" priority="2">%1: timestamp</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CheckStorageContainerIsAccessable - NamedType ConnectionTestLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 3029661262 - NamedType 1556380518" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 deleted.</source>
+          <target state="translated">Verbindungsinformation zu Azure Container %1 gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CreateConnectionDeletedNotification - NamedType SuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 3029661262 - NamedType 331638123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 not deleted.</source>
+          <target state="translated">Verbindungsinformation zu Azure Container %1 konnte nicht gelöscht werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CreateConnectionDeletedNotification - NamedType ErrorMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3571816070 - Method 1516888481 - NamedType 1818167495" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to az container %1 not successful. %2</source>
           <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
@@ -162530,6 +162542,12 @@
           <target state="translated">Status zurücksetzen nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Restacking Mgt. - Method ResetStatus - NamedType ResetStatusNotAllowed_Err</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2357140814 - Method 1307814017 - NamedType 4091424464" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete not allowed. There are outstanding transfer lines for this restacking document (Scan Request %1).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1="Sub Document No."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Restacking Mgt. - Method RestackingVerifyDelete - NamedType OpenTransferDetectedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2357140814 - Method 1918818277 - NamedType 3551723856" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to split the transfer quantities for %1?</source>
@@ -181670,6 +181688,18 @@
           <target state="translated">Löschen Historischer Daten unter Berücksichtigung der "Datumsformeln zum Löschen von Hist. Daten". Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action Delete History Data - Method OnAction - NamedType DeleteHistDataContinueQst</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Action 542348251 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletes Storage Connection information (Token and Shared Key).</source>
+          <target state="translated">Löscht Azure Verbindungsinformationen (Token und Shared Key).</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action DeleteABSConnectionInfo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Action 542348251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Storage Connection information</source>
+          <target state="translated">Lösche Azure Verbindungsinformationen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action DeleteABSConnectionInfo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Action 2035395679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Navigation</source>
