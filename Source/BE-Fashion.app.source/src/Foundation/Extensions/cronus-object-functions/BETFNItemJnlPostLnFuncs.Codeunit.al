@@ -496,6 +496,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// </summary>
     /// <param name="ItemLedgerEntry_PT">VAR Record "Item Ledger Entry".</param>
     /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    [Obsolete('#37985 Pending removal - moved into EDI (will be removed on version 29.1)', '26.1')]
     procedure CreateEDIExportEntriesFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";

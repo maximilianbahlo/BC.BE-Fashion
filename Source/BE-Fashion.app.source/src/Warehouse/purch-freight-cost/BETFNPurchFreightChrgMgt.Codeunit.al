@@ -65,6 +65,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         ItemChargeAssgntPurch.AssignItemCharges(PurchaseLine, PurchaseLine.Quantity, PurchaseLine."Direct Unit Cost", ChargeType);
     end;
 
+    [Obsolete('#37985 Pending removal - not used anywhere (will be removed on version 29.0)', '26.1')]
     procedure AddItemChargeLineToPurchInvCrM(BETFNININVOICHeader: Record "BET FN IN INVOIC Header"; ChargeAmount: Decimal; var PurchaseHeader: Record "Purchase Header"; ItemChargeCode: Code[20])
     var
         PurchaseLine: Record "Purchase Line";

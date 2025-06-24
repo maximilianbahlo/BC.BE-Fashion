@@ -109,6 +109,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     /// SendEdiOUTDocuments_FN.
     /// </summary>
     /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    [Obsolete('#37985 Pending removal - not used anywhere (will be removed on version 29.0)', '26.1')]
     procedure SendEdiOUTDocuments_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";

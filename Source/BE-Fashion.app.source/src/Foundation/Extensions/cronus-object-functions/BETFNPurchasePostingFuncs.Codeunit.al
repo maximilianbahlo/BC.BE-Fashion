@@ -88,7 +88,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     procedure ArchivePurchaseDocumentOnDelete(PurchaseHeader_PT: Record "Purchase Header"; var SkipDelete_P: Boolean)
 #pragma warning restore AA0150
     var
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         PurchSetup_LT: Record "Purchases & Payables Setup";
         ArchiveManagement_LC: Codeunit ArchiveManagement;
     begin
@@ -98,17 +97,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         then
             ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT, false);
 
-        if (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) and (PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"]) and (PurchaseHeader_PT."BET FN Source No" <> '') then begin
-            ININVOICHeader_LT.ReadIsolation := ININVOICHeader_LT.ReadIsolation::UpdLock;
-
-            if ININVOICHeader_LT.Get(PurchaseHeader_PT."BET FN Source No") then begin
-                ININVOICHeader_LT."Posted Document No." := PurchaseHeader_PT."Last Posting No.";
-                ININVOICHeader_LT.Modify();
-
-                ININVOICHeader_LT.Delete(true);
-            end;
-        end;
-
+        OnAfterStorePurchDocument(PurchaseHeader_PT);
     end;
 
     /// <summary>
@@ -656,6 +645,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeShowErrorItemsWithoutShipmentNotAllowed(PurchaseHeader_PT: Record "Purchase Header"; PurchaseLine_LT: Record "Purchase Line"; var SkipError: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterStorePurchDocument(var PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }

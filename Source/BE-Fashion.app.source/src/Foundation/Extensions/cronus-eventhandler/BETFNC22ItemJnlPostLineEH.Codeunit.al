@@ -35,7 +35,6 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         InSeasonControllingMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
-        ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
     begin
@@ -46,7 +45,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
 
         // [edi] Create EDI Export Entries.
-        ItemJnlPostLineFunctions_LC.CreateEDIExportEntriesFromItemLedgerEntry(ItemLedgerEntry, ItemJournalLine);
+        OnAfterStockValueEntriesInserted(ItemLedgerEntry, ItemJournalLine);
 
         // [replenishment] Create NOS Entries to replenis.
         ReplenishmentMgt_LC.InsertSalesQtyToReplenish(true, ItemLedgerEntry, ReplenishmentLineDummy_LT);
@@ -196,5 +195,9 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     begin
         BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(ItemLedgerEntry."Location Code", IsHandled);
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterStockValueEntriesInserted(var ItemLedgerEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+}

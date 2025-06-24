@@ -64,8 +64,6 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
     var
         BETFNCalculationHeader: Record "BET FN Calculation Header";
         BETFNCalculationLine: Record "BET FN Calculation Line";
-        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
-        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
         BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
         BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
@@ -76,13 +74,6 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
         case SourceType of
             SourceType::" ":
                 exit;
-            // [edi]
-            SourceType::"IN PRICAT":
-                if BETFNINPRICATLine.GetBySystemId(SourceID) then begin
-                    BETFNINPRICATHeader.Get(BETFNINPRICATLine."Document No.");
-                    PageManagement.PageRun(BETFNINPRICATHeader);
-                    exit;
-                end;
             // [price-management]
             SourceType::"Price Management":
                 if BETFNPriceMgtDetailLine.GetBySystemId(SourceID) then begin
