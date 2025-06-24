@@ -94,13 +94,7 @@ table 5407838 "BET FN Collective Inv Lt Ln"
             Caption = 'Canceled';
             ToolTip = 'Specifies if document is canceled.';
         }
-        field(100; "EDI Export Entry No."; Integer)
-        {
 
-            Caption = 'EDI Export Entry No.';
-            TableRelation = "BET FN EDI Export Handler"."Entry No.";
-            ToolTip = 'Specifies the EDI Export Entry No.';
-        }
         field(101; "OUT INVOIC Created"; Boolean)
         {
             Caption = 'OUT INVOIC Created';

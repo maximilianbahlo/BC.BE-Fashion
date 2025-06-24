@@ -288,18 +288,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies the Advice Location.';
         }
         #endregion [advice]
-        #region [edi]
-        field(5079401; "BET FN No Of GLN"; Integer)
-        {
-
-            CalcFormula = count("BET FN GLN Participants" where("SourceType" = filter(Location),
-                                                          "Source No." = field(Code)));
-            Caption = 'No. of GLNs';
-            Editable = false;
-            FieldClass = FlowField;
-            ToolTip = 'Specifies the Number of attached GLN.';
-        }
-        #endregion [edi]
         field(5079402; "BET FN Attached To Company"; Text[30])
         {
             DataClassification = CustomerContent;

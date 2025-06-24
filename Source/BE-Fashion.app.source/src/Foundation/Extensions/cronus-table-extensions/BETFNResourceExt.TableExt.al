@@ -33,14 +33,5 @@ tableextension 5232696 "BET FN Resource Ext" extends Resource
                 Validate("Price/Profit Calculation");
             end;
         }
-        #region [edi]
-        field(5079202; "BET FN EDI Charge Sign Code"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Charge Sign Code';
-            TableRelation = "BET FN EDI Charge Sign";
-            ToolTip = 'Specifies the EDI Charge Sign Code.';
-        }
-        #endregion [edi]
     }
 }

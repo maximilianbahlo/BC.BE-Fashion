@@ -143,12 +143,6 @@ table 5407529 "BET FN Customer Structure Buf"
             TableRelation = "Dimension Value";
             ToolTip = 'Specifies the Planning Dimension Value 2.';
         }
-        field(42; "EDI Partner Code"; Code[10])
-        {
-            Caption = 'EDI Partner Code';
-            TableRelation = "BET FN EDI Partner";
-            ToolTip = 'Specifies the EDI Partner Code.';
-        }
         field(45; "Agent No."; Code[20])
         {
             Caption = 'Agent No.';

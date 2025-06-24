@@ -159,56 +159,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             InitValue = 90;
         }
         #endregion [customer-structure]
-        #region [document-sending]
-        field(5079259; "BET FN Type Of Send Cr Memo"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Sales Cr. Memo Sending Type';
-            TableRelation = "BET FN Type Of Send Document" where(Type = const("Sales Cr.Memo"));
-            ToolTip = 'Specifies how the Cr. Memo is issued.';
-            trigger OnValidate()
-            var
-                EDIPartner_LT: Record "BET FN EDI Partner";
-                TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
-            begin
-                if "BET FN Type Of Send Cr Memo" <> '' then begin
-                    TypeofSendDocument_LT.Get("BET FN Type Of Send Cr Memo");
-                    case TypeofSendDocument_LT.Type of
-                        TypeofSendDocument_LT.Type::"Sales Cr.Memo":
-                            if TypeofSendDocument_LT.EDI then begin
-                                TestField("BET FN EDI Partner Code");
-                                EDIPartner_LT.Get("BET FN EDI Partner Code");
-                                // vll. Testfield auf Out Invoic?
-                            end;
-                    end;
-                end;
-            end;
-        }
-        field(5079260; "BET FN Type Of Send Invoice"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Sales Invoice Sending Type';
-            TableRelation = "BET FN Type Of Send Document" where(Type = const("Sales Invoice"));
-            ToolTip = 'Specifies how the invoice is issued.';
-            trigger OnValidate()
-            var
-                EDIPartner_LT: Record "BET FN EDI Partner";
-                TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
-            begin
-                if "BET FN Type Of Send Invoice" <> '' then begin
-                    TypeofSendDocument_LT.Get("BET FN Type Of Send Invoice");
-                    case TypeofSendDocument_LT.Type of
-                        TypeofSendDocument_LT.Type::"Sales Invoice":
-                            if TypeofSendDocument_LT.EDI then begin
-                                TestField("BET FN EDI Partner Code");
-                                EDIPartner_LT.Get("BET FN EDI Partner Code");
-                                // vll. Testfield auf Out Invoic?
-                            end;
-                    end;
-                end;
-            end;
-        }
-        #endregion [document-sending]
+
         field(5079261; "BET FN Package List"; Option)
         {
             DataClassification = CustomerContent;
@@ -401,18 +352,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             FieldClass = FlowField;
             ToolTip = 'Specifies the Sales Person Name.';
         }
-        #region [edi]
-        field(5079459; "BET FN No Of Customer GLN"; Integer)
-        {
-
-            CalcFormula = count("BET FN GLN Participants" where("SourceType" = filter(Customer),
-                                                          "Source No." = field("No.")));
-            Caption = 'No. of Customer GLN';
-            Editable = false;
-            FieldClass = FlowField;
-            ToolTip = 'Specifies the number of GLN Participants for this customer.';
-        }
-        #endregion [edi]
         field(5079460; "BET FN Per Order One Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -429,15 +368,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             ToolTip = 'Specifies the next execution time for the Combine Documents function.';
         }
         #endregion [combine-documents]
-        #region [edi]
-        field(5407700; "BET FN EDI Partner Code"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Partner Code';
-            TableRelation = "BET FN EDI Partner";
-            ToolTip = 'Specifies the EDI Partner Code.';
-        }
-        #endregion [edi]
+
         #region [customer-block]
         field(5407701; "BET FN Customer Block Rsn Code"; Code[10])
         {
