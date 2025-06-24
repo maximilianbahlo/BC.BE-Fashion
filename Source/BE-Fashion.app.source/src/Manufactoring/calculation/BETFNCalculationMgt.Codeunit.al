@@ -59,6 +59,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
                 CalcLine_LT."For Calc.List is GrSales Price" := CalcLineTemplate_LT."For Calc.List is GrSales Price";
                 CalcLine_LT."For Calc.List is Margin" := CalcLineTemplate_LT."For Calc.List is Margin";
 
+                OnBeforeInsertCalulationLine(CalcLine_LT, CalcLineTemplate_LT, CalcHead_PT);
                 CalcLine_LT.Insert(true);
             until CalcLineTemplate_LT.Next() = 0
         else
@@ -990,6 +991,11 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPrice(BETFNCalculationHeader: Record "BET FN Calculation Header"; AskConfirm: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertCalulationLine(var BETFNCalculationLine: Record "BET FN Calculation Line"; BETFNCalculationTemplateLn: Record "BET FN Calculation Template Ln"; var BETFNCalculationHeader: Record "BET FN Calculation Header")
     begin
     end;
 }
