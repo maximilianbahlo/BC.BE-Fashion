@@ -261,27 +261,17 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
 
                 trigger OnAction()
                 var
-                    WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";
+                    BETFNWhseDocStatistics: Page "BET FN Warehouse Doc Stats";
                 begin
-                    WhseDocStatistics_LP.SetIsCalledFromPostedDoc(true);
-                    WhseDocStatistics_LP.CallCalculateValues(Rec."No.", Database::"Posted Whse. Shipment Header");
-                    WhseDocStatistics_LP.RunModal();
+                    BETFNWhseDocStatistics.SetIsCalledFromPostedDoc(true);
+                    BETFNWhseDocStatistics.CallCalculateValues(Rec."No.", Database::"Posted Whse. Shipment Header");
+                    BETFNWhseDocStatistics.RunModal();
                 end;
             }
         }
 
         addafter("Co&mments")
         {
-            action("BET FN OUT DESADV")
-            {
-                ApplicationArea = All;
-                Caption = 'OUT DESADV';
-                ToolTip = 'OUT DESADV';
-                Image = View;
-                RunObject = page "BET FN EDI Export Handler List";
-                RunPageLink = "Source Type" = const(7322),
-                                  "Source No." = field("No.");
-            }
             action("BET FN Archived Packages")
             {
                 ApplicationArea = All;
@@ -308,21 +298,6 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
             group("BET FN F&unctions")
             {
                 Caption = 'Functions';
-                action("BET FN Create OUT DESADV")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create OUT DESADV';
-                    ToolTip = 'Create OUT DESADV';
-                    Image = CreateDocument;
-
-                    trigger OnAction()
-                    var
-                        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-                        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
-                    begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Posted Whse. Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
-                    end;
-                }
                 action("BET FN Send in-house collection mail")
                 {
                     ApplicationArea = All;
@@ -340,18 +315,9 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 }
             }
         }
-        addfirst(Category_Process)
-        {
-            actionref("BET FN Create OUT DESADV_Promoted"; "BET FN Create OUT DESADV")
-            {
-            }
-        }
         addlast(Category_Process)
         {
             actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
-            {
-            }
-            actionref("BET FN OUT DESADV_Promoted"; "BET FN OUT DESADV")
             {
             }
         }

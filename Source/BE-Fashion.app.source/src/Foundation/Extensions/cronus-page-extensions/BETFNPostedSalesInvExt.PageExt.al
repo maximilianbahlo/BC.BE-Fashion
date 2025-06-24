@@ -47,29 +47,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
     actions
     {
-        addfirst(processing)
-        {
-            group("BET FN EDI2")
-            {
-                Caption = 'EDI';
-                action("BET FN Create OUT INVOIC")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create OUT INVOIC';
-                    ToolTip = 'Create OUT INVOIC';
-                    Image = CreateDocument;
-
-                    trigger OnAction()
-                    var
-                        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-                        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
-                    begin
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Sales Invoice Header", 0, Rec."No.",
-                                        EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
-                    end;
-                }
-            }
-        }
 
         addafter(ActivityLog)
         {
@@ -101,10 +78,10 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
                 trigger OnAction()
                 var
-                    CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                    BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
                 begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec, true);
+                    Clear(BETFNCommissionMgt);
+                    BETFNCommissionMgt.SetSalesInvoiceCommissionBlocked(Rec, true);
                 end;
             }
             action("BET FN Commission Allowed")
@@ -116,10 +93,10 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
                 trigger OnAction()
                 var
-                    CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                    BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
                 begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec, false);
+                    Clear(BETFNCommissionMgt);
+                    BETFNCommissionMgt.SetSalesInvoiceCommissionBlocked(Rec, false);
                 end;
             }
         }
@@ -140,9 +117,9 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
                 trigger OnAction()
                 var
-                    AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                    BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice(Rec."No.");
+                    BETFNAvailabilityCalcMgt.ShowSalesOrdersFromInvoice(Rec."No.");
                 end;
             }
             action("BET FN A&rchived Sales Orders")
@@ -154,9 +131,9 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
                 trigger OnAction()
                 var
-                    AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                    BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice(Rec."No.");
+                    BETFNAvailabilityCalcMgt.ShowArchSalesOrdersFromInvoice(Rec."No.");
                 end;
             }
             action("BET FN Mailing Entries")
@@ -170,25 +147,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             }
         }
 
-        addafter("&Invoice")
-        {
-            group("BET FN EDI")
-            {
-                Caption = 'EDI';
-                action("BET FN OUT INVOIC")
-                {
-                    ApplicationArea = All;
-                    Caption = 'OUT INVOIC';
-                    ToolTip = 'OUT INVOIC';
-                    Image = List;
-                    RunObject = page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = const(112),
-                                  "Source No." = field("No."),
-                                  "Source Subtype" = const(0);
-                    RunPageView = sorting("Entry No.");
-                }
-            }
-        }
         #region [email]
         addlast(navigation)
         {
@@ -203,21 +161,12 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                               "Source SystemId" = field(SystemId);
             }
         }
-        addfirst(Category_Process)
-        {
-            actionref("BET FN Create OUT INVOIC_Promoted"; "BET FN Create OUT INVOIC")
-            {
-            }
-        }
         addlast(Category_Process)
         {
             actionref("BET FN Sales &Orders_Promoted"; "BET FN Sales &Orders")
             {
             }
             actionref("BET FN A&rchived Sales Orders_Promoted"; "BET FN A&rchived Sales Orders")
-            {
-            }
-            actionref("BET FN OUT INVOIC_Promoted"; "BET FN OUT INVOIC")
             {
             }
         }

@@ -32,11 +32,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
             trigger OnAssistEdit()
             var
-                CustomerSearch_LP: Page "BET FN Customer Search";
+                BETFNCustomerSearch: Page "BET FN Customer Search";
             begin
-                CustomerSearch_LP.LookupMode(true);
-                if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                    Rec.Validate("Sell-to Customer No.", CustomerSearch_LP.GetSelectedCustomerNo());
+                BETFNCustomerSearch.LookupMode(true);
+                if BETFNCustomerSearch.RunModal() = Action::LookupOK then
+                    Rec.Validate("Sell-to Customer No.", BETFNCustomerSearch.GetSelectedCustomerNo());
                 CurrPage.Update(true);
             end;
         }
@@ -127,10 +127,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        Item_LT: Record Item;
+                        Item: Record Item;
                     begin
-                        if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                            FastEntry(Item_LT."No. 2", Item_LT."No.");
+                        if Page.RunModal(0, Item) = Action::LookupOK then
+                            FastEntry(Item."No. 2", Item."No.");
                     end;
 
                     trigger OnValidate()
@@ -377,23 +377,23 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnValidate(Value: Text)
                     var
-                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-                        Barcode_L: Code[20];
+                        BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+                        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                        Barcode: Code[20];
                     begin
                         if OpenMatrix_G then
                             Cancel_G := false;
 
                         Rec.Modify(true);
-                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
+                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
 
-                        BarcodeScanMgt_LC.SetOpenMatrix(OpenMatrix_G);
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, '');
+                        BETFNBarcodeScanMgt.SetOpenMatrix(OpenMatrix_G);
+                        BETFNBarcodeScanMgt.InsertSalesLineFromScanfield(Barcode, Rec, Cancel_G, '');
 
                         // InsertSalesLinesFromScanfield clears Barcode at the end -> Reassign Value for now
-                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
+                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
 
-                        SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
+                        BETFNSalesHeaderFunctions.GetLastScanInformation_FN(Rec, Barcode,
                                                   LastScanItemNo_G,
                                                   LastScanItemDescription_G,
                                                   LastScanSize_G,
@@ -560,12 +560,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    RecordRef_LRR: RecordRef;
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
                     // [fashion-documents]
-                    RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
             action("BET FN Value Added Services")
@@ -577,12 +577,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
-                    RecRef_LRR: RecordRef;
+                    BETFNValueAddedServicesMgt: Codeunit "BET FN Value Added Serv. Mgt.";
+                    RecRef: RecordRef;
                 begin
                     // [value-added-services]
-                    RecRef_LRR.GetTable(Rec);
-                    ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, false);
+                    RecRef.GetTable(Rec);
+                    BETFNValueAddedServicesMgt.EditValueAddedServices(RecRef, true, false);
                 end;
             }
             action("BET FN Item Request")
@@ -609,9 +609,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                    BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
                 begin
-                    AvailabilityCalcMgt_LC.ShowPostWhsShipFromOrder(Rec."No.");
+                    BETFNAvailabilityCalcMgt.ShowPostWhsShipFromOrder(Rec."No.");
                 end;
             }
         }
@@ -641,17 +641,17 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        DistributionHeader_LT: Record "BET FN Distribution Hdr Sale";
-                        DistribForm_LP: Page "BET FN Distribution Shipment D";
+                        BETFNDistributionHeader: Record "BET FN Distribution Hdr Sale";
+                        BETFNDistributionForm: Page "BET FN Distribution Shipment D";
                     begin
-                        Clear(DistribForm_LP);
-                        Clear(DistributionHeader_LT);
-                        DistributionHeader_LT.SetRange("Document Type", Rec."Document Type");
-                        DistributionHeader_LT.SetRange("Document No.", Rec."No.");
-                        DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Receivable);
-                        DistribForm_LP.SetTableView(DistributionHeader_LT);
-                        DistribForm_LP.Editable(false);
-                        DistribForm_LP.Run();
+                        Clear(BETFNDistributionForm);
+                        Clear(BETFNDistributionHeader);
+                        BETFNDistributionHeader.SetRange("Document Type", Rec."Document Type");
+                        BETFNDistributionHeader.SetRange("Document No.", Rec."No.");
+                        BETFNDistributionHeader.SetRange("Allocation Type", BETFNDistributionHeader."Allocation Type"::Receivable);
+                        BETFNDistributionForm.SetTableView(BETFNDistributionHeader);
+                        BETFNDistributionForm.Editable(false);
+                        BETFNDistributionForm.Run();
                     end;
                 }
                 action("BET FN Distribution &Assigned Orders2")
@@ -666,15 +666,15 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     ObsoleteTag = '26.0';
                     trigger OnAction()
                     var
-                        SalesHeader_LT: Record "Sales Header";
-                        AssignedOrders_LP: Page "BET FN Distrn Assgd Sales Ords";
+                        SalesHeader: Record "Sales Header";
+                        BETFNDistributionAssignedSalesOrders: Page "BET FN Distrn Assgd Sales Ords";
                     begin
-                        Clear(AssignedOrders_LP);
-                        SalesHeader_LT := Rec;
-                        SalesHeader_LT.SetRecFilter();
-                        AssignedOrders_LP.SetTableView(SalesHeader_LT);
-                        AssignedOrders_LP.LookupMode(true);
-                        AssignedOrders_LP.Run();
+                        Clear(BETFNDistributionAssignedSalesOrders);
+                        SalesHeader := Rec;
+                        SalesHeader.SetRecFilter();
+                        BETFNDistributionAssignedSalesOrders.SetTableView(SalesHeader);
+                        BETFNDistributionAssignedSalesOrders.LookupMode(true);
+                        BETFNDistributionAssignedSalesOrders.Run();
                     end;
                 }
                 action("BET FN Distribution &Assigned Orders")
@@ -689,24 +689,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     RunPageMode = View;
                 }
             }
-            group("BET FN EDI2")
-            {
-                Caption = 'EDI';
-                action("BET FN OUT ORDRSP")
-                {
-                    ApplicationArea = All;
-                    Caption = 'OUT ORDRSP';
-                    ToolTip = 'OUT ORDRSP';
-                    Image = View;
-                    RunObject = page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = const(36),
-#pragma warning disable AL0603
-                    "Source Subtype" = field("Document Type"),
-#pragma warning restore AL0603,
-                                  "Source No." = field("No."),
-                                  "EDI Document Type" = const("OUT ORDRSP");
-                }
-            }
             action("BET FN InsertAdvancedTexts")
             {
                 ApplicationArea = All;
@@ -716,15 +698,15 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                    RecRef_LRR: RecordRef;
+                    BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                    RecRef: RecordRef;
                 begin
                     // [licensing]
                     CheckLicence();
 
                     CurrPage.SaveRecord();
-                    RecRef_LRR.GetTable(Rec);
-                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, Rec.FieldNo("Sell-to Customer No."), true);
+                    RecRef.GetTable(Rec);
+                    BETFNAdvancedTextMgt.InsertAdvancedTexts(RecRef, false, Rec.FieldNo("Sell-to Customer No."), true);
                 end;
             }
             group("BET FN Advanced Texts")
@@ -739,14 +721,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                        RecRef_LRR: RecordRef;
+                        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                        RecRef: RecordRef;
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        RecRef_LRR.GetTable(Rec);
-                        AdvancedTextMgt_LC.EditAdvancedText(RecRef_LRR, false);
+                        RecRef.GetTable(Rec);
+                        BETFNAdvancedTextMgt.EditAdvancedText(RecRef, false);
                     end;
                 }
             }
@@ -762,12 +744,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
+                    BETFNCustomerBlockReasonMgt: Codeunit "BET FN Customer Block Rsn Mgt";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    CustomerBlockReasonMgt_LC.CallChangeCustomerBlockOnSalesHeader(Rec);
+                    BETFNCustomerBlockReasonMgt.CallChangeCustomerBlockOnSalesHeader(Rec);
                 end;
             }
         }
@@ -783,7 +765,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    CreatePurchOrderFromSalesOr_LC: Codeunit "BET FN Crt Purch Ord Frm Sales";
+                    BETFNCreatePurchOrderFromSalesOr: Codeunit "BET FN Crt Purch Ord Frm Sales";
                     ConfirmManagement: Codeunit "Confirm Management";
                     CreatePurchaseOrderQst: Label 'Should for sales order %1 create purchase orders?', Comment = '%1';
                 begin
@@ -792,7 +774,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     if not ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseOrderQst, Rec."No."), false) then
                         exit;
-                    CreatePurchOrderFromSalesOr_LC.Run(Rec);
+                    BETFNCreatePurchOrderFromSalesOr.Run(Rec);
                 end;
             }
         }
@@ -808,11 +790,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+                    BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
                 begin
                     // [licensing]
                     CheckLicence();
-                    LabelPrintJobMgt_LC.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
+                    BETFNLabelPrintJobMgt.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
                 end;
             }
             action("BET FN Create  (Pick.Prop.)")
@@ -824,13 +806,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
+                    BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    Clear(PickingProposalMgt_LC);
-                    PickingProposalMgt_LC.CreatePickingPropFromSalesOrder(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
+                    Clear(BETFNPickingProposalMgt);
+                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
                 end;
             }
         }
@@ -846,7 +828,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
+                    BETFNKeepInStockMgt: Codeunit "BET FN Keep In Stock Mgt";
                     ConfirmManagement: Codeunit "Confirm Management";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
@@ -855,7 +837,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
-                    KeepInStockMgt_LC.CreateKeepInStockQtyFromSalesOrder(Rec, true);
+                    BETFNKeepInStockMgt.CreateKeepInStockQtyFromSalesOrder(Rec, true);
                 end;
             }
             group("BET FN Put Quantity")
@@ -871,19 +853,19 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine_LT: Record "Sales Line";
+                        SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
-                        SalesLine_LT.SetRange("Document No.", Rec."No.");
-                        if SalesLine_LT.FindSet(true) then
+                        SalesLine.Reset();
+                        SalesLine.SetRange("Document Type", Rec."Document Type");
+                        SalesLine.SetRange("Document No.", Rec."No.");
+                        if SalesLine.FindSet(true) then
                             repeat
-                                SalesLine_LT.Validate("Qty. to Ship", SalesLine_LT."Outstanding Quantity");
-                                SalesLine_LT.Modify();
-                            until SalesLine_LT.Next() = 0;
+                                SalesLine.Validate("Qty. to Ship", SalesLine."Outstanding Quantity");
+                                SalesLine.Modify();
+                            until SalesLine.Next() = 0;
                         CurrPage.Update(false);
                     end;
                 }
@@ -896,19 +878,19 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine_LT: Record "Sales Line";
+                        SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
-                        SalesLine_LT.SetRange("Document No.", Rec."No.");
-                        if SalesLine_LT.FindSet(true) then
+                        SalesLine.Reset();
+                        SalesLine.SetRange("Document Type", Rec."Document Type");
+                        SalesLine.SetRange("Document No.", Rec."No.");
+                        if SalesLine.FindSet(true) then
                             repeat
-                                SalesLine_LT.Validate("Qty. to Ship", 0);
-                                SalesLine_LT.Modify();
-                            until SalesLine_LT.Next() = 0;
+                                SalesLine.Validate("Qty. to Ship", 0);
+                                SalesLine.Modify();
+                            until SalesLine.Next() = 0;
                         CurrPage.Update(false);
                     end;
                 }
@@ -921,19 +903,19 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine_LT: Record "Sales Line";
+                        SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
-                        SalesLine_LT.SetRange("Document No.", Rec."No.");
-                        if SalesLine_LT.FindSet(true) then
+                        SalesLine.Reset();
+                        SalesLine.SetRange("Document Type", Rec."Document Type");
+                        SalesLine.SetRange("Document No.", Rec."No.");
+                        if SalesLine.FindSet(true) then
                             repeat
-                                SalesLine_LT.Validate("Qty. to Invoice", SalesLine_LT."Qty. Shipped Not Invoiced");
-                                SalesLine_LT.Modify();
-                            until SalesLine_LT.Next() = 0;
+                                SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. Shipped Not Invoiced");
+                                SalesLine.Modify();
+                            until SalesLine.Next() = 0;
                     end;
                 }
                 action("BET FN Quantity To i&nvoice = 0")
@@ -945,19 +927,19 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine_LT: Record "Sales Line";
+                        SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
-                        SalesLine_LT.SetRange("Document No.", Rec."No.");
-                        if SalesLine_LT.FindSet(true) then
+                        SalesLine.Reset();
+                        SalesLine.SetRange("Document Type", Rec."Document Type");
+                        SalesLine.SetRange("Document No.", Rec."No.");
+                        if SalesLine.FindSet(true) then
                             repeat
-                                SalesLine_LT.Validate("Qty. to Invoice", 0);
-                                SalesLine_LT.Modify();
-                            until SalesLine_LT.Next() = 0;
+                                SalesLine.Validate("Qty. to Invoice", 0);
+                                SalesLine.Modify();
+                            until SalesLine.Next() = 0;
                     end;
                 }
                 action("BET FN Quantity To in&voice = Quantity To Receive")
@@ -969,19 +951,19 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        SalesLine_LT: Record "Sales Line";
+                        SalesLine: Record "Sales Line";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        SalesLine_LT.Reset();
-                        SalesLine_LT.SetRange("Document Type", Rec."Document Type");
-                        SalesLine_LT.SetRange("Document No.", Rec."No.");
-                        if SalesLine_LT.FindSet(true) then
+                        SalesLine.Reset();
+                        SalesLine.SetRange("Document Type", Rec."Document Type");
+                        SalesLine.SetRange("Document No.", Rec."No.");
+                        if SalesLine.FindSet(true) then
                             repeat
-                                SalesLine_LT.Validate("Qty. to Invoice", SalesLine_LT."Qty. to Ship");
-                                SalesLine_LT.Modify();
-                            until SalesLine_LT.Next() = 0;
+                                SalesLine.Validate("Qty. to Invoice", SalesLine."Qty. to Ship");
+                                SalesLine.Modify();
+                            until SalesLine.Next() = 0;
                         CurrPage.Update(false);
                     end;
                 }
@@ -1007,35 +989,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CurrPage.Update(false);
                 end;
             }
-        }
-
-        addlast("&Order Confirmation")
-        {
-            #region [edi]
-            group("BET FN EDI")
-            {
-                Caption = 'EDI';
-                action("BET FN Create OUT ORDRSP")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create OUT ORDRSP';
-                    ToolTip = 'Create OUT ORDRSP';
-                    Image = CreateDocument;
-
-                    trigger OnAction()
-                    var
-                        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
-                        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
-                    begin
-
-                        // [licensing]
-                        CheckLicence();
-
-                        BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
-                    end;
-                }
-            }
-            #endregion [edi]
         }
 
         addlast("F&unctions")
@@ -1072,13 +1025,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
+                    BETFNExtendedDocumentStatistic: Page "BET FN Ext. Doc. Statistic";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run();
+                    BETFNExtendedDocumentStatistic.SetSourceDoc(Rec);
+                    BETFNExtendedDocumentStatistic.Run();
                 end;
             }
         }
@@ -1114,7 +1067,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-    //SalesOrder: Record "Sales Header";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
@@ -1174,14 +1126,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
     local procedure SetVASVisibility()
     var
-        AssignedVAS: Record "BET FN Value Added Serv. Ass.";
+        BETFNValueAddedServicesAssigned: Record "BET FN Value Added Serv. Ass.";
         SalesLine: Record "Sales Line";
     begin
         //Visibility of VAS Factbox for whole order
-        AssignedVAS.Reset();
-        AssignedVAS.SetRange("Source Table", Database::"Sales Header");
-        AssignedVAS.SetRange("Source SystemId", Rec.SystemId);
-        if AssignedVAS.IsEmpty() then
+        BETFNValueAddedServicesAssigned.Reset();
+        BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Header");
+        BETFNValueAddedServicesAssigned.SetRange("Source SystemId", Rec.SystemId);
+        if BETFNValueAddedServicesAssigned.IsEmpty() then
             VASFactboxVisibleDocument := false
         else
             VASFactboxVisibleDocument := true;
@@ -1191,10 +1143,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         SalesLine.SetRange("Document No.", Rec."No.");
         if SalesLine.FindSet() then
             repeat
-                AssignedVAS.Reset();
-                AssignedVAS.SetRange("Source Table", Database::"Sales Line");
-                AssignedVAS.SetRange("Source SystemId", SalesLine.SystemId);
-                if not AssignedVAS.IsEmpty() then begin
+                BETFNValueAddedServicesAssigned.Reset();
+                BETFNValueAddedServicesAssigned.SetRange("Source Table", Database::"Sales Line");
+                BETFNValueAddedServicesAssigned.SetRange("Source SystemId", SalesLine.SystemId);
+                if not BETFNValueAddedServicesAssigned.IsEmpty() then begin
                     VASFactboxVisibleItem := true;
                     exit;
                 end;

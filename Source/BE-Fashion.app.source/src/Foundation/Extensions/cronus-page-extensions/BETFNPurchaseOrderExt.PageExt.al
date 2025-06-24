@@ -80,7 +80,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                               "Document No." = field("Document No."),
                               "Document Line No." = field("Line No.");
                 SubPageView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.");
-                Visible = ProductionSubVisibile_G;
+                Visible = ProductionSubVisibile;
             }
         }
 
@@ -217,13 +217,13 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN IsCompleteDocument"; IsCompleteDocument_G)
+                field("BET FN IsCompleteDocument"; IsCompleteDocument)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the document is complete.';
                     Caption = 'Complete document';
                 }
-                field("BET FN ShowAllColours"; ShowAllColours_G)
+                field("BET FN ShowAllColours"; ShowAllColours)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the document contains all colours.';
@@ -341,16 +341,16 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    PurchHead_LT: Record "Purchase Header";
+                    PurchHeader: Record "Purchase Header";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    PurchHead_LT.Reset();
-                    PurchHead_LT.SetRange("Document Type", Rec."Document Type");
-                    PurchHead_LT.SetRange("No.", Rec."No.");
-                    if PurchHead_LT.FindFirst() then
-                        Page.RunModal(Page::"BET FN OTB Statistic", PurchHead_LT);
+                    PurchHeader.Reset();
+                    PurchHeader.SetRange("Document Type", Rec."Document Type");
+                    PurchHeader.SetRange("No.", Rec."No.");
+                    if PurchHeader.FindFirst() then
+                        Page.RunModal(Page::"BET FN OTB Statistic", PurchHeader);
                 end;
             }
             action("BET FN Extended Statistics")
@@ -362,13 +362,13 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
+                    BETFNExtendedDocumentStatistic: Page "BET FN Ext. Doc. Statistic";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run();
+                    BETFNExtendedDocumentStatistic.SetSourceDoc(Rec);
+                    BETFNExtendedDocumentStatistic.Run();
                 end;
             }
             action("BET FN Create &Whse. Receipt")
@@ -410,14 +410,14 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    RecordRef_LRR: RecordRef;
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
         }
@@ -444,9 +444,9 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             trigger OnBeforeAction()
             var
-                AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
             begin
-                AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder(Rec."No.");
+                BETFNAvailabilityCalcMgt.ShowPurchInvoicesFromOrder(Rec."No.");
             end;
         }
 
@@ -492,20 +492,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                                   "Source No." = field("No.");
                 ToolTip = 'Shows all label print jobs that were created from this purchase order.';
             }
-            action("BET FN OUT ORDERS")
-            {
-                ApplicationArea = All;
-                Caption = 'OUT ORDERS';
-                ToolTip = 'OUT ORDERS';
-                Image = Document;
-                RunObject = page "BET FN EDI Export Handler List";
-                RunPageLink = "Source Type" = const(38),
-#pragma warning disable AL0603
-                                  "Source Subtype" = field("Document Type"),
-#pragma warning restore AL0603
-                                  "Source No." = field("No.");
-                RunPageView = sorting("Source No.", "Source Type", "Source Subtype");
-            }
             action("BET FN Advices2")
             {
                 ApplicationArea = All;
@@ -544,12 +530,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
+                    BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
                 begin
                     // [licensing]
                     CheckLicence();
-                    Clear(PurchaseComponentMgt_LC);
-                    PurchaseComponentMgt_LC.GetComponentProvidings(Rec);
+                    Clear(BETFNPurchaseComponentMgt);
+                    BETFNPurchaseComponentMgt.GetComponentProvidings(Rec);
                 end;
             }
         }
@@ -598,12 +584,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
+                    BETFNPurchaseOrderSplitMgt: Codeunit "BET FN Purchase Order Spt Mgt";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    OrderSplitMgt_LC.CallOrderSplit(Rec);
+                    BETFNPurchaseOrderSplitMgt.CallOrderSplit(Rec);
                 end;
             }
         }
@@ -619,28 +605,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+                    BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
                 begin
                     // [licensing]
                     CheckLicence();
-                    LabelPrintJobMgt_LC.CreateLabelPrintJobFromPurchaseOrder(Rec, false, false, false, true);
-                end;
-            }
-            action("BET FN Create OUT ORDERS Manual")
-            {
-                ApplicationArea = All;
-                Caption = 'Create OUT ORDERS (Manual)';
-                ToolTip = 'Create OUT ORDERS (Manual)';
-                Image = NewDocument;
-
-                trigger OnAction()
-                var
-                    EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-                    EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
-                begin
-                    // [licensing]
-                    CheckLicence();
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntryEx(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, Enum::"BET FN EDI OUT Processing Type"::" ");
+                    BETFNLabelPrintJobMgt.CreateLabelPrintJobFromPurchaseOrder(Rec, false, false, false, true);
                 end;
             }
 
@@ -653,22 +622,22 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    ProcessChainHeader_LT: Record "BET FN Process Chain Header";
+                    BETFNProcessChainHeader: Record "BET FN Process Chain Header";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    ProcessChainHeader_LT.Reset();
-                    ProcessChainHeader_LT.SetCurrentKey("Assigned Order No.");
-                    ProcessChainHeader_LT.SetRange("Assigned Order No.", Rec."No.");
-                    if not ProcessChainHeader_LT.FindFirst() then begin
-                        ProcessChainHeader_LT.Init();
-                        ProcessChainHeader_LT."No." := '';
-                        ProcessChainHeader_LT."Assigned Order No." := Rec."No.";
-                        ProcessChainHeader_LT.Insert(true);
+                    BETFNProcessChainHeader.Reset();
+                    BETFNProcessChainHeader.SetCurrentKey("Assigned Order No.");
+                    BETFNProcessChainHeader.SetRange("Assigned Order No.", Rec."No.");
+                    if not BETFNProcessChainHeader.FindFirst() then begin
+                        BETFNProcessChainHeader.Init();
+                        BETFNProcessChainHeader."No." := '';
+                        BETFNProcessChainHeader."Assigned Order No." := Rec."No.";
+                        BETFNProcessChainHeader.Insert(true);
                     end;
                     Commit();
-                    Page.RunModal(Page::"BET FN Process Chain List", ProcessChainHeader_LT);
+                    Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
                 end;
             }
             group("BET FN Cancel")
@@ -717,7 +686,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
+                    BETFNKeepInStockMgt: Codeunit "BET FN Keep In Stock Mgt";
                     ConfirmManagement: Codeunit "Confirm Management";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
@@ -726,7 +695,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
-                    KeepInStockMgt_LC.CreateKeepInStockQtyFromPurchOrder(Rec, true);
+                    BETFNKeepInStockMgt.CreateKeepInStockQtyFromPurchOrder(Rec, true);
                 end;
             }
             action("BET FN Update Bom List")
@@ -752,13 +721,13 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
+                    BETFNIdentNoMgt: Codeunit "BET FN Identification No Mgt";
                     IdentNumbersCreatedMsg: Label 'Ident Numbers created';
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    IdentNoMgt_LC.CreateIdentNoFromPurchOrder(Rec);
+                    BETFNIdentNoMgt.CreateIdentNoFromPurchOrder(Rec);
                     Message(IdentNumbersCreatedMsg);
                 end;
             }
@@ -775,12 +744,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    DocumentPrintFunctions_LC: Codeunit "BET FN Document Print Funcs";
+                    BETFNDocumentPrintFunctions: Codeunit "BET FN Document Print Funcs";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    DocumentPrintFunctions_LC.EmailPurchOrderDirectly(Rec);
+                    BETFNDocumentPrintFunctions.EmailPurchOrderDirectly(Rec);
                 end;
             }
         }
@@ -796,8 +765,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
-                    ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+                    BETFNDistributionHeader: Record "BET FN Distribution Hdr Purch";
+                    BETFNItemDistributionMgt: Codeunit "BET FN Item Distribution Mgt";
                     DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
                 begin
                     // [licensing]
@@ -805,14 +774,14 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                     if Rec."BET FN Direct Order" then
                         Error(DirectOrderCannotDistributeErr, Rec."No.");
-                    Clear(ItemDistributionMgt_LC);
-                    ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
+                    Clear(BETFNItemDistributionMgt);
+                    BETFNItemDistributionMgt.CreateDistribHeaderFromPurchOrder(Rec);
                     Commit();
 
-                    DistributionHeader_LT.Reset();
-                    DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
-                    DistributionHeader_LT.SetRange("Source Document No.", Rec."No.");
-                    Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
+                    BETFNDistributionHeader.Reset();
+                    BETFNDistributionHeader.SetRange("Allocation Type", BETFNDistributionHeader."Allocation Type"::Purchase);
+                    BETFNDistributionHeader.SetRange("Source Document No.", Rec."No.");
+                    Page.RunModal(Page::"BET FN Item Distribution List", BETFNDistributionHeader)
                 end;
             }
         }
@@ -887,14 +856,14 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     trigger OnOpenPage()
     var
-        ProvidingSetup_LT: Record "BET FN Providing Setup";
+        BETFNProvidingSetup: Record "BET FN Providing Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        ShowAllColours_G := true;
-        if not ProvidingSetup_LT.Get() then
-            Clear(ProvidingSetup_LT);
+        ShowAllColours := true;
+        if not BETFNProvidingSetup.Get() then
+            Clear(BETFNProvidingSetup);
 
-        ProductionSubVisibile_G := ProvidingSetup_LT."Component Providing active";
+        ProductionSubVisibile := BETFNProvidingSetup."Component Providing active";
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date";
@@ -907,9 +876,9 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        IsCompleteDocument_G: Boolean;
-        ProductionSubVisibile_G: Boolean;
-        ShowAllColours_G: Boolean;
+        IsCompleteDocument: Boolean;
+        ProductionSubVisibile: Boolean;
+        ShowAllColours: Boolean;
         ShowExpRecDateMandatory: Boolean;
 
     /// <summary>
@@ -918,12 +887,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
     /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure BETFNGetQuoteLines(PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
+        BETFNPurchaseLinesSelection: Page "BET FN Purchase Lines Selctn";
     begin
-        Clear(PurchLinSel_LP);
-        PurchLinSel_LP.SetValuesFromPurchaseOrder(PurchaseHeader_PT);
-        PurchLinSel_LP.LookupMode(true);
-        PurchLinSel_LP.RunModal();
+        Clear(BETFNPurchaseLinesSelection);
+        BETFNPurchaseLinesSelection.SetValuesFromPurchaseOrder(PurchaseHeader_PT);
+        BETFNPurchaseLinesSelection.LookupMode(true);
+        BETFNPurchaseLinesSelection.RunModal();
     end;
 
     /// <summary>

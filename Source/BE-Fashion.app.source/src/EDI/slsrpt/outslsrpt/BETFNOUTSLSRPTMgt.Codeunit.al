@@ -228,33 +228,33 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     procedure InitializeOutSlsrptEntry(VendorNoFilter_P: Text)
     var
-        ValueEntry_LT: Record "Value Entry";
-        Vendor_LT: Record Vendor;
-        OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
-        ValueEntryPerVend_LQ: Query "BET FN ValueEntryPerVend";
-        VendorFilter_LFP: FilterPageBuilder;
+        ValueEntry: Record "Value Entry";
+        Vendor: Record Vendor;
+        BETFNOUTSLSRPTMgt: Codeunit "BET FN OUT SLSRPT Mgt";
+        BETFNValueEntryPerVend: Query "BET FN ValueEntryPerVend";
+        VendorFilter: FilterPageBuilder;
         VendorTxt: Label 'Vendor';
     begin
-        Clear(VendorFilter_LFP);
-        VendorFilter_LFP.AddTable(VendorTxt, Database::Vendor);
-        VendorFilter_LFP.AddField(VendorTxt, Vendor_LT."No.", VendorNoFilter_P);
-        VendorFilter_LFP.AddField(VendorTxt, Vendor_LT."BET FN EDI Partner Code");
-        if VendorFilter_LFP.RunModal() then begin
-            Vendor_LT.Reset();
-            Vendor_LT.SetView(VendorFilter_LFP.GetView(VendorTxt));
-            if Vendor_LT.FindSet() then
+        Clear(VendorFilter);
+        VendorFilter.AddTable(VendorTxt, Database::Vendor);
+        VendorFilter.AddField(VendorTxt, Vendor."No.", VendorNoFilter_P);
+        VendorFilter.AddField(VendorTxt, Vendor."BET FN EDI Partner Code");
+        if VendorFilter.RunModal() then begin
+            Vendor.Reset();
+            Vendor.SetView(VendorFilter.GetView(VendorTxt));
+            if Vendor.FindSet() then
                 repeat
-                    ValueEntryPerVend_LQ.SetRange(ItemLedgerEntryType, ValueEntry_LT."Item Ledger Entry Type"::Sale);
-                    ValueEntryPerVend_LQ.SetRange(PostingDate, 0D, WorkDate());
-                    ValueEntryPerVend_LQ.SetFilter(Vendor_No_, VendorNoFilter_P);
-                    ValueEntryPerVend_LQ.Open();
-                    while ValueEntryPerVend_LQ.Read() do begin
-                        Clear(OUTSLSRPTMgt_LC);
-                        ValueEntry_LT.Get(ValueEntryPerVend_LQ.EntryNo);
-                        OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromValueEntry(ValueEntry_LT);
+                    BETFNValueEntryPerVend.SetRange(ItemLedgerEntryType, ValueEntry."Item Ledger Entry Type"::Sale);
+                    BETFNValueEntryPerVend.SetRange(PostingDate, 0D, WorkDate());
+                    BETFNValueEntryPerVend.SetFilter(Vendor_No_, VendorNoFilter_P);
+                    BETFNValueEntryPerVend.Open();
+                    while BETFNValueEntryPerVend.Read() do begin
+                        Clear(BETFNOUTSLSRPTMgt);
+                        ValueEntry.Get(BETFNValueEntryPerVend.EntryNo);
+                        BETFNOUTSLSRPTMgt.CreateOutSlsrptEntryFromValueEntry(ValueEntry);
                     end;
 
-                until Vendor_LT.Next() = 0;
+                until Vendor.Next() = 0;
         end;
     end;
 

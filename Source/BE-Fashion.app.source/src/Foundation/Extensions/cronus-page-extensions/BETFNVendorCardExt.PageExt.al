@@ -340,24 +340,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
         }
 
-        addafter("Purchase Journal")
-        {
-            action("BET FN Init OUT SLSRPT Entries")
-            {
-                ApplicationArea = All;
-                Caption = 'Init OUT SLSRPT Entries';
-                ToolTip = 'Init OUT SLSRPT Entries';
-                Image = InsertBalanceAccount;
-
-                trigger OnAction()
-                var
-                    OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
-                begin
-                    OUTSLSRPTMgt_LC.InitializeOutSlsrptEntry(Rec."No.");
-                end;
-            }
-        }
-
         addafter("Vendor - Balance to Date")
         {
             action("BET FN Outstanding Orders")

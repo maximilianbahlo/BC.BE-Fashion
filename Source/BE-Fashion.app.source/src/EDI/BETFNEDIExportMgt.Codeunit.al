@@ -203,7 +203,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         NoExportEntryCreatedErr: Label 'No Export Entry created. \%1', Comment = '%1';
         ErrorText: Text;
     begin
-        //Erstellt Entry für Export Handler ...
+        //Creates entry for export handler ...
         if not CheckSendEdiDocumentEx(SourceType, SourceSubtype, SourceNo, EDIDocumentType, IsManualCall, CalledBy, ErrorText) then begin
             if IsManualCall then
                 Error(NoExportEntryCreatedErr, ErrorText);
