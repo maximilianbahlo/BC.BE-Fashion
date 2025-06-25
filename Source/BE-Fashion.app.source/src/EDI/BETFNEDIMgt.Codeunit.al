@@ -559,6 +559,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure CreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean): Boolean
     var
         OUTORDRSPLine: Record "BET FN OUT ORDRSP Line";
+        OUTDESADVLine: Record "BET FN OUT DESADV Line";
         FieldRef_LFR: FieldRef;
         EventPubReturn: Boolean;
         IsHandled: Boolean;
@@ -587,21 +588,34 @@ codeunit 5079459 "BET FN EDI Mgt"
                 end;
             end;
 
+            // quick fix for issue #38686
+            if RecRef_PTR.Number = Database::"BET FN OUT DESADV Line" then begin
+                if ColIndex_L = 1017 then begin  // Old Colour Description field
+                    TempColIndex := ColIndex_L;
+                    ColIndex_L := OUTDESADVLine.FieldNo("Colour Descr."); // New Colour Description field
+                end;
+                if ColIndex_L = 1018 then begin // Old Item Description field
+                    TempColIndex := ColIndex_L;
+                    ColIndex_L := OUTDESADVLine.FieldNo("Item Descr."); // New Item Description field 
+                end;
+            end;
+
+
             if RecRef_PTR.FieldExist(ColIndex_L) then begin
                 IsHandled := false;
                 OnBeforeCreateLineFieldWriteField(RecRef_PTR, Line_P, ColIndex_L, ConstSeparator_P, IsHandled);
                 if not IsHandled then begin
                     FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
-                    if ((ColIndex_L < EndFieldNo_P)
-                    or (ColIndex_L = OUTORDRSPLine.FieldNo("Colour Descr.")) // quick fix for issue #38288
-                    or (ColIndex_L = OUTORDRSPLine.FieldNo("Item Descr."))) then
+                    if (ColIndex_L < EndFieldNo_P)
+                    or (IsNewField(RecRef_PTR.Number, ColIndex_L))
+                     then
                         Line_P := Line_P + Format(FieldRef_LFR.Value()) + ConstSeparator_P
                     else
                         Line_P := Line_P + Format(FieldRef_LFR.Value());
                 end;
             end;
 
-            if (ColIndex_L = OUTORDRSPLine.FieldNo("Colour Descr.")) or (ColIndex_L = OUTORDRSPLine.FieldNo("Item Descr.")) then // quick fix for issue #38288
+            if IsNewField(RecRef_PTR.Number, ColIndex_L) then
                 ColIndex_L := TempColIndex; // restore original column index
         end;
 
@@ -612,6 +626,30 @@ codeunit 5079459 "BET FN EDI Mgt"
             this.ConvertOutCharacters2(Line_P);
 
         exit(true);
+    end;
+
+    /// <summary>
+    /// quick fix for issue #38288, #38686
+    /// </summary>
+    /// <param name="DatabaseNo"></param>
+    /// <param name="FieldNo"></param>
+    /// <returns></returns>
+    local procedure IsNewField(DatabaseNo: Integer; FieldNo: Integer): Boolean
+    var
+        OUTORDRSPLine: Record "BET FN OUT ORDRSP Line";
+        OUTDESADVLine: Record "BET FN OUT DESADV Line";
+    begin
+        if DatabaseNo = Database::"BET FN OUT ORDRSP Line" then
+            if (FieldNo = OUTORDRSPLine.FieldNo("Colour Descr.")) // quick fix for issue #38288
+            or (FieldNo = OUTORDRSPLine.FieldNo("Item Descr.")) then
+                exit(true);
+
+        if DatabaseNo = Database::"BET FN OUT DESADV Line" then
+            if (FieldNo = OUTDESADVLine.FieldNo("Colour Descr.")) // quick fix for issue #38288
+            or (FieldNo = OUTDESADVLine.FieldNo("Item Descr.")) then
+                exit(true);
+
+        exit(false);
     end;
 
     procedure CreateSizeString(SizeRunCode_P: Code[10]; SizeCode_P: Code[10]): Text[35]

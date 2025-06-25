@@ -138,7 +138,7 @@ table 5079486 "BET FN OUT DESADV Line"
         {
             Caption = 'Item Description';
             ObsoleteReason = '#29641 Deprecated because of field lenght';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '23.3';
             ToolTip = 'Specifies the Item Description.';
         }
