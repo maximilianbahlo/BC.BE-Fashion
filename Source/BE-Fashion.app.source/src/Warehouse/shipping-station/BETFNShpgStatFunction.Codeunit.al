@@ -1,6 +1,6 @@
 codeunit 5079498 "BET FN Shpg Stat Function"
 {
-    Access = Internal;
+    Access = Public;
     
     internal procedure CheckShippingStationFeature()
     var
@@ -8,5 +8,41 @@ codeunit 5079498 "BET FN Shpg Stat Function"
     begin
         if not BETFNFeatureKeyMgt.IsShippingStationEnabled() then
             Error('Shipping Station feature is not enabled.');
+    end;
+
+    /// <summary>
+    /// Updates assigned Printers in PrinterSelection Table for the logged in User
+    /// </summary>
+    internal procedure UpdatePrinterSelection(ShippingStationCode: Code[10])
+    var
+        PrinterSelectionTable: Record "Printer Selection";
+        ShippingStationsRelatedReports: Record "BET FN Shpg Stations Rel Rpt";
+    begin
+        //delete printer selection for IDs that will be assigned through shipping station
+        ShippingStationsRelatedReports.Reset();
+        ShippingStationsRelatedReports.SetRange("Shipping Station Code", ShippingStationCode);
+        if ShippingStationsRelatedReports.FindSet() then
+            repeat
+                PrinterSelectionTable.Reset();
+                PrinterSelectionTable.SetRange("User ID", UserId);
+                PrinterSelectionTable.SetRange("Report ID", ShippingStationsRelatedReports."Report ID");
+                if not PrinterSelectionTable.IsEmpty() then
+                    PrinterSelectionTable.DeleteAll();
+            until ShippingStationsRelatedReports.Next() = 0;
+        //assign new Printers for the User
+        if ShippingStationsRelatedReports.FindSet() then
+            repeat
+                PrinterSelectionTable.Init();
+                PrinterSelectionTable."User ID" := CopyStr(UserId, 1, MaxStrLen(PrinterSelectionTable."User ID"));
+                PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
+                PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports."Printer Name";
+                PrinterSelectionTable.Insert();
+            until ShippingStationsRelatedReports.Next() = 0;
+        OnAfterInsertPrinterSelection(PrinterSelectionTable);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertPrinterSelection(var PrinterSelectionTable: Record "Printer Selection")
+    begin
     end;
 }

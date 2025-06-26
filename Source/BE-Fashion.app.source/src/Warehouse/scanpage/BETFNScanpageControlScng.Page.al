@@ -1240,6 +1240,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         ShippingStation: Record "BET FN Shipping Station";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         GeneralScanMgt_LC: Codeunit "BET FN General Scan Mgt";
+        BETFNShpgStatFcts: Codeunit "BET FN Shpg Stat Function";
         IsHandled: Boolean;
         CreatePackage_L: Boolean;
         Weight_L: Decimal;
@@ -1264,7 +1265,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         if not CheckShippingStation() then
                             exit;
                         UpdateShippingStationValue(ShippingStation);
-                        UpdatePrinterSelection();
+                        BETFNShpgStatFcts.UpdatePrinterSelection(ShippingStationCode);
                         exit;
                     end else begin
                         SetError(NoShippingStationTxt);
@@ -2019,37 +2020,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         ShippingStation."Login Date" := WorkDate();
         ShippingStation.Modify();
         ClearValues(10);
-    end;
-
-    /// <summary>
-    /// Updates assigned Printers in PrinterSelection Table for the logged in User
-    /// </summary>
-    local procedure UpdatePrinterSelection()
-    var
-        PrinterSelectionTable: Record "Printer Selection";
-        ShippingStationsRelatedReports: Record "BET FN Shpg Stations Rel Rpt";
-    begin
-        //delete printer selection for IDs that will be assigned through shipping station
-        ShippingStationsRelatedReports.Reset();
-        ShippingStationsRelatedReports.SetRange("Shipping Station Code", ShippingStationCode);
-        if ShippingStationsRelatedReports.FindSet() then
-            repeat
-                PrinterSelectionTable.Reset();
-                PrinterSelectionTable.SetRange("User ID", UserId);
-                PrinterSelectionTable.SetRange("Report ID", ShippingStationsRelatedReports."Report ID");
-                if not PrinterSelectionTable.IsEmpty() then
-                    PrinterSelectionTable.DeleteAll();
-            until ShippingStationsRelatedReports.Next() = 0;
-        //assign new Printers for the User
-        if ShippingStationsRelatedReports.FindSet() then
-            repeat
-                PrinterSelectionTable.Init();
-                PrinterSelectionTable."User ID" := CopyStr(UserId, 1, MaxStrLen(PrinterSelectionTable."User ID"));
-                PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
-                PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports."Printer Name";
-                PrinterSelectionTable.Insert();
-            until ShippingStationsRelatedReports.Next() = 0;
-
     end;
 
     procedure OpenPageFunction()
