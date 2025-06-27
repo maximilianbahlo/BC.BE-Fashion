@@ -354,8 +354,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Model, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin
             if OrderProposalHeader_PT."Sales Orders until Ship.-Date" <> 0D then
                 SalesLineOrdProp_LQ.SetFilter(ShipmenDateFilter, '..%1', OrderProposalHeader_PT."Sales Orders until Ship.-Date");
-            //if OrderProposalHeader_PT."Location Filter" <> '' then
-            //    SalesLineOrdProp_LQ.SetFilter(LocationFilter, OrderProposalHeader_PT."Location Filter");
+            if OrderProposalHeader_PT."Location Filter" <> '' then
+                SalesLineOrdProp_LQ.SetFilter(LocationFilter, OrderProposalHeader_PT."Location Filter");
             if OrderProposalHeader_PT."Order Season Filter" <> '' then
                 SalesLineOrdProp_LQ.SetFilter(OrderSaesonFilter, OrderProposalHeader_PT."Order Season Filter");
             if OrderProposalHeader_PT."Item Category Filter" <> '' then
