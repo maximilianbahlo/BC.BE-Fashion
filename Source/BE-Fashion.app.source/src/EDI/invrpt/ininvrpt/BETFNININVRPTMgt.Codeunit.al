@@ -281,6 +281,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         EDIErrorCodesSetup_LT.Get();
 
+        this.OnBeforeCheckININVRPTHeader(ININVRPTHeader_PT);
+
         DateBuffer_L := EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Document Date");
         if StrLen(ININVRPTHeader_PT."Document Date") = 8 then
             ININVRPTHeader_PT."Document Date (internal)" := DateBuffer_L
@@ -429,6 +431,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
+
+        this.OnAfterCheckININVRPTHeaderOnBeforeModify(ININVRPTHeader_PT);
 
         ININVRPTHeader_PT.Modify();
         exit(not ININVRPTHeader_PT."Has Error");
@@ -608,6 +612,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         //Umlagerung an -> GLN Empfänger FIliale + Abteilung, Abteilung ist Optional
         EDIErrorCodesSetup_LT.Get();
 
+        this.OnBeforeCheckININVRPTGLN(ININVRPTHeader_PT);
+
         //1. EDI Partner finden
         //Reihenfolge GLN Reporter -> GLN Seller -> GLN Filiale
         ININVRPTHeader_PT."EDI Partner Code" := '';
@@ -701,6 +707,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             ININVRPTHeader_PT."Transit Location Code Central" := EDIPartner_LT."Transit Location Code Central";
         end;
 
+        this.OnAfterCheckININVRPTGLN(ININVRPTHeader_PT);
+
         exit(not ININVRPTHeader_PT."Has Error");
     end;
 
@@ -731,6 +739,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ErrorText_L: Text;
     begin
         Clear(EDIMgt_LC);
+        this.OnBeforeGetEDIPartnerFromGLN(GLN_P);
         EDIMgt_LC.GetInternalParticipantNo4(GLN_P, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIPartner_P := '';
@@ -786,6 +795,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         LocationCode := '';
         CustomerNo := '';
+
+        this.OnBeforeGetCustomerLocationFromGLN(GLN);
 
         EDIMgt.GetInternalParticipantNo4(GLN, Enum::"BET FN EDI Source Part. Type"::Customer, InternalParticipantNo, ErrorText);
         if ErrorText <> '' then begin
@@ -1852,6 +1863,36 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Enum "BET FN EDI Inv. Entry Type"; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetCustomerLocationFromGLN(GLN: Text[13])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEDIPartnerFromGLN(GLN: Text[13])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckININVRPTHeader(var ININVRPTHeader: Record "BET FN IN INVRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCheckININVRPTHeaderOnBeforeModify(var ININVRPTHeader: Record "BET FN IN INVRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckININVRPTGLN(var ININVRPTHeader: Record "BET FN IN INVRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCheckININVRPTGLN(var ININVRPTHeader: Record "BET FN IN INVRPT Header")
     begin
     end;
 }

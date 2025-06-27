@@ -685,6 +685,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SkipCheckInvoiceRecipient: Boolean;
     begin
         EDIErrorCodesSetup_LT.Get();
+
+        this.OnBeforeCheckEDIInfoOnSlsCrMemoHeader(EDIExportHandler_PT, SalesCrMemoHeader_PT);
+
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesCrMemoHeader_PT."Sell-to Customer No.", 0);
         EDIPartner_LT.Get(EDIPartnerCode_L);
 
@@ -1037,6 +1040,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         EDISetup_LT.Get();
 
+        this.OnBeforeCreateOUTINVOICHeaderFromSlsInvoiceHeader(OUTINVOICHeader_PT, SalesInvoiceHeader_PT, EDIExportHandler_PT);
+
         //interne Felder
         OUTINVOICHeader_PT.Init();
         OUTINVOICHeader_PT."No." := '';
@@ -1272,6 +1277,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ErrorText_L: Text;
     begin
+        this.OnBeforeCreateOUTINVOICExtensionFromSlsInvoice(OUTINVOICHeader_PT, SalesInvoiceHeader_PT);
+
         BillToCustomer_LT.Get(SalesInvoiceHeader_PT."Bill-to Customer No.");
         SellToCustomer_LT.Get(SalesInvoiceHeader_PT."Sell-to Customer No.");
         CompanyInformation_LT.Get();
@@ -1518,6 +1525,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         ErrorText_L: Text;
         DueDate_L: Date;
     begin
+        this.OnBeforeCreateOUTINVOICHeaderFromSlsCrMemoHeader(OUTINVOICHeader_PT, SalesCrMemoHeader_PT, EDIExportHandler_LT);
+
         EDISetup_LT.Get();
 
         //interne Felder
@@ -1751,6 +1760,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         ErrorText_L: Text;
     begin
+        this.OnBeforeCreateOUTINVOICExtensionFromSlsCrMemo(OUTINVOICHeader_PT, SalesCrMemoHeader_PT);
+
         BillToCustomer_LT.Get(SalesCrMemoHeader_PT."Bill-to Customer No.");
         SellToCustomer_LT.Get(SalesCrMemoHeader_PT."Sell-to Customer No.");
         CompanyInformation_LT.Get();
@@ -2413,7 +2424,28 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreateOUTINVOICHeaderFromSlsInvoiceHeader(var OUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader: Record "Sales Invoice Header"; var EDIExportHandler: Record "BET FN EDI Export Handler")
+    begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreateOUTINVOICExtensionFromSlsInvoice(OUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader: Record "Sales Invoice Header")
+    begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreateOUTINVOICHeaderFromSlsCrMemoHeader(var OUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var EDIExportHandler: Record "BET FN EDI Export Handler")
+    begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreateOUTINVOICExtensionFromSlsCrMemo(OUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckEDIInfoOnSlsCrMemoHeader(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    begin
+    end;
 }

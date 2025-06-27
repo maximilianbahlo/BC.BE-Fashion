@@ -121,6 +121,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         ErrorText: Text;
         StringBuffer: Text[250];
         Line: Text;
+        IsHandledCheckForCurrentCompany: Boolean;
     begin
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField(Separator);
@@ -148,7 +149,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
                 BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
-                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText));    // Fashion CZ 23.05.16
+                this.OnBeforeCheckFileForCurrentCompany(BETFNEDIFileBrowser, IsHandledCheckForCurrentCompany);
+                if not IsHandledCheckForCurrentCompany then
+                    BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText));    // Fashion CZ 23.05.16
 
             end else
                 BETFNEDIFileBrowser."Record Key" := '';
@@ -171,6 +174,8 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                     BETFNEDIFileBrowser.Priority := 10;
             end;
         end;
+
+        OnAfterGetFileListInformation(BETFNEDIFileBrowser);
     end;
 
     /// <summary>
@@ -219,7 +224,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
             BETFNEDIEventJournal2.Reset();
             BETFNEDIEventJournal2.SetRange("File Name", FullFileName);
-            BETFNEDIEventJournal2.SetRange(ErrorText, ErrorText);
+#pragma warning disable AL0432
+            BETFNEDIEventJournal2.SetRange("Error Text", CopyStr(ErrorText, 1, MaxStrLen(BETFNEDIEventJournal2."Error Text")));
+#pragma warning restore AL0432
             BETFNEDIEventJournal2.SetRange(EventType, BETFNEDIEventJournal2.EventType::Import);
             BETFNEDIEventJournal2.SetRange(Finished, false);
             if BETFNEDIEventJournal2.IsEmpty() then begin
@@ -237,6 +244,16 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnInitFileImportFromBrowserElseCaseEx(MessageName: Text; FileName: Text; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterGetFileListInformation(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckFileForCurrentCompany(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser"; var IsHandled: Boolean)
     begin
     end;
 }

@@ -347,6 +347,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         EDIErrorCodesSetup_LT.Get();
 
+        this.OnBeforeCheckINORDERSHeader(INORDERSHeader_PT);
+
         //### KOPF (Übertragung) ###
         //Empfänger ID
         if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L) then begin
@@ -450,6 +452,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                 ErrorText_L := StrSubstNo(EmptyOrNotFoundErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.TableCaption(), Customer_LT."No.");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Currency Code"));
             end;
+
+        this.OnAfterCheckINORDERSHeaderOnBeforeModify(INORDERSHeader_PT);
 
         INORDERSHeader_PT.Modify();
         exit(not INORDERSHeader_PT."Has Error");
@@ -1049,6 +1053,16 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessINORDERSOnAfterCheck(INORDERSHeader: Record "BET FN IN ORDERS Header"; FileImport: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckINORDERSHeader(var INORDERSHeader: Record "BET FN IN ORDERS Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCheckINORDERSHeaderOnBeforeModify(var INORDERSHeader: Record "BET FN IN ORDERS Header")
     begin
     end;
 }

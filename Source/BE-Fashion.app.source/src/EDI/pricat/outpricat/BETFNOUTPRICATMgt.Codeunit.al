@@ -385,6 +385,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
+
+        this.OnBeforeCheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeader_PT);
+
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0);
         EDIPartner_LT.Get(EDIPartnerCode_L);
 
@@ -433,6 +436,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         IsHandled: Boolean;
     begin
         EDIErrorCodesSetup_LT.Get();
+
+        this.OneBeforeCheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesLine_PT, SalesHeader_PT, EDIMgt_PC);
+
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesLine_PT."Sell-to Customer No.", 0);
         EDIPartner_LT.Get(EDIPartnerCode_L);
 
@@ -717,6 +723,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         ConstMessageName_L := EDISetup_LT."PRICAT Message Name";
         ConstKeyInformation_L := 'BTEPRI';
 
+        this.OnBeforeCreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_PT, SalesHeader_PT, EDIExportHandler_PT);
+
         OUTPRICATHeader_PT.Init();
         OUTPRICATHeader_PT."No." := '';
         OUTPRICATHeader_PT.Insert(true);
@@ -744,6 +752,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(EDIPartnerCode_L, ErrorText_L)
         else
             OUTPRICATHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
+
+        this.OnAfterCreatePRICATHeaderFromSalesHeaderOnBeforeModify(OUTPRICATHeader_PT, SalesHeader_PT, EDIExportHandler_PT);
 
         OUTPRICATHeader_PT.Modify();
     end;
@@ -1192,6 +1202,26 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePRICATLineFromSalesLine(var SalesLine: Record "Sales Line"; var OUTPRICATLine: Record "BET FN OUT PRICAT Line"; EDIPartner: Record "BET FN EDI Partner"; var Item: Record Item; var ColoursAssigned: Record "BET FN Colours Assigned"; var EAN: Record "BET FN EAN"; var Season: Record "BET FN Season"; var Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckEDIInfoInSalesHeader(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OneBeforeCheckEDIInfoInSalesLine(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; EDIMgt: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreatePRICATHeaderFromSalesHeader(var OUTPRICATHeader: Record "BET FN OUT PRICAT Header"; SalesHeader: Record "Sales Header"; var EDIExportHandler: Record "BET FN EDI Export Handler")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCreatePRICATHeaderFromSalesHeaderOnBeforeModify(var OUTPRICATHeader: Record "BET FN OUT PRICAT Header"; SalesHeader: Record "Sales Header"; var EDIExportHandler: Record "BET FN EDI Export Handler")
     begin
     end;
 }

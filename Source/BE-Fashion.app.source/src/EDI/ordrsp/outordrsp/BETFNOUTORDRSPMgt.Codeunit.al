@@ -264,6 +264,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     begin
         EDIErrorCodesSetup_LT.Get();
 
+        this.OnBeforeCheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeader_PT);
+
         EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0));
 
         // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann.... (an Hand des EDI Partner Codes ermitteln...)
@@ -294,6 +296,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
+
+        this.OnBeforeCheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesHeader_PT, SalesLine_PT);
 
         // Prüfen, ob eine GLN für die Debitor GLN ermittelt werden kann ...
         EDIMgt_PC.GetGLN(Enum::"BET FN EDI Source Part. Type"::Customer, SalesHeader_PT."Sell-to Customer No.", '', ErrorText_L);
@@ -370,6 +374,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         ConstKeyInformation_L: Text[6];
         ConstMessageName_L: Text[6];
     begin
+        this.OnBeforeCreateORDRSPHeaderFromSalesHeader(OUTORDRSPHeader_PT, EDIExportHandler_PT, SalesHeader_PT);
+
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."ORDRSP Message name");
         ConstMessageName_L := EDISetup_LT."ORDRSP Message name";
@@ -401,6 +407,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
         OUTORDRSPHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
 
+        this.OnAfterCreateORDRSPHeaderFromSalesHeaderOnBeforeModify(OUTORDRSPHeader_PT, EDIExportHandler_PT, SalesHeader_PT);
+
         OUTORDRSPHeader_PT.Modify();
     end;
 
@@ -419,6 +427,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."ORDRSP Message name");
         ConstMessageName_L := EDISetup_LT."ORDRSP Message name";
+
+        this.OnBeforeCreateORDRSPLineFromSalesLine(OUTORDRSPHeader_PT, SalesLine_PT, SalesHeader_PT);
 
         Item_LT.Get(SalesLine_PT."No.");
 
@@ -526,6 +536,31 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckEDIInfoInSalesLine(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCheckEDIInfoInSalesHeader(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreateORDRSPHeaderFromSalesHeader(var OUTORDRSPHeader: Record "BET FN OUT ORDRSP Header"; var EDIExportHandler: Record "BET FN EDI Export Handler"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterCreateORDRSPHeaderFromSalesHeaderOnBeforeModify(var OUTORDRSPHeader: Record "BET FN OUT ORDRSP Header"; var EDIExportHandler: Record "BET FN EDI Export Handler"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeCreateORDRSPLineFromSalesLine(OUTORDRSPHeader: Record "BET FN OUT ORDRSP Header"; SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
     begin
     end;
 }

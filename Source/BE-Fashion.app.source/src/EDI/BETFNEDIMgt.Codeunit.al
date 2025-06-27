@@ -1115,6 +1115,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         if ParticipantType_P = ParticipantType_P::"Own ILN" then
             GLNParticipants_LT.SetRange("Attached to Company", CompanyName());
 
+        this.OnGetGLNOnFilterGLNParticipants(GLNParticipants_LT, ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, this.SkipError_G);
+
         // für eine GLN darf mit den zugehörigen Filtern (u.A. Einkaufsbereich) nicht mehrere Teilnehmer gefunden werden!!!
         if GLNParticipants_LT.Find('-') and (GLNParticipants_LT.Next() <> 0) then begin
             if this.SkipError_G then
@@ -1200,6 +1202,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         GLNParticipants_LT.Reset();
         GLNParticipants_LT.SetRange(GLN, GLN_P);
         GLNParticipants_LT.SetRange("SourceType", SourceType_P);
+
+        this.OnGetInternalParticipantNoOnFilterGLNParticipants(GLNParticipants_LT, GLN_P, SourceType_P);
 
         case GLNParticipants_LT.Count of
             0://kein Treffer;
@@ -1289,6 +1293,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         GLNParticipants_LT.SetRange(GLN, GLN_P);
         GLNParticipants_LT.SetRange("SourceType", SourceType_P);
         GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
+
+        this.OnGetInternalParticipantNo2OnFilterGLNParticipants(GLNParticipants_LT, GLN_P, SourceType_P, InternalParticipantNo_P);
 
         case GLNParticipants_LT.Count of
             0://kein Treffer;
@@ -2565,6 +2571,21 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeConvertEDIPrice(var EDIPriceString: Text; var CutToLength: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnGetGLNOnFilterGLNParticipants(var GLNParticipants: Record "BET FN GLN Participants"; ParticipantType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo: Code[20]; Ship_BillToCode: Code[10]; var SkipError: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnGetInternalParticipantNoOnFilterGLNParticipants(var GLNParticipants: Record "BET FN GLN Participants"; GLN: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnGetInternalParticipantNo2OnFilterGLNParticipants(var GLNParticipants: Record "BET FN GLN Participants"; GLN: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type"; InternalParticipantNo: Code[20])
     begin
     end;
 }

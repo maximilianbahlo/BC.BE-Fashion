@@ -304,6 +304,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_PT."Has Error" := false;
         INSLSRPTHeader_PT."Error Text" := '';
 
+        OnBeforeCheckINSLSRPTHeader(INSLSRPTHeader_PT);
 
         if EDIMgt_LC.GetGLN(Enum::"BET FN EDI Source Part. Type"::"Own ILN", '', '', ErrorText_L) = '' then begin
             INSLSRPTHeader_PT."Has Error" := true;
@@ -525,6 +526,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         //Rech. an -> Aus Verk. an Debitor
         //Liefer an -> Nicht verwendet
         EDIErrorCodesSetup_LT.Get();
+
+        OnBeforeCheckINSLSRPTGLN(INSLSRPTHeader_PT, INSLSRPTLine_PT);
 
         //1. Verkauf an
         INSLSRPTLine_PT."Sell-to Customer No." := '';
@@ -1892,6 +1895,15 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnCheckInternalCustomerCodesBeforeCheckCurrency(Customer: Record Customer; var INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line"; var IsHandled: Boolean)
     begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckINSLSRPTHeader(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckINSLSRPTGLN(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line")
+    begin
     end;
 }
