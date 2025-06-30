@@ -69,7 +69,7 @@ codeunit 92029 "BET FN Item Correction"
         PriceListLine: Record "Price List Line";
         CustomerPriceGroup: Record "Customer Price Group";
         PriceListHeader: Record "Price List Header";
-        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LibPriceList: Codeunit "Lib Price List";
         CurrentSalesPrice: Decimal;
     begin
         // [FEATURE] [item-correction]
@@ -87,7 +87,8 @@ codeunit 92029 "BET FN Item Correction"
 
         // [GIVEN] Create new Price List for Item
         CurrentSalesPrice := 10;
-        BETFNLibPricing.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice, CurrentSalesPrice);
+        LibPriceList.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", '', '', '',
+        CurrentSalesPrice, CurrentSalesPrice);
 
         // Double check origin description
         Assert.AreEqual(PriceListLine.Description, Item.Description, 'Description not copied from item.');
@@ -128,7 +129,7 @@ codeunit 92029 "BET FN Item Correction"
         BETFNPostingPriceMgt: Codeunit "BET FN Posting Price Mgt";
         BETFNPriceMgt: Codeunit "BET FN Price Mgt";
         BETFNPriceManagement: Codeunit "BET FN Price Management";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // [FEATURE] [item-correction]
@@ -147,7 +148,7 @@ codeunit 92029 "BET FN Item Correction"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Customer price group
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, '', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, '', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // [GIVEN] New price mgt for item

@@ -16,4 +16,22 @@
 			"$10"
 		]
 	},
+	"TestInitProcedure": {
+        "prefix": "Be-TestInitProcedure",
+        "body": [
+            "local procedure Initialize()",
+            "var",
+            "\tBETFNLazySetup: Codeunit \"BET FN Lazy Setup\";",
+            "begin",
+            "\tif IsInitialized then",
+            "\t\texit;",
+            "",
+            "\tBETFNLazySetup.Run();",
+            "",
+            "\tIsInitialized := true;",
+            "\tCommit();",
+            "end;"
+        ],
+        "description": "Insert local procedure Initialize"
+    }
 }

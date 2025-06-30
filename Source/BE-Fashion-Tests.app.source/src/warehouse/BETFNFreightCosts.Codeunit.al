@@ -315,6 +315,7 @@ codeunit 92026 "BET FN Freight Costs"
             exit;
 
         // use v16 price calculation
+        LibraryPriceCalculation.AllowEditingActiveSalesPrice();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 

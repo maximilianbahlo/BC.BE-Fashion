@@ -18,7 +18,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
         IsInitialized: Boolean;
 
     [Test]
@@ -99,8 +99,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -289,7 +289,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+        LIbSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -468,7 +468,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+        LIbSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -612,8 +612,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -730,8 +730,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -874,8 +874,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -1048,8 +1048,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -1197,8 +1197,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;
@@ -1350,8 +1350,8 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNGLNParticipants.Modify();
 
         // [GIVEN] EDI Partner IN ORDER Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType1, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderType2, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType1, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType2, false, false);
 
         BETFNEDIPartnerINOrdTyp.Init();
         BETFNEDIPartnerINOrdTyp."EDI Partner Code" := BETFNEDIPartner.Code;

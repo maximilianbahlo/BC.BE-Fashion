@@ -15,7 +15,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         LibraryRandom: Codeunit "Library - Random";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
-        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
+        LIbPurchase: Codeunit "Lib Purchase";
         BETFNLibraryIntercompany: Codeunit "BET FN Library - Intercompany";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         IsInitialized: Boolean;
@@ -57,6 +57,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
     [Test]
     procedure CreateAndModifyICDSDocument()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ICPartner: Record "IC Partner";
         ICPartner2: Record "IC Partner";
         SalesHeader: Record "Sales Header";
@@ -70,6 +71,11 @@ codeunit 92041 "BET FN IC Drop Shipping"
 
         // [GIVEN] FN Test Setup, IC Partner, Locations, Customer, Sales Order
         Initialize();
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
+        BETFNFashionSetup.Modify();
+
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         CreateICPartners(ICPartner, ICPartner2);
         InitializeICDS(ICPartner."Vendor No.", Location);
@@ -284,7 +290,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
         Location."BET FN IC Drop Shipping" := true;
         Location.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
 
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Use Fashion IC" := true;
@@ -376,6 +382,10 @@ codeunit 92041 "BET FN IC Drop Shipping"
 
     local procedure ModifySalesOrderLines(SalesHeader: Record "Sales Header")
     var
+        LibPriceList: Codeunit "Lib Price List";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Item: Record Item;
         SalesLine: Record "Sales Line";
         ItemVariant: Record "Item Variant";
@@ -389,8 +399,20 @@ codeunit 92041 "BET FN IC Drop Shipping"
         SalesLine.Modify();
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        LibPriceList.CreateSalesPriceListForItemWithRandomPrices(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            BETFNHelpersSetup.GetRetailPriceGroup(),
+            Item."No.",
+            '',
+            '',
+            Item."Base Unit of Measure"
+        );
+
 #pragma warning disable AL0603
-        BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(10), LibraryRandom.RandInt(100));
+        BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandIntInRange(2, 10), 10);
 #pragma warning restore AL0603
     end;
 

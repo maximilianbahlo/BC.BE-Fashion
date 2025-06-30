@@ -149,6 +149,7 @@ codeunit 92018 "BET FN Package"
             exit;
 
         // use v16 price calculation
+        LibraryPriceCalculation.AllowEditingActiveSalesPrice();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 

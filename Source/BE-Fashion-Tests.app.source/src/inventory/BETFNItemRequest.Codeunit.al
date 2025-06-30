@@ -675,7 +675,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
     begin
         if IsInitialized then
             exit;
@@ -692,7 +692,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNItemRequestSetup.Validate("Item Request Nos.", LibraryERM.CreateNoSeriesCode());
         BETFNItemRequestSetup.Modify();
 
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Enable fashion default setup

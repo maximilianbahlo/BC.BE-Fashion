@@ -2557,7 +2557,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -2577,7 +2577,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDISetup.Modify();
 
         // Create Customer Price Group and assign to Fashio nSetup
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, '', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, '', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Enable fashion default setup

@@ -112,8 +112,8 @@ codeunit 92030 "BET FN Item Journal Line"
         Location: Record Location;
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
-        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LIbSales: Codeunit "Lib Sales";
+        LibPriceList: Codeunit "Lib Price List";
         LibraryRandom: Codeunit "Library - Random";
     begin
         // [FEATURE] [price-calculation]
@@ -129,12 +129,15 @@ codeunit 92030 "BET FN Item Journal Line"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create sales price list for item with customer price group
-        BETFNLibPricing.CreateSalesPriceListForItem(
+        LibPriceList.CreateSalesPriceListForItemIncludeVAT(
             PriceListHeader,
             PriceListLine,
             PriceListHeader."Source Type"::"Customer Price Group",
             BETFNHelpersSetup.GetRetailPriceGroup(),
             Item."No.",
+            '',
+            '',
+            '',
             LibraryRandom.RandDecInRange(71, 100, 2),
             LibraryRandom.RandDecInRange(71, 100, 2)
         );
@@ -521,7 +524,7 @@ codeunit 92030 "BET FN Item Journal Line"
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -535,7 +538,7 @@ codeunit 92030 "BET FN Item Journal Line"
         BETFNLazySetup.Run();
 
         // Create customer price group and set it on fashion setup
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Enable fashion default setup

@@ -160,6 +160,7 @@ codeunit 92016 "BET FN Archive Management"
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -177,6 +178,8 @@ codeunit 92016 "BET FN Archive Management"
 
         // Artikel-BuchblŽñtter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
+
+        LibraryPriceCalculation.AllowEditingActiveSalesPrice();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

@@ -18,8 +18,8 @@ codeunit 92000 "BET FN Library - Sales"
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
-        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LIbSales: Codeunit "Lib Sales";
+        LibPriceList: Codeunit "Lib Price List";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
 
     trigger OnRun()
@@ -40,21 +40,23 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine: Record "Sales Line";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
+        LibPriceList: Codeunit "Lib Price List";
         Quantity: Decimal;
         Counter: Integer;
+        NullGuid: Guid;
+        NextLineNo: Integer;
     begin
         if CustomerCode_P = '' then
             CustomerCode_P := CreateCustomerNo();
 
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerCode_P);
 
-        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
-        BETFNLibSales.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+        LIbSales.CreateOrderType(BETFNOrderType, false, false);
+        LIbSales.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
 
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("Location Code", LocationCode);
@@ -68,15 +70,16 @@ codeunit 92000 "BET FN Library - Sales"
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-            BETFNLibPricing.CreateSalesPriceListForItem(
-               PriceListHeader,
-               PriceListLine,
-               PriceListHeader."Source Type"::"Customer Price Group",
-               BETFNHelpersSetup.GetRetailPriceGroup(),
-               Item."No.",
-               LibraryRandom.RandDecInRange(71, 100, 2),
-               LibraryRandom.RandDecInRange(71, 100, 2)
-           );
+            LibPriceList.CreateSalesPriceListForItemWithRandomPrices(
+                PriceListHeader,
+                PriceListLine,
+                PriceListHeader."Source Type"::"Customer Price Group",
+                BETFNHelpersSetup.GetRetailPriceGroup(),
+                Item."No.",
+                ItemVariant.Code,
+                '',
+                Item."Base Unit of Measure"
+            );
 
             Quantity := LibraryRandom.RandInt(100);
             if UseBins_P then begin
@@ -91,7 +94,7 @@ codeunit 92000 "BET FN Library - Sales"
                 Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
             end;
 #pragma warning disable AL0603
-            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 10);
 #pragma warning restore AL0603
         end;
     end;
@@ -111,14 +114,16 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine: Record "Sales Line";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        BETFNLibPricing: Codeunit "BET FN Lib Pricing";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LibPriceList: Codeunit "Lib Price List";
+        LIbSales: Codeunit "Lib Sales";
         Counter: Integer;
+        NullGuid: Guid;
+        NextLineNo: Integer;
     begin
         if CustomerCode_P = '' then
             CustomerCode_P := CreateCustomerNo();
 
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         SalesHeader.SetHideValidationDialog(true);
@@ -134,21 +139,22 @@ codeunit 92000 "BET FN Library - Sales"
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-        BETFNLibPricing.CreateSalesPriceListForItem(
+        LibPriceList.CreateSalesPriceListForItemWithRandomPrices(
             PriceListHeader,
             PriceListLine,
             PriceListHeader."Source Type"::"Customer Price Group",
             BETFNHelpersSetup.GetRetailPriceGroup(),
             Item."No.",
-            LibraryRandom.RandDecInRange(71, 100, 2),
-            LibraryRandom.RandDecInRange(71, 100, 2)
+            '',
+            '',
+            ''
         );
 
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
 #pragma warning disable AL0603
-            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 10);
 #pragma warning restore AL0603
             SalesLine.Validate("Return Reason Code", ReturnReason.Code);
             SalesLine.Modify();
@@ -168,7 +174,7 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine: Record "Sales Line";
         SalesLineOrder: Record "Sales Line";
     begin
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         SalesHeader.SetHideValidationDialog(true);
@@ -204,9 +210,8 @@ codeunit 92000 "BET FN Library - Sales"
 #pragma warning disable AL0603
         LibrarySales.CreateSalesLineWithShipmentDate(SalesLine, SalesHeader, Type, No, SalesHeader."Shipment Date", Quantity);
 #pragma warning restore AL0603
+        SalesLine.Validate("Unit Price", UnitPrice);
         SalesLine.Validate("Variant Code", VariantCode);
-        if UnitPrice <> 0 then
-            SalesLine.Validate("Unit Price", UnitPrice);
         SalesLine.Modify();
     end;
 
@@ -360,7 +365,7 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine: Record "Sales Line";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
         Quantity: Decimal;
         Counter: Integer;
     begin
@@ -369,7 +374,7 @@ codeunit 92000 "BET FN Library - Sales"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         // Transfer-from  -> require Shipment
 
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Create customer with transfer location code
@@ -388,8 +393,8 @@ codeunit 92000 "BET FN Library - Sales"
 
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
 
-        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
-        BETFNLibSales.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+        LIbSales.CreateOrderType(BETFNOrderType, false, false);
+        LIbSales.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
 
         SalesHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         SalesHeader.Validate("Location Code", TransferFromLocation.Code);
@@ -403,12 +408,15 @@ codeunit 92000 "BET FN Library - Sales"
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-            BETFNLibPricing.CreateSalesPriceListForItem(
+            LibPriceList.CreateSalesPriceListForItem(
                 PriceListHeader,
                 PriceListLine,
                 PriceListHeader."Source Type"::"Customer Price Group",
                 BETFNHelpersSetup.GetRetailPriceGroup(),
                 Item."No.",
+                '',
+                '',
+                '',
                 LibraryRandom.RandDecInRange(71, 100, 2),
                 LibraryRandom.RandDecInRange(71, 100, 2)
             );
@@ -454,7 +462,7 @@ codeunit 92000 "BET FN Library - Sales"
         Quantity: Decimal;
         Counter: Integer;
     begin
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         // Create two locations
@@ -492,12 +500,15 @@ codeunit 92000 "BET FN Library - Sales"
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-            BETFNLibPricing.CreateSalesPriceListForItem(
+            LibPriceList.CreateSalesPriceListForItem(
                 PriceListHeader,
                 PriceListLine,
                 PriceListHeader."Source Type"::"Customer Price Group",
                 BETFNHelpersSetup.GetRetailPriceGroup(),
                 Item."No.",
+                '',
+                '',
+                '',
                 LibraryRandom.RandDecInRange(71, 100, 2),
                 LibraryRandom.RandDecInRange(71, 100, 2)
             );
@@ -734,7 +745,7 @@ codeunit 92000 "BET FN Library - Sales"
         CustomerPriceGroup: Record "Customer Price Group";
         Counter: Integer;
     begin
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         if CustomerCode_P = '' then
@@ -752,15 +763,18 @@ codeunit 92000 "BET FN Library - Sales"
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-        BETFNLibPricing.CreateSalesPriceListForItem(
-           PriceListHeader,
-           PriceListLine,
-           PriceListHeader."Source Type"::"Customer Price Group",
-           BETFNHelpersSetup.GetRetailPriceGroup(),
-           Item."No.",
-           LibraryRandom.RandDecInRange(71, 100, 2),
-           LibraryRandom.RandDecInRange(71, 100, 2)
-       );
+        LibPriceList.CreateSalesPriceListForItem(
+            PriceListHeader,
+            PriceListLine,
+            PriceListHeader."Source Type"::"Customer Price Group",
+            BETFNHelpersSetup.GetRetailPriceGroup(),
+            Item."No.",
+            '',
+            '',
+            '',
+            LibraryRandom.RandDecInRange(71, 100, 2),
+            LibraryRandom.RandDecInRange(71, 100, 2)
+        );
 
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
@@ -789,7 +803,7 @@ codeunit 92000 "BET FN Library - Sales"
         PriceListLine: Record "Price List Line";
         Counter: Integer;
     begin
-        BETFNLibSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
+        LIbSales.CreateCustomerPriceGroup(CustomerPriceGroup, 'INLAND', false, true, true);
         BETFNHelpersSetup.SetRetailPriceGroup(CustomerPriceGroup.Code);
 
         if CustomerCode_P = '' then
@@ -807,12 +821,15 @@ codeunit 92000 "BET FN Library - Sales"
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-        BETFNLibPricing.CreateSalesPriceListForItem(
+        LibPriceList.CreateSalesPriceListForItem(
             PriceListHeader,
             PriceListLine,
             PriceListHeader."Source Type"::"Customer Price Group",
             BETFNHelpersSetup.GetRetailPriceGroup(),
             Item."No.",
+            '',
+            '',
+            '',
             LibraryRandom.RandDecInRange(71, 100, 2),
             LibraryRandom.RandDecInRange(71, 100, 2)
         );

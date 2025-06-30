@@ -13,8 +13,8 @@ codeunit 92007 "BET FN IC Transfer"
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryTransfer: Codeunit "BET FN Library - Transfer";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbPurchase: Codeunit "Lib Purchase";
+        LIbSales: Codeunit "Lib Sales";
         GotFashionICSetup, GotFashionSetup, IsInitialized : Boolean;
 
     [Test]
@@ -572,8 +572,8 @@ codeunit 92007 "BET FN IC Transfer"
         // BETFNIntercompanySetup."Post Purchase Credit Memo" := true;
         BETFNIntercompanySetup.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderTypePurchase, false, false);
-        BETFNLibSales.CreateOrderType(BETFNOrderTypeSales, false, false);
+        LIbPurchase.CreateOrderType(BETFNOrderTypePurchase, false, false);
+        LIbSales.CreateOrderType(BETFNOrderTypeSales, false, false);
 
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'IC', 'IC Transfer Orders', true, true, 'IC00010', 'IC99990');
 

@@ -6,7 +6,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
     var
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
         Assert: Codeunit Assert;
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
@@ -53,7 +53,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+        LIbSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Sales Order Release".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
@@ -166,7 +166,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+        LIbSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
@@ -222,7 +222,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+        LIbSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Sale,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::"Whse. Shipment Creation".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
@@ -284,7 +284,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
         Customer.Modify(true);
 
         // [GIVEN] EDI Partner Order Type
-        BETFNLibSales.CreateOrderType(BETFNOrderType, true, false);
+        LIbSales.CreateOrderType(BETFNOrderType, true, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(
             BETFNEDIPartnerOrderType,

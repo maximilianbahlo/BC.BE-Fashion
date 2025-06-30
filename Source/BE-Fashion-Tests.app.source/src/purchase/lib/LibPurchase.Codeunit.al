@@ -1,7 +1,26 @@
-codeunit 92095 "BET FN Lib Purchase"
+namespace BeTerna.Purchase.Test;
+
+using Microsoft.Purchases.Vendor;
+using Microsoft.Finance.VAT.Setup;
+
+codeunit 92095 "Lib Purchase"
 {
+    Access = Internal;
+
     var
-        BETFNLibCore: Codeunit "BET FN Lib Core";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LIbCore: Codeunit "Lib Core";
+        LibraryERM: Codeunit "Library - ERM";
+
+    procedure CreateVendorWithVATBusinessPostingGroup(var Vendor: Record Vendor)
+    var
+        VATBusinessPostingGroup: Record "VAT Business Posting Group";
+    begin
+        begin
+            LibraryERM.FindVATBusinessPostingGroup(VATBusinessPostingGroup);
+            Vendor.Get(LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATBusinessPostingGroup.Code));
+        end;
+    end;
 
     /// <summary>
     /// Create a new BET FN Order Type (Purchase) record with a random code and description.
@@ -11,7 +30,7 @@ codeunit 92095 "BET FN Lib Purchase"
     /// <param name="CheckSeasonColours"></param>
     procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; CheckAvailability: Boolean; CheckSeasonColours: Boolean)
     begin
-        BETFNLibCore.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, CheckAvailability, CheckSeasonColours);
+        LIbCore.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, CheckAvailability, CheckSeasonColours);
     end;
 
     /// <summary>

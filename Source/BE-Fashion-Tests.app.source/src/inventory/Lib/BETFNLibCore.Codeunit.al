@@ -1,4 +1,4 @@
-codeunit 92096 "BET FN Lib Core"
+codeunit 92096 "Lib Core"
 {
     var
         LibraryUtility: Codeunit "Library - Utility";

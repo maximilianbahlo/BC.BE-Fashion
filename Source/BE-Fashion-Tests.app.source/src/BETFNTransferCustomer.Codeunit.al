@@ -1555,6 +1555,7 @@ codeunit 92020 "BET FN Transfer Customer"
             exit;
 
         // use v16 price calculation
+        LibraryPriceCalculation.AllowEditingActiveSalesPrice();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 

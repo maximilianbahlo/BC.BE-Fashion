@@ -33,9 +33,6 @@ codeunit 92009 "BET FN Intercompany"
         // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Creation and release of a Sales Order. Check if IC Inbox is created in IC Target Company.
 
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
-
         // [GIVEN] FN Test Setup.
         Initialize();
 
@@ -56,10 +53,6 @@ codeunit 92009 "BET FN Intercompany"
         // [THEN] IC Status must be "Pending"
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         SalesHeader.TestField("IC Status", SalesHeader."IC Status"::Pending);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -81,8 +74,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -129,10 +120,6 @@ codeunit 92009 "BET FN Intercompany"
                 PurchaseLine.TestField("Direct Unit Cost", SalesLine."Unit Price");
                 PurchaseLine.TestField("Line Discount %", SalesLine."Line Discount %");
             until SalesLine.Next() = 0;
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -154,8 +141,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Sales Order and release
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -225,10 +210,6 @@ codeunit 92009 "BET FN Intercompany"
         PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
         PurchaseLine.SetRange("BET FN Intercompany Dest Ln No", LastLineNo);
         Assert.RecordIsEmpty(PurchaseLine);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -248,8 +229,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Sales Order and IC Inbox Transaction.
         // Update own IC Partner Code in Company Information
@@ -277,12 +256,6 @@ codeunit 92009 "BET FN Intercompany"
         // [THEN] Sales Order cannot be posted
 
         asserterror LibrarySales.PostSalesDocument(SalesHeader, true, true);
-        //if copystr(GETLASTERRORTEXT, 1, 20) <> copystr(Text001Msg, 1, 20) then
-        //    Error('IC wird für direkte Verkaufsauftragsbuchung', copystr(GETLASTERRORTEXT, 1, 20), copystr(Text001, 1, 20));
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -305,8 +278,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Sales Order and process IC Inbox Transaction.
         // Update own IC Partner Code in Company Information
@@ -365,10 +336,6 @@ codeunit 92009 "BET FN Intercompany"
                 PostedWhseReceiptLine.SetRange("BET FN Order Line No", PurchaseLine."Line No.");
                 Assert.RecordIsNotEmpty(PostedWhseReceiptLine);
             until SalesLine.Next() = 0;
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -397,8 +364,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Sales Order and process IC Inbox Transaction
         // Update own IC Partner Code in Company Information
@@ -475,10 +440,6 @@ codeunit 92009 "BET FN Intercompany"
             Error('Zusätzliche IC Inbox Transaktion');
         if NoOfICOutboxTransactions <> GetNoOfICOutboxTransactions() then
             Error('Zusätzliche IC Outbox Transaktion');
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -498,8 +459,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Sales Order and process IC Inbox Transaction
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -557,10 +516,6 @@ codeunit 92009 "BET FN Intercompany"
         // if PurchaseHeader.FindFirst() then
         //     Error('Einkaufsbestellung nicht gelöscht');
         Assert.RecordIsEmpty(PurchaseHeader);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -577,8 +532,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und IC Inboxtransaktion verarbeiten
         // Update own IC Partner Code in Company Information
@@ -600,10 +553,6 @@ codeunit 92009 "BET FN Intercompany"
 
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
         PurchaseHeader.TestField("IC Status", PurchaseHeader."IC Status"::Pending);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -624,8 +573,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben
         // Update own IC Partner Code in Company Information
@@ -678,10 +625,6 @@ codeunit 92009 "BET FN Intercompany"
             PurchaseLine.TestField("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
 
         until PurchaseLine.Next() = 0;
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -703,8 +646,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
@@ -779,10 +720,6 @@ codeunit 92009 "BET FN Intercompany"
         // if SalesLine.FindFirst() then
         //     Error('Auftragszeile nicht gelöscht');
         Assert.RecordIsEmpty(SalesLine);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -805,8 +742,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
@@ -862,10 +797,6 @@ codeunit 92009 "BET FN Intercompany"
             PostedWhseReceiptLine.TestField("Variant Code", PurchaseLine."Variant Code");
             PostedWhseReceiptLine.TestField(Quantity, PurchaseLine.Quantity);
         until PurchaseLine.Next() = 0;
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -894,8 +825,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
@@ -980,10 +909,6 @@ codeunit 92009 "BET FN Intercompany"
                 PurchInvLine.TestField("Line Discount %", SalesInvoiceLine."Line Discount %");
                 PurchInvLine.TestField("Inv. Discount Amount", SalesInvoiceLine."Inv. Discount Amount");
             until SalesLine.Next() = 0;
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -1004,8 +929,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] EK-Bestellung anlegen und freigeben
         // Update own IC Partner Code in Company Information
@@ -1060,10 +983,6 @@ codeunit 92009 "BET FN Intercompany"
         SalesHeader.SetRange("BET FN Intercompany Src Subt", PurchaseHeader."Document Type");
         SalesHeader.SetRange("BET FN Intercompany Source No", PurchaseHeader."No.");
         Assert.RecordIsEmpty(SalesHeader);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -1086,8 +1005,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] FN Test Setup.
         Initialize();
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] EK-Reklamation anlegen und freigeben.
         // Update own IC Partner Code in Company Information
@@ -1139,10 +1056,6 @@ codeunit 92009 "BET FN Intercompany"
 
         // [THEN] Handled IC Inbox Transaction must exist.
         FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, HandledICInboxTrans."Document Type"::"BET FN Posted Return Shpt/Rcpt", PostedDocumentNo);
-
-        // teardown
-        LibraryPriceCalculation.DisableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     #region handlers
@@ -1299,7 +1212,7 @@ codeunit 92009 "BET FN Intercompany"
 
     local procedure Initialize()
     var
-        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
+        LIbPurchase: Codeunit "Lib Purchase";
         BETFNOrderType: Record "BET FN Order Type";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
@@ -1320,14 +1233,19 @@ codeunit 92009 "BET FN Intercompany"
         // No sales price check for posted pos. adjustments
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
+        // use v16 price calculation
+        LibraryPriceCalculation.AllowEditingActiveSalesPrice();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Post Whse. Receipts" := true;
         BETFNIntercompanySetup."Post Purchase Invoice" := true;
         BETFNIntercompanySetup."Post Purchase Credit Memo" := true;
         BETFNIntercompanySetup.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
-        BETFNLibPurchase.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralPostingSetup();

@@ -1175,7 +1175,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNEDIErrorCodes: Record "BET FN EDI Error Codes";
         BETFNOrderType: Record "BET FN Order Type";
         LibraryERM: Codeunit "Library - ERM";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
         BETFNLazySetup: Codeunit "BET FN Lazy Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
@@ -1219,7 +1219,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNHelpersSetup.DeleteItemJournalLines();
 
         // Set up EDI
-        BETFNLibSales.CreateOrderType(BETFNOrderType, false, false);
+        LIbSales.CreateOrderType(BETFNOrderType, false, false);
         BETFNEDISetup.Get();
         BETFNEDISetup."Order Type Consignation" := BETFNOrderType.Code;
         BETFNEDISetup.Modify();

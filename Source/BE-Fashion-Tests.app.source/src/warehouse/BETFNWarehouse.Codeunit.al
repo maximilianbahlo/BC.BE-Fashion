@@ -283,9 +283,6 @@ codeunit 92017 "BET FN Warehouse"
         // [FEATURE] [Sales]
         // [SCENARIO] Forbid cronus whse shipment posting codeunit (5673). #24
 
-        LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
-
         // [GIVEN] Setup FN demonstration data.
         Initialize();
         LibrarySales.SetStockoutWarning(false);
@@ -433,6 +430,7 @@ codeunit 92017 "BET FN Warehouse"
             exit;
 
         // use v16 price calculation
+        LibraryPriceCalculation.AllowEditingActiveSalesPrice();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 

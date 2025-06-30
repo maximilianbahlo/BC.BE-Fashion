@@ -9,7 +9,7 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryRandom: Codeunit "Library - Random";
         LibraryUtility: Codeunit "Library - Utility";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
-        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
+        LIbPurchase: Codeunit "Lib Purchase";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryERM: Codeunit "Library - ERM";
@@ -33,8 +33,8 @@ codeunit 92006 "BET FN Library - Purchase"
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, VendorNo_P);
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
-        BETFNLibPurchase.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.SetOrderTypesOnFashionSetup(BETFNOrderType.Code, BETFNOrderType.Code);
 
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Validate("Location Code", LocationCode);

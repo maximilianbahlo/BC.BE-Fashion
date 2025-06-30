@@ -172,7 +172,7 @@ codeunit 92102 "BET FN Replenishment"
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
 
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
-        BETFNLibSales: Codeunit "BET FN Lib Sales";
+        LIbSales: Codeunit "Lib Sales";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryUtility: Codeunit "Library - Utility";
         LibrarySales: Codeunit "Library - Sales";
@@ -221,12 +221,12 @@ codeunit 92102 "BET FN Replenishment"
         WarehouseWholeSaleLocation.GET(this.BETFashionSetup."Central Warehouse Whole Sale");
 
         // create nos order type
-        this.BETFNLibSales.CreateOrderType(BETFNOrderTypeSales, false, false);
+        this.LIbSales.CreateOrderType(BETFNOrderTypeSales, false, false);
         // replenishment setup
         // No Series
         this.BETFashionSetup.Get();
         this.BETFashionSetup.Validate(Replenishments, LibraryERM.CreateNoSeriesCode());
-        this.BETFNLibSales.CreateOrderType(BETFNOrderTypeSales, false, false);
+        this.LIbSales.CreateOrderType(BETFNOrderTypeSales, false, false);
         this.BETFashionSetup."Sales Reorder Order Type" := BETFNOrderTypeSales."Code";
         this.BETFashionSetup."Check Sales Doc. Unit Price" := false;
         this.BETFashionSetup.Modify();

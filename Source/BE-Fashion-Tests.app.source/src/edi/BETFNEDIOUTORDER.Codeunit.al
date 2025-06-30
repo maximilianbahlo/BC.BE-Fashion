@@ -8,7 +8,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
-        BETFNLibPurchase: Codeunit "BET FN Lib Purchase";
+        LIbPurchase: Codeunit "Lib Purchase";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
         LibraryPurchase: Codeunit "Library - Purchase";
@@ -36,7 +36,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Purchase,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::" ".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
@@ -83,7 +83,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Purchase,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::" ".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".asInteger(),
@@ -130,7 +130,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Purchase,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::" ".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
@@ -189,7 +189,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
 
-        BETFNLibPurchase.CreateOrderType(BETFNOrderType, false, false);
+        LIbPurchase.CreateOrderType(BETFNOrderType, false, false);
 
         BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, BETFNEDIPartnerOrderType."Order Type"::Purchase,
                                                 BETFNOrderType.Code, BETFNEDIPartnerOrderType."Create OUT ORDRSP"::" ".AsInteger(), BETFNEDIPartnerOrderType."CreateOUTPRICAT"::" ".AsInteger(),
