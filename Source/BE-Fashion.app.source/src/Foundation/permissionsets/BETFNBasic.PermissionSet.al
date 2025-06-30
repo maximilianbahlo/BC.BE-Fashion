@@ -59,7 +59,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Commission Calcu Hdr" = RIMD,
                 tabledata "BET FN Commission Calcu Ln" = RIMD,
                 tabledata "BET FN Commission Entry" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN Commission Line" = RIMD,
+#pragma warning restore AL0432
+                tabledata "BET FN Commission Line 2" = RIMD,
                 tabledata "BET FN Document Commission Ln" = RIMD,
                 tabledata "BET FN Document Comm Ln Arch" = RIMD,
                 tabledata "BET FN Posted Document Comm Ln" = RIMD,

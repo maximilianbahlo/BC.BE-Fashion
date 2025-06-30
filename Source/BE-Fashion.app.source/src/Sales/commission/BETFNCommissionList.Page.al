@@ -52,7 +52,7 @@ page 5079325 "BET FN Commission List"
                     Caption = 'Lines';
                     ToolTip = 'Lines';
                     Image = ViewDocumentLine;
-                    RunObject = page "BET FN Commission Lines";
+                    RunObject = page "BET FN Commission Lines 2";
                     RunPageLink = "Commission Code" = field(Code);
                     RunPageMode = View;
                 }

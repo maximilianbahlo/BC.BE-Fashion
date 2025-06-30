@@ -89,7 +89,7 @@ report 5079326 "BET FN Create Commission Calcu"
                     CommissionLine_LT."Discount Amount" := "Discount Amount";
                     CommissionLine_LT."Discount Amount (LCY)" := "Discount Amount (LCY)";
                     CommissionLine_LT."Original Commission %" := "Original Commission %";
-                    CommissionLine_LT."Original Commission Code" := "Original Commission Code";
+                    CommissionLine_LT."Original Commission Code 20" := "Original Commission Code 20";
                     CommissionLine_LT."Sell-to Customer No." := "Sell-To Customer No.";
                     CommissionLine_LT."Bill-to Customer No." := "Bill-to Customer No.";
                     CommissionLine_LT."Source Document Type" := "Document Type";

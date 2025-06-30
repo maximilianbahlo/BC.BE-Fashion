@@ -8,8 +8,13 @@ page 5079326 "BET FN Commission Lines"
     UsageCategory = Lists;
     Caption = 'Commission Lines';
     PageType = List;
+#pragma warning disable AL0432
     SourceTable = "BET FN Commission Line";
+#pragma warning restore AL0432
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#35780: Change in Primary Key. The table "BET FN Commission Line" is no longer used. Use the "BET FN Commission Line 2" table instead.';
+    ObsoleteTag = '26.2';
 
     layout
     {

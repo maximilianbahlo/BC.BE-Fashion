@@ -295,6 +295,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             SetConsignmentLocationField();
             UpgradeTagMgt.SetUpgradeTag(GetConsignmentLocationTag());
         end;
+        // Transfer Commission Line
+        if not UpgradeTagMgt.HasUpgradeTag(GetTransferCommissionLineTag()) then begin
+            TransferCommissionLineAndFields();
+            UpgradeTagMgt.SetUpgradeTag(GetTransferCommissionLineTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2259,6 +2264,60 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until Customer.Next() = 0;
     end;
 
+    #region CommissionCodeUpgrade
+    procedure TransferCommissionLineAndFields()
+    var
+        BETFNCommissionLine: Record "BET FN Commission Line";
+        BETFNCommissionLine2: Record "BET FN Commission Line 2";
+        BETFNCommissionCalcuLn: Record "BET FN Commission Calcu Ln";
+        BETFNCommissionEntry: Record "BET FN Commission Entry";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
+        BETFNDocumentCommLnArch: Record "BET FN Document Comm Ln Arch";
+        BETFNPostedDocumentCommLn: Record "BET FN Posted Document Comm Ln";
+        DataTransferCopyFields: DataTransfer;
+
+    begin
+        BETFNCommissionLine.Reset();
+        if BETFNCommissionLine.FindSet(true) then
+            repeat
+                if not BETFNCommissionLine2.Get(BETFNCommissionLine."Commission Code", BETFNCommissionLine."Minimum Amount (Document)", BETFNCommissionLine."Maximum Line Discount %") then begin
+                    BETFNCommissionLine2.Init();
+                    BETFNCommissionLine2.TransferFields(BETFNCommissionLine);
+                    BETFNCommissionLine2.SystemId := BETFNCommissionLine.SystemId;
+                    BETFNCommissionLine2.Insert(false, true);
+                end;
+            until BETFNCommissionLine.Next() = 0;
+
+        CopyFields(Database::"BET FN Commission Calcu Ln", BETFNCommissionCalcuLn.FieldNo("Original Commission Code"), BETFNCommissionCalcuLn.FieldNo("Original Commission Code 20"));
+        CopyFields(Database::"BET FN Commission Entry", BETFNCommissionEntry.FieldNo("Original Commission Code"), BETFNCommissionEntry.FieldNo("Original Commission Code 20"));
+
+
+        Clear(DataTransferCopyFields);
+        DataTransferCopyFields.SetTables(Database::"BET FN Document Commission Ln", Database::"BET FN Document Commission Ln");
+        DataTransferCopyFields.AddFieldValue(BETFNDocumentCommissionLn.FieldNo("Commission Code"), BETFNDocumentCommissionLn.FieldNo("Commission Code 20"));
+        DataTransferCopyFields.AddFieldValue(BETFNDocumentCommissionLn.FieldNo("Original Commission Code"), BETFNDocumentCommissionLn.FieldNo("Original Commission Code 20"));
+        DataTransferCopyFields.CopyFields();
+
+        Clear(DataTransferCopyFields);
+        DataTransferCopyFields.SetTables(Database::"BET FN Document Comm Ln Arch", Database::"BET FN Document Comm Ln Arch");
+        DataTransferCopyFields.AddFieldValue(BETFNDocumentCommLnArch.FieldNo("Commission Code"), BETFNDocumentCommLnArch.FieldNo("Commission Code 20"));
+        DataTransferCopyFields.AddFieldValue(BETFNDocumentCommLnArch.FieldNo("Original Commission Code"), BETFNDocumentCommLnArch.FieldNo("Original Commission Code 20"));
+        DataTransferCopyFields.CopyFields();
+
+        Clear(DataTransferCopyFields);
+        DataTransferCopyFields.SetTables(Database::"BET FN Posted Document Comm Ln", Database::"BET FN Posted Document Comm Ln");
+        DataTransferCopyFields.AddFieldValue(BETFNPostedDocumentCommLn.FieldNo("Commission Code"), BETFNPostedDocumentCommLn.FieldNo("Commission Code 20"));
+        DataTransferCopyFields.AddFieldValue(BETFNPostedDocumentCommLn.FieldNo("Original Commission Code"), BETFNPostedDocumentCommLn.FieldNo("Original Commission Code 20"));
+        DataTransferCopyFields.CopyFields();
+    end;
+
+    local procedure GetTransferCommissionLineTag(): Code[250]
+    begin
+        // #35780
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-35780-TransferCommissionLine-20250626');
+    end;
+    #endregion CommissionCodeUpgrade
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
@@ -2308,5 +2367,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetOUTINVOICSourceTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
         PerCompanyUpgradeTags.Add(GetEDIPtnrAllocTypeEnumTag());
+        PerCompanyUpgradeTags.Add(GetTransferCommissionLineTag());
     end;
 }

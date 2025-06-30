@@ -66,7 +66,7 @@ page 5232635 "BET FN Commission Calcu Lns"
                 field("Original Commission %"; Rec."Original Commission %")
                 {
                 }
-                field("Original Commission Code"; Rec."Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code 20")
                 {
                 }
                 field("Commission Allowed"; Rec."Commission Allowed")

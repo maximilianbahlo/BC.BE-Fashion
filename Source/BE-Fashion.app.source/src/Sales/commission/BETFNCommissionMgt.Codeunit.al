@@ -12,7 +12,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     local procedure CalcCommissionFromDocComLine(var DocCommissionLine_PT: Record "BET FN Document Commission Ln"; DocAmt_P: Decimal; DocAmtVAT_P: Decimal; DocDiscPercent_P: Decimal): Decimal
     var
         CommissionCode_LT: Record "BET FN Commission";
-        CommissionCodeLine_LT: Record "BET FN Commission Line";
+        CommissionCodeLine_LT: Record "BET FN Commission Line 2";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         AmtLCY_L: Decimal;
         AmtVATLCY_L: Decimal;
@@ -32,14 +32,14 @@ codeunit 5079326 "BET FN Commission Mgt"
         if DocCommissionLine_PT.Amount = 0 then
             exit(0);
 
-        if DocCommissionLine_PT."Commission Code" = '' then begin
+        if DocCommissionLine_PT."Commission Code 20" = '' then begin
             DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT.Amount;
             exit(DocCommissionLine_PT."Commission %");
         end else begin
-            CommissionCode_LT.Get(DocCommissionLine_PT."Commission Code");
+            CommissionCode_LT.Get(DocCommissionLine_PT."Commission Code 20");
 
             CommissionCodeLine_LT.Reset();
-            CommissionCodeLine_LT.SetRange("Commission Code", DocCommissionLine_PT."Commission Code");
+            CommissionCodeLine_LT.SetRange("Commission Code", DocCommissionLine_PT."Commission Code 20");
             CommissionCodeLine_LT.SetFilter("Maximum Line Discount %", '%1..', DocDiscPercent_P);
 
             case CommissionCode_LT.Type of
@@ -74,7 +74,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     local procedure CalcCommissionFromCommEntry(CommEntry_PT: Record "BET FN Commission Entry"; var CommCalcLine_PT: Record "BET FN Commission Calcu Ln"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal)
     var
         CommissionCode_LT: Record "BET FN Commission";
-        CommissionCodeLine_LT: Record "BET FN Commission Line";
+        CommissionCodeLine_LT: Record "BET FN Commission Line 2";
         Currency_LT: Record Currency;
         Found_L: Boolean;
         IsHandled: Boolean;
@@ -577,9 +577,9 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocumentCommissionLine_LT."Document No." := SalesLine_PT."Document No.";
             DocumentCommissionLine_LT."Document Line No." := SalesLine_PT."Line No.";
             DocumentCommissionLine_LT."Agent No." := Agent_LT.Code;
-            DocumentCommissionLine_LT."Commission Code" := Agent_LT."Commission Code";
+            DocumentCommissionLine_LT."Commission Code 20" := Agent_LT."Commission Code";
             DocumentCommissionLine_LT."Commission %" := Agent_LT."Commission %";
-            DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+            DocumentCommissionLine_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Commission Code 20";
             DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
             DocumentCommissionLine_LT."Main Agent" := true;
 
@@ -599,9 +599,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT."Document No." := SalesLine_PT."Document No.";
                     DocumentCommissionLine_LT."Document Line No." := SalesLine_PT."Line No.";
                     DocumentCommissionLine_LT."Agent No." := AgentsAssigned_LT."Sub Agent No.";
-                    DocumentCommissionLine_LT."Commission Code" := AgentsAssigned_LT."Commission Code (Sub Agent)";
+                    DocumentCommissionLine_LT."Commission Code 20" := AgentsAssigned_LT."Commission Code (Sub Agent)";
                     DocumentCommissionLine_LT."Commission %" := AgentsAssigned_LT."Commission % (Sub Agent)";
-                    DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+                    DocumentCommissionLine_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Commission Code 20";
                     DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
                     DocumentCommissionLine_LT."Main Agent" := false;
 
@@ -702,7 +702,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
                     if DocumentCommissionLine_LT.FindSet(true) then
                         repeat
-                            DocumentCommissionLine_LT.Validate("Commission Code", SalesLine_PT."BET FN Commission Code");
+                            DocumentCommissionLine_LT.Validate("Commission Code 20", SalesLine_PT."BET FN Commission Code");
                             DocumentCommissionLine_LT.Modify();
                         until DocumentCommissionLine_LT.Next() = 0;
                 end;
@@ -917,7 +917,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         PostedDocCommissionLine_LT.SetRange("Agent No.", DocumentCommissionLine_PT."Agent No.");
         if PostedDocCommissionLine_LT.FindFirst() then begin
             DocumentCommissionLine_PT."Commission %" := PostedDocCommissionLine_LT."Commission %";
-            DocumentCommissionLine_PT."Commission Code" := PostedDocCommissionLine_LT."Commission Code";
+            DocumentCommissionLine_PT."Commission Code 20" := PostedDocCommissionLine_LT."Commission Code 20";
             DocumentCommissionLine_PT."Commission From Posted Invoice" := true;
         end;
     end;
@@ -943,9 +943,9 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocumentCommissionLine_LT."Document No." := PurchaseLine_PT."Document No.";
             DocumentCommissionLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
             DocumentCommissionLine_LT."Agent No." := Agent_LT.Code;
-            DocumentCommissionLine_LT."Commission Code" := Agent_LT."Commission Code";
+            DocumentCommissionLine_LT."Commission Code 20" := Agent_LT."Commission Code";
             DocumentCommissionLine_LT."Commission %" := Agent_LT."Commission %";
-            DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+            DocumentCommissionLine_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Commission Code 20";
             DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
             DocumentCommissionLine_LT."Main Agent" := true;
             DocumentCommissionLine_LT.Insert();
@@ -960,9 +960,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT."Document No." := PurchaseLine_PT."Document No.";
                     DocumentCommissionLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
                     DocumentCommissionLine_LT."Agent No." := AgentsAssigned_LT."Sub Agent No.";
-                    DocumentCommissionLine_LT."Commission Code" := AgentsAssigned_LT."Commission Code (Sub Agent)";
+                    DocumentCommissionLine_LT."Commission Code 20" := AgentsAssigned_LT."Commission Code (Sub Agent)";
                     DocumentCommissionLine_LT."Commission %" := AgentsAssigned_LT."Commission % (Sub Agent)";
-                    DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+                    DocumentCommissionLine_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Commission Code 20";
                     DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
                     DocumentCommissionLine_LT."Main Agent" := false;
                     DocumentCommissionLine_LT.Insert();
@@ -1059,7 +1059,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             case ChangedFieldName of
                 PurchaseLine_PT.FieldCaption("BET FN Commission Code"):
                     repeat
-                        DocumentCommissionLine_LT.Validate("Commission Code", PurchaseLine_PT."BET FN Commission Code");
+                        DocumentCommissionLine_LT.Validate("Commission Code 20", PurchaseLine_PT."BET FN Commission Code");
                         DocumentCommissionLine_LT.Modify();
                     until DocumentCommissionLine_LT.Next() = 0;
             end;
@@ -1271,10 +1271,10 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Quantity := SalesInvLine_PT.Quantity;
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
-                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code 20";
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
+                CommissionEntry_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Original Commission Code 20";
                 CommissionEntry_LT."Item No." := SalesInvLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := SalesInvLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := SalesInvLine_PT."BET FN Size Run";
@@ -1357,10 +1357,10 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Quantity := SalesCrMemoLine_PT.Quantity;
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
-                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code 20";
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
+                CommissionEntry_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Original Commission Code 20";
                 CommissionEntry_LT."Item No." := SalesCrMemoLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := SalesCrMemoLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := SalesCrMemoLine_PT."BET FN Size Run";
@@ -1441,10 +1441,10 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Quantity := PurchInvLine_PT.Quantity;
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
-                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code 20";
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
+                CommissionEntry_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Original Commission Code 20";
                 CommissionEntry_LT."Item No." := PurchInvLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := PurchInvLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := PurchInvLine_PT."BET FN Size Run";
@@ -1523,10 +1523,10 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Quantity := PurchCrMemoLine_PT.Quantity;
 
                 CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
-                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+                CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code 20";
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
+                CommissionEntry_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Original Commission Code 20";
                 CommissionEntry_LT."Item No." := PurchCrMemoLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := PurchCrMemoLine_PT."Variant Code";
                 CommissionEntry_LT."Size Run" := PurchCrMemoLine_PT."BET FN Size Run";

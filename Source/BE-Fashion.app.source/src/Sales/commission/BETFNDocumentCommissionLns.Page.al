@@ -28,7 +28,7 @@ page 5232630 "BET FN Document Commission Lns"
                 field("Main Agent"; Rec."Main Agent")
                 {
                 }
-                field("Commission Code"; Rec."Commission Code")
+                field("Commission Code"; Rec."Commission Code 20")
                 {
                     Editable = Editable_G;
                 }
@@ -48,7 +48,7 @@ page 5232630 "BET FN Document Commission Lns"
                 {
                     Editable = Editable_G;
                 }
-                field("Original Commission Code"; Rec."Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code 20")
                 {
                     Editable = false;
                 }

@@ -91,7 +91,7 @@ page 5232634 "BET FN Commission Entries"
                 field("Original Commission %"; Rec."Original Commission %")
                 {
                 }
-                field("Original Commission Code"; Rec."Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code 20")
                 {
                 }
                 field("Item No."; Rec."Item No.")

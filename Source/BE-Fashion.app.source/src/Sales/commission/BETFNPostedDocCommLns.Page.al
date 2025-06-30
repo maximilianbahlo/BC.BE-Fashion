@@ -42,7 +42,7 @@ page 5232632 "BET FN Posted Doc Comm Lns"
                 field("Posted Document Line No."; Rec."Posted Document Line No.")
                 {
                 }
-                field("Commission Code"; Rec."Commission Code")
+                field("Commission Code"; Rec."Commission Code 20")
                 {
                 }
                 field("Commission %"; Rec."Commission %")
@@ -54,7 +54,7 @@ page 5232632 "BET FN Posted Doc Comm Lns"
                 field("Original Commission %"; Rec."Original Commission %")
                 {
                 }
-                field("Original Commission Code"; Rec."Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code 20")
                 {
                 }
                 field("Changed by"; Rec."Changed by")

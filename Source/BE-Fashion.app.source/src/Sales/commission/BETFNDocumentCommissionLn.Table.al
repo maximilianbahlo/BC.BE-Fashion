@@ -63,6 +63,9 @@ table 5079336 "BET FN Document Commission Ln"
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Commission Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35780 - Field Removed - Use Commission Code 20 instead';
+            ObsoleteTag = '26.2';
             trigger OnValidate()
             var
                 User: Record User;
@@ -92,7 +95,7 @@ table 5079336 "BET FN Document Commission Ln"
             var
                 USer: Record User;
             begin
-                "Commission Code" := '';
+                "Commission Code 20" := '';
 
                 if not "Manual Commission" then begin
                     "Manual Commission" := true;
@@ -105,7 +108,7 @@ table 5079336 "BET FN Document Commission Ln"
                         "Changing Date" := 0DT;
                         "Changed by" := '';
                         if "Commission %" = 0 then
-                            "Commission Code" := "Original Commission Code";
+                            "Commission Code 20" := "Original Commission Code 20";
                     end;
             end;
         }
@@ -124,10 +127,46 @@ table 5079336 "BET FN Document Commission Ln"
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
+
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
+            ObsoleteTag = '26.2';
         }
         field(20; "Commission From Posted Invoice"; Boolean)
         {
             Caption = 'Commission From Posted Invoice';
+        }
+        field(21; "Commission Code 20"; Code[20])
+        {
+            Caption = 'Commission Code';
+            TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Commission Code.';
+            trigger OnValidate()
+            var
+                User: Record User;
+            begin
+                "Commission %" := 0;
+
+                if not "Manual Commission" then begin
+                    "Manual Commission" := true;
+                    "Changing Date" := CurrentDateTime();
+                    User.Get(UserSecurityId());
+                    "Changed by" := User."User Name";
+                end else
+                    if "Original Commission Code 20" = "Commission Code 20" then begin
+                        "Manual Commission" := false;
+                        "Changing Date" := 0DT;
+                        "Changed by" := '';
+                        if "Commission Code 20" = '' then
+                            "Commission %" := "Original Commission %";
+                    end;
+            end;
+        }
+        field(22; "Original Commission Code 20"; Code[20])
+        {
+            Caption = 'Original Commission Code';
+            TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(100; "Changed by"; Code[50])
         {

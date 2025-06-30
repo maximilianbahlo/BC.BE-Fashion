@@ -75,6 +75,9 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Commission Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35780 - Field Removed - Use Commission Code 20 instead';
+            ObsoleteTag = '26.2';
         }
         field(15; "Commission %"; Decimal)
         {
@@ -96,10 +99,25 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
+            ObsoleteTag = '26.2';
         }
         field(20; "Commission From Posted Invoice"; Boolean)
         {
             Caption = 'Commission From Posted Invoice';
+        }
+        field(21; "Commission Code 20"; Code[20])
+        {
+            Caption = 'Commission Code';
+            TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Commission Code.';
+        }
+        field(22; "Original Commission Code 20"; Code[20])
+        {
+            Caption = 'Original Commission Code';
+            TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(100; "Changed by"; Code[50])
         {

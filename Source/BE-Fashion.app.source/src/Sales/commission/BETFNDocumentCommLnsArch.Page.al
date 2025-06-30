@@ -42,7 +42,7 @@ page 5232631 "BET FN Document Comm Lns Arch"
                 field("Main Agent"; Rec."Main Agent")
                 {
                 }
-                field("Commission Code"; Rec."Commission Code")
+                field("Commission Code"; Rec."Commission Code 20")
                 {
                 }
                 field("Commission %"; Rec."Commission %")
@@ -54,7 +54,7 @@ page 5232631 "BET FN Document Comm Lns Arch"
                 field("Original Commission %"; Rec."Original Commission %")
                 {
                 }
-                field("Original Commission Code"; Rec."Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code 20")
                 {
                 }
                 field("Changed by"; Rec."Changed by")

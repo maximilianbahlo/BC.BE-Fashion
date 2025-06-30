@@ -160,6 +160,9 @@ table 5079324 "BET FN Commission Entry"
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
+            ObsoleteTag = '26.2';
         }
         field(29; "Sales Person"; Code[20])
         {
@@ -201,6 +204,12 @@ table 5079324 "BET FN Commission Entry"
         {
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
+        }
+        field(36; "Original Commission Code 20"; Code[20])
+        {
+            Caption = 'Original Commission Code';
+            TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(100; "Created by"; Code[50])
         {

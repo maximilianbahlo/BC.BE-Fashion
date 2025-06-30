@@ -1060,9 +1060,9 @@ codeunit 92003 "BET FN Sales Documents"
             BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
             BETFNDocumentCommissionLn.FindFirst();
             BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-            BETFNDocumentCommissionLn.TestField("Commission Code", BETFNAgent."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Commission Code 20", BETFNAgent."Commission Code");
             BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent."Commission %");
-            BETFNDocumentCommissionLn.TestField("Original Commission Code", BETFNDocumentCommissionLn."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Original Commission Code 20", BETFNDocumentCommissionLn."Commission Code 20");
             BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
             BETFNDocumentCommissionLn.TestField("Main Agent", true);
 
@@ -1262,9 +1262,9 @@ codeunit 92003 "BET FN Sales Documents"
             BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
             BETFNDocumentCommissionLn.FindFirst();
             BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-            BETFNDocumentCommissionLn.TestField("Commission Code", BETFNAgent2."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Commission Code 20", BETFNAgent2."Commission Code");
             BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent2."Commission %");
-            BETFNDocumentCommissionLn.TestField("Original Commission Code", BETFNDocumentCommissionLn."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Original Commission Code 20", BETFNDocumentCommissionLn."Commission Code 20");
             BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
             BETFNDocumentCommissionLn.TestField("Main Agent", true);
         until SalesLine.Next() = 0;
@@ -1321,9 +1321,9 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
         BETFNDocumentCommissionLn.FindFirst();
         BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-        BETFNDocumentCommissionLn.TestField("Commission Code", BETFNAgent."Commission Code");
+        BETFNDocumentCommissionLn.TestField("Commission Code 20", BETFNAgent."Commission Code");
         BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent."Commission %");
-        BETFNDocumentCommissionLn.TestField("Original Commission Code", BETFNDocumentCommissionLn."Commission Code");
+        BETFNDocumentCommissionLn.TestField("Original Commission Code 20", BETFNDocumentCommissionLn."Commission Code 20");
         BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
         BETFNDocumentCommissionLn.TestField("Main Agent", true);
     end;
@@ -1383,7 +1383,7 @@ codeunit 92003 "BET FN Sales Documents"
             BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
             BETFNDocumentCommissionLn.FindFirst();
             BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-            BETFNDocumentCommissionLn.TestField("Commission Code", SalesLine."BET FN Commission Code");
+            BETFNDocumentCommissionLn.TestField("Commission Code 20", SalesLine."BET FN Commission Code");
             BETFNDocumentCommissionLn.TestField("Commission %", 0);
             BETFNDocumentCommissionLn.TestField("Manual Commission", true);
         until SalesLine.Next() = 0;

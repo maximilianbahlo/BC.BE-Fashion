@@ -126,7 +126,7 @@ page 5079329 "BET FN Commission Calcu Subp"
                 {
                     Visible = false;
                 }
-                field("Original Commission Code"; Rec."Original Commission Code")
+                field("Original Commission Code"; Rec."Original Commission Code 20")
                 {
                     Visible = false;
                 }

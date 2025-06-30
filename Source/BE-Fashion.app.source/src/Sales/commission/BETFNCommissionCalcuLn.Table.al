@@ -150,6 +150,9 @@ table 5079328 "BET FN Commission Calcu Ln"
             Editable = false;
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
+            ObsoleteTag = '26.2';
         }
         field(19; Description; Text[50])
         {
@@ -358,6 +361,13 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             Caption = 'Disc. Amount incl. VAT (LCY)';
             ToolTip = 'Specifies the Disc. Amount incl. VAT (LCY).';
+        }
+        field(53; "Original Commission Code 20"; Code[20])
+        {
+            Caption = 'Original Commission Code';
+            Editable = false;
+            TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(100; "Commission Entry No."; Integer)
         {

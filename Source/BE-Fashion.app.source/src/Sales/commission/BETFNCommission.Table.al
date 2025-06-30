@@ -49,12 +49,11 @@ table 5079326 "BET FN Commission"
     }
 
     trigger OnDelete()
-    begin
-        CommLine_GT.SetRange("Commission Code", Code);
-        CommLine_GT.DeleteAll();
-    end;
-
     var
-        CommLine_GT: Record "BET FN Commission Line";
+        BETFNCommissionLine2: Record "BET FN Commission Line 2";
+    begin
+        BETFNCommissionLine2.SetRange("Commission Code", Code);
+        BETFNCommissionLine2.DeleteAll();
+    end;
 }
 
