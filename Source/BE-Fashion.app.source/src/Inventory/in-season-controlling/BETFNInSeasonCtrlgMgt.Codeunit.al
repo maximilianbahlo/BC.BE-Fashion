@@ -1517,12 +1517,12 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                                              ControllingMatrix_PT."Total Ending Inventory") / 2);
 
         ControllingMatrix_PT."Branch Ending Inventory" := CalcInventory(ControllingMatrix_PT, true, Summarized_P, LocationFilter_P);
-        ControllingMatrix_PT."Branch Receipts" := CalcReceipts(ControllingMatrix_PT, true, Summarized_P, CopyStr(LocationFilter_P, 1, 100));
+        ControllingMatrix_PT."Branch Receipts" := CalcReceipts(ControllingMatrix_PT, true, Summarized_P, LocationFilter_P);
         ControllingMatrix_PT."Transfer Receipt Qty. Branch" := CalcTransferReceipts(ControllingMatrix_PT, true, Summarized_P, false, LocationFilter_P) +
                                                                ControllingMatrix_PT."Branch Receipts";
         ControllingMatrix_PT."Transfer Receipt Qty. Whse." := CalcTransferReceipts(ControllingMatrix_PT, false, Summarized_P, true, LocationFilter_P);
         ControllingMatrix_PT."No. of Branches with Inventory" := CalcNoOfBranches(ControllingMatrix_PT, LocationFilter_P);
-        ControllingMatrix_PT."Total Receipts" := CalcReceipts(ControllingMatrix_PT, false, Summarized_P, CopyStr(LocationFilter_P, 1, 100));
+        ControllingMatrix_PT."Total Receipts" := CalcReceipts(ControllingMatrix_PT, false, Summarized_P, LocationFilter_P);
 
         if ControllingMatrix_PT."Total Starting Inventory" <> 0 then
             ControllingMatrix_PT."Weekly Sales Rate" := (ControllingMatrix_PT."Total Sales Quantity" / ControllingMatrix_PT."Total Starting Inventory") * 100;
@@ -1857,7 +1857,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         exit(0);
     end;
 
-    local procedure CalcReceipts(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; BranchesOnly_P: Boolean; Summarized_P: Boolean; LocationFilter_P: Code[100]): Decimal
+    local procedure CalcReceipts(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; BranchesOnly_P: Boolean; Summarized_P: Boolean; LocationFilter_P: Text): Decimal
     var
         GetInSeasonPerItem_LQ: Query "BET FN In Season Item";
         GetInSeasonPerItemCategory_LQ: Query "BET FN In Season Item Cat";
