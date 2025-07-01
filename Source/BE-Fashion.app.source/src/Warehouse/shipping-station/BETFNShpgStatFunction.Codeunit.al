@@ -39,7 +39,9 @@ codeunit 5079498 "BET FN Shpg Stat Function"
                 OnBeforeInsertPrinterSelection(PrinterSelectionTable, ShippingStationCode, ShippingStationsRelatedReports);
                 PrinterSelectionTable.Insert();
             until ShippingStationsRelatedReports.Next() = 0;
+#pragma warning disable AL0432
         OnAfterInsertPrinterSelection(PrinterSelectionTable);
+#pragma warning restore AL0432
     end;
 
     [Obsolete('#38744. Pending removal - Wrong placed event. Will be removed at version 27.2', '26.2')]
