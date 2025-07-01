@@ -77,21 +77,26 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             repeat
                                 OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
                                 OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_LTT."No.");
-                                OUTPRICATHeader_LT."File created" := true;
-                                OUTPRICATHeader_LT."File Creation Date" := Today();
-                                OUTPRICATHeader_LT."File Creation Time" := System.Time();
-                                OUTPRICATHeader_LT."File Name" := FullFileName;
+
+                                if WriteStatus then begin
+                                    OUTPRICATHeader_LT."File created" := true;
+                                    OUTPRICATHeader_LT."File Creation Date" := Today();
+                                    OUTPRICATHeader_LT."File Creation Time" := System.Time();
+                                    OUTPRICATHeader_LT."File Name" := FullFileName;
+                                end;
                                 OUTPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                                 OUTPRICATHeader_LT.Modify();
 
-                                //Aktualisieren des Status bei zugehörigem Export Handler
-                                OUTPRICATHeader2_LT.Reset();
-                                OUTPRICATHeader2_LT.SetFilter("No.", '<>%1', OUTPRICATHeader_LT."No.");
-                                OUTPRICATHeader2_LT.SetRange("Export Entry No.", OUTPRICATHeader_LT."Export Entry No.");
-                                OUTPRICATHeader2_LT.SetRange("File created", false);
+                                if WriteStatus then begin
+                                    //Aktualisieren des Status bei zugehörigem Export Handler
+                                    OUTPRICATHeader2_LT.Reset();
+                                    OUTPRICATHeader2_LT.SetFilter("No.", '<>%1', OUTPRICATHeader_LT."No.");
+                                    OUTPRICATHeader2_LT.SetRange("Export Entry No.", OUTPRICATHeader_LT."Export Entry No.");
+                                    OUTPRICATHeader2_LT.SetRange("File created", false);
 
-                                if OUTPRICATHeader2_LT.IsEmpty() then
-                                    EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                    if OUTPRICATHeader2_LT.IsEmpty() then
+                                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                end;
                             until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
                         end;
 
@@ -150,21 +155,26 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
                     OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
                     OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_GTT."No.");
-                    OUTPRICATHeader_LT."File created" := true;
-                    OUTPRICATHeader_LT."File Creation Date" := Today();
-                    OUTPRICATHeader_LT."File Creation Time" := System.Time();
-                    OUTPRICATHeader_LT."File Name" := FullFileName;
+
+                    if WriteStatus then begin
+                        OUTPRICATHeader_LT."File created" := true;
+                        OUTPRICATHeader_LT."File Creation Date" := Today();
+                        OUTPRICATHeader_LT."File Creation Time" := System.Time();
+                        OUTPRICATHeader_LT."File Name" := FullFileName;
+                    end;
                     OUTPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                     OUTPRICATHeader_LT.Modify();
 
-                    //Aktualisieren des Status bei zugehörigem Export Handler
-                    OUTPRICATHeader2_LT.Reset();
-                    OUTPRICATHeader2_LT.SetFilter("No.", '<>%1', OUTPRICATHeader_LT."No.");
-                    OUTPRICATHeader2_LT.SetRange("Export Entry No.", OUTPRICATHeader_LT."Export Entry No.");
-                    OUTPRICATHeader2_LT.SetRange("File created", false);
+                    if WriteStatus then begin
+                        //Aktualisieren des Status bei zugehörigem Export Handler
+                        OUTPRICATHeader2_LT.Reset();
+                        OUTPRICATHeader2_LT.SetFilter("No.", '<>%1', OUTPRICATHeader_LT."No.");
+                        OUTPRICATHeader2_LT.SetRange("Export Entry No.", OUTPRICATHeader_LT."Export Entry No.");
+                        OUTPRICATHeader2_LT.SetRange("File created", false);
 
-                    if OUTPRICATHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        if OUTPRICATHeader2_LT.IsEmpty() then
+                            EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                    end;
 
                     Clear(ExportFileList);
                 end;
@@ -182,21 +192,26 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 repeat
                     OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
                     OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_LTT."No.");
-                    OUTPRICATHeader_LT."File created" := true;
-                    OUTPRICATHeader_LT."File Creation Date" := Today();
-                    OUTPRICATHeader_LT."File Creation Time" := System.Time();
-                    OUTPRICATHeader_LT."File Name" := FullFileName;
+
+                    if WriteStatus then begin
+                        OUTPRICATHeader_LT."File created" := true;
+                        OUTPRICATHeader_LT."File Creation Date" := Today();
+                        OUTPRICATHeader_LT."File Creation Time" := System.Time();
+                        OUTPRICATHeader_LT."File Name" := FullFileName;
+                    end;
                     OUTPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                     OUTPRICATHeader_LT.Modify();
 
-                    //Aktualisieren des Status bei zugehörigem Export Handler
-                    OUTPRICATHeader2_LT.Reset();
-                    OUTPRICATHeader2_LT.SetFilter("No.", '<>%1', OUTPRICATHeader_LT."No.");
-                    OUTPRICATHeader2_LT.SetRange("Export Entry No.", OUTPRICATHeader_LT."Export Entry No.");
-                    OUTPRICATHeader2_LT.SetRange("File created", false);
+                    if WriteStatus then begin
+                        //Aktualisieren des Status bei zugehörigem Export Handler
+                        OUTPRICATHeader2_LT.Reset();
+                        OUTPRICATHeader2_LT.SetFilter("No.", '<>%1', OUTPRICATHeader_LT."No.");
+                        OUTPRICATHeader2_LT.SetRange("Export Entry No.", OUTPRICATHeader_LT."Export Entry No.");
+                        OUTPRICATHeader2_LT.SetRange("File created", false);
 
-                    if OUTPRICATHeader2_LT.IsEmpty() then
-                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        if OUTPRICATHeader2_LT.IsEmpty() then
+                            EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                    end;
                 until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
             end;
 

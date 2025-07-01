@@ -77,21 +77,25 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                 repeat
                                     OUTINVRPTHeader_LT.ReadIsolation := OUTINVRPTHeader_LT.ReadIsolation::UpdLock;
                                     OUTINVRPTHeader_LT.Get(TempOUTINVRPTHeaderTemp_LTT."No.");
-                                    OUTINVRPTHeader_LT."File created" := true;
-                                    OUTINVRPTHeader_LT."File Creation Date" := Today();
-                                    OUTINVRPTHeader_LT."File Creation Time" := System.Time();
-                                    OUTINVRPTHeader_LT."File Name" := CopyStr(FullFileName, 1, MaxStrLen(OUTINVRPTHeader_LT."File Name"));
+                                    if WriteStatus then begin
+                                        OUTINVRPTHeader_LT."File created" := true;
+                                        OUTINVRPTHeader_LT."File Creation Date" := Today();
+                                        OUTINVRPTHeader_LT."File Creation Time" := System.Time();
+                                        OUTINVRPTHeader_LT."File Name" := CopyStr(FullFileName, 1, MaxStrLen(OUTINVRPTHeader_LT."File Name"));
+                                    end;
                                     OUTINVRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                                     OUTINVRPTHeader_LT.Modify();
 
-                                    //Aktualisieren des Status bei zugehörigem Export Handler
-                                    OUTINVRPTHeader2_LT.Reset();
-                                    OUTINVRPTHeader2_LT.SetFilter("No.", '<>%1', OUTINVRPTHeader_LT."No.");
-                                    OUTINVRPTHeader2_LT.SetRange("Export Entry No.", OUTINVRPTHeader_LT."Export Entry No.");
-                                    OUTINVRPTHeader2_LT.SetRange("File created", false);
+                                    if WriteStatus then begin
+                                        //Aktualisieren des Status bei zugehörigem Export Handler
+                                        OUTINVRPTHeader2_LT.Reset();
+                                        OUTINVRPTHeader2_LT.SetFilter("No.", '<>%1', OUTINVRPTHeader_LT."No.");
+                                        OUTINVRPTHeader2_LT.SetRange("Export Entry No.", OUTINVRPTHeader_LT."Export Entry No.");
+                                        OUTINVRPTHeader2_LT.SetRange("File created", false);
 
-                                    if OUTINVRPTHeader2_LT.IsEmpty() then
-                                        EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                        if OUTINVRPTHeader2_LT.IsEmpty() then
+                                            EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                                    end;
                                 until TempOUTINVRPTHeaderTemp_LTT.Next() = 0;
                             end;
 
@@ -148,27 +152,31 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
                         OUTINVRPTHeader_LT.ReadIsolation := OUTINVRPTHeader_LT.ReadIsolation::UpdLock;
                         OUTINVRPTHeader_LT.Get(TempOUTINVRPTHeaderTemp_GTT."No.");
-                        OUTINVRPTHeader_LT."File created" := true;
-                        OUTINVRPTHeader_LT."File Creation Date" := Today();
-                        OUTINVRPTHeader_LT."File Creation Time" := System.Time();
-                        OUTINVRPTHeader_LT."File Name" := FullFileName;
+                        if WriteStatus then begin
+                            OUTINVRPTHeader_LT."File created" := true;
+                            OUTINVRPTHeader_LT."File Creation Date" := Today();
+                            OUTINVRPTHeader_LT."File Creation Time" := System.Time();
+                            OUTINVRPTHeader_LT."File Name" := FullFileName;
+                        end;
                         OUTINVRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                         OUTINVRPTHeader_LT.Modify();
 
-                        EDIExportEntry_LT.Reset();
-                        EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTINVRPTHeaderTemp_GTT."No.");
+                        if WriteStatus then begin
+                            EDIExportEntry_LT.Reset();
+                            EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTINVRPTHeaderTemp_GTT."No.");
 
-                        if not EDIExportEntry_LT.IsEmpty() then
-                            EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
+                            if not EDIExportEntry_LT.IsEmpty() then
+                                EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
 
-                        //Aktualisieren des Status bei zugehörigem Export Handler
-                        OUTINVRPTHeader2_LT.Reset();
-                        OUTINVRPTHeader2_LT.SetFilter("No.", '<>%1', OUTINVRPTHeader_LT."No.");
-                        OUTINVRPTHeader2_LT.SetRange("Export Entry No.", OUTINVRPTHeader_LT."Export Entry No.");
-                        OUTINVRPTHeader2_LT.SetRange("File created", false);
+                            //Aktualisieren des Status bei zugehörigem Export Handler
+                            OUTINVRPTHeader2_LT.Reset();
+                            OUTINVRPTHeader2_LT.SetFilter("No.", '<>%1', OUTINVRPTHeader_LT."No.");
+                            OUTINVRPTHeader2_LT.SetRange("Export Entry No.", OUTINVRPTHeader_LT."Export Entry No.");
+                            OUTINVRPTHeader2_LT.SetRange("File created", false);
 
-                        if OUTINVRPTHeader2_LT.IsEmpty() then
-                            EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                            if OUTINVRPTHeader2_LT.IsEmpty() then
+                                EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        end;
 
                         Clear(ExportFileList);
                     end;
@@ -186,21 +194,25 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     repeat
                         OUTINVRPTHeader_LT.ReadIsolation := OUTINVRPTHeader_LT.ReadIsolation::UpdLock;
                         OUTINVRPTHeader_LT.Get(TempOUTINVRPTHeaderTemp_LTT."No.");
-                        OUTINVRPTHeader_LT."File created" := true;
-                        OUTINVRPTHeader_LT."File Creation Date" := Today();
-                        OUTINVRPTHeader_LT."File Creation Time" := System.Time();
-                        OUTINVRPTHeader_LT."File Name" := FullFileName;
+                        if WriteStatus then begin
+                            OUTINVRPTHeader_LT."File created" := true;
+                            OUTINVRPTHeader_LT."File Creation Date" := Today();
+                            OUTINVRPTHeader_LT."File Creation Time" := System.Time();
+                            OUTINVRPTHeader_LT."File Name" := FullFileName;
+                        end;
                         OUTINVRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                         OUTINVRPTHeader_LT.Modify();
 
-                        //Aktualisieren des Status bei zugehörigem Export Handler
-                        OUTINVRPTHeader2_LT.Reset();
-                        OUTINVRPTHeader2_LT.SetFilter("No.", '<>%1', OUTINVRPTHeader_LT."No.");
-                        OUTINVRPTHeader2_LT.SetRange("Export Entry No.", OUTINVRPTHeader_LT."Export Entry No.");
-                        OUTINVRPTHeader2_LT.SetRange("File created", false);
+                        if WriteStatus then begin
+                            //Aktualisieren des Status bei zugehörigem Export Handler
+                            OUTINVRPTHeader2_LT.Reset();
+                            OUTINVRPTHeader2_LT.SetFilter("No.", '<>%1', OUTINVRPTHeader_LT."No.");
+                            OUTINVRPTHeader2_LT.SetRange("Export Entry No.", OUTINVRPTHeader_LT."Export Entry No.");
+                            OUTINVRPTHeader2_LT.SetRange("File created", false);
 
-                        if OUTINVRPTHeader2_LT.IsEmpty() then
-                            EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                            if OUTINVRPTHeader2_LT.IsEmpty() then
+                                EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                        end;
                     until TempOUTINVRPTHeaderTemp_LTT.Next() = 0;
                 end;
                 Clear(ExportFileList);
