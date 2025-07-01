@@ -1,7 +1,7 @@
 codeunit 5079498 "BET FN Shpg Stat Function"
 {
     Access = Public;
-    
+
     internal procedure CheckShippingStationFeature()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -36,13 +36,20 @@ codeunit 5079498 "BET FN Shpg Stat Function"
                 PrinterSelectionTable."User ID" := CopyStr(UserId, 1, MaxStrLen(PrinterSelectionTable."User ID"));
                 PrinterSelectionTable."Report ID" := ShippingStationsRelatedReports."Report ID";
                 PrinterSelectionTable."Printer Name" := ShippingStationsRelatedReports."Printer Name";
+                OnBeforeInsertPrinterSelection(PrinterSelectionTable, ShippingStationCode, ShippingStationsRelatedReports);
                 PrinterSelectionTable.Insert();
             until ShippingStationsRelatedReports.Next() = 0;
         OnAfterInsertPrinterSelection(PrinterSelectionTable);
     end;
 
+    [Obsolete('#38744. Pending removal - Wrong placed event. Will be removed at version 27.2', '26.2')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertPrinterSelection(var PrinterSelectionTable: Record "Printer Selection")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPrinterSelection(var PrinterSelectionTable: Record "Printer Selection"; var ShippingStationCode: Code[10]; var ShippingStationsRelatedReports: Record "BET FN Shpg Stations Rel Rpt")
     begin
     end;
 }
