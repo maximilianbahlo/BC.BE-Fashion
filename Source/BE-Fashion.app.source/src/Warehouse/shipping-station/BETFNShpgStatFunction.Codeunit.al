@@ -44,7 +44,7 @@ codeunit 5079498 "BET FN Shpg Stat Function"
 #pragma warning restore AL0432
     end;
 
-    [Obsolete('#38744. Pending removal - Wrong placed event. Will be removed at version 27.2', '26.2')]
+    [Obsolete('#38744. Pending removal - Wrong placed event. Will be removed at version 29.2', '26.2')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertPrinterSelection(var PrinterSelectionTable: Record "Printer Selection")
     begin
