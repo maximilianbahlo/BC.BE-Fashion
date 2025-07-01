@@ -98,13 +98,12 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     local procedure OnBeforeInsertPhysInvtLedgEntry_FN(var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
-        OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
     begin
         // [cronus-object-functions] Fill FN fields in InsertPhysInventoryEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertPhysInventoryEntry(PhysInventoryLedgerEntry, ItemJournalLine);
 
         // [edi] Create EDI Export Entry for OUT INVRPT.
-        OUTINVRPTMgt_LC.CreateOutInvrptEntryPhysInventoryFromPhysEntry(PhysInventoryLedgerEntry);
+        OnAfterFillFNFieldsInInsertPhysInvEntry(PhysInventoryLedgerEntry);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeInsertCapValueEntry, '', false, false)]
@@ -198,6 +197,11 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterStockValueEntriesInserted(var ItemLedgerEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillFNFieldsInInsertPhysInvEntry(var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry")
     begin
     end;
 }

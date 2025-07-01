@@ -45,15 +45,6 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
         WhseRcptLineFunctions_LC.ClearQtyToRecPartQM(WarehouseReceiptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnAfterPostUpdateWhseDocuments, '', false, false)]
-    local procedure OnAfterPostUpdateWhseDocuments_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WhsePutAwayRequest: Record "Whse. Put-away Request")
-    var
-        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
-    begin
-        // [edi] Update assigned DESADV.
-        INDESADVMgt_LC.UpdateDESADV_FN(WarehouseReceiptHeader);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostedWhseRcptLineInsert, '', false, false)]
     local procedure OnBeforePostedWhseRcptLineInsert_FN(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     var

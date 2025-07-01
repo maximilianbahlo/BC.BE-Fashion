@@ -33,22 +33,17 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
-        BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
-        ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] 
             CommissionMgt_LC.CallResetCommissionHeaderClosed(Rec);
 
-            // [intercompany] Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird.
+            // [intercompany]  Delete linked sales order when purchase order is deleted.
             ICPostingMgt_LC.SendICPurchOrderOnPurchHeaderDelete(Rec);
 
-            // [edi] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
-            ININVOICMgt_LC.UpdateINVOICOnPurchHeaderDelete(Rec);
-
-            // [edi] Remove references on IN DESADV (Source Document)
-            BETFNINDESADVMgt.UpdateINDESADVOnPurchaseDelete(Rec);
+            // [edi] Remove references on IN INVOIC and on IN DESADV (Source Document).
+            OnAfterSendICPurchOrderOnPurchHdrDel(Rec);
 
             // [ic-drop-shipping] Delete assigned ic sales return order
             BETFNICDSFNICMgt.SendICPurchaseReturnOrderOnPurchaseHeaderDelete(Rec);
@@ -249,6 +244,11 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
     local procedure OnAfterValidatePurchaserCode(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         Rec.UpdatePurchLines(CopyStr(Rec.FieldCaption("Purchaser Code"), 1, 100), CurrFieldNo <> 0);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSendICPurchOrderOnPurchHdrDel(var Rec: Record "Purchase Header")
+    begin
     end;
 }
 

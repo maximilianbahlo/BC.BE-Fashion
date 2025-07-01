@@ -2,19 +2,10 @@
 /// Codeunit contains event subscribers for table 7316 "Warehouse Receipt Header".
 /// Modules: [cronus-object-functions] [edi] [advice]
 /// </summary>
+
 codeunit 5407785 "BET FN T7316WarehouseRcptHdrEH"
 {
     Access = Public;
-
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Warehouse Receipt Header"; RunTrigger: Boolean)
-    var
-        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
-    begin
-        if RunTrigger and not Rec.IsTemporary() then
-            // [edi] Clear link to whse receipt header on in desadv.
-            INDESADVMgt_LC.ClearAssignedINDESADV(Rec);
-    end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", OnAfterValidateEvent, "Location Code", false, false)]
     local procedure OnAfterValidateLocationCode(var Rec: Record "Warehouse Receipt Header"; var xRec: Record "Warehouse Receipt Header"; CurrFieldNo: Integer)

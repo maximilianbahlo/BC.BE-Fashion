@@ -32,13 +32,4 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
         // [cronus-object-functions] Fill FN fields from Sales Line.
         BETFNWarehouseRcptLnFuncs.FillFNFieldsInPurchLine2ReceiptLine(WarehouseReceiptLine, PurchaseLine);
     end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnBeforePurchLine2ReceiptLine, '', false, false)]
-    local procedure OnBeforePurchLine2ReceiptLine(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var Result: Boolean)
-    var
-        BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
-    begin
-        // [edi] Skip warehouse line creation in report 5753 if called from in desadv processing.
-        BETFNINDESADVMgt.SetSkipWhseRecLineCreation(IsHandled);
-    end;
 }

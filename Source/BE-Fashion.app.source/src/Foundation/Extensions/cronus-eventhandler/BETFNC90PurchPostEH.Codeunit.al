@@ -251,18 +251,6 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostICPostingFunct_LC.CheckICPartnerCode(PurchaseHeader, WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPostPurchaseDocDropShipment, '', false, false)]
-    local procedure OnAfterPostPurchaseDocDropShipment_FN(SalesShptNo: Code[20]; CommitIsSupressed: Boolean)
-    var
-        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
-        SalesShipmentHeader: Record "Sales Shipment Header";
-        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
-    begin
-        // [edi] Create OUT DESADV after posting Drop Shipment
-        if SalesShipmentHeader.Get(SalesShptNo) then
-            BETFNEDIExportMgt.CreateEdiExportHandlerEntryEx(Database::"Sales Shipment Header", 0, SalesShptNo, BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, false, Enum::"BET FN EDI OUT Processing Type"::" ");
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterDeleteAfterPosting, '', false, false)]
     local procedure OnAfterDeleteAfterPosting(PurchHeader: Record "Purchase Header"; PurchInvHeader: Record "Purch. Inv. Header"; PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; CommitIsSupressed: Boolean);
     var

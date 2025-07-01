@@ -80,15 +80,6 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         ConsignmentMgt_LC.CheckPurchLineConsignementDiffPostingGroups(PurchaseHeader, true);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnBeforeModifyHeader, '', false, false)]
-    local procedure OnCodeOnBeforeModifyHeader_FN(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; PreviewMode: Boolean; var LinesWereModified: Boolean)
-    var
-        OUTINVOICMgt_LC: Codeunit "BET FN OUT INVOIC Mgt";
-    begin
-        // [edi] Rechnungsbetrag Differenz berechnen und EDI IN INVOIC aktualisieren.
-        OUTINVOICMgt_LC.UpdateInvoiceDifference(PurchaseHeader);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnAfterManualReleasePurchaseDoc, '', false, false)]
     local procedure OnAfterManualReleasePurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
     var
