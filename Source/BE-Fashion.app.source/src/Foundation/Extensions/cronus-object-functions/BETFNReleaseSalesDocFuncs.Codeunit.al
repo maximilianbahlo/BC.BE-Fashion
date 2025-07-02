@@ -66,7 +66,7 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SalesLine_LT: Record "Sales Line";
         IsHandled: Boolean;
-        NoXForDocumentNoErr: Label 'No %5 for Document No. %1 Line No. %2 (Item No. %3, Variant %4).', Comment = '%1 %2 %3 %4 %5';
+        NoXForDocumentNoErr: Label 'No %5 for Document No. %1 Line No. %2 (Customer %6, Item No. %3, Variant %4).', Comment = '%1 %2 %3 %4 %5 %6';
     begin
         OnBeforeCheckPriceExists_FN(SalesHeader_PT, IsHandled, SkipCheckReleaseRestrictions);
         if IsHandled then
@@ -93,7 +93,8 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
                             SalesLine_LT."Line No.",
                             SalesLine_LT."No.",
                             SalesLine_LT."Variant Code",
-                            SalesLine_LT.FieldCaption("Unit Price"));
+                            SalesLine_LT.FieldCaption("Unit Price"),
+                            SalesLine_LT."Bill-to Customer No.");
         end;
     end;
 
