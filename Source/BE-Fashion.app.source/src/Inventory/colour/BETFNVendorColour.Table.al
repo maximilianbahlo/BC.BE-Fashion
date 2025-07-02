@@ -101,10 +101,6 @@ table 5079214 "BET FN Vendor Colour"
         {
             Caption = 'Entry No.';
         }
-        field(5407701; "PRICAT Colour and Description"; Text[70])
-        {
-            Caption = 'PRICAT Colour and Description';
-        }
     }
 
     keys

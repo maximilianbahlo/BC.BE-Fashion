@@ -171,18 +171,6 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             OptionMembers = Default,"Consigned Goods";
         }
         #endregion [nos]
-        #region [edi]
-        field(5079445; "BET FN EDI Order No Vendor"; Code[35])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Order No. Vendor';
-        }
-        field(5079446; "BET FN EDI Number Order Vfyn"; Code[35])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Number Order Verification';
-        }
-        #endregion [edi]
         field(5079449; "BET FN Shipping Agent Code"; Code[10])
         {
             DataClassification = CustomerContent;

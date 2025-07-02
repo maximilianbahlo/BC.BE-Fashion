@@ -693,14 +693,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Collective Delivery';
             ToolTip = 'Specifies if Collective Delivery is used.';
         }
-        #region [edi]
-        field(5079442; "BET FN PRICAT Catalog"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'PRICAT Catalog';
-            ToolTip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
-        }
-        #endregion [edi]
         field(5079447; "BET FN Substitute Order"; Boolean)
         {
             DataClassification = CustomerContent;

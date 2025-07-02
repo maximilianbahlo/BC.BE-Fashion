@@ -163,18 +163,6 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             DataClassification = CustomerContent;
             Caption = 'Vendor Labelling';
         }
-        #region [edi]
-        field(5079445; "BET FN EDI Order No Vendor"; Code[35])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Order No. Vendor';
-        }
-        field(5079446; "BET FN EDI Number Order Vfyn"; Code[35])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Number Order Verification';
-        }
-        #endregion [edi]
         field(5079447; "BET FN Total Quantity Items"; Decimal)
         {
 

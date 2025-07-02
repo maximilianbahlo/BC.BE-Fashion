@@ -14,7 +14,7 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
             ToolTip = 'Specifies the EDI Unit of Measure Code.';
             trigger OnValidate()
             var
-                UnitOfMeasure_LT: Record "Unit of Measure";
+                UnitOfMeasure: Record "Unit of Measure";
                 IsHandled: Boolean;
                 IsAlreadyInUseErr: Label '%1 %2 is already in use for %3 %4.', Comment = '%1, %2, %3, %4';
             begin
@@ -24,11 +24,11 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
                     exit;
 
                 if "BET FN EDI Unit Of Meas Code" <> '' then begin
-                    UnitOfMeasure_LT.Reset();
-                    UnitOfMeasure_LT.SetFilter(Code, '<>%1', Code);
-                    UnitOfMeasure_LT.SetRange("BET FN EDI Unit Of Meas Code", "BET FN EDI Unit Of Meas Code");
-                    if UnitOfMeasure_LT.FindFirst() then
-                        Error(IsAlreadyInUseErr, FieldCaption("BET FN EDI Unit Of Meas Code"), "BET FN EDI Unit Of Meas Code", TableCaption(), UnitOfMeasure_LT.Code);
+                    UnitOfMeasure.Reset();
+                    UnitOfMeasure.SetFilter(Code, '<>%1', Code);
+                    UnitOfMeasure.SetRange("BET FN EDI Unit Of Meas Code", "BET FN EDI Unit Of Meas Code");
+                    if UnitOfMeasure.FindFirst() then
+                        Error(IsAlreadyInUseErr, FieldCaption("BET FN EDI Unit Of Meas Code"), "BET FN EDI Unit Of Meas Code", TableCaption(), UnitOfMeasure.Code);
                 end;
             end;
         }
