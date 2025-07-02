@@ -833,6 +833,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNEAN: Record "BET FN EAN";
         BETFNIdentificationCard: Record "BET FN Identification Card";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        BETFNScanCheckLineSKU: Record "BET FN Scan Check Line";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
         ItemVariant: Record "Item Variant";
@@ -971,7 +972,20 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         OnBeforeHandleUnknownSKU(BETFNScanCheckHeader, BETFNScanCheckLine, Qty, Cancel, Barcode);
 
         if not BETFNScanCheckLine.FindFirst() then begin
-            if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
+            if (TableID = Database::"BET FN Identification Card") and not ScanCheckSourceTable."Allow Overship" and not Cancel then begin
+                BETFNScanCheckLineSKU.Reset();
+                BETFNScanCheckLineSKU.CopyFilters(BETFNScanCheckLine);
+                BETFNScanCheckLineSKU.SetRange("Scan Line Type", BETFNScanCheckLineSKU."Scan Line Type"::SKU);
+                BETFNScanCheckLineSKU.SetRange("Serial No.", '');
+                BETFNScanCheckLineSKU.SetRange("Lot No.", '');
+                if BETFNScanCheckLineSKU.FindFirst() then begin
+                    if (BETFNScanCheckLineSKU."Qty. Recorded" + Qty) > BETFNScanCheckLineSKU."Qty. Expected" then
+                        Error(OvershipErr, BETFNScanCheckLineSKU."Qty. Recorded" + Qty, BETFNScanCheckLineSKU."Qty. Expected");
+                end else
+                    Error(OvershipErr, Qty, 0);
+            end;
+
+            if (BETFNScanCheckHeader."Add new Lines allowed" or (TableID = Database::"BET FN Identification Card")) and not Cancel then
                 AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, Qty)
             else
                 Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size, BETFNScanCheckLine."EAN-Code", BETFNScanCheckLine."Line No.");
