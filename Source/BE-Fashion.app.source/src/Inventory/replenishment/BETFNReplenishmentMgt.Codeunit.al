@@ -15,7 +15,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
         InitSalesLbl: Label 'Init Sales';
     begin
-        //nachträgliche Initialisierung Abverkäufe in Tab. Abverkäufe nachzusortieren
+        //Initialize entries to replenish from Item Ledger Entries
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Restocking by", ColoursAssigned_LT."Restocking by"::Sales);
         if ColoursAssigned_LT.Find('-') then begin
@@ -87,7 +87,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             ReplenishmentHeader_PT.TestField("Create Type of Purchase Order");
         end;
 
-        //temp. Tabelle füllen mit notwendigen Werten u. anschließend entsprechend des Rankings über Tabelle zu laufen u. die Werte zu berechnen
+        //fill temporary table with necessary values and then loop through the table according to the ranking to calculate the values
         IsHandled := false;
 
         OnBeforeCalcReplenishmentBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, IsHandled);
@@ -95,7 +95,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         if not IsHandled then
             CalcReplenishmentBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, ColoursAssigned_LT);
 
-        //Werte berechnen ->tmp. Buffer sortiert nach Ranking der Filialen -->notwendig bei Nachsortierung aus Lagerort u. wenn Bestand nicht ausreichend!
+        //Calculate values -> tmp. buffer sorted by ranking of locations --> necessary for replenishment from location and if inventory is not sufficient!
         TempReplenishmentLineBuffer_LTT.Reset();
         TempReplenishmentLineBuffer_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", Size, "Ranking Location", "Location Code");
         if TempReplenishmentLineBuffer_LTT.Find('-') then begin
@@ -124,7 +124,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                             OnBeforeCalcValuesReplByKSQ(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, CorrFactor_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L, IsHandled);
 
                             if not IsHandled then begin
-                                //Bestand für Lagerort der nachsortiert werden soll
+                                //Phys. Inventory for Replenishment Location
                                 Location.Get(TempReplenishmentLineBuffer_LTT."Location Code");
                                 if Location."BET FN Attached To Company" <> '' then
                                     CompanyName_L := Location."BET FN Attached To Company"
@@ -144,7 +144,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 if InventoryQty_L < 0 then
                                     InventoryQty_L := 0;
 
-                                //Bestand Transitlagerort für Lagerort der nachsortiert werden soll
+                                //Phys. Inventory In-Transit for Replenishment Location
                                 TransitLocation_LT.Get(TempReplenishmentLineBuffer_LTT."Location Code");
                                 if TransitLocation_LT."BET FN Allocated Transtloc" <> '' then begin
                                     if TransitLocation_LT."BET FN Attached To Company" <> '' then
@@ -166,18 +166,18 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                         QtyInTransit_L := 0;
                                 end;
 
-                                //Umlagerungsaufträge für Lagerort der nachsortiert werden soll
+                                //Transfer Order Qty. for Replenishment Location
                                 QtyTransferOrder_L := GetQtyTransferOrder(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                           TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                           TempReplenishmentLineBuffer_LTT."Location Code");
                                 TempReplenishmentLineBuffer_LTT."Quantity in Transfer Order" := QtyTransferOrder_L;
 
-                                // Verkaufsmenge für Umlagerungsdebitoren
+                                // Sales Order Qty. for Transfer and Shadow Customer
                                 SalesLineQty := CalcSalesOrderQtyForTransferCust(TempReplenishmentLineBuffer_LTT);
                                 TempReplenishmentLineBuffer_LTT."Sales Quantity" := SalesLineQty;
 
 
-                                //Bestellmengen für Lagerort der nachsortiert werden soll
+                                //Purch. Order Qty. for Replenishment Location
                                 PurchaseOrderQty_L := GetPurchOrderQty(ReplenishmentHeader_PT,
                                                                        TempReplenishmentLineBuffer_LTT."Item No.",
                                                                        TempReplenishmentLineBuffer_LTT."Variant Code",
@@ -185,7 +185,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 TempReplenishmentLineBuffer_LTT."Purchase Order Quantity" := PurchaseOrderQty_L;
 
 
-                                //Korrekturfaktor
+                                //Correction Factor
                                 CorrFactor_L := GetCorrectionFactor(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                     TempReplenishmentLineBuffer_LTT.Colour,
                                                                     TempReplenishmentLineBuffer_LTT."Location Code");
@@ -203,7 +203,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                             OnBeforeCalcValuesReplBySales(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, CorrFactor_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L, IsHandled);
 
                             if not IsHandled then begin
-                                //nicht nachsortierbare Mengen aus letzter Verarbeitungen holen
+                                //Get Qty. not replenished from last document
                                 QtyNotReplLastDoc_L := GetQtyNotReplLastDoc(TempReplenishmentLineBuffer_LTT,
                                                                             TempReplenishmentLineBuffer_LTT."Item No.",
                                                                             TempReplenishmentLineBuffer_LTT."Variant Code",
@@ -228,12 +228,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 ReplenishmentFromLocation.Reset();
                                 ReplenishmentFromLocation.SetRange("Code", TempReplenishmentLineBuffer_LTT."Replenishment from Location");
                                 ReplenishmentFromLocation.SetLoadFields("BET FN Main Warehouse");
-                                ReplenishmentFromLocation.FindFirst();   // muss existieren
+                                ReplenishmentFromLocation.FindFirst();   // must exist
 
                                 ConsiderAvailability := ReplenishmentFromLocation."BET FN Main Warehouse";
                             end;
 
-                            //Bestand von Lagerort aus dem nachsortiert werden soll
+                            //Phys. Inventory for Replenishment From Location
                             InventoryQtyReplFromLoc_L := GetInvQtyReplenishmentLocationEx(TempInvQtyReplenishmentLocBuffer_LTT,
                                                                                         TempReplenishmentLineBuffer_LTT."Item No.",
                                                                                         TempReplenishmentLineBuffer_LTT."Variant Code",
@@ -243,19 +243,19 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
                             TempReplenishmentLineBuffer_LTT."Intentory Qty. Repl. Loc." := InventoryQtyReplFromLoc_L;
 
-                            //Mengen in Odervorschlägen beachten !
+                            // Get Qty. already in Replenishment Documents
                             QtyInReplacment_L := GetQtyInReplenishmentDocument(ReplenishmentHeader_PT,
                                                                                TempReplenishmentLineBuffer_LTT."Item No.",
                                                                                TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                                TempReplenishmentLineBuffer_LTT."Replenishment from Location");
 
-                            //noch freie Menge berechnen
+                            //Calculate available quantity
                             AvailQty_L := InventoryQtyReplFromLoc_L - QtyInReplacment_L;
                         end;
                 end;
 
 
-                //tatsächliche Bedarsmenge berechnen                
+                // calculate actual requirement quantity             
                 case TempReplenishmentLineBuffer_LTT."Restocking by" of
                     TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep in Stock Quantities":
                         begin
@@ -281,7 +281,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                         OnCalcQtyRepl(TempReplenishmentLineBuffer_LTT, Qty_L, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L);
                 end;
 
-                //Griffeinheit
+                //Handling Unit
                 if TempReplenishmentLineBuffer_LTT."NOS Pick Quantity" > 0 then
                     Qty_L := Round(Qty_L / TempReplenishmentLineBuffer_LTT."NOS Pick Quantity", 1, '>') * TempReplenishmentLineBuffer_LTT."NOS Pick Quantity";
 
@@ -301,7 +301,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                         Qty_L := 0;
                     end;
 
-                    //Bestellpunkt beachten
+                    //Recognize the NOS Order Limit Quantity
                     if ((TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity" > 0) and (Qty_L >= TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity")) or
                        (TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity" = 0)
                     then begin
@@ -332,7 +332,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NextLineNo_L: Integer;
         GetItemColoursAndLocationsLbl: Label 'Get item colours and locations';
     begin
-        // Fashion USC 08.01.2014 - LocationFilter_L auf 1024 erhöht
         LocationFilter_L := '';
 
         if ReplenishmentHeader_PT."Location Group Filter" <> '' then
@@ -368,7 +367,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                         if not IsHandled then
                             case ColoursAssigned_PT."Restocking by" of
 
-                                //Sollmengen
+                                //Keep in Stock Quantities
                                 ColoursAssigned_PT."Restocking by"::"Keep in Stock Quantities":
                                     begin
                                         KeepInStockQuantities_LT.Reset();
@@ -395,7 +394,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                             until KeepInStockQuantities_LT.Next() = 0;
                                         end;
                                     end;
-                                //Abverkauf
+                                //Sales
                                 ColoursAssigned_PT."Restocking by"::Sales:
                                     begin
                                         ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula");
@@ -564,13 +563,25 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Customer: Record Customer;
+        Location: Record Location;
         SalesLine: Record "Sales Line";
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("Sales Reorder Order Type");
 
+        if not Location.Get(BETFNReplenishmentLine."Location Code") then
+            exit;
+
         Customer.Reset();
-        Customer.SetRange("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
+        // Handle transfer for Consignment and Shadow Locations
+        case true of
+            Location."BET FN Consignment Location":
+                Customer.SetRange("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
+            Location."BET FN Shadow Location":
+                Customer.SetRange("BET FN Shadow Location Code", BETFNReplenishmentLine."Location Code");
+            else
+                exit;
+        end;
         OnBeforeFindTransferCustomer_CalcSalesOrderQtyForTransferCust(Customer, BETFNReplenishmentLine);
 
         if not Customer.Find('-') then
