@@ -77,6 +77,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                                 begin
                                     PullBackScanRequest_LT.Reset();
                                     PullBackScanRequest_LT.SetRange("From Location Code", FromLocation_GT.Code);
+                                    PullBackScanRequest_LT.SetRange("Scan Finished", false);
                                     PullBackScanRequestOnBeforeRunModal(PullBackScanRequest_LT);
                                     if Page.RunModal(0, PullBackScanRequest_LT) = Action::LookupOK then begin
                                         SourceDocumentNo_G := PullBackScanRequest_LT."Document No.";
@@ -88,6 +89,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                                 begin
                                     RestackingScanRequest_LT.Reset();
                                     RestackingScanRequest_LT.SetRange("From Location Code", FromLocation_GT.Code);
+                                    RestackingScanRequest_LT.SetRange("Scan finished", false);
                                     RestackingScanRequestOnBeforeRunModal(RestackingScanRequest_LT);
                                     if Page.RunModal(0, RestackingScanRequest_LT) = Action::LookupOK then begin
                                         SourceDocumentNo_G := RestackingScanRequest_LT."Sub Document No.";

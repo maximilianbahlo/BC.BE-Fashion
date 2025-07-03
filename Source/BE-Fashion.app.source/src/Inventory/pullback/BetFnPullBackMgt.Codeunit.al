@@ -684,16 +684,23 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         case SourceDocumentType_P of
             SourceDocumentType_P::"Pull Back Document":
-                if PullBackScanRequest_PT.Get(SourceDocumentNo_P, FromLocationCode_P) then
+                begin
+                    PullBackScanRequest_PT.Reset();
+                    PullBackScanRequest_PT.SetRange("Document No.", SourceDocumentNo_P);
+                    PullBackScanRequest_PT.SetRange("From Location Code", FromLocationCode_P);
+                    PullBackScanRequest_PT.SetRange("Scan Finished", false);
+                    if not PullBackScanRequest_PT.FindFirst() then
+                        Clear(PullBackScanRequest_PT);
+
                     ToLocationCode_P := PullBackScanRequest_PT."To Location Code"
-                else
-                    Clear(PullBackScanRequest_PT);
+                end;
             SourceDocumentType_P::"Restacking Document":
                 begin
                     RestackingScanRequest_PT.Reset();
                     RestackingScanRequest_PT.SetCurrentKey("Sub Document No.");
                     RestackingScanRequest_PT.SetRange("Sub Document No.", SourceDocumentNo_P);
                     RestackingScanRequest_PT.SetRange("From Location Code", FromLocationCode_P);
+                    RestackingScanRequest_PT.SetRange("Scan finished", false);
                     if not RestackingScanRequest_PT.FindFirst() then
                         Clear(RestackingScanRequest_PT);
 
