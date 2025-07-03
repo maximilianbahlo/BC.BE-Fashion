@@ -140789,7 +140789,7 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - NamedType 394944741" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overship is only allowed for Warehouse Receipt and Purchase documents.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Überlieferung ist nur in Wareneingangs- und Einkaufsbelegen erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - NamedType OverShipmentErr</note>
         </trans-unit>
@@ -162352,9 +162352,10 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Release Sales Doc Funcs - Method CheckIfUnpostedPrepaymentExists - NamedType UnpostedPrepaymentAmountsErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1238244129 - Method 4271654808 - NamedType 4238372963" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No %5 for Document No. %1 Line No. %2 (Item No. %3, Variant %4).</source>
-          <target state="translated">Kein %5 für Belegnr. %1 Zeilennr. %2 (Artikel %3, Variante %4).</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4 %5</note>
+          <source>No %5 for Document No. %1 Line No. %2 (Customer %6, Item No. %3, Variant %4).</source>
+          <target state="translated">Kein %5 für Belegnr. %1 Zeilennr. %2 (Debitore %6, Artikel %3, Variante %4).</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4 %5 %6</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Release Sales Doc Funcs - Method CheckPriceExists_FN - NamedType NoXForDocumentNoErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3319494071 - Method 1573126199 - NamedType 3136654081" size-unit="char" translate="yes" xml:space="preserve">
@@ -162653,7 +162654,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2357140814 - Method 1307814017 - NamedType 4091424464" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete not allowed. There are outstanding transfer lines for this restacking document (Scan Request %1).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Löschen ist nicht erlaubt. Es existieren noch offene Umlagerungsaufträge für diesen Umschichtungsbeleg (Scananforderung %1).</target>
           <note from="Developer" annotates="general" priority="2">%1="Sub Document No."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Restacking Mgt. - Method RestackingVerifyDelete - NamedType OpenTransferDetectedErr</note>
         </trans-unit>
@@ -163259,7 +163260,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 17461940 - NamedType 3167964059" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overship not allowed for this document. Qty. Recorded: %1, Qty. Expected: %2</source>
-          <target state="needs-translation"/>
+          <target state="translated">Überlieferung ist für diesen Beleg nicht erlaubt. Erfasste Menge: %1, Erwartete Menge: %2</target>
           <note from="Developer" annotates="general" priority="2">%1; %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ControlScan - NamedType OvershipErr</note>
         </trans-unit>
