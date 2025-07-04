@@ -365,6 +365,14 @@ page 5594109 "BET FN Scan Pull B. and Rest."
             true
         );
 
+        if ActionType_G <> ActionType_G::"Finish Document" then
+            case true of
+                PullBackScanRequest_GT."Document No." <> '':
+                    PullBackScanRequest_GT.TestField("Scan Finished", false);
+                RestackingScanRequest_GT."Document No." <> '':
+                    RestackingScanRequest_GT.TestField("Scan finished", false);
+            end;
+
         if (PullBackScanRequest_GT."Document No." <> '') and (ActionType_G <> ActionType_G::"Finish Document") then begin
             BETFNPullBackHeader.Get(PullBackScanRequest_GT."Document No.");
             case BETFNPullBackHeader."Document Type" of

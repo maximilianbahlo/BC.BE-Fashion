@@ -688,7 +688,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     PullBackScanRequest_PT.Reset();
                     PullBackScanRequest_PT.SetRange("Document No.", SourceDocumentNo_P);
                     PullBackScanRequest_PT.SetRange("From Location Code", FromLocationCode_P);
-                    PullBackScanRequest_PT.SetRange("Scan Finished", false);
                     if not PullBackScanRequest_PT.FindFirst() then
                         Clear(PullBackScanRequest_PT);
 
@@ -700,7 +699,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     RestackingScanRequest_PT.SetCurrentKey("Sub Document No.");
                     RestackingScanRequest_PT.SetRange("Sub Document No.", SourceDocumentNo_P);
                     RestackingScanRequest_PT.SetRange("From Location Code", FromLocationCode_P);
-                    RestackingScanRequest_PT.SetRange("Scan finished", false);
                     if not RestackingScanRequest_PT.FindFirst() then
                         Clear(RestackingScanRequest_PT);
 
