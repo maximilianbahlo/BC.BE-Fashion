@@ -156,7 +156,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         end;
         if not BETFNFashionDocTypAssgd."Delete Storage File" then
             exit;
-
+        if BETFNFashionDocument."File Name" = '' then
+            exit;
         this.InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
         ABSOperationResponse := ABSBlobClient.DeleteBlob(BETFNFashionDocument."File Name");
         if not ABSOperationResponse.IsSuccessful() then
