@@ -6723,6 +6723,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Agent - Field Only Paid Documents - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822873502 - Field 2835069587 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the agent is accounted for via payroll accounting.</source>
+          <target state="translated">Gibt an, ob der Vertreter über die Lohnbuchhaltung / Gehaltsabrechnung abgerechnet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Agent - Field Personal Accounting - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 822873502 - Field 2835069587 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Personal Accounting</source>
           <target state="translated">Abrechung per Lohnbuchaltung</target>
@@ -111226,8 +111232,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Document Comm Ln - Field Agent Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2150772789 - Field 1131267218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vertretername</source>
+          <source>Agent Name</source>
           <target state="translated">Vertretername</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Document Comm Ln - Field Agent Name - Property Caption</note>
         </trans-unit>
@@ -162354,7 +162361,6 @@
         <trans-unit id="Codeunit 1238244129 - Method 4271654808 - NamedType 4238372963" size-unit="char" translate="yes" xml:space="preserve">
           <source>No %5 for Document No. %1 Line No. %2 (Customer %6, Item No. %3, Variant %4).</source>
           <target state="translated">Kein %5 für Belegnr. %1 Zeilennr. %2 (Debitore %6, Artikel %3, Variante %4).</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4 %5 %6</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Release Sales Doc Funcs - Method CheckPriceExists_FN - NamedType NoXForDocumentNoErr</note>
         </trans-unit>

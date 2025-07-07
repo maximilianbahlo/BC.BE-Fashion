@@ -49,7 +49,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
         {
 
             CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
-            Caption = 'Vertretername';
+            Caption = 'Agent Name';
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the Agent Name.';
