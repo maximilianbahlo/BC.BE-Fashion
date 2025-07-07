@@ -77,21 +77,23 @@ table 5079327 "BET FN Commission Calcu Hdr"
                     Agent_LT.TestField("No Commission", false);
                     "Only Paid Documents" := Agent_LT."Only Paid Documents";
                     "Personal Accounting" := Agent_LT."Personal Accounting";
-
-                    case Agent_LT."Accounting Type" of
-                        Agent_LT."Accounting Type"::"Sales Credit Memo":
-                            begin
-                                Customer_LT.Get(Agent_LT."Assigned No.");
-                                "Currency Code (Agent)" := Customer_LT."Currency Code";
-                            end;
-                        Agent_LT."Accounting Type"::"Purchase Invoice":
-                            begin
-                                Vendor_LT.Get(Agent_LT."Assigned No.");
-                                "Currency Code (Agent)" := Vendor_LT."Currency Code";
-                            end;
-                        else
-                            Agent_LT.TestField("Accounting Type");
-                    end;
+                    if "Personal Accounting" then
+                        "Currency Code (Agent)" := ''
+                    else
+                        case Agent_LT."Accounting Type" of
+                            Agent_LT."Accounting Type"::"Sales Credit Memo":
+                                begin
+                                    Customer_LT.Get(Agent_LT."Assigned No.");
+                                    "Currency Code (Agent)" := Customer_LT."Currency Code";
+                                end;
+                            Agent_LT."Accounting Type"::"Purchase Invoice":
+                                begin
+                                    Vendor_LT.Get(Agent_LT."Assigned No.");
+                                    "Currency Code (Agent)" := Vendor_LT."Currency Code";
+                                end;
+                            else
+                                Agent_LT.TestField("Accounting Type");
+                        end;
                 end;
             end;
         }

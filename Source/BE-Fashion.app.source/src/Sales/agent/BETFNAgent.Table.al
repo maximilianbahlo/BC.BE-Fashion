@@ -84,6 +84,7 @@ table 5079239 "BET FN Agent"
         field(11; "Personal Accounting"; Boolean)
         {
             Caption = 'Personal Accounting';
+            ToolTip = 'Specifies if the agent is accounted for via payroll accounting.';
         }
         field(12; "Regard Cash Discount"; Boolean)
         {

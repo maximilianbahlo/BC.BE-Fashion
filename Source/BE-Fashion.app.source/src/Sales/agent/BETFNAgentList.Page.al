@@ -41,6 +41,9 @@ page 5079239 "BET FN Agent List"
                 field("No. of Sub Agents"; Rec."No. of Sub Agents")
                 {
                 }
+                field("Personal Accounting"; Rec."Personal Accounting")
+                {
+                }
                 field("Accounting Type"; Rec."Accounting Type")
                 {
                 }
