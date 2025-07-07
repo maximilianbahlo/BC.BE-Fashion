@@ -44,9 +44,11 @@
       "name": "BE-terna Fashion Tests",
       "publisher": "BE-terna"
     },
+    {
       "id": "a792c339-5211-42e7-9af2-30c75efa4b7b",
       "name": "BE-terna Fashion EDI",
       "publisher": "BE-terna"
+    }
   ],
   "screenshots": [],
   "platform": "26.0.0.0",
