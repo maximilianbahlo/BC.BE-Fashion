@@ -335,12 +335,15 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 OrderType_LT: Record "BET FN Order Type";
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
                 OrderTypeRequiresInventoryCheckErr: Label 'The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.', Comment = '%1';
+                OrderTypeRequiresSeasonColoursCheckErr: Label 'The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.', Comment = '%1';
             begin
                 if xRec."BET FN Order Type Variable" <> "BET FN Order Type Variable" then
                     if "BET FN Order Type Variable" <> '' then begin
                         OrderType_LT.Get(OrderType_LT.Type::Sale, "BET FN Order Type Variable");
                         if OrderType_LT."Check Availability" then
                             SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
+                        if OrderType_LT."Check Season Colours" then
+                            SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresSeasonColoursCheckErr, "BET FN Order Type Variable"));
                     end else
                         SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
 
