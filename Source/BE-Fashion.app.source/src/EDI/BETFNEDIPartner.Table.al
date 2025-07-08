@@ -609,12 +609,12 @@ table 5407700 "BET FN EDI Partner"
 
     trigger OnInsert()
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
     begin
-        EDISetup_LT.Get();
+        BETFNEDISetup.Get();
 
-        "OUT INVRPT Tr. Document Type" := EDISetup_LT."INVRPT Transfer Document Type";
-        "OUT INVRPT Phy. Inv. Doc Type" := EDISetup_LT."INVRPT Inventory Document Type";
+        "OUT INVRPT Tr. Document Type" := BETFNEDISetup."INVRPT Transfer Document Type";
+        "OUT INVRPT Phy. Inv. Doc Type" := BETFNEDISetup."INVRPT Inventory Document Type";
     end;
 
     trigger OnRename()
@@ -626,4 +626,24 @@ table 5407700 "BET FN EDI Partner"
 
     var
         MustNotHaveTheSameValueErr: Label 'The field %1 and the field %2 must not have the same value.', Comment = '%1 field caption field 1, %2 field caption field 2';
+
+    trigger OnDelete()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+    begin
+        BETFNEDIPartnerMgt.DeleteEDIPartnerOrderType(Code);
+
+        BETFNEDIPartnerMgt.DeleteEDIPartnerINORDERSType(Code);
+
+        BETFNEDIPartnerMgt.DeleteEDIPartnerININVRPTDocType(Code);
+
+        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then
+            BETFNEDIPartnerMgt.DeleteEDIPartnerConversionTypesNew(Code)
+        else
+            BETFNEDIPartnerMgt.DeleteEDIPartnerConversionTypesOld(Code);
+
+        BETFNEDIPartnerMgt.DeleteEDIPartnerSeasonConversionType(Code);
+    end;
+
 }

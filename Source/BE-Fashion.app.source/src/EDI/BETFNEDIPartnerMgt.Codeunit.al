@@ -458,4 +458,74 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         end;
     end;
     #endregion [shadow-stock]
+
+    #region [OnDelete Functions]
+    internal procedure DeleteEDIPartnerOrderType(EDIPartnerCode: Code[10])
+    var
+        BETFNEDIPartnerOrderTypeRec: Record "BET FN EDI Partner Order Type";
+    begin
+        BETFNEDIPartnerOrderTypeRec.Reset();
+        BETFNEDIPartnerOrderTypeRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPartnerOrderTypeRec.DeleteAll();
+    end;
+
+    internal procedure DeleteEDIPartnerINORDERSType(EDIPartnerCode: Code[10])
+    var
+        BETFNEDIPartnerINOrdTypRec: Record "BET FN EDI Partner IN Ord Typ";
+    begin
+        BETFNEDIPartnerINOrdTypRec.Reset();
+        BETFNEDIPartnerINOrdTypRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPartnerINOrdTypRec.DeleteAll();
+    end;
+
+    internal procedure DeleteEDIPartnerININVRPTDocType(EDIPartnerCode: Code[10])
+    var
+        BETFNEDIPtnrINVRPTDocTypRec: Record "BET FN EDI Ptnr INVRPT Doc Typ";
+    begin
+        BETFNEDIPtnrINVRPTDocTypRec.Reset();
+        BETFNEDIPtnrINVRPTDocTypRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPtnrINVRPTDocTypRec.DeleteAll();
+    end;
+
+    internal procedure DeleteEDIPartnerConversionTypesOld(EDIPartnerCode: Code[10])
+    var
+#pragma warning disable AL0432
+        BETFNEDIPtnrProdGrConvOldRec: Record "BET FN EDI Ptnr Prod Gr Conv";
+        BETFNEDIPtnrItemHrchyConvOldRec: Record "BET FN EDI Ptnr ItemHrchy Conv";
+#pragma warning restore AL0432
+    begin
+        // Delete (Old) Product Group Conversions data linked to this EDI Partner
+        BETFNEDIPtnrProdGrConvOldRec.Reset();
+        BETFNEDIPtnrProdGrConvOldRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPtnrProdGrConvOldRec.DeleteAll();
+        // Delete (Old) Item Hierarchy Conversions data linked to this EDI Partner
+        BETFNEDIPtnrItemHrchyConvOldRec.Reset();
+        BETFNEDIPtnrItemHrchyConvOldRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPtnrItemHrchyConvOldRec.DeleteAll();
+    end;
+
+    internal procedure DeleteEDIPartnerConversionTypesNew(EDIPartnerCode: Code[10])
+    var
+        BETFNEDIPtnrProdGrConvRec: Record "BET FN EDI Ptnr ProdGrConv";
+        BETFNEDIPtnrItemHrchyConvRec: Record "BET FN EDI Ptnr ItemHrchyConv";
+    begin
+        // Delete (New) Product Group Conversions data linked to this EDI Partner
+        BETFNEDIPtnrProdGrConvRec.Reset();
+        BETFNEDIPtnrProdGrConvRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPtnrProdGrConvRec.DeleteAll();
+        // Delete (New) Item Hierarchy Conversions data linked to this EDI Partner
+        BETFNEDIPtnrItemHrchyConvRec.Reset();
+        BETFNEDIPtnrItemHrchyConvRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPtnrItemHrchyConvRec.DeleteAll();
+    end;
+
+    internal procedure DeleteEDIPartnerSeasonConversionType(EDIPartnerCode: Code[10])
+    var
+        BETFNEDIPartnerSeasonConvRec: Record "BET FN EDI Partner Season Conv";
+    begin
+        BETFNEDIPartnerSeasonConvRec.Reset();
+        BETFNEDIPartnerSeasonConvRec.SetRange("EDI Partner Code", EDIPartnerCode);
+        BETFNEDIPartnerSeasonConvRec.DeleteAll();
+    end;
+    #endregion [OnDelete Functions]
 }
