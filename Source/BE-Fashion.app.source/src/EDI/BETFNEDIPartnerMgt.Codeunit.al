@@ -149,161 +149,39 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 
     procedure CopyEDIPartner(var EDIPartner_PT: Record "BET FN EDI Partner")
     var
-        EDIPartner_LT: Record "BET FN EDI Partner";
-        CopyEDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
-        EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
-        CopyEDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
-        EDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
-        CopyEDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
-        EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
-#pragma warning disable AL0432
-        CopyEDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        EDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        CopyEDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
-        EDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
-#pragma warning restore AL0432
-        CopyEDIPartnerItemHierarchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
-        EDIPartnerItemHierarchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
-        CopyEDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
-        EDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
-        EDIPartnerList_LP: Page "BET FN EDI Partner List";
-        CancelledByUserErr: Label 'No Copy created. Cancelled by User.';
-        ChooseEdiPartnerMsg: Label 'Choose EDI Partner.';
-        CopyFromEdiPartnerQst: Label 'Copy from EDI Partner %1 - %2?', Comment = '%1 %2';
         CopySuccessfullyFinishedMsg: Label 'Copy successfully finished.';
     begin
-        // Kopiert von einen bestehenden EDI Partner den EDI Partner, der per Auswahlliste ausgewählt wird...
+        // Copies from an existing EDI Partner the EDI Partner that is selected via the selection list...
 
-        EDIPartner_PT.TestField(Code);
+        // Choose EDI Partner Dialog
+        ChooseEDIPartnerForCopy(EDIPartner_PT, BETFNEDIPartner);
 
-        Message(ChooseEdiPartnerMsg);
-
-        EDIPartner_LT.Reset();
-        EDIPartner_LT.SetFilter(Code, '<>%1', EDIPartner_PT.Code);
-
-        Clear(EDIPartnerList_LP);
-        EDIPartnerList_LP.SetTableView(EDIPartner_LT);
-        EDIPartnerList_LP.LookupMode(true);
-        if EDIPartnerList_LP.RunModal() = Action::LookupOK then begin
-            EDIPartnerList_LP.GetRecord(EDIPartner_LT);
-            if not ConfirmManagement.GetResponse(StrSubstNo(CopyFromEdiPartnerQst, EDIPartner_LT.Code, EDIPartner_LT.Description), false) then
-                Error(CancelledByUserErr);
-        end else
-            Error(CancelledByUserErr);
-
-        EDIPartner_PT.TransferFields(EDIPartner_LT, false);
+        EDIPartner_PT.TransferFields(BETFNEDIPartner, false);
         EDIPartner_PT.Modify();
 
-        /*
-        // IN INVRPT Verarbeitungsarten kopieren
-        EDIPartnerINVRPTDocType_LT.Reset();
-        EDIPartnerINVRPTDocType_LT.SetRange("EDI Partner Code",EDIPartner_LT.Code);
-        EDIPartnerINVRPTDocType_LT.SetRange("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVRPT);
-        if EDIPartnerINVRPTDocType_LT.FindSet() then begin
-          repeat
-            if not CopyEDIPartnerINVRPTDocType_LT.Get(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") then begin
-              CopyEDIPartnerINVRPTDocType_LT.Init();
-              CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
-              CopyEDIPartnerINVRPTDocType_LT."EDI Partner Code" := EDIPartner_PT.Code;
-              CopyEDIPartnerINVRPTDocType_LT.Insert();
-            end;
-          until EDIPartnerINVRPTDocType_LT.Next() = 0;
-        end;
-        
-        // IN INVOIC Verarbeitungsarten kopieren
-        EDIPartnerINVRPTDocType_LT.Reset();
-        EDIPartnerINVRPTDocType_LT.SetRange("EDI Partner Code",EDIPartner_LT.Code);
-        EDIPartnerINVRPTDocType_LT.SetRange("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVOIC);
-        if EDIPartnerINVRPTDocType_LT.FindSet() then begin
-          repeat
-            if not CopyEDIPartnerINVRPTDocType_LT.Get(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") then begin
-              CopyEDIPartnerINVRPTDocType_LT.Init();
-              CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
-              CopyEDIPartnerINVRPTDocType_LT."EDI Partner Code" := EDIPartner_PT.Code;
-              CopyEDIPartnerINVRPTDocType_LT.Insert();
-            end;
-          until EDIPartnerINVRPTDocType_LT.Next() = 0;
-        end;
-        */
+        // Copy OUT ORDERS Types
+        CopyEDIPartnerOUTORDERSTypes(EDIPartner_PT, BETFNEDIPartner);
 
-        // OUT ORDERS Auftragsarten kopieren
-        EDIPartnerOUTORDERTypes_LT.Reset();
-        EDIPartnerOUTORDERTypes_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerOUTORDERTypes_LT.FindSet() then
-            repeat
-                CopyEDIPartnerOUTORDERTypes_LT.Init();
-                CopyEDIPartnerOUTORDERTypes_LT.TransferFields(EDIPartnerOUTORDERTypes_LT);
-                CopyEDIPartnerOUTORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
-                CopyEDIPartnerOUTORDERTypes_LT.Insert();
-            until EDIPartnerOUTORDERTypes_LT.Next() = 0;
+        // Copy IN ORDERS Types
+        CopyEDIPartnerINORDERSTypes(EDIPartner_PT, BETFNEDIPartner);
 
-        ////Copy Conversions
-        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then begin
-            //Articlehierarchy new
-            EDIPartnerItemHierarchyConvNew.Reset();
-            EDIPartnerItemHierarchyConvNew.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-            if EDIPartnerItemHierarchyConvNew.FindSet() then
-                repeat
-                    CopyEDIPartnerItemHierarchyConvNew.TransferFields(EDIPartnerItemHierarchyConvNew);
-                    CopyEDIPartnerItemHierarchyConvNew."EDI Partner Code" := EDIPartner_PT.Code;
-                    CopyEDIPartnerItemHierarchyConvNew.Insert();
-                until EDIPartnerItemHierarchyConvNew.Next() = 0;
+        // Copy INVRPT Document Types
+        CopyEDIPartnerINVRPTDocTypes(EDIPartner_PT, BETFNEDIPartner);
 
-            //Productgroup new
-            EDIPartnerProductGroupConvNew.Reset();
-            EDIPartnerProductGroupConvNew.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-            if EDIPartnerProductGroupConvNew.FindSet() then
-                repeat
-                    CopyEDIPartnerProductGroupConvNew.TransferFields(EDIPartnerProductGroupConvNew);
-                    CopyEDIPartnerProductGroupConvNew."EDI Partner Code" := EDIPartner_PT.Code;
-                    CopyEDIPartnerProductGroupConvNew.Insert();
-                until EDIPartnerProductGroupConvNew.Next() = 0;
-        end
-        else begin
-            //Articlehierarchy old
-            EDIPartnerItemHierarchyConvOld.Reset();
-            EDIPartnerItemHierarchyConvOld.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-            if EDIPartnerItemHierarchyConvOld.FindSet() then
-                repeat
-                    CopyEDIPartnerItemHierarchyConvOld.TransferFields(EDIPartnerItemHierarchyConvOld);
-                    CopyEDIPartnerItemHierarchyConvOld."EDI Partner Code" := EDIPartner_PT.Code;
-                    CopyEDIPartnerItemHierarchyConvOld.Insert();
-                until EDIPartnerItemHierarchyConvOld.Next() = 0;
+        // Copy New Item Hierarchy and Product Group Conversions
+        if BETFNFeatureKeyMgt.IsEDIPtnrAllocTypeEnumEnabled() then
+            CopyEDIPartnerConversionTypesNew(EDIPartner_PT, BETFNEDIPartner)
+        else
+            // Copy Old Item Hierarchy and Product Group Conversion
+            CopyEDIPartnerConversionTypesOld(EDIPartner_PT, BETFNEDIPartner);
 
-            //Productgroup old
-            EDIPartnerProductGroupConvOld.Reset();
-            EDIPartnerProductGroupConvOld.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-            if EDIPartnerProductGroupConvOld.FindSet() then
-                repeat
-                    CopyEDIPartnerProductGroupConvOld.TransferFields(EDIPartnerProductGroupConvOld);
-                    CopyEDIPartnerProductGroupConvOld."EDI Partner Code" := EDIPartner_PT.Code;
-                    CopyEDIPartnerProductGroupConvOld.Insert();
-                until EDIPartnerProductGroupConvOld.Next() = 0;
-        end;
+        // Copy EDI Partner Season Conversion
+        CopyEDIPartnerSeasonConversion(EDIPartner_PT, BETFNEDIPartner);
 
-        //Saison
-        EDIPartnerSeasonConversion_LT.Reset();
-        EDIPartnerSeasonConversion_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerSeasonConversion_LT.FindSet() then
-            repeat
-                CopyEDIPartnerSeasonConversion_LT.TransferFields(EDIPartnerSeasonConversion_LT);
-                CopyEDIPartnerSeasonConversion_LT."EDI Partner Code" := EDIPartner_PT.Code;
-                CopyEDIPartnerSeasonConversion_LT.Insert();
-            until EDIPartnerSeasonConversion_LT.Next() = 0;
-
-        // Auftragsarten IN ORDERS
-        EDIPartnerINORDERTypes_LT.Reset();
-        EDIPartnerINORDERTypes_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerINORDERTypes_LT.FindSet() then
-            repeat
-                CopyEDIPartnerINORDERTypes_LT.TransferFields(EDIPartnerINORDERTypes_LT);
-                CopyEDIPartnerINORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
-                CopyEDIPartnerINORDERTypes_LT.Insert();
-            until EDIPartnerINORDERTypes_LT.Next() = 0;
-
-        // Export Aktivitäten kopieren
+        // Event after copying EDI Partner
+        OnAfterCopyEDIPartner(EDIPartner_PT, BETFNEDIPartner);
 
         Message(CopySuccessfullyFinishedMsg);
 
@@ -528,4 +406,158 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         BETFNEDIPartnerSeasonConvRec.DeleteAll();
     end;
     #endregion [OnDelete Functions]
+
+    #region [copy edi partner]
+    local procedure ChooseEDIPartnerForCopy(var BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; var BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        BETFNEDIPartnerList: Page "BET FN EDI Partner List";
+        CancelledByUserErr: Label 'No Copy created. Cancelled by User.';
+        ChooseEdiPartnerMsg: Label 'Choose EDI Partner.';
+        CopyFromEdiPartnerQst: Label 'Copy from EDI Partner %1 - %2?', Comment = '%1 %2';
+    begin
+        BETFNEDIPartnerTarget.TestField(Code);
+
+        Message(ChooseEdiPartnerMsg);
+
+        BETFNEDIPartnerSource.Reset();
+        BETFNEDIPartnerSource.SetFilter(Code, '<>%1', BETFNEDIPartnerTarget.Code);
+
+        Clear(BETFNEDIPartnerList);
+        BETFNEDIPartnerList.SetTableView(BETFNEDIPartnerSource);
+        BETFNEDIPartnerList.LookupMode(true);
+        if BETFNEDIPartnerList.RunModal() = Action::LookupOK then begin
+            BETFNEDIPartnerList.GetRecord(BETFNEDIPartnerSource);
+            if not ConfirmManagement.GetResponse(StrSubstNo(CopyFromEdiPartnerQst, BETFNEDIPartnerSource.Code, BETFNEDIPartnerSource.Description), false) then
+                Error(CancelledByUserErr);
+        end else
+            Error(CancelledByUserErr);
+    end;
+
+    local procedure CopyEDIPartnerOUTORDERSTypes(BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    var
+        CopyBETFNEDIPartnerOUTORDERTypes: Record "BET FN EDI Partner Order Type";
+        BETFNEDIPartnerOUTORDERTypes: Record "BET FN EDI Partner Order Type";
+    begin
+        BETFNEDIPartnerOUTORDERTypes.Reset();
+        BETFNEDIPartnerOUTORDERTypes.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerOUTORDERTypes.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerOUTORDERTypes.Init();
+                CopyBETFNEDIPartnerOUTORDERTypes.TransferFields(BETFNEDIPartnerOUTORDERTypes);
+                CopyBETFNEDIPartnerOUTORDERTypes."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerOUTORDERTypes.Insert();
+            until BETFNEDIPartnerOUTORDERTypes.Next() = 0;
+    end;
+
+    local procedure CopyEDIPartnerINORDERSTypes(BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartner: Record "BET FN EDI Partner")
+    var
+        CopyBETFNEDIPartnerINORDERTypes: Record "BET FN EDI Partner IN Ord Typ";
+        BETFNEDIPartnerINORDERTypes: Record "BET FN EDI Partner IN Ord Typ";
+    begin
+        BETFNEDIPartnerINORDERTypes.Reset();
+        BETFNEDIPartnerINORDERTypes.SetRange("EDI Partner Code", BETFNEDIPartner.Code);
+        if BETFNEDIPartnerINORDERTypes.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerINORDERTypes.TransferFields(BETFNEDIPartnerINORDERTypes);
+                CopyBETFNEDIPartnerINORDERTypes."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerINORDERTypes.Insert();
+            until BETFNEDIPartnerINORDERTypes.Next() = 0;
+    end;
+
+    local procedure CopyEDIPartnerINVRPTDocTypes(BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    var
+        CopyBETFNEDIPartnerINVRPTDocType: Record "BET FN EDI Ptnr INVRPT Doc Typ";
+        BETFNEDIPartnerINVRPTDocType: Record "BET FN EDI Ptnr INVRPT Doc Typ";
+    begin
+        BETFNEDIPartnerINVRPTDocType.Reset();
+        BETFNEDIPartnerINVRPTDocType.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerINVRPTDocType.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerINVRPTDocType.Init();
+                CopyBETFNEDIPartnerINVRPTDocType.TransferFields(BETFNEDIPartnerINVRPTDocType);
+                CopyBETFNEDIPartnerINVRPTDocType."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerINVRPTDocType.Insert();
+            until BETFNEDIPartnerINVRPTDocType.Next() = 0;
+    end;
+
+    local procedure CopyEDIPartnerConversionTypesNew(BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    var
+        BETFNEDIPartnerItemHierarchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
+        CopyBETFNEDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
+        BETFNEDIPartnerProductGroupConvNew: Record "BET FN EDI Ptnr ProdGrConv";
+        CopyBETFNEDIPartnerItemHierarchyConvNew: Record "BET FN EDI Ptnr ItemHrchyConv";
+    begin
+        //Item hierarchy new
+        BETFNEDIPartnerItemHierarchyConvNew.Reset();
+        BETFNEDIPartnerItemHierarchyConvNew.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerItemHierarchyConvNew.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerItemHierarchyConvNew.TransferFields(BETFNEDIPartnerItemHierarchyConvNew);
+                CopyBETFNEDIPartnerItemHierarchyConvNew."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerItemHierarchyConvNew.Insert();
+            until BETFNEDIPartnerItemHierarchyConvNew.Next() = 0;
+
+        //Productgroup new
+        BETFNEDIPartnerProductGroupConvNew.Reset();
+        BETFNEDIPartnerProductGroupConvNew.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerProductGroupConvNew.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerProductGroupConvNew.TransferFields(BETFNEDIPartnerProductGroupConvNew);
+                CopyBETFNEDIPartnerProductGroupConvNew."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerProductGroupConvNew.Insert();
+            until BETFNEDIPartnerProductGroupConvNew.Next() = 0;
+    end;
+
+    local procedure CopyEDIPartnerConversionTypesOld(BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    var
+#pragma warning disable AL0432
+        CopyBETFNEDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        BETFNEDIPartnerItemHierarchyConvOld: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        CopyBETFNEDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+        BETFNEDIPartnerProductGroupConvOld: Record "BET FN EDI Ptnr Prod Gr Conv";
+#pragma warning restore AL0432
+    begin
+        //Item hierarchy old
+        BETFNEDIPartnerItemHierarchyConvOld.Reset();
+        BETFNEDIPartnerItemHierarchyConvOld.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerItemHierarchyConvOld.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerItemHierarchyConvOld.TransferFields(BETFNEDIPartnerItemHierarchyConvOld);
+                CopyBETFNEDIPartnerItemHierarchyConvOld."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerItemHierarchyConvOld.Insert();
+            until BETFNEDIPartnerItemHierarchyConvOld.Next() = 0;
+
+        //Productgroup old
+        BETFNEDIPartnerProductGroupConvOld.Reset();
+        BETFNEDIPartnerProductGroupConvOld.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerProductGroupConvOld.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerProductGroupConvOld.TransferFields(BETFNEDIPartnerProductGroupConvOld);
+                CopyBETFNEDIPartnerProductGroupConvOld."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerProductGroupConvOld.Insert();
+            until BETFNEDIPartnerProductGroupConvOld.Next() = 0;
+    end;
+
+    local procedure CopyEDIPartnerSeasonConversion(BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    var
+        CopyBETFNEDIPartnerSeasonConversion: Record "BET FN EDI Partner Season Conv";
+        BETFNEDIPartnerSeasonConversion: Record "BET FN EDI Partner Season Conv";
+    begin
+        BETFNEDIPartnerSeasonConversion.Reset();
+        BETFNEDIPartnerSeasonConversion.SetRange("EDI Partner Code", BETFNEDIPartnerSource.Code);
+        if BETFNEDIPartnerSeasonConversion.FindSet() then
+            repeat
+                CopyBETFNEDIPartnerSeasonConversion.TransferFields(BETFNEDIPartnerSeasonConversion);
+                CopyBETFNEDIPartnerSeasonConversion."EDI Partner Code" := BETFNEDIPartnerTarget.Code;
+                CopyBETFNEDIPartnerSeasonConversion.Insert();
+            until BETFNEDIPartnerSeasonConversion.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyEDIPartner(var BETFNEDIPartnerTarget: Record "BET FN EDI Partner"; BETFNEDIPartnerSource: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    #endregion [copy edi partner]
 }
