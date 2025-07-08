@@ -282,6 +282,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         PurchaseLine2_LT: Record "Purchase Line";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
+        ConfirmManagement: Codeunit "Confirm Management";
         WhsePurchRelease: Codeunit "Whse.-Purch. Release";
         AcceptOrderInLetterOfCreditQst: Label 'Accept order in letter of credit?', Comment = 'DEU = Bestellung in Akkreditiv übernehmen?';
         PurchaseHeaderStatusIsNotReleasedErr: Label 'The status must be "Released" for record %1 %2.', Comment = '%1 = Document Type, %2 = Document No.';
@@ -294,7 +295,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         BETFNCurrencyPlanHeader.CalcFields(Amount, "Planned Amount");
         if BETFNCurrencyPlanHeader."Planned Amount" <> BETFNCurrencyPlanHeader.Amount then
             Error(AmountIsNotIdenticalErr, BETFNCurrencyPlanHeader.TableCaption, BETFNCurrencyPlanHeader."Document No.", BETFNCurrencyPlanHeader.FieldCaption("Planned Amount"), BETFNCurrencyPlanHeader.FieldCaption(Amount));
-        if not Confirm(AcceptOrderInLetterOfCreditQst, false) then
+        if not ConfirmManagement.GetResponse(AcceptOrderInLetterOfCreditQst, false) then
             exit;
 
         BETFNCurrencyPlanLine.Reset();
@@ -347,13 +348,14 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         BETFNCurrencyPlanLine: Record "BET FN Currency Plan Line";
         BETFNCurrPlanPurchWithdrEnt: Record "BET FN CurrPlanPurchWithdr Ent";
+        ConfirmManagement: Codeunit "Confirm Management";
         ResetOrdersQst: Label 'Reset orders?', Comment = 'DEU = Bestellungen zurücksetzen?';
         StatusIsNotReleasedErr: Label 'The status must be "Released" for record %1.', Comment = '%1 = Document No.';
         PurchaseHeaderStatusIsNotReleasedErr: Label 'The status must be "released" for record %1 %2.', Comment = '%1 = Document Type, %2 = Document No.';
     begin
         if BETFNCurrencyPlanHeader.Status <> BETFNCurrencyPlanHeader.Status::Released then
             Error(StatusIsNotReleasedErr, BETFNCurrencyPlanHeader."Document No.");
-        if not Confirm(ResetOrdersQst, false) then
+        if not ConfirmManagement.GetResponse(ResetOrdersQst, false) then
             exit;
         BETFNCurrencyPlanLine.Reset();
         BETFNCurrencyPlanLine.SetCurrentKey("Document No.", "Order No.");
@@ -418,13 +420,14 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     procedure DeleteCurrencyPlanLines(var BETFNCurrencyPlanLine: Record "BET FN Currency Plan Line")
     var
         BETFNCurrencyPlanLine2: Record "BET FN Currency Plan Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         IncorrectProcedureCallErr: Label 'Incorrect internal procedure call', Comment = 'DEU = Falscher Funktionsaufruf.';
         DeleteLinesQst: Label 'Do you want to delete lines %1 (and their associated orders)?\Continue?', Comment = 'DEU = Wollen Sie die Zeilen %1 (und deren zugehörigen Bestellungen) löschen?\Fortfahren?';
     begin
         if BETFNCurrencyPlanLine.GetFilters = '' then
             Error(IncorrectProcedureCallErr);
 
-        if not Confirm(DeleteLinesQst, true, BETFNCurrencyPlanLine.Count) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteLinesQst, BETFNCurrencyPlanLine.Count), true) then
             exit;
 
         BETFNCurrencyPlanLine.FindSet(true);
@@ -567,7 +570,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         WarehouseRequest2.SetRange("Document Status", DocumentStatus);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Line", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Line", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDeleteEvent(var Rec: Record "BET FN Currency Plan Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -575,7 +578,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
         DeleteCurrencyLine(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Header", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Header", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDeleteEventHeader(var Rec: Record "BET FN Currency Plan Header"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then

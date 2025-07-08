@@ -93,11 +93,13 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             group("BET FN Description")
             {
                 Caption = 'Description';
+
                 action("BET FN CopyDesc1")
                 {
                     ApplicationArea = All;
                     Caption = 'Update Description (Selection)';
                     ToolTip = 'Copy the item description to the item variant description for all marked records.';
+                    Image = Description;
 
                     trigger OnAction()
                     var
@@ -113,6 +115,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                     ApplicationArea = All;
                     Caption = 'Update Description 2 (Selection)';
                     ToolTip = 'Copy the item description to the item variant description for all marked records.';
+                    Image = Description;
                     Visible = false;
 
                     trigger OnAction()
@@ -129,6 +132,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                     ApplicationArea = All;
                     Caption = 'Reset Man. Desc. (Selection)';
                     ToolTip = 'Reset the manual description flag for all marked records.';
+                    Image = UpdateDescription;
 
                     trigger OnAction()
                     var
@@ -145,6 +149,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                     Caption = 'Reset Man. Desc. 2 (Selection)';
                     ToolTip = 'Reset the manual description flag for all marked records.';
                     Visible = false;
+                    Image = UpdateDescription;
 
                     trigger OnAction()
                     var

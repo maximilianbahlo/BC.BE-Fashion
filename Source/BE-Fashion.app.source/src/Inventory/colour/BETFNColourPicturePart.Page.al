@@ -13,7 +13,6 @@ page 5407647 "BET FN Colour Picture Part"
         {
             field(Media; TempGlobalMedia.Media)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Shows the media that is assigned to this record.';
             }

@@ -22,14 +22,12 @@ page 5232583 "BET FN Item Picture Part"
         {
             field(Picture; TempGlobalItem.Picture)  // use temporary record to show the picture and not to change the item record itself to avoid error´s if MDM is used
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the item.';
 
             }
             field(NoOfPicturesText; NoOfPicturesText)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the number of pictures assigned to the item.';
 

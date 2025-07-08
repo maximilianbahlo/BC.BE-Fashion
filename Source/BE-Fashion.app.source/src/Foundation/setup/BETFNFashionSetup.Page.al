@@ -737,7 +737,6 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     field("Letter of Credits"; Rec."Letter of Credits")
                     {
-                        ApplicationArea = All;
                     }
                 }
                 group("Advanced Inventory Information")

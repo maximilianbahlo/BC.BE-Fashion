@@ -82,7 +82,6 @@ page 5079215 "BET FN Colours"
             }
             part("BET FN Colour Picture Part"; "BET FN Colour Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = SystemId = field(SystemId);
             }
         }

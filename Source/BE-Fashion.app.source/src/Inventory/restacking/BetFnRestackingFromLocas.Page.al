@@ -76,6 +76,7 @@ page 5594113 "BET FN Restacking From-Locas"
             {
                 Caption = 'Show sales margin calculation';
                 ToolTip = 'Show sales margin calculation.';
+                Image = Calculate;
 
                 trigger OnAction()
                 var

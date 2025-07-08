@@ -31251,8 +31251,8 @@ End Function
         <Field Name="MatrixLine_LotBaseQuantityFormat">
           <DataField>MatrixLine_LotBaseQuantityFormat</DataField>
         </Field>
-        <Field Name="MatrixLine_LotQuantitity_Caption">
-          <DataField>MatrixLine_LotQuantitity_Caption</DataField>
+        <Field Name="MatrixLine_LotQuantity_Caption">
+          <DataField>MatrixLine_LotQuantity_Caption</DataField>
         </Field>
         <Field Name="MatrixLine_LotQuantitity">
           <DataField>MatrixLine_LotQuantitity</DataField>

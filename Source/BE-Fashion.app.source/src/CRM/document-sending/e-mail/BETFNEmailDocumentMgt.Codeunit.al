@@ -698,7 +698,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Mail Management", 'OnSetIsHandlingGetEmailBodyCustomer', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Mail Management", OnSetIsHandlingGetEmailBodyCustomer, '', false, false)]
     local procedure HandleOnOnSetIsHandlingGetEmailBodyCustomer(var Result: Boolean)
     begin
         BETFNEmailDocumentSI.GetBodyMode(Result);

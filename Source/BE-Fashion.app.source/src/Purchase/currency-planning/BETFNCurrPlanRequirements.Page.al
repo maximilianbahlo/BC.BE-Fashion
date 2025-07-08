@@ -25,7 +25,6 @@ page 5407620 "BET FN Curr Plan Requirements"
             {
                 field(CurrencyFilter_G2; CurrencyFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Currency Filter';
                     TableRelation = Currency;
                     ToolTip = 'Specifies the value of the Currency Filter field.';
@@ -37,7 +36,6 @@ page 5407620 "BET FN Curr Plan Requirements"
                 }
                 field(PeriodType_G2; PeriodType_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'View by';
                     ToolTip = 'Specifies the value of the View by field.';
                     trigger OnValidate()
@@ -47,7 +45,6 @@ page 5407620 "BET FN Curr Plan Requirements"
                 }
                 field(ValueType_G2; ValueType_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Type of Display';
                     ToolTip = 'Specifies the value of the Type of Display field.';
                     trigger OnValidate()
@@ -57,7 +54,6 @@ page 5407620 "BET FN Curr Plan Requirements"
                 }
                 field(ShowColumnName_G2; ShowColumnName_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Column Name';
                     ToolTip = 'Specifies the value of the Show Column Name field.';
                     trigger OnValidate()
@@ -67,7 +63,6 @@ page 5407620 "BET FN Curr Plan Requirements"
                 }
                 field(ShowJustMovement_G2; ShowJustMovement_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Just Movement';
                     ToolTip = 'Specifies the value of the Just Movement field.';
                     trigger OnValidate()

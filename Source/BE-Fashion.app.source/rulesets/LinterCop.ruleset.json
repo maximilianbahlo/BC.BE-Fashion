@@ -99,13 +99,13 @@
         },
         {
             "id": "LC0020",
-            "action": "Info",
-            "justification": "If Application Area is set on the TablePage. Controls do not need the same classification."
+            "action": "Warning",
+            "justification": "[modified from Info] If Application Area is set on the TablePage. Controls do not need the same classification."
         },
         {
             "id": "LC0021",
-            "action": "Info",
-            "justification": "Confirm() must be implemented through the Confirm Management codeunit from the System Application."
+            "action": "Warning",
+            "justification": "[modified from Info] Confirm() must be implemented through the Confirm Management codeunit from the System Application."
         },
         {
             "id": "LC0022",
@@ -139,8 +139,8 @@
         },
         {
             "id": "LC0028",
-            "action": "Info",
-            "justification": "Event subscriber arguments now use identifier syntax instead of string literals. Convert the argument literal to an identifier."
+            "action": "Warning",
+            "justification": "[modified from Info] Event subscriber arguments now use identifier syntax instead of string literals. Convert the argument literal to an identifier."
         },
         {
             "id": "LC0029",

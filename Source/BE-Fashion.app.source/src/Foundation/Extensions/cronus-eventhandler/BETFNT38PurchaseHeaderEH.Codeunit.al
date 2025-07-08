@@ -240,7 +240,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         IsHandled := PurchaseHeader.IsTemporary();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, 'Purchaser Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Purchaser Code", false, false)]
     local procedure OnAfterValidatePurchaserCode(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
         Rec.UpdatePurchLines(CopyStr(Rec.FieldCaption("Purchaser Code"), 1, 100), CurrFieldNo <> 0);
