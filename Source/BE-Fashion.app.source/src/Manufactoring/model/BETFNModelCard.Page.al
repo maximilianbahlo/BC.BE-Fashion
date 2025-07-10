@@ -1911,12 +1911,6 @@ page 5138671 "BET FN Model Card"
                 actionref(CalcNew_Promoted; CalcNew)
                 {
                 }
-                actionref(PurchPriceLists_Promoted; PurchPriceLists)
-                {
-                }
-                actionref(PurchPriceListsDiscounts_Promoted; PurchPriceListsDiscounts)
-                {
-                }
             }
             group(Category_Report)
             {
@@ -2011,12 +2005,18 @@ page 5138671 "BET FN Model Card"
             }
             group(Category_Category6)
             {
-                Caption = 'Export', Comment = 'Generated from the PromotedActionCategories property index 5.';
+                Caption = 'Prices & Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
 
                 actionref(SalesPriceLists_Promoted; SalesPriceLists)
                 {
                 }
                 actionref(SalesPriceListsDiscounts_Promoted; SalesPriceListsDiscounts)
+                {
+                }
+                actionref(PurchPriceLists_Promoted; PurchPriceLists)
+                {
+                }
+                actionref(PurchPriceListsDiscounts_Promoted; PurchPriceListsDiscounts)
                 {
                 }
             }
