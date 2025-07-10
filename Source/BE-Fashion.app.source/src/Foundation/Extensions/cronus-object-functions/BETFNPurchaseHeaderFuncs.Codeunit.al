@@ -173,6 +173,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     /// <param name="OldPurchaseLine_PT">Record "Purchase Line".</param>
     /// <param name="NewLineNo_P">Integer.</param>
     /// <param name="ToTemp_P">Boolean.</param>
+    [Obsolete('#36297 Pending removal - Use RewritePurchLineCommissionLinesFromBuffer in "BET FN Commission Mgt" instead.', '26.2')]
     procedure RecreateCommissionLines_FN(OldPurchaseLine_PT: Record "Purchase Line"; NewLineNo_P: Integer; ToTemp_P: Boolean)
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
