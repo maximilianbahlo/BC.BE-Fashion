@@ -25,5 +25,15 @@ pageextension 5407892 "BET FN Revaluation Journal Ext" extends "Revaluation Jour
                 ApplicationArea = All;
             }
         }
+
+        addafter("Gen. Bus. Posting Group")
+        {
+            field("BET FN Inventory Posting Group"; Rec."Inventory Posting Group")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Inventory Posting Group.';
+                Visible = false;
+            }
+        }
     }
 }

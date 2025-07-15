@@ -54,6 +54,16 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
             }
         }
 
+        addafter("Gen. Bus. Posting Group")
+        {
+            field("BET FN Inventory Posting Group"; Rec."Inventory Posting Group")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Inventory Posting Group.';
+                Visible = false;
+            }
+        }
+
         addafter(Control22)
         {
             group("BET FN Item")

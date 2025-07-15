@@ -58,5 +58,15 @@ pageextension 5407714 "BET FN Item Rclss Jnl Ext" extends "Item Reclass. Journal
                 Enabled = false;
             }
         }
+
+        addafter("Gen. Bus. Posting Group")
+        {
+            field("BET FN Inventory Posting Group"; Rec."Inventory Posting Group")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Inventory Posting Group.';
+                Visible = false;
+            }
+        }
     }
 }

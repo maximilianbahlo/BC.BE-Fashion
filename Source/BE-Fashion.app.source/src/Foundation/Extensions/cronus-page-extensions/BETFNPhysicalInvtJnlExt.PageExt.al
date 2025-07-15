@@ -35,6 +35,16 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 ToolTip = 'Specifies the Lot No.';
             }
         }
+
+        addafter("Gen. Bus. Posting Group")
+        {
+            field("BET FN Inventory Posting Group"; Rec."Inventory Posting Group")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Inventory Posting Group.';
+                Visible = false;
+            }
+        }
     }
 
     actions

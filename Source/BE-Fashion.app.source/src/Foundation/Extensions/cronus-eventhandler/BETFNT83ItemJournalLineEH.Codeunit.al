@@ -77,6 +77,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
 
         // [consignment] Get consignment types and posting groups.
         ConsignmentMgt_LC.SetConsignmentValuesOnItemJnlLine(Rec, Rec.FieldNo("Item No."));
+
+        // [shadow-stock] Validate Shadow Stock Location if manually changed in Item Journal Line.
+        ItemJournalLineFunctions_LC.ValidateShadowStock(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Posting Date", false, false)]
@@ -108,6 +111,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     begin
         // [cronus-object-functions] Get Gross Sales Price for location.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForLocationCode(Rec, xRec);
+
+        // [shadow-stock] Validate Shadow Stock Location if manually changed in Item Journal Line.
+        ItemJournalLineFunctions_LC.ValidateShadowStock(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "New Location Code", false, false)]
@@ -117,6 +123,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     begin
         // [cronus-object-functions] Get Gross Sales Price for New Location.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForNewLocationCode(Rec, xRec);
+
+        // [shadow-stock] Validate Shadow Stock Location if manually changed in Item Journal Line.
+        ItemJournalLineFunctions_LC.ValidateShadowStock(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]
@@ -200,5 +209,14 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJnlLineFuncs.AddLocation2DefDimSourceItmJnlLine(ItemJournalLine, DefaultDimSource, FieldNo);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Entry Type", false, false)]
+    local procedure OnAfterValidateEntryType(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    var
+        ItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
+    begin
+        // [shadow-stock] Validate Shadow Stock Location if manually changed in Item Journal Line.
+        // Event is used if "Entry Type" field is directly changed in Item Journal Line. Further event exists in page 40 "Item Journal" for validation of second "EntryType" field.
+        ItemJnlLineFuncs.ValidateShadowStock(Rec, xRec, CurrFieldNo);
+    end;
 }
 

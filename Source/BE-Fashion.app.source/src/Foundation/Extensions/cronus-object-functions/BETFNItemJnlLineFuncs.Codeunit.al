@@ -739,5 +739,62 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, ItemJournalLine."Location Code", ItemJournalLine.FieldNo("Location Code") = FieldNo);
     end;
 
+    /// <summary>
+    /// ValidateShadowStockLocation to verify if the selected "Location Code" or "New Location Code" is a Shadow Location and needs special Posting Groups.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Item Journal Line".</param>
+    /// <param name="xRec">VAR Record "Item Journal Line".</param>
+    /// <param name="FieldNo">Integer.</param>  
+    internal procedure ValidateShadowStock(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrFieldNo: Integer)
+    var
+        Location: Record Location;
+        NewLocation: Record Location;
+        FashionSetup: Record "BET FN Fashion Setup";
+        ShadowTransferErr: Label 'Both locations "%1" and "%2" must be of the same type of shadow location.', Comment = '%1="Location Code" %2="New Location Code"';
+    begin
+        // Check only if manually changed in Item Journal Line
+        // Attention: Posting Groups will not change if the "Location Code" is changed back from a Shadow Location to a normal Location.
+        if CurrFieldNo = 0 then
+            exit;
+
+        if not (ItemJournalLine."Entry Type" in [ItemJournalLine."Entry Type"::"Positive Adjmt.", ItemJournalLine."Entry Type"::"Negative Adjmt.", ItemJournalLine."Entry Type"::Transfer, ItemJournalLine."Entry Type"::Sale]) then
+            exit;
+
+        case ItemJournalLine."Entry Type" of
+            ItemJournalLine."Entry Type"::"Positive Adjmt.", ItemJournalLine."Entry Type"::"Negative Adjmt.", ItemJournalLine."Entry Type"::Sale:
+                if not Location.Get(ItemJournalLine."Location Code") or not Location."BET FN Shadow Location" then
+                    exit;
+            ItemJournalLine."Entry Type"::Transfer:
+                if not Location.Get(ItemJournalLine."Location Code") or not NewLocation.Get(ItemJournalLine."New Location Code") or
+                   not (Location."BET FN Shadow Location" or NewLocation."BET FN Shadow Location") then
+                    exit;
+        end;
+
+        FashionSetup.ReadIsolation(IsolationLevel::ReadUncommitted);
+        FashionSetup.Get();
+        FashionSetup.TestField("Transfer Shadow Inv.PostingGrp");
+        FashionSetup.TestField("Pos.Adj.Shadow Inv.PostingGrp");
+        FashionSetup.TestField("Neg.Adj.Shadow Inv.PostingGrp");
+
+        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Transfer then begin
+            if Location."BET FN Shadow Location" <> NewLocation."BET FN Shadow Location" then
+                Error(ShadowTransferErr, Location.Code, NewLocation.Code);
+
+            ItemJournalLine."Inventory Posting Group" := FashionSetup."Transfer Shadow Inv.PostingGrp";
+            ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Transfer Shadow Posting Group";
+        end else
+            case ItemJournalLine."Entry Type" of
+                ItemJournalLine."Entry Type"::"Positive Adjmt.", ItemJournalLine."Entry Type"::Sale:
+                    if Location."BET FN Shadow Location" then begin
+                        ItemJournalLine."Inventory Posting Group" := FashionSetup."Pos.Adj.Shadow Inv.PostingGrp";
+                        ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Pos.Adj.Shadow Posting Group";
+                    end;
+                ItemJournalLine."Entry Type"::"Negative Adjmt.":
+                    if Location."BET FN Shadow Location" then begin
+                        ItemJournalLine."Inventory Posting Group" := FashionSetup."Neg.Adj.Shadow Inv.PostingGrp";
+                        ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Neg.Adj.Shadow Posting Group";
+                    end;
+            end;
+    end;
 }
 
