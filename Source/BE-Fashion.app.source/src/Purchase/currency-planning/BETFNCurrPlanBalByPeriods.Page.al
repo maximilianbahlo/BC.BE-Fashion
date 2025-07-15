@@ -31,9 +31,9 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
                 }
                 field(BankAccount_G2; BankAccount_G)
                 {
-                    Caption = 'Banc Account';
+                    Caption = 'Bank Account';
                     TableRelation = "Bank Account";
-                    ToolTip = 'Specifies the value of the Banc Account field.';
+                    ToolTip = 'Specifies the value of the Bank Account field.';
                     trigger OnValidate()
                     var
                         BankAccount_LT: Record "Bank Account";
@@ -49,10 +49,10 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
                 }
                 field(BankAccountName_G2; BankAccountName_G)
                 {
-                    Caption = 'Banc Account Name';
+                    Caption = 'Bank Account Name';
                     Editable = false;
                     TableRelation = "Bank Account";
-                    ToolTip = 'Specifies the value of the Banc Account Name field.';
+                    ToolTip = 'Specifies the value of the Bank Account Name field.';
                 }
                 field(PeriodType2; PeriodType)
                 {
@@ -77,8 +77,8 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
                 }
                 field(PeriodStart_G2; PeriodStart_G)
                 {
-                    Caption = 'Periodenstart';
-                    ToolTip = 'Specifies the value of the Periodenstart field.';
+                    Caption = 'Period Start';
+                    ToolTip = 'Specifies the value of the Period Start field.';
                     trigger OnValidate()
                     begin
                         PeriodStartOnValidate();
@@ -87,7 +87,7 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
             }
             group(Control1)
             {
-                Caption = 'Zeilen';
+                Caption = 'Lines';
                 repeater(Control73314)
                 {
                     Editable = false;
@@ -105,25 +105,25 @@ page 5407743 "BET FN Curr Plan BalbyPeriods"
                     {
                         AutoFormatExpression = CurrencyCode_G;
                         BlankZero = true;
-                        Caption = 'Betrag Bestellung';
+                        Caption = 'Purchase Amount';
                         DecimalPlaces = 2 : 2;
-                        ToolTip = 'Specifies the value of the Betrag Bestellung field.';
+                        ToolTip = 'Specifies the value of the Purchase Amount field.';
                     }
                     field(CurrencyPurchase_G2; CurrencyPurchase_G)
                     {
                         AutoFormatExpression = CurrencyCode_G;
                         BlankZero = true;
-                        Caption = 'Währungseinkauf';
+                        Caption = 'Currency Purchase';
                         DecimalPlaces = 2 : 2;
-                        ToolTip = 'Specifies the value of the Währungseinkauf field.';
+                        ToolTip = 'Specifies the value of the Currency Purchase field.';
                     }
                     field(Difference_G2; Difference_G)
                     {
                         AutoFormatExpression = CurrencyCode_G;
                         BlankZero = true;
-                        Caption = 'Differenz';
+                        Caption = 'Difference';
                         DecimalPlaces = 2 : 2;
-                        ToolTip = 'Specifies the value of the Differenz field.';
+                        ToolTip = 'Specifies the value of the Difference field.';
                     }
                 }
             }

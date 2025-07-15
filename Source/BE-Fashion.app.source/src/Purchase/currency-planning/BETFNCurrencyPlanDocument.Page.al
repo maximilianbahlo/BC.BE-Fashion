@@ -68,7 +68,7 @@ page 5407606 "BET FN Currency Plan Document"
             }
             part(Control73325; "BET FN CurrPlanPurchWithEntSub")
             {
-                Caption = 'Währungskauf Entnahmen';
+                Caption = 'Currency Purchase Withdrawals';
                 Provider = CurrencyPlanLines;
                 SubPageLink = "Currency Plan No." = field("Document No."),
                               "Currency Plan Line No." = field("Line No.");

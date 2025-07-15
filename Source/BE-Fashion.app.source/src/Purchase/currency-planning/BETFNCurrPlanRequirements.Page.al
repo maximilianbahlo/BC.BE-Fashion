@@ -74,7 +74,7 @@ page 5407620 "BET FN Curr Plan Requirements"
             }
             group(Control73315)
             {
-                Caption = 'Zeilen';
+                Caption = 'Lines';
                 repeater(Control73314)
                 {
                     field(No; Rec."No.")
