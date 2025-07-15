@@ -87,7 +87,7 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
         OverReceiptQuantity: Decimal;
         QtyToReceive: Decimal;
     begin
-        if not OverReceiptMgt.IsOverReceiptAllowed() then
+        if not OverReceiptMgt.IsOverReceiptAllowed() or (WarehouseReceiptLine."Qty. to Receive" <= WarehouseReceiptLine."Qty. Outstanding") then
             exit(false);
 
         if WarehouseReceiptLine.BETFNGetFromOverReceiptHandling() then
