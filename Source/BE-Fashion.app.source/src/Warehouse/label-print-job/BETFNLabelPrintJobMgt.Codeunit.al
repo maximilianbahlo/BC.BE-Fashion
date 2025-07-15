@@ -1675,9 +1675,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure VerifyFashionAttributes(var BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line"; CalledByFieldNo: Integer)
     var
-        ColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         ItemVariant: Record "Item Variant";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizesAssigned: Record "BET FN Sizes Assigned";
     begin
         // Get() Size Run, Size, Colour, Item Variant for given attributes
@@ -1691,8 +1690,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     BETFNLabelPrintJobLine."Size Run" := ItemVariant."BET FN Size Run";
                     BETFNLabelPrintJobLine.Size := ItemVariant."BET FN Size";
                     BETFNLabelPrintJobLine.Colour := ItemVariant."BET FN Colour";
-                    ColoursAssigned.Get(ItemVariant."Item No.", ItemVariant."BET FN Colour");
-                    BETFNLabelPrintJobLine."Colour Description" := ColoursAssigned_LT."Colour Description";
+                    BETFNColoursAssigned.Get(ItemVariant."Item No.", ItemVariant."BET FN Colour");
+                    BETFNLabelPrintJobLine."Colour Description" := BETFNColoursAssigned."Colour Description";
                     SizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
                     BETFNLabelPrintJobLine."Size Sequence" := SizesAssigned.Sequence;
                     if SizesAssigned."Print Size" <> '' then
@@ -1725,8 +1724,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
                     if CalledByFieldNo = BETFNLabelPrintJobLine.FieldNo(Colour) then
                         if BETFNLabelPrintJobLine.Colour <> '' then begin
-                            ColoursAssigned.Get(BETFNLabelPrintJobLine."Item No.", BETFNLabelPrintJobLine.Colour);
-                            BETFNLabelPrintJobLine."Colour Description" := ColoursAssigned."Colour Description";
+                            BETFNColoursAssigned.Get(BETFNLabelPrintJobLine."Item No.", BETFNLabelPrintJobLine.Colour);
+                            BETFNLabelPrintJobLine."Colour Description" := BETFNColoursAssigned."Colour Description";
                         end else
                             BETFNLabelPrintJobLine."Colour Description" := '';
                 end;
