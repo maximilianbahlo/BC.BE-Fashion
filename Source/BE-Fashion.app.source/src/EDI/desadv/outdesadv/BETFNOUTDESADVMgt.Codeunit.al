@@ -287,6 +287,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         SalesShipmentsForMultipleCustomersExistErr: Label 'Posted whse. shipment %1 contains sales orders for different customers.', Comment = '%1';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -352,14 +353,17 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             repeat
-                if SalesShipmentLine_LT.Get(PostedWhseShipmentLine_LT."Posted Source No.", PostedWhseShipmentLine_LT."Source Line No.") then
-                    if SalesShipmentLine_LT."BET FN EAN Code" = '' then begin
-                        EDIExportHandler_PT."Has Error" := true;
-                        ErrorText_L := PostedSalesShipmentLinesWithoutEanExistErr;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN EAN Code"));
-                    end;
-
+                if SalesShipmentLine_LT.Get(PostedWhseShipmentLine_LT."Posted Source No.", PostedWhseShipmentLine_LT."Source Line No.") then begin
+                    IsHandled := false;
+                    OnBeforeCheckEANCodeForPostWhseShip(SalesShipmentLine_LT, EDIExportHandler_PT, IsHandled);
+                    if not IsHandled then
+                        if SalesShipmentLine_LT."BET FN EAN Code" = '' then begin
+                            EDIExportHandler_PT."Has Error" := true;
+                            ErrorText_L := PostedSalesShipmentLinesWithoutEanExistErr;
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN EAN Code"));
+                        end;
+                end;
                 if SalesShipmentLine_LT."Sell-to Customer No." <> SalesShipmentHeader_LT."Sell-to Customer No." then begin
                     EDIExportHandler_PT."Has Error" := true;
                     ErrorText_L := StrSubstNo(SalesShipmentsForMultipleCustomersExistErr, PostedWhseShipmentHeader_PT."No.");
@@ -388,6 +392,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         PostedSalesLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -440,12 +445,15 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             repeat
-                if SalesShipmentLine_LT."BET FN EAN Code" = '' then begin
-                    EDIExportHandler_PT."Has Error" := true;
-                    ErrorText_L := PostedSalesLinesWithoutEanExistErr;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN EAN Code"));
-                end;
+                IsHandled := false;
+                OnBeforeCheckEANCodeForSalesShipment(SalesShipmentLine_LT, EDIExportHandler_PT, IsHandled);
+                if not IsHandled then
+                    if SalesShipmentLine_LT."BET FN EAN Code" = '' then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        ErrorText_L := PostedSalesLinesWithoutEanExistErr;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN EAN Code"));
+                    end;
 
             until SalesShipmentLine_LT.Next() = 0;
         end;
@@ -467,6 +475,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -519,12 +528,15 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             end;
 
             repeat
-                if ReturnShipmentLine_LT."BET FN EAN Code" = '' then begin
-                    EDIExportHandler_PT."Has Error" := true;
-                    ErrorText_L := PostedSalesShipmentLinesWithoutEanExistErr;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ReturnShipmentLine_LT.FieldCaption("BET FN EAN Code"));
-                end;
+                IsHandled := false;
+                OnBeforeCheckEANCodeForReturnShipment(ReturnShipmentLine_LT, EDIExportHandler_PT, IsHandled);
+                if not IsHandled then
+                    if ReturnShipmentLine_LT."BET FN EAN Code" = '' then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        ErrorText_L := PostedSalesShipmentLinesWithoutEanExistErr;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ReturnShipmentLine_LT.FieldCaption("BET FN EAN Code"));
+                    end;
             until ReturnShipmentLine_LT.Next() = 0;
         end;
         OnAfterCheckEdiInformationForReturnShipmentOnBeforeModify(EDIExportHandler_PT, ReturnShipmentHeader_PT);
@@ -1143,4 +1155,20 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     internal procedure OnBeforeCreateDESADVLineFromRetShptLine(OUTDESADVHeader: Record "BET FN OUT DESADV Header"; ReturnShipmentLine: Record "Return Shipment Line"; var ReturnShipmentHeader: Record "Return Shipment Header"; ShippingQty: Decimal; SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; SourceLineNo: Integer)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEANCodeForPostWhseShip(SalesShipmentLine: Record "Sales Shipment Line"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEANCodeForSalesShipment(SalesShipmentLine: Record "Sales Shipment Line"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEANCodeForReturnShipment(ReturnShipmentLine: Record "Return Shipment Line"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
