@@ -98,6 +98,18 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             group(InfoFrame)
             {
                 Caption = 'Information';
+                group("Shipping Station")
+                {
+                    Caption = 'Shipping Station';
+                    Editable = false;
+                    Visible = ShippingStationVisible;
+                    field(ShippingStationCode; ShippingStationCode)
+                    {
+                        Caption = 'Shipping Station Code';
+                        ToolTip = 'Specifies the Shipping Station Code.';
+                        Editable = false;
+                    }
+                }
                 group("Shipment Informations")
                 {
                     Caption = 'Shipment Informations';
@@ -230,6 +242,15 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         InitOpenPage();
     end;
 
+    trigger OnClosePage()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
+    begin
+        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
+            BETFNShpgStatFunction.ClosePageFunction();
+    end;
+
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
         Colour_GT: Record "BET FN Colour";
@@ -253,6 +274,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         QtyTotalToPack_G: Decimal;
         Multiplier_G: Integer;
         PackageCount_G: Integer;
+        ShippingStationCode: Code[10];
+        ShippingStationVisible: Boolean;
         ChooseNoPackageErr: Label 'No package selected';
         EanNotIncludeContainerErr: Label 'EAN %1 not included in Container %2.', Comment = '%1 %2';
         ExpectWeightMsg: Label 'Weight expected';
@@ -284,6 +307,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         ScannedPackageTypeLbl: Label 'Packagetype %1 scanned', Comment = '%1';
         ScannedValueTwoPlaceHolderMsg: Label 'Qty. %1 of item %2 scanned into package', Comment = '%1 %2';
         ScanSequenceLbl: Label '1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight';
+        ScanSequenceWithShpgStatLbl: Label '0. Scan Shipping Station / 1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight';
         ShippingAgendMustbeFilledErr: Label 'Shipping Agend must be filled in Whse. Shipment %1.', Comment = '%1';
         SkipChoosePackageErr: Label 'Manual Package Choice aborted';
         WeightMsg: Label 'Enter the weight';
@@ -297,9 +321,14 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     local procedure InitOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         Information_G := RepackContainerMsg;
-        Information2_G := ScanSequenceLbl;
+        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
+            Information2_G := ScanSequenceWithShpgStatLbl
+        else
+            Information2_G := ScanSequenceLbl;
         InitPackageFilter();
 
         BEWarehouseSetup_GT.Get();
@@ -318,6 +347,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         OpenShipment_G := '';
         OpenPackage_G := '';
         CurrPage.Update(true);
+
+        //Visibility of Shipping Station
+        ShippingStationVisible := BETFNShpgStatFunction.SetShippingStationVisibility();
     end;
 
     local procedure InitPackageFilter()
@@ -336,12 +368,18 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         ShippingUnit_LT: Record "BET FN Shipping Unit";
+        ShippingStation: Record "BET FN Shipping Station";
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
+        BETFNShpgStatFcts: Codeunit "BET FN Shpg Stat Function";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         IsHandled: Boolean;
         NewPackageNo_L: Code[20];
         Weight_L: Decimal;
+        NoShippingStationTxt: Label 'No Shipping Station scanned, please scan Shipping Station first';
+        UserAlreadyAssignedTxt: Label 'The current user is already assigned to shipping station %1. Please log out first.', Comment = '%1: ShippingStation.Code';
     begin
+        //0. Versandplatz
         //1. Behälter (bleibt stehen)
         //2. EAN
         //3. Pakettyp
@@ -351,6 +389,33 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         Hint_G := '';
         if Input_G = '' then
             exit;
+
+        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
+            if ShippingStationCode = '' then begin
+                if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
+                    if ShippingStation.Get(this.Input_G) then begin
+                        if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then begin
+                            SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
+                            ClearValues(10);
+                            exit;
+                        end;
+                        ShippingStationCode := BETFNShpgStatFcts.UpdateShippingStationValue(ShippingStation);
+                        ClearValues(10);
+                        BETFNShpgStatFcts.UpdatePrinterSelection(ShippingStationCode);
+                        exit;
+                    end else begin
+                        SetError(NoShippingStationTxt);
+                        ClearValues(10);
+                        exit;
+                    end;
+            end else
+                if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
+                    if ShippingStation.Get(this.Input_G) then begin
+                        if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then
+                            SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
+                        ClearValues(10);
+                        exit;
+                    end;
 
         if StrLen(Input_G) <= MaxStrLen(BEWarehouseSetup_GT."Scan Code Weight") then
             if Input_G = BEWarehouseSetup_GT."Scan Code Weight" then begin                  // Modus Gewicht
@@ -1118,7 +1183,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             ClearValues(4);
         end;
     end;
-
 
     #region Event Publisher
     [IntegrationEvent(false, false)]

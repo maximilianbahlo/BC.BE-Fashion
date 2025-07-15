@@ -626,9 +626,10 @@ page 5407509 "BET FN Scanpage Control Scng"
     trigger OnClosePage()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
     begin
         if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
-            this.ClosePageFunction();
+            BETFNShpgStatFunction.ClosePageFunction();
     end;
 
     var
@@ -1250,6 +1251,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         WeightSavedToPackageTxt: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
         WhseShipScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
         NoShippingStationTxt: Label 'No Shipping Station scanned, please scan Shipping Station first';
+        UserAlreadyAssignedTxt: Label 'The current user is already assigned to shipping station %1. Please log out first.', Comment = '%1: ShippingStation.Code';
 
     begin
         this.MultiplierEditable_G := false;
@@ -1262,9 +1264,13 @@ page 5407509 "BET FN Scanpage Control Scng"
             if ShippingStationCode = '' then begin
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
                     if ShippingStation.Get(this.Input_G) then begin
-                        if not CheckShippingStation() then
+                        if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then begin
+                            SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
+                            ClearValues(10);
                             exit;
-                        UpdateShippingStationValue(ShippingStation);
+                        end;
+                        ShippingStationCode := BETFNShpgStatFcts.UpdateShippingStationValue(ShippingStation);
+                        ClearValues(10);
                         BETFNShpgStatFcts.UpdatePrinterSelection(ShippingStationCode);
                         exit;
                     end else begin
@@ -1275,7 +1281,8 @@ page 5407509 "BET FN Scanpage Control Scng"
             end else
                 if StrLen(this.Input_G) <= MaxStrLen(ShippingStation.Code) then
                     if ShippingStation.Get(this.Input_G) then begin
-                        CheckShippingStation();
+                        if not BETFNShpgStatFcts.CheckShippingStation(Input_G) then
+                            SetError(StrSubstNo(UserAlreadyAssignedTxt, BETFNShpgStatFcts.GetShippingStationCode()));
                         ClearValues(10);
                         exit;
                     end;
@@ -1977,54 +1984,10 @@ page 5407509 "BET FN Scanpage Control Scng"
             Error(SrcLnNotFoundErr);
     end;
 
-    /// <summary>
-    /// Checks if Shipping Station Feature is enabled and sets "Shipping Station" field visibility
-    /// </summary>
-    local procedure SetShippingStationVisibility()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        if BETFNFeatureKeyMgt.IsShippingStationEnabled() then
-            this.ShippingStationEnabled := true
-        else
-            this.ShippingStationEnabled := false;
-    end;
-
-    /// <summary>
-    /// Checks if User is already assigned to a shipping station different from the scanned one
-    /// </summary>
-    local procedure CheckShippingStation(): Boolean
-    var
-        ShippingStation: Record "BET FN Shipping Station";
-        UserAlreadyAssignedTxt: Label 'The current user is already assigned to shipping station %1. Please log out first.', Comment = '%1: ShippingStation.Code';
-    begin
-        ShippingStation.Reset();
-        ShippingStation.SetRange("User ID", UserId);
-        if ShippingStation.FindFirst() then
-            if LowerCase(ShippingStation.Code) <> LowerCase(this.Input_G) then begin
-                SetError(StrSubstNo(UserAlreadyAssignedTxt, ShippingStation.Code));
-                ClearValues(10);
-                exit(false);
-            end else
-                exit(true);
-        exit(true);
-    end;
-
-    /// <summary>
-    /// Updates the Shipping Station Field
-    /// </summary>
-    local procedure UpdateShippingStationValue(ShippingStation: Record "BET FN Shipping Station")
-    begin
-        ShippingStationCode := ShippingStation.Code;
-        ShippingStation."User ID" := CopyStr(UserId, 1, MaxStrLen(ShippingStation."User ID"));
-        ShippingStation."Login Date" := WorkDate();
-        ShippingStation.Modify();
-        ClearValues(10);
-    end;
-
     procedure OpenPageFunction()
     var
         BETFNWhseShipControlScan: Codeunit "BET FN Whse-Ship Control Scan";
+        BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
     begin
         // needed for automatic testing tosetup the page like it was startet for real
         BETFNWhseShipControlScan.InitializeVariables(this.BETFNBEWarehouseSetup, this.Multiplier_G);
@@ -2046,10 +2009,10 @@ page 5407509 "BET FN Scanpage Control Scng"
         this.MultiplierIsEditable_G := false;
         this.InputIsEditable_G := true;
 
-        SetShippingStationVisibility();
+        this.ShippingStationEnabled := BETFNShpgStatFunction.SetShippingStationVisibility();
     end;
 
-    //logout user after closing the page
+    [Obsolete('This method is obsolete. Please use ClosePageFunction() in Codeunit "BET FN Shpg Stat Function".', '26.2')]
     procedure ClosePageFunction()
     var
         ShippingStation: Record "BET FN Shipping Station";
