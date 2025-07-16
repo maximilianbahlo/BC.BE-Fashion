@@ -111234,7 +111234,6 @@
         <trans-unit id="Table 2150772789 - Field 1131267218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Agent Name</source>
           <target state="translated">Vertretername</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Document Comm Ln - Field Agent Name - Property Caption</note>
         </trans-unit>
@@ -154384,23 +154383,23 @@
           <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method CheckEDIPartnerSLSRPTProcessingType - NamedType ValueNotFalseErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4020506869 - Method 587455829 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 4020506869 - Method 2883328383 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Copy created. Cancelled by User.</source>
-          <target state="translated">Kopieren abgebrochen. Abbruch durch Benutzer.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method CopyEDIPartner - NamedType CancelledByUserErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method ChooseEDIPartnerForCopy - NamedType CancelledByUserErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4020506869 - Method 587455829 - NamedType 1266840022" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 4020506869 - Method 2883328383 - NamedType 1266840022" size-unit="char" translate="yes" xml:space="preserve">
           <source>Choose EDI Partner.</source>
-          <target state="translated">Wählen Sie den EDI Partner aus, von den Sie kopieren wollen.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method CopyEDIPartner - NamedType ChooseEdiPartnerMsg</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method ChooseEDIPartnerForCopy - NamedType ChooseEdiPartnerMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4020506869 - Method 587455829 - NamedType 2438484325" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 4020506869 - Method 2883328383 - NamedType 2438484325" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy from EDI Partner %1 - %2?</source>
-          <target state="translated">Wollen Sie vom EDI Partner %1 - %2 die Daten kopieren?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method CopyEDIPartner - NamedType CopyFromEdiPartnerQst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method ChooseEDIPartnerForCopy - NamedType CopyFromEdiPartnerQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 4020506869 - Method 587455829 - NamedType 359205641" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy successfully finished.</source>
@@ -176219,26 +176218,30 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 3692350270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Banc Account Name field.</source>
+          <source>Specifies the value of the Bank Account Name field.</source>
           <target state="translated">Spezifiziert den Wert des Feldes Bankkonto Name.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccountName_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 3692350270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Banc Account Name</source>
+          <source>Bank Account Name</source>
           <target state="translated">Bankkonto Name</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccountName_G2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2219084351 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Banc Account field.</source>
+          <source>Specifies the value of the Bank Account field.</source>
           <target state="translated">Spezifiziert den Wert des Feldes Bankkonto.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccount_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2219084351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Banc Account</source>
+          <source>Bank Account</source>
           <target state="translated">Bankkonto</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control BankAccount_G2 - Property Caption</note>
         </trans-unit>
@@ -176255,14 +176258,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyCode_G2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2375988945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Periodenstart field.</source>
+          <source>Specifies the value of the Period Start field.</source>
           <target state="translated">Spezifiziert den Wert des Feldes Periodenstart.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 2375988945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Periodenstart</source>
+          <source>Period Start</source>
           <target state="translated">Periodenstart</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart_G2 - Property Caption</note>
         </trans-unit>
@@ -176279,32 +176284,37 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodType2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1976356074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Zeilen</source>
+          <source>Lines</source>
           <target state="translated">Zeilen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Control1 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1899252402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Währungseinkauf field.</source>
+          <source>Specifies the value of the Currency Purchase field.</source>
           <target state="translated">Spezifiziert den Wert des Feldes Währungseinkauf.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyPurchase_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1899252402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Währungseinkauf</source>
+          <source>Currency Purchase</source>
           <target state="translated">Währungseinkauf</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control CurrencyPurchase_G2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 254815071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Differenz field.</source>
+          <source>Specifies the value of the Difference field.</source>
           <target state="translated">Spezifiziert den Wert des Feldes Differenz.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Difference_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 254815071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Differenz</source>
+          <source>Difference</source>
           <target state="translated">Differenz</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control Difference_G2 - Property Caption</note>
         </trans-unit>
@@ -176333,14 +176343,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PeriodStart - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1141144959 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Betrag Bestellung field.</source>
+          <source>Specifies the value of the Purchase Amount field.</source>
           <target state="translated">Spezifiziert den Wert des Feldes Betrag Bestellung.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PurchaseAmount_G2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 509126664 - Control 1141144959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Betrag Bestellung</source>
+          <source>Purchase Amount</source>
           <target state="translated">Betrag Bestellung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan BalbyPeriods - Control PurchaseAmount_G2 - Property Caption</note>
         </trans-unit>
@@ -176417,8 +176429,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan Requirements - Control ValueType_G2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2793325454 - Control 3560858904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Zeilen</source>
+          <source>Lines</source>
           <target state="translated">Zeilen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Curr Plan Requirements - Control Control73315 - Property Caption</note>
         </trans-unit>
@@ -176573,8 +176586,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 699422748 - Control 936396313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Währungskauf Entnahmen</source>
+          <source>Currency Purchase Withdrawals</source>
           <target state="translated">Währungskauf Entnahmen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Document - Control Control73325 - Property Caption</note>
         </trans-unit>
@@ -213113,8 +213127,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Category_Category5 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 311693179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Export</source>
+          <source>Prices &amp; Discounts</source>
           <target state="translated">Export</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 5.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Category_Category6 - Property Caption</note>
         </trans-unit>
@@ -237898,12 +237913,6 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckReferenceQty - NamedType QtyExceededTxt</note>
         </trans-unit>
-        <trans-unit id="Page 525245755 - Method 1163346282 - NamedType 2388004777" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The current user is already assigned to shipping station %1. Please log out first.</source>
-          <target state="translated">Der aktuelle Benutzer ist bereits an Versandplatz %1 angemeldet. Bitte melden Sie sich zuerst ab.</target>
-          <note from="Developer" annotates="general" priority="2">%1: ShippingStation.Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckShippingStation - NamedType UserAlreadyAssignedTxt</note>
-        </trans-unit>
         <trans-unit id="Page 525245755 - Method 1860168320 - NamedType 1946752116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment %1 is not released.</source>
           <target state="translated">WA %1 ist nicht freigegeben.</target>
@@ -237981,6 +237990,12 @@
           <target state="translated">Kein Versandplatz gescannt, bitte scannen Sie zuerst die Versandplatznummer ein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method EvaluateInput - NamedType NoShippingStationTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Method 1751731455 - NamedType 2388004777" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The current user is already assigned to shipping station %1. Please log out first.</source>
+          <target state="translated">Dieser Benutzer ist bereits an Versandplatz %1 angemeldet. Bitte loggen Sie sich zunächst aus.</target>
+          <note from="Developer" annotates="general" priority="2">%1: ShippingStation.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method EvaluateInput - NamedType UserAlreadyAssignedTxt</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Method 1267814618 - NamedType 2374061877" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour %1 not found</source>
@@ -240166,6 +240181,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - NamedType InformationLbl</note>
         </trans-unit>
+        <trans-unit id="Page 291242424 - NamedType 1183685166" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Repack Container to Package (0. Scan Shipping Station / 1. Scan Container / 2. Scan Shipping Unit)</source>
+          <target state="translated">Umpacken Behälter in Pakete (0. Scan Versandplatz  / 1. Scan Behälter / 2. Scan Versandeinheit)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - NamedType InformationWithShpgStatLbl</note>
+        </trans-unit>
         <trans-unit id="Page 291242424 - NamedType 2510853505" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invalid Value. %1</source>
           <target state="translated">Ungültiger Scanwert. %1</target>
@@ -240249,6 +240270,18 @@
           <target state="translated">WA %1 ist nicht freigegeben.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - NamedType WhsShipNoReleasedErr</note>
+        </trans-unit>
+        <trans-unit id="Page 291242424 - Method 1751731455 - NamedType 4123213859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Shipping Station scanned, please scan Shipping Station first</source>
+          <target state="translated">Kein Versandplatz gescannt, bitte scannen Sie zuerst die Versandplatznummer ein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - Method EvaluateInput - NamedType NoShippingStationTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 291242424 - Method 1751731455 - NamedType 2388004777" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The current user is already assigned to shipping station %1. Please log out first.</source>
+          <target state="translated">Dieser Benutzer ist bereits an Versandplatz %1 angemeldet. Bitte loggen Sie sich zunächst aus.</target>
+          <note from="Developer" annotates="general" priority="2">%1: ShippingStation.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - Method EvaluateInput - NamedType UserAlreadyAssignedTxt</note>
         </trans-unit>
         <trans-unit id="Page 291242424 - Control 394351785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Container</source>
@@ -240520,6 +240553,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - Control WhseShipmentNo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 291242424 - Control 3634531748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Station</source>
+          <target state="translated">Versandplatz</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - Control Shipping Station - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 291242424 - Control 570621967 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Shipping Station Code.</source>
+          <target state="translated">Gibt den Versandplatzcode an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - Control ShippingStationCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 291242424 - Control 570621967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Station Code</source>
+          <target state="translated">Versandplatz Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack Multi Order - Control ShippingStationCode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 291242424 - Control 3893658190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Value</source>
           <target state="translated">Eingabe scannen</target>
@@ -240730,6 +240781,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - NamedType ScanSequenceLbl</note>
         </trans-unit>
+        <trans-unit id="Page 2728787861 - NamedType 2274962130" size-unit="char" translate="yes" xml:space="preserve">
+          <source>0. Scan Shipping Station / 1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight</source>
+          <target state="translated">0. Versandplatz / 1. Behälter / 2. EAN / 3. Versandeinheit / 4. Gewicht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - NamedType ScanSequenceWithShpgStatLbl</note>
+        </trans-unit>
         <trans-unit id="Page 2728787861 - NamedType 3040619828" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipping Agend must be filled in Whse. Shipment %1.</source>
           <target state="translated">Zusteller muss am WA %1 gefüllt sein.</target>
@@ -240753,6 +240810,18 @@
           <target state="translated">Das Gewicht darf nicht negativ sein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - NamedType WeightNotNegativeErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2728787861 - Method 1751731455 - NamedType 4123213859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Shipping Station scanned, please scan Shipping Station first</source>
+          <target state="translated">Kein Versandplatz gescannt, bitte scannen Sie zuerst die Versandplatznummer ein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Method EvaluateInput - NamedType NoShippingStationTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 2728787861 - Method 1751731455 - NamedType 2388004777" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The current user is already assigned to shipping station %1. Please log out first.</source>
+          <target state="translated">Dieser Benutzer ist bereits an Versandplatz %1 angemeldet. Bitte loggen Sie sich zunächst aus.</target>
+          <note from="Developer" annotates="general" priority="2">%1: ShippingStation.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Method EvaluateInput - NamedType UserAlreadyAssignedTxt</note>
         </trans-unit>
         <trans-unit id="Page 2728787861 - Control 394351785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Container</source>
@@ -240981,6 +241050,24 @@
           <target state="translated">Warenausgangsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Control WhseShipmentNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2728787861 - Control 3634531748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Station</source>
+          <target state="translated">Versandplatz</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Control Shipping Station - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2728787861 - Control 570621967 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Shipping Station Code.</source>
+          <target state="translated">Gibt den Versandplatzcode an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Control ShippingStationCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2728787861 - Control 570621967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Station Code</source>
+          <target state="translated">Versandplatz Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Control ShippingStationCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2728787861 - Control 3893658190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Value</source>
@@ -292359,6 +292446,12 @@
           <target state="translated">Die Änderung wurde verhindert, weil die Auftragsart %1 eine Bestandsprüfung voraussetzt.\\Änderungen in eine Auftragsart ohne Bestandsführung sind erlaubt.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Order Type Variable - Method OnValidate - NamedType OrderTypeRequiresInventoryCheckErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3207445055 - Field 2373913989 - Method 2126772001 - NamedType 243253391" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 111366647">
+          <source>The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.</source>
+          <target state="translated">Die Änderung wurde verhindert, weil die Auftragsart %1 eine Prüfung der Saisonfarben voraussetzt.\\Änderungen in eine Auftragsart ohne Saisonfarben-Prüfung sind erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Order Type Variable - Method OnValidate - NamedType OrderTypeRequiresSeasonColoursCheckErr</note>
         </trans-unit>
         <trans-unit id="TableExtension 3207445055 - Field 1819261157 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Specifies the Outstanding Order Quantity.</source>
