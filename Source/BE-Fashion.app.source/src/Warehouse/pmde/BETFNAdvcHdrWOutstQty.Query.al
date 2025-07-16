@@ -42,7 +42,7 @@ query 5407681 "BET FN Advc Hdr W Outst Qty"
                 column(Buy_from_Vendor_No; "Buy-from Vendor No.")
                 {
                 }
-                column(Buy_from_Vendor_Name; "Buy-from Vendor Name")
+                column(Buy_from_Vendor_Name; "Buy-from Vend. Name")
                 {
                 }
                 column(Purchaser_Code; "Purchaser Code")

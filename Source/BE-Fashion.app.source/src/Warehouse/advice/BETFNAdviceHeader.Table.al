@@ -90,15 +90,18 @@ table 5079418 "BET FN Advice Header"
 
                 if "Buy-from Vendor No." <> '' then begin
                     Vendor_LT.Get("Buy-from Vendor No.");
-                    "Buy-from Vendor Name" := Vendor_LT.Name;
+                    "Buy-from Vend. Name" := Vendor_LT.Name;
                 end else
-                    "Buy-from Vendor Name" := '';
+                    "Buy-from Vend. Name" := '';
             end;
         }
         field(12; "Buy-from Vendor Name"; Text[100])
         {
             Caption = 'Buy-from Vendor Name';
             ToolTip = 'Specifies the Buy-from Vendor Name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38868 Removed - field will be replaced with field 27 "Buy-from Vend. Name" due to change in Pst. Advice Header.';
+            ObsoleteTag = '26.2';
         }
         field(13; Status; Option)
         {
@@ -160,6 +163,11 @@ table 5079418 "BET FN Advice Header"
         {
             Caption = 'Vendor Invoice No.';
             ToolTip = 'Specifies the Vendor Invoice No.';
+        }
+        field(27; "Buy-from Vend. Name"; Text[100])
+        {
+            Caption = 'Buy-from Vendor Name';
+            ToolTip = 'Specifies the Buy-from Vendor Name.';
         }
         field(35; "Currency Code"; Code[10])
         {

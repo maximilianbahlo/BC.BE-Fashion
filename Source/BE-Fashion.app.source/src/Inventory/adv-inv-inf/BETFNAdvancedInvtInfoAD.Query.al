@@ -79,7 +79,7 @@ query 5407635 "BET FN Advanced Invt Info AD"
                 column(Buy_from_Vendor_No; "Buy-from Vendor No.")
                 {
                 }
-                column(Buy_from_Vendor_Name; "Buy-from Vendor Name")
+                column(Buy_from_Vendor_Name; "Buy-from Vend. Name")
                 {
                 }
                 column(Order_Type_variable; "Order Type (variable)")

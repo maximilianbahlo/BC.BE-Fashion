@@ -32,7 +32,7 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 field(BuyFromVendorNo; Rec."Buy-from Vendor No.")
                 {
                 }
-                field(BuyFromVendorName; Rec."Buy-from Vendor Name")
+                field(BuyFromVendorName; Rec."Buy-from Vend. Name")
                 {
                 }
                 field(QtyOutstanding; Rec."Qty. Outstanding")

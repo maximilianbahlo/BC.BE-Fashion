@@ -48,7 +48,7 @@ page 5232559 "BET FN Advice List"
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
                 }
-                field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name")
+                field("Buy-from Vendor Name"; Rec."Buy-from Vend. Name")
                 {
                 }
                 field("Vendor Shipment No."; Rec."Vendor Shipment No.")

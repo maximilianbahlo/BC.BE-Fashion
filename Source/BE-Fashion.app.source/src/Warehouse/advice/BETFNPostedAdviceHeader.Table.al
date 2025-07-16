@@ -74,6 +74,9 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'Buy-from Vendor Name';
             ToolTip = 'Specifies the Buy-from Vendor Name.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38868 Removed - field will be replaced with field 27 "Buy-from Vendor Name 100"';
+            ObsoleteTag = '26.2';
         }
         field(13; Status; Option)
         {
@@ -114,6 +117,11 @@ table 5079419 "BET FN Posted Advice Header"
         field(26; "Vendor Invoice No."; Code[35])
         {
             Caption = 'Vendor Invoice No.';
+        }
+        field(27; "Buy-from Vend. Name"; Text[100])
+        {
+            Caption = 'Buy-from Vendor Name';
+            ToolTip = 'Specifies the Buy-from Vendor Name.';
         }
         field(35; "Currency Code"; Code[10])
         {

@@ -101,7 +101,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
             PostedWhseReceiptHeader.CalcFields("BET FN Name");
             BETFNAdviceHeader."Buy-from Vendor No." := PostedWhseReceiptHeader."BET FN Vendor No";
-            BETFNAdviceHeader."Buy-from Vendor Name" := PostedWhseReceiptHeader."BET FN Name";
+            BETFNAdviceHeader."Buy-from Vend. Name" := PostedWhseReceiptHeader."BET FN Name";
 
             BETFNAdviceHeader."Posting Date" := WorkDate();
             BETFNAdviceHeader."Expected Receipt Date" := PostedWhseReceiptHeader."BET FN Expected Receipt Date";

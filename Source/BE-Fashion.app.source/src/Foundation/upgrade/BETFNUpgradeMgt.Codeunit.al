@@ -300,6 +300,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             TransferCommissionLineAndFields();
             UpgradeTagMgt.SetUpgradeTag(GetTransferCommissionLineTag());
         end;
+
+        // Replace "Buy-From Vendor Name" in "BET FN Posted Advice Header" with "Buy-From Vendor Name 100"
+        if not UpgradeTagMgt.HasUpgradeTag(GetReplaceBuyFromVendorNameFromPostedAdviceTag()) then begin
+            ReplaceBuyFromVendorNamePostedAdvHdr();
+            UpgradeTagMgt.SetUpgradeTag(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2319,6 +2325,35 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion CommissionCodeUpgrade
 
+    #region UpgradePostedAdviceBuyFromVendorName100
+    local procedure ReplaceBuyFromVendorNamePostedAdvHdr()
+    var
+        PostedAdviceHdr: Record "BET FN Posted Advice Header";
+        AdviceHdr: Record "BET FN Advice Header";
+        DataTransferModifyAll: DataTransfer;
+    begin
+        CopyFields((Database::"BET FN Posted Advice Header"), PostedAdviceHdr.FieldNo("Buy-from Vendor Name"), PostedAdviceHdr.FieldNo("Buy-from Vend. Name"));
+        CopyFields((Database::"BET FN Advice Header"), AdviceHdr.FieldNo("Buy-from Vendor Name"), AdviceHdr.FieldNo("Buy-from Vend. Name"));
+
+        Clear(DataTransferModifyAll);
+        DataTransferModifyAll.SetTables(Database::"BET FN Posted Advice Header", Database::"BET FN Posted Advice Header");
+        DataTransferModifyAll.AddConstantValue('', PostedAdviceHdr.FieldNo("Buy-from Vendor Name"));
+        DataTransferModifyAll.CopyFields();
+
+        Clear(DataTransferModifyAll);
+        DataTransferModifyAll.SetTables(Database::"BET FN Advice Header", Database::"BET FN Advice Header");
+        DataTransferModifyAll.AddConstantValue('', AdviceHdr.FieldNo("Buy-from Vendor Name"));
+        DataTransferModifyAll.CopyFields();
+    end;
+
+    local procedure GetReplaceBuyFromVendorNameFromPostedAdviceTag(): Code[250]
+    begin
+        // #38868
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-38868-ReplaceBuyFromVendorNamePostedAdvHdr-20250711');
+    end;
+    #endregion UpgradePostedAdviceBuyFromVendorName100
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2368,5 +2403,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
         PerCompanyUpgradeTags.Add(GetEDIPtnrAllocTypeEnumTag());
         PerCompanyUpgradeTags.Add(GetTransferCommissionLineTag());
+        PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag())
     end;
 }

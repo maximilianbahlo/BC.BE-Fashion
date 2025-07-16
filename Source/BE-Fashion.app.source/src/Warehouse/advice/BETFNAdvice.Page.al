@@ -36,7 +36,7 @@ page 5232557 "BET FN Advice"
                     Editable = BuyFromVendorNoEditable;
                     Importance = Promoted;
                 }
-                field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name")
+                field("Buy-from Vendor Name"; Rec."Buy-from Vend. Name")
                 {
                     Editable = BuyFromVendorNameEditable;
                     Importance = Promoted;
