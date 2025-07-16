@@ -149,6 +149,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EAN_LT: Record "BET FN EAN";
         IdentCard_LT: Record "BET FN Identification Card";
+        ItemVariant_LT: Record "Item Variant";
+        Item_LT: Record Item;
         SalesLine_LT: Record "Sales Line";
         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
         VariantCode_L: Code[10];
@@ -177,6 +179,16 @@ codeunit 5079400 "BET FN Sales Header Functions"
                     LastScanSize_P := IdentCard_LT.Size;
                     LastScanColour_P := IdentCard_LT.Colour;
                     LastEAN_P := IdentCard_LT."No.";
+                end;
+            Database::"Item Reference",
+            Database::"Item Identifier":
+                if ItemVariant_LT.Get(ItemNo_L, VariantCode_L) then begin
+                    Item_LT.Get(ItemNo_L);
+                    LastScanItemNo_P := ItemVariant_LT."Item No.";
+                    LastScanItemDescription_P := CopyStr(Item_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
+                    LastScanSize_P := ItemVariant_LT."BET FN Size";
+                    LastScanColour_P := ItemVariant_LT."BET FN Colour";
+                    LastEAN_P := EAN_P;
                 end;
         end;
 
