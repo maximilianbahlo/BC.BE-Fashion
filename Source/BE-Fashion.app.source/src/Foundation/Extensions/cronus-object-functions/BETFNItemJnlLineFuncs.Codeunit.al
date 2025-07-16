@@ -238,6 +238,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// InitFields_FN.
     /// </summary>
     /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
+    [Obsolete('#38946 Pending removal - Parameter must be "var", replaced by procedure ClearFields_FN', '26.3')]
     procedure InitFields_FN(ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // Übernommen aus TAB83
@@ -265,6 +266,34 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN New Gross Sales Pr LCY" := 0;
         ItemJournalLine_PT."BET FN New Valuation Price" := 0;
 
+    end;
+
+    internal procedure ClearFields_FN(var ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+        ItemJournalLine_PT."BET FN Colour" := '';
+        ItemJournalLine_PT."BET FN Size Run" := '';
+        ItemJournalLine_PT."BET FN Size" := '';
+        ItemJournalLine_PT."BET FN Gross Sales Price LCY" := 0;
+        ItemJournalLine_PT."BET FN Valuation Price" := 0;
+        ItemJournalLine_PT."BET FN Label Price LCY" := 0;
+        ItemJournalLine_PT."BET FN EAN Code" := '';
+        ItemJournalLine_PT."BET FN Season" := '';
+        ItemJournalLine_PT."BET FN Brand" := '';
+        ItemJournalLine_PT."BET FN Label Type" := '';
+        ItemJournalLine_PT."BET FN Vendor No" := '';
+        ItemJournalLine_PT."BET FN Statistic Colour Code" := '';
+        ItemJournalLine_PT."BET FN Vendor Item No 50" := '';
+        ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" := 0;
+        ItemJournalLine_PT."BET FN Gross Staff Disc Gr LCY" := 0;
+        ItemJournalLine_PT."BET FN Sale Time" := 0T;
+        ItemJournalLine_PT."BET FN Cash Register No" := '';
+        ItemJournalLine_PT."BET FN Source Document No" := '';
+        ItemJournalLine_PT."BET FN Source Purchaser Code" := '';
+        ItemJournalLine_PT."BET FN From Import" := false;
+        ItemJournalLine_PT."BET FN Staff Discount Pctg" := 0;
+        ItemJournalLine_PT."BET FN New Gross Sales Pr LCY" := 0;
+        ItemJournalLine_PT."BET FN New Valuation Price" := 0;
+        ItemJournalLine_PT."BET FN Colour Description" := '';
     end;
 
     /// <summary>
@@ -738,7 +767,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, ItemJournalLine."Location Code", ItemJournalLine.FieldNo("Location Code") = FieldNo);
     end;
-
+    
     /// <summary>
     /// ValidateShadowStockLocation to verify if the selected "Location Code" or "New Location Code" is a Shadow Location and needs special Posting Groups.
     /// </summary>

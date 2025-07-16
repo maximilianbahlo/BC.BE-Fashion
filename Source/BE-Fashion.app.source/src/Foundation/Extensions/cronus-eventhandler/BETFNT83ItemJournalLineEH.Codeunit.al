@@ -57,7 +57,8 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
         // [cronus-object-functions] Clear FN fields.
-        ItemJournalLineFunctions_LC.InitFields_FN(Rec);
+        if Rec."Item No." <> xRec."Item No." then
+            ItemJournalLineFunctions_LC.ClearFields_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Item No.", false, false)]
