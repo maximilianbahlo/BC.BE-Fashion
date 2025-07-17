@@ -96,9 +96,15 @@ table 5079261 "BET FN Order Correction Header"
                             "Cancel Reason Code" := '';
                         end;
                     else
+#pragma warning disable AL0432
                         OnElseCheckType(Rec, CurrFieldNo);
+#pragma warning restore AL0432
+                        OnElseCheckType2(Rec, CurrFieldNo);
                 end;
+#pragma warning disable AL0432
                 OnAfterCheckType(Rec, CurrFieldNo);
+#pragma warning restore AL0432
+                OnAfterCheckType2(Rec, CurrFieldNo);
                 if Type <> xRec.Type then begin
                     FashionSetup_LT.Get();
                     if FashionSetup_LT."Sales Preorder Order Type" = '' then
@@ -303,19 +309,37 @@ table 5079261 "BET FN Order Correction Header"
                 case FieldNo_P of
                     OrderCorrectionHeader_PT.FieldNo("New Shipment Date"):
                         OrderCorrectionLine_LT.Validate("New Shipment Date", OrderCorrectionHeader_PT."New Shipment Date");
-
+                    else
+                        OnElseUpdateLines(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, FieldNo_P);
                 end;
                 OrderCorrectionLine_LT.Modify();
             until OrderCorrectionLine_LT.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Use OnAfterCheckType2 instead', '26.3')]
     local procedure OnAfterCheckType(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Use OnElseCheckType2 instead', '26.3')]
     local procedure OnElseCheckType(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseUpdateLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; FieldNo_P: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseCheckType2(var BETFNOrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckType2(var BETFNOrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
     begin
     end;
 }

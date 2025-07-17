@@ -15,7 +15,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// Create Advice from Posted Whse. Receipt
     /// </summary>
     /// <param name="PostedWhseRcptNo">Code[20].</param>
-    procedure CreateAdvDocFromPostedWhseRcpt("PostedWhseRcptNo": Code[20])
+    procedure CreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo: Code[20])
     var
         BETFNAdviceHeader: Record "BET FN Advice Header";
         BETFNAdviceLine: Record "BET FN Advice Line";
@@ -25,21 +25,26 @@ codeunit 5079203 "BET FN Advice Mgt"
         Window_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
+        SkipDefaultFnTestFields: Boolean;
         LocationCodeEqualErr: Label 'Location Code and Advice Default Target Location Code are equal.';
     begin
-        OnBeforeCreateAdvDocFromPostedWhseRcpt("PostedWhseRcptNo");
-        PostedWhseReceiptHeader.Get("PostedWhseRcptNo");
-        PostedWhseReceiptHeader.TestField("BET FN Advice Created", false);
+        OnBeforeCreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo);
+        PostedWhseReceiptHeader.Get(PostedWhseRcptNo);
 
-        PostedWhseReceiptHeader.TestField("BET FN Source Type", Database::"Purchase Line");
+        SkipDefaultFnTestFields := false;
+        OnCreateAdvDocFromPostedWhseRcptTestfields(PostedWhseReceiptHeader, Location, SkipDefaultFnTestFields);
+        if not SkipDefaultFnTestFields then begin
+            PostedWhseReceiptHeader.TestField("BET FN Advice Created", false);
+            PostedWhseReceiptHeader.TestField("BET FN Source Type", Database::"Purchase Line");
 
-        Location.Get(PostedWhseReceiptHeader."Location Code");
-        Location.TestField("BET FN Advice Def Target Loc");
-        if Location."BET FN Advice Def Target Loc" = PostedWhseReceiptHeader."Location Code" then
-            Error(LocationCodeEqualErr);
+            Location.Get(PostedWhseReceiptHeader."Location Code");
+            Location.TestField("BET FN Advice Def Target Loc");
+            if Location."BET FN Advice Def Target Loc" = PostedWhseReceiptHeader."Location Code" then
+                Error(LocationCodeEqualErr);
+        end;
 
         PostedWhseReceiptLine.Reset();
-        PostedWhseReceiptLine.SetRange("No.", "PostedWhseRcptNo");
+        PostedWhseReceiptLine.SetRange("No.", PostedWhseRcptNo);
         if PostedWhseReceiptLine.Find('-') then begin
             Window_L.Open('@1@@@@@@@@@@@@@@@@@@@@');
             Count_L := PostedWhseReceiptLine.Count();
@@ -60,7 +65,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         OnBeforeModifyPostedWhseReceiptHeader(PostedWhseReceiptHeader, BETFNAdviceHeader);
         PostedWhseReceiptHeader.Modify();
-        OnAfterCreateAdvDocFromPostedWhseRcpt("PostedWhseRcptNo");
+        OnAfterCreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo);
     end;
 
     /// <summary>
@@ -457,7 +462,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// <param name="BETFNAdviceLine">Record "BET FN Advice Line".</param>
     /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
     /// <param name="DocumentNo">Code[20].</param>
-    procedure CreateItemJnlLineTransfer("BETFNAdviceHeader": Record "BET FN Advice Header"; "BETFNAdviceLine": Record "BET FN Advice Line"; var ItemJournalLine: Record "Item Journal Line"; DocumentNo: Code[20])
+    procedure CreateItemJnlLineTransfer(BETFNAdviceHeader: Record "BET FN Advice Header"; BETFNAdviceLine: Record "BET FN Advice Line"; var ItemJournalLine: Record "Item Journal Line"; DocumentNo: Code[20])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
@@ -474,11 +479,11 @@ codeunit 5079203 "BET FN Advice Mgt"
             ItemJournalLine.Validate("Posting Date", WorkDate());
 
         ItemJournalLine.Validate("Document No.", DocumentNo);
-        ItemJournalLine.Validate("Item No.", "BETFNAdviceLine"."Item No.");
-        ItemJournalLine.Validate("Unit of Measure Code", "BETFNAdviceLine"."Unit of Measure Code");
+        ItemJournalLine.Validate("Item No.", BETFNAdviceLine."Item No.");
+        ItemJournalLine.Validate("Unit of Measure Code", BETFNAdviceLine."Unit of Measure Code");
 
-        ItemJournalLine.Validate("Location Code", "BETFNAdviceLine"."Location Code");
-        ItemJournalLine.Validate("New Location Code", "BETFNAdviceLine"."Target Location Code");
+        ItemJournalLine.Validate("Location Code", BETFNAdviceLine."Location Code");
+        ItemJournalLine.Validate("New Location Code", BETFNAdviceLine."Target Location Code");
 
         // Buchung des Lagerplatzpostens erfolgt durch WE-Buchung und nicht durch COD22
         Location.Get(ItemJournalLine."New Location Code");
@@ -487,10 +492,10 @@ codeunit 5079203 "BET FN Advice Mgt"
             ItemJournalLine.Validate("New Bin Code", Location."Receipt Bin Code");
         end;
 
-        ItemJournalLine.Validate("Variant Code", "BETFNAdviceLine"."Variant Code");
-        ItemJournalLine.Validate(Quantity, "BETFNAdviceLine"."Qty. to Receive Total");
+        ItemJournalLine.Validate("Variant Code", BETFNAdviceLine."Variant Code");
+        ItemJournalLine.Validate(Quantity, BETFNAdviceLine."Qty. to Receive Total");
 
-        ItemJournalLine."Document Line No." := "BETFNAdviceLine"."Line No.";
+        ItemJournalLine."Document Line No." := BETFNAdviceLine."Line No.";
 
         ItemJournalLine.TestField("Location Code");
         ItemJournalLine.TestField("New Location Code");
@@ -498,10 +503,10 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNFashionSetup.Get();
         ItemJournalLine."Gen. Bus. Posting Group" := BETFNFashionSetup."Gen. Bus. Posting Group Tr.";
 
-        if "BETFNAdviceLine"."Dimension Set ID" <> 0 then begin
-            ItemJournalLine."Dimension Set ID" := "BETFNAdviceLine"."Dimension Set ID";
-            ItemJournalLine."Shortcut Dimension 1 Code" := "BETFNAdviceLine"."Shortcut Dimension 1 Code";
-            ItemJournalLine."Shortcut Dimension 2 Code" := "BETFNAdviceLine"."Shortcut Dimension 2 Code";
+        if BETFNAdviceLine."Dimension Set ID" <> 0 then begin
+            ItemJournalLine."Dimension Set ID" := BETFNAdviceLine."Dimension Set ID";
+            ItemJournalLine."Shortcut Dimension 1 Code" := BETFNAdviceLine."Shortcut Dimension 1 Code";
+            ItemJournalLine."Shortcut Dimension 2 Code" := BETFNAdviceLine."Shortcut Dimension 2 Code";
             if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Transfer then begin
                 ItemJournalLine."New Dimension Set ID" := ItemJournalLine."Dimension Set ID";
                 ItemJournalLine."New Shortcut Dimension 1 Code" := ItemJournalLine."Shortcut Dimension 1 Code";
@@ -509,7 +514,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             end;
         end;
 
-        OnAfterCreateItemJnlLineTransfer(ItemJournalLine, "BETFNAdviceLine");
+        OnAfterCreateItemJnlLineTransfer(ItemJournalLine, BETFNAdviceLine);
     end;
 
     /// <summary>
@@ -1586,6 +1591,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatedPostedDocumentBeforePost(var CreatedPostedDocumentBeforePost: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateAdvDocFromPostedWhseRcptTestfields(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var Location: Record Location; var SkipDefaultFnTestFields: Boolean)
     begin
     end;
 }

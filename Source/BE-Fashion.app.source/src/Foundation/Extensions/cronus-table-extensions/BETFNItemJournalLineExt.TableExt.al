@@ -278,7 +278,12 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 ItemCat_LT: Record "Item Category";
                 VATPostingSetup_LT: Record "VAT Posting Setup";
                 BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
+                IsHandled: Boolean;
             begin
+                BETFNOnBeforeValidateGrossSalesPriceLCY(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "Entry Type" = "Entry Type"::Sale then begin
                     Item_LT.Get("Item No.");
                     Item_LT.TestField(Blocked, false);
@@ -332,7 +337,12 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
                 NewUnitPrice_L: Decimal;
                 OldUnitPrice_L: Decimal;
+                IsHandled: Boolean;
             begin
+                BETFNOnBeforeValidateRealGsSalesPrLCY(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "Entry Type" = "Entry Type"::Sale then begin
                     Item_LT.Get("Item No.");
                     Item_LT.TestField(Blocked, false);
@@ -745,4 +755,14 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
     var
         YouCannotChangeErr: Label 'You cannot change %1 when %2 is %3.', Comment = '%1, %2, %3';
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateGrossSalesPriceLCY(var ItemJournalLine_PT: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateRealGsSalesPrLCY(var ItemJournalLine_PT: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
 }

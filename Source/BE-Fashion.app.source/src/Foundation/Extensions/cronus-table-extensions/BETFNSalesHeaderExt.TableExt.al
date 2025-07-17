@@ -873,8 +873,13 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ToolTip = 'Specifies if the freight costs were checked.';
             trigger OnValidate()
             var
-                WasSetToMsg: Label '%1 and %2 was set to Date %3.', Comment = '%1, %2, %3';
+                IsHandled: Boolean;
+                WasSetToMsg: Label '%1 and %2 was set to Date %3.', Comment = '%1: FieldCaption("Posting Date"), %2: FieldCaption("Document Date"), %3: WorkDate';
             begin
+                BETFNOnBeforeFreightCostCheckedValidate(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "BET FN Freight Cost Checked" then
                     TestField("BET FN Need Freight Cost Check");
 
@@ -1021,6 +1026,11 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeFreightCostCheckedValidate(var SalesHeader_PT: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }

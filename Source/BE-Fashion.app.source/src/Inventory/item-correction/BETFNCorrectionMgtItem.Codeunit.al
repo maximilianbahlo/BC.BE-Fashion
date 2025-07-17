@@ -497,7 +497,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim10") then
                 SalesCrMemoLine_LT.ModifyAll("BET FN FDim10", Item_LT."BET FN FDim10");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then
-                SalesInvLine_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
+                SalesCrMemoLine_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
             OnAfterCorrectSalesCrMemoLine(CorrectionEntry_PT, SalesCrMemoLine_LT, Item_LT, ItemVariant);
         end;
 

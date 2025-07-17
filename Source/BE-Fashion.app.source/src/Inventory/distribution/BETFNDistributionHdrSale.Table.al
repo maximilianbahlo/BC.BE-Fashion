@@ -491,6 +491,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         Item_LT: Record Item;
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
+        IsHandled: Boolean;
     begin
         Clear(TempItem_GT);
         TempItem_GT.DeleteAll();
@@ -499,11 +500,15 @@ table 5079291 "BET FN Distribution Hdr Sale"
             TempItem_GT.Insert();
         end;
 
-        Clear(TempColour_GT);
-        TempColour_GT.DeleteAll();
-        if Colours_LT.Get(DistribHead_PT."Item No.", DistribHead_PT.Colour) then begin
-            TempColour_GT := Colours_LT;
-            TempColour_GT.Insert();
+        IsHandled := false;
+        OnGetItemBeforeInsertTempColour(DistribHead_PT, TempColour_GT, IsHandled);
+        if not IsHandled then begin
+            Clear(TempColour_GT);
+            TempColour_GT.DeleteAll();
+            if Colours_LT.Get(DistribHead_PT."Item No.", DistribHead_PT.Colour) then begin
+                TempColour_GT := Colours_LT;
+                TempColour_GT.Insert();
+            end;
         end;
 
         case DistribHead_PT."Allocation Type" of
@@ -603,11 +608,16 @@ table 5079291 "BET FN Distribution Hdr Sale"
     procedure FillOutboundLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
+        IsHandled: Boolean;
         BlockOrderQtyTxt: Label 'Block Order Qty.';
         CalledLotQtyTxt: Label 'Called Lot Qty.';
         CalledQtyTxt: Label 'Called Qty.';
         OrderQtyLotsTxt: Label 'Order Qty. /Lots';
     begin
+        OnBeforeFillOutboundLine(DistribHead_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         // für die Zeilenart: Bestand, Verteilen, Zurückhalten, Restmenge
 
         // Bestand Zeile errichten
@@ -653,8 +663,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         case DistribHeader_GT."Allocation Type" of
             DistribHeader_GT."Allocation Type"::Inventory:
                 if (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Size) or
-                (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Branch)
-                then begin
+                   (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Branch) then begin
                     Clear(RecRef_LTR);
                     RecRef_LTR.Open(Database::"BET FN Distribution Line Sale");
                     RecRef_LTR.GetTable(DistribLine_PT);
@@ -664,9 +673,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
                         Item_LT.SetRange("Location Filter", DistribHeader_GT."Distribute from Location Code");
                         Item_LT.SetRange("BET FN Size Run Filter", DistribHeader_GT."Size Run");
                         Item_LT.SetRange("BET FN Colour Filter", DistribHeader_GT.Colour);
+                        OnFillInventoryLineAfterItemSetFilters(DistribHeader_GT, DistribLine_PT, Item_LT);
                         for i_L := DistribLine_PT.FieldNo(DistribLine_PT."Field 1") to
-                                   DistribLine_PT.FieldNo(DistribLine_PT."Field 30")
-                        do begin
+                                   DistribLine_PT.FieldNo(DistribLine_PT."Field 30") do begin
                             FieldRef_L := RecRef_LTR.Field(i_L);
                             Item_LT.SetRange("BET FN Sizes Filter", SizeCode_G[i_L]);
                             Item_LT.CalcFields(Inventory);
@@ -691,8 +700,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                         Item_LT.SetRange("BET FN Colour Filter", DistribHeader_GT.Colour);
 
                         for i_L := DistribLine_PT.FieldNo(DistribLine_PT."Field 1") to
-                                   DistribLine_PT.FieldNo(DistribLine_PT."Field 30")
-                        do begin
+                                   DistribLine_PT.FieldNo(DistribLine_PT."Field 30") do begin
                             FieldRef_L := RecRef_LTR.Field(i_L);
                             Item_LT.SetRange("BET FN Sizes Filter", SizeCode_G[i_L]);
                             Item_LT.CalcFields(Inventory);
@@ -854,10 +862,13 @@ table 5079291 "BET FN Distribution Hdr Sale"
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
         CustBranch_LT: Record Customer;
         CustHeadquarter_LT: Record Customer;
+        IsHandled: Boolean;
         BranchNoTxt: Label 'Branch No.:';
     begin
-        //if CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.") then
-        //  CustHeadquarter_LT.TestField("No.",CustHeadquarter_LT."Head Establishment");
+        OnBeforeFillBranchLine(DistribHead_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.");
         if CustHeadquarter_LT."BET FN Head Establishment No" = '' then begin
             PreFillDistribLine(DistributionLine_LT, DistributionLine_LT."Line Type"::Branch);
@@ -1216,7 +1227,10 @@ table 5079291 "BET FN Distribution Hdr Sale"
             OnBeforeSetAgentNoFromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT, IsHandled);
             if not IsHandled then
                 SalesHeader_PT."BET FN Agent No" := SourceSalesHeader_LT."BET FN Agent No";
+#pragma warning disable AL0432
             OnCreateSalesHeaderfromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT);
+#pragma warning restore AL0432
+            OnCreateSalesHeaderfromSourceSalesHeader2(SalesHeader_PT, SourceSalesHeader_LT, DistribLineBranch_PT, DistributionHeader_PT);
             SalesHeader_PT.Modify();
             NextLineNo_G := 10000;
 
@@ -1679,7 +1693,33 @@ table 5079291 "BET FN Distribution Hdr Sale"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Use OnCreateSalesHeaderfromSourceSalesHeader2 instead.', '26.3')]
     local procedure OnCreateSalesHeaderfromSourceSalesHeader(var SalesHeader: Record "Sales Header"; var SourceSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetItemBeforeInsertTempColour(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var TempColour_PT: Record "BET FN Colours Assigned" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillOutboundLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillInventoryLineAfterItemSetFilters(var DistribHeader_PT: Record "BET FN Distribution Hdr Sale"; var DistribLine_PT: Record "BET FN Distribution Line Sale"; var Item_PT: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillBranchLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesHeaderfromSourceSalesHeader2(var SalesHeader_PT: Record "Sales Header"; var SourceSalesHeader_PT: Record "Sales Header"; var DistribLineBranch_PT: Record "BET FN Distribution Line Sale"; var DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     begin
     end;
 }

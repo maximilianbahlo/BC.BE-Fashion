@@ -3721,16 +3721,18 @@ table 5079292 "BET FN Distribution Line Sale"
 
         DistribLineBranch_LT.SetCurrentKey("Attached to");
         DistribLineBranch_LT.SetRange("Distribution No.", "Distribution No.");
-        DistribLineBranch_LT.SetRange("Line Type", DistribLineRestQty_LT."Line Type"::Branch);
+        DistribLineBranch_LT.SetRange("Line Type", DistribLineBranch_LT."Line Type"::Branch);
         DistribLineBranch_LT.SetRange("Attached to", "Attached to");
-        DistribLineBranch_LT.SetFilter("Line No.", '<>%1', "Line No.");   // da Wert des Rec noch nicht in de DB steht
+        DistribLineBranch_LT.SetFilter("Line No.", '<>%1', "Line No.");   // since the value of the Rec is not yet in the database
+
+        OnAfterCalcRestQtyDistributionLineAddFilters(DistribHeader_LT, DistribLineActualQty_LT, DistribLineBranch_LT, DistribLineRestQty_LT, ChangedFieldNo_P, Value_P, RecAmount_L);
 
         Recref1_LTR.GetTable(DistribLineRestQty_LT);
         Recref2_LTR.GetTable(DistribLineActualQty_LT);
         Recref_LTR.GetTable(DistribLineBranch_LT);
-        //if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') and Recref_LTR.Find('-') then begin
+
         if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') then begin
-            // Abrufmenge, jedoch nur, wenn der Rec keine Abrufzeile ist, da in dieser alter Wert noch drin steht
+            // distribution quantity, but only if the Rec is not a distribution line, since the old value is still in it
             if not ("Line Type" = "Line Type"::Distribute) then begin
                 Fieldref2_L := Recref2_LTR.Field(ChangedFieldNo_P);
                 tmp_L := Fieldref2_L.Value();
@@ -3738,7 +3740,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     FieldAmount_L := tmp1_L;
             end;
 
-            // alle Filialmengen
+            // all branch quantities
             if Recref_LTR.FindSet(false) then
                 repeat
                     Fieldref_L := Recref_LTR.Field(ChangedFieldNo_P);
@@ -3752,7 +3754,7 @@ table 5079292 "BET FN Distribution Line Sale"
             else
                 FieldAmount_L -= RecAmount_L;
 
-            // neuer Wert Restmenge
+            // new value remaining quantity
             if DistribHeader_LT."Contract Quantity" then
                 if FieldAmount_L < 0 then
                     Error(YouCanOnlyDistributeRemainingQtyErr)
@@ -3991,6 +3993,11 @@ table 5079292 "BET FN Distribution Line Sale"
             if Value_P = '0' then
                 Value_P := '';
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcRestQtyDistributionLineAddFilters(DistribHeader_PT: Record "BET FN Distribution Hdr Sale"; var DistribLineActualQty_PT: Record "BET FN Distribution Line Sale"; var DistribLineBranch_PT: Record "BET FN Distribution Line Sale"; var DistribLineRestQty_PT: Record "BET FN Distribution Line Sale"; ChangedFieldNo_P: Integer; Value_P: Code[10]; var RecAmount_P: Decimal)
+    begin
     end;
 }
 

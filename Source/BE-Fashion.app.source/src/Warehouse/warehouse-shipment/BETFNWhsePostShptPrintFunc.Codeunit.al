@@ -26,6 +26,10 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
         ShipShipAndCreateInvoiceLbl: Label '&Ship,,Ship and &Create Invoice';
         IsHandled: Boolean;
     begin
+        OnBeforeWhsePostShipmentPrint_FN(WhseShptLine_PT, HideDialog_P, Invoice_P, IsPosted_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print
         IsPosted_P := true;
         if WhseShptLine_PT.Find() then
@@ -78,6 +82,11 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeChooseSelection(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Selection: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhsePostShipmentPrint_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

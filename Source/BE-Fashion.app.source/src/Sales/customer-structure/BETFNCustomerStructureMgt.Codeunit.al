@@ -575,6 +575,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
         DestinationShipToAddress_PT."Shipping Agent Code" := SourceShipToAddress_PT."Shipping Agent Code";
         DestinationShipToAddress_PT."Shipping Agent Service Code" := SourceShipToAddress_PT."Shipping Agent Service Code";
+        OnUpdateDCAdressDataBeforeModify(SourceShipToAddress_PT, DestinationShipToAddress_PT);
         DestinationShipToAddress_PT.Modify();
     end;
 
@@ -721,6 +722,11 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertShipToAddress(var NewShipToAddress_PT: Record "Ship-to Address"; ShipToAddress_PT: Record "Ship-to Address")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateDCAdressDataBeforeModify(SourceShipToAddress_PT: Record "Ship-to Address"; var DestinationShipToAddress_PT: Record "Ship-to Address")
     begin
     end;
 }

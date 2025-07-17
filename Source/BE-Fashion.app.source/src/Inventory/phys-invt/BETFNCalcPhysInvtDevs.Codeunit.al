@@ -241,15 +241,16 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
         Donut_L: Option "-","\","|","/";
+        NotEmptyLbl: Label '_/_';
     begin
 
         // Fast ?
 
-        xItemColour_L := '';
-        xItemNo_L := '';
-        xItemCategory_L := '';
-        xMainWaregroup_L := '';
-        xDivision_L := '';
+        xItemColour_L := NotEmptyLbl;
+        xItemNo_L := NotEmptyLbl;
+        xItemCategory_L := NotEmptyLbl;
+        xMainWaregroup_L := NotEmptyLbl;
+        xDivision_L := NotEmptyLbl;
 
         PhysInvDevianceLoop_LQ.SetRange(DocumentNo, PostPhysInvtOrderHeader_PT."No.");
 

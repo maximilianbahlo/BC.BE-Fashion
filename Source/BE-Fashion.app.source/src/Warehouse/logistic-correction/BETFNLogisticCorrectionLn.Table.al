@@ -141,7 +141,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             begin
-                VerifyFashionAttributes(Rec, FieldNo("Size Run"));
+                VerifyFashionAttributes(Rec, FieldNo(Colour));
             end;
         }
         field(12; "Colour Text"; Text[50])
