@@ -22,6 +22,12 @@ codeunit 5232588 "BET FN Return Shpt Ln Funcs"
         PurchaseLine_PT."Return Qty. Shipped" := ReturnShipmentLine_PT.Quantity - ReturnShipmentLine_PT."Quantity Invoiced";
         PurchaseLine_PT."Return Qty. Shipped (Base)" := ReturnShipmentLine_PT."Quantity (Base)" - ReturnShipmentLine_PT."Qty. Invoiced (Base)";
 
+        OnAfterFillFNFieldsFromReturnShipmentLine(ReturnShipmentLine_PT, PurchaseLine_PT);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillFNFieldsFromReturnShipmentLine(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line")
+    begin
     end;
 }
 
