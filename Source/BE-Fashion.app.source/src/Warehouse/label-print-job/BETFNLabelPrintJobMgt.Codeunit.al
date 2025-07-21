@@ -921,7 +921,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             exit;
 
         LabelPrintJobHeader_PT.TestField(Status, LabelPrintJobHeader_PT.Status::Open);
-        LabelPrintJobHeader_PT.TestField("Sales Code");
+        if LabelPrintJobHeader_PT."Sales Type" <> LabelPrintJobHeader_PT."Sales Type"::"All Customers" then
+            LabelPrintJobHeader_PT.TestField("Sales Code");
         LabelPrintJobHeader_PT.TestField("Sales Price Date");
 
         Clear(FilterPageBuilder_L);
