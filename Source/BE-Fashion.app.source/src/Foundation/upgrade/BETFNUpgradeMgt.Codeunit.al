@@ -306,6 +306,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ReplaceBuyFromVendorNamePostedAdvHdr();
             UpgradeTagMgt.SetUpgradeTag(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
         end;
+
+        //Upgrade FN Replenishment By
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeFNReplenishmentByTag()) then begin
+            UpgradeFNReplenishmentBy();
+            UpgradeTagMgt.SetUpgradeTag(GetUpgradeFNReplenishmentByTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2354,6 +2360,35 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion UpgradePostedAdviceBuyFromVendorName100
 
+    #region Upgrade FN Replenishment By
+    local procedure UpgradeFNReplenishmentBy()
+    var
+        ColoursAssigned: Record "BET FN Colours Assigned";
+        Item: Record Item;
+        DataTransfer: DataTransfer;
+    begin
+        //Item
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::Item, Database::Item);
+        DataTransfer.AddSourceFilter(Item.FieldNo("BET FN Replenishment By"), '1');
+        DataTransfer.AddConstantValue(Item."BET FN Replenishment By"::"Keep in Stock Quantities", Item.FieldNo("BET FN Replenishment By"));
+        DataTransfer.CopyFields();
+
+        //Colours Assigned
+        Clear(DataTransfer);
+        DataTransfer.SetTables(Database::"BET FN Colours Assigned", Database::"BET FN Colours Assigned");
+        DataTransfer.AddSourceFilter(ColoursAssigned.FieldNo("Restocking by"), '1');
+        DataTransfer.AddConstantValue(ColoursAssigned."Restocking by"::"Keep in Stock Quantities", ColoursAssigned.FieldNo("Restocking by"));
+        DataTransfer.CopyFields();
+    end;
+
+    local procedure GetUpgradeFNReplenishmentByTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-38950-UpgradeFNReplenishmentBy-20250716');
+    end;
+    #endregion Upgrade FN Replenishment By
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2403,6 +2438,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
         PerCompanyUpgradeTags.Add(GetEDIPtnrAllocTypeEnumTag());
         PerCompanyUpgradeTags.Add(GetTransferCommissionLineTag());
-        PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag())
+        PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
+        PerCompanyUpgradeTags.Add(GetUpgradeFNReplenishmentByTag());
     end;
 }
