@@ -361,51 +361,173 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="BETFNEmailDocumentEntry">The Email document entry to send.</param>
     local procedure SendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
     var
-        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
-        TempEmailItem: Record "Email Item" temporary;
-        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         ReportSelections: Record "Report Selections";
         TempReportSelections: Record "Report Selections" temporary;
-        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
-        SalesHeader: Record "Sales Header";
-        SalesInvoiceHeader: Record "Sales Invoice Header";
-        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         DocumentMailing: Codeunit "Document-Mailing";
-        MailManagement: Codeunit "Mail Management";
-        ReportDistributionMgt: Codeunit "Report Distribution Management";
         AttachmentBlob: Codeunit "Temp Blob";
         BodyBlob: Codeunit "Temp Blob";
         SourceRecord: RecordRef;
-        HasAttachment: Boolean;
-        IsTestEmail: Boolean;
         CustomerNo: Code[20];
         DocumentNo: Code[20];
-        EmailScenario: Enum "Email Scenario";
-        ReportSelectionUsage: Enum "Report Selection Usage";
-        AttachmentStream: InStream;
-        BodyInStream: InStream;
-        InhouseCollectionDocNameLbl: Label 'Order';
-        ItemReqDocNameLbl: Label 'Order';
-        RecPackageDocNameLbl: Label 'Received Package';
-        BodyOutStream: OutStream;
-        OStream: OutStream;
         DocumentName: Text;
         SendToAddress: Text;
         SendToName: Text;
         EmailAddress: Text[250];
         EmailSubject: Text[250];
         FileName: Text[250];
+        BodyText: Text;
+        AttachmentStream: InStream;
         IsHandled: Boolean;
+        EmailScenario: Enum "Email Scenario";
+        ReportSelectionUsage: Enum "Report Selection Usage";
     begin
         OnBeforeSendEmailDocumentEntry(BETFNEmailDocumentEntry, IsHandled);
+
         if IsHandled then
             exit;
+
+        GetFashionSetup();
+
         BETFNEmailDocumentEntry.TestField("Email Sent", false);
         BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
 
-        TempEmailItem.Init();
+        // Get Mail Data
+        GetMailData(BETFNEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
 
+        OnAfterSetMailValues(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
+
+        SetAndCheckTestMailAddress(BETFNEmailDocumentEntry, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
+
+        // Create PDF as attachment
+        if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
+            TempReportSelections.GetPdfReportForCust(
+                AttachmentBlob, ReportSelectionUsage,
+                SourceRecord, CustomerNo);
+
+            AttachmentBlob.CreateInStream(AttachmentStream);
+        end else
+            Error('No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and customer %2.', ReportSelectionUsage, CustomerNo);
+
+        // Create HTML body and set it
+        CreateAndSetHTMLBodyForMail(ReportSelectionUsage, BodyBlob, CustomerNo, BodyText, SourceRecord);
+
+        if NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry, DocumentNo) then
+            // Create Standard Email Message
+            SendEmailDocument(SendToAddress, EmailSubject, FileName, BodyText, AttachmentStream);
+
+        BETFNEmailDocumentEntry.Validate("Error Email Sent", false);
+        BETFNEmailDocumentEntry.Validate("Email Sent", true);
+        BETFNEmailDocumentEntry.Modify();
+
+        Commit();
+
+        StoreHTMLBodyAndAttachment(BETFNEmailDocumentEntry, TempReportSelections, FileName, AttachmentBlob, BodyBlob);
+    end;
+
+    /// <summary>
+    /// Sends the Email document entry via NAS.
+    /// </summary>
+    local procedure SendEmailDocumentEntryNAS()
+    var
+        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        BETFNEmailDocumentEntryMOD: Record "BET FN Email Document Entry";
+    begin
+        BETFNEmailDocumentEntry.Reset();
+        BETFNEmailDocumentEntry.SetCurrentKey("Email Sent", "Reset Email Send", "Error Email Sent");
+        BETFNEmailDocumentEntry.SetRange("Email Sent", false);
+        BETFNEmailDocumentEntry.SetRange("Reset Email Send", false);
+        BETFNEmailDocumentEntry.SetRange("Error Email Sent", false);
+        if BETFNEmailDocumentEntry.IsEmpty() then
+            exit;
+
+        BETFNEmailDocumentEntry.FindSet(true);
+        repeat
+            BETFNEmailDocumentEntryMOD.Get(BETFNEmailDocumentEntry."Entry No.");
+            SendEmailDocumentEntry(BETFNEmailDocumentEntryMOD);
+        until BETFNEmailDocumentEntry.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Saves the Pdf via External Document Storage Interface.
+    /// </summary>
+    /// <param name="BETFNEmailDocumentEntry">The Email document entry.</param>    
+    /// <param name="TempBlob">The blob that contains the printed report.</param>
+    local procedure StreamBlobToExtendedDoc(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; TempReportSelections: Record "Report Selections" temporary; TempBlob: Codeunit "Temp Blob"; FileName: Text[250])
+    var
+        BETFNFashionDocument: Record "BET FN Fashion Document";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        InStream: InStream;
+    begin
+        //TempReportSelections.TestField("BET FN Email Attachment Type"); moved to calling function when saving an actual attachment (?)
+
+        // Upload report to FNDoc interface
+        TempBlob.CreateInStream(InStream);
+        BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(Database::"BET FN Email Document Entry", BETFNEmailDocumentEntry.SystemId);
+        BETFNFashionDocument.Validate("Attachment Type", TempReportSelections."BET FN Email Attachment Type");
+
+        BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, FileName);
+    end;
+
+    /// <summary>
+    /// Sets the test mail address if the setup is configured for a test database.
+    /// </summary>
+    /// <param name="BETFNEmailDocumentEntry"></param>
+    /// <param name="SourceRecord"></param>
+    /// <param name="CustomerNo"></param>
+    /// <param name="DocumentNo"></param>
+    /// <param name="EmailScenario"></param>
+    /// <param name="ReportSelectionUsage"></param>
+    /// <param name="DocumentName"></param>
+    /// <param name="SendToAddress"></param>
+    /// <param name="SendToName"></param>
+    /// <param name="EmailAddress"></param>
+    /// <param name="EmailSubject"></param>
+    /// <param name="FileName"></param>
+
+    local procedure SetAndCheckTestMailAddress(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var SourceRecord: RecordRef; var CustomerNo: Code[20]; var DocumentNo: Code[20]; var EmailScenario: Enum "Email Scenario"; var ReportSelectionUsage: Enum "Report Selection Usage"; var DocumentName: Text; var SendToAddress: Text; var SendToName: Text; var EmailAddress: Text[250]; var EmailSubject: Text[250]; var FileName: Text[250])
+    var
+        IsTestEmail: Boolean;
+    begin
+        IsTestEmail := BETFNFashionSetup."Test Database";
+        if IsTestEmail then begin
+            BETFNFashionSetup.TestField("Test E-Mail Address");
+            SendToAddress := BETFNFashionSetup."Test E-Mail Address";
+            OnAfterSetTestSendToAddress(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
+        end;
+    end;
+
+    /// <summary>
+    /// Gets the mail data for the Email document entry.
+    /// </summary>
+    /// <param name="BETFNEmailDocumentEntry"></param>
+    /// <param name="ReportSelections"></param>
+    /// <param name="DocumentMailing"></param>
+    /// <param name="SourceRecord"></param>
+    /// <param name="CustomerNo"></param>
+    /// <param name="DocumentNo"></param>
+    /// <param name="EmailScenario"></param>
+    /// <param name="ReportSelectionUsage"></param>
+    /// <param name="DocumentName"></param>
+    /// <param name="SendToAddress"></param>
+    /// <param name="SendToName"></param>
+    /// <param name="EmailAddress"></param>
+    /// <param name="EmailSubject"></param>
+    /// <param name="FileName"></param>
+    local procedure GetMailData(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var ReportSelections: Record "Report Selections"; var DocumentMailing: Codeunit "Document-Mailing"; var SourceRecord: RecordRef; var CustomerNo: Code[20]; var DocumentNo: Code[20]; var EmailScenario: Enum "Email Scenario"; var ReportSelectionUsage: Enum "Report Selection Usage"; var DocumentName: Text; var SendToAddress: Text; var SendToName: Text; var EmailAddress: Text[250]; var EmailSubject: Text[250]; var FileName: Text[250])
+    var
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        MailManagement: Codeunit "Mail Management";
+        ReportDistributionMgt: Codeunit "Report Distribution Management";
+        InhouseCollectionDocNameLbl: Label 'Order';
+        ItemReqDocNameLbl: Label 'Order';
+        RecPackageDocNameLbl: Label 'Received Package';
+    begin
         case BETFNEmailDocumentEntry."Source Type" of
             Database::"Sales Header":
                 begin
@@ -525,134 +647,96 @@ codeunit 5079207 "BET FN Email Document Mgt"
             else
                 OnElseSendEmailDocumentEntry(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
         end;
+    end;
 
-        OnAfterSetMailValues(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
-
-        GetFashionSetup();
-        IsTestEmail := BETFNFashionSetup."Test Database";
-        if IsTestEmail then begin
-            BETFNFashionSetup.TestField("Test E-Mail Address");
-            SendToAddress := BETFNFashionSetup."Test E-Mail Address";
-            OnAfterSetTestSendToAddress(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
-        end;
-
-        SourceRecord.SetRecFilter();
-        case true of
-            ReportSelections.IsSalesDocument(SourceRecord):
-                begin
-                    // Save body report as html in blob
-                    BETFNEmailDocumentSI.SetBodyMode(true);
-                    TempEmailItem.Body.CreateOutStream(OStream);
-                    GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo);
-
-                    BETFNEmailDocumentSI.SetBodyMode(false);
-                    // Save attachment report as pdf
-                    if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
-                        // Create attachment
-                        TempReportSelections.GetPdfReportForCust(
-                          AttachmentBlob, ReportSelectionUsage,
-                          SourceRecord, CustomerNo);
-
-                        DocumentMailing.GetAttachmentFileName(
-                          FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
-                        AttachmentBlob.CreateInStream(AttachmentStream);
-                        //Doppelt TempEmailItem.AddAttachment(AttachmentStream, FileName);
-
-                        HasAttachment := true;
-                    end;
-                end;
-            SourceRecord.Number = Database::"BET FN Package Header Archive",
-            SourceRecord.Number = Database::"Posted Whse. Shipment Header":
-                begin
-                    // Save body report as html in blob
-                    TempEmailItem.Body.CreateOutStream(OStream);
-                    GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo);
-
-                    // Save attachment report as pdf
-                    if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
-                        // Create attachment
-                        TempReportSelections.GetPdfReportForCust(
-                          AttachmentBlob, ReportSelectionUsage,
-                          SourceRecord, CustomerNo);
-
-                        DocumentMailing.GetAttachmentFileName(
-                          FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
-                        AttachmentBlob.CreateInStream(AttachmentStream);
-                        //Doppelt TempEmailItem.AddAttachment(AttachmentStream, FileName);
-
-                        HasAttachment := true;
-                    end;
-                end;
-        end;
-
-        // Create email
-        TempEmailItem."Send to" := CopyStr(SendToAddress, 1, MaxStrLen(TempEmailItem."Send to"));
-        TempEmailItem.Subject := EmailSubject;
-        AttachmentBlob.CreateInStream(AttachmentStream);
-        TempEmailItem.AddAttachment(AttachmentStream, FileName);
-        TempEmailItem.Send(true, EmailScenario);
-
-        BETFNEmailDocumentEntry.Validate("Error Email Sent", false);
-        BETFNEmailDocumentEntry.Validate("Email Sent", true);
-        BETFNEmailDocumentEntry.Modify();
-
-        Commit();
-
-        // save report
-        if HasAttachment then begin
-            TempReportSelections.TestField("BET FN Email Attachment Type");
-            StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, AttachmentBlob, FileName);
-        end;
-
-        // save body
-        TempEmailItem.Body.CreateInStream(BodyInStream);
+    /// <summary>
+    /// Creates and sets the HTML body for an email.
+    /// </summary>
+    /// <param name="ReportSelectionUsage"></param>
+    /// <param name="BodyBlob"></param>
+    /// <param name="CustomerNo"></param>
+    /// <param name="BodyText"></param>
+    /// <param name="SourceRecord"></param>
+    local procedure CreateAndSetHTMLBodyForMail(var ReportSelectionUsage: Enum "Report Selection Usage"; var BodyBlob: Codeunit "Temp Blob"; CustomerNo: Code[20]; var BodyText: Text; var SourceRecord: RecordRef)
+    var
+        BodyInStream: InStream;
+        BodyOutStream: OutStream;
+        Success: Boolean;
+    begin
         BodyBlob.CreateOutStream(BodyOutStream);
-        CopyStream(BodyOutStream, BodyInStream);
-        StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, BodyBlob, CopyStr(CreateHTMLFileName(FileName), 1, 250));
-    end;
-
-    /// <summary>
-    /// Sends the Email document entry via NAS.
-    /// </summary>
-    local procedure SendEmailDocumentEntryNAS()
-    var
-        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
-        BETFNEmailDocumentEntryMOD: Record "BET FN Email Document Entry";
-    begin
-        BETFNEmailDocumentEntry.Reset();
-        BETFNEmailDocumentEntry.SetCurrentKey("Email Sent", "Reset Email Send", "Error Email Sent");
-        BETFNEmailDocumentEntry.SetRange("Email Sent", false);
-        BETFNEmailDocumentEntry.SetRange("Reset Email Send", false);
-        BETFNEmailDocumentEntry.SetRange("Error Email Sent", false);
-        if BETFNEmailDocumentEntry.IsEmpty() then
+        Success := GetEmailBodyTextForCust(BodyOutStream, ReportSelectionUsage, SourceRecord, CustomerNo);
+        if not Success then begin
+            BodyText := 'No further data is added to the document.';
             exit;
+        end;
 
-        BETFNEmailDocumentEntry.FindSet(true);
-        repeat
-            BETFNEmailDocumentEntryMOD.Get(BETFNEmailDocumentEntry."Entry No.");
-            SendEmailDocumentEntry(BETFNEmailDocumentEntryMOD);
-        until BETFNEmailDocumentEntry.Next() = 0;
+        BodyBlob.CreateInStream(BodyInStream);
+        BodyInStream.ReadText(BodyText);
     end;
 
+
     /// <summary>
-    /// Saves the Pdf via External Document Storage Interface.
+    /// Sends an email document.
     /// </summary>
-    /// <param name="BETFNEmailDocumentEntry">The Email document entry.</param>    
-    /// <param name="TempBlob">The blob that contains the printed report.</param>
-    local procedure StreamBlobToExtendedDoc(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; TempReportSelections: Record "Report Selections" temporary; TempBlob: Codeunit "Temp Blob"; FileName: Text[250])
+    /// <param name="SendToAddress"></param>
+    /// <param name="EmailSubject"></param>
+    /// <param name="FileName"></param>
+    /// <param name="BodyText"></param>
+    /// <param name="AttachmentStream"></param>
+    local procedure SendEmailDocument(SendToAddress: Text; EmailSubject: Text[250]; FileName: Text[250]; BodyText: Text; AttachmentStream: InStream)
     var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
-        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        InStream: InStream;
+        Email: Codeunit "Email";
+        EmailMessage: Codeunit "Email Message";
     begin
-        //TempReportSelections.TestField("BET FN Email Attachment Type"); moved to calling function when saving an actual attachment (?)
+        EmailMessage.Create(SendToAddress, EmailSubject, '', false);
+        EmailMessage.SetBody(BodyText);
+        EmailMessage.AddAttachment(FileName, '', false, '', AttachmentStream);
+        Email.Send(EmailMessage);
+    end;
 
-        // Upload report to FNDoc interface
-        TempBlob.CreateInStream(InStream);
-        BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(Database::"BET FN Email Document Entry", BETFNEmailDocumentEntry.SystemId);
-        BETFNFashionDocument.Validate("Attachment Type", TempReportSelections."BET FN Email Attachment Type");
+    local procedure StoreHTMLBodyAndAttachment(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var TempReportSelections: Record "Report Selections" temporary; FileName: Text[250]; var AttachmentBlob: Codeunit "Temp Blob"; var BodyBlob: Codeunit "Temp Blob")
+    begin
+        // Store attachment if available
+        if TempReportSelections."BET FN Email Attachment Type" <> '' then
+            if AttachmentBlob.HasValue() then
+                StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, AttachmentBlob, FileName);
 
-        BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, FileName);
+        // Store HTML Body independently
+        if BodyBlob.HasValue() then
+            StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, BodyBlob, CopyStr(CreateHTMLFileName(FileName), 1, 250));
+    end;
+
+    local procedure NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; DocumentNo: Code[20]): Boolean
+    var
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        case
+            BETFNEmailDocumentEntry."Source Type" of
+            Database::"Sales Invoice Header":
+                begin
+                    SalesInvoiceHeader.Get(DocumentNo);
+                    SalesInvoiceHeader.SetRecFilter();
+                    SalesInvoiceHeader.EmailRecords(true);
+                    exit(false);
+                end;
+            Database::"Sales Cr.Memo Header":
+                begin
+                    SalesCrMemoHeader.Get(DocumentNo);
+                    SalesCrMemoHeader.SetRecFilter();
+                    SalesCrMemoHeader.EmailRecords(true);
+                    exit(false);
+                end;
+            Database::"Sales Header":
+                begin
+                    SalesHeader.Get(DocumentNo);
+                    SalesHeader.SetRecFilter();
+                    SalesHeader.EmailRecords(true);
+                    exit(false);
+                end;
+        end;
+        exit(true);
     end;
 
     [IntegrationEvent(false, false)]
@@ -698,10 +782,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
     begin
     end;
 
+    // Correct identifier syntax for event subscriber
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Mail Management", OnSetIsHandlingGetEmailBodyCustomer, '', false, false)]
     local procedure HandleOnOnSetIsHandlingGetEmailBodyCustomer(var Result: Boolean)
     begin
         BETFNEmailDocumentSI.GetBodyMode(Result);
     end;
-
 }
