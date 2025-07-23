@@ -106,6 +106,9 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valuation Price" * StockValueEntry_GT."Valued Quantity";
         end else begin
             // Transfer
+            if ItemLedgerEntry_PT.Correction and (not ItemLedgerEntry_PT."BET FN Transfer Correction") then  // When undoing transfer shipment, no applied entries will be found at this moment.
+                exit;
+
             BETFNFashionSetup.Get();
             StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::"Stock Value";
             StockValueEntry_GT."Valued Quantity" := ItemLedgerEntry_PT.Quantity;
@@ -204,8 +207,12 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             //          - Differenz Brutto VK zw. Abgebendem Lagerort & Empfangenden Lagerort wird NICHT ausgewiesen und in KEINEN Posten geschrieben!!!
             if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Transfer then begin
                 // statt: FromItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."Transferred-from Entry No.");
-                FromItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."BET FN Fashion Old Entry No");
-                FromLocation_LT.Get(FromItemLedgerEntry_LT."Location Code");
+                if ItemLedgerEntry_PT."BET FN Transfer Correction" then
+                    FromLocation_LT.Get(ItemLedgerEntry_PT."BET FN Equation Location Code")
+                else begin
+                    FromItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."BET FN Fashion Old Entry No");
+                    FromLocation_LT.Get(FromItemLedgerEntry_LT."Location Code");
+                end;
                 ToLocation_LT.Get(ItemLedgerEntry_PT."Location Code");
                 if FromLocation_LT."BET FN Location Price Group" <> ToLocation_LT."BET FN Location Price Group" then begin
 
@@ -414,6 +421,14 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             InsertEntriesFromReduction2(ItemLedgerEntry_PT, WorkDate(), NewValuationPrice_L, PstdPriceManagement_PT."No.", NextStockValueEntryNo_P, PstdPriceManagement_PT."Price Correction");
     end;
 
+    procedure InsertStockValueEntryForTransferCorrection(var ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+        // Just to fix the stock value entries for undoing transfer shipments.
+        if (ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Transfer) and ItemLedgerEntry.Correction then begin
+            ItemLedgerEntry."BET FN Transfer Correction" := true;
+            InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
+        end;
+    end;
 
     procedure GetLastStockValueEntryNo(): Decimal
     var

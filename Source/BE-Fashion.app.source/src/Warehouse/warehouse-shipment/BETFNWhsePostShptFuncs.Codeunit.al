@@ -436,6 +436,22 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     end;
 
     /// <summary>
+    /// Fill FN fields on warehouse journal line when undoing posted transfer shipment line.
+    /// </summary>
+    /// <param name="WarehouseJournalLine"></param>
+    /// <param name="WarehouseEntry"></param>
+    procedure FillFNFieldsOnWhseJnlLineFromUndoTransShpt(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseEntry: Record "Warehouse Entry")
+    begin
+        WarehouseJournalLine."BET FN EAN" := WarehouseEntry."BET FN EAN Code";
+        WarehouseJournalLine."BET FN Size Run" := WarehouseEntry."BET FN Size Run";
+        WarehouseJournalLine."BET FN Size" := WarehouseEntry."BET FN Size";
+        WarehouseJournalLine."BET FN Colour" := WarehouseEntry."BET FN Colour";
+        WarehouseJournalLine."BET FN Item Category Code" := WarehouseEntry."BET FN Item Category Code";
+        WarehouseJournalLine."BET FN Vendor Item No 50" := WarehouseEntry."BET FN Vendor Item No 50";
+        WarehouseJournalLine."BET FN Item No 2" := WarehouseEntry."BET FN Item No 2";
+    end;
+
+    /// <summary>
     /// Handler that decides if the whse entries will be posted.
     /// </summary>
     /// <param name="PostedWhseShipmentLine"></param>

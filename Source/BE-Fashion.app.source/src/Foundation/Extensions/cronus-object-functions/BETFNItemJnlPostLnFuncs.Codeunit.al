@@ -140,9 +140,11 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     begin
         //Fill fashion fields inInsertApplEntry().
         // BruttoLagerwert bei Umlagerung
-        if (ItemLedgEntry_PT."Entry Type" = ItemLedgEntry_PT."Entry Type"::Transfer) and
-          (ItemApplnEntry_PT.Quantity > 0) then
-            ItemApplnEntry_PT."BET FN Fashion Old Entry No" := OldItemLedgEntry_PT."Entry No.";
+        if (ItemLedgEntry_PT."Entry Type" = ItemLedgEntry_PT."Entry Type"::Transfer) and (ItemApplnEntry_PT.Quantity > 0) then
+            if ItemLedgEntry_PT.Correction then
+                ItemApplnEntry_PT."BET FN Fashion Old Entry No" := ItemApplnEntry_PT."Outbound Item Entry No."
+            else
+                ItemApplnEntry_PT."BET FN Fashion Old Entry No" := OldItemLedgEntry_PT."Entry No.";
     end;
 
     /// <summary>

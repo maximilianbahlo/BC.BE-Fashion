@@ -195,6 +195,14 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(ItemLedgerEntry."Location Code", IsHandled);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterUndoQuantityPosting, '', false, false)]
+    local procedure OnAfterUndoQuantityPosting(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
+    var
+        BETFNStockValueEntriesMgt: Codeunit "BET FN Stock Value Entries Mgt";
+    begin
+        BETFNStockValueEntriesMgt.InsertStockValueEntryForTransferCorrection(ItemLedgerEntry);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterStockValueEntriesInserted(var ItemLedgerEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line")
     begin

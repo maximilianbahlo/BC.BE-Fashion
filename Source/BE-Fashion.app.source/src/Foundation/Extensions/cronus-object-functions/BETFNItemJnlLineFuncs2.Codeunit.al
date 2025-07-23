@@ -240,6 +240,34 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN Retail Consignment Type" := TransferLine."BET FN Retail Consignment Type";
     end;
 
+    /// <summary>
+    /// Fill FN fields on item journal line when undoing posted transfer shipment line.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="TransferShipmentLine">Record "Transfer Shipemt Line".</param>
+    procedure FillFashionFieldsFromUndoTransShpt(var ItemJournalLine: Record "Item Journal Line"; TransferShipmentLine: Record "Transfer Shipment Line")
+    var
+        Item: Record Item;
+    begin
+        Item.Get(TransferShipmentLine."Item No.");
+        ItemJournalLine."Item Category Code" := TransferShipmentLine."Item Category Code";
+        ItemJournalLine."BET FN Colour" := TransferShipmentLine."BET FN Colour";
+        ItemJournalLine."BET FN Size Run" := TransferShipmentLine."BET FN Size Run";
+        ItemJournalLine."BET FN Size" := TransferShipmentLine."BET FN Size";
+        ItemJournalLine."BET FN Identification Nos Type" := TransferShipmentLine."BET FN Identification Nos Type";
+        ItemJournalLine."BET FN EAN Code" := TransferShipmentLine."BET FN EAN Code";
+        ItemJournalLine."BET FN Season" := Item."BET FN Season";
+        ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
+        ItemJournalLine."BET FN Brand" := Item."BET FN Brand";
+        ItemJournalLine."BET FN Division" := Item."BET FN Division";
+        ItemJournalLine."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
+        ItemJournalLine."BET FN Source Document No" := TransferShipmentLine."Document No.";
+        ItemJournalLine."BET FN VAT Bus Posting Gr Pr" := TransferShipmentLine."BET FN VAT Bus Posting Gr Pr";
+        ItemJournalLine."BET FN VAT Prod Posting Group" := TransferShipmentLine."BET FN VAT Prod Posting Group";
+        ItemJournalLine."Gen. Bus. Posting Group" := TransferShipmentLine."BET FN General Bus Post Gr";
+        ItemJournalLine."BET FN Retail Consignment Type" := TransferShipmentLine."BET FN Retail Consignment Type";
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckSalesLineAvailability_FN(SalesLine_PT: Record "Sales Line"; OldSalesLine_PT: Record "Sales Line"; SetSalesHeader_P: Boolean; var IsHandled_P: Boolean)
     begin

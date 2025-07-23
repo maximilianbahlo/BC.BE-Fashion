@@ -1017,6 +1017,46 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure UndoPostedTransferShipment()
+    var
+        TransferHeader: Record "Transfer Header";
+        InTransitLocation: Record Location;
+        FromLocation: Record Location;
+        ToLocation: Record Location;
+        TransferShipmentLine: Record "Transfer Shipment Line";
+        QuantityErr: Label 'The Transfer Shipment Line Quantity should be 0.';
+    begin
+        // [FEATURE] [Undo Transfer]
+        // [SCENARIO] Posts a transfer shipment and undo it. Check if the transfer shipment is undone correctly.
+
+        // [GIVEN] FN Test Setup.
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Posted Transfer Shipment
+        LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, true);
+        LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+        LibraryWarehouse.PostTransferOrder(TransferHeader, true, false);
+
+        // [WHEN] Undo Transfer Shipment
+        TransferShipmentLine.Reset();
+        TransferShipmentLine.SetRange("Transfer Order No.", TransferHeader."No.");
+        TransferShipmentLine.FindFirst();
+        CODEUNIT.Run(CODEUNIT::"Undo Transfer Shipment", TransferShipmentLine);
+
+        // [THEN] No error should be thrown and the transfer shipment should be undone correctly.
+        TransferShipmentLine.Reset();
+        TransferShipmentLine.SetRange("Transfer Order No.", TransferHeader."No.");
+        TransferShipmentLine.CalcSums(Quantity);
+        Assert.AreEqual(0, TransferShipmentLine.Quantity, QuantityErr);
+
+        // Tear Down: Cleanup of Setup Done
+        LibrarySales.SetStockoutWarning(true);
+    end;
+
     #region helpers
 
     procedure PostTransferOrderWithoutTransfer(var TransferHeader: Record "Transfer Header")

@@ -238,6 +238,15 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             Caption = 'Retail Consignment Type';
         }
         #endregion [consignment]
+
+        #region [transfer correction]
+        field(5079202; "BET FN Transfer Correction"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer Correction';
+            ToolTip = 'Specifies that the item ledger entry is a transfer correction to correctly handle stock value issues.';
+        }
+        #endregion [transfer correction]
     }
 
     keys
