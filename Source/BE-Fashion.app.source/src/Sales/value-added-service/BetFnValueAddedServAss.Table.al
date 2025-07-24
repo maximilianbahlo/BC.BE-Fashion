@@ -181,7 +181,39 @@ table 5594071 "BET FN Value Added Serv. Ass."
                     "Source No. 1" := PK[2];
                     "Source No. 2" := Format(PK[3]);
                 end;
-
+            Database::"Purchase Header":
+                begin
+                    "Source Subtype" := PK[1];
+                    "Source No. 1" := PK[2];
+                end;
+            Database::"Purchase Line":
+                begin
+                    "Source Subtype" := PK[1];
+                    "Source No. 1" := PK[2];
+                    "Source No. 2" := Format(PK[3]);
+                end;
+            Database::"Warehouse Shipment Header":
+                begin
+                    "Source Subtype" := 0;
+                    "Source No. 1" := PK[1];
+                end;
+            Database::"Warehouse Shipment Line":
+                begin
+                    "Source Subtype" := 0;
+                    "Source No. 1" := PK[1];
+                    "Source No. 2" := Format(PK[2]);
+                end;
+            Database::"Posted Whse. Shipment Header":
+                begin
+                    "Source Subtype" := 0;
+                    "Source No. 1" := PK[1];
+                end;
+            Database::"Posted Whse. Shipment Line":
+                begin
+                    "Source Subtype" := 0;
+                    "Source No. 1" := PK[1];
+                    "Source No. 2" := Format(PK[2]);
+                end;
         end;
 
     end;
