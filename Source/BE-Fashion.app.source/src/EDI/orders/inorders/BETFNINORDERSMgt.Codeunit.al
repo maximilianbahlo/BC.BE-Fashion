@@ -579,6 +579,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         AvailableQty_L: Decimal;
         AvailabilityCannotBeCheckedIsEmptyErr: Label 'Availability cannot be checked. %1 is empty or could not be found.', Comment = '%1';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         if INORDERSLine_PT."Ignore Line" then
             exit(true);
@@ -609,15 +610,18 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
             if not HasAtLeastOneError_L then begin
                 //Mengen füllen, wenn berechnet
-                AvailableQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT, INORDERSLine_PT."Delivery Date (internal)", FashionSetup_LT."Central Warehouse Whole Sale");
-                if AvailableQty_L >= INORDERSLine_PT."Order Quantity (internal)" then
-                    INORDERSLine_PT."Available Quantity" := INORDERSLine_PT."Order Quantity (internal)"
-                else
-                    if AvailableQty_L > 0 then begin
-                        INORDERSLine_PT."Available Quantity" := AvailableQty_L;
-                        INORDERSLine_PT."Not Available Quantity" := INORDERSLine_PT."Order Quantity (internal)" - INORDERSLine_PT."Available Quantity";
-                    end else
-                        INORDERSLine_PT."Not Available Quantity" := INORDERSLine_PT."Order Quantity (internal)";
+                OnBeforeGetVariantAvailability(INORDERSHeader_PT, INORDERSLine_PT, IsHandled);
+                if not IsHandled then begin
+                    AvailableQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT, INORDERSLine_PT."Delivery Date (internal)", FashionSetup_LT."Central Warehouse Whole Sale");
+                    if AvailableQty_L >= INORDERSLine_PT."Order Quantity (internal)" then
+                        INORDERSLine_PT."Available Quantity" := INORDERSLine_PT."Order Quantity (internal)"
+                    else
+                        if AvailableQty_L > 0 then begin
+                            INORDERSLine_PT."Available Quantity" := AvailableQty_L;
+                            INORDERSLine_PT."Not Available Quantity" := INORDERSLine_PT."Order Quantity (internal)" - INORDERSLine_PT."Available Quantity";
+                        end else
+                            INORDERSLine_PT."Not Available Quantity" := INORDERSLine_PT."Order Quantity (internal)";
+                end;
             end;
         end;
 
@@ -856,7 +860,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIPartner_LT.Get(INORDERSHeader_PT."EDI Partner Code");
         if EDIPartner_LT."Use IN ORDERS Prices" then
             SalesLine_LT.Validate("Unit Price", INORDERSLine_PT."Net Price (internal)");
-
+        OnCrtSlsLnFromINORDEROnBeforeSalesLineInsert(SalesLine_LT, INORDERSHeader_PT, INORDERSLine_PT);
         SalesLine_LT.Insert(true);
 
         if INORDERSLine_PT."Not Available Quantity" <> 0 then begin
@@ -1053,6 +1057,16 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessINORDERSOnAfterCheck(INORDERSHeader: Record "BET FN IN ORDERS Header"; FileImport: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCrtSlsLnFromINORDEROnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; INORDERSHeader: Record "BET FN IN ORDERS Header"; INORDERSLine: Record "BET FN IN Orders Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetVariantAvailability(INORDERSHeader: Record "BET FN IN ORDERS Header"; var INORDERSLine: Record "BET FN IN Orders Line"; var IsHandled: Boolean)
     begin
     end;
 
