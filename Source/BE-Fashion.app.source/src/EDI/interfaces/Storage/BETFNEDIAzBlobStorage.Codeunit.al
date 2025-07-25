@@ -28,13 +28,18 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
         TimeStamp: Text;
+        FullFileNameForCopyBLOB: Text[2048];
     begin
         TimeStamp := BETFNEDIMgt.GetTimeStamp();
         ArchiveFileName := TimeStamp + this.GetFileName(FullFileName);
         ArchiveFileName := FileManagement.GetSafeFileName(ArchiveFileName);
         ABSBlobClient := this.GetImportArchiveStorageContainerClient();
         this.OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
-        ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileName);
+
+        //TODO Needed better solution to handle umlauts in file names
+        // In ArchiveFilename Umlauts are no problem, maybe because ABSBlobClient points to the Archive Location.
+        FullFileNameForCopyBLOB := ConvertUmlautsForURL(ABSBlobClient, FullFileName);
+        ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileNameForCopyBLOB);
 
         if not ABSOperationResponse.IsSuccessful() then
             Error(ABSOperationResponse.GetError());
@@ -730,6 +735,37 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     end;
 
     /// <summary>
+    /// Converts Umlauts in Filenames to prevent errors in Method CopyBLOB 
+    /// </summary>
+    /// <param name="ABSBlobClient">ABS Blob Client from the Archive File. Destination where file is copied to.</param>
+    /// <param name="FullFileName">ABS Blob Client from the Archive File. Destination where file is copied to.</param>
+    /// <returns>New File Name from the SourceFile without Umlauts (Destination File can have Umlauts, don't know why.).</returns>
+    local procedure ConvertUmlautsForURL(var ABSBlobClient: Codeunit "ABS Blob Client"; FullFileName: Text[2048]): Text[2048]
+    var
+        TypeHelper: Codeunit "Type Helper";
+        NewFullFileName: Text[2048];
+        IsHandled: Boolean;
+    begin
+        NewFullFileName := FullFileName;
+
+        OnBeforeConvertCharsForURL(ABSBlobClient, FullFileName, NewFullFileName, IsHandled);
+        if IsHandled then
+            exit(FullFileName);
+
+        NewFullFileName := CopyStr(NewFullFileName.Replace('ä', TypeHelper.UriEscapeDataString('ä')), 1, MaxStrLen(NewFullFileName));
+        NewFullFileName := CopyStr(NewFullFileName.Replace('Ä', TypeHelper.UriEscapeDataString('Ä')), 1, MaxStrLen(NewFullFileName));
+        NewFullFileName := CopyStr(NewFullFileName.Replace('ö', TypeHelper.UriEscapeDataString('ö')), 1, MaxStrLen(NewFullFileName));
+        NewFullFileName := CopyStr(NewFullFileName.Replace('Ö', TypeHelper.UriEscapeDataString('Ö')), 1, MaxStrLen(NewFullFileName));
+        NewFullFileName := CopyStr(NewFullFileName.Replace('ü', TypeHelper.UriEscapeDataString('ü')), 1, MaxStrLen(NewFullFileName));
+        NewFullFileName := CopyStr(NewFullFileName.Replace('Ü', TypeHelper.UriEscapeDataString('Ü')), 1, MaxStrLen(NewFullFileName));
+        NewFullFileName := CopyStr(NewFullFileName.Replace('ß', TypeHelper.UriEscapeDataString('ß')), 1, MaxStrLen(NewFullFileName));
+
+        OnAfterConvertCharsForURL(ABSBlobClient, FullFileName, NewFullFileName);
+
+        exit(NewFullFileName);
+    end;
+
+    /// <summary>
     /// Creates an account SAS (Shared Access Signature) for authorizing HTTP request to Azure Storage Services.
     /// </summary>
     /// <param name="URL">The URL to connect a ABS via SAS</param>
@@ -751,6 +787,16 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
 
     [IntegrationEvent(false, false)]
     local procedure OnArchiveFileOnBeforeCopyBlob(var ArchiveFileName: Text; FullFileName: Text[2048])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeConvertCharsForURL(var ABSBlobClient: Codeunit System.Azure.Storage."ABS Blob Client"; FullFileName: Text[2048]; var NewFullFileName: Text[2048]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterConvertCharsForURL(var ABSBlobClient: Codeunit System.Azure.Storage."ABS Blob Client"; FullFileName: Text[2048]; var NewFullFileName: Text[2048])
     begin
     end;
 
