@@ -1537,11 +1537,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
         ReleaseTransferDocument: Codeunit "Release Transfer Document";
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
-        Assignable, QtyToAssign : Decimal;
+        AssignableOnLine, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NotScannedErr: Label 'Please Scan Items first!';
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
         ProcessLineTxt: Label 'Processing lines';
+        OverreceiptErr: Label 'The quantity you scanned is greater than the quantity you can ship/receive.';
 
     begin
         ResetQtyOnLines(BETFNScanCheckHeader);
@@ -1584,45 +1585,53 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     TransferLine.Get(BETFNScanCheckLine."Source ID", NewLineNo);
                 end;
 
-            // Fill Qty on Transfer Lines depending on ship vs receive 
-            case BETFNScanCheckHeader."Scan Check Process Type" of
-                BETFNScanCheckHeader."Scan Check Process Type"::Shipment:
-                    begin
-                        // Set max. possible assignable qty 
-                        Assignable := TransferLine."Outstanding Quantity";
+            if TransferLine.FindSet(true) then
+                repeat
+                    // Fill Qty on Transfer Lines depending on ship vs receive 
+                    case BETFNScanCheckHeader."Scan Check Process Type" of
+                        BETFNScanCheckHeader."Scan Check Process Type"::Shipment:
+                            begin
+                                // Set max. possible assignable qty 
+                                AssignableOnLine := TransferLine.Quantity - TransferLine."Quantity Shipped";
 
-                        if (Assignable >= QtyToAssign) and (Assignable > 0) then begin
-                            TransferLine.Validate("Qty. to Ship", QtyToAssign);
-                            QtyToAssign := 0;
-                        end else begin
-                            TransferLine.Validate("Qty. to Ship", Assignable);
-                            QtyToAssign := QtyToAssign - Assignable;
-                        end;
+                                if (AssignableOnLine >= QtyToAssign) and (AssignableOnLine > 0) then begin
+                                    TransferLine.Validate("Qty. to Ship", QtyToAssign);
+                                    QtyToAssign := 0;
+                                end else begin
+                                    TransferLine.Validate("Qty. to Ship", AssignableOnLine);
+                                    QtyToAssign := QtyToAssign - AssignableOnLine;
+                                end;
 
-                        if QtyToAssign > 0 then
-                            TransferLine.Validate(Quantity, TransferLine.Quantity + QtyToAssign);
+                                TransferLine.Modify();
+                            end;
+                        BETFNScanCheckHeader."Scan Check Process Type"::Receive:
+                            begin
+                                AssignableOnLine := TransferLine."Quantity Shipped" - TransferLine."Quantity Received";
 
-                        TransferLine.Modify();
+                                if (AssignableOnLine >= QtyToAssign) and (AssignableOnLine > 0) then begin
+                                    TransferLine.Validate("Qty. to Receive", QtyToAssign);
+                                    QtyToAssign := 0;
+                                end else begin
+                                    TransferLine.Validate("Qty. to Receive", AssignableOnLine);
+                                    QtyToAssign := QtyToAssign - AssignableOnLine;
+                                end;
+
+                                TransferLine.Modify();
+                            end;
                     end;
-                BETFNScanCheckHeader."Scan Check Process Type"::Receive:
-                    begin
-                        // Set max possible assignable qty 
-                        Assignable := TransferLine."Quantity Shipped" - TransferLine."Quantity Received";
+                until (TransferLine.Next() = 0) or (QtyToAssign = 0);
 
-                        if (Assignable >= QtyToAssign) and (Assignable > 0) then begin
-                            TransferLine.Validate("Qty. to Receive", QtyToAssign);
-                            QtyToAssign := 0;
-                        end else begin
-                            TransferLine.Validate("Qty. to Receive", Assignable);
-                            QtyToAssign := QtyToAssign - Assignable;
-                        end;
+            if QtyToAssign > 0 then
+                if BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Receive then
+                    Error(OverreceiptErr)
+                else begin
+                    TransferLine.Validate("Quantity", TransferLine.Quantity + QtyToAssign);
+                    TransferLine.Validate("Qty. to Ship", TransferLine."Qty. to Ship");
+                    TransferLine.Modify();
+                    QtyToAssign := 0;
+                end;
 
-                        if QtyToAssign > 0 then
-                            TransferLine.Validate(Quantity, TransferLine.Quantity + QtyToAssign);
 
-                        TransferLine.Modify();
-                    end;
-            end;
             ScanCheckLine2.Get(BETFNScanCheckLine."Document No.", BETFNScanCheckLine."Line No.");
             ScanCheckLine2."Line processed" := true;
             ScanCheckLine2.Modify();
@@ -1663,7 +1672,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     end;
 
     // TODO refactor!
-    local procedure PostScanDocTransferReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
+    local procedure PostScanDocTransferReceipt(var
+                                                   BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
         BETFNIdentificationCard: Record "BET FN Identification Card";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
@@ -1801,8 +1811,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             end else
                 // For each SKU (with different source Nos.) in WarehouseReceiptLine
                 if not WarehouseReceiptLine.IsEmpty() then begin
-                    WarehouseReceiptLine.CalcSums(Quantity);
-                    WarehouseReceiptLine.CalcSums("Qty. Received");
+                    WarehouseReceiptLine.CalcSums(Quantity, "Qty. Received");
 
                     //Prüfen, ob ggf. bereits zugewiesene Mengen
                     Assignable := WarehouseReceiptLine.Quantity - WarehouseReceiptLine."Qty. Received";
@@ -1854,36 +1863,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         DialogMgt.CloseDialog();
     end;
 
-    // TODO refactor!
     [Obsolete('#33558 Resolve warnings. TODO Refactor.', '24.4')]
     local procedure PostScanDocPrintjob(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
-    // var
-    //     Printjob_LT: Record "BET FN Label Print Job Header";
-    //     ScanCheckLine_LT: Record "BET FN Scan Check Line";
-    //     DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-    //     Text003_L: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.';
-    //     Text002_L: Label 'Verarbeite Zeilen';
-    //      NotScannedErr: Label 'Please Scan Items first!';
     begin
-        //wird gerade umgestellt
-        // Printjob_LT.Get(ScanCheckHeader_PT."Source ID");
-        // ScanCheckLine_LT.Reset();
-        // ScanCheckLine_LT.SetRange("Document No.",ScanCheckHeader_PT."Document No.");
-        // ScanCheckLine_LT.SetRange("Line Type",ScanCheckLine_LT."Line Type"::SKU);
-        // ScanCheckLine_LT.SetFilter("Qty. Recorded",'<>%1',0);
-        // ScanCheckLine_LT.SetRange("Line processed",false);
-        // if ScanCheckLine_LT.FindSet(true,false) then begin
-        //  Clear(DialogMgt_LC);
-        //  DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(),Text002_L);
-        //  repeat
-        //    CreatePrintjob_LC.InsertItemToPrintjob(Printjob_LT,ScanCheckLine_LT."Item No.",ScanCheckHeader_PT."Store Location Code",ScanCheckLine_LT.Colour,ScanCheckLine_LT."Size Run",
-        //                                           ScanCheckLine_LT.Size,1,ScanCheckLine_LT."Qty. Recorded");
-        //    DialogMgt_LC.UpdateDialog(0);
-        //  until ScanCheckLine_LT.Next() = 0;
-        //  Printjob_LT.Status := Printjob_LT.Status::Prepared;
-        //  Printjob_LT.Modify()BETFN;
-        // end;
-        // DialogMgt_LC.CloseDialog;
     end;
 
     // TODO refactor!
