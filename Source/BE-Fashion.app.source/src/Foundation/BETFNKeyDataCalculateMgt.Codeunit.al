@@ -300,6 +300,7 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
         ValueEntry: Record "Value Entry";
+        GLSetup: Record "General Ledger Setup";
     begin
         AverageCostLCY := 0;
         ItemLedgerEntry.Reset();
@@ -317,7 +318,8 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
             ValueEntry.CalcSums("Item Ledger Entry Quantity");
             if ValueEntry."Item Ledger Entry Quantity" > 0 then begin
                 ValueEntry.CalcSums("Cost Amount (Actual)", "Cost Amount (Expected)");
-                AverageCostLCY := Round(((ValueEntry."Cost Amount (Actual)" + ValueEntry."Cost Amount (Expected)")) / ValueEntry."Item Ledger Entry Quantity");
+                GLSetup.Get();
+                AverageCostLCY := Round(((ValueEntry."Cost Amount (Actual)" + ValueEntry."Cost Amount (Expected)")) / ValueEntry."Item Ledger Entry Quantity", GLSetup."Unit-Amount Rounding Precision");
 
                 if AverageCostLCY < 0 then
                     AverageCostLCY := 0;
