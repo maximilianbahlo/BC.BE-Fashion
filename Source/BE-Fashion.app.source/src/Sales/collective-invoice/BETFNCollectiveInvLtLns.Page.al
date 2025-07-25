@@ -6,11 +6,12 @@ page 5407842 "BET FN Collective Inv Lt Lns"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Collective Invoice List Lines';
     PageType = List;
     SourceTable = "BET FN Collective Inv Lt Ln";
     Extensible = true;
+    Editable = false;
 
     layout
     {

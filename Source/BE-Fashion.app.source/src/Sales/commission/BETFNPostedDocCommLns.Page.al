@@ -5,7 +5,7 @@
 page 5232632 "BET FN Posted Doc Comm Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Posted Document Commission Lines';
     Editable = false;
     PageType = List;

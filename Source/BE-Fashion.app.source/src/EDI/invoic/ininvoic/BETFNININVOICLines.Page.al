@@ -6,7 +6,7 @@ page 5079492 "BET FN IN INVOIC Lines"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'IN INVOIC Lines';
     DeleteAllowed = false;
     Editable = false;

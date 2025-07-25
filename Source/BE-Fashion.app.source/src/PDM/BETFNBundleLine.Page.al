@@ -5,9 +5,9 @@
 page 5079218 "BET FN Bundle Line"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
-    Caption = 'Bundle Line';
+    Caption = 'Bundle Lines';
     PageType = Worksheet;
     SourceTable = "BET FN Bundle Line";
     Extensible = true;

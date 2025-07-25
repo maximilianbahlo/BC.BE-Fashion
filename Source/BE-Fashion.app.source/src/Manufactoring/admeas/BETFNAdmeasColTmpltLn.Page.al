@@ -5,8 +5,8 @@
 page 5138699 "BET FN Admeas Col Tmplt Ln"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
-    Caption = 'Admeas. Column Template Line';
+    UsageCategory = None;
+    Caption = 'Admeas. Column Template Lines';
     PageType = List;
     SourceTable = "BET FN Admeas Col Tmplt Ln";
     Extensible = true;

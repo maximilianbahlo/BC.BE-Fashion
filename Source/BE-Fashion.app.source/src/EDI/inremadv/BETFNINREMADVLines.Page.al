@@ -6,7 +6,7 @@ page 5232595 "BET FN IN REMADV Lines"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'IN REMADV Lines';
     DeleteAllowed = false;
     Editable = false;

@@ -5,7 +5,7 @@
 page 5407797 "BET FN Admeas Prod Rec Txt"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Admeas. Prod. Rec. Text Lines';
     DelayedInsert = true;

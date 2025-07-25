@@ -6,7 +6,7 @@ page 5232630 "BET FN Document Commission Lns"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Document Commission Lines';
     PageType = List;
     SourceTable = "BET FN Document Commission Ln";

@@ -5,7 +5,7 @@
 page 5138726 "BET FN Collection"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Collection';
     PageType = ListPlus;
     SourceTable = "BET FN Collection Header";

@@ -5,7 +5,7 @@
 page 5079278 "BET FN Branch Ranking Lines"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Branch Ranking Lines';
     DataCaptionFields = "Code";
     PageType = List;

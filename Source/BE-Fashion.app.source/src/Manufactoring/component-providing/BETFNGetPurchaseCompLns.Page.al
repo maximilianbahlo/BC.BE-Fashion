@@ -6,7 +6,7 @@ page 5407832 "BET FN Get Purchase Comp Lns"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Get Purchase Component Lines';
     Editable = false;
     PageType = List;

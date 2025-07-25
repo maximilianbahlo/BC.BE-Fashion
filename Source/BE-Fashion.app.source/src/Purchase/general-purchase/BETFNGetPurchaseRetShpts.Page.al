@@ -6,7 +6,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Get Purch. Return Shipments';
     PageType = List;
     SourceTable = "Return Shipment Header";

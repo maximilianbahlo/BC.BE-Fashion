@@ -5,7 +5,7 @@
 page 5079298 "BET FN Distrn Attd Ord Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Distrib. Attached Order Lines';
     DeleteAllowed = false;
     InsertAllowed = false;

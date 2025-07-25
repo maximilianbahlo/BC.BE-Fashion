@@ -5,7 +5,7 @@
 page 5232635 "BET FN Commission Calcu Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Commission Calculation Lines';
     DeleteAllowed = false;
     Editable = false;

@@ -6,7 +6,7 @@ page 5079254 "BET FN Price Mgt Dtl Lns"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Price Management Detail Lines';
     Editable = false;
     PageType = List;

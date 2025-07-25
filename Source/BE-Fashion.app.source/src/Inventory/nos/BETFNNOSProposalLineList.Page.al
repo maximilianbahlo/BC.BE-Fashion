@@ -5,7 +5,7 @@
 page 5079377 "BET FN NOS Proposal Line List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'NOS Proposal Line List';
     Editable = false;
     PageType = List;

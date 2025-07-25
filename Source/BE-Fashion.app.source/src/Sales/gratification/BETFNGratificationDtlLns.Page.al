@@ -6,7 +6,7 @@ page 5079249 "BET FN Gratification Dtl Lns"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Gratification Detail Lines';
     DataCaptionFields = "Document No.";
     Editable = false;

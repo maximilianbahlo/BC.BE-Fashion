@@ -6,7 +6,7 @@ page 5138679 "BET FN Colour Position"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Colour Position';
     DelayedInsert = true;
     PageType = List;

@@ -5,7 +5,7 @@
 page 5079323 "BET FN Label Prt Job Trkg Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Label Print Job Tracking Lines';
     PageType = Worksheet;

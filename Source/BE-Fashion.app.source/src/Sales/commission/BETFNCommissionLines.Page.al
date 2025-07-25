@@ -5,7 +5,7 @@
 page 5079326 "BET FN Commission Lines"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Commission Lines';
     PageType = List;
 #pragma warning disable AL0432

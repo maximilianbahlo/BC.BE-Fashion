@@ -899,6 +899,28 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                         Page.RunModal(0, BETFNProductPlanning);
                 end;
             }
+
+            action("BET FN Order Proposal Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Order Proposal Lines';
+                ToolTip = 'Order Proposal Lines';
+                Image = MakeOrder;
+
+                RunObject = page "BET FN Order Proposal Lines";
+                RunPageLink = "Item No." = field("No.");
+            }
+
+            action("BET FN Purchase Component Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Purchase Component Lines';
+                ToolTip = 'Purchase Component Lines';
+                Image = Components;
+
+                RunObject = page "BET FN Purchase Comp Lns Lt";
+                RunPageLink = "Item No." = field("No.");
+            }
         }
         addafter("Return Orders")
         {

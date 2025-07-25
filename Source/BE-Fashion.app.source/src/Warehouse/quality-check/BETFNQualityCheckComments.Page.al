@@ -5,7 +5,7 @@
 page 5232680 "BET FN Quality Check Comments"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Quality Check Comments';
     SourceTable = "BET FN Quality Check Cmt Ln";

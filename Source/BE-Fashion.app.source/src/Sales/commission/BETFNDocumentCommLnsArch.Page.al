@@ -5,7 +5,7 @@
 page 5232631 "BET FN Document Comm Lns Arch"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Document Commission Lines Archive';
     Editable = false;
     PageType = List;
