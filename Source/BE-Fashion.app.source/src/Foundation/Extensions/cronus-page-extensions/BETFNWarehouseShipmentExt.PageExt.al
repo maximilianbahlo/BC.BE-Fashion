@@ -607,7 +607,11 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 ApplicationArea = All;
                 Caption = 'Delivery Information';
                 ToolTip = 'Delivery Information';
+                Visible = false;
                 Image = PrintForm;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#39159 Pending removal - Will be removed at version 29.3';
+                ObsoleteTag = '26.3';
 
                 trigger OnAction()
                 var
@@ -656,7 +660,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             actionref("BET FN Picking Document_Promoted"; "BET FN Picking Document")
             {
             }
+#pragma warning disable AL0432
             actionref("BET FN Delivery Information_Promoted"; "BET FN Delivery Information")
+#pragma warning restore AL0432
             {
             }
         }
