@@ -1009,7 +1009,13 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         Number_L: Decimal;
         InputMustBeNumericErr: Label 'The Input must be numeric.';
         SizeMustNotBeEmptyErr: Label 'Size must not be empty.';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeTestCell(MatrixLine_PT, FieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         MatrixLineSize_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
         MatrixLineSize_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
         MatrixLineSize_LT.SetRange("Document No.", MatrixLine_PT."Document No.");
@@ -1388,6 +1394,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterTestCell(BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; BETFNPurchaseLineMatrix_Size: Record "BET FN Purchase Line Matrix"; Size: Code[10]; Quantity: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestCell(BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; FieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
