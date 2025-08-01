@@ -26,6 +26,7 @@ codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
         if not Rec.IsTemporary() then
             if RunTrigger then
                 // [email]
-                BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Cr.Memo Header", Rec.SystemId, false, "BET FN Email Doc. Entry Type"::Default);
+                BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(
+                    Rec."No.", Database::"Sales Cr.Memo Header", Rec.SystemId, false, "BET FN Email Doc. Entry Type"::Default);
     end;
 }

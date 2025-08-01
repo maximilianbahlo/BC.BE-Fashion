@@ -428,7 +428,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
                 exit;
         end;
 
-        EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"BET FN Package Header Archive", BETFNPackageHeaderArchive.SystemId, true, "BET FN Email Doc. Entry Type"::"Rec.Package");
+        EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(
+            BETFNPackageHeaderArchive."No.", Database::"BET FN Package Header Archive", BETFNPackageHeaderArchive.SystemId, true, "BET FN Email Doc. Entry Type"::"Rec.Package");
         if (EmailDocEntryNo <> 0) and ManualCall then begin
             //Send e-mail immediately
             BETFNEmailDocumentEntry.SetRange("Entry No.", EmailDocEntryNo);

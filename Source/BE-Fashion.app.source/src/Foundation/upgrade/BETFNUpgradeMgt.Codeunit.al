@@ -312,6 +312,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeFNReplenishmentBy();
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeFNReplenishmentByTag());
         end;
+
+        // Add Source No. to BET FN Email Document Entry
+        if not UpgradeTagMgt.HasDatabaseUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag()) then begin
+            UpgradeBETFNEmailDocumentEntryWithSourceNo();
+            UpgradeTagMgt.SetDatabaseUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2389,6 +2395,82 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Upgrade FN Replenishment By
 
+    #region Upgrade BET FN Email Document Entry
+
+    local procedure GetUpgradeBETFNEmailDocumentEntryTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-35373-UpgradeBETFNEmailDocumentEntry-20250731');
+    end;
+
+    local procedure UpgradeBETFNEmailDocumentEntryWithSourceNo()
+    var
+        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+    begin
+        if not BETFNEmailDocumentEntry.FindSet() then
+            exit;
+
+        repeat
+            if BETFNEmailDocumentEntry."Source No." = '' then begin
+                GetSourceNoForEmailEntry(BETFNEmailDocumentEntry);
+                BETFNEmailDocumentEntry.Modify(true);
+            end;
+        until BETFNEmailDocumentEntry.Next() = 0;
+    end;
+
+    local procedure GetSourceNoForEmailEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
+    var
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        case BETFNEmailDocumentEntry."Source Type" of
+            Database::"Sales Header":
+                begin
+                    SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+
+                    case BETFNEmailDocumentEntry."Entry Type" of
+                        BETFNEmailDocumentEntry."Entry Type"::"Req.Start":
+                            BETFNEmailDocumentEntry."Source No." := CopyStr(SalesHeader."External Document No.", 1, MaxStrLen(BETFNEmailDocumentEntry."Source No."));
+                        BETFNEmailDocumentEntry."Entry Type"::"Req.Fail":
+                            BETFNEmailDocumentEntry."Source No." := CopyStr(SalesHeader."External Document No.", 1, MaxStrLen(BETFNEmailDocumentEntry."Source No."));
+                        else
+                            BETFNEmailDocumentEntry."Source No." := SalesHeader."No.";
+                    end;
+                end;
+            Database::"Sales Invoice Header":
+                begin
+                    SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    BETFNEmailDocumentEntry."Source No." := SalesInvoiceHeader."No.";
+                end;
+            Database::"Sales Cr.Memo Header":
+                begin
+                    SalesCrMemoHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    BETFNEmailDocumentEntry."Source No." := SalesCrMemoHeader."No.";
+                end;
+            Database::"BET FN Package Header Archive":
+                begin
+                    BETFNPackageHeaderArchive.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    BETFNEmailDocumentEntry."Source No." := BETFNPackageHeaderArchive."No.";
+                end;
+            Database::"Posted Whse. Shipment Header":
+                begin
+                    PostedWhseShipmentHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+
+                    case BETFNEmailDocumentEntry."Entry Type" of
+                        BETFNEmailDocumentEntry."Entry Type"::"Inh.Coll.":
+                            BETFNEmailDocumentEntry."Source No." := CopyStr(PostedWhseShipmentHeader."External Document No.", 1, MaxStrLen(BETFNEmailDocumentEntry."Source No."));
+                        else
+                            BETFNEmailDocumentEntry."Source No." := PostedWhseShipmentHeader."No.";
+                    end;
+                end;
+        end;
+    end;
+
+    #endregion Upgrade BET FN Email Document Entry
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2440,5 +2522,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetTransferCommissionLineTag());
         PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
         PerCompanyUpgradeTags.Add(GetUpgradeFNReplenishmentByTag());
+        PerCompanyUpgradeTags.Add(GetUpgradeBETFNEmailDocumentEntryTag());
     end;
 }

@@ -106,6 +106,11 @@ table 5079422 "BET FN Email Document Entry"
             Caption = 'Manually created Entry';
             ToolTip = 'Specifies if the entry was created manually.';
         }
+        field(40; "Source No."; Code[20])
+        {
+            Caption = 'Source No.';
+            ToolTip = 'Specifies the Source No.';
+        }
     }
 
     keys

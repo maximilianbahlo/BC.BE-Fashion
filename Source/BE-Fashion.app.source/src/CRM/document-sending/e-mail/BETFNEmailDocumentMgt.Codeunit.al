@@ -74,7 +74,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                 Error(CancelledByUserErr);
 
         if EntryNo = 0 then
-            EntryNo := CreateEmailDocumentEntry(SourceType, SourceSystemId, true, "BET FN Email Doc. Entry Type"::Default);
+            EntryNo := CreateEmailDocumentEntryWithSourceNo(SourceNo, SourceType, SourceSystemId, true, "BET FN Email Doc. Entry Type"::Default);
 
         //E - Mail sofort senden
         BETFNEmailDocumentEntry.Get(EntryNo);
@@ -83,6 +83,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         Message(EmailWasSentMsg);
     end;
 
+    [Obsolete('#35373 Pending removal - Reason: Use CreateEmailDocumentEntryWithSourceNo instead (will be removed on version 29.3)', '26.3')]
     /// <summary>
     /// Creates a new Email document entry.
     /// </summary>
@@ -92,9 +93,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <returns>The entry no. of the newly created email document entry.</returns>
     procedure CreateEmailDocumentEntry(SourceType: Integer; SourceSystemId: Guid; Manual: Boolean): Integer
     begin
+#pragma warning disable AL0432
         exit(CreateEmailDocumentEntry(SourceType, SourceSystemId, Manual, "BET FN Email Doc. Entry Type"::Default));
+#pragma warning restore AL0432
     end;
 
+    [Obsolete('#35373 Pending removal - Reason: Use CreateEmailDocumentEntryWithSourceNo instead (will be removed on version 29.3)', '26.3')]
     /// <summary>
     /// Creates a new Email document entry.
     /// </summary>
@@ -125,6 +129,54 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNEmailDocumentEntry."Source SystemId" := SourceSystemId;
         BETFNEmailDocumentEntry."Created Entry Manual" := Manual;
         BETFNEmailDocumentEntry."Entry Type" := EntryType;
+        BETFNEmailDocumentEntry.Insert(true);
+
+        exit(BETFNEmailDocumentEntry."Entry No.");
+    end;
+
+    /// <summary>
+    /// Creates a new Email document entry.
+    /// </summary>
+    /// <param name="SourceType"></param>
+    /// <param name="SourceSystemId"></param>
+    /// <param name="Manual"></param>
+    /// <returns>The entry no. of the newly created email document entry.</returns>
+    procedure CreateEmailDocumentEntryWithSourceNo(SourceNo: Code[20]; SourceType: Integer; SourceSystemId: Guid; Manual: Boolean): Integer
+    begin
+        exit(CreateEmailDocumentEntryWithSourceNo(SourceNo, SourceType, SourceSystemId, Manual, "BET FN Email Doc. Entry Type"::Default));
+    end;
+
+    /// <summary>
+    /// Creates a new Email document entry.
+    /// </summary>
+    /// <param name="SourceType"></param>
+    /// <param name="SourceSystemId"></param>
+    /// <param name="Manual"></param>
+    /// <param name="EntryType"></param>
+    /// <returns>The entry no. of the newly created email document entry.</returns>
+    internal procedure CreateEmailDocumentEntryWithSourceNo(SourceNo: Code[20]; SourceType: Integer; SourceSystemId: Guid; Manual: Boolean; EntryType: Enum "BET FN Email Doc. Entry Type"): Integer
+    var
+        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        EntryNo: Integer;
+    begin
+        //direkter Aufruf C 80 mit manual = false
+        if SourceType = 0 then
+            exit;
+
+        //Prüfung ob E-Mail Versand notwendig
+        if not Manual then
+            if not CheckSendEmailNecessary(SourceType, SourceSystemId) then
+                exit;
+
+        if ExistsEmailDocumentEntry(SourceType, SourceSystemId, EntryType, EntryNo) then
+            exit(EntryNo);
+
+        BETFNEmailDocumentEntry.Init();
+        BETFNEmailDocumentEntry."Source Type" := SourceType;
+        BETFNEmailDocumentEntry."Source SystemId" := SourceSystemId;
+        BETFNEmailDocumentEntry."Created Entry Manual" := Manual;
+        BETFNEmailDocumentEntry."Entry Type" := EntryType;
+        BETFNEmailDocumentEntry."Source No." := SourceNo;
         BETFNEmailDocumentEntry.Insert(true);
 
         exit(BETFNEmailDocumentEntry."Entry No.");
@@ -390,34 +442,41 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         BETFNEmailDocumentEntry.TestField("Email Sent", false);
         BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
+        BETFNEmailDocumentEntry."Error Email Sent" := true;
+        BETFNEmailDocumentEntry.Modify();
 
-        // Get Mail Data
-        GetMailData(BETFNEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
+        if NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry) then begin
 
-        OnAfterSetMailValues(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
+            // Get Mail Data
+            GetMailData(BETFNEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
 
-        SetAndCheckTestMailAddress(BETFNEmailDocumentEntry, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
+            OnAfterSetMailValues(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
 
-        // Create PDF as attachment
-        if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
-            TempReportSelections.GetPdfReportForCust(
-                AttachmentBlob, ReportSelectionUsage,
-                SourceRecord, CustomerNo);
+            SetAndCheckTestMailAddress(BETFNEmailDocumentEntry, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
 
-            AttachmentBlob.CreateInStream(AttachmentStream);
-        end else
-            Error('No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and customer %2.', ReportSelectionUsage, CustomerNo);
+            // Create PDF as attachment
+            if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
+                TempReportSelections.GetPdfReportForCust(
+                    AttachmentBlob, ReportSelectionUsage,
+                    SourceRecord, CustomerNo);
 
-        // Create HTML body and set it
-        CreateAndSetHTMLBodyForMail(ReportSelectionUsage, BodyBlob, CustomerNo, BodyText, SourceRecord);
+                AttachmentBlob.CreateInStream(AttachmentStream);
+            end else
+                Error('No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and customer %2.', ReportSelectionUsage, CustomerNo);
 
-        if NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry, DocumentNo) then
+            // Create HTML body and set it
+            CreateAndSetHTMLBodyForMail(ReportSelectionUsage, BodyBlob, CustomerNo, BodyText, SourceRecord);
+
             // Create Standard Email Message
             SendEmailDocument(SendToAddress, EmailSubject, FileName, BodyText, AttachmentStream);
 
-        BETFNEmailDocumentEntry.Validate("Error Email Sent", false);
-        BETFNEmailDocumentEntry.Validate("Email Sent", true);
-        BETFNEmailDocumentEntry.Modify();
+            // Update Email document entry
+            BETFNEmailDocumentEntry.Validate("Error Email Sent", false);
+            BETFNEmailDocumentEntry.Validate("Email Sent", true);
+            BETFNEmailDocumentEntry.Modify();
+        end;
+
+        BETFNEmailDocumentEntry.Get(BETFNEmailDocumentEntry."Entry No.");
 
         Commit();
 
@@ -706,7 +765,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
             StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, BodyBlob, CopyStr(CreateHTMLFileName(FileName), 1, 250));
     end;
 
-    local procedure NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; DocumentNo: Code[20]): Boolean
+    local procedure NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"): Boolean
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesHeader: Record "Sales Header";
@@ -716,27 +775,86 @@ codeunit 5079207 "BET FN Email Document Mgt"
             BETFNEmailDocumentEntry."Source Type" of
             Database::"Sales Invoice Header":
                 begin
-                    SalesInvoiceHeader.Get(DocumentNo);
+                    SalesInvoiceHeader.Get(BETFNEmailDocumentEntry."Source No.");
                     SalesInvoiceHeader.SetRecFilter();
-                    SalesInvoiceHeader.EmailRecords(true);
+                    SalesInvoiceHeader.EmailRecords(false);
                     exit(false);
                 end;
             Database::"Sales Cr.Memo Header":
                 begin
-                    SalesCrMemoHeader.Get(DocumentNo);
+                    SalesCrMemoHeader.Get(BETFNEmailDocumentEntry."Source No.");
                     SalesCrMemoHeader.SetRecFilter();
-                    SalesCrMemoHeader.EmailRecords(true);
+                    SalesCrMemoHeader.EmailRecords(false);
                     exit(false);
                 end;
             Database::"Sales Header":
                 begin
-                    SalesHeader.Get(DocumentNo);
+                    SalesHeader.Get(BETFNEmailDocumentEntry."Source No.");
                     SalesHeader.SetRecFilter();
-                    SalesHeader.EmailRecords(true);
+                    SalesHeader.EmailRecords(false);
                     exit(false);
                 end;
         end;
         exit(true);
+    end;
+
+    local procedure UseTestEmailFromFashionSetup(var TestSendToMail: Text[250]): Boolean;
+    var
+        BETFNFashionSetupLocal: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetupLocal.Get();
+
+        if BETFNFashionSetupLocal."Test Database" then begin
+            BETFNFashionSetupLocal.TestField("Test E-Mail Address");
+            TestSendToMail := BETFNFashionSetupLocal."Test E-Mail Address";
+            exit(true);
+        end;
+
+        exit(false);
+    end;
+
+    procedure ChangeMailSendTo(var TempEmailItem: Record "Email Item" temporary; var IsFromPostedDoc: Boolean; var PostedDocNo: Code[20]; var HideDialog: Boolean; var ReportUsage: Integer)
+    var
+        TestSendToMail: Text[250];
+        IsHandled: Boolean;
+    begin
+        OnBeforeChangeMailSendTo(TempEmailItem, IsFromPostedDoc, PostedDocNo, HideDialog, ReportUsage, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        if UseTestEmailFromFashionSetup(TestSendToMail) then
+            TempEmailItem.Validate("Send to", TestSendToMail);
+
+        OnAfterChangeMailSendTo(TempEmailItem, IsFromPostedDoc, PostedDocNo, HideDialog, ReportUsage);
+    end;
+
+    procedure UpdateEmailDocumentEntryAfterSentMailSuccessfully(TempEmailItem: Record "Email Item" temporary; PostedDocNo: Code[20]; ReportUsage: Integer)
+    var
+        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        ReportSelections: Record "Report Selections";
+    begin
+        BETFNEmailDocumentEntry.Reset();
+        BETFNEmailDocumentEntry.SetCurrentKey("Source No.", "Source Type");
+        case
+            ReportUsage of
+            ReportSelections.Usage::"S.Invoice".AsInteger():
+                BETFNEmailDocumentEntry.SetRange("Source Type", Database::"Sales Invoice Header");
+            ReportSelections.Usage::"S.Cr.Memo".AsInteger():
+                BETFNEmailDocumentEntry.SetRange("Source Type", Database::"Sales Cr.Memo Header");
+            ReportSelections.Usage::"S.Order".AsInteger():
+                BETFNEmailDocumentEntry.SetRange("Source Type", Database::"Sales Header");
+        end;
+        BETFNEmailDocumentEntry.SetRange("Source No.", PostedDocNo);
+        BETFNEmailDocumentEntry.SetRange("Email Sent", false);
+        BETFNEmailDocumentEntry.SetRange("Reset Email Send", false);
+
+        if BETFNEmailDocumentEntry.FindFirst() then begin
+            // Update Email document entry if send successfully
+            BETFNEmailDocumentEntry.Validate("Error Email Sent", false);
+            BETFNEmailDocumentEntry.Validate("Email Sent", true);
+            BETFNEmailDocumentEntry.Modify();
+        end;
     end;
 
     [IntegrationEvent(false, false)]
@@ -787,5 +905,15 @@ codeunit 5079207 "BET FN Email Document Mgt"
     local procedure HandleOnOnSetIsHandlingGetEmailBodyCustomer(var Result: Boolean)
     begin
         BETFNEmailDocumentSI.GetBodyMode(Result);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChangeMailSendTo(var TempEmailItem: Record "Email Item" temporary; var IsFromPostedDoc: Boolean; var PostedDocNo: Code[20]; var HideDialog: Boolean; var ReportUsage: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterChangeMailSendTo(var TempEmailItem: Record "Email Item" temporary; var IsFromPostedDoc: Boolean; var PostedDocNo: Code[20]; var HideDialog: Boolean; var ReportUsage: Integer)
+    begin
     end;
 }

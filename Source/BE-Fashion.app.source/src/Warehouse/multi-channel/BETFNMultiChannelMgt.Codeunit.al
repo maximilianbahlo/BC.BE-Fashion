@@ -281,7 +281,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                 exit;
         end;
 
-        EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader.SystemId, true, "BET FN Email Doc. Entry Type"::"Inh.Coll.");
+        EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(PostedWhseShipmentHeader."No.", Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader.SystemId, true, "BET FN Email Doc. Entry Type"::"Inh.Coll.");
         if (EmailDocEntryNo <> 0) and ManualCall then begin
             //Send e-mail immediately
             BETFNEmailDocumentEntry.SetRange("Entry No.", EmailDocEntryNo);
@@ -334,9 +334,9 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         end;
 
         if FailedRequest then
-            EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Header", SalesHeader.SystemId, true, "BET FN Email Doc. Entry Type"::"Req.Fail")
+            EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(SalesHeader."No.", Database::"Sales Header", SalesHeader.SystemId, true, "BET FN Email Doc. Entry Type"::"Req.Fail")
         else
-            EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Header", SalesHeader.SystemId, true, "BET FN Email Doc. Entry Type"::"Req.Start");
+            EmailDocEntryNo := BETFNEmailDocumentMgt.CreateEmailDocumentEntryWithSourceNo(SalesHeader."No.", Database::"Sales Header", SalesHeader.SystemId, true, "BET FN Email Doc. Entry Type"::"Req.Start");
 
         if (EmailDocEntryNo <> 0) and ManualCall then begin
             //Send e-mail immediately

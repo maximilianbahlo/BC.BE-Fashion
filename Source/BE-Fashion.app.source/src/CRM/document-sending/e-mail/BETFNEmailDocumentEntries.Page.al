@@ -31,8 +31,12 @@ page 5232566 "BET FN Email Document Entries"
                 field("Source Type Name"; Rec."Source Type Name")
                 {
                 }
+                field("Source No."; Rec."Source No.")
+                {
+                }
                 field("Source SystemId"; Rec."Source SystemId")
                 {
+                    Visible = false;
                 }
                 field("Created At"; Rec.SystemCreatedAt)
                 {
