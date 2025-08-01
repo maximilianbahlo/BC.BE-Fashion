@@ -29,7 +29,7 @@ $global:PARAMS_PROJECT = @{
 # Defines the repositories you want to clone
 $global:PARAMS_REPOS = @(
     "https://github.com/BE-terna-OneBC/BC.BE-Fashion.git",
-    "https://github.com/BE-terna-OneBC/BC.BE-Commerce.git"
+    "https://github.com/BE-terna-OneBC/BC.Commerce-Interface.git"
 )
 
 ####### 3. Environment Parameters #######
