@@ -48,6 +48,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             {
                 ApplicationArea = All;
             }
+            field("BET FN Main Material"; Rec."BET FN Main Material")
+            {
+                ApplicationArea = All;
+            }
             field("BET FN Retail Consignment Type"; Rec."BET FN Retail Consignment Type")
             {
                 ApplicationArea = All;
