@@ -45,9 +45,13 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 
                 if (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"BET FN Advice Line") and
                    (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"Transfer Line")
-                then
-                    Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, 1)
-                else begin
+                then begin
+                    OnBeforeChooseSelection(WhseReceiptLine_PT, Selection_L, IsHandled);
+                    if IsHandled then
+                        Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, Selection_L)
+                    else
+                        Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, 1);
+                end else begin
                     if not HideDialog_P then
                         if not ConfirmManagement.GetResponse(PostReceiptQst, false) then
                             exit;
@@ -91,6 +95,11 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWhsePostReceiptYesNo(var IsHandled: Boolean; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var HideDialog: Boolean; var IsPosted: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChooseSelection(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var Selection: Integer; var IsHandled: Boolean)
     begin
     end;
 }
