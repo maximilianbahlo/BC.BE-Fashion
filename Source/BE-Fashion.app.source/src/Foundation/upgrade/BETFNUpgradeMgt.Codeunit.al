@@ -314,9 +314,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         end;
 
         // Add Source No. to BET FN Email Document Entry
-        if not UpgradeTagMgt.HasDatabaseUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag()) then begin
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag()) then begin
             UpgradeBETFNEmailDocumentEntryWithSourceNo();
-            UpgradeTagMgt.SetDatabaseUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag());
+            UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag());
         end;
     end;
 
