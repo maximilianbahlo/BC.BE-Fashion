@@ -1195,7 +1195,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         if SalesInvoiceLine_PT.Type = SalesInvoiceLine_PT.Type::Item then begin
             Item_LT.Get(SalesInvoiceLine_PT."No.");
-            ColoursAssigned_LT.Get(SalesInvoiceLine_PT."No.", SalesInvoiceLine_PT."BET FN Colour");
+            if not ColoursAssigned_LT.Get(SalesInvoiceLine_PT."No.", SalesInvoiceLine_PT."BET FN Colour") then begin
+                ColoursAssigned_LT.Init();
+                ColoursAssigned_LT."Colour Description" := SalesInvoiceLine_PT."BET FN Colour Description";
+            end;
         end;
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
@@ -1677,7 +1680,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         if SalesCreditMemoLine_PT.Type = SalesCreditMemoLine_PT.Type::Item then begin
             Item_LT.Get(SalesCreditMemoLine_PT."No.");
-            ColoursAssigned_LT.Get(SalesCreditMemoLine_PT."No.", SalesCreditMemoLine_PT."BET FN Colour");
+            if not ColoursAssigned_LT.Get(SalesCreditMemoLine_PT."No.", SalesCreditMemoLine_PT."BET FN Colour") then begin
+                ColoursAssigned_LT.Init();
+                ColoursAssigned_LT."Colour Description" := SalesCreditMemoLine_PT."BET FN Colour Description";
+            end;
         end;
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';

@@ -778,7 +778,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         end;
 
         Item_LT.Get(SalesShipmentLine_PT."No.");
-        ColoursAssigned_LT.Get(SalesShipmentLine_PT."No.", SalesShipmentLine_PT."BET FN Colour");
 
         SalesShipmentHeader_LT.Get(SalesShipmentLine_PT."Document No.");
 
@@ -808,9 +807,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."Vendor Item No." := SalesShipmentLine_PT."No.";
         OUTDESADVLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesShipmentLine_PT."BET FN Size Run", SalesShipmentLine_PT."BET FN Size");
         OUTDESADVLine_LT.Colour := SalesShipmentLine_PT."BET FN Colour";
-        OUTDESADVLine_LT."Colour Descr." := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTDESADVLine_LT."Colour Descr."));
 
-        OUTDESADVLine_LT."Colour Descr." := ColoursAssigned_LT."Colour Description";
+        if ColoursAssigned_LT.Get(SalesShipmentLine_PT."No.", SalesShipmentLine_PT."BET FN Colour") then
+            OUTDESADVLine_LT."Colour Descr." := ColoursAssigned_LT."Colour Description"
+        else
+            OUTDESADVLine_LT."Colour Descr." := SalesShipmentLine_PT."BET FN Colour Description";
+
         OUTDESADVLine_LT."Item Descr." := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTDESADVLine_LT."Item Descr."));
         OUTDESADVLine_LT."Delivery Qty" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(ShippingQty_P), 1, MaxStrLen(OUTDESADVLine_LT."Delivery Qty"));
         OUTDESADVLine_LT."Measuring Unit" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesShipmentLine_PT."Unit of Measure Code");
@@ -991,7 +993,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVLineFromRetShptLine(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; ReturnShipmentLine_PT: Record "Return Shipment Line"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EDISetup_LT: Record "BET FN EDI Setup";
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
         Item_LT: Record Item;
@@ -1016,7 +1017,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."Source Line No." := SourceLineNo_P;
 
         Item_LT.Get(ReturnShipmentLine_PT."No.");
-        ColoursAssigned_LT.Get(ReturnShipmentLine_PT."No.", ReturnShipmentLine_PT."BET FN Colour");
 
         OUTDESADVLine_LT."Record Key" := ConstMessageName_L;
         OUTDESADVLine_LT."Position No." := Format(NextLineNo_P);
