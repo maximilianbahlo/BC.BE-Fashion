@@ -2428,9 +2428,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         case BETFNEmailDocumentEntry."Source Type" of
             Database::"Sales Header":
-                begin
-                    SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
-
+                if SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId") then
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Req.Start":
                             BETFNEmailDocumentEntry."Source No." := CopyStr(SalesHeader."External Document No.", 1, MaxStrLen(BETFNEmailDocumentEntry."Source No."));
@@ -2439,33 +2437,23 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                         else
                             BETFNEmailDocumentEntry."Source No." := SalesHeader."No.";
                     end;
-                end;
             Database::"Sales Invoice Header":
-                begin
-                    SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                if SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId") then
                     BETFNEmailDocumentEntry."Source No." := SalesInvoiceHeader."No.";
-                end;
             Database::"Sales Cr.Memo Header":
-                begin
-                    SalesCrMemoHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                if SalesCrMemoHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId") then
                     BETFNEmailDocumentEntry."Source No." := SalesCrMemoHeader."No.";
-                end;
             Database::"BET FN Package Header Archive":
-                begin
-                    BETFNPackageHeaderArchive.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                if BETFNPackageHeaderArchive.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId") then
                     BETFNEmailDocumentEntry."Source No." := BETFNPackageHeaderArchive."No.";
-                end;
             Database::"Posted Whse. Shipment Header":
-                begin
-                    PostedWhseShipmentHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
-
+                if PostedWhseShipmentHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId") then
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Inh.Coll.":
                             BETFNEmailDocumentEntry."Source No." := CopyStr(PostedWhseShipmentHeader."External Document No.", 1, MaxStrLen(BETFNEmailDocumentEntry."Source No."));
                         else
                             BETFNEmailDocumentEntry."Source No." := PostedWhseShipmentHeader."No.";
                     end;
-                end;
         end;
     end;
 
