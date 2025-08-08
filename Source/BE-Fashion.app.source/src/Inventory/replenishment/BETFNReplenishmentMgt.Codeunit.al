@@ -75,6 +75,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         if IsHandled then
             exit;
 
+        ReplenishmentHeader_PT.TestField("Documents Created", false);
+
         ReplenishmentHeader_PT.CheckIfLinesExists(ReplenishmentHeader_PT, true);
 
         if AskConfirm_P then
@@ -812,6 +814,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         LocationIsDirectShipment_L: Boolean;
         CreateDocumentsLbl: Label 'Create Documents';
         CreateDocumentsQst: Label 'Would you like to create the documents?';
+        NoReplenishmentLinesErr: Label 'Cannot create documents because no Replenishment Lines were found.';
     begin
         if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"From Location" then
             if AskConfirm_P then
@@ -890,7 +893,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 ReplenishmentLine_LT.Modify();
             until ReplenishmentLine_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
-        end;
+        end else
+            Error(NoReplenishmentLinesErr);
 
         //nicht nachsortierte Mengen bei Art = Abverkauf speichern
         ReplenishmentLine_LT.Reset();
