@@ -8,7 +8,7 @@ page 5407609 "BET FN Currency Plan Purchase"
     PageType = Card;
     SourceTable = "Bank Account";
     ApplicationArea = All;
-    UsageCategory = Documents;
+    UsageCategory = None;
     Extensible = true;
 
     layout
@@ -57,9 +57,9 @@ page 5407609 "BET FN Currency Plan Purchase"
 
     trigger OnAfterGetRecord()
     var
-        FieldIsEmptyErr: Label 'Field %1 in data record %2 cannot be empty.', Comment = '%1 = Fieldname, %2 = Document No.';
+        FieldIsEmptyErr: Label 'Field %1 in data record %2 %3 cannot be empty.', Comment = '%1 = Fieldname, %2 = Document Caption, %3 = Document No.';
     begin
         if Rec."Currency Code" = '' then
-            Error(FieldIsEmptyErr, Rec."Currency Code", Rec."No.");
+            Error(FieldIsEmptyErr, Rec.FieldCaption("Currency Code"), Rec.TableCaption, Rec."No.");
     end;
 }
