@@ -329,6 +329,21 @@ page 5079490 "BET FN IN INVOIC Subpage"
                     RunObject = page "BET FN EAN List";
                     RunPageLink = "Item No." = field("Item No. (internal)"),
                                   "Variant Code" = field("Variant Code (internal)");
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTINs. Switch to the new action immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                action(GTINs)
+                {
+                    ApplicationArea = All;
+                    Caption = 'GTIN Codes';
+                    ToolTip = 'Open the list of GTIN Codes.';
+                    Image = ListPage;
+                    RunObject = page "Item Reference List";
+                    RunPageLink = "Item No." = field("Item No. (internal)"),
+                                  "Variant Code" = field("Variant Code (internal)"),
+                                  "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN");
                 }
                 action("Posted Purchase Receipts")
                 {

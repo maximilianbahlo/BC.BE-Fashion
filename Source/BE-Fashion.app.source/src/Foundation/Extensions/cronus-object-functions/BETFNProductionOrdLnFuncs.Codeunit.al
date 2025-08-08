@@ -64,9 +64,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     /// </summary>
     /// <param name="EANNoCode_P">Code[20].</param>
     /// <param name="ProdLine_PT">VAR Record "Prod. Order Line".</param>
+    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
     procedure GetEANValues_FN(EANNoCode_P: Code[20]; var ProdLine_PT: Record "Prod. Order Line")
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNFashionSetup.Get();
@@ -83,6 +86,31 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
             ProdLine_PT."BET FN Identification Nos Type" := ProdLine_PT."BET FN Identification Nos Type"::EAN;
 
             ProdLine_PT.Validate("BET FN Size");
+        end;
+    end;
+
+    procedure GetGTINValues(GTINCode: Code[50]; var ProdOrderLine: Record "Prod. Order Line")
+    var
+        ItemReference: Record "Item Reference";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", GTINCode);
+
+        if ItemReference.FindFirst() then begin
+            ProdOrderLine."Item No." := ItemReference."Item No.";
+            ProdOrderLine.Validate(ProdOrderLine."Item No.");
+            ProdOrderLine."BET FN GTIN Code" := GTINCode;
+            ProdOrderLine."BET FN Colour" := ItemReference."BET FN Colour";
+            ProdOrderLine."BET FN Size Run" := ItemReference."BET FN Size Run";
+            ProdOrderLine."BET FN Size" := ItemReference."BET FN Size";
+            ProdOrderLine."BET FN Identification Nos Type" := ProdOrderLine."BET FN Identification Nos Type"::EAN;
+            ProdOrderLine.Validate("BET FN Size");
         end;
     end;
 

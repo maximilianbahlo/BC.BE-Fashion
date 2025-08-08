@@ -30,7 +30,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         GeneralLedgerSetup: Record "General Ledger Setup";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNINORDRSPMgt: Codeunit "BET FN IN ORDRSP Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -79,9 +79,10 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         PurchaseLine.FindFirst();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDRSP header
         BETFNINORDRSPHeader.Init();
@@ -113,7 +114,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNINORDRSPLine."Position No." := '';
         BETFNINORDRSPLine."Purchase Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Purchase Order Line No." := 10000;
-        BETFNINORDRSPLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDRSPLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDRSPLine.EAN)); // Mandatory
         BETFNINORDRSPLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDRSPLine."Customer Item No." := '';
         BETFNINORDRSPLine."Colour Description" := 'White'; // Mandatory
@@ -195,7 +196,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         GeneralLedgerSetup: Record "General Ledger Setup";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNINORDRSPMgt: Codeunit "BET FN IN ORDRSP Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -247,9 +248,10 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         PurchaseLine.FindFirst();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDRSP header
         BETFNINORDRSPHeader.Init();
@@ -281,7 +283,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNINORDRSPLine."Position No." := '';
         BETFNINORDRSPLine."Purchase Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Purchase Order Line No." := 10000;
-        BETFNINORDRSPLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDRSPLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDRSPLine.EAN)); // Mandatory
         BETFNINORDRSPLine."Vendor Item No." := VendorItemNo; // Mandatory
         BETFNINORDRSPLine."Customer Item No." := '';
         BETFNINORDRSPLine."Colour Description" := VendorColourText; // Mandatory
@@ -338,7 +340,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         GeneralLedgerSetup: Record "General Ledger Setup";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNINORDRSPMgt: Codeunit "BET FN IN ORDRSP Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -374,9 +376,10 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         PurchaseLine.FindFirst();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDRSP header
         BETFNINORDRSPHeader.Init();
@@ -408,7 +411,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNINORDRSPLine."Position No." := '';
         BETFNINORDRSPLine."Purchase Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Purchase Order Line No." := 10000;
-        BETFNINORDRSPLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDRSPLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDRSPLine.EAN)); // Mandatory
         BETFNINORDRSPLine."Vendor Item No." := VendorItemNo; // Mandatory
         BETFNINORDRSPLine."Customer Item No." := '';
         BETFNINORDRSPLine."Colour Description" := VendorColourText; // Mandatory
@@ -463,7 +466,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         GeneralLedgerSetup: Record "General Ledger Setup";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         VendorItemNo: Text[20];
@@ -514,9 +517,10 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         PurchaseLine.FindFirst();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDRSP header
         BETFNINORDRSPHeader.Init();
@@ -549,7 +553,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNINORDRSPLine."Position No." := '';
         BETFNINORDRSPLine."Purchase Order No." := '123456'; //Different purchase order
         BETFNINORDRSPLine."Purchase Order Line No." := 10000;
-        BETFNINORDRSPLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDRSPLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDRSPLine.EAN)); // Mandatory
         BETFNINORDRSPLine."Vendor Item No." := VendorItemNo; // Mandatory
         BETFNINORDRSPLine."Customer Item No." := '';
         BETFNINORDRSPLine."Colour Description" := VendorColourText; // Mandatory

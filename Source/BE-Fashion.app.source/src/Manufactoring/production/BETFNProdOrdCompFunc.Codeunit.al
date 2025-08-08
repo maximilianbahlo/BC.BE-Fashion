@@ -35,9 +35,12 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
                     end;
     end;
 
+    [Obsolete('#38558: replaced by GetGTINValues, switch to the new procedure immediately.', '26.3')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var ProdLine_PT: Record "Prod. Order Component")
     var
+#pragma warning disable AL0432
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNFashionSetup.Get();
@@ -56,6 +59,34 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
             ProdLine_PT."BET FN Identification Nos Type" := ProdLine_PT."BET FN Identification Nos Type"::EAN;
 
             ProdLine_PT.Validate("BET FN Size");
+        end;
+    end;
+
+    procedure GetGTINValues(GTINNo: Code[50]; var ProdOrderComponent: Record "Prod. Order Component")
+    var
+        ItemReference: Record "Item Reference";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", GTINNo);
+
+        if ItemReference.FindFirst() then begin
+            ProdOrderComponent."Item No." := ItemReference."Item No.";
+            ProdOrderComponent.Validate("Item No.");
+            ProdOrderComponent."BET FN GTIN Code" := GTINNo;
+            ProdOrderComponent."BET FN Colour" := ItemReference."BET FN Colour";
+            ProdOrderComponent."BET FN Size Run" := ItemReference."BET FN Size Run";
+            ProdOrderComponent."BET FN Size" := ItemReference."BET FN Size";
+            ProdOrderComponent."BET FN Identification Nos Type" := ProdOrderComponent."BET FN Identification Nos Type"::EAN;
+
+            ProdOrderComponent.Validate("BET FN Size");
         end;
     end;
 

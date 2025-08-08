@@ -51,7 +51,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                         SalesLine_LT: Record "Sales Line";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-                        Barcode_L: Code[20];
+                        Barcode_L: Code[50];
                     begin
                         Clear(SalesLine_LT);
 
@@ -62,7 +62,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
 #pragma warning restore AA0139
 
-                        SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
+                        SalesHeaderFunctions_LC.GetLastScanInformation(Rec, Barcode_L,
                                                   LastScanItemNo_G,
                                                   LastScanItemDescription_G,
                                                   LastScanSize_G,
@@ -185,9 +185,9 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
     var
         Cancel_G: Boolean;
         LastScanSize_G: Code[10];
-        LastEAN_G: Code[20];
+        LastEAN_G: Code[50];
         LastScanItemNo_G: Code[20];
-        Barcode_G: Code[30];
+        Barcode_G: Code[50];
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;

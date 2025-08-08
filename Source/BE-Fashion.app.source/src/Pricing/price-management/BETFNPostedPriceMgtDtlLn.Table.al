@@ -75,6 +75,14 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         {
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(18; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
         }
         field(20; "Ident Numbers Type"; Option)
         {

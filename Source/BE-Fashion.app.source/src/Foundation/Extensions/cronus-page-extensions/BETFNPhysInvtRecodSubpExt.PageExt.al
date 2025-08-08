@@ -27,6 +27,14 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+                Visible = false;
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
             }
         }
 
@@ -62,6 +70,15 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
                 Editable = Rec."BET FN Has Error";
             }
             field("BET FN EAN Code Phys Invt File"; Rec."BET FN EAN Code Phys Invt File")
+            {
+                ApplicationArea = All;
+                Editable = Rec."BET FN Has Error";
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code Phys Inv File, switch to the new field immediately';
+                ObsoleteTag = '26.3';
+            }
+            field("BET FN GTIN Code Phys Inv File"; Rec."BET FN GTIN Code Phys Inv File")
             {
                 ApplicationArea = All;
                 Editable = Rec."BET FN Has Error";

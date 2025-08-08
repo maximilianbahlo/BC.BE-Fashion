@@ -447,7 +447,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 begin
                     if not ConfirmManagement.GetResponse(CreateEANCardQst, false) then
                         exit;
-                    BETFNItemFunctions.CreateEANCards_FN(Rec);
+
+                    BETFNItemFunctions.CreateGTINs(Rec);
                 end;
             }
             action("BET FN Create &Lot's")
@@ -677,6 +678,20 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 RunObject = page "BET FN EAN List";
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#35558: replaced by BET FN GTIN, switch to the noew action immediately';
+                ObsoleteTag = '26.3';
+            }
+            action("BET FN GTIN")
+            {
+                ApplicationArea = All;
+                Caption = 'GTIN', Locked = true;
+                ToolTip = 'GTIN', Locked = true;
+                Image = BarCode;
+                RunObject = page "Item Reference List";
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.") where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             }
             action("BET FN &Picture")
             {

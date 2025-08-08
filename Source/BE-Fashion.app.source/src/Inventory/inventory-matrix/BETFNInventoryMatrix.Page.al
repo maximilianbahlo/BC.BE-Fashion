@@ -602,7 +602,7 @@ page 5079316 "BET FN Inventory Matrix"
                             Clear(ItemNo);
                             Clear(VariantCode);
 
-                            if BETFNBarcodeScanMgt.CheckBarcode(BarcodeGlobal, ItemNo, VariantCode) <> 0 then begin
+                            if BETFNBarcodeScanMgt.CheckBarcodeEx(BarcodeGlobal, ItemNo, VariantCode) <> Enum::"BET FN Barcode Scan Source"::" " then begin
                                 ItemVariant.Get(ItemNo, VariantCode);
 
                                 ItemNoFilterGlobal := ItemVariant."Item No.";
@@ -935,7 +935,7 @@ page 5079316 "BET FN Inventory Matrix"
         SkipPurchasesGlobal: Boolean;
         SkipSalesGlobal: Boolean;
         UseAssignedColoursGlobal: Boolean;
-        BarcodeGlobal: Code[20];
+        BarcodeGlobal: Code[50];
         BrandFilterGlobal: Code[250];
         ColourFilterGlobal: Code[250];
         DivisionFilterGlobal: Code[250];

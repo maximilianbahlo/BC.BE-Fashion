@@ -425,7 +425,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     var
         Item_LT: Record Item;
     begin
-        WhseJnlLine."BET FN EAN" := PostedWhseShptLine."BET FN EAN Code";
+        WhseJnlLine."BET FN GTIN" := PostedWhseShptLine."BET FN GTIN Code";
         WhseJnlLine."BET FN Size Run" := PostedWhseShptLine."BET FN Size Run";
         WhseJnlLine."BET FN Size" := PostedWhseShptLine."BET FN Size";
         WhseJnlLine."BET FN Colour" := PostedWhseShptLine."BET FN Colour";
@@ -442,7 +442,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <param name="WarehouseEntry"></param>
     procedure FillFNFieldsOnWhseJnlLineFromUndoTransShpt(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseEntry: Record "Warehouse Entry")
     begin
-        WarehouseJournalLine."BET FN EAN" := WarehouseEntry."BET FN EAN Code";
+        WarehouseJournalLine."BET FN GTIN" := WarehouseEntry."BET FN GTIN Code";
         WarehouseJournalLine."BET FN Size Run" := WarehouseEntry."BET FN Size Run";
         WarehouseJournalLine."BET FN Size" := WarehouseEntry."BET FN Size";
         WarehouseJournalLine."BET FN Colour" := WarehouseEntry."BET FN Colour";

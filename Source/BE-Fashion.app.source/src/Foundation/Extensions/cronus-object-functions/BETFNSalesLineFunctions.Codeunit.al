@@ -208,13 +208,18 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// </summary>
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
         IsHandled: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432        
         OnBeforeGetEANFromSalesLine(SalesLine_PT, IsHandled);
+#pragma warning restore AL0432        
         if IsHandled then
             exit;
         // Übernommen aus TAB37
@@ -223,6 +228,24 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then
             SalesLine_PT."BET FN EAN Code" := EAN_LT.Code
 
+    end;
+
+    procedure GetGTIN(var SalesLine: Record "Sales Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeGetGTINFromSalesLine(SalesLine, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        if ((SalesLine."BET FN Identification Nos Type" <> SalesLine."BET FN Identification Nos Type"::Default) and (SalesLine."Variant Code" = '')) or (SalesLine.Type <> SalesLine.Type::Item) then
+            exit;
+
+        if ItemReference.BETFNGetGTIN(SalesLine."No.", SalesLine."Variant Code", ItemReference) then
+            SalesLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>
@@ -903,7 +926,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
             exit;
 
         case true of
-            CalledByFieldNo_P in [SalesLine_PT.FieldNo("Variant Code"), SalesLine_PT.FieldNo("BET FN EAN Code")]:
+            CalledByFieldNo_P in [SalesLine_PT.FieldNo("Variant Code"), SalesLine_PT.FieldNo("BET FN GTIN Code")]:
                 if SalesLine_PT."Variant Code" <> '' then begin
                     ItemVariant_LT.Get(SalesLine_PT."No.", SalesLine_PT."Variant Code");
                     SalesLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
@@ -962,9 +985,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
             exit;
         // Set EAN code for item variant
         if SalesLine_PT."Variant Code" <> xSalesLine_PT."Variant Code" then
-            SalesLine_PT."BET FN EAN Code" := '';
+            SalesLine_PT."BET FN GTIN Code" := '';
 
-        GetEAN_FN(SalesLine_PT);
+        GetGTIN(SalesLine_PT);
     end;
 
     /// <summary>
@@ -1176,8 +1199,14 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    [Obsolete('#38558: replaced by OnBeforeGetGTINFromSalesLine, switch to the new event immediately', '25.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEANFromSalesLine(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetGTINFromSalesLine(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 

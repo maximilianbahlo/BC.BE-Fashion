@@ -313,6 +313,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeFNReplenishmentByTag());
         end;
 
+        // copy EAN to Item Reference table and update tables
+        if not UpgradeTagMgt.HasUpgradeTag(GetEANToItemReferenceTag()) then begin
+            CopyEANToItemReferenceAndUpdateTables();
+            UpgradeTagMgt.SetUpgradeTag(GetEANToItemReferenceTag());
+        end;
+
         // Add Source No. to BET FN Email Document Entry
         if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag()) then begin
             UpgradeBETFNEmailDocumentEntryWithSourceNo();
@@ -2282,6 +2288,275 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until Customer.Next() = 0;
     end;
 
+    local procedure GetEANToItemReferenceTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-38558-EANToItemReference-20250731');
+    end;
+
+
+    local procedure CopyEANToItemReferenceAndUpdateTables()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
+        BETFNINDESADVCorProt: Record "BET FN IN DESADV Cor Prot";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent";
+        AssemblyHeader: Record "Assembly Header";
+        AssemblyLine: Record "Assembly Line";
+        ItemJournalLine: Record "Item Journal Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry";
+        PhysInvtOrderLine: Record "Phys. Invt. Order Line";
+        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
+        PostedAssemblyHeader: Record "Posted Assembly Header";
+        PostedAssemblyLine: Record "Posted Assembly Line";
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        ProdOrderComponent: Record "Prod. Order Component";
+        ProdOrderLine: Record "Prod. Order Line";
+        PstdPhysInvtOrderLine: Record "Pstd. Phys. Invt. Order Line";
+        PstdPhysInvtRecordLine: Record "Pstd. Phys. Invt. Record Line";
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchaseLine: Record "Purchase Line";
+        PurchCrMemoLine: Record "Purch. Cr. Memo Line";
+        PurchInvLine: Record "Purch. Inv. Line";
+        PurchaseLineArchive: Record "Purchase Line Archive";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        SalesLine: Record "Sales Line";
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesLineArchive: Record "Sales Line Archive";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ReturnReceiptLine: Record "Return Receipt Line";
+        RegisteredWhseActivityLine: Record "Registered Whse. Activity Line";
+        RequisitionLine: Record "Requisition Line";
+        TransferLine: Record "Transfer Line";
+        TransferReceiptLine: Record "Transfer Receipt Line";
+        TransferShipmentLine: Record "Transfer Shipment Line";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        WarehouseJournalLine: Record "Warehouse Journal Line";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNItemRequestLineArch: Record "BET FN Item Request Line Arch";
+        BETFNLotHeader: Record "BET FN Lot Header";
+        BETFNPostedPriceMgtDtlLn: Record "BET FN Posted Price Mgt Dtl Ln";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        BETFNStockValueEntry: Record "BET FN Stock Value Entry";
+        BETFNPickgPrpslPreselDtl: Record "BET FN Pickg Prpsl Presel Dtl";
+        BETFNPickingProposalAgg: Record "BET FN Picking Proposal Agg";
+        BETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
+        BETFNPickingPrpslLnArch: Record "BET FN Picking Prpsl Ln Arch";
+        BETFNAdviceLine: Record "BET FN Advice Line";
+        BETFNPostedAdviceLine: Record "BET FN Posted Advice Line";
+        BETFNRegdWhseActivRqst: Record "BET FN Regd Whse Activ Rqst";
+        BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
+        BETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln";
+        BETFNPostedLogisticCorLn: Record "BET FN Posted Logistic Cor Ln";
+        BETFNPackageLine: Record "BET FN Package Line";
+        BETFNPackageLineArchive: Record "BET FN Package Line Archive";
+        BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line";
+        BETFNMDEProcess: Record "BET FN MDE Process";
+        BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        BETFNStockShlfProtEnt: Record "BET FN Stock Shlf Prot Ent";
+        BETFNEDIExportLine: Record "BET FN EDI Export Line";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNINPRICATLineArchive: Record "BET FN IN PRICAT Line Archive";
+        BETFNWarehouseActivityRqst: Record "BET FN Warehouse Activity Rqst";
+        EANDataTransfer: DataTransfer;
+    begin
+        // Fashion Setup
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."GTIN Codes" := BETFNFashionSetup."EAN Codes";
+        BETFNFashionSetup."Create GTIN automatically" := BETFNFashionSetup."Create EAN card automaticly";
+        BETFNFashionSetup.Modify();
+
+        // old fields Item Reference
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Item Reference", Database::"Item Reference");
+        EANDataTransfer.AddFieldValue(ItemReference.FieldNo("BET FN Size Run tmp."), ItemReference.FieldNo("BET FN Size Run"));
+        EANDataTransfer.AddFieldValue(ItemReference.FieldNo("BET FN Size tmp."), ItemReference.FieldNo("BET FN Size"));
+        EANDataTransfer.AddFieldValue(ItemReference.FieldNo("BET FN Colour tmp."), ItemReference.FieldNo("BET FN Colour"));
+        EANDataTransfer.CopyFields();
+
+        // Item Variant EANs
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"BET FN EAN", Database::"Item Reference");
+        EANDataTransfer.AddSourceFilter(BETFNEAN.FieldNo("EAN Type"), '=%1', BETFNEAN."EAN Type"::"Item Variant");
+        EANDataTransfer.AddConstantValue(ItemReference."Reference Type"::"BET FN GTIN", ItemReference.FieldNo("Reference Type"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo(Code), ItemReference.FieldNo("Reference No."));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Item No."), ItemReference.FieldNo("Item No."));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Variant Code"), ItemReference.FieldNo("Variant Code"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Size Run"), ItemReference.FieldNo("BET FN Size Run"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo(Size), ItemReference.FieldNo("BET FN Size"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Colour Code"), ItemReference.FieldNo("BET FN Colour"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("No. Series"), ItemReference.FieldNo("BET FN No. Series"));
+        EANDataTransfer.CopyRows();
+
+        // Lot EANs
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"BET FN EAN", Database::"Item Reference");
+        EANDataTransfer.AddSourceFilter(BETFNEAN.FieldNo("EAN Type"), '=%1', BETFNEAN."EAN Type"::Lot);
+        EANDataTransfer.AddConstantValue(ItemReference."Reference Type"::"BET FN Lot GTIN", ItemReference.FieldNo("Reference Type"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo(Code), ItemReference.FieldNo("Reference No."));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Item No."), ItemReference.FieldNo("Item No."));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Variant Code"), ItemReference.FieldNo("Variant Code"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Lot Code"), ItemReference.FieldNo("Reference Type No."));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Size Run"), ItemReference.FieldNo("BET FN Size Run"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Size"), ItemReference.FieldNo("BET FN Size"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("Colour Code"), ItemReference.FieldNo("BET FN Colour"));
+        EANDataTransfer.AddFieldValue(BETFNEAN.FieldNo("No. Series"), ItemReference.FieldNo("BET FN No. Series"));
+        EANDataTransfer.CopyRows();
+
+        CopyFields(Database::"BET FN IN DESADV Cor Prot", BETFNINDESADVCorProt.FieldNo(EAN), BETFNINDESADVCorProt.FieldNo(GTIN));
+        CopyFields(Database::"BET FN EDI Export Entry", BETFNEDIExportEntry.FieldNo(EAN), BETFNEDIExportEntry.FieldNo(GTIN));
+        CopyFields(Database::"BET FN IN SLSRPT Statistic Ent", BETFNINSLSRPTStatisticEnt.FieldNo(EAN), BETFNINSLSRPTStatisticEnt.FieldNo(GTIN));
+        CopyFields(Database::"Assembly Header", AssemblyHeader.FieldNo("BET FN EAN Code"), AssemblyHeader.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Assembly Line", AssemblyLine.FieldNo("BET FN EAN Code"), AssemblyLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Item Journal Line", ItemJournalLine.FieldNo("BET FN EAN Code"), ItemJournalLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Item Ledger Entry", ItemLedgerEntry.FieldNo("BET FN EAN Code"), ItemLedgerEntry.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Phys. Inventory Ledger Entry", PhysInventoryLedgerEntry.FieldNo("BET FN EAN Code"), PhysInventoryLedgerEntry.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Phys. Invt. Order Line", PhysInvtOrderLine.FieldNo("BET FN EAN Code"), PhysInvtOrderLine.FieldNo("BET FN GTIN Code"));
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Phys. Invt. Record Line", Database::"Phys. Invt. Record Line");
+        EANDataTransfer.AddFieldValue(PhysInvtRecordLine.FieldNo("BET FN EAN Code"), PhysInvtRecordLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddFieldValue(PhysInvtRecordLine.FieldNo("BET FN EAN Code Phys Invt File"), PhysInvtRecordLine.FieldNo("BET FN GTIN Code Phys Inv File"));
+        EANDataTransfer.CopyFields();
+
+        CopyFields(Database::"Posted Assembly Header", PostedAssemblyHeader.FieldNo("BET FN EAN Code"), PostedAssemblyHeader.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Posted Assembly Line", PostedAssemblyLine.FieldNo("BET FN EAN Code"), PostedAssemblyLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Posted Whse. Shipment Line", PostedWhseShipmentLine.FieldNo("BET FN EAN Code"), PostedWhseShipmentLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Prod. Order Component", ProdOrderComponent.FieldNo("BET FN EAN Code"), ProdOrderComponent.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Prod. Order Line", ProdOrderLine.FieldNo("BET FN EAN Code"), ProdOrderLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Pstd. Phys. Invt. Order Line", PstdPhysInvtOrderLine.FieldNo("BET FN EAN Code"), PstdPhysInvtOrderLine.FieldNo("BET FN GTIN Code"));
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Pstd. Phys. Invt. Record Line", Database::"Pstd. Phys. Invt. Record Line");
+        EANDataTransfer.AddFieldValue(PstdPhysInvtRecordLine.FieldNo("BET FN EAN Code"), PstdPhysInvtRecordLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddFieldValue(PstdPhysInvtRecordLine.FieldNo("BET FN EAN Code Phys Invt File"), PstdPhysInvtRecordLine.FieldNo("BET FN GTIN Code Phys Inv File"));
+        EANDataTransfer.CopyFields();
+
+        CopyFields(Database::"Posted Whse. Receipt Line", PostedWhseReceiptLine.FieldNo("BET FN EAN Code"), PostedWhseReceiptLine.FieldNo("BET FN GTIN Code"));
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Purchase Line", Database::"Purchase Line");
+        EANDataTransfer.AddFieldValue(PurchaseLine.FieldNo("BET FN EAN Code"), PurchaseLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(PurchaseLine.FieldNo(Type), '=%1', PurchaseLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Purch. Cr. Memo Line", Database::"Purch. Cr. Memo Line");
+        EANDataTransfer.AddFieldValue(PurchCrMemoLine.FieldNo("BET FN EAN Code"), PurchCrMemoLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(PurchCrMemoLine.FieldNo(Type), '=%1', PurchCrMemoLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Purch. Inv. Line", Database::"Purch. Inv. Line");
+        EANDataTransfer.AddFieldValue(PurchInvLine.FieldNo("BET FN EAN Code"), PurchInvLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(PurchInvLine.FieldNo(Type), '=%1', PurchInvLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Purchase Line Archive", Database::"Purchase Line Archive");
+        EANDataTransfer.AddFieldValue(PurchaseLineArchive.FieldNo("BET FN EAN Code"), PurchaseLineArchive.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(PurchaseLineArchive.FieldNo(Type), '=%1', PurchaseLineArchive.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Purch. Rcpt. Line", Database::"Purch. Rcpt. Line");
+        EANDataTransfer.AddFieldValue(PurchRcptLine.FieldNo("BET FN EAN Code"), PurchRcptLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(PurchRcptLine.FieldNo(Type), '=%1', PurchRcptLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Return Shipment Line", Database::"Return Shipment Line");
+        EANDataTransfer.AddFieldValue(ReturnShipmentLine.FieldNo("BET FN EAN Code"), ReturnShipmentLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(ReturnShipmentLine.FieldNo(Type), '=%1', ReturnShipmentLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Sales Line", Database::"Sales Line");
+        EANDataTransfer.AddFieldValue(SalesLine.FieldNo("BET FN EAN Code"), SalesLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(SalesLine.FieldNo(Type), '=%1', SalesLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Sales Cr.Memo Line", Database::"Sales Cr.Memo Line");
+        EANDataTransfer.AddFieldValue(SalesCrMemoLine.FieldNo("BET FN EAN Code"), SalesCrMemoLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(SalesCrMemoLine.FieldNo(Type), '=%1', SalesCrMemoLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Sales Invoice Line", Database::"Sales Invoice Line");
+        EANDataTransfer.AddFieldValue(SalesInvoiceLine.FieldNo("BET FN EAN Code"), SalesInvoiceLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(SalesInvoiceLine.FieldNo(Type), '=%1', SalesInvoiceLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Sales Line Archive", Database::"Sales Line Archive");
+        EANDataTransfer.AddFieldValue(SalesLineArchive.FieldNo("BET FN EAN Code"), SalesLineArchive.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(SalesLineArchive.FieldNo(Type), '=%1', SalesLineArchive.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Sales Shipment Line", Database::"Sales Shipment Line");
+        EANDataTransfer.AddFieldValue(SalesShipmentLine.FieldNo("BET FN EAN Code"), SalesShipmentLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(SalesShipmentLine.FieldNo(Type), '=%1', SalesShipmentLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Return Receipt Line", Database::"Return Receipt Line");
+        EANDataTransfer.AddFieldValue(ReturnReceiptLine.FieldNo("BET FN EAN Code"), ReturnReceiptLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(ReturnReceiptLine.FieldNo(Type), '=%1', ReturnReceiptLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        CopyFields(Database::"Registered Whse. Activity Line", RegisteredWhseActivityLine.FieldNo("BET FN EAN Code"), RegisteredWhseActivityLine.FieldNo("BET FN GTIN Code"));
+
+        Clear(EANDataTransfer);
+        EANDataTransfer.SetTables(Database::"Requisition Line", Database::"Requisition Line");
+        EANDataTransfer.AddFieldValue(RequisitionLine.FieldNo("BET FN EAN Code"), RequisitionLine.FieldNo("BET FN GTIN Code"));
+        EANDataTransfer.AddSourceFilter(RequisitionLine.FieldNo(Type), '=%1', RequisitionLine.Type::Item);
+        EANDataTransfer.CopyFields();
+
+        CopyFields(Database::"Transfer Line", TransferLine.FieldNo("BET FN EAN Code"), TransferLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Transfer Receipt Line", TransferReceiptLine.FieldNo("BET FN EAN Code"), TransferReceiptLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Transfer Shipment Line", TransferShipmentLine.FieldNo("BET FN EAN Code"), TransferShipmentLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Warehouse Activity Line", WarehouseActivityLine.FieldNo("BET FN EAN Code"), WarehouseActivityLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Warehouse Journal Line", WarehouseJournalLine.FieldNo("BET FN EAN"), WarehouseJournalLine.FieldNo("BET FN GTIN"));
+        CopyFields(Database::"Warehouse Receipt Line", WarehouseReceiptLine.FieldNo("BET FN EAN Code"), WarehouseReceiptLine.FieldNo("BET FN GTIN Code"));
+        CopyFields(Database::"Warehouse Shipment Line", WarehouseShipmentLine.FieldNo("BET FN EAN Code"), WarehouseShipmentLine.FieldNo("BET FN GTIN Code"));
+
+        CopyFields(Database::"BET FN Item Request Line", BETFNItemRequestLine.FieldNo("EAN-Code"), BETFNItemRequestLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Item Request Line Arch", BETFNItemRequestLineArch.FieldNo("EAN-Code"), BETFNItemRequestLineArch.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Lot Header", BETFNLotHeader.FieldNo("EAN-Code"), BETFNLotHeader.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Posted Price Mgt Dtl Ln", BETFNPostedPriceMgtDtlLn.FieldNo("EAN-Code"), BETFNPostedPriceMgtDtlLn.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Price Mgt Detail Line", BETFNPriceMgtDetailLine.FieldNo("EAN-Code"), BETFNPriceMgtDetailLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Stock Value Entry", BETFNStockValueEntry.FieldNo("EAN-Code"), BETFNStockValueEntry.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Pickg Prpsl Presel Dtl", BETFNPickgPrpslPreselDtl.FieldNo("EAN-Code"), BETFNPickgPrpslPreselDtl.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Picking Proposal Agg", BETFNPickingProposalAgg.FieldNo("EAN-Code"), BETFNPickingProposalAgg.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Picking Proposal Line", BETFNPickingProposalLine.FieldNo("EAN-Code"), BETFNPickingProposalLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Picking Prpsl Ln Arch", BETFNPickingPrpslLnArch.FieldNo("EAN-Code"), BETFNPickingPrpslLnArch.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Advice Line", BETFNAdviceLine.FieldNo("EAN-Code"), BETFNAdviceLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Posted Advice Line", BETFNPostedAdviceLine.FieldNo("EAN-Code"), BETFNPostedAdviceLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Regd Whse Activ Rqst", BETFNRegdWhseActivRqst.FieldNo("EAN-Code"), BETFNRegdWhseActivRqst.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Label Print Job Line", BETFNLabelPrintJobLine.FieldNo(EAN), BETFNLabelPrintJobLine.FieldNo(GTIN));
+        CopyFields(Database::"BET FN Logistic Correction Ln", BETFNLogisticCorrectionLn.FieldNo("EAN-Code"), BETFNLogisticCorrectionLn.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Posted Logistic Cor Ln", BETFNPostedLogisticCorLn.FieldNo("EAN-Code"), BETFNPostedLogisticCorLn.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Package Line", BETFNPackageLine.FieldNo("EAN-Code"), BETFNPackageLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Package Line Archive", BETFNPackageLineArchive.FieldNo("EAN-Code"), BETFNPackageLineArchive.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Package Pre. S. B. Line", BETFNPackagePreSBLine.FieldNo("EAN Code"), BETFNPackagePreSBLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN MDE Process", BETFNMDEProcess.FieldNo(EAN), BETFNMDEProcess.FieldNo(GTIN));
+        CopyFields(Database::"BET FN Scan Check Line", BETFNScanCheckLine.FieldNo("EAN-Code"), BETFNScanCheckLine.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN Stock Shlf Prot Ent", BETFNStockShlfProtEnt.FieldNo("EAN-Code"), BETFNStockShlfProtEnt.FieldNo("GTIN Code"));
+        CopyFields(Database::"BET FN EDI Export Line", BETFNEDIExportLine.FieldNo(EAN), BETFNEDIExportLine.FieldNo(GTIN));
+        CopyFields(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine.FieldNo("New internal EAN-Code"), BETFNINPRICATLine.FieldNo("New internal GTIN Code"));
+        CopyFields(Database::"BET FN IN PRICAT Line Archive", BETFNINPRICATLineArchive.FieldNo("New internal EAN-Code"), BETFNINPRICATLineArchive.FieldNo("New internal GTIN Code"));
+        CopyFields(Database::"BET FN Warehouse Activity Rqst", BETFNWarehouseActivityRqst.FieldNo("EAN-Code"), BETFNWarehouseActivityRqst.FieldNo("GTIN Code"));
+    end;
+
     #region CommissionCodeUpgrade
     procedure TransferCommissionLineAndFields()
     var
@@ -2507,6 +2782,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetOUTINVOICSourceTypeToEnumTag());
         PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
         PerCompanyUpgradeTags.Add(GetEDIPtnrAllocTypeEnumTag());
+        PerCompanyUpgradeTags.Add(GetEANToItemReferenceTag());
         PerCompanyUpgradeTags.Add(GetTransferCommissionLineTag());
         PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
         PerCompanyUpgradeTags.Add(GetUpgradeFNReplenishmentByTag());

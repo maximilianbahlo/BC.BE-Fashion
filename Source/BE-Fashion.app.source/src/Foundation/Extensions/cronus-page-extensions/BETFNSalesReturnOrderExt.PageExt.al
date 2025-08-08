@@ -111,7 +111,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
                         Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
-                        SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
+                        SalesHeaderFunctions_LC.GetLastScanInformation(Rec, Barcode_L,
                                                                           LastScanItemNo_G,
                                                                           LastScanItemDescription_G,
                                                                           LastScanSize_G,
@@ -438,7 +438,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         LastScanSize_G: Code[10];
         ReturnReason_G: Code[10];
         ItemNo2_G: Code[20];
-        LastEAN_G: Code[20];
+        LastEAN_G: Code[50];
         LastScanItemNo_G: Code[20];
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;

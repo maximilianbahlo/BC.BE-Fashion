@@ -18,7 +18,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
         NextLineNo_L: Integer;
-        SourceTable_L: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
@@ -28,8 +28,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-            if SourceTable_L = 0 then
+            BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
                 Error(NoMasterDataFoundErr, Barcode_P);
         end;
 
@@ -62,7 +62,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 if not OpenMatrix_G then
                     SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity + 1);
             end else begin
-                if (SourceTable_L = Database::"BET FN Identification Card") then begin
+                if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
                     IdentNoMgt_LC.ReduceReservationEntry(SalesLine_LT, IdentCard_LT);
                 end;
@@ -106,26 +106,33 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
             SalesLine_LT.Validate("No.", ItemNo_L);
             SalesLine_LT.Validate("Variant Code", VariantCode_L);
-            if SourceTable_L = Database::"BET FN EAN" then
-                SalesLine_LT."BET FN EAN Code" := Barcode_P;
+
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
+                SalesLine_LT."BET FN GTIN Code" := Barcode_P;
+
             if not OpenMatrix_G then
                 SalesLine_LT.Validate(Quantity, 1);
 
             if ReturnReason_P <> '' then
                 SalesLine_LT.Validate("Return Reason Code", ReturnReason_P);
+
             SalesLine_LT.Insert(true);
+
             OnAfterInsertedSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+
             if OpenMatrix_G then begin
                 Commit();
                 if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
         end;
-        if not OpenMatrix_G and (SourceTable_L = Database::"BET FN Identification Card") then
+
+        if not OpenMatrix_G and (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then
             if (SalesLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(SalesLine_LT, IdentCard_LT, 1);
             end;
+
         OnAfterEANFromBarcodeToSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
         Barcode_P := '';
     end;
@@ -149,7 +156,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
         NextLineNo_L: Integer;
-        SourceTable_L: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
@@ -159,8 +166,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-            if SourceTable_L = 0 then
+            BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
+
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
                 Error(NoMasterDataFoundErr, Barcode_P);
             //EAN_LT.Get(Barcode_P);
         end;
@@ -181,7 +189,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             if not IsCancel_P then
                 TransferLine_LT.Validate(Quantity, TransferLine_LT.Quantity + 1)
             else begin
-                if (SourceTable_L = Database::"BET FN Identification Card") then begin
+                if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
                     IdentNoMgt_LC.ReduceReservationEntry(TransferLine_LT, IdentCard_LT);
                 end;
@@ -217,9 +225,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             TransferLine_LT.Validate("Item No.", ItemNo_L);
             TransferLine_LT.Validate("Variant Code", VariantCode_L);
 
-            if SourceTable_L = Database::"BET FN EAN" then
-                TransferLine_LT."BET FN EAN Code" := Barcode_P;
-            //TransferLine_LT.Validate("EAN-Code",EAN_LT.Code);
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
+                TransferLine_LT."BET FN GTIN Code" := Barcode_P;
+
             TransferLine_LT.Validate(Quantity, 1);
 
             OnBeforeUpdateTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, true);
@@ -227,7 +235,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             TransferLine_LT.Modify();
         end;
 
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
             if (TransferLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(TransferLine_LT, IdentCard_LT, 1);
@@ -255,7 +263,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
         NextLineNo_L: Integer;
-        SourceTable_L: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
@@ -265,10 +273,10 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-            if SourceTable_L = 0 then
+            BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
+
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
                 Error(NoMasterDataFoundErr, Barcode_P);
-            //EAN_LT.Get(Barcode_P);
         end;
 
         PurchaseLine_LT.Reset();
@@ -301,7 +309,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             if not IsCancel_P then
                 PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity + 1)
             else begin
-                if (SourceTable_L = Database::"BET FN Identification Card") then begin
+                if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
                     IdentNoMgt_LC.ReduceReservationEntry(PurchaseLine_LT, IdentCard_LT);
                 end;
@@ -341,8 +349,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PurchaseLine_LT.Validate(Type, PurchaseLine_LT.Type::Item);
             PurchaseLine_LT.Validate("No.", ItemNo_L);
             PurchaseLine_LT.Validate("Variant Code", VariantCode_L);
-            if SourceTable_L = Database::"BET FN EAN" then
-                PurchaseLine_LT."BET FN EAN Code" := Barcode_P;
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
+                PurchaseLine_LT."BET FN GTIN Code" := Barcode_P;
             //PurchaseLine_LT.Validate("EAN-Code",EAN_LT.Code);
             PurchaseLine_LT.Validate(Quantity, 1);
 
@@ -354,7 +362,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PurchaseLine_LT.Modify();
         end;
 
-        if (SourceTable_L = Database::"BET FN Identification Card") then
+        if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then
             if (PurchaseLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(PurchaseLine_LT, IdentCard_LT, 1);
@@ -379,7 +387,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     procedure InsertPriceMgtDetailLineFromScanfield(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var Barcode_P: Code[30])
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PriceManagementLine2_LT: Record "BET FN Price Mgt Line";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -391,56 +399,55 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     begin
         PriceManagement_PT.TestField(Status, PriceManagement_PT.Status::Open);
 
-        case StrLen(Barcode_P) of
-            StrLen(Barcode_P):
-                begin
-                    // Prüfe ob EAN-Code existiert
-                    if not EAN_LT.Get(Barcode_P) then
-                        Error(EANCodeDoesNotExistErr, Barcode_P);
+        // Prüfe ob GTIN-Code existiert
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", Barcode_P);
 
-                    // Prüfe ob Artikel enthalten
-                    PriceManagementLine_LT.Reset();
-                    PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
-                    PriceManagementLine_LT.SetRange("Item No.", EAN_LT."Item No.");
+        if not ItemReference.FindFirst() then
+            Error(EANCodeDoesNotExistErr, Barcode_P);
 
-                    if not PriceManagementLine_LT.FindFirst() then begin
-                        Item_LT.Reset();
-                        Item_LT.SetRange("No.", EAN_LT."Item No.");
-                        Clear(CreatePriceManagementLines_LR);
-                        PriceManagement_PT.SetRecFilter();
-                        CreatePriceManagementLines_LR.SetTableView(PriceManagement_PT);
-                        CreatePriceManagementLines_LR.SetTableView(Item_LT);
-                        CreatePriceManagementLines_LR.UseRequestPage(false);
-                        CreatePriceManagementLines_LR.HideDialog(true);
-                        CreatePriceManagementLines_LR.RunModal();
-                        CreatePriceManagementLines_LR.SetReductionLine(PriceManagementLine_LT);
-                    end;
+        // Prüfe ob Artikel enthalten
+        PriceManagementLine_LT.Reset();
+        PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
+        PriceManagementLine_LT.SetRange("Item No.", ItemReference."Item No.");
 
-                    // Prüfe ob Variante enthalten
-                    PriceManagementDetailLine_LT.Reset();
-                    PriceManagementDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
-                    PriceManagementDetailLine_LT.SetRange("Line No.", PriceManagementLine_LT."Line No.");
-                    PriceManagementDetailLine_LT.SetRange("Item No.", EAN_LT."Item No.");
-                    PriceManagementDetailLine_LT.SetRange("Variant Code", EAN_LT."Variant Code");
-
-                    if PriceManagementDetailLine_LT.IsEmpty() then begin
-                        Clear(PriceManagementMgt_LC);
-                        PriceManagementMgt_LC.SetHideDialog(true);
-                        Item_LT.Reset();
-                        Item_LT.Get(EAN_LT."Item No.");
-                        Item_LT.SetRange("Variant Filter", EAN_LT."Variant Code");
-                        PriceManagementMgt_LC.InsertDetailLines(PriceManagementLine_LT, Item_LT);
-
-                        if not PriceManagementLine_LT."Perform Reduction" then begin
-                            PriceManagementLine2_LT.Get(PriceManagementLine_LT."Document No.", PriceManagementLine_LT."Line No.");
-                            PriceManagementLine2_LT."Perform Reduction" := true;
-                            PriceManagementLine2_LT.Modify();
-                        end;
-
-                    end else
-                        Message(StrSubstNo(ItemWithVariantAlreadyExistErr, EAN_LT."Item No.", EAN_LT."Variant Code", PriceManagement_PT."No."));
-                end;
+        if not PriceManagementLine_LT.FindFirst() then begin
+            Item_LT.Reset();
+            Item_LT.SetRange("No.", ItemReference."Item No.");
+            Clear(CreatePriceManagementLines_LR);
+            PriceManagement_PT.SetRecFilter();
+            CreatePriceManagementLines_LR.SetTableView(PriceManagement_PT);
+            CreatePriceManagementLines_LR.SetTableView(Item_LT);
+            CreatePriceManagementLines_LR.UseRequestPage(false);
+            CreatePriceManagementLines_LR.HideDialog(true);
+            CreatePriceManagementLines_LR.RunModal();
+            CreatePriceManagementLines_LR.SetReductionLine(PriceManagementLine_LT);
         end;
+
+        // Prüfe ob Variante enthalten
+        PriceManagementDetailLine_LT.Reset();
+        PriceManagementDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
+        PriceManagementDetailLine_LT.SetRange("Line No.", PriceManagementLine_LT."Line No.");
+        PriceManagementDetailLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        PriceManagementDetailLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
+
+        if PriceManagementDetailLine_LT.IsEmpty() then begin
+            Clear(PriceManagementMgt_LC);
+            PriceManagementMgt_LC.SetHideDialog(true);
+            Item_LT.Reset();
+            Item_LT.Get(ItemReference."Item No.");
+            Item_LT.SetRange("Variant Filter", ItemReference."Variant Code");
+            PriceManagementMgt_LC.InsertDetailLines(PriceManagementLine_LT, Item_LT);
+
+            if not PriceManagementLine_LT."Perform Reduction" then begin
+                PriceManagementLine2_LT.Get(PriceManagementLine_LT."Document No.", PriceManagementLine_LT."Line No.");
+                PriceManagementLine2_LT."Perform Reduction" := true;
+                PriceManagementLine2_LT.Modify();
+            end;
+
+        end else
+            Message(StrSubstNo(ItemWithVariantAlreadyExistErr, ItemReference."Item No.", ItemReference."Variant Code", PriceManagement_PT."No."));
 
         Barcode_P := '';
     end;
@@ -453,7 +460,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
         NextLineNo_L: Integer;
-        SourceTable_L: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
@@ -461,8 +468,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-            if SourceTable_L = 0 then
+            BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
+
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
                 Error(NoMasterDataFoundErr, Barcode_P);
             //EAN_LT.Get(Barcode_P);
         end;
@@ -487,7 +495,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             if not IsCancel_P then
                 ItemJournalLine_LT.Validate(Quantity, ItemJournalLine_LT.Quantity + 1)
             else begin
-                if (SourceTable_L = Database::"BET FN Identification Card") then begin
+                if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
                     IdentNoMgt_LC.ReduceReservationEntry(ItemJournalLine_LT, IdentCard_LT);
                 end;
@@ -529,11 +537,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             ItemJournalLine_LT.Validate("Item No.", ItemNo_L);
             ItemJournalLine_LT.Validate("Variant Code", VariantCode_L);
 
-            if SourceTable_L = Database::"BET FN EAN" then
-                ItemJournalLine_LT."BET FN EAN Code" := Barcode_P;
-            //ItemJournalLine_LT.Validate("Item No.",EAN_LT."Item No.");
-            //ItemJournalLine_LT.Validate("Variant Code",EAN_LT."Variant Code");
-            //ItemJournalLine_LT.Validate("EAN-Code",EAN_LT.Code);
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
+                ItemJournalLine_LT."BET FN GTIN Code" := Barcode_P;
+
             ItemJournalLine_LT.Validate("Location Code", LocationCode_P);
             ItemJournalLine_LT.Validate(Quantity, 1);
 
@@ -542,7 +548,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             ItemJournalLine_LT.Modify();
         end;
 
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
             if (ItemJournalLine_LT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
                 IdentNoMgt_LC.InsertReservationEntry(ItemJournalLine_LT, IdentCard_LT, 1);
@@ -563,7 +569,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
         NextLineNo_L: Integer;
-        SourceTable_L: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
@@ -573,12 +579,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-            if SourceTable_L = 0 then
+            BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
                 Error(NoMasterDataFoundErr, Barcode_P);
         end;
 
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
             IdentCard_LT.Get(Barcode_P);
 
         //Prüfung das nicht mehr stoniert als gescannt wird!
@@ -588,7 +594,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         PhysInvtRecordingLine_LT.SetRange("Item No.", ItemNo_L);
         PhysInvtRecordingLine_LT.SetRange("Variant Code", VariantCode_L);
 
-        if SourceTable_L = Database::"BET FN Identification Card" then
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
             if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then
                 PhysInvtRecordingLine_LT.SetRange("Serial No.", Barcode_P)
             else
@@ -634,14 +640,14 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PhysInvtRecordingLine_LT.Validate("Item No.", ItemNo_L);
             PhysInvtRecordingLine_LT.Validate("Variant Code", VariantCode_L);
 
-            if SourceTable_L = Database::"BET FN Identification Card" then
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card" then
                 if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then
                     PhysInvtRecordingLine_LT.Validate("Serial No.", Barcode_P)
                 else
                     PhysInvtRecordingLine_LT.Validate("Lot No.", Barcode_P);
 
-            if SourceTable_L = Database::"BET FN EAN" then
-                PhysInvtRecordingLine_LT."BET FN EAN Code" := Barcode_P;
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
+                PhysInvtRecordingLine_LT."BET FN GTIN Code" := Barcode_P;
 
             PhysInvtRecordingLine_LT.Validate(Quantity, Factor_P);
 
@@ -653,9 +659,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
+    [Obsolete('#38558: replaced by CheckBarcodeEx, switch to the new procedure immediately. CAUTION: the new procedure has a different return type.')]
     procedure CheckBarcode(Barcode_P: Code[20]; var ItemNo_P: Code[20]; var VariantCode_P: Code[10]): Integer
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
         IdentCard_LT: Record "BET FN Identification Card";
         ItemReference_LT: Record "Item Reference";
         ItemIdentifier_LT: Record "Item Identifier";
@@ -698,6 +707,71 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         if BETFNWhseReceiptPHeader.Get(Barcode_P) then
             exit(Database::"BET FN Whse. Receipt P. Header");
         exit(0);
+    end;
+
+
+    procedure CheckBarcodeEx(Barcode: Code[50]; var ItemNo: Code[20]; var VariantCode: Code[10]): Enum "BET FN Barcode Scan Source"
+    var
+        BETFNIdentificationCard: Record "BET FN Identification Card";
+        ItemReference: Record "Item Reference";
+        ItemIdentifier: Record "Item Identifier";
+        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
+        Result: Enum "BET FN Barcode Scan Source";
+        IsHandled: Boolean;
+    begin
+        ItemNo := '';
+        VariantCode := '';
+
+        if Barcode = '' then
+            exit("BET FN Barcode Scan Source"::" ");
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", Barcode);
+
+        if ItemReference.FindFirst() then begin
+            ItemNo := ItemReference."Item No.";
+            VariantCode := ItemReference."Variant Code";
+
+            exit("BET FN Barcode Scan Source"::GTIN);
+        end;
+
+        if BETFNIdentificationCard.Get(Barcode) then begin
+            ItemNo := BETFNIdentificationCard."Item No.";
+            VariantCode := BETFNIdentificationCard."Variant Code";
+
+            exit("BET FN Barcode Scan Source"::"Identification Card");
+        end;
+
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Reference No.", "Reference Type", "Reference Type No.");
+        ItemReference.SetRange("Reference No.", Barcode);
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
+
+        if ItemReference.FindSet() and (ItemReference.Next() = 0) then begin
+            ItemNo := ItemReference."Item No.";
+            VariantCode := ItemReference."Variant Code";
+
+            exit("BET FN Barcode Scan Source"::"Item Reference")
+        end;
+
+        if ItemIdentifier.Get(Barcode) then begin
+            ItemNo := ItemIdentifier."Item No.";
+            VariantCode := ItemIdentifier."Variant Code";
+
+            exit("BET FN Barcode Scan Source"::"Item Identifier");
+        end;
+
+        if BETFNWhseReceiptPHeader.Get(Barcode) then
+            exit("BET FN Barcode Scan Source"::"Warehouse Receipt Package Header");
+
+        IsHandled := false;
+        OnAfterCheckBarcodeEx(Barcode, ItemNo, VariantCode, Result, IsHandled);
+
+        if IsHandled then
+            exit(Result);
+
+        exit("BET FN Barcode Scan Source"::" ");
     end;
 
     [IntegrationEvent(false, false)]
@@ -775,5 +849,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckBarcodeEx(Barcode: Code[50]; var ItemNo: Code[20]; var VariantCode: Code[10]; var Result: Enum "BET FN Barcode Scan Source"; var IsHandled: Boolean)
+    begin
+    end;
 }
 

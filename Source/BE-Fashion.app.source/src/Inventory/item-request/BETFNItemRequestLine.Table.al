@@ -42,7 +42,7 @@ table 5079284 "BET FN Item Request Line"
                     Colour := '';
                     "Variant Code" := '';
                     "Transfer-from Code" := '';
-                    "EAN-Code" := '';
+                    "GTIN Code" := '';
                 end;
 
                 if Rec."Item No." <> '' then begin
@@ -56,7 +56,7 @@ table 5079284 "BET FN Item Request Line"
                     Description := Item.Description;
                     Validate(Brand, Item."BET FN Brand");
 
-                    GetEAN(Rec);
+                    GetGTIN(Rec);
 
                     if (CurrFieldNo = FieldNo("Item No.")) or (CurrFieldNo = FieldNo("Item No. 2")) then
                         GetSingleFashionAttributes(Rec);
@@ -167,11 +167,11 @@ table 5079284 "BET FN Item Request Line"
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
 
                 if xRec."Variant Code" <> "Variant Code" then
-                    "EAN-Code" := '';
+                    "GTIN Code" := '';
 
                 UpdateUnitPrice(FieldNo("Variant Code"));
 
-                GetEAN(Rec);
+                GetGTIN(Rec);
             end;
         }
         field(10; Brand; Code[10])
@@ -301,6 +301,9 @@ table 5079284 "BET FN Item Request Line"
             Caption = 'EAN-Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code of the item.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             trigger OnValidate()
             var
                 EAN: Record "BET FN EAN";
@@ -309,7 +312,9 @@ table 5079284 "BET FN Item Request Line"
             begin
                 TestStatusOpen();
                 if ("EAN-Code" <> '') and ("EAN-Code" <> xRec."EAN-Code") then begin
+#pragma warning disable AL0432                    
                     BETFNFashionCheckMgt.CheckEANCode("EAN-Code", true);
+#pragma warning restore AL0432                    
                     EAN.Get("EAN-Code");
                     EAN.TestField("EAN Type", EAN."EAN Type"::"Item Variant");
                     EANBuffer := "EAN-Code";
@@ -318,6 +323,38 @@ table 5079284 "BET FN Item Request Line"
 
                     "EAN-Code" := EANBuffer;
                     UpdateUnitPrice(FieldNo("EAN-Code"));
+                end;
+            end;
+        }
+        field(33; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN Code of the item.';
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+                GTINBuffer: Code[50];
+            begin
+                TestStatusOpen();
+
+                if (Rec."GTIN Code" <> '') and (Rec."GTIN Code" <> xRec."GTIN Code") then begin
+
+                    BETFNFashionCheckMgt.CheckGTINCode(Rec."GTIN Code", true);
+
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."GTIN Code");
+                    ItemReference.FindFirst();
+
+                    ItemReference.TestField("Reference Type", ItemReference."Reference Type"::"BET FN GTIN");
+                    GTINBuffer := Rec."GTIN Code";
+                    Rec.Validate("Item No.", ItemReference."Item No.");
+                    Rec.Validate("Variant Code", ItemReference."Variant Code");
+
+                    Rec."GTIN Code" := GTINBuffer;
+                    this.UpdateUnitPrice(FieldNo("GTIN Code"));
                 end;
             end;
         }
@@ -504,7 +541,7 @@ table 5079284 "BET FN Item Request Line"
             exit;
 
         case true of
-            CalledByFieldNo in [BETFNItemRequestLine.FieldNo("Variant Code"), BETFNItemRequestLine.FieldNo("EAN-Code")]:
+            CalledByFieldNo in [BETFNItemRequestLine.FieldNo("Variant Code"), BETFNItemRequestLine.FieldNo("GTIN Code")]:
                 if BETFNItemRequestLine."Variant Code" <> '' then begin
                     ItemVariant.Get(BETFNItemRequestLine."Item No.", BETFNItemRequestLine."Variant Code");
                     BETFNItemRequestLine."Size Run" := ItemVariant."BET FN Size Run";
@@ -540,9 +577,12 @@ table 5079284 "BET FN Item Request Line"
         end;
     end;
 
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     local procedure GetEAN(var BETFNItemRequestLine: Record "BET FN Item Request Line"): Boolean
     var
+#pragma warning disable AL0432    
         EAN: Record "BET FN EAN";
+#pragma warning restore AL0432        
     begin
         EAN.Reset();
         EAN.SetCurrentKey("Item No.", "Variant Code");
@@ -550,6 +590,20 @@ table 5079284 "BET FN Item Request Line"
         EAN.SetRange("Variant Code", BETFNItemRequestLine."Variant Code");
         if EAN.Find('-') and (EAN.Next() = 0) then
             "EAN-Code" := EAN.Code
+    end;
+
+    local procedure GetGTIN(var BETFNItemRequestLine: Record "BET FN Item Request Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Item No.", "Variant Code");
+        ItemReference.SetRange("Item No.", BETFNItemRequestLine."Item No.");
+        ItemReference.SetRange("Variant Code", BETFNItemRequestLine."Variant Code");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        if ItemReference.Find('-') and (ItemReference.Next() = 0) then
+            "GTIN Code" := ItemReference."Reference No.";
     end;
 
     local procedure UpdateUnitPrice(CalledByFieldNo: Integer)

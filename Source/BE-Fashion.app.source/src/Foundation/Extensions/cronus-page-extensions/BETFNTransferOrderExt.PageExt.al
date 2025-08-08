@@ -123,13 +123,13 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         Clear(TransferLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := CopyStr(Value, 1, 20);
+                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
                         BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G);
 
-                        Barcode_L := CopyStr(Value, 1, 20);
+                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
-                        TransferHeaderFunctions_LC.GetLastScannInformation_FN(Rec, Barcode_L,
+                        TransferHeaderFunctions_LC.GetLastScannInformation(Rec, Barcode_L,
                                                    LastScanItemNo_G,
                                                    LastScanItemDescription_G,
                                                    LastScanSize_G,
@@ -424,7 +424,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         UseAssignedColours: Boolean;
         LastScanSize_G: Code[10];
         ItemNo2_G: Code[20];
-        LastEAN_G: Code[20];
+        LastEAN_G: Code[50];
         LastScanItemNo_G: Code[20];
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;

@@ -124,7 +124,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     /// <returns>Return value of type Boolean.</returns>
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EanUnkownTxt: Label 'EAN unknown.';
         EmptyScanTxt: Label 'Empty scan.';
     begin
@@ -134,8 +134,12 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             exit(false);
         end;
 
-        if EAN_LT.Get(Value_P) then begin
-            CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, EAN_LT.Code, EAN_LT."Item No.", EAN_LT."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P);
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", Value_P);
+
+        if ItemReference.FindFirst() then begin
+            CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, CopyStr(ItemReference."Reference No.", 1, 20), ItemReference."Item No.", ItemReference."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P);
             MDEProcess_PT.Modify();
             exit(true);
         end else begin
@@ -317,7 +321,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT.Init();
         NextLineNo_L += 10000;
         MDEProcess2_PT."Entry No." := NextLineNo_L;
-        MDEProcess2_PT.EAN := EAN_P;
+        MDEProcess2_PT.GTIN := EAN_P;
         MDEProcess2_PT."Item No." := ItemNo_P;
         MDEProcess2_PT."Variant Code" := VariantCode_P;
         if ItemVariant_LT.Get(ItemNo_P, VariantCode_P) then begin
@@ -343,7 +347,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     begin
         MDEProcess_PT."Item No." := MDEProcess2_PT."Item No.";
         MDEProcess_PT."Variant Code" := MDEProcess2_PT."Variant Code";
-        MDEProcess_PT.EAN := MDEProcess2_PT.EAN;
+        MDEProcess_PT.GTIN := MDEProcess2_PT.GTIN;
         MDEProcess_PT.Colour := MDEProcess2_PT.Colour;
         MDEProcess_PT."Size Run" := MDEProcess2_PT."Size Run";
         MDEProcess_PT.Size := MDEProcess2_PT.Size;

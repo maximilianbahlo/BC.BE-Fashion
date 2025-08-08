@@ -38,6 +38,14 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+                Visible = false;
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
             }
         }
     }

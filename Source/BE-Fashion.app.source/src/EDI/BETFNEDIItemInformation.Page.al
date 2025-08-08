@@ -9,6 +9,9 @@ page 5407762 "BET FN EDI Item Information"
     SourceTable = "BET FN EAN";
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38558: Replaced by page BET FN EDI GTIN Information. Move to the new page immediately.';
+    ObsoleteTag = '26.3';
 
     layout
     {

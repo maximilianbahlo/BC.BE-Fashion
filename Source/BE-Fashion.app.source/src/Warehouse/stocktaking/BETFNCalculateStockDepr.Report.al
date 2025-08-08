@@ -45,7 +45,7 @@ report 5079351 "BET FN Calculate Stock Depr"
                         if "Lot No." <> '0' then
                             Window_G.Update(10, "Lot No.")
                         else
-                            Window_G.Update(10, "BET FN EAN Code");
+                            Window_G.Update(10, "BET FN GTIN Code");
                         Window_G.Update(11, Round(Count_G / TotalLines_G * 10000, 1));
 
                         QuantBuffer_L := 0;
@@ -171,7 +171,7 @@ report 5079351 "BET FN Calculate Stock Depr"
                         Window_G.Update(6, "BET FN Size Run");
                         Window_G.Update(7, "BET FN Size");
                         Window_G.Update(8, "Location Code");
-                        Window_G.Update(10, "BET FN EAN Code");
+                        Window_G.Update(10, "BET FN GTIN Code");
                         Window_G.Update(11, Round(Count_G / TotalLines_G * 10000, 1));
 
                         ActualPrice_G := "Unit Cost";

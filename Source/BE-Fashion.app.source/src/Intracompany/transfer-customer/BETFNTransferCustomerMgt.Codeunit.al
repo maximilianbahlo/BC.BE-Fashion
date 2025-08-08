@@ -252,7 +252,7 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN Size Run" := TransLine3."BET FN Size Run";
         ItemJnlLine_LT."BET FN Size" := TransLine3."BET FN Size";
         ItemJnlLine_LT."BET FN Identification Nos Type" := TransLine3."BET FN Identification Nos Type";
-        ItemJnlLine_LT."BET FN EAN Code" := TransLine3."BET FN EAN Code";
+        ItemJnlLine_LT."BET FN GTIN Code" := TransLine3."BET FN GTIN Code";
         ItemJnlLine_LT."BET FN Agent No" := SalesHeader."BET FN Agent No";
         ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
         ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
@@ -650,7 +650,7 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN Size Run" := TransLine3."BET FN Size Run";
         ItemJnlLine_LT."BET FN Size" := TransLine3."BET FN Size";
         ItemJnlLine_LT."BET FN Identification Nos Type" := TransLine3."BET FN Identification Nos Type";
-        ItemJnlLine_LT."BET FN EAN Code" := TransLine3."BET FN EAN Code";
+        ItemJnlLine_LT."BET FN GTIN Code" := TransLine3."BET FN GTIN Code";
         ItemJnlLine_LT."BET FN Agent No" := SalesHeader."BET FN Agent No";
         ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
         ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";

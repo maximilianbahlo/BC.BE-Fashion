@@ -47,6 +47,16 @@ table 5232716 "BET FN Picking Proposal Agg"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(8; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
         }
         field(10; "Location Code"; Code[10])
         {

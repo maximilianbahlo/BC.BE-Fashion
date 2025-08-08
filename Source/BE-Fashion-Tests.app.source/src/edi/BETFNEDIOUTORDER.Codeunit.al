@@ -271,7 +271,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNOUTORDERSLine.SetRange("Document No.", BETFNOUTORDERSHeader."No.");
         BETFNOUTORDERSLine.FindFirst();
         BETFNOUTORDERSLine.TestField("Record Key", 'POSORD');
-        BETFNOUTORDERSLine.TestField(EAN, PurchaseLine."BET FN EAN Code");
+        BETFNOUTORDERSLine.TestField(EAN, CopyStr(PurchaseLine."BET FN GTIN Code", 1, MaxStrLen(BETFNOUTORDERSLine.EAN)));
         BETFNOUTORDERSLine.TestField("Order Quantity", BETFNEDIMgt.ConvertInternalQuantity(PurchaseLine."Outstanding Quantity"));
         BETFNOUTORDERSLine.TestField("Unit of Measure", BETFNEDIMgt.GetEDIUnitOfMeasure(PurchaseLine."Unit of Measure Code"));
         BETFNOUTORDERSLine.TestField("Net Price", BETFNEDIMgt.ConvertInternalPrice(PurchaseLine."Direct Unit Cost"));

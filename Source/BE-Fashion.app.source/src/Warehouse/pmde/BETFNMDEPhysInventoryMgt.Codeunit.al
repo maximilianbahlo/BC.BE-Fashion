@@ -22,7 +22,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     /// <returns>Return value of type Boolean.</returns>
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EANUnkownTxt: Label 'EAN unknown.';
         EmptyScanTxt: Label 'Empty scan.';
     begin
@@ -32,11 +32,15 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
-        if EAN_LT.Get(Value_P) then begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", Value_P);
+
+        if ItemReference.FindFirst() then begin
             if MDEProcess_PT."Phys. Inventory Recording No." = 0 then
-                CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, EAN_LT.Code, EAN_LT."Item No.", EAN_LT."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P)
+                CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, CopyStr(ItemReference."Reference No.", 1, 20), ItemReference."Item No.", ItemReference."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P)
             else
-                CreateOrModifyPhysInvtRecLine(MDEProcess_PT, EAN_LT.Code, EAN_LT."Item No.", EAN_LT."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P);
+                CreateOrModifyPhysInvtRecLine(MDEProcess_PT, CopyStr(ItemReference."Reference No.", 1, 20), ItemReference."Item No.", ItemReference."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P);
 
             MDEProcess_PT.Modify();
             exit(true);
@@ -538,7 +542,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT.Init();
         NextLineNo_L += 10000;
         MDEProcess2_PT."Entry No." := NextLineNo_L;
-        MDEProcess2_PT.EAN := EAN_P;
+        MDEProcess2_PT.GTIN := EAN_P;
         MDEProcess2_PT."Item No." := ItemNo_P;
         MDEProcess2_PT."Variant Code" := VariantCode_P;
         if ItemVariant_LT.Get(ItemNo_P, VariantCode_P) then begin
@@ -738,7 +742,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordLine_LT.Validate("Item No.", ItemNo_P);
         PhysInvtRecordLine_LT.Validate("Variant Code", VariantCode_P);
         if EAN_P <> '' then
-            PhysInvtRecordLine_LT."BET FN EAN Code" := EAN_P;
+            PhysInvtRecordLine_LT."BET FN GTIN Code" := EAN_P;
         if SerialNo_P <> '' then
             PhysInvtRecordLine_LT.Validate("Serial No.", SerialNo_P);
         if LotNo_P <> '' then
@@ -753,7 +757,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     begin
         MDEProcess_PT."Item No." := MDEProcess2_PT."Item No.";
         MDEProcess_PT."Variant Code" := MDEProcess2_PT."Variant Code";
-        MDEProcess_PT.EAN := MDEProcess2_PT.EAN;
+        MDEProcess_PT.GTIN := MDEProcess2_PT.GTIN;
         MDEProcess_PT.Colour := MDEProcess2_PT.Colour;
         MDEProcess_PT."Size Run" := MDEProcess2_PT."Size Run";
         MDEProcess_PT.Size := MDEProcess2_PT.Size;
@@ -766,7 +770,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     begin
         MDEProcess_PT."Item No." := PhysInvtRecordLine_PT."Item No.";
         MDEProcess_PT."Variant Code" := PhysInvtRecordLine_PT."Variant Code";
-        MDEProcess_PT.EAN := PhysInvtRecordLine_PT."BET FN EAN Code";
+        MDEProcess_PT.GTIN := PhysInvtRecordLine_PT."BET FN GTIN Code";
         MDEProcess_PT.Colour := PhysInvtRecordLine_PT."BET FN Colour";
         MDEProcess_PT."Size Run" := PhysInvtRecordLine_PT."BET FN Size Run";
         MDEProcess_PT.Size := PhysInvtRecordLine_PT."BET FN Size";

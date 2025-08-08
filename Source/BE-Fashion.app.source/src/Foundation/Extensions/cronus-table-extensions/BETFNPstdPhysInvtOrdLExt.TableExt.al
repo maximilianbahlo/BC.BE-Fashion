@@ -61,6 +61,17 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
             else
             if ("Item No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = if ("Item No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
+            else if ("Item No." = filter(= '')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
         }
         field(5079230; "BET FN Season"; Code[10])
         {

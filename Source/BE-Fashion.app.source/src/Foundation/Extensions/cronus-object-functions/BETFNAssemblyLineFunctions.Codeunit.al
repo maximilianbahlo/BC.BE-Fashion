@@ -156,7 +156,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         ItemJournalLine_PT."BET FN Size Run" := AssemblyLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := AssemblyLine_PT."BET FN Size";
         ItemJournalLine_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type"::EAN;
-        ItemJournalLine_PT."BET FN EAN Code" := AssemblyLine_PT."BET FN EAN Code";
+        ItemJournalLine_PT."BET FN GTIN Code" := AssemblyLine_PT."BET FN GTIN Code";
         if Item.Get(AssemblyLine_PT."No.") then begin
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
             ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
@@ -187,7 +187,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         ItemJournalLine_PT."BET FN Size Run" := AssemblyHeader_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := AssemblyHeader_PT."BET FN Size";
         ItemJournalLine_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type"::EAN;
-        ItemJournalLine_PT."BET FN EAN Code" := AssemblyHeader_PT."BET FN EAN Code";
+        ItemJournalLine_PT."BET FN GTIN Code" := AssemblyHeader_PT."BET FN GTIN Code";
         if Item.Get(AssemblyHeader_PT."Item No.") then begin
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
             ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
@@ -309,9 +309,12 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     /// Aus TAB901 Assembly Line.
     /// </summary>
     /// <param name="AssemblyLine_PT"></param>
+    [Obsolete('#38558: replaced by GetGTIN, switch to the new function immediately.', '26.3')]
     procedure GetEAN(var AssemblyLine_PT: Record "Assembly Line")
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
     begin
         if (AssemblyLine_PT."Variant Code" = '') or (AssemblyLine_PT.Type <> AssemblyLine_PT.Type::Item) then
             exit;
@@ -322,6 +325,23 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         EAN_LT.SetRange("Variant Code", AssemblyLine_PT."Variant Code");
         if EAN_LT.Find('-') and (EAN_LT.Next() = 0) then
             AssemblyLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
+
+    procedure GetGTIN(var AssemblyLine: Record "Assembly Line")
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if (AssemblyLine."Variant Code" = '') or (AssemblyLine.Type <> AssemblyLine.Type::Item) then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Item No.", "Variant Code");
+        ItemReference.SetRange("Item No.", AssemblyLine."No.");
+        ItemReference.SetRange("Variant Code", AssemblyLine."Variant Code");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        if ItemReference.Find('-') and (ItemReference.Next() = 0) then
+            AssemblyLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>
@@ -335,7 +355,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
     begin
         AssemblyLine_PT."BET FN Item No 2" := Item_PT."No. 2";
-        AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
+        AssemblyLineFunctions_LC.GetGTIN(AssemblyLine_PT);
 
     end;
 
@@ -367,7 +387,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
             AssemblyLine_PT.Type::Item:
                 begin
                     AssemblyLineFunctions_LC.VerifyFashionAttributes_FN(AssemblyLine_PT, AssemblyLine_PT.FieldNo(AssemblyLine_PT."Variant Code"));
-                    AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
+                    AssemblyLineFunctions_LC.GetGTIN(AssemblyLine_PT);
                 end;
         end;
 

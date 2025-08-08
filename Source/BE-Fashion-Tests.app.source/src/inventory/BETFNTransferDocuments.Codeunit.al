@@ -146,7 +146,7 @@ codeunit 92011 "BET FN Transfer Documents"
             TransferShipmentLine.TestField("BET FN Size Run", TransferLine."BET FN Size Run");
             TransferShipmentLine.TestField("BET FN Size", TransferLine."BET FN Size");
             TransferShipmentLine.TestField("BET FN Colour", TransferLine."BET FN Colour");
-            TransferShipmentLine.TestField("BET FN EAN Code", TransferLine."BET FN EAN Code");
+            TransferShipmentLine.TestField("BET FN GTIN Code", TransferLine."BET FN GTIN Code");
             TransferShipmentLine.TestField("BET FN VAT Bus Posting Gr Pr", TransferLine."BET FN VAT Bus Posting Gr Pr");
             TransferShipmentLine.TestField("BET FN VAT Prod Posting Group", TransferLine."BET FN VAT Prod Posting Group");
             TransferShipmentLine.TestField("BET FN General Bus Post Gr", TransferLine."BET FN General Bus Post Gr");

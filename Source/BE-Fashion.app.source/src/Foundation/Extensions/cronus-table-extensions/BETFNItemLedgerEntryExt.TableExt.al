@@ -40,6 +40,17 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
         }
         field(5079230; "BET FN Season"; Code[10])
         {

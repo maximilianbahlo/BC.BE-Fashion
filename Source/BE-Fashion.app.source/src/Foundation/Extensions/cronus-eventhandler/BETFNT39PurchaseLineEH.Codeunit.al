@@ -304,7 +304,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             ConsignmentMgt_LC.SetConsignmentValuesOnPurchLine(PurchLine, PurchLine.FieldNo("No."));
 
             // [cronus-object-functions] Get() EAN.
-            PurchaseLineFunctions_LC.GetEAN_FN(PurchLine);
+            PurchaseLineFunctions_LC.GetGTIN(PurchLine);
 
             // [cronus-object-functions] Copy FN Fields.
             PurchaseLineFunctions_LC.CopyFromItem_FN(PurchLine, Item);

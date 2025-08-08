@@ -118,7 +118,7 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
             repeat
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.SetRange("Document No.", PackageLine_LT."Document No.");
-                TempPackageLine_GTT.SetRange("EAN-Code", PackageLine_LT."EAN-Code");
+                TempPackageLine_GTT.SetRange("GTIN Code", PackageLine_LT."GTIN Code");
                 if not TempPackageLine_GTT.FindFirst() then begin
                     TempPackageLine_GTT.Init();
                     TempPackageLine_GTT.TransferFields(PackageLine_LT);

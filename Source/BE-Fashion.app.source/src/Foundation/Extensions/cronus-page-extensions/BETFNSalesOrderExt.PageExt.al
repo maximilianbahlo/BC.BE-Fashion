@@ -393,7 +393,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         // InsertSalesLinesFromScanfield clears Barcode at the end -> Reassign Value for now
                         Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
 
-                        BETFNSalesHeaderFunctions.GetLastScanInformation_FN(Rec, Barcode,
+                        BETFNSalesHeaderFunctions.GetLastScanInformation(Rec, Barcode,
                                                   LastScanItemNo_G,
                                                   LastScanItemDescription_G,
                                                   LastScanSize_G,
@@ -1093,7 +1093,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         ReceivingAddressFieldsEditable: Boolean;
         LastScanSize_G: Code[10];
         ItemNo2_G: Code[20];
-        LastEAN_G: Code[20];
+        LastEAN_G: Code[50];
         LastScanItemNo_G: Code[20];
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;

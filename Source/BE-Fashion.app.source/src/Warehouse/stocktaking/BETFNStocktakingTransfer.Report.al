@@ -113,8 +113,8 @@ report 5079354 "BET FN Stocktaking Transfer"
                         Barcode_L := StocktShelfProtocolEntry_LT."Serial No.";
                     StocktShelfProtocolEntry_LT."Lot No." <> '':
                         Barcode_L := StocktShelfProtocolEntry_LT."Lot No.";
-                    StocktShelfProtocolEntry_LT."EAN-Code" <> '':
-                        Barcode_L := StocktShelfProtocolEntry_LT."EAN-Code";
+                    StocktShelfProtocolEntry_LT."GTIN Code" <> '':
+                        Barcode_L := CopyStr(StocktShelfProtocolEntry_LT."GTIN Code", 1, MaxStrLen(Barcode_L));
                     StocktShelfProtocolEntry_LT."Unknown Barcode" <> '':
                         Barcode_L := StocktShelfProtocolEntry_LT."Unknown Barcode";
                 end;

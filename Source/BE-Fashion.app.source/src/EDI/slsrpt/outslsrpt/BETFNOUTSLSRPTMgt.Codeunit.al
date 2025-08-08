@@ -305,7 +305,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
-        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."BET FN EAN Code";
+        EDIExportEntry_LT.GTIN := ItemLedgerEntry_PT."BET FN GTIN Code";
         EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ItemLedgerEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ItemLedgerEntry_PT."BET FN Colour";
@@ -471,7 +471,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
         ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
-        EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";
+        EDIExportEntry_LT.GTIN := ItemLedgerEntry_LT."BET FN GTIN Code";
         EDIExportEntry_LT."Size Run" := ValueEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ValueEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ValueEntry_PT."BET FN Colour";
@@ -681,7 +681,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
         OUTSLSRPTLine."Record Key" := ConstKeyLine;
         OUTSLSRPTLine."Position No." := Format(NextPosNo);
-        OUTSLSRPTLine.EAN := CopyStr(EDIExportLine.EAN, 1, MaxStrLen(OUTSLSRPTLine.EAN));
+        OUTSLSRPTLine.EAN := CopyStr(EDIExportLine.GTIN, 1, MaxStrLen(OUTSLSRPTLine.EAN));
 
         OUTSLSRPTLine."Sales Quantity" := CopyStr(EDIMgt.ConvertInternalQuantity(-EDIExportLine.Quantity), 1, MaxStrLen(OUTSLSRPTLine."Sales Quantity"));
         OUTSLSRPTLine."Realized Sales Price" := CopyStr(EDIMgt.ConvertInternalPrice(EDIExportLine."Realized Gross Sales Price"), 1, MaxStrLen(OUTSLSRPTLine."Realized Sales Price"));
@@ -722,7 +722,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportHandler_PT."Has Error" := false;
 
         EDIExportLine_LT.Reset();
-        EDIExportLine_LT.SetCurrentKey("Document No.", EAN, Quantity);
+        EDIExportLine_LT.SetCurrentKey("Document No.", GTIN, Quantity);
         EDIExportLine_LT.SetRange("Document No.", EDIExportHeader_PT."No.");
 
         if not EDIExportLine_LT.IsEmpty() then begin
@@ -761,18 +761,18 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             end;
 
             EDIExportLine_LT.FilterGroup(-1);
-            EDIExportLine_LT.SetRange(EAN, '');
+            EDIExportLine_LT.SetRange(GTIN, '');
             EDIExportLine_LT.SetRange(Quantity, 0);
             EDIExportLine_LT.FilterGroup(0);
 
             if EDIExportLine_LT.FindSet(false) then
                 repeat
                     // EAN Prüfen, ob gefüllt !!
-                    if EDIExportLine_LT.EAN = '' then begin
+                    if EDIExportLine_LT.GTIN = '' then begin
                         EDIExportHandler_PT."Has Error" := true;
-                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDIExportLine_LT."Document No.", EDIExportLine_LT."Line No.", EDIExportLine_LT.FieldCaption(EAN));
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDIExportLine_LT."Document No.", EDIExportLine_LT."Line No.", EDIExportLine_LT.FieldCaption(GTIN));
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIExportLine_LT.FieldCaption(EAN));
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIExportLine_LT.FieldCaption(GTIN));
                     end;
 
                     // EAN darf nicht mit 2* beginnen
@@ -781,7 +781,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                     EDIExportHandler_PT."Has Error" := true;
                     ErrorText_L := Text004_L;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FieldCaption(EAN));
+                                                        EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FieldCaption(GTIN));
                     end;
                     */
 

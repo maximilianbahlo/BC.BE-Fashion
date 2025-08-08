@@ -172,6 +172,9 @@ table 5079211 "BET FN Lot Header"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558 replaced by GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             trigger OnValidate()
             var
                 BETFNEAN: Record "BET FN EAN";
@@ -179,6 +182,25 @@ table 5079211 "BET FN Lot Header"
                 if "EAN-Code" <> '' then begin
                     BETFNEAN.Get("EAN-Code");
                     BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::Lot);
+                end;
+            end;
+        }
+        field(22; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN Code.';
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+            begin
+                if Rec."GTIN Code" <> '' then begin
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."GTIN Code");
+                    ItemReference.FindFirst();  // must exist
+
+                    ItemReference.TestField("Reference Type", ItemReference."Reference Type"::"BET FN Lot GTIN");
                 end;
             end;
         }
@@ -414,10 +436,13 @@ table 5079211 "BET FN Lot Header"
         end;
     end;
 
+    [Obsolete('#38558 replaced by CreateGTINCard. Switch to the new procedure immediately.', '26.3')]
     procedure CreateEANCard(LotHead_PT: Record "BET FN Lot Header")
     var
+#pragma warning disable AL0432    
         BETFNEAN2: Record "BET FN EAN";
         BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLotDetailLine: Record "BET FN Lot Detail Line";
         Item: Record Item;
@@ -441,7 +466,9 @@ table 5079211 "BET FN Lot Header"
             BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
             if StrLen(BETFNEAN.Code) > 12 then
                 Error(EANLodeLengthErr);
+#pragma warning disable AL0432                
             BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
+#pragma warning restore AL0432
             BETFNEAN."Size Run" := LotHead_PT."Size Run";
             BETFNEAN."EAN Type" := BETFNEAN."EAN Type"::Lot;
 
@@ -471,6 +498,65 @@ table 5079211 "BET FN Lot Header"
             BETFNEAN.Insert();
             "EAN-Code" := BETFNEAN.Code;
             Modify();
+        end;
+    end;
+
+    procedure CreateGTINCard()
+    var
+        ItemReference2: Record "Item Reference";
+        ItemReference: Record "Item Reference";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
+        Item: Record Item;
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
+        NoSeries: Codeunit "No. Series";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        EANLodeLengthErr: Label 'EAN Code length has to be equal than 12 characters without checksum';
+    begin
+        Item.Get(Rec."Item No.");
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        if BETFNFashionSetup."GTIN Codes" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("GTIN Codes"));
+
+        ItemReference2.Reset();
+        ItemReference2.SetCurrentKey("Item No.");
+        ItemReference2.SetRange("Item No.", Rec."Item No.");
+        ItemReference2.SetRange("Reference Type", ItemReference2."Reference Type"::"BET FN Lot GTIN");
+        ItemReference2.SetRange("BET FN Size Run", Rec."Size Run");
+        ItemReference2.SetRange("Reference Type No.", Rec."Lot Code");
+
+        if ItemReference2.IsEmpty() then begin
+            ItemReference.Init();
+            ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), true);
+
+            if StrLen(ItemReference."Reference No.") > 12 then
+                Error(EANLodeLengthErr);
+
+            ItemReference."Reference No." := BETFNCreateVrntsAndMore.CreateNewGTIN(CopyStr(ItemReference."Reference No.", 1, 12));
+            ItemReference."BET FN Size Run" := Rec."Size Run";
+            ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN Lot GTIN";
+            ItemReference."Reference Type No." := Rec."Lot Code";
+
+            Rec.CalcFields("No. of Colours");
+
+            if Rec."No. of Colours" = 1 then begin
+                BETFNLotDetailLine.Reset();
+                BETFNLotDetailLine.SetRange("Item No.", Rec."Item No.");
+                BETFNLotDetailLine.SetRange("Lot Code", Rec."Lot Code");
+                BETFNLotDetailLine.FindFirst();
+
+                ItemReference."BET FN Colour" := BETFNLotDetailLine.Colour;
+            end;
+
+            ItemReference."Item No." := Item."No.";
+            ItemReference.Description := Item.Description;
+            ItemReference."BET FN No. Series" := BETFNFashionSetup."GTIN Codes";
+            ItemReference.Insert();
+
+            Rec."GTIN Code" := ItemReference."Reference No.";
+            Rec.Modify();
         end;
     end;
 

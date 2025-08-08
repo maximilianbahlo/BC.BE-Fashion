@@ -124,7 +124,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
             BETFNOUTORDRSPLine.FindSet();
             repeat
                 BETFNOUTORDRSPLine.TestField("Record Key", 'ORDRSP');
-                BETFNOUTORDRSPLine.TestField(EAN, SalesLine."BET FN EAN Code");
+                BETFNOUTORDRSPLine.TestField(EAN, CopyStr(SalesLine."BET FN GTIN Code", 1, MaxStrLen(BETFNOUTORDRSPLine.EAN)));
                 BETFNOUTORDRSPLine.TestField(Colour, SalesLine."BET FN Colour");
                 BETFNOUTORDRSPLine.TestField("Vendor Order No.", SalesHeader."No.");
                 BETFNOUTORDRSPLine.TestField("Vendor Item No.", SalesLine."No.");
@@ -365,7 +365,7 @@ codeunit 92061 "BET FN EDI OUT ORDRSP"
             BETFNOUTORDRSPLine.FindSet();
             repeat
                 BETFNOUTORDRSPLine.TestField("Record Key", 'ORDRSP');
-                BETFNOUTORDRSPLine.TestField(EAN, SalesLine."BET FN EAN Code");
+                BETFNOUTORDRSPLine.TestField(EAN, CopyStr(SalesLine."BET FN GTIN Code", 1, MaxStrLen(BETFNOUTORDRSPLine.EAN)));
                 BETFNOUTORDRSPLine.TestField(Colour, SalesLine."BET FN Colour");
                 BETFNOUTORDRSPLine.TestField("Vendor Order No.", SalesHeader."No.");
                 BETFNOUTORDRSPLine.TestField("Vendor Item No.", SalesLine."No.");

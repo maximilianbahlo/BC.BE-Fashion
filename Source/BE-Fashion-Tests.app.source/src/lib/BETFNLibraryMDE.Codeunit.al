@@ -208,7 +208,7 @@ codeunit 92047 "BET FN Library MDE"
 
         for I := 1 to PostedWhseReceiptLine.Quantity do begin
             Commit();
-            BETFNMDEPutAwayMgt.HandleScanFieldValidate(TempBETFNMDEProcess, PostedWhseReceiptLine."BET FN EAN Code", ErrorText);
+            BETFNMDEPutAwayMgt.HandleScanFieldValidate(TempBETFNMDEProcess, PostedWhseReceiptLine."BET FN GTIN Code", ErrorText);
             if ErrorText <> '' then
                 Error(ErrorText);
             Commit();
@@ -238,7 +238,7 @@ codeunit 92047 "BET FN Library MDE"
                 TempBETFNMDEProcess."Bin Code" = '':
                     ScanValueSingleOrderPicking(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, TempWarehouseActivityLine."Bin Code");
                 else
-                    ScanValueSingleOrderPicking(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, TempWarehouseActivityLine."BET FN EAN Code");
+                    ScanValueSingleOrderPicking(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, TempWarehouseActivityLine."BET FN GTIN Code");
             end;
 
             if (not TempBETFNMDEProcess."Picking Complete") then

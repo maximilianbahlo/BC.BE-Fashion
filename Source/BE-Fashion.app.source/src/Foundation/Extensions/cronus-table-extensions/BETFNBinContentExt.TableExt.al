@@ -112,6 +112,21 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the First EAN.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN First GTIN. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5232660; "BET FN First GTIN"; Code[50])
+        {
+
+            CalcFormula = lookup("Item Reference"."Reference No." where(
+                                                "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
+                                                "Item No." = field("Item No."),
+                                                 "Variant Code" = field("Variant Code")));
+            Caption = 'First GTIN';
+            Editable = false;
+            FieldClass = FlowField;
+            ToolTip = 'Specifies the First GTIN.';
         }
         field(5232670; "BET FN Last Physical Invt Date"; Date)
         {
@@ -142,7 +157,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
 
     fieldgroups
     {
-        addlast(DropDown; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Colour Description", "BET FN First EAN", Quantity)
+        addlast(DropDown; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Colour Description", "BET FN First GTIN", Quantity)
         {
 
         }

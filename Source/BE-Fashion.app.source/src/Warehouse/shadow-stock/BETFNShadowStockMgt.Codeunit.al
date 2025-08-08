@@ -112,7 +112,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         ItemJournalLine.Validate(Quantity, Quantity);
         ItemJournalLine."Reason Code" := ReasonCode;
         ItemJournalLine."Document Line No." := SalesShipmentLine."Line No.";
-        ItemJournalLine."BET FN EAN Code" := SalesShipmentLine."BET FN EAN Code";
+        ItemJournalLine."BET FN GTIN Code" := SalesShipmentLine."BET FN GTIN Code";
 
         if ItemJournalLine."Location Code" = '' then
             Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
@@ -394,7 +394,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         ItemJournalLine.Validate(Quantity, Quantity);
         ItemJournalLine."Reason Code" := ReasonCode;
         ItemJournalLine."Document Line No." := SalesLine."Line No.";
-        ItemJournalLine."BET FN EAN Code" := SalesLine."BET FN EAN Code";
+        ItemJournalLine."BET FN GTIN Code" := SalesLine."BET FN GTIN Code";
 
         if ItemJournalLine."Location Code" = '' then
             Error(LocationCodeMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());

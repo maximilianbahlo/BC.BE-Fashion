@@ -88,11 +88,14 @@ codeunit 5079410 "BET FN Item Functions"
     /// CreateEANCards_FN.
     /// </summary>
     /// <param name="Item">Record Item.</param>
+    [Obsolete('#38558: replaced by CreateGTINs, switch to the new function immediately.', '26.3')]
     procedure CreateEANCards_FN(Item: Record Item)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+#pragma warning disable AL0432        
         BETFNEAN2: Record "BET FN EAN";
         BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432        
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
         ItemVariant: Record "Item Variant";
@@ -102,7 +105,9 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
+#pragma warning disable AL0432        
         OnBeforeCreateEANCards_FN(Item, IsHandled);
+#pragma warning restore AL0432        
         if IsHandled then
             exit;
 
@@ -121,7 +126,9 @@ codeunit 5079410 "BET FN Item Functions"
                 if BETFNEAN2.IsEmpty() then begin
                     BETFNEAN.Init();
                     BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
+#pragma warning disable AL0432                    
                     BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
+#pragma warning restore AL0432
 
                     BETFNEAN."Item No." := Item."No.";
                     BETFNEAN."Vendor No." := Item."Vendor No.";
@@ -168,7 +175,9 @@ codeunit 5079410 "BET FN Item Functions"
                 if BETFNEAN2.IsEmpty() then begin
                     BETFNEAN.Init();
                     BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
+#pragma warning disable AL0432                    
                     BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
+#pragma warning restore AL0432
 
                     BETFNEAN."Item No." := Item."No.";
                     BETFNEAN."Vendor No." := Item."Vendor No.";
@@ -182,6 +191,80 @@ codeunit 5079410 "BET FN Item Functions"
                     BETFNEAN."No. Series" := BETFNFashionSetup."EAN Codes";
 
                     BETFNEAN.Insert();
+                end;
+            end;
+    end;
+
+    procedure CreateGTINs(Item: Record Item)
+    var
+        ItemReference: Record "Item Reference";
+        ItemReference2: Record "Item Reference";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        ItemVariant: Record "Item Variant";
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
+        NoSeries: Codeunit "No. Series";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+
+        OnBeforeCreateGTINs(Item, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        // Übernommen aus TAB27
+        ItemVariant.SetRange("Item No.", Item."No.");
+        BETFNFashionSetup.Get();
+
+        if BETFNFashionSetup."GTIN Codes" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("GTIN Codes"));
+
+        if ItemVariant.Find('-') then
+            repeat
+                ItemReference2.Reset();
+                ItemReference2.SetCurrentKey("Item No.", "Variant Code");
+                ItemReference2.SetRange("Item No.", ItemVariant."Item No.");
+                ItemReference2.SetRange("Variant Code", ItemVariant.Code);
+                ItemReference2.BETFNSetGTINReferenceTypeFilter();
+
+                if ItemReference2.IsEmpty() then begin
+                    ItemReference.Init();
+                    ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
+                    ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), true);
+                    ItemReference."Reference No." := BETFNCreateVrntsAndMore.CreateNewGTIN(CopyStr(ItemReference."Reference No.", 1, 12));
+
+                    ItemReference."Item No." := Item."No.";
+                    ItemReference.Description := Item.Description;
+                    ItemReference."Unit of Measure" := Item."Base Unit of Measure";
+                    ItemReference."BET FN No. Series" := BETFNFashionSetup."GTIN Codes";
+
+                    ItemReference."Variant Code" := ItemVariant.Code;
+                    ItemReference."BET FN Size Run" := ItemVariant."BET FN Size Run";
+                    ItemReference."BET FN Size" := ItemVariant."BET FN Size";
+                    ItemReference."BET FN Colour" := ItemVariant."BET FN Colour";
+                    ItemReference.Insert();
+                end;
+            until ItemVariant.Next() = 0
+        else
+            if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+                ItemReference2.Reset();
+                ItemReference2.SetCurrentKey("Item No.", "Variant Code");
+                ItemReference2.SetRange("Item No.", Item."No.");
+                ItemReference2.BETFNSetGTINReferenceTypeFilter();
+
+                if ItemReference2.IsEmpty() then begin
+                    ItemReference.Init();
+                    ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
+                    ItemReference."Reference No." := NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes", WorkDate(), true);
+                    ItemReference."Reference No." := BETFNCreateVrntsAndMore.CreateNewGTIN(CopyStr(ItemReference."Reference No.", 1, 12));
+
+                    ItemReference."Item No." := Item."No.";
+                    ItemReference.Description := Item.Description;
+                    ItemReference."Unit of Measure" := Item."Base Unit of Measure";
+                    ItemReference."BET FN No. Series" := BETFNFashionSetup."GTIN Codes";
+
+                    ItemReference.Insert();
                 end;
             end;
     end;
@@ -386,7 +469,6 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
         BETFNCalculationHeader: Record "BET FN Calculation Header";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNEAN: Record "BET FN EAN";
         BETFNItemOversizes: Record "BET FN Item Oversizes";
         BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
         BETFNLotHeader: Record "BET FN Lot Header";
@@ -423,11 +505,6 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNLotHeader.Reset();
         BETFNLotHeader.SetRange("Item No.", Item."No.");
         BETFNLotHeader.DeleteAll(true);
-
-        BETFNEAN.Reset();
-        BETFNEAN.SetCurrentKey("Item No.");
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.DeleteAll(true);
 
         BETFNPriceMgtDetailLine.Reset();
         BETFNPriceMgtDetailLine.SetCurrentKey("Item No.");
@@ -899,8 +976,14 @@ codeunit 5079410 "BET FN Item Functions"
     begin
     end;
 
+    [Obsolete('#38558: replaced by OnBeforeCreateGTINs. Switch to the new function immediately.', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateEANCards_FN(Item_PT: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateGTINs(Item: Record Item; var IsHandled: Boolean)
     begin
     end;
 

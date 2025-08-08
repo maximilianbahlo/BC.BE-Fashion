@@ -388,10 +388,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     procedure CheckINORDRSPLine(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         InternalParticipantNo_L: Code[20];
@@ -415,7 +414,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         CheckFields(INORDRSPLine_PT);
 
         //Berechnung der Prüfziffer der EAN und Vergleich ....
-        if not FashionCheckMgt_LC.CheckEANCode(INORDRSPLine_PT.EAN, false) then begin
+        if not FashionCheckMgt_LC.CheckGTINCode(INORDRSPLine_PT.EAN, false) then begin
             INORDRSPLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."EAN not Valid", '', INORDRSPLine_PT.FieldCaption(EAN));
@@ -423,25 +422,19 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         INORDRSPLine_PT."EAN (internal)" := INORDRSPLine_PT.EAN;
 
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", INORDRSPLine_PT."EAN (internal)");
+
         //Überprüfen, ob EAN im System bereits enthalten + ob Modelstatus geprüft....
-        if not EAN_LT.Get(INORDRSPLine_PT."EAN (internal)") then begin
+        if not ItemReference.FindFirst() then begin
             INORDRSPLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."EAN Not Existing", '', INORDRSPLine_PT.FieldCaption(EAN));
-        end else
-            // begin
-            // Projektspezifisch zu entscheiden, ob dies notwendig ist !!
-            // ggf. auskommentieren !!
-            Item_LT.Get(EAN_LT."Item No.");
-        // if Item_LT."Model Status" <> Item_LT."Model Status"::Preparation then begin
-        // !! INORDRSPLine_PT."Has Error" := true;
-        // !! EDIMgt_LC.CreateAssignedErrorCode(Database::"IN ORDRSP Line",INORDRSPLine_PT."Document No.",INORDRSPLine_PT."Line No.",
-        // !!                                    EDIErrorCodesSetup_LT."Model Status",'',Item_LT.FieldCaption("Model Status"));
-        // end;
-        // end;
+        end;
 
-        INORDRSPLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-        INORDRSPLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+        INORDRSPLine_PT."Item No. (internal)" := ItemReference."Item No.";
+        INORDRSPLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
 
         //Holen der Lagerortinformationen....
         EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_PT."GLN Branch", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
@@ -788,7 +781,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     PurchaseLine_LT.Validate("No.", INORDRSPLine_PT."Item No. (internal)");
                     PurchaseLine_LT.Validate("Location Code", INORDRSPLine_PT."Location Code");
                     PurchaseLine_LT.Validate("Variant Code", INORDRSPLine_PT."Variant Code (internal)");
-                    PurchaseLine_LT."BET FN EAN Code" := INORDRSPLine_PT."EAN (internal)";
+                    PurchaseLine_LT."BET FN GTIN Code" := INORDRSPLine_PT."EAN (internal)";
 
                     PurchaseLine_LT.Validate(Quantity, INORDRSPLine_PT."Order Quantity (internal)");
                     if INORDRSPLine_PT."Net Price (internal)" <> 0 then
@@ -1091,7 +1084,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     procedure UpdateEAN(var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
     begin
 
@@ -1099,8 +1092,13 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPHeader_LT.TestField("Document created", false);
         INORDRSPLine_PT.TestField("Ignore Line", false);
 
-        if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            INORDRSPLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(INORDRSPLine_PT.EAN));
+        ItemReference.Reset();
+        ItemReference.FilterGroup(2);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FilterGroup(0);
+
+        if Page.RunModal(0, ItemReference) = Action::LookupOK then begin
+            INORDRSPLine_PT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(INORDRSPLine_PT.EAN));
             INORDRSPLine_PT.Modify();
         end;
     end;

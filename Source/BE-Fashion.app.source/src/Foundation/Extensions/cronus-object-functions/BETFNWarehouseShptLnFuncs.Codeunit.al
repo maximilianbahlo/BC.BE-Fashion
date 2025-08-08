@@ -15,7 +15,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     begin
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", SalesLine_PT."No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", SalesLine_PT."Variant Code");
-        WhseShptLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
+        WhseShptLine_PT."BET FN GTIN Code" := SalesLine_PT."BET FN GTIN Code";
 
     end;
 
@@ -44,7 +44,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     begin
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", PurchLine_PT."No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", PurchLine_PT."Variant Code");
-        WhseShptLine_PT."BET FN EAN Code" := PurchLine_PT."BET FN EAN Code";
+        WhseShptLine_PT."BET FN GTIN Code" := PurchLine_PT."BET FN GTIN Code";
 
     end;
 
@@ -57,7 +57,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
     begin
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", TransLine_PT."Item No.");
         WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", TransLine_PT."Variant Code");
-        WhseShptLine_PT."BET FN EAN Code" := TransLine_PT."BET FN EAN Code";
+        WhseShptLine_PT."BET FN GTIN Code" := TransLine_PT."BET FN GTIN Code";
 
     end;
 
@@ -135,7 +135,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
         WhseShpmtLine_PT."BET FN Currency Code" := SalesLine_PT."Currency Code";
         WhseShpmtLine_PT."BET FN Latest Shipment Date" := SalesLine_PT."BET FN Latest Shipment Date";
-        WhseShpmtLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
+        WhseShpmtLine_PT."BET FN GTIN Code" := SalesLine_PT."BET FN GTIN Code";
         WhseShpmtLine_PT."BET FN Item No 2" := SalesLine_PT."BET FN No 2";
         WhseShpmtLine_PT."BET FN Line Discount Amount" := Round(
                                                      Round(WhseShpmtLine_PT."Qty. Outstanding" * WhseShpmtLine_PT."BET FN Unit Price") *

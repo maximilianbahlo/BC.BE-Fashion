@@ -26,20 +26,22 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
 
                     trigger OnAfterGetRecord()
                     var
-                        EAN_LT: Record "BET FN EAN";
+                        ItemReference: Record "Item Reference";
                         SaleLine_LT: Record "Sales Line";
                     begin
-                        EAN_LT.Reset();
-                        EAN_LT.SetCurrentKey("Item No.", "Variant Code");
-                        EAN_LT.SetRange("Item No.", Item."No.");
-                        EAN_LT.SetRange("Variant Code", Code);
-                        EAN_LT.SetRange("EAN Type", EAN_LT."EAN Type"::"Item Variant");
-                        EAN_LT.SetFilter(Code, '<>2*');
-                        if EAN_LT.FindFirst() then begin
+                        ItemReference.Reset();
+                        ItemReference.SetCurrentKey("Item No.", "Variant Code");
+                        ItemReference.SetRange("Item No.", Item."No.");
+                        ItemReference.SetRange("Variant Code", Code);
+                        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"BET FN GTIN");
+                        ItemReference.SetFilter("Reference No.", '<>2*');
+
+                        if ItemReference.FindFirst() then begin
                             SaleLine_LT.Reset();
                             SaleLine_LT.SetRange("Document Type", SalesHeader_GT."Document Type");
                             SaleLine_LT.SetRange("Document No.", SalesHeader_GT."No.");
-                            SaleLine_LT.SetRange("BET FN EAN Code", EAN_LT.Code);
+                            SaleLine_LT.SetRange("BET FN GTIN Code", ItemReference."Reference No.");
+
                             if not SaleLine_LT.FindFirst() then begin
                                 SaleLine_LT.Init();
                                 SaleLine_LT."Document Type" := SalesHeader_GT."Document Type";
@@ -48,7 +50,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
                                 SaleLine_LT."Line No." := NextLineNo_G;
                                 SaleLine_LT.Insert();
                                 SaleLine_LT.Validate(Type, SaleLine_LT.Type::Item);
-                                SaleLine_LT.Validate("BET FN EAN Code", EAN_LT.Code);
+                                SaleLine_LT.Validate("BET FN GTIN Code", ItemReference."Reference No.");
                                 SaleLine_LT.Modify();
                             end;
                         end;

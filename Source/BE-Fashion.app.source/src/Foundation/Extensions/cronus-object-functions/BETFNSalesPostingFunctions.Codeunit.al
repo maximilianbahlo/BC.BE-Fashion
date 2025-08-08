@@ -318,7 +318,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ItemJournalLine."BET FN Gross Sales Price LCY" := PurchaseLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Valuation Price" := ItemJournalLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Label Price LCY" := PurchaseLine."BET FN Label Price LCY";
-        ItemJournalLine."BET FN EAN Code" := PurchaseLine."BET FN EAN Code";
+        ItemJournalLine."BET FN GTIN Code" := PurchaseLine."BET FN GTIN Code";
         ItemJournalLine."BET FN Season" := PurchaseLine."BET FN Season";
         ItemJournalLine."BET FN Order Season" := PurchaseLine."BET FN Order Season";
         ItemJournalLine."BET FN Brand" := PurchaseLine."BET FN Brand";

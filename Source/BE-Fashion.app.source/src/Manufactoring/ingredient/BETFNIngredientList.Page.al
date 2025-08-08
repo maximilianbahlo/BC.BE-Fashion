@@ -472,6 +472,19 @@ page 5232585 "BET FN Ingredient List"
                         RunObject = page "BET FN EAN List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new field immediately.';
+                        ObsoleteTag = '26.3';
+                    }
+                    action(GTIN)
+                    {
+                        Caption = 'GTIN', Locked = true;
+                        ToolTip = 'GTIN', Locked = true;
+                        Image = BarCode;
+                        RunObject = page "Item References";
+                        RunPageLink = "Item No." = field("No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN");
+                        RunPageView = sorting("Item No.");
                     }
                     action(Dimensions)
                     {
@@ -811,7 +824,9 @@ page 5232585 "BET FN Ingredient List"
                     Caption = 'Create EAN Codes';
                     ToolTip = 'Create EAN Codes';
                     Image = BarCode;
-
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by Create GTIN Numbers, switch to the new action immediately.';
+                    ObsoleteTag = '26.3';
                     trigger OnAction()
                     var
                         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -820,7 +835,27 @@ page 5232585 "BET FN Ingredient List"
                     begin
                         if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
                             exit;
+#pragma warning disable AL0432                            
                         ItemFunctions_LC.CreateEANCards_FN(Rec);
+#pragma warning restore AL0432
+                    end;
+                }
+                action("Create &GTIN Numbers")
+                {
+                    Caption = 'Create GTIN Codes';
+                    ToolTip = 'Create GTIN Codes';
+                    Image = BarCode;
+
+                    trigger OnAction()
+                    var
+                        ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        CreateEanCardQst: Label 'Create GTIN Codes now?';
+                    begin
+                        if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
+                            exit;
+
+                        ItemFunctions_LC.CreateGTINs(Rec);
                     end;
                 }
                 action(CopyItem)
@@ -847,7 +882,15 @@ page 5232585 "BET FN Ingredient List"
                 actionref("Create &Variants_Promoted"; "Create &Variants")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Create &EAN Numbers_Promoted"; "Create &EAN Numbers")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by Create GTIN Numbers_Promoted, switch to the new action immediately.';
+                    ObsoleteTag = '26.3';
+                }
+#pragma warning restore AL0432
+                actionref("Create &GTIN Numbers_Promoted"; "Create &GTIN Numbers")
                 {
                 }
                 actionref("Item Statistics_Promoted"; "Item Statistics")

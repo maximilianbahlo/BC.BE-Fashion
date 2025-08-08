@@ -394,7 +394,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure CheckINSLSRPTLine(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         Customer_LT: Record Customer;
@@ -458,15 +458,19 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                         EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
 
-        if not EAN_LT.Get(INSLSRPTLine_PT.EAN) then begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", INSLSRPTLine_PT.EAN);
+
+        if not ItemReference.FindFirst() then begin
             INSLSRPTLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(DoesNotExistErr, INSLSRPTLine_PT.FieldCaption(EAN), INSLSRPTLine_PT.EAN);
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption(EAN));
         end;
 
-        INSLSRPTLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-        INSLSRPTLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+        INSLSRPTLine_PT."Item No. (internal)" := ItemReference."Item No.";
+        INSLSRPTLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
 
         if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(INSLSRPTLine_PT."Sales Quantity")) then
             INSLSRPTLine_PT."Sales Quantity (internal)" := DecimalBuffer_L
@@ -1288,7 +1292,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.Validate("No.", INSLSRPTLine_PT."Item No. (internal)");
         SalesLine_LT.Validate("Variant Code", INSLSRPTLine_PT."Variant Code (internal)");
-        SalesLine_LT."BET FN EAN Code" := INSLSRPTLine_PT.EAN;
+        SalesLine_LT."BET FN GTIN Code" := INSLSRPTLine_PT.EAN;
         if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
           or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
         then
@@ -1508,7 +1512,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         ItemJournalLine.Validate("Item No.", BETFNINSLSRPTLine."Item No. (internal)");
         ItemJournalLine.Validate("Variant Code", BETFNINSLSRPTLine."Variant Code (internal)");
-        ItemJournalLine."BET FN EAN Code" := BETFNINSLSRPTLine.EAN;
+        ItemJournalLine."BET FN GTIN Code" := BETFNINSLSRPTLine.EAN;
 
         ItemJournalLine.Validate("Location Code", Location.Code);
 
@@ -1586,7 +1590,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure FillStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "BET FN IN SLSRPT Statistic Ent"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var NextEntryNo_P: Integer)
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         GLSetup_LT: Record "General Ledger Setup";
@@ -1645,10 +1649,14 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTStatisticEntry_PT."Amount Gross (LCY)" := Round(INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" *
                                    INSLSRPTLine_PT."Sales Quantity (internal)", GLSetup_LT."Amount Rounding Precision");
 
-        INSLSRPTStatisticEntry_PT.EAN := INSLSRPTLine_PT.EAN;
-        if EAN_LT.Get(INSLSRPTLine_PT.EAN) then begin
-            ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
-            Item_LT.Get(EAN_LT."Item No.");
+        INSLSRPTStatisticEntry_PT.GTIN := INSLSRPTLine_PT.EAN;
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", INSLSRPTLine_PT.EAN);
+
+        if ItemReference.FindFirst() then begin
+            ItemVariant_LT.Get(ItemReference."Item No.", ItemReference."Variant Code");
+            Item_LT.Get(ItemReference."Item No.");
 
             INSLSRPTStatisticEntry_PT."Item No." := ItemVariant_LT."Item No.";
             INSLSRPTStatisticEntry_PT."Variant Code" := ItemVariant_LT.Code;
@@ -1747,16 +1755,21 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure UpdateEAN(var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
     begin
         if INSLSRPTLine_PT.FindSet() then begin
             INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
             INSLSRPTHeader_LT.TestField("Document created", false);
 
-            if Page.RunModal(0, EAN_LT) = Action::LookupOK then
+            ItemReference.Reset();
+            ItemReference.FilterGroup(2);
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.FilterGroup(0);
+
+            if Page.RunModal(0, ItemReference) = Action::LookupOK then
                 repeat
-                    INSLSRPTLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(INSLSRPTLine_PT.EAN));
+                    INSLSRPTLine_PT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(INSLSRPTLine_PT.EAN));
                     INSLSRPTLine_PT.Modify();
                 until INSLSRPTLine_PT.Next() = 0;
         end;

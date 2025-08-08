@@ -59,7 +59,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                 if (CurrFieldNo = FieldNo("BET FN Size Run")) and ("BET FN Size Run" <> xRec."BET FN Size Run") then begin
                     TestField("Lot No.", '');
                     TestField("Serial No.", '');
-                    TestField("BET FN EAN Code", '');
+                    TestField("BET FN GTIN Code", '');
                 end;
 
                 if "BET FN Size Run" <> '' then begin
@@ -85,7 +85,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                 if (CurrFieldNo = FieldNo("BET FN Size")) and ("BET FN Size" <> xRec."BET FN Size") then begin
                     TestField("Lot No.", '');
                     TestField("Serial No.", '');
-                    TestField("BET FN EAN Code", '');
+                    TestField("BET FN GTIN Code", '');
                 end;
 
                 PhysInvtRecordLineFunc_LC.GetVariant_FN(Rec);
@@ -105,7 +105,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
                 if (CurrFieldNo = FieldNo("BET FN Colour")) and ("BET FN Colour" <> xRec."BET FN Colour") then begin
                     TestField("Lot No.", '');
                     TestField("Serial No.", '');
-                    TestField("BET FN EAN Code", '');
+                    TestField("BET FN GTIN Code", '');
                 end;
 
                 PhysInvtRecordLineFunc_LC.GetVariant_FN(Rec);
@@ -127,12 +127,33 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+
             trigger OnValidate()
             var
                 PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
             begin
                 if "BET FN EAN Code" <> '' then
-                    PhysInvtRecordLineFunc_LC.GetEANValues_FN("BET FN EAN Code", Rec);
+                    PhysInvtRecordLineFunc_LC.GetGTINValues("BET FN EAN Code", Rec);
+            end;
+        }
+        field(5079236; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = if ("Item No." = const('')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN")) else
+            "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
+
+            trigger OnValidate()
+            var
+                BETFNPhysInvtRecLnFunc: Codeunit "BET FN Phys Invt Rec Ln Func";
+            begin
+                if Rec."BET FN GTIN Code" <> '' then
+                    BETFNPhysInvtRecLnFunc.GetGTINValues(Rec."BET FN GTIN Code", Rec);
             end;
         }
         field(5079221; "BET FN Created From User"; Code[50])
@@ -174,6 +195,15 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'EAN Code (Phys. Invt. File)';
             ToolTip = 'Specifies the EAN-Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code Phys Inv File. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079237; "BET FN GTIN Code Phys Inv File"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code (Phys. Invt. File)';
+            ToolTip = 'Specifies the GTIN-Code.';
         }
         field(5079227; "BET FN Inventory Zone"; Code[10])
         {

@@ -52,6 +52,15 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Create EAN card automatically';
             InitValue = true;
             ToolTip = 'Specifies if EAN-codes will be automatically created.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558 replaced by Create GTIN automatically. Move to the new field immedialely.';
+            ObsoleteTag = '26.3';
+        }
+        field(87; "Create GTIN automatically"; Boolean)
+        {
+            Caption = 'Create EAN card automatically';
+            InitValue = true;
+            ToolTip = 'Specifies if GTIN Codes will be automatically created.';
         }
         field(8; "Tracking Code Group Ident"; Code[20])
         {
@@ -87,6 +96,15 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'EAN Codes';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the EAN-Codes.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '26.3';
+            ObsoleteReason = '#38558 replaced by GTIN Codes. Move to the new field immedialely.';
+        }
+        field(76; "GTIN Codes"; Code[20])
+        {
+            Caption = 'GTIN Codes';
+            TableRelation = "No. Series";
+            ToolTip = 'Specifies the GTIN-Codes.';
         }
         field(16; Redistribution; Code[20])
         {

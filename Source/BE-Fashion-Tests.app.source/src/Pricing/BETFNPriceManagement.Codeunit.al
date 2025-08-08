@@ -770,7 +770,7 @@ codeunit 92022 "BET FN Price Management"
                 BETFNStockValueEntry.TestField("Size Run", ItemLedgerEntry."BET FN Size Run");
                 BETFNStockValueEntry.TestField(Size, ItemLedgerEntry."BET FN Size");
                 BETFNStockValueEntry.TestField(Colour, ItemLedgerEntry."BET FN Colour");
-                BETFNStockValueEntry.TestField("EAN-Code", ItemLedgerEntry."BET FN EAN Code");
+                BETFNStockValueEntry.TestField("GTIN Code", ItemLedgerEntry."BET FN GTIN Code");
                 BETFNStockValueEntry.TestField("Serial No.", ItemLedgerEntry."Serial No.");
                 BETFNStockValueEntry.TestField("Lot No.", ItemLedgerEntry."Lot No.");
             until ItemLedgerEntry.Next() = 0;

@@ -64,7 +64,7 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
 
     procedure ScanEAN(BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf."; var BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line"; var BETFNPackagePreSBLine2: Record "BET FN Package Pre. S. B. Line"; var ScanField: Code[20])
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
         ItemVariant: Record "Item Variant";
         PurchaseLine: Record "Purchase Line";
@@ -94,13 +94,18 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
         else
             Quantity := BETFNPackagePreScanBuf."Quantity Factor";
 
-        OnScanEANBeforeGetEAN(BETFNEAN, ScanField, IsHandled, SkipCheck);
-        if not IsHandled then
-            if not BETFNEAN.Get(ScanField) then
+        OnScanEANBeforeGetGTIN(ItemReference, ScanField, IsHandled, SkipCheck);
+        if not IsHandled then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", ScanField);
+
+            if not ItemReference.FindFirst() then
                 Error(ScannedValueErr);
+        end;
 
         ScanField := '';
-        ItemVariant.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
+        ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
 
         if (not BETFNPackagePreScanBuf."Allow Overship") and (not BETFNPackagePreScanBuf.Cancel) and (not SkipCheck) then begin
             // Restmenge der Artikelvariante in Bestellung ermitteln
@@ -157,7 +162,7 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
         BETFNPackagePreSBLine2.SetRange("Variant Code", ItemVariant.Code);
         if not BETFNPackagePreSBLine2.FindFirst() then
             if not BETFNPackagePreScanBuf.Cancel then begin
-                CreateScanLine(BETFNPackagePreSBLine2, NextLineNo, ItemVariant."Item No.", ItemVariant.Code, BETFNEAN.Code);
+                CreateScanLine(BETFNPackagePreSBLine2, NextLineNo, ItemVariant."Item No.", ItemVariant.Code, CopyStr(ItemReference."Reference No.", 1, 20));
                 Clear(BETFNPackagePreSBLine);
                 BETFNPackagePreSBLine.Init();
                 BETFNPackagePreSBLine := BETFNPackagePreSBLine2;
@@ -171,7 +176,7 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
         BETFNPackagePreSBLine.Quantity += Quantity;
         BETFNPackagePreSBLine.Modify();
 
-        OnScanEANAfterCreateScanLine(BETFNPackagePreSBLine, BETFNPackagePreSBLine2, ItemVariant, BETFNEAN, BETFNPackagePreScanBuf);
+        OnScanEANAfterCreateScanLineGTIN(BETFNPackagePreSBLine, BETFNPackagePreSBLine2, ItemVariant, ItemReference, BETFNPackagePreScanBuf);
 
         if BETFNPackagePreScanBuf.Cancel then
             if BETFNPackagePreSBLine2.Quantity < 0 then begin
@@ -199,7 +204,7 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
         BETFNPackagePreSBLine.Colour := ItemVariant."BET FN Colour";
         BETFNPackagePreSBLine."Size Run" := ItemVariant."BET FN Size Run";
         BETFNPackagePreSBLine.Size := ItemVariant."BET FN Size";
-        BETFNPackagePreSBLine."EAN Code" := EANCode;
+        BETFNPackagePreSBLine."GTIN Code" := EANCode;
         BETFNPackagePreSBLine.Insert();
     end;
 
@@ -307,8 +312,16 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
     begin
     end;
 
+    [Obsolete('38558: replaced by OnScanEANBeforeGetGTIN, switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnScanEANBeforeGetEAN(var BETFNEAN: Record "BET FN EAN"; var ScanField: Code[20]; var IsHandled: Boolean; var SkipCheck: Boolean)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnScanEANBeforeGetGTIN(var ItemReference: Record "Item Reference"; var ScanField: Code[20]; var IsHandled: Boolean; var SkipCheck: Boolean)
     begin
     end;
 
@@ -317,8 +330,16 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
     begin
     end;
 
+    [Obsolete('38558: replaced by OnScanEANAfterCreateScanLineGTIN, switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnScanEANAfterCreateScanLine(var BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line"; var BETFNPackagePreSBLine2: Record "BET FN Package Pre. S. B. Line"; ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN"; BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf.")
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnScanEANAfterCreateScanLineGTIN(var BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line"; var BETFNPackagePreSBLine2: Record "BET FN Package Pre. S. B. Line"; ItemVariant: Record "Item Variant"; ItemReference: Record "Item Reference"; BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf.")
     begin
     end;
 

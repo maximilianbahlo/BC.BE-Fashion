@@ -210,7 +210,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Colours Assigned" = RIMD,
                 tabledata "BET FN Country Size Tranln" = RIMD,
                 tabledata "BET FN Division" = RIMD,
+#pragma warning disable AL0432                
                 tabledata "BET FN EAN" = RIMD,
+#pragma warning restore AL0432
+                tabledata "Item Reference" = RIMD,
                 tabledata "BET FN Item Category Size Run" = RIMD,
                 tabledata "BET FN Item Category Vendor" = RIMD,
                 tabledata "BET FN Item Oversizes" = RIMD,

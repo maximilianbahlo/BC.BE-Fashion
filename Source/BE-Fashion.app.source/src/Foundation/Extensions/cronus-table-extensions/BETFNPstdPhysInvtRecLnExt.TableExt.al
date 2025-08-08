@@ -53,6 +53,16 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079236; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
         }
         field(5079221; "BET FN Created From User"; Code[50])
         {
@@ -88,6 +98,15 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code (Phys. Invt. File)';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code Phys Inv File. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079237; "BET FN GTIN Code Phys Inv File"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code (Phys. Invt. File)';
+            ToolTip = 'Specifies the GTIN-Code.';
         }
         field(5079227; "BET FN Inventory Zone"; Code[10])
         {

@@ -13,7 +13,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>Value of Enum "BET FN MDE Scanned Value" depending on the scanned barcode</returns>
     procedure WhatIsScanned(Value: Code[50]) BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"
     var
-        BETFNEAN: Record "BET FN EAN";
         BETFNPackageHeader: Record "BET FN Package Header";
         BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
         BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
@@ -75,11 +74,17 @@ codeunit 5407666 "BET FN MDE General Mgt"
         end;
 
         // EAN
-        if (StrLen(Value) <= MaxStrLen(BETFNEAN.Code)) then
-            if BETFNEAN.Get(Value) then
-                exit(Enum::"BET FN MDE Scanned Value"::EAN);
+        if (StrLen(Value) <= 20) then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", Value);
 
-        OnAfterCheckEANValue(Value, BETFNEAN, BETFNMDEScannedValue, IsHandled);
+            if ItemReference.FindFirst() then
+                exit(Enum::"BET FN MDE Scanned Value"::EAN);
+        end;
+
+        OnAfterCheckGTINValue(Value, ItemReference, BETFNMDEScannedValue, IsHandled);
+
         if IsHandled then
             exit(BETFNMDEScannedValue);
 
@@ -135,13 +140,16 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>true, if Item Variant was found, false if no Item Variant was found</returns>
     procedure GetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
-        BETFNEAN: Record "BET FN EAN";
         ItemReference: Record "Item Reference";
         IsHandled: Boolean;
         Result: Boolean;
     begin
-        if BETFNEAN.Get(Barcode) then begin
-            ItemVariant2.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", Barcode);
+
+        if ItemReference.FindFirst() then begin
+            ItemVariant2.Get(ItemReference."Item No.", ItemReference."Variant Code");
             exit(true);
         end;
 
@@ -169,7 +177,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     [Obsolete('Replaced by GetBarcodeFromItemVariant2().', '17.0')]
     procedure GetBarcodeFromItemVariant(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Cross Reference")
     var
+#pragma warning disable AL0432    
         BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432        
         ItemReference: Record "Item Reference";
     begin
         BETFNEAN.Reset();
@@ -206,15 +216,16 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="BarcodeType"></param>
     procedure GetBarcodeFromItemVariant2(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Enum "BET FN Barcode Type")
     var
-        BETFNEAN: Record "BET FN EAN";
         ItemReference: Record "Item Reference";
     begin
-        BETFNEAN.Reset();
-        BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-        BETFNEAN.SetRange("Item No.", ItemVariant."Item No.");
-        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-        if BETFNEAN.FindLast() then begin
-            Barcode := BETFNEAN.Code;
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure");
+        ItemReference.SetRange("Item No.", ItemVariant."Item No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        if ItemReference.FindLast() then begin
+            Barcode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(Barcode));
             BarcodeType := BarcodeType::EAN;
             exit;
         end else begin
@@ -1250,8 +1261,16 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
     end;
 
+    [Obsolete('#38558: replaced by OnAfterCheckGTINValue. Switch to the new event immediately.')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432    
     local procedure OnAfterCheckEANValue(var Value: Code[50]; var BETFNEAN: Record "BET FN EAN"; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckGTINValue(var Value: Code[50]; var ItemReference: Record "Item Reference"; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
     begin
     end;
 

@@ -125,7 +125,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
             BETFNOUTDESADVLine.FindSet();
             repeat
                 BETFNOUTDESADVLine.TestField("Record Key", 'DESADV');
-                BETFNOUTDESADVLine.TestField(EAN, SalesShipmentLine."BET FN EAN Code");
+                BETFNOUTDESADVLine.TestField(EAN, CopyStr(SalesShipmentLine."BET FN GTIN Code", 1, MaxStrLen(BETFNOUTDESADVLine.EAN)));
                 BETFNOUTDESADVLine.TestField("Source Type", Database::"Sales Shipment Line");
                 BETFNOUTDESADVLine.TestField("Source Subtype", 0);
                 BETFNOUTDESADVLine.TestField("Source No.", SalesShipmentHeader."No.");
@@ -449,7 +449,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
             BETFNOUTDESADVLine.FindSet();
             repeat
                 BETFNOUTDESADVLine.TestField("Record Key", 'DESADV');
-                BETFNOUTDESADVLine.TestField(EAN, PostedWhseShipmentLine."BET FN EAN Code");
+                BETFNOUTDESADVLine.TestField(EAN, CopyStr(PostedWhseShipmentLine."BET FN GTIN Code", 1, MaxStrLen(BETFNOUTDESADVLine.EAN)));
                 BETFNOUTDESADVLine.TestField("Source Type", Database::"Posted Whse. Shipment Line");
                 BETFNOUTDESADVLine.TestField("Source Subtype", 0);
                 BETFNOUTDESADVLine.TestField("Source No.", PostedWhseShipmentHeader."No.");
@@ -577,7 +577,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
             BETFNOUTDESADVLine.FindSet();
             repeat
                 BETFNOUTDESADVLine.TestField("Record Key", 'DESADV');
-                BETFNOUTDESADVLine.TestField(EAN, ReturnShipmentLine."BET FN EAN Code");
+                BETFNOUTDESADVLine.TestField(EAN, CopyStr(ReturnShipmentLine."BET FN GTIN Code", 1, MaxStrLen(BETFNOUTDESADVLine.EAN)));
                 BETFNOUTDESADVLine.TestField("Source Type", Database::"Return Shipment Line");
                 BETFNOUTDESADVLine.TestField("Source Subtype", 0);
                 BETFNOUTDESADVLine.TestField("Source No.", ReturnShipmentHeader."No.");

@@ -8278,9 +8278,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
             ItemReference_RPT."Reference Type No." := ItemReference_RPT."Reference Type No.";
             ItemReference_RPT."Reference No." := ItemReference_RPT."Reference No.";
             if ItemVariant_LT.Get(ItemReference_RPT."Item No.", ItemReference_RPT."Variant Code") then begin
-                ItemReference_RPT."BET FN Size Run tmp." := ItemVariant_LT."BET FN Size Run";
-                ItemReference_RPT."BET FN Size tmp." := ItemVariant_LT."BET FN Size";
-                ItemReference_RPT."BET FN Colour tmp." := ItemVariant_LT."BET FN Colour";
+                ItemReference_RPT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                ItemReference_RPT."BET FN Size" := ItemVariant_LT."BET FN Size";
+                ItemReference_RPT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
             end;
             ItemReference_RPT.Insert();
         end;

@@ -219,13 +219,14 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                             BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                             VarCode_L: Code[10];
                             ItemNo_L: Code[20];
+                            BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
                         begin
 
                             Clear(BarcodeScanMgt_LC);
                             Clear(ItemNo_L);
                             Clear(VarCode_L);
 
-                            if BarcodeScanMgt_LC.CheckBarcode(Barcode_G, ItemNo_L, VarCode_L) <> 0 then begin
+                            if BarcodeScanMgt_LC.CheckBarcodeEx(Barcode_G, ItemNo_L, VarCode_L) <> BETFNBarcodeScanSource::" " then begin
                                 ItemVariant_LT.Get(ItemNo_L, VarCode_L);
 
                                 ItemNoFilter_G := ItemVariant_LT."Item No.";

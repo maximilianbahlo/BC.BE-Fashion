@@ -51,7 +51,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             SalesShipmentLine.SetFilter("BET FN Posted Whse Shpt No", '<>%1', '');
 
         if EANCode <> '' then
-            SalesShipmentLine.SetRange("BET FN EAN Code", EANCode);
+            SalesShipmentLine.SetRange("BET FN GTIN Code", EANCode);
 
         if SalesShipmentLine.FindSet(false) then begin
             repeat

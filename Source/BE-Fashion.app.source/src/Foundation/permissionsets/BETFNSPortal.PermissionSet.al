@@ -42,7 +42,7 @@ permissionset 5079202 "BET FN S. Portal"
                 tabledata "BET FN Size Runs Assigned" = R,
                 tabledata "BET FN Sizes Assigned" = R,
                 tabledata "BET FN Size Run Group" = R,
-                tabledata "BET FN EAN" = R,
+                tabledata "Item Reference" = R,
                 tabledata "BET FN Document Footer Setup" = R,
                 tabledata "BET COD Setup" = R,
                 tabledata "User Setup" = R,

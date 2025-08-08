@@ -93,6 +93,13 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {

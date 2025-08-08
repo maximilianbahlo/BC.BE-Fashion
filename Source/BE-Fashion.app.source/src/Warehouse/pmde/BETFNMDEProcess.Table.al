@@ -334,6 +334,14 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(810; GTIN; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
         }
         field(804; "Serial No."; Code[50])
         {

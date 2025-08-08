@@ -13,6 +13,14 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
             {
                 ApplicationArea = All;
                 Caption = 'EAN Code';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+                Visible = false;
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
             }
             field("BET FN Whse. Document Type"; Rec."Whse. Document Type")
             {

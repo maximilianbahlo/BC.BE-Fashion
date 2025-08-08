@@ -133,9 +133,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     /// <param name="Item_PT">VAR Record Item.</param>
     /// <param name="InputBarcode_P">Text.</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by LookUpBarCode with Item Reference parameter, switch to the new procedure immediately.', '26.3')]
+#pragma warning disable AL0432    
     procedure LookUpBarCode(var EAN_PT: Record "BET FN EAN"; var Item_PT: Record Item; InputBarcode_P: Text): Boolean
     var
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
         ItemVariant_LT: Record "Item Variant";
     begin
         if InputBarcode_P <> '' then begin
@@ -163,6 +166,43 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         exit(true);
     end;
 
+    procedure LookUpBarCode(var ItemReference: Record "Item Reference"; var Item: Record Item; InputBarcode: Text): Boolean
+    var
+        ItemReference2: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
+    begin
+        if InputBarcode <> '' then begin
+            ItemReference2.Reset();
+            ItemReference2.BETFNSetGTINReferenceTypeFilter();
+            ItemReference2.SetRange("Reference No.", InputBarcode);
+            if not ItemReference2.FindFirst() then begin
+                Clear(ItemReference);
+                exit(false);
+            end else
+                ItemReference := ItemReference2;
+
+            if not ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code") then
+                Clear(ItemVariant);
+
+            if not Item.Get(ItemReference."Item No.") then
+                Clear(Item);
+        end else begin
+            if not (Page.RunModal(0, ItemReference2) = Action::LookupOK) then begin
+                Clear(ItemReference);
+                exit(false);
+            end;
+
+            ItemReference := ItemReference2;
+
+            if not ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code") then
+                Clear(ItemVariant);
+
+            if not Item.Get(ItemReference."Item No.") then
+                Clear(Item);
+        end;
+
+        exit(true);
+    end;
 
     /// <summary>
     /// LookupContainerNo.

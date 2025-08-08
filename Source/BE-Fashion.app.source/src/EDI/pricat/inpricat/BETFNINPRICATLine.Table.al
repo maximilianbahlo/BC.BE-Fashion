@@ -64,6 +64,15 @@ table 5079451 "BET FN IN PRICAT Line"
             Caption = 'New internal EAN-Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by New internal GTIN Code. Move to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(11; "New internal GTIN Code"; Code[50])
+        {
+            Caption = 'New internal GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
         }
         field(16; "Event No."; Code[20])
         {

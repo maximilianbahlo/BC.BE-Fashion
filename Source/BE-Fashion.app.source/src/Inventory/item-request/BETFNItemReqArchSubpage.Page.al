@@ -81,6 +81,13 @@ page 5232652 "BET FN Item Req Arch Subpage"
                 field(EANCode; Rec."EAN-Code")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTINCode. Switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                field(GTINCode; Rec."GTIN Code")
+                {
+                    Visible = false;
                 }
                 field(TransferFromCode; Rec."Transfer-from Code")
                 {

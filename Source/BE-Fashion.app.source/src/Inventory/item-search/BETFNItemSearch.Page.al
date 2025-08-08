@@ -262,7 +262,7 @@ page 5407520 "BET FN Item Search"
                         trigger OnValidate()
                         begin
                             CurrPage.Variant_Ctrl.Page.SetCalcInventory(CalcInventoryGlobal);
-                            CurrPage.EAN_Ctrl.Page.SetCalcInv(CalcInventoryGlobal);
+                            CurrPage.GTIN_Ctrl.Page.SetCalcInv(CalcInventoryGlobal);
                         end;
                     }
                     field("<CalcAvailability_G>"; CalcAvailabilityGlobal)
@@ -274,7 +274,6 @@ page 5407520 "BET FN Item Search"
                         trigger OnValidate()
                         begin
                             CurrPage.Variant_Ctrl.Page.SetCalcAvail(CalcAvailabilityGlobal);
-                            CurrPage.EAN_Ctrl.Page.SetCalcAvail(CalcAvailabilityGlobal);
                         end;
                     }
                 }
@@ -373,9 +372,21 @@ page 5407520 "BET FN Item Search"
                 SubPageLink = "Item No." = field("Item No.");
                 SubPageView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
             }
+#pragma warning disable AL0432
             part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
             {
                 SubPageLink = "Item No." = field("Item No.");
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558 replaced by GTIN_Ctrl. Switch to the new factbox immediately.';
+                ObsoleteTag = '26.3';
+            }
+#pragma warning restore AL0432            
+            part(GTIN_Ctrl; "BET FN It. Search GTIN FactBox")
+            {
+                SubPageLink = "Item No." = field("Item No.");
+                SubPageView = where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+                Visible = false;
             }
         }
     }

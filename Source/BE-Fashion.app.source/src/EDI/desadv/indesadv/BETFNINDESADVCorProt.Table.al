@@ -36,6 +36,15 @@ table 5079490 "BET FN IN DESADV Cor Prot"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by GTIN. Move to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(7; GTIN; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN.';
         }
         field(6; "Quantity (IN DESADV)"; Decimal)
         {

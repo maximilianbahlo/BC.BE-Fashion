@@ -152,7 +152,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT.Size := EDIExportEntry_LT.Size;
             EDIExportLine_LT.Colour := EDIExportEntry_LT.Colour;
             EDIExportLine_LT."EDI Partner Code" := EDIExportEntry_LT."EDI Partner Code";
-            EDIExportLine_LT.EAN := EDIExportEntry_LT.EAN;
+            EDIExportLine_LT.GTIN := EDIExportEntry_LT.GTIN;
             EDIExportLine_LT."Realized Gross Sales Price" := EDIExportEntry_LT."Realized Gross Sales Price";
             EDIExportLine_LT.Quantity := EDIExportEntry_LT.Quantity;
             EDIExportLine_LT."Location Code" := EDIExportEntry_LT."Location Code";
@@ -368,7 +368,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT.Size := EDIExportEntry_LT.Size;
             EDIExportLine_LT.Colour := EDIExportEntry_LT.Colour;
             EDIExportLine_LT."EDI Partner Code" := EDIExportEntry_LT."EDI Partner Code";
-            EDIExportLine_LT.EAN := EDIExportEntry_LT.EAN;
+            EDIExportLine_LT.GTIN := EDIExportEntry_LT.GTIN;
 
             case EDIExportHeader_PT."OUT INVRPT Type" of
                 EDIExportHeader_PT."OUT INVRPT Type"::Transfer:

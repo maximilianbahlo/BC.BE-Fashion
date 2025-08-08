@@ -69,7 +69,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure ScannEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         WhsShipLine_LT: Record "Warehouse Shipment Line";
         DecimalBuffer_L: Decimal;
@@ -86,15 +86,18 @@ codeunit 5407507 "BET FN General Scan Mgt"
         if Quantity_P <= 0 then
             Error(QuantityLessThanOneErr);
 
-        EAN_LT.Reset();
-        if not EAN_LT.Get(EAN_P) then
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", EAN_P);
+
+        if not ItemReference.FindFirst() then
             Error(EanDoesNotExistErr, EAN_P);
 
-        EAN_LT.TestField("Item No.");
-        EAN_LT.TestField("Variant Code");
-        EAN_LT.TestField("Size Run");
-        EAN_LT.TestField(Size);
-        EAN_LT.TestField("Colour Code");
+        ItemReference.TestField("Item No.");
+        ItemReference.TestField("Variant Code");
+        ItemReference.TestField("BET FN Size Run");
+        ItemReference.TestField("BET FN Size");
+        ItemReference.TestField("BET FN Colour");
 
         WhsShipHeader_LT.Reset();
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
@@ -104,8 +107,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
         WhsShipLine_LT.Reset();
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_LT."No.");
-        WhsShipLine_LT.SetRange("Item No.", EAN_LT."Item No.");
-        WhsShipLine_LT.SetRange("Variant Code", EAN_LT."Variant Code");
+        WhsShipLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        WhsShipLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
 
         if WhsShipLine_LT.FindSet(false) then begin
             repeat
@@ -115,11 +118,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
                 if MaxQtyForWhsShipLine_L > 0 then
                     if MaxQtyForWhsShipLine_L >= DecimalBuffer_L then begin
-                        CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, EAN_LT, DecimalBuffer_L);
+                        CreatePackageLineGTIN(PackageHeader_PT, WhsShipLine_LT, ItemReference, DecimalBuffer_L);
                         DecimalBuffer_L := 0;
                     end else begin
                         //Scannmenge aufteilen
-                        CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, EAN_LT, MaxQtyForWhsShipLine_L);
+                        CreatePackageLineGTIN(PackageHeader_PT, WhsShipLine_LT, ItemReference, MaxQtyForWhsShipLine_L);
                         DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
                     end;
             until (WhsShipLine_LT.Next() = 0) or (DecimalBuffer_L = 0);
@@ -247,7 +250,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure ScannEANRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         PackageLine_LT: Record "BET FN Package Line";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         DecimalBuffer_L: Decimal;
@@ -264,15 +267,18 @@ codeunit 5407507 "BET FN General Scan Mgt"
         if Quantity_P <= 0 then
             Error(QuantityZeroErr);
 
-        EAN_LT.Reset();
-        if not EAN_LT.Get(EAN_P) then
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", EAN_P);
+
+        if not ItemReference.FindFirst() then
             Error(EANDoesNotExistErr, EAN_P);
 
-        EAN_LT.TestField("Item No.");
-        EAN_LT.TestField("Variant Code");
-        EAN_LT.TestField("Size Run");
-        EAN_LT.TestField(Size);
-        EAN_LT.TestField("Colour Code");
+        ItemReference.TestField("Item No.");
+        ItemReference.TestField("Variant Code");
+        ItemReference.TestField("BET FN Size Run");
+        ItemReference.TestField("BET FN Size");
+        ItemReference.TestField("BET FN Colour");
 
         WhsShipHeader_LT.Reset();
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
@@ -283,11 +289,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.SetRange("Item No.", EAN_LT."Item No.");
-        PackageLine_LT.SetRange("Variant Code", EAN_LT."Variant Code");
-        PackageLine_LT.SetRange("Size Run", EAN_LT."Size Run");
-        PackageLine_LT.SetRange(Size, EAN_LT.Size);
-        PackageLine_LT.SetRange(Colour, EAN_LT."Colour Code");
+        PackageLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        PackageLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
+        PackageLine_LT.SetRange("Size Run", ItemReference."BET FN Size Run");
+        PackageLine_LT.SetRange(Size, ItemReference."BET FN Size");
+        PackageLine_LT.SetRange(Colour, ItemReference."BET FN Colour");
 
         if PackageLine_LT.FindSet(true) then begin
             repeat
@@ -431,7 +437,10 @@ codeunit 5407507 "BET FN General Scan Mgt"
             Error(EANDoesNotExistInWHSShipmentErr, IdentificationCard_PT."No.", PackageHeader_PT."No.");
     end;
 
+    [Obsolete('38558: replaced by CreatePackageLineGTIN with Item Reference parameter, switch to the new procedure immediately', '26.3')]
+#pragma warning disable AL0432    
     procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; EAN_PT: Record "BET FN EAN"; Quantity_P: Decimal)
+#pragma warning restore AL0432
     var
         PackageLine_LT: Record "BET FN Package Line";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
@@ -469,8 +478,52 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
         PackageLine_LT."Manual Packageline" := IsManualPackage_G;
         PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
+#pragma warning disable AL0432        
         OnBeforeModifyPackageLine(PackageLine_LT, WhsShipHeader_LT, WhsShipLine_PT, EAN_PT, Quantity_P, NextLineNo_L);
+#pragma warning restore AL0432
         PackageLine_LT.Modify();
+    end;
+
+    procedure CreatePackageLineGTIN(BETFNPackageHeader: Record "BET FN Package Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; ItemReference: Record "Item Reference"; Quantity: Decimal)
+    var
+        BETFNPackageLine: Record "BET FN Package Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        NextLineNo: Integer;
+    begin
+        WarehouseShipmentHeader.Get(BETFNPackageHeader."Shipment No.");
+        BETFNPackageLine.Reset();
+        BETFNPackageLine.SetRange("Document No.", BETFNPackageHeader."No.");
+        BETFNPackageLine.ReadIsolation := BETFNPackageLine.ReadIsolation::UpdLock;
+
+        if BETFNPackageLine.FindLast() then
+            NextLineNo := BETFNPackageLine."Line No.";
+
+        BETFNPackageLine.Init();
+        BETFNPackageLine."Document No." := BETFNPackageHeader."No.";
+        BETFNPackageLine."Line No." := NextLineNo + 10000;
+        BETFNPackageLine.Insert(true);
+
+        BETFNPackageLine."Shipment No." := WarehouseShipmentLine."No.";
+        BETFNPackageLine."Shipment Line No." := WarehouseShipmentLine."Line No.";
+        BETFNPackageLine."GTIN Code" := ItemReference."Reference No.";
+        BETFNPackageLine."Identification Nos Type" := BETFNPackageLine."Identification Nos Type"::EAN;
+        BETFNPackageLine."Item No." := WarehouseShipmentLine."Item No.";
+        BETFNPackageLine."Item No. 2" := WarehouseShipmentLine."BET FN Item No 2";
+        BETFNPackageLine."Size Run" := WarehouseShipmentLine."BET FN Size Run";
+        BETFNPackageLine.Colour := WarehouseShipmentLine."BET FN Colour";
+        BETFNPackageLine.Size := WarehouseShipmentLine."BET FN Size";
+        BETFNPackageLine."Variant Code" := WarehouseShipmentLine."Variant Code";
+        BETFNPackageLine."Sequence Size" := WarehouseShipmentLine."BET FN Size Sequence";
+        BETFNPackageLine.Quantity := Quantity;
+        BETFNPackageLine."Source Type" := WarehouseShipmentLine."Source Type";
+        BETFNPackageLine."Source Subtype" := WarehouseShipmentLine."Source Subtype";
+        BETFNPackageLine."Source No." := WarehouseShipmentLine."Source No.";
+        BETFNPackageLine."Source Line No." := WarehouseShipmentLine."Source Line No.";
+        BETFNPackageLine."Source Document" := WarehouseShipmentLine."Source Document";
+        BETFNPackageLine."Manual Packageline" := IsManualPackage_G;
+        BETFNPackageLine."Location Code" := WarehouseShipmentLine."Location Code";
+        OnBeforeModifyPackageLineGTIN(BETFNPackageLine, WarehouseShipmentHeader, WarehouseShipmentLine, ItemReference, Quantity, NextLineNo);
+        BETFNPackageLine.Modify();
     end;
 
     procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; IdentificationCard: Record "BET FN Identification Card"; Quantity_P: Decimal)
@@ -637,7 +690,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure CreateManualPackage(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean; PrintPackageLabel_P: Boolean)
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Item: Record Item;
         IdentificationCard: Record "BET FN Identification Card";
         PackageHeader_LT: Record "BET FN Package Header";
@@ -664,13 +717,16 @@ codeunit 5407507 "BET FN General Scan Mgt"
             PackageHeader_LT.Get(PackageNo_L);
 
             repeat
-                WarehouseShipmentLine_LT.TestField("BET FN EAN Code");
+                WarehouseShipmentLine_LT.TestField("BET FN GTIN Code");
                 Item.Get(WarehouseShipmentLine_LT."Item No.");
                 case Item."BET FN Identification Nos Type" of
                     Item."BET FN Identification Nos Type"::EAN:
                         begin
-                            EAN_LT.Get(WarehouseShipmentLine_LT."BET FN EAN Code");
-                            CreatePackageLine(PackageHeader_LT, WarehouseShipmentLine_LT, EAN_LT, WarehouseShipmentLine_LT."BET FN Quantity For Manual Pkg");
+                            ItemReference.Reset();
+                            ItemReference.BETFNSetGTINReferenceTypeFilter();
+                            ItemReference.SetRange("Reference No.", WarehouseShipmentLine_LT."BET FN GTIN Code");
+                            ItemReference.FindFirst();  // must exist
+                            CreatePackageLineGTIN(PackageHeader_LT, WarehouseShipmentLine_LT, ItemReference, WarehouseShipmentLine_LT."BET FN Quantity For Manual Pkg");
                         end;
                     Item."BET FN Identification Nos Type"::"Group Ident", Item."BET FN Identification Nos Type"::"Single Ident":
                         begin
@@ -741,8 +797,16 @@ codeunit 5407507 "BET FN General Scan Mgt"
     begin
     end;
 
+    [Obsolete('38558: replaced by OnBeforeModifyPackageLineGTIN, switch to the new event immediately', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432    
     local procedure OnBeforeModifyPackageLine(var BETFNPackageLine: Record "BET FN Package Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; BETFNEAN: Record "BET FN EAN"; Quantity: Decimal; var NextLineNo: Integer)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPackageLineGTIN(var BETFNPackageLine: Record "BET FN Package Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; ItemReference: Record "Item Reference"; Quantity: Decimal; var NextLineNo: Integer)
     begin
     end;
 

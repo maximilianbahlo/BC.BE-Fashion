@@ -153,7 +153,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     procedure StartCorrection(CorrectionEntry_PT: Record "BET FN Correction Entry Item"): Boolean
     var
         BrandsAssigned_LT: Record "BET FN Brands Assigned";
+#pragma warning disable AL0432        
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
         IdentCard_LT: Record "BET FN Identification Card";
         ItemCatVendor_LT: Record "BET FN Item Category Vendor";
         StocktakingDeprInv_LT: Record "BET FN Stocktaking Depr Invt";
@@ -890,6 +892,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
           PhysInvRecLine_LT.ModifyAll(Division,Item_LT.Division);
         */
 
+#pragma warning disable AL0432
         IsHandled := false;
         OnBeforeCorrectEAN(CorrectionEntry_PT, EAN_LT, Item_LT, ItemVariant, IsHandled);
         if not IsHandled then begin
@@ -928,6 +931,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 EAN_LT.ModifyAll(Season, Item_LT."BET FN Season");
             OnAfterCorrectEAN(CorrectionEntry_PT, EAN_LT, Item_LT, ItemVariant);
         end;
+#pragma warning restore AL0432        
 
         IsHandled := false;
         OnBeforeCorrectIdentCard(CorrectionEntry_PT, IdentCard_LT, Item_LT, ItemVariant, IsHandled);
@@ -1447,15 +1451,19 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     begin
     end;
 
+#pragma warning disable AL0432
+    [Obsolete('#38558: EAN will be removed from item correction since it is replaced by Item Reference. There are no fields to correct on the table Item Reference.', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCorrectEAN(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; BETFNEAN: Record "BET FN EAN"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('#38558: EAN will be removed from item correction since it is replaced by Item Reference. There are no fields to correct on the table Item Reference.', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterCorrectEAN(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNEAN: Record "BET FN EAN"; Item: Record Item; ItemVariant: Record "Item Variant");
     begin
     end;
+#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCorrectIdentCard(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; BETFNIdentificationCard: Record "BET FN Identification Card"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)

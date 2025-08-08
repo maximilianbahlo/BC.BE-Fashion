@@ -138,7 +138,6 @@ page 5407720 "BET FN MDE SKU Information"
     }
 
     var
-        EAN_GT: Record "BET FN EAN";
         Item_GT: Record Item;
         ItemVariant_GT: Record "Item Variant";
         WarehouseEmployee_GT: Record "Warehouse Employee";
@@ -178,7 +177,7 @@ page 5407720 "BET FN MDE SKU Information"
     var
         HasError_L: Boolean;
     begin
-        if (not DeactivateScan_G) then begin
+        if not DeactivateScan_G then
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
@@ -203,8 +202,7 @@ page 5407720 "BET FN MDE SKU Information"
                     PlaySound(Enum::"BET ADD AudioType"::Success, '');
             end else
                 PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
-            EAN_GT.CalcFields(Inventory);
-        end;
+
         ClearPutBox();
     end;
 
@@ -275,7 +273,6 @@ page 5407720 "BET FN MDE SKU Information"
     begin
         Clear(Item_GT);
         Clear(ItemVariant_GT);
-        Clear(EAN_GT);
     end;
 
     #endregion

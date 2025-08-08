@@ -32,7 +32,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine: Record "BET FN IN DESADV Line";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -79,9 +79,10 @@ codeunit 92053 "BET FN EDI IN DESADV"
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.FindFirst();
 
         // [GIVEN] IN DESADV header
         BETFNINDESADVHeader.Init();
@@ -105,7 +106,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
         BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
@@ -145,7 +146,6 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNGLNLocation: Record "BET FN GLN";
         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
         BETFNINDESADVLine: Record "BET FN IN DESADV Line";
-        BETFNEAN: Record "BET FN EAN";
         Location: Record Location;
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -207,7 +207,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINDESADVLine.EAN := '4571234896005'; // Mandatory
         BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
@@ -246,7 +246,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine: Record "BET FN IN DESADV Line";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
@@ -296,9 +296,10 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNLibraryPurchase.CreateWarehouseReceiptFromPurchOrder(WarehouseReceiptHeader, PurchaseHeader);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.FindFirst();
 
         // [GIVEN] IN DESADV header
         BETFNINDESADVHeader.Init();
@@ -324,7 +325,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
         BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
@@ -364,7 +365,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine: Record "BET FN IN DESADV Line";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
@@ -434,9 +435,10 @@ codeunit 92053 "BET FN EDI IN DESADV"
         Assert.RecordIsNotEmpty(PostedWhseReceiptHeader);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", PurchaseLine."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN DESADV header
         BETFNINDESADVHeader.Init();
@@ -462,7 +464,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
         BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
@@ -503,7 +505,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
         BETFNINDESADVLine: Record "BET FN IN DESADV Line";
         PurchaseHeader: Record "Purchase Header";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -547,9 +549,10 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
         BETFNGLNParticipants.Modify();
 
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN DESADV header
         BETFNINDESADVHeader.Init();
@@ -573,7 +576,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
         BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
@@ -622,7 +625,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
         BETFNINDESADVLine: Record "BET FN IN DESADV Line";
         PurchaseHeader: Record "Purchase Header";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location: Record Location;
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -665,9 +668,10 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
         BETFNGLNParticipants.Modify();
 
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN DESADV header
         BETFNINDESADVHeader.Init();
@@ -691,7 +695,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine."Position No." := '';
         BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINDESADVLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINDESADVLine.EAN)); // Mandatory
         BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory

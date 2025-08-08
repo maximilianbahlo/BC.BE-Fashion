@@ -35,7 +35,7 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         WhseReceiptLine."Location Code" := AdviceLine."Location Code";
         WhseReceiptLine.Validate(WhseReceiptLine."Item No.", AdviceLine."Item No.");
         WhseReceiptLine.Validate(WhseReceiptLine."Variant Code", AdviceLine."Variant Code");
-        WhseReceiptLine."BET FN EAN Code" := AdviceLine."EAN-Code";
+        WhseReceiptLine."BET FN GTIN Code" := AdviceLine."GTIN Code";
 
         PostedWhseReceiptLine_LT.Get(AdviceLine."Posted Whse. Receipt No.", AdviceLine."Posted Whse. Receipt Line No.");
         WhseReceiptLine."Unit of Measure Code" := PostedWhseReceiptLine_LT."Unit of Measure Code";

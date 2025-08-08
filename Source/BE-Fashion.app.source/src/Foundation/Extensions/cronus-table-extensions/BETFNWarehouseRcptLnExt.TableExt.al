@@ -102,6 +102,20 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
+                                            "Item No." = field("Item No."),
+                                            "BET FN Colour" = field("BET FN Colour"),
+                                            "BET FN Size Run" = field("BET FN Size Run"),
+                                            "BET FN Size" = field("BET FN Size"));
+            ToolTip = 'Specifies the GTIN Code.';
         }
         field(5079291; "BET FN Vendor No"; Code[20])
         {

@@ -923,7 +923,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         // Konstanten %1, %2, %3, %4 mit Werten befüllen
         NextText1 := FourPlaceHolderTextLbl;
         FillNextTextArray1[1] := TempWarehouseActivityLine."Bin Code";
-        FillNextTextArray1[2] := TempWarehouseActivityLine."BET FN EAN Code";
+        FillNextTextArray1[2] := TempWarehouseActivityLine."BET FN GTIN Code";
         FillNextTextArray1[3] := TempWarehouseActivityLine."BET FN Picking Container No";
         FillNextTextArray1[4] := Format(TempWarehouseActivityLine."Qty. Outstanding") + 'x';
         FillNextTextArray1[5] := '';
@@ -945,7 +945,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     NextText1 := FourPlaceHolderTextLbl;
                     FillNextTextArray1[1] := TempWarehouseActivityLine."BET FN Picking Container No";
                     FillNextTextArray1[2] := TempWarehouseActivityLine."Bin Code";
-                    FillNextTextArray1[3] := TempWarehouseActivityLine."BET FN EAN Code";
+                    FillNextTextArray1[3] := TempWarehouseActivityLine."BET FN GTIN Code";
                     FillNextTextArray1[4] := Format(TempWarehouseActivityLine."Qty. Outstanding") + 'x';
                     FillNextTextArray1[5] := '';
                 end;
@@ -970,7 +970,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
         TempBETFNMDEProcess."Next Scan Information 3" := StrSubstNo(OnePlaceHolderTextLbl
                                                               , TempWarehouseActivityLine.Description);
-        TempBETFNMDEProcess."Next Scan Information 4" := TempWarehouseActivityLine."BET FN EAN Code";
+        TempBETFNMDEProcess."Next Scan Information 4" := TempWarehouseActivityLine."BET FN GTIN Code";
         TempBETFNMDEProcess."Next Scan Information 5" := '';
 
         if TempBETFNMDEProcess.Type in [TempBETFNMDEProcess.Type::"Multi Picking"] then begin

@@ -32,8 +32,8 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                         ItemVariant_LT.FindFirst();
                         PhysInvRecLine_PT."Variant Code" := ItemVariant_LT.Code;
                     end;
-        GetEAN_FN(PhysInvRecLine_PT);
-        ;
+
+        GetGTIN(PhysInvRecLine_PT);
     end;
 
     procedure CheckChangeOK_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line"; xPhysInvRecLine_PT: Record "Phys. Invt. Record Line")
@@ -45,9 +45,12 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
+    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var PhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var
+#pragma warning disable AL0432
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         if EANNo_P <> '' then begin
             EAN_LT.Get(EANNo_P);
@@ -59,20 +62,60 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
             PhysInvRecLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             PhysInvRecLine_PT."BET FN Size" := EAN_LT.Size;
             PhysInvRecLine_PT."BET FN Identification Nos Type" := PhysInvRecLine_PT."BET FN Identification Nos Type"::EAN;
+#pragma warning disable AL0432            
             OnAfterSetEANValues(PhysInvRecLine_PT, EAN_LT);
+#pragma warning restore AL0432
 
             PhysInvRecLine_PT.Validate("BET FN Size");
         end;
     end;
 
+    procedure GetGTINValues(GTIN: Code[50]; var PhysInvtRecordLine: Record "Phys. Invt. Record Line")
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if GTIN = '' then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", GTIN);
+        ItemReference.FindFirst(); // must exist
+
+        PhysInvtRecordLine.Validate("Item No.", ItemReference."Item No.");
+        PhysInvtRecordLine."BET FN GTIN Code" := GTIN;
+        PhysInvtRecordLine."BET FN Colour" := ItemReference."BET FN Colour";
+        PhysInvtRecordLine."BET FN Size Run" := ItemReference."BET FN Size Run";
+        PhysInvtRecordLine."BET FN Size" := ItemReference."BET FN Size";
+        PhysInvtRecordLine."BET FN Identification Nos Type" := PhysInvtRecordLine."BET FN Identification Nos Type"::EAN;
+
+        OnAfterSetGTINValues(PhysInvtRecordLine, ItemReference);
+
+        PhysInvtRecordLine.Validate("BET FN Size");
+    end;
+
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line"): Boolean
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         if (PhysInvRecLine_PT."BET FN Identification Nos Type" <> PhysInvRecLine_PT."BET FN Identification Nos Type"::Default) and (PhysInvRecLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code", EAN_LT) then
             PhysInvRecLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
+
+    procedure GetGTIN(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if (PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default) and (PhysInvtRecordLine."Variant Code" = '') then
+            exit;
+
+        if ItemReference.BETFNGetGTIN(PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code", ItemReference) then
+            PhysInvtRecordLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     procedure FillFNFielsOnPhysInvtRecordLine(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
@@ -85,7 +128,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     begin
         PhysInvtRecordLine_PT."BET FN Loc Code Phys Invt File" := TempPhysInvtRecordLine_PT."BET FN Loc Code Phys Invt File";
         PhysInvtRecordLine_PT."BET FN Quantity Phys Invt File" := TempPhysInvtRecordLine_PT."BET FN Quantity Phys Invt File";
-        PhysInvtRecordLine_PT."BET FN EAN Code Phys Invt File" := TempPhysInvtRecordLine_PT."BET FN EAN Code Phys Invt File";
+        PhysInvtRecordLine_PT."BET FN GTIN Code Phys Inv File" := TempPhysInvtRecordLine_PT."BET FN GTIN Code Phys Inv File";
         PhysInvtRecordLine_PT."BET FN Inventory Zone" := TempPhysInvtRecordLine_PT."BET FN Inventory Zone";
         PhysInvtRecordLine_PT."BET FN Import Type" := TempPhysInvtRecordLine_PT."BET FN Import Type";
         PhysInvtRecordLine_PT."BET FN Source Type" := TempPhysInvtRecordLine_PT."BET FN Source Type";
@@ -119,7 +162,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                     PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
                 end;
             end;
-            GetEAN_FN(PhysInvtRecordLine_PT);
+            GetGTIN(PhysInvtRecordLine_PT);
         end
     end;
 
@@ -128,8 +171,18 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     begin
     end;
 
+    [Obsolete('#38558: replaced by OnAfterSetGTINValues. Switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnAfterSetEANValues(var PhysInvRecLine: Record "Phys. Invt. Record Line"; EAN_LT: Record "BET FN EAN")
+#pragma warning restore AL0432    
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
+    local procedure OnAfterSetGTINValues(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; ItemReference: Record "Item Reference")
+#pragma warning restore AL0432    
     begin
     end;
 

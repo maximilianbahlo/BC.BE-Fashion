@@ -194,6 +194,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+                Visible = false;
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
             }
         }
 
@@ -715,7 +723,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Rec."BET FN Colour" := '';
         Rec."BET FN Statistic Colour Code" := '';
         Rec."BET FN Colour Description" := '';
-        Rec."BET FN EAN Code" := '';
+        Rec."BET FN GTIN Code" := '';
         Rec."Direct Unit Cost" := 0;
         Rec."Unit Cost (LCY)" := 0;
         Rec.Modify();

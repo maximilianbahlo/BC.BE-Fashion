@@ -418,7 +418,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure CheckINDESADVLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
         PurchaseLine: Record "Purchase Line";
@@ -444,23 +444,26 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         CheckFields(INDESADVLine_PT);
 
         //Prüfung auf Gültigkeit der EAN (Prüfziffer)
-        if not FashionCheckMgt_LC.CheckEANCode(INDESADVLine_PT.EAN, false) then begin
+        if not FashionCheckMgt_LC.CheckGTINCode(INDESADVLine_PT.EAN, false) then begin
             INDESADVLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."EAN not Valid", '', INDESADVLine_PT.FieldCaption(EAN));
         end;
 
         //Prüfung ob EAN vorhanden...
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", INDESADVLine_PT.EAN);
 
-        if not EAN_LT.Get(INDESADVLine_PT.EAN) then begin
+        if not ItemReference.FindFirst() then begin
             INDESADVLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."EAN Not Existing", '', INDESADVLine_PT.FieldCaption(EAN));
         end else
             INDESADVLine_PT."EAN (internal)" := INDESADVLine_PT.EAN;
 
-        INDESADVLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-        INDESADVLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+        INDESADVLine_PT."Item No. (internal)" := ItemReference."Item No.";
+        INDESADVLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
 
         //interne Teilnehmernummer...
         EDIMgt_LC.GetInternalParticipantNo4(INDESADVLine_PT."GLN Consignee", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
@@ -1090,7 +1093,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine_LT.Validate("No.", INDESADVLine_PT."Item No. (internal)");
         PurchaseLine_LT.Validate("Location Code", INDESADVLine_PT."Location Code (internal)");
         PurchaseLine_LT.Validate("Variant Code", INDESADVLine_PT."Variant Code (internal)");
-        PurchaseLine_LT."BET FN EAN Code" := INDESADVLine_PT."EAN (internal)";
+        PurchaseLine_LT."BET FN GTIN Code" := INDESADVLine_PT."EAN (internal)";
         PurchaseLine_LT.Validate(Quantity, INDESADVLine_PT."Delivery Qty (internal)");
 
         PurchaseLine_LT."BET FN Source Type" := Database::"BET FN IN DESADV Line";
@@ -1298,15 +1301,20 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure UpdateEAN(var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
     begin
         INDESADVHeader_LT.Get(INDESADVLine_PT."Document No.");
         INDESADVHeader_LT.TestField("Document created", false);
         INDESADVLine_PT.TestField("Ignore Line", false);
 
-        if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            INDESADVLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(INDESADVLine_PT.EAN));
+        ItemReference.Reset();
+        ItemReference.FilterGroup(2);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FilterGroup(0);
+
+        if Page.RunModal(0, ItemReference) = Action::LookupOK then begin
+            INDESADVLine_PT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(INDESADVLine_PT.EAN));
             INDESADVLine_PT.Modify();
         end;
     end;

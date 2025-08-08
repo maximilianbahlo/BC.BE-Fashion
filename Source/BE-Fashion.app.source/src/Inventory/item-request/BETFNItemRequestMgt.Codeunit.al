@@ -174,8 +174,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
             BETFNItemRequestLine.Validate(Type, BETFNItemRequestLine.Type::Item);
             BETFNItemRequestLine.Validate("Item No.", ItemNo);
             BETFNItemRequestLine.Validate("Variant Code", VariantCode);
-            if SourceTable = Database::"BET FN EAN" then
-                BETFNItemRequestLine."EAN-Code" := Barcode;
+            if SourceTable = Database::"Item Reference" then
+                BETFNItemRequestLine."GTIN Code" := Barcode;
             if not OpenMatrix then
                 BETFNItemRequestLine.Validate(Quantity, 1);
 
@@ -196,8 +196,11 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     local procedure CheckBarcode(Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]): Integer
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
         IdentCard_LT: Record "BET FN Identification Card";
+        ItemReference: Record "Item Reference";
     begin
         ItemNo := '';
         VariantCode := '';
@@ -205,10 +208,22 @@ codeunit 5079295 "BET FN Item Request Mgt"
         if Barcode = '' then
             exit(0);
 
+#pragma warning disable AL0432
         if EAN_LT.Get(Barcode) then begin
             ItemNo := EAN_LT."Item No.";
             VariantCode := EAN_LT."Variant Code";
             exit(Database::"BET FN EAN");
+        end;
+#pragma warning restore AL0432
+
+        ItemReference.Reset();
+        ItemReference.SetRange("Reference No.", Barcode);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        if ItemReference.FindFirst() then begin
+            ItemNo := ItemReference."Item No.";
+            VariantCode := ItemReference."Variant Code";
+            exit(Database::"Item Reference");
         end;
 
         if IdentCard_LT.Get(Barcode) then begin
@@ -228,31 +243,36 @@ codeunit 5079295 "BET FN Item Request Mgt"
     procedure GetLastScanInformation(BETFNItemRequestHeader: Record "BET FN Item Request Header"; EANCode: Code[20]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanSizeRun: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        EAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNIdentCard: Record "BET FN Identification Card";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
         VariantCode: Code[10];
         ItemNo: Code[20];
-        SourceTable: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
     begin
-        SourceTable := BETFNBarcodeScanMgt.CheckBarcode(EANCode, ItemNo, VariantCode);
-        if SourceTable = 0 then
+        BETFNBarcodeScanSource := BETFNBarcodeScanMgt.CheckBarcodeEx(EANCode, ItemNo, VariantCode);
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
             exit;
 
-        case SourceTable of
-            Database::"BET FN EAN":
+        case BETFNBarcodeScanSource of
+            BETFNBarcodeScanSource::GTIN:
                 begin
-                    EAN.Get(EANCode);
-                    LastScanItemNo := EAN."Item No.";
-                    LastScanItemDescription := CopyStr(EAN.Description, 1, MaxStrLen(LastScanItemDescription));
-                    LastScanSizeRun := EAN."Size Run";
-                    LastScanSize := EAN.Size;
-                    LastScanColour := EAN."Colour Code";
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", EANCode);
+                    ItemReference.FindFirst();  // must exist
 
-                    LastEAN := EAN.Code;
+                    LastScanItemNo := ItemReference."Item No.";
+                    LastScanItemDescription := CopyStr(ItemReference.Description, 1, MaxStrLen(LastScanItemDescription));
+                    LastScanSizeRun := ItemReference."BET FN Size Run";
+                    LastScanSize := ItemReference."BET FN Size";
+                    LastScanColour := ItemReference."BET FN Colour";
+
+                    LastEAN := EANCode;
                 end;
-            Database::"BET FN Identification Card":
+
+            BETFNBarcodeScanSource::"Identification Card":
                 begin
                     BETFNIdentCard.Get(EANCode);
                     LastScanItemNo := BETFNIdentCard."Item No.";

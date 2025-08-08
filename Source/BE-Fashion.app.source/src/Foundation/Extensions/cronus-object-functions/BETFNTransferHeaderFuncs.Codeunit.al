@@ -151,10 +151,13 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     /// <param name="LastEAN_P">VAR Code[20].</param>
     /// <param name="QtyScannedLastSKU_P">VAR Decimal.</param>
     /// <param name="QtyTotalScanned_P">VAR Decimal.</param>
+    [Obsolete('#38558: replaced by GetLastScannInformation. Switch to the new function immediately.', '26.3')]
     procedure GetLastScannInformation_FN(TransferHeader_PT: Record "Transfer Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+#pragma warning disable AL0432        
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
         IdentCard_LT: Record "BET FN Identification Card";
         ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
@@ -165,12 +168,16 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         SourceTable_L: Integer;
     begin
         // Aufruf in Transfer Belegen wo gescannt werden kann
+#pragma warning disable AL0432        
         SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P, ItemNo_L, VariantCode_L);
+#pragma warning restore AL0432
         if SourceTable_L = 0 then
             exit;
 
         case SourceTable_L of
+#pragma warning disable AL0432        
             Database::"BET FN EAN":
+#pragma warning restore AL0432            
                 begin
                     EAN_LT.Get(EAN_P);
                     LastScanItemNo_P := EAN_LT."Item No.";
@@ -211,6 +218,64 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferLine_LT.SetRange("BET FN EAN Code");
         TransferLine_LT.CalcSums(Quantity);
         QtyTotalScanned_P := TransferLine_LT.Quantity;
+    end;
+
+    procedure GetLastScannInformation(TransferHeader: Record "Transfer Header"; GTIN: Code[50]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastGTIN: Code[50]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNIdentificationCard: Record "BET FN Identification Card";
+        ItemVariant: Record "Item Variant";
+        Item: Record Item;
+        TransferLine: Record "Transfer Line";
+        BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+        VariantCode: Code[10];
+        ItemNo: Code[20];
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
+    begin
+        // Aufruf in Transfer Belegen wo gescannt werden kann
+        BETFNBarcodeScanSource := BETFNBarcodeScanMgt.CheckBarcodeEx(CopyStr(GTIN, 1, 20), ItemNo, VariantCode);
+
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+            exit;
+
+        case BETFNBarcodeScanSource of
+            BETFNBarcodeScanSource::"Identification Card":
+                begin
+                    BETFNIdentificationCard.Get(GTIN);
+                    LastScanItemNo := BETFNIdentificationCard."Item No.";
+                    LastScanItemDescription := CopyStr(BETFNIdentificationCard.Description, 1, MaxStrLen(LastScanItemDescription));
+                    LastScanSize := BETFNIdentificationCard.Size;
+                    LastScanColour := BETFNIdentificationCard.Colour;
+                    LastGTIN := BETFNIdentificationCard."No.";
+                end;
+
+            BETFNBarcodeScanSource::"Item Identifier",
+            BETFNBarcodeScanSource::"Item Reference",
+            BETFNBarcodeScanSource::GTIN:
+                if ItemVariant.Get(ItemNo, VariantCode) then begin
+                    Item.Get(ItemNo);   // must exist
+                    LastScanItemNo := ItemVariant."Item No.";
+                    LastScanItemDescription := CopyStr(Item.Description, 1, MaxStrLen(LastScanItemDescription));
+                    LastScanSize := ItemVariant."BET FN Size";
+                    LastScanColour := ItemVariant."BET FN Colour";
+                    LastGTIN := GTIN;
+                end;
+        end;
+
+        BETFNColoursAssigned.Get(LastScanItemNo, LastScanColour);
+        LastScanColourText := BETFNColoursAssigned."Colour Description";
+
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.SetRange("Item No.", ItemNo);
+        TransferLine.SetRange("Variant Code", VariantCode);
+        TransferLine.CalcSums(Quantity);
+        QtyScannedLastSKU := TransferLine.Quantity;
+
+        TransferLine.SetRange("Item No.");
+        TransferLine.SetRange("Variant Code");
+        TransferLine.CalcSums(Quantity);
+        QtyTotalScanned := TransferLine.Quantity;
     end;
 
     /// <summary>

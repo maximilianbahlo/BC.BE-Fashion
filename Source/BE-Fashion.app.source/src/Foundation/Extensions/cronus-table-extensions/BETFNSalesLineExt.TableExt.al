@@ -178,6 +178,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             trigger OnValidate()
             var
                 BETFNEAN: Record "BET FN EAN";
@@ -190,7 +193,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
                 TestField(Type, Type::Item);
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
+#pragma warning disable AL0432                    
                     BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
+#pragma warning restore AL0432
                     BETFNEAN.Get("BET FN EAN Code");
                     BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::"Item Variant");
                     SalesLine := Rec;
@@ -199,6 +204,44 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
                     "BET FN EAN Code" := SalesLine."BET FN EAN Code";
                     UpdateUnitPrice(FieldNo("BET FN EAN Code"));
+                end;
+            end;
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = if (Type = const(Item), "No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
+            else if (Type = const(Item), "No." = filter(= '')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+                SalesLine: Record "Sales Line";
+                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+            begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN GTIN Code"));
+
+                TestField(Type, Type::Item);
+                if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
+                    BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
+
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
+                    ItemReference.FindFirst();  // must exist
+
+                    ItemReference.TestField("Reference Type", ItemReference."Reference Type"::"BET FN GTIN");
+
+                    SalesLine := Rec;
+                    Rec.Validate("No.", ItemReference."Item No.");
+                    Rec.Validate("Variant Code", ItemReference."Variant Code");
+
+                    Rec."BET FN GTIN Code" := SalesLine."BET FN GTIN Code";
+                    Rec.UpdateUnitPrice(Rec.FieldNo("BET FN GTIN Code"));
                 end;
             end;
         }
@@ -1159,6 +1202,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
         key("BET FN Key23"; "BET FN EAN Code")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by "BET FN Key28". Switch to the new key immediately.';
+            ObsoleteTag = '26.3';
         }
         key(BETFNKey24; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
         {
@@ -1175,6 +1221,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
         }
         #endregion [multi-channel]
+        key("BET FN Key28"; "BET FN GTIN Code")
+        {
+        }
     }
 
     var

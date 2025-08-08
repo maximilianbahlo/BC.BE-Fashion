@@ -41,6 +41,13 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 }
                 field(EAN; Rec.EAN)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: Replaced by GTIN. Move to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field(GTIN; Rec.GTIN)
+                {
                 }
                 field(Quantity; Rec.Quantity)
                 {

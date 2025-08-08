@@ -268,6 +268,16 @@ table 5407679 "BET FN Scan Check Line"
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the current EAN for this item.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079221; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the current GTIN for this item.';
         }
     }
 
@@ -355,25 +365,27 @@ table 5407679 "BET FN Scan Check Line"
     procedure AddFNFields()
     var
         ItemVariant: Record "Item Variant";
-        EAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
     begin
-        if ((Rec."Variant Code" <> '') and (ItemVariant.Get(Rec."Item No.", Rec."Variant Code"))) then begin
+        if (Rec."Variant Code" <> '') and (ItemVariant.Get(Rec."Item No.", Rec."Variant Code")) then begin
             Rec."Size Run" := ItemVariant."BET FN Size Run";
             Rec.Size := ItemVariant."BET FN Size";
             Rec.Colour := ItemVariant."BET FN Colour";
             Rec."Sequence Size" := ItemVariant."BET FN Sequence Size";
             Rec.CalcFields("Colour Description");
             Rec."Variant Text" := CopyStr(Rec.Colour + ' - ' + Rec."Colour Description" + ', ' + Rec."Size Run" + ' ' + Rec.Size, 1, 50);
-            EAN.Reset();
-            EAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-            EAN.SetRange("Item No.", Rec."Item No.");
-            EAN.SetRange("Variant Code", Rec."Variant Code");
-            if EAN.FindLast() then
-                Rec."EAN-Code" := EAN.Code;
+            ItemReference.Reset();
+            ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure");
+            ItemReference.SetRange("Item No.", Rec."Item No.");
+            ItemReference.SetRange("Variant Code", Rec."Variant Code");
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+            if ItemReference.FindLast() then
+                Rec."GTIN Code" := ItemReference."Reference No.";
         end else begin
             Rec."Size Run" := '';
             Rec.Size := '';
-            Rec."EAN-Code" := '';
+            Rec."GTIN Code" := '';
             Rec."Sequence Size" := 0;
             Rec."Variant Text" := '';
 

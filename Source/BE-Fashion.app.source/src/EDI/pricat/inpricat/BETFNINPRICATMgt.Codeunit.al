@@ -362,7 +362,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure CheckINPRICATLine(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"): Boolean
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
         BETFNEDISetup: Record "BET FN EDI Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
@@ -447,7 +447,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         SkipCheckEAN := false;
         this.OnBeforeCheckEAN(BETFNINPRICATLine, SkipCheckEAN);
         if not SkipCheckEAN then
-            if not BETFNFashionCheckMgt.CheckEANCode(BETFNINPRICATLine.EAN, false) then begin
+            if not BETFNFashionCheckMgt.CheckGTINCode(BETFNINPRICATLine.EAN, false) then begin
                 BETFNINPRICATLine."Has Error" := true;
                 BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
                                                     BETFNEDIErrorCodesSetup."EAN not Valid", '', BETFNINPRICATLine.FieldCaption(EAN));
@@ -470,10 +470,16 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         //Prüfen, ob EAN einer anderen Kred.-Artikelnr. zugeordnet ist
         SkipCheckEanFromOtherVendItemNo := false;
         this.OnBeforeCheckEanFromOtherVendItemNo(BETFNINPRICATLine, SkipCheckEanFromOtherVendItemNo);
-        if not SkipCheckEanFromOtherVendItemNo then
-            if BETFNEAN.Get(BETFNINPRICATLine."EAN (internal)") then begin
+
+        if not SkipCheckEanFromOtherVendItemNo then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", BETFNINPRICATLine."EAN (internal)");
+
+            if ItemReference.FindFirst() then begin
                 BETFNINPRICATLine."EAN existing" := true;
-                Item.Get(BETFNEAN."Item No.");
+
+                Item.Get(ItemReference."Item No.");
                 if Item."Vendor Item No." <> BETFNINPRICATLine."Vendor Item No. (internal)" then begin
                     BETFNINPRICATLine."Has Error" := true;
                     BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
@@ -483,8 +489,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 end;
 
                 //int. Artikelnr./Variante merken...
-                BETFNINPRICATLine."Item No. (internal)" := BETFNEAN."Item No.";
-                BETFNINPRICATLine."Variant Code (internal)" := BETFNEAN."Variant Code";
+                BETFNINPRICATLine."Item No. (internal)" := ItemReference."Item No.";
+                BETFNINPRICATLine."Variant Code (internal)" := ItemReference."Variant Code";
 
             end else begin
                 BETFNINPRICATLine."EAN existing" := false;
@@ -502,12 +508,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 BETFNINPRICATLine."Variant Code (internal)" := '';
 
             end;
+        end;
 
         //Prüfen, ob für gemappte Informationen eine Artikelvariante existiert und ob diese bereits eine EAN hat
-        this.
-
-        //Prüfen, ob für gemappte Informationen eine Artikelvariante existiert und ob diese bereits eine EAN hat
-        CheckEanItemVariantExists(BETFNINPRICATLine);
+        this.CheckEanItemVariantExists(BETFNINPRICATLine);
 
         //Startdatum für Preise definieren
         DateBuffer := BETFNEDIMgt.ConvertEDIDate(BETFNINPRICATLine."Starting Date Availability");
@@ -1207,7 +1211,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure CheckEanItemVariantExists(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line") Result: Boolean
     var
-        BETFNEAN2: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
@@ -1240,13 +1244,16 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 ItemVariant.SetRange("BET FN Size Run", BETFNINPRICATLine."Size Run (internal)");
                 ItemVariant.SetRange("BET FN Size", BETFNINPRICATLine."Size (internal)");
                 ItemVariant.SetRange("BET FN Colour", BETFNINPRICATLine."Colour (internal)");
+
                 if ItemVariant.FindFirst() then begin
-                    BETFNEAN2.Reset();
-                    BETFNEAN2.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-                    BETFNEAN2.SetFilter(Code, '<>%1', BETFNINPRICATLine."EAN (internal)");
-                    BETFNEAN2.SetRange("Item No.", Item."No.");
-                    BETFNEAN2.SetRange("Variant Code", ItemVariant.Code);
-                    if (not BETFNEAN2.IsEmpty()) then begin
+                    ItemReference.Reset();
+                    ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure");
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetFilter("Reference No.", '<>%1', BETFNINPRICATLine."EAN (internal)");
+                    ItemReference.SetRange("Item No.", Item."No.");
+                    ItemReference.SetRange("Variant Code", ItemVariant.Code);
+
+                    if (not ItemReference.IsEmpty()) then begin
                         BETFNINPRICATLine."Item No. (internal)" := ItemVariant."Item No.";
                         BETFNINPRICATLine."Variant Code (internal)" := ItemVariant.Code;
                         BETFNINPRICATLine."Has Error" := true;
@@ -1543,8 +1550,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure FillAssocTables(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Item: Record Item)
     var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+#pragma warning disable AL0432
         BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        ItemReference: Record "Item Reference";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
         BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
@@ -1554,33 +1564,18 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         SkipEanInsert: Boolean;
     begin
         //Neue Funktion für EAN-Anlage
-        BETFNEAN.Init();
-        BETFNEAN.Code := BETFNINPRICATLine."EAN (internal)";
-        BETFNEAN."Item No." := Item."No.";
-        BETFNEAN."Vendor No." := Item."Vendor No.";
+        ItemReference.Init();
+        ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
+        ItemReference."Reference Type No." := '';
+        ItemReference."Reference No." := BETFNINPRICATLine."EAN (internal)";
+        ItemReference."Item No." := Item."No.";
 
-        BETFNEAN."Size Run" := BETFNINPRICATLine."Size Run (internal)";
-        BETFNEAN.Size := BETFNINPRICATLine."Size (internal)";
-        BETFNEAN."Colour Code" := BETFNINPRICATLine."Colour (internal)";
-        BETFNEAN."Vendor Colour" := BETFNINPRICATLine."Vendor Colour (int.)";
-        BETFNEAN."Vendor Item No. 50" := BETFNINPRICATLine."Vendor Item No. (internal)";
-        BETFNEAN.Description := CopyStr(BETFNINPRICATLine."Vendor Item Description", 1, 30);
-        BETFNEAN."Vendor Size Run" := BETFNINPRICATLine."Size 1";
-        BETFNEAN."Vendor Size" := BETFNINPRICATLine."Size 2";
-        BETFNEAN."Document No." := BETFNINPRICATLine."Catalog Document No.";
+        ItemReference."BET FN Size Run" := BETFNINPRICATLine."Size Run (internal)";
+        ItemReference."BET FN Size" := BETFNINPRICATLine."Size (internal)";
+        ItemReference."BET FN Colour" := BETFNINPRICATLine."Colour (internal)";
+        ItemReference.Description := CopyStr(BETFNINPRICATLine."Vendor Item Description", 1, 30);
+        ItemReference."Unit of Measure" := Item."Base Unit of Measure";
 
-        BETFNEAN."First Possible Order Date" := BETFNINPRICATLine."First Poss. Order Date (int.)";
-        BETFNEAN."Last Possible Order Date" := BETFNINPRICATLine."Last Poss. Order Date (int.)";
-        BETFNEAN."Earliest Shipment Date" := BETFNINPRICATLine."Earliest Delivery Date (int.)";
-        BETFNEAN."Latest Shipment Date" := BETFNINPRICATLine."Latest Delivery Date (int.)";
-
-        BETFNEAN.Season := Item."BET FN Season";
-        BETFNEAN."Item Category Code" := Item."Item Category Code";
-        BETFNEAN.Brand := Item."BET FN Brand";
-        BETFNEAN."Label Type" := Item."BET FN Label Type";
-        BETFNEAN."Unit of Measure Code" := Item."Base Unit of Measure";
-
-        BETFNEAN."From EDI Import" := true;
 
         if not BETFNColoursAssigned.Get(Item."No.", BETFNINPRICATLine."Colour (internal)") then begin
             this.OnAfterFillAssocTablesGetColoursAssigned(BETFNINPRICATLine, Item, BETFNColoursAssigned);
@@ -1622,17 +1617,24 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         //bevor geprüft werden kann ob die Variante bereits existiert....
         CodeBuffer := BETFNCreateVrntsAndMore.CreateNewVariant(BETFNINPRICATLine."Item No. (internal)", BETFNINPRICATLine."Colour (internal)", BETFNINPRICATLine."Size Run (internal)", BETFNINPRICATLine."Size (internal)");
 
-        BETFNEAN."Variant Code" := CodeBuffer;
+        ItemReference."Variant Code" := CodeBuffer;
 
         SkipEanInsert := false;
+#pragma warning disable AL0432
+        Clear(BETFNEAN);    // only dummy
         this.OnBeforeFillAssocTablesInsertEAN(BETFNINPRICATLine, BETFNEAN, SkipEanInsert);
+#pragma warning restore AL0432
+
+        this.OnBeforeFillAssocTablesInsertGTIN(BETFNINPRICATLine, ItemReference, SkipEanInsert);
+
         if not SkipEanInsert then begin
-            BETFNEAN.Insert(true);
+            ItemReference.Insert(true);
             BETFNINPRICATLine."EAN created" := true;
             BETFNINPRICATLine."EAN Creation Date" := WorkDate();
             BETFNINPRICATLine."EAN Creation Time" := Time();
         end;
-        BETFNINPRICATLine."Variant Code (internal)" := BETFNEAN."Variant Code";
+
+        BETFNINPRICATLine."Variant Code (internal)" := ItemReference."Variant Code";
 
         this.OnAfterCreateVariant(BETFNINPRICATLine);
         //Funktion zur Anlage von VK-Preisen zu implementieren
@@ -2215,13 +2217,18 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure UpdateEAN(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
     begin
         INPRICATLine_PT.TestField("EAN created", false);
         INPRICATLine_PT.TestField("No Process", false);
 
-        if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            INPRICATLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(INPRICATLine_PT.EAN));
+        ItemReference.Reset();
+        ItemReference.FilterGroup(2);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FilterGroup(0);
+
+        if Page.RunModal(0, ItemReference) = Action::LookupOK then begin
+            INPRICATLine_PT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(INPRICATLine_PT.EAN));
             INPRICATLine_PT.Modify();
         end;
     end;
@@ -2412,8 +2419,16 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
+#pragma warning disable AL0432
+    [Obsolete('#38558: replaced by OnBeforeFillAssocTablesInsertGTIN, move to the new event immediately', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillAssocTablesInsertEAN(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EAN_PT: Record "BET FN EAN"; var SkipEanInsert: Boolean)
+    begin
+    end;
+#pragma warning restore AL0432
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillAssocTablesInsertGTIN(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var ItemReference: Record "Item Reference"; var SkipGTINInsert: Boolean)
     begin
     end;
 

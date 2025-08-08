@@ -36,7 +36,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         // [cronus-object-functions] Create FN dimensions for item no.
 
         // [cronus-object-functions] Get EAN.
-        BETFNItemJnlLineFuncs.GetEAN_FN(ItemJournalLine);
+        BETFNItemJnlLineFuncs.GetGTIN(ItemJournalLine);
 
         // [cronus-object-functions] Get Gen. Bus. Posting Group from Fashion Setup.
         BETFNItemJnlLineFuncs.FillGenBusPostingGroup(ItemJournalLine);

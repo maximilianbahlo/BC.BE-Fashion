@@ -951,7 +951,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         QtyCount_L: Code[10];
         RespEmployee_L: Code[20];
         ShelfBinCode_L: Code[10];
-        EAN_L: Code[20];
+        GTIN: Code[50];
         Date_L: Date;
         InStream_L: InStream;
         Counter_L: Integer;
@@ -988,7 +988,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
 
         Clear(LocationCode_L);
-        Clear(EAN_L);
+        Clear(GTIN);
         Clear(QtyCount_L);
         Clear(PhysInventoryDate_L);
         Clear(PhysInventoryTime_L);
@@ -1007,7 +1007,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 if not IsHandled then begin
                     StringReadSmall := CopyStr(StringRead_L, 1, 1024);
                     LocationCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordingHeader_LT."Location Code"));
-                    EAN_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN EAN Code"));
+                    GTIN := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN GTIN Code"));
                     QtyCount_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Quantity Phys Invt File"));
                     PhysInventoryDate_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
                     PhysInventoryTime_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
@@ -1020,7 +1020,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                         HeaderCreated_L := true;
                     end;
 
-                    CreateNewPhysInvRecordLineEAN(EAN_L, QtyCount_L, ShelfBinCode_L, LocationCode_L, RespEmployee_L, PhysInvtRecordingHeader_LT, NextLineNo_L);
+                    CreateNewPhysInvRecordLineGTIN(GTIN, QtyCount_L, ShelfBinCode_L, LocationCode_L, RespEmployee_L, PhysInvtRecordingHeader_LT, NextLineNo_L);
                 end;
             end;
         end;
@@ -1049,6 +1049,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtRecordingHeader_PT.Modify(true);
     end;
 
+    [Obsolete('#38553: replaced by CreateNewPhysInvRecordLineGTIN. Switch to the new procedure immediately.', '26.3')]
     procedure CreateNewPhysInvRecordLineEAN(EAN_P: Code[20]; QtyCount_P: Code[10]; ShelfBinCode_P: Code[10]; LocationCode_P: Code[10]; RespEmployee_P: Code[20]; PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var NextLineNo_P: Integer)
     var
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
@@ -1069,6 +1070,28 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
         PhysInvtRecordingLine_LT.Insert();
     end;
+
+    procedure CreateNewPhysInvRecordLineGTIN(GTIN: Code[50]; QtyCount: Code[10]; ShelfBinCode: Code[10]; LocationCode: Code[10]; RespEmployee: Code[20]; PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; var NextLineNo: Integer)
+    var
+        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
+    begin
+        PhysInvtRecordLine.Init();
+        PhysInvtRecordLine."Order No." := PhysInvtRecordingHeader."Order No.";
+        PhysInvtRecordLine."Recording No." := PhysInvtRecordingHeader."Recording No.";
+        PhysInvtRecordLine."Line No." := NextLineNo;
+        NextLineNo += 100;
+
+        PhysInvtRecordLine."BET FN GTIN Code Phys Inv File" := GTIN;
+        PhysInvtRecordLine."BET FN Loc Code Phys Invt File" := LocationCode;
+        PhysInvtRecordLine."BET FN Quantity Phys Invt File" := QtyCount;
+        PhysInvtRecordLine."BET FN Inventory Zone" := ShelfBinCode;
+        PhysInvtRecordLine."Person Recorded" := RespEmployee;
+
+        PhysInvtRecordLine."BET FN Import Type" := PhysInvtRecordLine."BET FN Import Type"::"Import File";
+
+        PhysInvtRecordLine.Insert();
+    end;
+
 
     procedure GetLastPhysInvtRecordLineNo(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"): Integer
     var
@@ -1146,7 +1169,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure CheckInventoryRecordingLine(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         Location_LT: Record Location;
         DecimalBuffer_L: Decimal;
         IsHandled: Boolean;
@@ -1172,15 +1195,19 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 end;
             end;
 
-        //2. EAN prüfen
-        if not EAN_LT.Get(PhysInvtRecordingLine_PT."BET FN EAN Code Phys Invt File") then begin
+        //2. GTIN prüfen
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", PhysInvtRecordingLine_PT."BET FN GTIN Code Phys Inv File");
+
+        if not ItemReference.FindFirst() then begin
             PhysInvtRecordingLine_PT."BET FN Has Error" := true;
-            PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("BET FN EAN Code Phys Invt File"), 1, 250));
+            PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("BET FN GTIN Code Phys Inv File"), 1, 250));
             PhysInvtRecordingLine_PT.Modify();
             exit(false);
         end else begin
-            PhysInvtRecordingLine_PT.Validate("Item No.", EAN_LT."Item No.");
-            PhysInvtRecordingLine_PT.Validate("Variant Code", EAN_LT."Variant Code");
+            PhysInvtRecordingLine_PT.Validate("Item No.", ItemReference."Item No.");
+            PhysInvtRecordingLine_PT.Validate("Variant Code", ItemReference."Variant Code");
         end;
 
         //3. Überprüfung der Menge

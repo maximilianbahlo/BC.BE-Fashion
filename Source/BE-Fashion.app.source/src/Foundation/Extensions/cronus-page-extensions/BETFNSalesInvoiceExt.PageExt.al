@@ -119,11 +119,11 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                         Clear(SalesLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := Barcode_G;
+                        Barcode_L := CopyStr(Barcode_G, 1, MaxStrLen(Barcode_L));
 
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
+                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, '');
 
-                        SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
+                        SalesHeaderFunctions_LC.GetLastScanInformation(Rec, Barcode_L,
                                                   LastScanItemNo_G,
                                                   LastScanItemDescription_G,
                                                   LastScanSize_G,
@@ -268,8 +268,8 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
     var
         Cancel_G: Boolean;
         LastScanSize_G: Code[10];
-        Barcode_G: Code[20];
-        LastEAN_G: Code[20];
+        Barcode_G: Code[50];
+        LastEAN_G: Code[50];
         LastScanItemNo_G: Code[20];
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;

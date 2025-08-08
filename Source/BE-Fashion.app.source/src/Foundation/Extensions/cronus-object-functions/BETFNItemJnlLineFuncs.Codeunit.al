@@ -42,7 +42,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Size Run" := SalesLine_PT."BET FN Size Run";
         ItemJournalLine_PT."BET FN Size" := SalesLine_PT."BET FN Size";
         ItemJournalLine_PT."BET FN Identification Nos Type" := SalesLine_PT."BET FN Identification Nos Type";
-        ItemJournalLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
+        ItemJournalLine_PT."BET FN GTIN Code" := SalesLine_PT."BET FN GTIN Code";
         ItemJournalLine_PT."BET FN Order Season" := SalesLine_PT."BET FN Order Season";
         Item_LT.Get(SalesLine_PT."No.");
         ItemJournalLine_PT."BET FN Season" := Item_LT."BET FN Season";
@@ -115,7 +115,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := PurchLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := PurchLine_PT."BET FN Label Price LCY";
         ItemJournalLine_PT."BET FN Valuation Price" := PurchLine_PT."BET FN Gross Sales Price LCY";
-        ItemJournalLine_PT."BET FN EAN Code" := PurchLine_PT."BET FN EAN Code";
+        ItemJournalLine_PT."BET FN GTIN Code" := PurchLine_PT."BET FN GTIN Code";
         ItemJournalLine_PT."BET FN Season" := PurchLine_PT."BET FN Season";
         ItemJournalLine_PT."BET FN Order Season" := PurchLine_PT."BET FN Order Season";
         ItemJournalLine_PT."BET FN Brand" := PurchLine_PT."BET FN Brand";
@@ -170,7 +170,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJnlLine_PT."BET FN Order Season" := ValueEntry_PT."BET FN Order Season";
         ItemJnlLine_PT."BET FN Campaign No" := ValueEntry_PT."BET FN Campaign No";
         ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
-        ItemJnlLine_PT."BET FN EAN Code" := ItemLedgerEntry_LT."BET FN EAN Code";
+        ItemJnlLine_PT."BET FN GTIN Code" := ItemLedgerEntry_LT."BET FN GTIN Code";
         ItemJnlLine_PT."BET FN Gross Sales Price LCY" := ValueEntry_PT."BET FN Gross Sales Price LCY";
         ItemJnlLine_PT."BET FN Label Price LCY" := ValueEntry_PT."BET FN Label Price LCY";
         if Item_LT.Get(ItemJnlLine_PT."Item No.") then begin
@@ -248,7 +248,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := 0;
         ItemJournalLine_PT."BET FN Valuation Price" := 0;
         ItemJournalLine_PT."BET FN Label Price LCY" := 0;
-        ItemJournalLine_PT."BET FN EAN Code" := '';
+        ItemJournalLine_PT."BET FN GTIN Code" := '';
         ItemJournalLine_PT."BET FN Season" := '';
         ItemJournalLine_PT."BET FN Brand" := '';
         ItemJournalLine_PT."BET FN Label Type" := '';
@@ -276,7 +276,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := 0;
         ItemJournalLine_PT."BET FN Valuation Price" := 0;
         ItemJournalLine_PT."BET FN Label Price LCY" := 0;
-        ItemJournalLine_PT."BET FN EAN Code" := '';
+        ItemJournalLine_PT."BET FN GTIN Code" := '';
         ItemJournalLine_PT."BET FN Season" := '';
         ItemJournalLine_PT."BET FN Brand" := '';
         ItemJournalLine_PT."BET FN Label Type" := '';
@@ -358,9 +358,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// </summary>
     /// <param name="EANNo_P">Code[20].</param>
     /// <param name="JournalLine_PT">VAR Record "Item Journal Line".</param>
+    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
     procedure GetEANValues_FN(EANNo_P: Code[20]; var JournalLine_PT: Record "Item Journal Line")
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         // Übernommen aus TAB83
         if JournalLine_PT."Entry Type" in [JournalLine_PT."Entry Type"::Sale, JournalLine_PT."Entry Type"::"Negative Adjmt."] then
@@ -373,21 +376,50 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    procedure GetGTINValues(GTIN_P: Code[50]; var ItemJournalLine: Record "Item Journal Line")
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", GTIN_P);
+        ItemReference.FindFirst();  // must exist
+
+        ItemJournalLine."Item No." := ItemReference."Item No.";
+        ItemJournalLine.Validate(ItemJournalLine."Item No.");
+        ItemJournalLine."BET FN GTIN Code" := GTIN_P;
+        ItemJournalLine.Validate(ItemJournalLine."Variant Code", ItemReference."Variant Code");
+    end;
+
     /// <summary>
     /// GetEAN_FN.
     /// </summary>
     /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var ItemJournalLine_PT: Record "Item Journal Line"): Boolean
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         // Übernommen aus TAB83
         if (ItemJournalLine_PT."BET FN Identification Nos Type" <> ItemJournalLine_PT."BET FN Identification Nos Type"::Default) and (ItemJournalLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", EAN_LT) then
             ItemJournalLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
 
+    procedure GetGTIN(var ItemJournalLine: Record "Item Journal Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        // Übernommen aus TAB83
+        if (ItemJournalLine."BET FN Identification Nos Type" <> ItemJournalLine."BET FN Identification Nos Type"::Default) and (ItemJournalLine."Variant Code" = '') then
+            exit;
+
+        if ItemReference.BETFNGetGTIN(ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemReference) then
+            ItemJournalLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>
@@ -500,14 +532,15 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             end;
 
             if ItemJournalLine_PT."Variant Code" <> xItemJournalLine_PT."Variant Code" then
-                ItemJournalLine_PT."BET FN EAN Code" := '';
+                ItemJournalLine_PT."BET FN GTIN Code" := '';
+
             Item.Get(ItemJournalLine_PT."Item No.");
             ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
             ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
             ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
             ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := Item."VAT Bus. Posting Gr. (Price)";
             ItemJournalLine_PT."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
-            GetEAN_FN(ItemJournalLine_PT);
+            GetGTIN(ItemJournalLine_PT);
         end;
     end;
 
@@ -767,7 +800,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, ItemJournalLine."Location Code", ItemJournalLine.FieldNo("Location Code") = FieldNo);
     end;
-    
+
     /// <summary>
     /// ValidateShadowStockLocation to verify if the selected "Location Code" or "New Location Code" is a Shadow Location and needs special Posting Groups.
     /// </summary>

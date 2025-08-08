@@ -56,6 +56,13 @@ page 5407771 "BET FN EDI Export Subpage"
                 }
                 field(EAN; Rec.EAN)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: Replaced by GTIN. Move to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field(GTIN; Rec.GTIN)
+                {
                 }
                 field(Quantity; Rec.Quantity)
                 {

@@ -143,6 +143,15 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code;
             ToolTip = 'Specifies the value of the EAN Code field.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by GTIN. Swtich to the new field Immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(37; GTIN; Code[50])
+        {
+            Caption = 'GTIN', Locked = true;
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the value of the GTIN field.';
         }
         field(26; "Item Layout"; Code[10])
         {

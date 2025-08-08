@@ -28,6 +28,14 @@ page 5407705 "BET FN Scan Package Lines"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ToolTip = 'Specifies the EAN for the current SKU.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replace by GTIN Code, switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
+                    ToolTip = 'Specifies the GTIN for the current SKU.';
                 }
                 field("Item No."; Rec."Item No.")
                 {

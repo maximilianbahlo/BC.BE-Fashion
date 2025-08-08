@@ -121,12 +121,35 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             if ("Item No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+
             trigger OnValidate()
             var
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
                 if "BET FN EAN Code" <> '' then
-                    PhysInvtOrderLineFunct_LC.GetEANValues_FN("BET FN EAN Code", Rec)
+                    PhysInvtOrderLineFunct_LC.GetGTINValues("BET FN EAN Code", Rec)
+                else
+                    Validate("Variant Code", '');
+            end;
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = if ("Item No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
+            else if ("Item No." = filter(= '')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
+
+            trigger OnValidate()
+            var
+                BETFNPhysInvtOrdLnFunc: Codeunit "BET FN Phys Invt Ord Ln Func";
+            begin
+                if Rec."BET FN GTIN Code" <> '' then
+                    BETFNPhysInvtOrdLnFunc.GetGTINValues(Rec."BET FN GTIN Code", Rec)
                 else
                     Validate("Variant Code", '');
             end;

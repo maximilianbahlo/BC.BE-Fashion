@@ -32,6 +32,14 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
             {
                 ApplicationArea = All;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
+                Visible = false;
             }
         }
     }

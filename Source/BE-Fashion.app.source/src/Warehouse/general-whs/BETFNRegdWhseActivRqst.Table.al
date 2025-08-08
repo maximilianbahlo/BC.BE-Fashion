@@ -303,6 +303,16 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5232661; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference" where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
         }
         field(5232656; "Create from user"; Code[50])
         {

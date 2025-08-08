@@ -271,7 +271,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
-        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."BET FN EAN Code";
+        EDIExportEntry_LT.GTIN := ItemLedgerEntry_PT."BET FN GTIN Code";
         EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ItemLedgerEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ItemLedgerEntry_PT."BET FN Colour";
@@ -394,7 +394,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
         ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
-        EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";
+        EDIExportEntry_LT.GTIN := ItemLedgerEntry_LT."BET FN GTIN Code";
         EDIExportEntry_LT."Size Run" := ValueEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ValueEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ValueEntry_PT."BET FN Colour";
@@ -515,7 +515,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Item No." := PhysInventoryLedgerEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No. 50" := PhysInventoryLedgerEntry_PT."BET FN Vendor Item No 50";
         EDIExportEntry_LT."Variant Code" := PhysInventoryLedgerEntry_PT."Variant Code";
-        EDIExportEntry_LT.EAN := PhysInventoryLedgerEntry_PT."BET FN EAN Code";
+        EDIExportEntry_LT.GTIN := PhysInventoryLedgerEntry_PT."BET FN GTIN Code";
         EDIExportEntry_LT."Size Run" := PhysInventoryLedgerEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := PhysInventoryLedgerEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := PhysInventoryLedgerEntry_PT."BET FN Colour";
@@ -605,7 +605,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
-        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."BET FN EAN Code";
+        EDIExportEntry_LT.GTIN := ItemLedgerEntry_PT."BET FN GTIN Code";
         EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ItemLedgerEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ItemLedgerEntry_PT."BET FN Colour";
@@ -787,7 +787,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         OUTINVRPTLine_LT."Line No." := NextLineNo_P;
         NextLineNo_P := NextLineNo_P + 10000;
         OUTINVRPTLine_LT."Record Key" := 'POSINR';
-        OUTINVRPTLine_LT.EAN := CopyStr(EDIExportLine_PT.EAN, 1, MaxStrLen(OUTINVRPTLine_LT.EAN));
+        OUTINVRPTLine_LT.EAN := CopyStr(EDIExportLine_PT.GTIN, 1, MaxStrLen(OUTINVRPTLine_LT.EAN));
 
         case EDIExportHeader_PT."OUT INVRPT Type" of
             EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
@@ -832,7 +832,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportHandler_PT."Has Error" := false;
 
         EDISLSRPTExportLine_LT.Reset();
-        EDISLSRPTExportLine_LT.SetCurrentKey("Document No.", EAN, Quantity);
+        EDISLSRPTExportLine_LT.SetCurrentKey("Document No.", GTIN, Quantity);
         EDISLSRPTExportLine_LT.SetRange("Document No.", EDIExportHeader_PT."No.");
 
         if not EDISLSRPTExportLine_LT.IsEmpty() then begin
@@ -926,18 +926,18 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             end;
 
             EDISLSRPTExportLine_LT.FilterGroup(-1);
-            EDISLSRPTExportLine_LT.SetRange(EAN, '');
+            EDISLSRPTExportLine_LT.SetRange(GTIN, '');
             EDISLSRPTExportLine_LT.SetRange(Quantity, 0);
             EDISLSRPTExportLine_LT.FilterGroup(0);
 
             if EDISLSRPTExportLine_LT.FindSet(false) then
                 repeat
                     // EAN Prüfen, ob gefüllt !!
-                    if EDISLSRPTExportLine_LT.EAN = '' then begin
+                    if EDISLSRPTExportLine_LT.GTIN = '' then begin
                         EDIExportHandler_PT."Has Error" := true;
-                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(EAN));
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(GTIN));
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(EAN));
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(GTIN));
                     end;
 
                 // VK-Menge prüfen !!
@@ -967,7 +967,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     procedure CreateEDIExportEntriesForFullExport(BETFNEDIPartner: Record "BET FN EDI Partner"; VendorNo: Code[20])
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
@@ -1011,16 +1011,18 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             if CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner, Location) then begin
                 ItemVariant.Get(BETFNOUTINVRPTCalcInv.ItemNo, BETFNOUTINVRPTCalcInv.VariantCode);   // must exist
 
-                Clear(BETFNEAN);
-                BETFNEAN.Reset();
-                BETFNEAN.SetCurrentKey("Item No.", "Variant Code");
-                BETFNEAN.SetRange("Item No.", BETFNOUTINVRPTCalcInv.ItemNo);
-                BETFNEAN.SetRange("Variant Code", BETFNOUTINVRPTCalcInv.VariantCode);
+                Clear(ItemReference);
+                ItemReference.Reset();
+                ItemReference.SetCurrentKey("Item No.", "Variant Code");
+                ItemReference.SetRange("Item No.", BETFNOUTINVRPTCalcInv.ItemNo);
+                ItemReference.SetRange("Variant Code", BETFNOUTINVRPTCalcInv.VariantCode);
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+
                 BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
                 if not BETFNFashionSetup."Test Database" then
-                    BETFNEAN.SetFilter(Code, '<>2*');    // do not use internal EANs
+                    ItemReference.SetFilter("Reference No.", '<>2*');    // do not use internal EANs
 
-                if BETFNEAN.FindFirst() then;
+                if ItemReference.FindFirst() then;
 
                 Clear(BETFNEDIExportEntry);
                 BETFNEDIExportEntry.Reset();
@@ -1028,9 +1030,10 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 BETFNEDIExportEntry.SetRange("OUT INVRPT Type", BETFNEDIExportEntry."OUT INVRPT Type"::Inventory);
                 BETFNEDIExportEntry.SetRange("OUT INVRPT Document Type", BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type");
                 BETFNEDIExportEntry.SetRange("EDI Partner Code", BETFNEDIPartner.Code);
-                BETFNEDIExportEntry.SetRange(EAN, BETFNEAN.Code);
+                BETFNEDIExportEntry.SetRange(GTIN, ItemReference."Reference No.");
                 BETFNEDIExportEntry.SetRange("Posting Date", WorkDate());
                 BETFNEDIExportEntry.SetRange("Location Code", BETFNOUTINVRPTCalcInv.LocationCode);
+
                 if BETFNEDIExportEntry.IsEmpty() then begin
                     BETFNEDIExportEntry."Entry No." := EntryNo;
                     BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
@@ -1038,7 +1041,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";
                     BETFNEDIExportEntry."Item Category Code" := BETFNOUTINVRPTCalcInv.ItemCategoryCode;
                     BETFNEDIExportEntry.Division := BETFNOUTINVRPTCalcInv.DivisionCode;
-                    BETFNEDIExportEntry.EAN := BETFNEAN.Code;
+                    BETFNEDIExportEntry.GTIN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(BETFNEDIExportEntry.GTIN));
                     BETFNEDIExportEntry."EDI Partner Code" := BETFNEDIPartner.Code;
                     BETFNEDIExportEntry."Item No." := BETFNOUTINVRPTCalcInv.ItemNo;
                     BETFNEDIExportEntry."Location Code" := BETFNOUTINVRPTCalcInv.LocationCode;

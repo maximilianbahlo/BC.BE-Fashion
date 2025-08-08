@@ -97,13 +97,33 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             Caption = 'EAN Code';
             TableRelation = "Item Identifier".Code where("Item No." = field("No."));
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
 
             trigger OnValidate()
             var
                 RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
             begin
                 if "BET FN EAN Code" <> '' then
+#pragma warning disable AL0432                
                     RequisitionLineFunctions_LC.GetEANValues_FN("BET FN EAN Code", Rec);
+#pragma warning restore AL0432                    
+            end;
+        }
+
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Identifier".Code where("Item No." = field("No."));
+            ValidateTableRelation = false;
+            trigger OnValidate()
+            var
+                BETFNRequisitionLineFuncs: Codeunit "BET FN Requisition Line Funcs";
+            begin
+                if Rec."BET FN GTIN Code" <> '' then
+                    BETFNRequisitionLineFuncs.GetGTINValues(Rec."BET FN GTIN Code", Rec);
             end;
         }
     }

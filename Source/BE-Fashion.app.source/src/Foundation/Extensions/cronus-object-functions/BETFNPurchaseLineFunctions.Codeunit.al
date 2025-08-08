@@ -420,15 +420,28 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// </summary>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432        
     begin
         if ((PurchaseLine_PT."BET FN Identification Nos Type" <> PurchaseLine_PT."BET FN Identification Nos Type"::Default) and (PurchaseLine_PT."Variant Code" = '')) or (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) then
             exit;
         if EAN_LT.GetEAN_FN(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", EAN_LT) then
             PurchaseLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
 
+    procedure GetGTIN(var PurchaseLine: Record "Purchase Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if ((PurchaseLine."BET FN Identification Nos Type" <> PurchaseLine."BET FN Identification Nos Type"::Default) and (PurchaseLine."Variant Code" = '')) or (PurchaseLine.Type <> PurchaseLine.Type::Item) then
+            exit;
+
+        if ItemReference.BETFNGetGTIN(PurchaseLine."No.", PurchaseLine."Variant Code", ItemReference) then
+            PurchaseLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>
@@ -788,7 +801,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             exit;
 
         case true of
-            CalledByFieldNo in [PurchaseLine.FieldNo("Variant Code"), PurchaseLine.FieldNo("BET FN EAN Code")]:
+            CalledByFieldNo in [PurchaseLine.FieldNo("Variant Code"), PurchaseLine.FieldNo("BET FN GTIN Code")]:
                 if PurchaseLine."Variant Code" <> '' then begin
                     ItemVariant_LT.Get(PurchaseLine."No.", PurchaseLine."Variant Code");
                     ItemVariantTestFieldPurchBlockedIsHandled := false;
@@ -1070,9 +1083,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
 
         if PurchaseLine_PT."Variant Code" <> xPurchaseLine_PT."Variant Code" then
-            PurchaseLine_PT."BET FN EAN Code" := '';
-        GetEAN_FN(PurchaseLine_PT);
+            PurchaseLine_PT."BET FN GTIN Code" := '';
 
+        GetGTIN(PurchaseLine_PT);
     end;
 
     /// <summary>
@@ -1236,9 +1249,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                             OrderLine_PT.UpdateDirectUnitCost(OrderLine_PT.FieldNo(OrderLine_PT."BET FN Size"));
                             PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(OrderLine_PT);
                         end;
-                    OrderLine_PT.FieldNo(OrderLine_PT."BET FN EAN Code"):
+                    OrderLine_PT.FieldNo(OrderLine_PT."BET FN GTIN Code"):
                         begin
-                            OrderLine_PT.UpdateDirectUnitCost(OrderLine_PT.FieldNo(OrderLine_PT."BET FN EAN Code"));
+                            OrderLine_PT.UpdateDirectUnitCost(OrderLine_PT.FieldNo(OrderLine_PT."BET FN GTIN Code"));
                             PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(OrderLine_PT);
                         end;
                 end;

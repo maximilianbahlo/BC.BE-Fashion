@@ -363,6 +363,16 @@ page 5407685 "BET FN Scan Check Brick"
                     ToolTip = 'Specifies the value of the EAN-Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
+                    ToolTip = 'Specifies the value of the GTIN Code field.';
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
                 }
                 field(Comment; Rec.Comment)
                 {

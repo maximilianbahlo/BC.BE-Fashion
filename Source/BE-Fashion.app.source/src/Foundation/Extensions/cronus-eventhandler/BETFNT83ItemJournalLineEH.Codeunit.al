@@ -71,7 +71,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         // OnBeforeItemJnlPostLine_FN() nachgezogen werden müssen.
 
         // [cronus-object-functions] Get EAN.
-        ItemJournalLineFunctions_LC.GetEAN_FN(Rec);
+        ItemJournalLineFunctions_LC.GetGTIN(Rec);
 
         // [cronus-object-functions] Get Gen. Bus. Posting Group from Fashion Setup.
         ItemJournalLineFunctions_LC.FillGenBusPostingGroup(Rec);

@@ -42,6 +42,16 @@ tableextension 5232673 "BET FN Transfer Receipt Ln Ext" extends "Transfer Receip
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = const("Item Reference Type"::"BET FN GTIN"));
+            ValidateTableRelation = false;
         }
         field(5079223; "BET FN VAT Bus Posting Gr Pr"; Code[20])
         {

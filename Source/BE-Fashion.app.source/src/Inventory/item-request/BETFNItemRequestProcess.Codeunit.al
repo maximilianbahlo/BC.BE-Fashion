@@ -227,7 +227,7 @@ codeunit 5079298 "BET FN Item Request Process"
         TransferLine.Validate("BET FN Size Run", BETFNItemRequestLine."Size Run");
         TransferLine.Validate("BET FN Size", BETFNItemRequestLine.Size);
         TransferLine.Validate("Variant Code", BETFNItemRequestLine."Variant Code");
-        TransferLine.Validate("BET FN EAN Code", BETFNItemRequestLine."EAN-Code");
+        TransferLine.Validate("BET FN GTIN Code", BETFNItemRequestLine."GTIN Code");
 
         if IsForwarding then
             // based on existing but forwarded transfer order

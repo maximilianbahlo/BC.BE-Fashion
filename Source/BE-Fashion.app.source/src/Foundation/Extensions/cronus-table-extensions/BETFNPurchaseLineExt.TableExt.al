@@ -262,6 +262,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+
             trigger OnValidate()
             var
                 BETFNEAN: Record "BET FN EAN";
@@ -274,7 +278,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
                 TestField(Type, Type::Item);
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
+#pragma warning disable AL0432                    
                     BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
+#pragma warning restore AL0432
                     BETFNEAN.Get("BET FN EAN Code");
                     case BETFNEAN."EAN Type" of
                         BETFNEAN."EAN Type"::"Item Variant":
@@ -295,6 +301,56 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 end;
             end;
         }
+        field(5079222; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = if (Type = const(Item), "No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
+            else if (Type = const(Item), "No." = filter(= '')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
+
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+                PurchaseLine: Record "Purchase Line";
+                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+            begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN GTIN Code"));
+
+                Rec.TestField(Type, Rec.Type::Item);
+                if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
+                    BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
+
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
+                    ItemReference.FindFirst();  // must exist
+
+                    case ItemReference."Reference Type" of
+                        "Item Reference Type"::"BET FN GTIN":
+                            begin
+                                PurchaseLine := Rec;
+                                Rec.Validate("No.", ItemReference."Item No.");
+                                Rec.Validate("Variant Code", ItemReference."Variant Code");
+                                Rec.UpdateDirectUnitCost(Rec.FieldNo("BET FN GTIN Code"));
+                                Rec."BET FN GTIN Code" := PurchaseLine."BET FN GTIN Code";
+
+                            end;
+
+                        "Item Reference Type"::"BET FN Lot GTIN":
+                            begin
+                                Rec.Validate("No.", ItemReference."Item No.");
+                                Rec.Validate("BET FN Lot Code", ItemReference."Reference Type No.");
+                            end;
+                    end;
+                end;
+            end;
+        }
+
         field(5079221; "BET FN Lot Quantity Base"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -1376,6 +1432,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
     {
         key("BET FN Key1"; "BET FN Colour", "BET FN Size Run", "BET FN Size", "BET FN EAN Code")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by "BET FN Key39". Switch to the new key immediately.';
+            ObsoleteTag = '26.3';
         }
         key("BET FN Key2"; "Document No.", "Line No.", "Document Type")
         {
@@ -1449,6 +1508,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key28"; "BET FN EAN Code")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by "BET FN Key40". Switch to the new key immediately.';
+            ObsoleteTag = '26.3';
         }
 
         key("BET FN Key30"; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
@@ -1479,7 +1541,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             IncludedFields = "Outstanding Qty. (Base)";
         }
-
+        key("BET FN Key39"; "BET FN Colour", "BET FN Size Run", "BET FN Size", "BET FN GTIN Code")
+        {
+        }
+        key("BET FN Key40"; "BET FN GTIN Code")
+        {
+        }
     }
 
     var

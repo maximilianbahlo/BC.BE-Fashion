@@ -93,6 +93,10 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             TableRelation = if ("Item No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+
             trigger OnValidate()
             var
                 ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -106,7 +110,40 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     ControlNo_L := CopyStr("BET FN EAN Code", 13, 1);
                     if ControlNo_L <> Format(StrCheckSum(CopyStr("BET FN EAN Code", 1, 12), '131313131313')) then
                         Error(WrongEANErr);
+#pragma warning disable AL0432                        
                     ItemJournalLineFunctions_LC.GetEANValues_FN("BET FN EAN Code", Rec);
+#pragma warning restore AL0432                    
+                    if "Entry Type" = "Entry Type"::Transfer then
+                        "Unit Amount" := 0;
+                end;
+            end;
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = if ("Item No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
+
+            trigger OnValidate()
+            var
+                BETFNItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
+                ControlNo: Code[1];
+                LengthMustBeErr: Label 'Length must be 13.';
+                WrongGTINErr: Label 'Wrong GTIN.';
+            begin
+                if Rec."BET FN GTIN Code" <> '' then begin
+                    if StrLen(Rec."BET FN GTIN Code") <> 13 then
+                        Error(LengthMustBeErr);
+
+                    ControlNo := CopyStr(Rec."BET FN GTIN Code", 13, 1);
+
+                    if ControlNo <> Format(StrCheckSum(CopyStr("BET FN GTIN Code", 1, 12), '131313131313')) then
+                        Error(WrongGTINErr);
+
+                    BETFNItemJnlLineFuncs.GetGTINValues(Rec."BET FN GTIN Code", Rec);
+
                     if "Entry Type" = "Entry Type"::Transfer then
                         "Unit Amount" := 0;
                 end;

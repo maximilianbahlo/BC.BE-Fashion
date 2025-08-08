@@ -19,20 +19,24 @@ codeunit 5079305 "BET FN Create Vrnts And More"
             Rec."BET FN Identification Nos Type"::EAN, Rec."BET FN Identification Nos Type"::Default:
                 begin
                     FashSetup_LT.Get();
-                    if FashSetup_LT."Create EAN card automaticly" then
-                        InsertEANRecord(Rec);
+                    if FashSetup_LT."Create GTIN automatically" then
+                        InsertGTINRecord(Rec);
                 end;
         end;
         InsertStatisticRecords(Rec);
     end;
 
+    [Obsolete('#38558: replaced by CreateNewGTIN, switch to the new function immediately.', '26.3')]
     procedure CreateNewEAN(LastEAN_P: Code[12]): Code[13]
     var
         PZ_L: Code[1];
         EANString_L: Code[13];
         IsHandled: Boolean;
     begin
+#pragma warning disable AL0432        
         OnBeforeCreateNewEAN(LastEAN_P, EANString_L, IsHandled);
+#pragma warning restore AL0432
+
         if IsHandled then
             exit(EANString_L);
 
@@ -41,6 +45,27 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         PZ_L := Format(StrCheckSum(CopyStr(EANString_L, 1, 12), '131313131313'));
         EANString_L := CopyStr(EANString_L + PZ_L, 1, 13);
         exit(EANString_L);
+    end;
+
+    procedure CreateNewGTIN(LastGTIN_P: Code[12]): Code[13]
+    var
+        PZ_L: Code[1];
+        GTINString_L: Code[13];
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+
+        OnBeforeCreateNewGTIN(LastGTIN_P, GTINString_L, IsHandled);
+
+        if IsHandled then
+            exit(GTINString_L);
+
+        GTINString_L := LastGTIN_P;
+        while StrLen(GTINString_L) < 12 do GTINString_L := CopyStr('0' + GTINString_L, 1, 13);
+        PZ_L := Format(StrCheckSum(CopyStr(GTINString_L, 1, 12), '131313131313'));
+        GTINString_L := CopyStr(GTINString_L + PZ_L, 1, 13);
+
+        exit(GTINString_L);
     end;
 
     procedure CreateNewVariant(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]) FashNewVariant: Code[10]
@@ -98,9 +123,12 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         OnAfterInsertNewVariant(ItemVariant, Item);
     end;
 
+    [Obsolete('#38558: replaced by InsertGTINRecord, switch to the new function immediately.', '26.3')]
     procedure InsertEANRecord(ItemJournalLine_PT: Record "Item Journal Line")
     var
+#pragma warning disable AL0432    
         EAN2_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
         FashSetup_LT: Record "BET FN Fashion Setup";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
         ItemCat_LT: Record "Item Category";
@@ -166,10 +194,67 @@ codeunit 5079305 "BET FN Create Vrnts And More"
                         EAN2_LT.FDim9 := ItemJournalLine_PT."BET FN FDim9";
                         EAN2_LT.FDim10 := ItemJournalLine_PT."BET FN FDim10";
                         EAN2_LT."Manual EAN-Code" := true;
+#pragma warning disable AL0432                        
                         OnBeforeInsertEANRecord(EAN2_LT, ItemJournalLine_PT);
+#pragma warning restore AL0432
                         EAN2_LT.Insert();
                     end;
         end;
+    end;
+
+    procedure InsertGTINRecord(ItemJournalLine: Record "Item Journal Line")
+    var
+        ItemReference: Record "Item Reference";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        if not (ItemJournalLine."Entry Type" in [ItemJournalLine."Entry Type"::Purchase, ItemJournalLine."Entry Type"::"Positive Adjmt."]) then
+            exit;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        if not BETFNFashionSetup."Create GTIN automatically" then
+            exit;
+
+        if ItemJournalLine."BET FN GTIN Code" = '' then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", ItemJournalLine."BET FN GTIN Code");
+
+        if not ItemReference.IsEmpty() then
+            exit;
+
+        ItemJournalLine.TestField("Item No.");
+        ItemJournalLine.TestField("Item Category Code");
+        ItemJournalLine.TestField("Inventory Posting Group");
+        ItemJournalLine.TestField("Unit Cost");
+        ItemJournalLine.TestField("BET FN Gross Sales Price LCY");
+        ItemJournalLine.TestField("BET FN Label Price LCY");
+
+        if ItemJournalLine."BET FN Identification Nos Type" <> ItemJournalLine."BET FN Identification Nos Type"::Default then begin
+            ItemJournalLine.TestField("Variant Code");
+            ItemJournalLine.TestField("BET FN Colour");
+            ItemJournalLine.TestField("BET FN Season");
+            ItemJournalLine.TestField("BET FN Size Run");
+            ItemJournalLine.TestField("BET FN Size");
+        end;
+
+        ItemReference.Init();
+        ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
+        ItemReference."Reference No." := ItemJournalLine."BET FN GTIN Code";
+        ItemReference."Item No." := ItemJournalLine."Item No.";
+        ItemReference."Variant Code" := ItemJournalLine."Variant Code";
+        ItemReference."Unit of Measure" := ItemJournalLine."Unit of Measure Code";
+        ItemReference."BET FN Size Run" := ItemJournalLine."BET FN Size Run";
+        ItemReference."BET FN Size" := ItemJournalLine."BET FN Size";
+        ItemReference."BET FN Colour" := ItemJournalLine."BET FN Colour";
+        ItemReference.Description := ItemJournalLine.Description;
+
+        OnBeforeInsertGTINRecord(ItemReference, ItemJournalLine);
+
+        ItemReference.Insert();
     end;
 
     procedure InsertStatisticRecords(ItemJournalLine_PT: Record "Item Journal Line")
@@ -285,13 +370,27 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     begin
     end;
 
+    [Obsolete('#38558: replaced by OnBeforeInsertGTINRecord, switch to the new event immediately.', '26.3')]
     [IntegrationEvent(true, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeInsertEANRecord(EAN_PT: Record "BET FN EAN"; ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+    end;
+#pragma warning restore AL0432
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertGTINRecord(var ItemReference: Record "Item Reference"; ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+    end;
+
+    [Obsolete('#38558: replaced by OnBeforeCreateNewGTIN, switch to the new event immediately.', '26.3')]
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateNewEAN(LastEAN: Code[12]; var EANString: Code[13]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateNewEAN(LastEAN: Code[12]; var EANString: Code[13]; var IsHandled: Boolean)
+    local procedure OnBeforeCreateNewGTIN(LastGTIN: Code[12]; var GTINString: Code[13]; var IsHandled: Boolean)
     begin
     end;
 }

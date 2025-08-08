@@ -36,6 +36,13 @@ page 5232718 "BET FN Pickg Prpsl Presel Dtl"
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
                 }
                 field("Outstanding Amount (LCY)"; Rec."Outstanding Amount (LCY)")
                 {

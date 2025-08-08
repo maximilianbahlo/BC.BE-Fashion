@@ -13,24 +13,27 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
     /// <param name="LocationCode">Code[10].</param>
     procedure FindItemVariant(var BETFNMobileItemInfScn: Record "BET FN Mobile Item Inf Scn"; LocationCode: Code[10])
     var
-        BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemReference: Record "Item Reference";
         ItemVariant: Record "Item Variant";
-        EANNotExistNotification: Notification;
+        GTINNotExistNotification: Notification;
         FoundItemVariant: Boolean;
-        EANCode: Code[20];
-        EANNotExistLbl: Label 'Barcode %1 doesn''t exist.', Comment = '%1';
+        GTINCode: Code[20];
+        GTINNotExistLbl: Label 'Barcode %1 doesn''t exist.', Comment = '%1';
         ItemVarNotExistErr: Label 'Item %1 has no item variants.', Comment = '%1';
     begin
         if BETFNMobileItemInfScn.Barcode = ' ' then
             exit;
 
-        // Search level 1: EAN
-        EANCode := '';
-        if BETFNEAN.Get(BETFNMobileItemInfScn.Barcode) then begin
-            ItemVariant.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
-            EANCode := BETFNEAN.Code;
+        // Search level 1: GTIN
+        GTINCode := '';
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", BETFNMobileItemInfScn.Barcode);
+
+        if ItemReference.FindFirst() then begin
+            ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
+            GTINCode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(GTINCode));
             FoundItemVariant := true;
         end;
 
@@ -39,17 +42,21 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
             ItemReference.Reset();
             ItemReference.SetRange("Reference No.", BETFNMobileItemInfScn.Barcode);
             ItemReference.SetFilter("Variant Code", '<>''''');
+
             if ItemReference.FindFirst() then begin
                 ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
                 FoundItemVariant := true;
             end else begin
                 // fall back to item level if no item variant has been found
                 ItemReference.SetRange("Variant Code");
+
                 if ItemReference.FindFirst() then begin
                     ItemVariant.Reset();
                     ItemVariant.SetRange("Item No.", ItemReference."Item No.");
+
                     if not ItemVariant.FindFirst() then
                         Error(ItemVarNotExistErr, ItemReference."Item No.");
+
                     FoundItemVariant := true;
                 end;
             end;
@@ -59,20 +66,23 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         if not FoundItemVariant then begin
             Item.Reset();
             Item.SetRange("Vendor Item No.", BETFNMobileItemInfScn.Barcode);
+
             ItemVariant.Reset();
             ItemVariant.SetRange("Item No.", Item."No.");
+
             if not ItemVariant.FindFirst() then
                 Error(ItemVarNotExistErr, Item."No.");
+
             FoundItemVariant := true;
         end;
 
         if not FoundItemVariant then begin
-            EANNotExistNotification.Message := StrSubstNo(EANNotExistLbl, BETFNMobileItemInfScn.Barcode);
-            EANNotExistNotification.Scope := NotificationScope::LocalScope;
-            EANNotExistNotification.Send();
+            GTINNotExistNotification.Message := StrSubstNo(GTINNotExistLbl, BETFNMobileItemInfScn.Barcode);
+            GTINNotExistNotification.Scope := NotificationScope::LocalScope;
+            GTINNotExistNotification.Send();
         end
         else
-            ModelInsert(ItemVariant, LocationCode, EANCode);
+            ModelInsert(ItemVariant, LocationCode, GTINCode);
 
     end;
 
@@ -85,7 +95,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
     procedure ModelInsert(ItemVariant: Record "Item Variant"; LocationCode: Code[10]; EANCode: Code[20])
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNMaterial: Record "BET FN Material";
         BETFNMobileItemInfo: Record "BET FN Mobile Item Info";
         BETFNSeason: Record "BET FN Season";
@@ -99,11 +109,13 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         BETFNSizeRunsAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."Item No.");
 
         if EANCode = '' then begin
-            BETFNEAN.Reset();
-            BETFNEAN.SetRange("Item No.", ItemVariant."Item No.");
-            BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-            if BETFNEAN.FindFirst() then
-                EANCode := BETFNEAN.Code;
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Item No.", ItemVariant."Item No.");
+            ItemReference.SetRange("Variant Code", ItemVariant.Code);
+
+            if ItemReference.FindFirst() then
+                EANCode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(EANCode));
         end;
 
         BETFNMobileItemInfo.Init();
@@ -190,9 +202,12 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
     /// ShowItemSizesAndInventory.
     /// </summary>
     /// <param name="BETFNMobileItemInfo">Record "BET FN Mobile Item Info".</param>
+    [Obsolete('#38558: is not used and will be removed', '26.3')]
     procedure ShowItemSizesAndInventory(BETFNMobileItemInfo: Record "BET FN Mobile Item Info")
     var
+#pragma warning disable AL0432    
         BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432
         TempBETFNMobileItemSizes: Record "BET FN Mobile Item Sizes" temporary;
         ItemVariant: Record "Item Variant";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";

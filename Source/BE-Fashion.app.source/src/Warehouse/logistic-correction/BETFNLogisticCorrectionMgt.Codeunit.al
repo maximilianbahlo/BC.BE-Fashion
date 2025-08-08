@@ -7,15 +7,21 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     Access = Public;
     procedure InsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode_P: Code[20]; IsCancel_P: Boolean; LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         NextLineNo_L: Integer;
         CancellationNotPossibleErr: Label 'Cancellation not possible.';
         IsHandled: Boolean;
     begin
-        OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_P, IsCancel_P, LogisticCorrectionHeader_PT, EAN_LT, IsHandled);
-        if not IsHandled then
-            EAN_LT.Get(Barcode_P);
+        IsHandled := false;
+        OnBeforeInsertGTINFromBarcodeToLogisticCorrDocumentline(Barcode_P, IsCancel_P, LogisticCorrectionHeader_PT, ItemReference, IsHandled);
+
+        if not IsHandled then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", Barcode_P);
+            ItemReference.FindFirst();  // must exist
+        end;
 
         LogisticCorrectionHeader_PT.TestField("Location Code");
         LogisticCorrectionHeader_PT.TestField("Posting Date");
@@ -28,8 +34,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
-        LogisticCorrectionLine_LT.SetRange("Item No.", EAN_LT."Item No.");
-        LogisticCorrectionLine_LT.SetRange("Variant Code", EAN_LT."Variant Code");
+        LogisticCorrectionLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        LogisticCorrectionLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
         LogisticCorrectionLine_LT.SetRange("Posting Date", LogisticCorrectionHeader_PT."Posting Date");
         LogisticCorrectionLine_LT.SetRange("Entry Type", LogisticCorrectionHeader_PT."Entry Type");
         LogisticCorrectionLine_LT.SetRange("Location Code", LogisticCorrectionHeader_PT."Location Code");
@@ -68,8 +74,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
             LogisticCorrectionLine_LT."Line No." := NextLineNo_L;
             LogisticCorrectionLine_LT.Insert(true);
 
-            LogisticCorrectionLine_LT.Validate("Item No.", EAN_LT."Item No.");
-            LogisticCorrectionLine_LT.Validate("Variant Code", EAN_LT."Variant Code");
+            LogisticCorrectionLine_LT.Validate("Item No.", ItemReference."Item No.");
+            LogisticCorrectionLine_LT.Validate("Variant Code", ItemReference."Variant Code");
             LogisticCorrectionLine_LT.Validate(Quantity, 1);
             LogisticCorrectionLine_LT.Modify();
         end;
@@ -80,34 +86,39 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     procedure GetLastScanInfo(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         IsHandled: Boolean;
     begin
-        OnGetLastScanInfo(LogisticCorrectionHeader_PT, EAN_P, LastScanItemNo_P, LastScanItemDescription_P, LastScanSize_P, LastScanColour_P, LastScanColourText_P, LastEAN_P, QtyScannedLastSKU_P, QtyTotalScanned_P, EAN_LT, IsHandled);
-        if not IsHandled then
-            EAN_LT.Get(EAN_P);
+        OnGetLastScanInfoGTIN(LogisticCorrectionHeader_PT, EAN_P, LastScanItemNo_P, LastScanItemDescription_P, LastScanSize_P, LastScanColour_P, LastScanColourText_P, LastEAN_P, QtyScannedLastSKU_P, QtyTotalScanned_P, ItemReference, IsHandled);
 
-        LastScanItemNo_P := EAN_LT."Item No.";
-        LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
-        LastScanSize_P := EAN_LT.Size;
-        LastScanColour_P := EAN_LT."Colour Code";
-        LastEAN_P := EAN_LT.Code;
-        ColoursAssigned_LT.Get(EAN_LT."Item No.", EAN_LT."Colour Code");
+        if not IsHandled then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", EAN_P);
+            ItemReference.FindFirst();  // must exist
+        end;
+
+        LastScanItemNo_P := ItemReference."Item No.";
+        LastScanItemDescription_P := CopyStr(ItemReference.Description, 1, MaxStrLen(LastScanItemDescription_P));
+        LastScanSize_P := ItemReference."BET FN Size";
+        LastScanColour_P := ItemReference."BET FN Colour";
+        LastEAN_P := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(LastEAN_P));
+        ColoursAssigned_LT.Get(ItemReference."Item No.", ItemReference."BET FN Colour");
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
 
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
-        LogisticCorrectionLine_LT.SetRange("EAN-Code", EAN_LT.Code);
+        LogisticCorrectionLine_LT.SetRange("GTIN Code", ItemReference."Reference No.");
         LogisticCorrectionLine_LT.CalcSums(Quantity);
         QtyScannedLastSKU_P := LogisticCorrectionLine_LT.Quantity;
 
-        LogisticCorrectionLine_LT.SetRange("EAN-Code");
+        LogisticCorrectionLine_LT.SetRange("GTIN Code");
         LogisticCorrectionLine_LT.CalcSums(Quantity);
         QtyTotalScanned_P := LogisticCorrectionLine_LT.Quantity;
     end;
 
-    [Obsolete('replaced by BETFNLogisticCorrection.Report', '26.2')]
+    [Obsolete('replaced by BETFNLogisticCorrection.Report', '26.3')]
     procedure GetCompletlyInventory(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; Confirm_P: Boolean)
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
@@ -328,13 +339,29 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     #endregion [shadow-stock]
 
     #region Events
+    [Obsolete('#38558: replaced by OnBeforeInsertGTINFromBarcodeToLogisticCorrDocumentline. Switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning Disable AL0432    
     local procedure OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode: Code[20]; IsCancel: Boolean; LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
+#pragma warning Restore AL0432
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertGTINFromBarcodeToLogisticCorrDocumentline(var Barcode: Code[20]; IsCancel: Boolean; LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#38558: replaced by OnGetLastScanInfoGTIN. Switch to the new event immediately.', '26.3')]
+    [IntegrationEvent(false, false)]
+#pragma warning Disable AL0432
     local procedure OnGetLastScanInfo(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; EAN: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+#pragma warning Restore AL0432    
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetLastScanInfoGTIN(BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr"; EAN: Code[20]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastGTIN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
     begin
     end;
 

@@ -28,7 +28,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {
             }
-            column(USERID; UserId())
+            column("USERID"; UserId())
             {
             }
             column(Filter______GETFILTERS____; '(Filter: ' + GetFilters() + ')')
@@ -406,7 +406,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                         IdentNo_G := '';
                     "BET FN Identification Nos Type"::"Single Ident":
                         begin
-                            IdentNo_G := CopyStr("Serial No.", 1, 20);
+                            IdentNo_G := "Serial No.";
                             ItemLedgerEntry_LT.Reset();
                             ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
                             ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
@@ -418,7 +418,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
 
                     "BET FN Identification Nos Type"::"Group Ident":
                         begin
-                            IdentNo_G := CopyStr("Lot No.", 1, 20);
+                            IdentNo_G := "Lot No.";
                             ItemLedgerEntry_LT.Reset();
                             ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
                             ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
@@ -430,16 +430,18 @@ report 5079375 "BET FN Physical Invt Diff Lt"
 
                     "BET FN Identification Nos Type"::EAN:
                         begin
-                            EAN_GT.Init();
-                            if "BET FN EAN Code" <> '' then
-                                IdentNo_G := "BET FN EAN Code"
+                            ItemReference.Init();
+                            if "BET FN GTIN Code" <> '' then
+                                IdentNo_G := "BET FN GTIN Code"
                             else begin
-                                EAN_GT.Reset();
-                                EAN_GT.SetFilter("Item No.", "Item No.");
-                                EAN_GT.SetFilter("Variant Code", "Variant Code");
-                                if EAN_GT.Count() = 1 then begin
-                                    EAN_GT.Find('-');
-                                    IdentNo_G := EAN_GT.Code;
+                                ItemReference.Reset();
+                                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                                ItemReference.SetRange("Item No.", "Item No.");
+                                ItemReference.SetRange("Variant Code", "Variant Code");
+
+                                if ItemReference.Count() = 1 then begin
+                                    ItemReference.FindFirst();
+                                    IdentNo_G := ItemReference."Reference No.";
                                 end;
                             end;
                         end;
@@ -502,11 +504,11 @@ report 5079375 "BET FN Physical Invt Diff Lt"
 
     var
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
-        EAN_GT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         ItemCat_GT: Record "Item Category";
         MBLZ_GT: Record "Item Journal Line";
         Vendor_GT: Record Vendor;
-        IdentNo_G: Code[20];
+        IdentNo_G: Code[50];
         PostingDate_G: Date;
         CntPurchAmount_G: Decimal;
         CntSalesAmount_G: Decimal;

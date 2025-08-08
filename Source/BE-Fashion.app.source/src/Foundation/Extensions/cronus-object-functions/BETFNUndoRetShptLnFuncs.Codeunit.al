@@ -22,7 +22,7 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
         ItemJnlLine_PT."BET FN Identification Nos Type" := ReturnShptLine_PT."BET FN Identification Nos Type";
         ItemJnlLine_PT."BET FN Gross Sales Price LCY" := ReturnShptLine_PT."BET FN Gross Sales Price LCY";
         ItemJnlLine_PT."BET FN Label Price LCY" := ReturnShptLine_PT."BET FN Label Price LCY";
-        ItemJnlLine_PT."BET FN EAN Code" := ReturnShptLine_PT."BET FN EAN Code";
+        ItemJnlLine_PT."BET FN GTIN Code" := ReturnShptLine_PT."BET FN GTIN Code";
         ItemJnlLine_PT."BET FN Season" := ReturnShptLine_PT."BET FN Season";
         ItemJnlLine_PT."BET FN Order Season" := ReturnShptLine_PT."BET FN Order Season";
         ItemJnlLine_PT."BET FN Brand" := ReturnShptLine_PT."BET FN Brand";

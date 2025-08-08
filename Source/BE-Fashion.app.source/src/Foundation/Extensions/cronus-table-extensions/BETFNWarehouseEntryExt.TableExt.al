@@ -29,6 +29,17 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             Caption = 'EAN Code';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(5232663; "BET FN GTIN Code"; Code[50])
+        {
+
+            CalcFormula = lookup("Item Reference"."Reference No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN")));
+            Caption = 'GTIN Code';
+            Editable = false;
+            FieldClass = FlowField;
         }
         field(5232652; "BET FN Item No 2"; Code[20])
         {

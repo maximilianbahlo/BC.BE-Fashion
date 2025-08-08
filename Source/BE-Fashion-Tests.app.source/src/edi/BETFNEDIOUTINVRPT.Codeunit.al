@@ -370,7 +370,7 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
     [Test]
     procedure OUTINVRPTFullExport()
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         BETFNEDIExportHeader: Record "BET FN EDI Export Header";
@@ -531,11 +531,12 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNEDIExportEntry.TestField("Document No.", BETFNEDIExportEntry."OUT Document No.");
         BETFNOUTINVRPTLine.TestField("EDI Export Entry No.", BETFNEDIExportEntry."Entry No.");
 
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.SetRange("Variant Code", '1');
-        BETFNEAN.FindFirst();
-        BETFNOUTINVRPTLine.TestField(EAN, BETFNEAN.Code);
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.SetRange("Variant Code", '1');
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
+        BETFNOUTINVRPTLine.TestField(EAN, ItemReference."Reference No.");
         BETFNOUTINVRPTLine.TestField("Current Inventory", BETFNEDIMgt.ConvertInternalQuantity(5));
 
         //[TEARDOWN] Delete GLNs and Participants

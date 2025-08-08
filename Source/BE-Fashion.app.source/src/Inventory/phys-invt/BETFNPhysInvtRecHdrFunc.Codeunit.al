@@ -74,30 +74,37 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
     procedure GetLastScannInformation_FN(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         IdentCard_LT: Record "BET FN Identification Card";
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
-        SourceTable_L: Integer;
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
     begin
         // Aufruf in Auftragserfassung
-        SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P, ItemNo_L, VariantCode_L);
-        if SourceTable_L = 0 then
+
+        BETFNBarcodeScanSource := BarcodeScanMgt_LC.CheckBarcodeEx(EAN_P, ItemNo_L, VariantCode_L);
+
+        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
             exit;
 
-        case SourceTable_L of
-            Database::"BET FN EAN":
+        case BETFNBarcodeScanSource of
+            BETFNBarcodeScanSource::GTIN:
                 begin
-                    EAN_LT.Get(EAN_P);
-                    LastScanItemNo_P := EAN_LT."Item No.";
-                    LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, 50);
-                    LastScanSize_P := EAN_LT.Size;
-                    LastScanColour_P := EAN_LT."Colour Code";
-                    LastEAN_P := EAN_LT.Code;
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", EAN_P);
+                    ItemReference.FindFirst();  // must exist
+
+                    LastScanItemNo_P := ItemReference."Item No.";
+                    LastScanItemDescription_P := CopyStr(ItemReference.Description, 1, 50);
+                    LastScanSize_P := ItemReference."BET FN Size";
+                    LastScanColour_P := ItemReference."BET FN Colour";
+                    LastEAN_P := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(LastEAN_P));
                 end;
-            Database::"BET FN Identification Card":
+
+            BETFNBarcodeScanSource::"Identification Card":
                 begin
                     IdentCard_LT.Get(EAN_P);
                     LastScanItemNo_P := IdentCard_LT."Item No.";
@@ -107,17 +114,18 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
                     LastEAN_P := IdentCard_LT."No.";
                 end;
         end;
+
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
 
         PhysInvtRecordingLine_LT.Reset();
         PhysInvtRecordingLine_LT.SetRange("Order No.", PhysInvtRecordingHeader_PT."Order No.");
         PhysInvtRecordingLine_LT.SetRange("Recording No.", PhysInvtRecordingHeader_PT."Recording No.");
-        PhysInvtRecordingLine_LT.SetRange("BET FN EAN Code", EAN_LT.Code);
+        PhysInvtRecordingLine_LT.SetRange("BET FN GTIN Code", ItemReference."Reference No.");
         PhysInvtRecordingLine_LT.CalcSums(Quantity);
         QtyScannedLastSKU_P := PhysInvtRecordingLine_LT.Quantity;
 
-        PhysInvtRecordingLine_LT.SetRange("BET FN EAN Code");
+        PhysInvtRecordingLine_LT.SetRange("BET FN GTIN Code");
         PhysInvtRecordingLine_LT.CalcSums(Quantity);
         QtyTotalScanned_P := PhysInvtRecordingLine_LT.Quantity;
     end;

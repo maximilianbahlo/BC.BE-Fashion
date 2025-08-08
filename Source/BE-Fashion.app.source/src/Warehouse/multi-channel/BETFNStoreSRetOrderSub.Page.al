@@ -34,6 +34,14 @@ page 5407597 "BET FN Store S. Ret. Order Sub"
                 {
                     Editable = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+                {
+                    Editable = false;
+                    Visible = false;
                 }
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {

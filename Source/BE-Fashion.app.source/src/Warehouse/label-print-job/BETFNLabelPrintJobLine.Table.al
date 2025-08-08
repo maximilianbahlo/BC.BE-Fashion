@@ -72,10 +72,10 @@ table 5079321 "BET FN Label Print Job Line"
                 BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
 
                 if Rec."Variant Code" <> xRec."Variant Code" then
-                    Rec.EAN := '';
+                    Rec.GTIN := '';
 
                 if Rec."Variant Code" <> '' then
-                    GetEAN(Rec);
+                    GetGTIN(Rec);
             end;
         }
         field(10; Colour; Code[35])
@@ -192,6 +192,10 @@ table 5079321 "BET FN Label Print Job Line"
             Caption = 'EAN';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+
             trigger OnValidate()
             var
                 EAN: Record "BET FN EAN";
@@ -201,11 +205,41 @@ table 5079321 "BET FN Label Print Job Line"
                     if Rec.EAN = '' then
                         Validate("Variant Code", '')
                     else begin
+#pragma warning disable AL0432
                         FashionCheckMgt.CheckEANCode(Rec.EAN, true);
+#pragma warning restore AL0432
                         EAN.Get(Rec.EAN);
                         EAN.TestField("EAN Type", EAN."EAN Type"::"Item Variant");
                         Validate("Item No.", EAN."Item No.");
                         Validate("Variant Code", EAN."Variant Code");
+                    end;
+            end;
+        }
+        field(26; GTIN; Code[50])
+        {
+            Caption = 'GTIN', Locked = true;
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN';
+
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+                FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+            begin
+                if Rec.GTIN <> xRec.GTIN then
+                    if Rec.GTIN = '' then
+                        Rec.Validate("Variant Code", '')
+                    else begin
+                        FashionCheckMgt.CheckGTINCode(Rec.GTIN, true);
+
+                        ItemReference.Reset();
+                        ItemReference.BETFNSetGTINReferenceTypeFilter();
+                        ItemReference.SetRange("Reference No.", Rec.GTIN);
+                        ItemReference.FindFirst();  // must exist
+
+                        ItemReference.TestField("Reference Type", ItemReference."Reference Type"::"BET FN GTIN");
+                        Rec.Validate("Item No.", ItemReference."Item No.");
+                        Rec.Validate("Variant Code", ItemReference."Variant Code");
                     end;
             end;
         }
@@ -272,16 +306,36 @@ table 5079321 "BET FN Label Print Job Line"
             Error(CantModifyErr, FieldCaption_P);
     end;
 
+    [Obsolete('#38558: replaced by GetGTIN, switch to the new procedure immediately.', '26.3')]
     local procedure GetEAN(var LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         EAN_LT.Reset();
         EAN_LT.SetRange("Item No.", LabelPrintJobLine_PT."Item No.");
         EAN_LT.SetRange("Variant Code", LabelPrintJobLine_PT."Variant Code");
+#pragma warning disable AL0432        
         OnBeforeFindEAN(EAN_LT, LabelPrintJobLine_PT);
+#pragma warning restore AL0432
         if EAN_LT.FindFirst() then
             LabelPrintJobLine_PT.EAN := EAN_LT.Code;
+    end;
+
+    local procedure GetGTIN(var BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line")
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", BETFNLabelPrintJobLine."Item No.");
+        ItemReference.SetRange("Variant Code", BETFNLabelPrintJobLine."Variant Code");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        OnBeforeFindGTIN(ItemReference, BETFNLabelPrintJobLine);
+
+        if ItemReference.FindFirst() then
+            BETFNLabelPrintJobLine.GTIN := ItemReference."Reference No.";
     end;
 
     local procedure GetSalesPrice(var LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
@@ -292,8 +346,16 @@ table 5079321 "BET FN Label Print Job Line"
             LabelPrintJobMgt_LC.GetSalesPriceForLabelPrintJobLine(LabelPrintJobLine_PT);
     end;
 
+    [Obsolete('#38558: replaced by OnBeforeFindGTIN, switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeFindEAN(var EAN_PT: Record "BET FN EAN"; LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
+#pragma warning restore AL0432    
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindGTIN(var ItemReference: Record "Item Reference"; BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line")
     begin
     end;
 }

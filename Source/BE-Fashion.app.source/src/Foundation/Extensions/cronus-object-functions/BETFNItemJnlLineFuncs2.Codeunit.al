@@ -161,7 +161,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN Colour" := TransferLine."BET FN Colour";
         ItemJournalLine."BET FN Size Run" := TransferLine."BET FN Size Run";
         ItemJournalLine."BET FN Size" := TransferLine."BET FN Size";
-        ItemJournalLine."BET FN EAN Code" := TransferLine."BET FN EAN Code";
+        ItemJournalLine."BET FN GTIN Code" := TransferLine."BET FN GTIN Code";
         Item.Reset();
         Item.Get(ItemJournalLine."Item No.");
         ItemJournalLine."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
@@ -236,7 +236,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
             ItemJournalLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
             ItemJournalLine."BET FN Size" := ItemVariant."BET FN Size";
         end;
-        ItemJournalLine."BET FN EAN Code" := TransferLine."BET FN EAN Code";
+        ItemJournalLine."BET FN GTIN Code" := TransferLine."BET FN GTIN Code";
         ItemJournalLine."BET FN Retail Consignment Type" := TransferLine."BET FN Retail Consignment Type";
     end;
 
@@ -255,7 +255,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine."BET FN Size Run" := TransferShipmentLine."BET FN Size Run";
         ItemJournalLine."BET FN Size" := TransferShipmentLine."BET FN Size";
         ItemJournalLine."BET FN Identification Nos Type" := TransferShipmentLine."BET FN Identification Nos Type";
-        ItemJournalLine."BET FN EAN Code" := TransferShipmentLine."BET FN EAN Code";
+        ItemJournalLine."BET FN GTIN Code" := TransferShipmentLine."BET FN GTIN Code";
         ItemJournalLine."BET FN Season" := Item."BET FN Season";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
         ItemJournalLine."BET FN Brand" := Item."BET FN Brand";

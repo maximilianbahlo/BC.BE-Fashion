@@ -140,12 +140,25 @@ page 5232646 "BET FN Item Request Subpage"
                 field(EANCode; Rec."EAN-Code")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTINCode. Switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
 
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
                     end;
                 }
+                field(GTINCode; Rec."GTIN Code")
+                {
+                    Visible = false;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.SaveRecord();
+                    end;
+                }
+
                 field(TransferFromCode; Rec."Transfer-from Code")
                 {
                     Editable = false;

@@ -31,6 +31,14 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+                Visible = false;
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
             }
             field("BET FN Item No. 2"; Rec."BET FN Item No 2")
             {
@@ -104,14 +112,14 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                     trigger OnValidate()
                     var
                         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                        EAN_LT: Record "BET FN EAN";
                         IdentCard_LT: Record "BET FN Identification Card";
                         ItemJournalLine_LT: Record "Item Journal Line";
+                        ItemVariant: Record "Item Variant";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                         VariantCode_L: Code[10];
                         Barcode_L: Code[20];
                         ItemNo_L: Code[20];
-                        SourceTable_L: Integer;
+                        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
                     begin
                         Clear(LastScanItemNo_G);
                         Clear(LastScanItemDescription_G);
@@ -134,23 +142,23 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
 
                         Clear(ItemJournalLine_LT);
 
-                        Barcode_L := Barcode_G;
-                        BarcodeScanMgt_LC.InsertEANFromBarcodeToItemJournalLine(Barcode_G, Cancel_G, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, Rec);
-                        SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(Barcode_L, ItemNo_L, VariantCode_L);
-                        if SourceTable_L = 0 then
+                        Barcode_L := CopyStr(Barcode_G, 1, MaxStrLen(Barcode_L));
+                        BarcodeScanMgt_LC.InsertEANFromBarcodeToItemJournalLine(Barcode_L, Cancel_G, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, Rec);
+
+                        BETFNBarcodeScanSource := BarcodeScanMgt_LC.CheckBarcodeEx(Barcode_L, ItemNo_L, VariantCode_L);
+                        if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
                             exit;
 
-                        case SourceTable_L of
-                            Database::"BET FN EAN":
-                                begin
-                                    EAN_LT.Get(Barcode_L);
-                                    LastScanItemNo_G := EAN_LT."Item No.";
-                                    LastScanItemDescription_G := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_G));
-                                    LastScanSize_G := EAN_LT.Size;
-                                    LastScanColour_G := EAN_LT."Colour Code";
-                                    LastEAN_G := EAN_LT.Code;
+                        case BETFNBarcodeScanSource of
+                            BETFNBarcodeScanSource::GTIN, BETFNBarcodeScanSource::"Item Identifier", BETFNBarcodeScanSource::"Item Reference":
+                                if ItemVariant.Get(ItemNo_L, VariantCode_L) then begin
+                                    LastScanItemNo_G := ItemNo_L;
+                                    LastScanItemDescription_G := CopyStr(ItemVariant.Description, 1, MaxStrLen(LastScanItemDescription_G));
+                                    LastScanSize_G := ItemVariant."BET FN Size";
+                                    LastScanColour_G := ItemVariant."BET FN Colour";
+                                    LastEAN_G := Barcode_L;
                                 end;
-                            Database::"BET FN Identification Card":
+                            BETFNBarcodeScanSource::"Identification Card":
                                 begin
                                     IdentCard_LT.Get(Barcode_L);
                                     LastScanItemNo_G := IdentCard_LT."Item No.";
@@ -273,9 +281,9 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
         Cancel_G: Boolean;
         LastScanSize_G: Code[10];
         LocationCode_G: Code[10];
-        Barcode_G: Code[20];
+        Barcode_G: Code[50];
         DocumentNo_G: Code[20];
-        LastEAN_G: Code[20];
+        LastEAN_G: Code[50];
         LastScanItemNo_G: Code[20];
         LastScanColour_G: Code[35];
         PostingDate_G: Date;

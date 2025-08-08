@@ -351,7 +351,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                         trigger OnAfterGetRecord()
                         var
                             ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                            EAN_LT: Record "BET FN EAN";
+                            ItemReference: Record "Item Reference";
                             Vendor_LT: Record Vendor;
                         begin
                             DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
@@ -369,15 +369,16 @@ report 5407805 "BET FN Transfer Receipt Barc"
                                 VendorNameText := Vendor_LT.Name;
                                 ItemBrandText := Item_G."BET FN Brand";
                                 if (Item_G."BET FN Identification Nos Type" = Item_G."BET FN Identification Nos Type"::EAN) and
-                                   ("BET FN EAN Code" = '') then begin
-                                    EAN_LT.Reset();
-                                    EAN_LT.SetCurrentKey("Item No.", "Variant Code");
-                                    EAN_LT.SetRange("Item No.", "Item No.");
-                                    EAN_LT.SetRange("Variant Code", "Variant Code");
-                                    if not EAN_LT.FindFirst() then
-                                        Clear(EAN_LT)
+                                   ("BET FN GTIN Code" = '') then begin
+                                    ItemReference.Reset();
+                                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                                    ItemReference.SetRange("Item No.", "Item No.");
+                                    ItemReference.SetRange("Variant Code", "Variant Code");
+
+                                    if not ItemReference.FindFirst() then
+                                        Clear(ItemReference)
                                     else
-                                        "BET FN EAN Code" := EAN_LT.Code;
+                                        "BET FN GTIN Code" := ItemReference."Reference No.";
                                 end;
                             end else begin
 

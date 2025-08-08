@@ -561,9 +561,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         IsHandled := false;
         OnCheckEDIInfoOnSlsInvLineOnBeforeCheckEANCode(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, IsHandled);
         if not IsHandled then
-            if SalesInvoiceLine_PT."BET FN EAN Code" = '' then begin
+            if SalesInvoiceLine_PT."BET FN GTIN Code" = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN EAN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+                ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN GTIN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                                 EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
             end;
@@ -636,7 +636,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //Lieferscheindatum
         if EDIMgt_PC.ConvertInternalDate(SalesInvoiceHeader_PT."Posting Date") = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN EAN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN GTIN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
         end;
@@ -928,9 +928,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         IsHandled := false;
         OnCheckEDIInfoOnSlsCrLineOnBeforeCheckEANCode(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, IsHandled);
         if not IsHandled then
-            if SalesCrMemoLine_PT."BET FN EAN Code" = '' then begin
+            if SalesCrMemoLine_PT."BET FN GTIN Code" = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("BET FN EAN Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+                ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("BET FN GTIN Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                                 EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
             end;
@@ -1003,7 +1003,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //Lieferscheindatum
         if EDIMgt_PC.ConvertInternalDate(SalesCrMemoHeader_PT."Posting Date") = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("BET FN EAN Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("BET FN GTIN Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
         end;
@@ -1204,7 +1204,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
         OUTINVOICLine_LT."Position No." := Format(NextLineNo_P);
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
-        OUTINVOICLine_LT.EAN := CopyStr(SalesInvoiceLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
+        OUTINVOICLine_LT.EAN := CopyStr(SalesInvoiceLine_PT."BET FN GTIN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
         OUTINVOICLine_LT."Vendor Item No." := SalesInvoiceLine_PT."No.";
         OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesInvoiceLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesInvoiceLine_PT."BET FN Size Run", SalesInvoiceLine_PT."BET FN Size");
@@ -1689,7 +1689,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
         OUTINVOICLine_LT."Position No." := Format(NextLineNo_P);
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
-        OUTINVOICLine_LT.EAN := CopyStr(SalesCreditMemoLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
+        OUTINVOICLine_LT.EAN := CopyStr(SalesCreditMemoLine_PT."BET FN GTIN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
         OUTINVOICLine_LT."Vendor Item No." := SalesCreditMemoLine_PT."No.";
         OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesCreditMemoLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesCreditMemoLine_PT."BET FN Size Run", SalesCreditMemoLine_PT."BET FN Size");

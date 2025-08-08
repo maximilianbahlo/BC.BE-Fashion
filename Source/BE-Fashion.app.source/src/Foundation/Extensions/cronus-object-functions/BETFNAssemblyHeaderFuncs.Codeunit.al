@@ -88,9 +88,12 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
     /// Returns an EAN for the item no. and variant code of the assembly header.
     /// </summary>
     /// <param name="AssemblyHeader_PT"></param>
+    [Obsolete('#38558: replaced by GetGTIN, switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var AssemblyHeader_PT: Record "Assembly Header")
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         if (AssemblyHeader_PT."Variant Code" = '') or (AssemblyHeader_PT."Item No." = '') then
             exit;
@@ -101,6 +104,23 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
         EAN_LT.SetRange("Variant Code", AssemblyHeader_PT."Variant Code");
         if EAN_LT.Find('-') and (EAN_LT.Next() = 0) then
             AssemblyHeader_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
+
+    procedure GetGTIN(var AssemblyHeader: Record "Assembly Header")
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if (AssemblyHeader."Variant Code" = '') or (AssemblyHeader."Item No." = '') then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.SetCurrentKey("Item No.", "Variant Code");
+        ItemReference.SetRange("Item No.", AssemblyHeader."Item No.");
+        ItemReference.SetRange("Variant Code", AssemblyHeader."Variant Code");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+        if ItemReference.Find('-') and (ItemReference.Next() = 0) then
+            AssemblyHeader."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>
@@ -161,7 +181,7 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
     procedure OnValidateVariantCodeOnBeforeValidateDates_FN(var AssemblyHeader_PT: Record "Assembly Header"; var IsHandled_P: Boolean)
     begin
         if AssemblyHeader_PT."Variant Code" <> '' then
-            GetEAN_FN(AssemblyHeader_PT);
+            GetGTIN(AssemblyHeader_PT);
 
         AssemblyHeader_PT.ValidateDates(AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Starting Date"), true);
 
@@ -205,7 +225,7 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
     procedure OnValidateItemNoOnAfterGetDefaultBin_FN(var AssemblyHeader_PT: Record "Assembly Header"; Item_PT: Record Item)
     begin
         AssemblyHeader_PT."BET FN Item No 2" := Item_PT."No. 2";
-        GetEAN_FN(AssemblyHeader_PT);
+        GetGTIN(AssemblyHeader_PT);
     end;
 }
 

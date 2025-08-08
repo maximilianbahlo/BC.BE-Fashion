@@ -44,7 +44,7 @@ codeunit 92038 "BET FN Library - S. Portal"
         BETFNPackagePreScanMgt: Codeunit "BET FN Package Pre. Scan Mgt.";
         EANCode: Code[20];
     begin
-        EANCode := PurchaseLine."BET FN EAN Code";
+        EANCode := CopyStr(PurchaseLine."BET FN GTIN Code", 1, MaxStrLen(EANCode));
 
         BETFNPackagePreScanMgt.OpenScanPage(TempBETFNPackagePreScanBuf, BETFNPackagePreacquHeader);
         TempBETFNPackagePreScanBuf."Quantity Factor" := QuantityFactor;

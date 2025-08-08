@@ -125,6 +125,15 @@ table 5407709 "BET FN EDI Export Entry"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: Replaced by GTIN. Move to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(104; GTIN; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN.';
         }
         field(110; "Size Run"; Code[10])
         {

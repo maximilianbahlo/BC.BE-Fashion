@@ -40,7 +40,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         GeneralLedgerSetup: Record "General Ledger Setup";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -113,9 +113,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -147,7 +148,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -158,7 +159,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := SalesPrice;
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [WHEN] Process IN ORDER
@@ -217,7 +218,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         GeneralLedgerSetup: Record "General Ledger Setup";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         ItemJournalLine: Record "Item Journal Line";
         BETFNOrderType: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -302,9 +303,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -336,7 +338,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -347,7 +349,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := SalesPrice;
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [WHEN] Process IN ORDER
@@ -404,7 +406,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
         PreorderDateFormula: DateFormula;
@@ -481,9 +483,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -515,7 +518,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -526,7 +529,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := SalesPrice;
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [THEN] Processing IN ORDER fails
@@ -557,7 +560,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -626,9 +629,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -660,7 +664,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -671,7 +675,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := SalesPrice;
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [THEN] Processing IN ORDER fails
@@ -698,7 +702,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -744,9 +748,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -778,7 +783,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -789,7 +794,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := SalesPrice;
         BETFNINORDERSLine."GLN Branch" := '';
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [THEN] Processing IN ORDER fails
@@ -817,7 +822,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         GeneralLedgerSetup: Record "General Ledger Setup";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -888,9 +893,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -922,7 +928,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -933,7 +939,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := SalesPrice;
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [WHEN] Process IN ORDER
@@ -989,7 +995,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -1062,9 +1068,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -1096,7 +1103,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -1106,7 +1113,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Order Quantity" := '5';
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [THEN] Processing IN ORDER succeeded, Sales Order has been created but not released
@@ -1138,7 +1145,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSHeader: Record "BET FN IN ORDERS Header";
         BETFNINORDERSLine: Record "BET FN IN ORDERS Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -1211,9 +1218,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -1245,7 +1253,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -1255,7 +1263,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Order Quantity" := '5';
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [THEN] Processing IN ORDER succeeded, Sales Order has been created but not released
@@ -1289,7 +1297,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         GeneralLedgerSetup: Record "General Ledger Setup";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNOrderType1: Record "BET FN Order Type";
         BETFNOrderType2: Record "BET FN Order Type";
         BETFNINORDERSMgt: Codeunit "BET FN IN ORDERS Mgt";
@@ -1364,9 +1372,10 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNEDIPartnerINOrdTyp.Insert();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] IN ORDER header
         BETFNINORDERSHeader.Init();
@@ -1398,7 +1407,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Line No." := 10000;
         BETFNINORDERSLine."Record Key" := 'ORDER';
         BETFNINORDERSLine."Position No." := '';
-        BETFNINORDERSLine.EAN := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine.EAN)); // Mandatory
         BETFNINORDERSLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDERSLine."Colour Description" := 'White'; // Mandatory
@@ -1409,7 +1418,7 @@ codeunit 92055 "BET FN EDI IN ORDER"
         BETFNINORDERSLine."Unit of Measure" := '';
         BETFNINORDERSLine."Net Price" := '';
         BETFNINORDERSLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINORDERSLine."Origin EAN" := Format(BETFNEAN.Code); // Mandatory
+        BETFNINORDERSLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINORDERSLine."Origin EAN")); // Mandatory
         BETFNINORDERSLine.Insert();
 
         // [WHEN] Process IN ORDER

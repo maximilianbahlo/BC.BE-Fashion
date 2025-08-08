@@ -359,13 +359,13 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
         //Berechnung des ENDORD-Satzes
         PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetCurrentKey("BET FN EAN Code", "Quantity Received", "Outstanding Quantity");
+        PurchaseLine_LT.SetCurrentKey("BET FN GTIN Code", "Quantity Received", "Outstanding Quantity");
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
         PurchaseLine_LT.SetRange("Quantity Received", 0);
         PurchaseLine_LT.SetRange("Location Code", PurchaseLine_PT."Location Code");
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        PurchaseLine_LT.SetFilter("BET FN EAN Code", '<>%1', '');
+        PurchaseLine_LT.SetFilter("BET FN GTIN Code", '<>%1', '');
         OUTORDERSHeader_PT."Number of Lines" := Format(PurchaseLine_LT.Count());
         PurchaseLine_LT.CalcSums("Outstanding Quantity");
         OUTORDERSHeader_PT."Total Order Quantity" := Format(Round(PurchaseLine_LT."Outstanding Quantity", 1), 0, 1);
@@ -406,7 +406,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         //Schreiben der Information auf die OUT ORDERS Zeile...
         OUTORDERSLine."Record Key" := ConstKeyLine;
         OUTORDERSLine."Position No." := Format(NextLineNo);
-        OUTORDERSLine.EAN := CopyStr(PurchaseLine."BET FN EAN Code", 1, MaxStrLen(OUTORDERSLine.EAN));
+        OUTORDERSLine.EAN := CopyStr(PurchaseLine."BET FN GTIN Code", 1, MaxStrLen(OUTORDERSLine.EAN));
         OUTORDERSLine."Order Quantity" := CopyStr(EDIMgt.ConvertInternalQuantity(PurchaseLine."Outstanding Quantity"), 1, MaxStrLen(OUTORDERSLine."Order Quantity"));
         OUTORDERSLine."Unit of Measure" := EDIMgt.GetEDIUnitOfMeasure(PurchaseLine."Unit of Measure Code");
         OUTORDERSLine."Net Price" := CopyStr(EDIMgt.ConvertInternalPrice(PurchaseLine."Direct Unit Cost"), 1, MaxStrLen(OUTORDERSLine."Net Price"));

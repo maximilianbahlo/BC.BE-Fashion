@@ -80,12 +80,8 @@ table 5232589 "BET FN Stock Value Entry"
             var
                 ItemLedgerEntry_LT: Record "Item Ledger Entry";
             begin
-
-                /*zum Test wieder einkommentieren*/
                 ItemLedgerEntry_LT.Get("Item Ledger Entry No.");
                 "Sales Stock Value" := "Valuation Price" * "Valued Quantity";
-                //AdjustStockValueEntries_LC.FindAppliedEntriesToAdjust(ItemLedgerEntry_LT,"Valuation Price","Reduction (Expected)"); //test
-
             end;
         }
         field(15; "Sales Stock Value"; Decimal)
@@ -158,6 +154,16 @@ table 5232589 "BET FN Stock Value Entry"
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(34; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
         }
         field(40; "Ident Numbers Type"; Option)
         {

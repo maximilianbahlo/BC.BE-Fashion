@@ -24,7 +24,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {
             }
-            column(USERID; UserId())
+            column("USERID"; UserId())
             {
             }
             column(Item_Journal_Batch__TABLENAME_______Item_Journal_Batch__GETFILTERS____; '(' + "Item Journal Batch".TableName() + ': ' + "Item Journal Batch".GetFilters() + ')')
@@ -211,7 +211,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
 
                         "BET FN Identification Nos Type"::"Single Ident":
                             begin
-                                IdentNo_G := CopyStr("Serial No.", 1, 20);
+                                IdentNo_G := "Serial No.";
                                 ItemLedgerEntry_LT.Reset();
                                 ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
                                 ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
@@ -223,7 +223,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
 
                         "BET FN Identification Nos Type"::"Group Ident":
                             begin
-                                IdentNo_G := CopyStr("Lot No.", 1, 20);
+                                IdentNo_G := "Lot No.";
                                 ItemLedgerEntry_LT.Reset();
                                 ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
                                 ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
@@ -235,16 +235,19 @@ report 5079376 "BET FN Physical Invt Lt FN"
 
                         "BET FN Identification Nos Type"::EAN:
                             begin
-                                EAN_GT.Init();
-                                if "BET FN EAN Code" <> '' then
-                                    IdentNo_G := "BET FN EAN Code"
+                                ItemReference.Init();
+
+                                if "BET FN GTIN Code" <> '' then
+                                    IdentNo_G := "BET FN GTIN Code"
                                 else begin
-                                    EAN_GT.Reset();
-                                    EAN_GT.SetFilter("Item No.", "Item No.");
-                                    EAN_GT.SetFilter("Variant Code", "Variant Code");
-                                    if EAN_GT.Count() = 1 then begin
-                                        EAN_GT.Find('-');
-                                        IdentNo_G := EAN_GT.Code;
+                                    ItemReference.Reset();
+                                    ItemReference.SetRange("Item No.", "Item No.");
+                                    ItemReference.SetRange("Variant Code", "Variant Code");
+                                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+                                    if ItemReference.Count() = 1 then begin
+                                        ItemReference.FindFirst();
+                                        IdentNo_G := ItemReference."Reference No.";
                                     end;
                                 end;
                             end;
@@ -297,10 +300,10 @@ report 5079376 "BET FN Physical Invt Lt FN"
     end;
 
     var
-        EAN_GT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         MBLZ_GT: Record "Item Journal Line";
         ShowCalculateQuantity_G: Boolean;
-        IdentNo_G: Code[20];
+        IdentNo_G: Code[50];
         PostingDate_G: Date;
         CalcPurchAmount_G: Decimal;
         CalcSalesAmount_G: Decimal;

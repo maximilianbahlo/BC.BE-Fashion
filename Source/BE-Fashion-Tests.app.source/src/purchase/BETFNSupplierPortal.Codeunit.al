@@ -46,7 +46,7 @@ codeunit 92037 "BET FN Supplier Portal"
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         BETFNLibrarySPortal.GetFirstPurchLine(PurchaseHeader, PurchaseLine);
-        PurchaseLine.TestField("BET FN EAN Code");  // Must be given
+        PurchaseLine.TestField("BET FN GTIN Code");  // Must be given
         QuantityFactor := 1;
 
         // [WHEN] Create package preacquisition, assign item no. and purchase order, scan one EAN of packed item and create whse. rcpt. package

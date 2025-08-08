@@ -21,7 +21,7 @@ codeunit 5138682 "BET FN Undo Ret Rcpt Ln Funcs"
         ItemJournalLine_PT."BET FN Identification Nos Type" := ReturnReceiptLine_PT."BET FN Identification Nos Type";
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := ReturnReceiptLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := ReturnReceiptLine_PT."BET FN Label Price LCY";
-        ItemJournalLine_PT."BET FN EAN Code" := ReturnReceiptLine_PT."BET FN EAN Code";
+        ItemJournalLine_PT."BET FN GTIN Code" := ReturnReceiptLine_PT."BET FN GTIN Code";
         ItemJournalLine_PT."BET FN Season" := ReturnReceiptLine_PT."BET FN Season";
         ItemJournalLine_PT."BET FN Order Season" := ReturnReceiptLine_PT."BET FN Order Season";
         ItemJournalLine_PT."BET FN Brand" := ReturnReceiptLine_PT."BET FN Brand";

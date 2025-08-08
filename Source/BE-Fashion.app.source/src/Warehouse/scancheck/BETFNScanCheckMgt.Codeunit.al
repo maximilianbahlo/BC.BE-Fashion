@@ -746,7 +746,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         BETFNScanCheckLine."Location Code" := TransferLine."Transfer-from Code";
         BETFNScanCheckLine."New Location Code" := TransferLine."Transfer-to Code";
-        BETFNScanCheckLine."EAN-Code" := TransferLine."BET FN EAN Code";
+        BETFNScanCheckLine."GTIN Code" := TransferLine."BET FN GTIN Code";
 
         case BETFNScanCheckProcessType of
             BETFNScanCheckProcessType::Shipment:
@@ -766,14 +766,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         BETFNScanCheckLine."Location Code" := TransferReceiptLine."Transfer-from Code";
         BETFNScanCheckLine."New Location Code" := TransferReceiptLine."Transfer-to Code";
-        BETFNScanCheckLine."EAN-Code" := TransferReceiptLine."BET FN EAN Code";
+        BETFNScanCheckLine."GTIN Code" := TransferReceiptLine."BET FN GTIN Code";
         BETFNScanCheckLine.Validate("Qty. Expected", TransferReceiptLine.Quantity);
     end;
 
     local procedure AddFieldsFromWhseReceiptLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
         ScanCheckLine_PT."Location Code" := WarehouseReceiptLine."Location Code";
-        ScanCheckLine_PT."EAN-Code" := WarehouseReceiptLine."BET FN EAN Code";
+        ScanCheckLine_PT."GTIN Code" := WarehouseReceiptLine."BET FN GTIN Code";
         ScanCheckLine_PT.Validate("Qty. Expected", WarehouseReceiptLine."Qty. Outstanding");
     end;
 
@@ -781,7 +781,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         BETFNScanCheckLine."Location Code" := ItemLedgerEntry."BET FN Equation Location Code";
         BETFNScanCheckLine."New Location Code" := ItemLedgerEntry."Location Code";
-        BETFNScanCheckLine."EAN-Code" := ItemLedgerEntry."BET FN EAN Code";
+        BETFNScanCheckLine."GTIN Code" := ItemLedgerEntry."BET FN GTIN Code";
         BETFNScanCheckLine.Validate("Qty. Expected", ItemLedgerEntry.Quantity * Factor);
         BETFNScanCheckLine."Serial No." := CopyStr(ItemLedgerEntry."Serial No.", 1, 20);
         BETFNScanCheckLine."Lot No." := CopyStr(ItemLedgerEntry."Lot No.", 1, 20);
@@ -830,7 +830,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <returns>LineNo of BETFNScanCheckLine</returns>
     procedure ControlScan(Barcode: Code[20]; Cancel: Boolean; Qty: Decimal; BETFNScanCheckHeader: Record "BET FN Scan Check Header"): Integer
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNIdentificationCard: Record "BET FN Identification Card";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineSKU: Record "BET FN Scan Check Line";
@@ -844,9 +844,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         VarCode: Code[10];
         ItemNo: Code[20];
         Colour: Code[35];
-        TableID: Integer;
         IsSingleIdent: Boolean;
-        NotAllowedToScanErr: Label 'Not allowed to this:\item: %1\colour: %2\sizerun: %3\size: %4\EAN: %5\\In Line: %6', Comment = 'item %1, colour %2, sizerun %3, size %4, EAN %5, LineNo %6';
+        BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source";
+        NotAllowedToScanErr: Label 'Not allowed to this:\item: %1\colour: %2\sizerun: %3\size: %4\GTIN: %5\\In Line: %6', Comment = 'item %1, colour %2, sizerun %3, size %4, GTIN %5, LineNo %6';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
         UnkownBarcodeErr: Label 'Unknown Barcode "%1"', Comment = '%1';
         SingleIdentHaveToBeUniqueErr: Label '%1 already scanned - Singleident Items have to be unique', Comment = 'SerialNo %1';
@@ -862,15 +862,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
 
         Clear(BarcodeScanMgt);
-        TableID := BarcodeScanMgt.CheckBarcode(Barcode, ItemNo, VarCode);
+        BETFNBarcodeScanSource := BarcodeScanMgt.CheckBarcodeEx(Barcode, ItemNo, VarCode);
+
         IsSingleIdent := false;
         BETFNScanCheckLine.SetRange("Item No.", ItemNo);
         BETFNScanCheckLine.SetRange("Variant Code", VarCode);
         BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU); // default type
 
         // 1. maps scanned value to right Table and get variant info
-        case TableID of
-            Database::"BET FN Identification Card":
+        case BETFNBarcodeScanSource of
+            BETFNBarcodeScanSource::"Identification Card":
                 begin
                     BETFNIdentificationCard.Get(Barcode);
                     BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Ident);
@@ -889,18 +890,24 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     SizeRun := BETFNIdentificationCard."Size Run";
                     Size := BETFNIdentificationCard.Size;
                 end;
-            Database::"BET FN EAN":
+
+            BETFNBarcodeScanSource::GTIN:
                 begin
                     BETFNScanCheckLine.SetRange("Serial No.", '');
                     BETFNScanCheckLine.SetRange("Lot No.", '');
 
-                    BETFNEAN.Get(Barcode);
-                    Colour := BETFNEAN."Colour Code";
-                    SizeRun := BETFNEAN."Size Run";
-                    Size := BETFNEAN.Size;
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Barcode);
+                    ItemReference.FindFirst();
+
+                    Colour := ItemReference."BET FN Colour";
+                    SizeRun := ItemReference."BET FN Size Run";
+                    Size := ItemReference."BET FN Size";
                 end;
-            Database::"Item Reference",
-            Database::"Item Identifier":
+
+            BETFNBarcodeScanSource::"Item Reference",
+            BETFNBarcodeScanSource::"Item Identifier":
                 begin
                     BETFNScanCheckLine.SetRange("Serial No.", '');
                     BETFNScanCheckLine.SetRange("Lot No.", '');
@@ -911,7 +918,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         Size := ItemVariant."BET FN Size";
                     end;
                 end;
-            Database::"BET FN Whse. Receipt P. Header":
+
+            BETFNBarcodeScanSource::"Warehouse Receipt Package Header":
                 begin
                     if not TempBETFNScanCheckLine.IsTemporary() then
                         Error('');
@@ -947,19 +955,23 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 BETFNScanCheckLine.Modify();
                             end else begin
                                 Clear(Barcode);
-                                BETFNEAN.Reset();
-                                BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-                                BETFNEAN.SetRange("Item No.", BETFNWhseReceiptPLine."Item No.");
-                                BETFNEAN.SetRange("Variant Code", BETFNWhseReceiptPLine."Variant Code");
-                                if BETFNEAN.FindFirst() then
-                                    Barcode := BETFNEAN.Code;
+
+                                ItemReference.Reset();
+                                ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure");
+                                ItemReference.SetRange("Item No.", BETFNWhseReceiptPLine."Item No.");
+                                ItemReference.SetRange("Variant Code", BETFNWhseReceiptPLine."Variant Code");
+                                ItemReference.BETFNSetGTINReferenceTypeFilter();
+
+                                if ItemReference.FindFirst() then
+                                    Barcode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(Barcode));
 
                                 ItemNo := BETFNWhseReceiptPLine."Item No.";
                                 VarCode := BETFNWhseReceiptPLine."Variant Code";
+
                                 if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
-                                    AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, BETFNWhseReceiptPLine.Quantity)
+                                    AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, BETFNBarcodeScanSource, ItemNo, VarCode, Barcode, BETFNWhseReceiptPLine.Quantity)
                                 else
-                                    Error(NotAllowedToScanErr, ItemNo, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size, BETFNEAN.Code, BETFNScanCheckLine."Line No.");
+                                    Error(NotAllowedToScanErr, ItemNo, ItemReference."BET FN Colour", ItemReference."BET FN Size Run", ItemReference."BET FN Size", ItemReference."Reference No.", BETFNScanCheckLine."Line No.");
                             end;
                         until BETFNWhseReceiptPLine.Next() = 0;
                     exit(0);
@@ -972,7 +984,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         OnBeforeHandleUnknownSKU(BETFNScanCheckHeader, BETFNScanCheckLine, Qty, Cancel, Barcode);
 
         if not BETFNScanCheckLine.FindFirst() then begin
-            if (TableID = Database::"BET FN Identification Card") and not ScanCheckSourceTable."Allow Overship" and not Cancel then begin
+            if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") and not ScanCheckSourceTable."Allow Overship" and not Cancel then begin
                 BETFNScanCheckLineSKU.Reset();
                 BETFNScanCheckLineSKU.CopyFilters(BETFNScanCheckLine);
                 BETFNScanCheckLineSKU.SetRange("Scan Line Type", BETFNScanCheckLineSKU."Scan Line Type"::SKU);
@@ -985,10 +997,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     Error(OvershipErr, Qty, 0);
             end;
 
-            if (BETFNScanCheckHeader."Add new Lines allowed" or (TableID = Database::"BET FN Identification Card")) and not Cancel then
-                AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, Qty)
+            if (BETFNScanCheckHeader."Add new Lines allowed" or (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card")) and not Cancel then
+                AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, BETFNBarcodeScanSource, ItemNo, VarCode, Barcode, Qty)
             else
-                Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size, BETFNScanCheckLine."EAN-Code", BETFNScanCheckLine."Line No.");
+                Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size, BETFNScanCheckLine."GTIN Code", BETFNScanCheckLine."Line No.");
             // 3. Update quantity for the line
         end else begin
             BETFNScanCheckLine.TestField("Line processed", false);
@@ -1069,7 +1081,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
     end;
 
-    local procedure AddNewLineFromControlScan(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; BETFNScanCheckHeader: Record "BET FN Scan Check Header"; TableID: Integer; ItemNo: Code[20]; ItemVariant: Code[10]; Barcode: Code[20]; Qty: Decimal)
+    local procedure AddNewLineFromControlScan(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; BETFNScanCheckHeader: Record "BET FN Scan Check Header"; BETFNBarcodeScanSource: Enum "BET FN Barcode Scan Source"; ItemNo: Code[20]; ItemVariant: Code[10]; Barcode: Code[20]; Qty: Decimal)
     var
         BETFNIdentificationCard: Record "BET FN Identification Card";
         ScanCheckLineColour: Record "BET FN Scan Check Line";
@@ -1098,8 +1110,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if ScanCheckSourceTable."Scan Check Sum Item Variant" then
                 CreateItemVariantLine(ScanCheckLineVariant, BETFNScanCheckHeader, ItemNo, ItemVariant, 0, LineNo);
         end;
-        case TableID of
-            Database::"BET FN Identification Card":
+        case BETFNBarcodeScanSource of
+            BETFNBarcodeScanSource::"Identification Card":
                 begin
                     BETFNIdentificationCard.Get(Barcode);
                     if BETFNIdentificationCard."Ident Numbers Type" = BETFNIdentificationCard."Ident Numbers Type"::"Single Ident" then begin
@@ -1734,7 +1746,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ItemJournalLine.Validate("Document No.", BETFNScanCheckHeader."Document No.");
                 ItemJournalLine."BET FN Source Document No" := BETFNScanCheckHeader."Source No.";
                 //ItemJournalLine_LT.Validate("Gen. Bus. Posting Group",FashionSetup_LT."Gen. Bus. Posting Group Tr. Di");
-                ItemJournalLine."BET FN EAN Code" := BETFNScanCheckLine."EAN-Code";
+                ItemJournalLine."BET FN GTIN Code" := BETFNScanCheckLine."GTIN Code";
                 ItemJournalLine.Modify();
 
                 Clear(BETFNIdentificationCard);
@@ -2483,8 +2495,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit(BETFNScanCheckLine."Serial No.");
             BETFNScanCheckLine."Lot No." <> '':
                 exit(BETFNScanCheckLine."Lot No.");
-            BETFNScanCheckLine."EAN-Code" <> '':
-                exit(BETFNScanCheckLine."EAN-Code");
+            BETFNScanCheckLine."GTIN Code" <> '':
+                exit(CopyStr(BETFNScanCheckLine."GTIN Code", 1, 20));
             else
                 exit('');
         end;

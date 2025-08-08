@@ -372,6 +372,19 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'EAN Codes';
                     ToolTip = 'Open the list of EAN Codes.';
                     RunObject = page "BET FN EAN List";
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#35558: replaced by GTIN List, switch to the new action immediately';
+                    ObsoleteTag = '26.3';
+                }
+                action("GTIN List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'GTIN Codes';
+                    ToolTip = 'Open the list of GTIN Codes.';
+                    Image = BarCode;
+                    RunObject = page "Item Reference List";
+                    RunPageView = sorting("Item No.") where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
                 }
                 action("Ident Numbers")
                 {

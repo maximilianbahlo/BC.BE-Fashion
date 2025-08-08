@@ -30,7 +30,7 @@ report 5079340 "BET FN Item Label"
                 column(PrintSize_; "Label Print Job Line"."Print Size")
                 {
                 }
-                column(EAN_; "Label Print Job Line".EAN)
+                column(EAN_; "Label Print Job Line".GTIN)
                 {
                 }
                 column(EANBarcodePicture_; EANBarcodeBase64)
@@ -111,7 +111,7 @@ report 5079340 "BET FN Item Label"
                     BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
                     Clear(EANBarcodeBase64);
-                    EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("Label Print Job Line".EAN));
+                    EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("Label Print Job Line".GTIN));
                 end;
             end;
         }

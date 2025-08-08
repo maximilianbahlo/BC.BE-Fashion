@@ -271,14 +271,14 @@ report 5079398 "BET FN Transfer Shipment FN"
                                 end;
                             end;
 
-                        if "BET FN EAN Code" <> '' then begin
+                        if "BET FN GTIN Code" <> '' then begin
                             BETFNFashionSetup.Get();
                             if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
                                 BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
                                 BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
                                 Clear(EANBarcodeBase64);
-                                EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                                EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN GTIN Code"));
                             end;
                         end else
                             EANBarcodeBase64 := '';

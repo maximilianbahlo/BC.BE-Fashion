@@ -252,7 +252,7 @@ codeunit 92036 "BET FN Scan Check"
 #pragma warning restore AL0603
 
                 for Index := 1 to OverShipQty do
-                    BETFNLibraryScanCheck.ScanLine(ScanCheckHeader, false, ScanCheckLine."EAN-Code", LineNo);
+                    BETFNLibraryScanCheck.ScanLine(ScanCheckHeader, false, ScanCheckLine."GTIN Code", LineNo);
             until ScanCheckLine.Next() = 0;
     end;
 

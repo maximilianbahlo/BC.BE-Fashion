@@ -72,7 +72,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."BET FN New Dim Set ID", Rec."BET FN New Shortcut Dim 1 Code", Rec."BET FN New Shortcut Dim 2 Code");
         CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."In-Transit Code");
         DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."BET FN Transit Dim Set ID", Rec."BET FN Transit Shc Dim 1 Code", Rec."BET FN Transit Shc Dim 2 Code");
-        GetEAN_FN(Rec);
+        GetGTIN(Rec);
         CalcGrossSalesPrices_FN(Rec);
         // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
         ConsignmentMgt_LC.SetConsignmentValuesOnTransferLine(Rec, Rec.FieldNo(Rec."Item No."));
@@ -112,9 +112,9 @@ codeunit 5079406 "BET FN Transfer Line Functions"
                 Rec."BET FN Size" := ItemVariant_LT."BET FN Size";
             end;
         if Rec."Variant Code" <> xRec."Variant Code" then
-            Rec."BET FN EAN Code" := '';
+            Rec."BET FN GTIN Code" := '';
 
-        GetEAN_FN(Rec);
+        GetGTIN(Rec);
 
         CalcGrossSalesPrices_FN(Rec);
     end;
@@ -238,7 +238,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferShipmentLine_PT."BET FN Size Run" := TransferLine_PT."BET FN Size Run";
         TransferShipmentLine_PT."BET FN Size" := TransferLine_PT."BET FN Size";
         TransferShipmentLine_PT."BET FN Colour" := TransferLine_PT."BET FN Colour";
-        TransferShipmentLine_PT."BET FN EAN Code" := TransferLine_PT."BET FN EAN Code";
+        TransferShipmentLine_PT."BET FN GTIN Code" := TransferLine_PT."BET FN GTIN Code";
         TransferShipmentLine_PT."BET FN VAT Bus Posting Gr Pr" := TransferLine_PT."BET FN VAT Bus Posting Gr Pr";
         TransferShipmentLine_PT."BET FN VAT Prod Posting Group" := TransferLine_PT."BET FN VAT Prod Posting Group";
         TransferShipmentLine_PT."BET FN General Bus Post Gr" := TransferLine_PT."BET FN General Bus Post Gr";
@@ -268,7 +268,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferReceiptLine_PT."BET FN Size Run" := TransferLine_PT."BET FN Size Run";
         TransferReceiptLine_PT."BET FN Size" := TransferLine_PT."BET FN Size";
         TransferReceiptLine_PT."BET FN Colour" := TransferLine_PT."BET FN Colour";
-        TransferReceiptLine_PT."BET FN EAN Code" := TransferLine_PT."BET FN EAN Code";
+        TransferReceiptLine_PT."BET FN GTIN Code" := TransferLine_PT."BET FN GTIN Code";
         TransferReceiptLine_PT."BET FN VAT Bus Posting Gr Pr" := TransferLine_PT."BET FN VAT Bus Posting Gr Pr";
         TransferReceiptLine_PT."BET FN VAT Prod Posting Group" := TransferLine_PT."BET FN VAT Prod Posting Group";
         TransferReceiptLine_PT."BET FN Item No 2" := TransferLine_PT."BET FN Item No 2";
@@ -324,16 +324,28 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     /// </summary>
     /// <param name="TransferLine_PT">VAR Record "Transfer Line".</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var TransferLine_PT: Record "Transfer Line"): Boolean
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         if (TransferLine_PT."BET FN Identification Nos Type" <> TransferLine_PT."BET FN Identification Nos Type"::Default) and (TransferLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(TransferLine_PT."Item No.", TransferLine_PT."Variant Code", EAN_LT) then
             TransferLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
 
+    procedure GetGTIN(var TransferLine: Record "Transfer Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if (TransferLine."BET FN Identification Nos Type" <> TransferLine."BET FN Identification Nos Type"::Default) and (TransferLine."Variant Code" = '') then
+            exit;
 
+        if ItemReference.BETFNGetGTIN(TransferLine."Item No.", TransferLine."Variant Code", ItemReference) then
+            TransferLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>

@@ -356,14 +356,16 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 if SalesShipmentLine_LT.Get(PostedWhseShipmentLine_LT."Posted Source No.", PostedWhseShipmentLine_LT."Source Line No.") then begin
                     IsHandled := false;
                     OnBeforeCheckEANCodeForPostWhseShip(SalesShipmentLine_LT, EDIExportHandler_PT, IsHandled);
+
                     if not IsHandled then
-                        if SalesShipmentLine_LT."BET FN EAN Code" = '' then begin
+                        if SalesShipmentLine_LT."BET FN GTIN Code" = '' then begin
                             EDIExportHandler_PT."Has Error" := true;
                             ErrorText_L := PostedSalesShipmentLinesWithoutEanExistErr;
                             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN EAN Code"));
+                                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN GTIN Code"));
                         end;
                 end;
+
                 if SalesShipmentLine_LT."Sell-to Customer No." <> SalesShipmentHeader_LT."Sell-to Customer No." then begin
                     EDIExportHandler_PT."Has Error" := true;
                     ErrorText_L := StrSubstNo(SalesShipmentsForMultipleCustomersExistErr, PostedWhseShipmentHeader_PT."No.");
@@ -447,14 +449,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             repeat
                 IsHandled := false;
                 OnBeforeCheckEANCodeForSalesShipment(SalesShipmentLine_LT, EDIExportHandler_PT, IsHandled);
+
                 if not IsHandled then
-                    if SalesShipmentLine_LT."BET FN EAN Code" = '' then begin
+                    if SalesShipmentLine_LT."BET FN GTIN Code" = '' then begin
                         EDIExportHandler_PT."Has Error" := true;
                         ErrorText_L := PostedSalesLinesWithoutEanExistErr;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN EAN Code"));
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, SalesShipmentLine_LT.FieldCaption("BET FN GTIN Code"));
                     end;
-
             until SalesShipmentLine_LT.Next() = 0;
         end;
 
@@ -530,12 +532,13 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             repeat
                 IsHandled := false;
                 OnBeforeCheckEANCodeForReturnShipment(ReturnShipmentLine_LT, EDIExportHandler_PT, IsHandled);
+
                 if not IsHandled then
-                    if ReturnShipmentLine_LT."BET FN EAN Code" = '' then begin
+                    if ReturnShipmentLine_LT."BET FN GTIN Code" = '' then begin
                         EDIExportHandler_PT."Has Error" := true;
                         ErrorText_L := PostedSalesShipmentLinesWithoutEanExistErr;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ReturnShipmentLine_LT.FieldCaption("BET FN EAN Code"));
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ReturnShipmentLine_LT.FieldCaption("BET FN GTIN Code"));
                     end;
             until ReturnShipmentLine_LT.Next() = 0;
         end;
@@ -803,7 +806,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         if OUTDESADVLine_LT."GLN Consignee" = '' then
             OUTDESADVLine_LT."GLN Consignee" := OUTDESADVLine_LT."GLN Customer";
 
-        OUTDESADVLine_LT.EAN := CopyStr(SalesShipmentLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTDESADVLine_LT.EAN));
+        OUTDESADVLine_LT.EAN := CopyStr(SalesShipmentLine_PT."BET FN GTIN Code", 1, MaxStrLen(OUTDESADVLine_LT.EAN));
         OUTDESADVLine_LT."Vendor Item No." := SalesShipmentLine_PT."No.";
         OUTDESADVLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesShipmentLine_PT."BET FN Size Run", SalesShipmentLine_PT."BET FN Size");
         OUTDESADVLine_LT.Colour := SalesShipmentLine_PT."BET FN Colour";
@@ -1034,7 +1037,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         if OUTDESADVLine_LT."GLN Consignee" = '' then
             OUTDESADVLine_LT."GLN Consignee" := OUTDESADVLine_LT."GLN Vendor";
 
-        OUTDESADVLine_LT.EAN := CopyStr(ReturnShipmentLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTDESADVLine_LT.EAN));
+        OUTDESADVLine_LT.EAN := CopyStr(ReturnShipmentLine_PT."BET FN GTIN Code", 1, MaxStrLen(OUTDESADVLine_LT.EAN));
         OUTDESADVLine_LT."Vendor Item No." := ReturnShipmentLine_PT."No.";
         OUTDESADVLine_LT.Size := EDIMgt_LC.CreateSizeString(ReturnShipmentLine_PT."BET FN Size Run", ReturnShipmentLine_PT."BET FN Size");
         OUTDESADVLine_LT.Colour := ReturnShipmentLine_PT."BET FN Colour";

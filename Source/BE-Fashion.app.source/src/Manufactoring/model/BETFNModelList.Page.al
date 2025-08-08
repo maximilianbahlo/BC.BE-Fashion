@@ -833,6 +833,19 @@ page 5138689 "BET FN Model List"
                         RunObject = page "BET FN EAN List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new action immediately.';
+                        ObsoleteTag = '26.3';
+                        Visible = false;
+                    }
+                    action(GTIN)
+                    {
+                        Caption = 'GTIN', Locked = true;
+                        ToolTip = 'GTIN', Locked = true;
+                        Image = BarCode;
+                        RunObject = page "Item References";
+                        RunPageLink = "Item No." = field("No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN");
+                        RunPageView = sorting("Item No.");
                     }
                     action("&Oversizes")
                     {
@@ -1223,6 +1236,10 @@ page 5138689 "BET FN Model List"
                     Caption = 'Create EAN Codes';
                     ToolTip = 'Create EAN Codes';
                     Image = BarCode;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by Create GTIN Numbers, switch to the new action immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
 
                     trigger OnAction()
                     var
@@ -1232,7 +1249,28 @@ page 5138689 "BET FN Model List"
                     begin
                         if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
                             exit;
+#pragma warning disable AL0432                            
                         BETFNItemFunctions.CreateEANCards_FN(Rec);
+#pragma warning restore AL0432
+                    end;
+                }
+
+                action("Create &GTIN Numbers")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create GTIN';
+                    ToolTip = 'Create GTIN';
+                    Image = New;
+                    trigger OnAction()
+                    var
+                        BETFNItemFunctions: Codeunit "BET FN Item Functions";
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        CreateGTINCardQst: Label 'Create GTIN Codes now?';
+                    begin
+                        if not ConfirmManagement.GetResponse(CreateGTINCardQst, false) then
+                            exit;
+
+                        BETFNItemFunctions.CreateGTINs(Rec);
                     end;
                 }
                 action("Create &Lot's")

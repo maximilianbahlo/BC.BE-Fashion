@@ -398,6 +398,13 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Create EAN card automaticly"; Rec."Create EAN card automaticly")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '26.3';
+                    ObsoleteReason = '#38558 replaced by GTIN Codes. Move to the new field immedialely.';
+                    Visible = false;
+                }
+                field("Create GTIN automatically"; Rec."Create GTIN automatically")
+                {
                 }
                 field("Single Ident Allowed"; Rec."Single Ident Allowed")
                 {
@@ -442,6 +449,13 @@ page 5079200 "BET FN Fashion Setup"
                 {
                 }
                 field("EAN Codes"; Rec."EAN Codes")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '26.3';
+                    ObsoleteReason = '#38558 replaced by GTIN Codes. Move to the new field immedialely.';
+                    Visible = false;
+                }
+                field("GTIN Codes"; Rec."GTIN Codes")
                 {
                 }
                 field(Productplanning; Rec.Productplanning)

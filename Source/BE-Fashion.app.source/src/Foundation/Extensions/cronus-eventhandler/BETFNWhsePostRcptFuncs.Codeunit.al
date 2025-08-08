@@ -15,7 +15,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     var
         Item_LT: Record Item;
     begin
-        TempWarehouseJournalLine_PT."BET FN EAN" := PostedWhseReceiptLine_PT."BET FN EAN Code";
+        TempWarehouseJournalLine_PT."BET FN GTIN" := PostedWhseReceiptLine_PT."BET FN GTIN Code";
         TempWarehouseJournalLine_PT."BET FN Vendor Item No 50" := PostedWhseReceiptLine_PT."BET FN Vendor Item No 50";
         TempWarehouseJournalLine_PT."BET FN Size Run" := PostedWhseReceiptLine_PT."BET FN Size Run";
         TempWarehouseJournalLine_PT."BET FN Size" := PostedWhseReceiptLine_PT."BET FN Size";

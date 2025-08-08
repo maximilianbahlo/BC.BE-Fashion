@@ -13,6 +13,9 @@ page 5079220 "BET FN EAN Card"
     UsageCategory = None;
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38558: BET FN EAN table is replaced by Item Reference table. All source code must be changed to use the Item Reference table.';
+    ObsoleteTag = '26.3';
 
     layout
     {
@@ -77,7 +80,7 @@ page 5079220 "BET FN EAN Card"
                 {
                 }
             }
-            group("Order")
+            group(Order)
             {
                 Caption = 'Purchase Order';
                 group(Control5079204)

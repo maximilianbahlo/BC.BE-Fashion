@@ -168,7 +168,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
             WhseJournalLine_LT."Reference No." := ItemJnlLine_PT."Document No.";
 
-            WhseJournalLine_LT."BET FN EAN" := ItemJnlLine_PT."BET FN EAN Code";
+            WhseJournalLine_LT."BET FN GTIN" := ItemJnlLine_PT."BET FN GTIN Code";
             WhseJournalLine_LT."BET FN Vendor Item No 50" := ItemJnlLine_PT."BET FN Vendor Item No 50";
             WhseJournalLine_LT."BET FN Size Run" := ItemJnlLine_PT."BET FN Size Run";
             WhseJournalLine_LT."BET FN Size" := ItemJnlLine_PT."BET FN Size";

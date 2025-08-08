@@ -438,7 +438,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     local procedure CheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
+#pragma warning disable AL0432
+        BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
@@ -488,9 +491,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         //EAN
         IsHandled := false;
-        OnCheckEDIInfoInSalesLineBeforeCheckEAN(SalesLine_PT, EAN_LT, IsHandled);
+#pragma warning disable AL0432
+        Clear(BETFNEAN);
+        OnCheckEDIInfoInSalesLineBeforeCheckEAN(SalesLine_PT, BETFNEAN, IsHandled);
+#pragma warning restore AL0432
+
+        OnCheckEDIInfoInSalesLineBeforeCheckGTIN(SalesLine_PT, ItemReference, IsHandled);
+
         if not IsHandled then
-            if not EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then begin
+            if not ItemReference.BETFNGetGTIN(SalesLine_PT."No.", SalesLine_PT."Variant Code", ItemReference) then begin
                 EDIExportHandler_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption(EAN));
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -777,7 +786,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     var
         Brands_LT: Record "BET FN Brand";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+#pragma warning disable AL0432        
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
+        ItemReference: Record "Item Reference";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
         OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
@@ -797,7 +809,14 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(SalesLine_PT."Sell-to Customer No.", 0));
 
         IsHandled := false;
+
+#pragma warning disable AL0432
+        Clear(EAN_LT);  // only dummy
         OnBeforeCreatePRICATLineFromSalesLine(SalesLine_PT, OUTPRICATLine_LT, EDIPartner_LT, Item_LT, ColoursAssigned_LT, EAN_LT, Season_LT, Customer_LT, IsHandled);
+#pragma warning restore AL0432
+
+        OnBeforeCreatePRICATLineFromSalesLineGTIN(SalesLine_PT, OUTPRICATLine_LT, EDIPartner_LT, Item_LT, ColoursAssigned_LT, ItemReference, Season_LT, Customer_LT, IsHandled);
+
         if not IsHandled then begin
             OUTPRICATLine_LT.Init();
             OUTPRICATLine_LT."Document No." := OUTPRICATHeader_PT."No.";
@@ -808,9 +827,18 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             Item_LT.Get(SalesLine_PT."No.");
             ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour");
             IsHandled := false;
+
+#pragma warning disable AL0432
+            Clear(EAN_LT);  // only dummy
             OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT, EAN_LT, IsHandled);
+#pragma warning restore AL0432            
+
+            OnCreatePRICATLineFromSalesLineBeforeGetGTIN(SalesLine_PT, ItemReference, IsHandled);
+
             if not IsHandled then
-                EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
+                //EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
+                ItemReference.BETFNGetGTIN(SalesLine_PT."No.", SalesLine_PT."Variant Code", ItemReference);
+
             Season_LT.Get(SalesLine_PT."BET FN Season");
             Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
         end;
@@ -840,7 +868,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Position No." := Format(NextLineNo_P);
         OUTPRICATLine_LT."Action Request Code" := '001';
         OUTPRICATLine_LT."Availability Advice Code" := '';
-        OUTPRICATLine_LT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(OUTPRICATLine_LT.EAN));
+        OUTPRICATLine_LT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(OUTPRICATLine_LT.EAN));
         OUTPRICATLine_LT."Vendor Item No." := SalesLine_PT."No.";
 
         OUTPRICATLine_LT."Customer Item No." := StrSubstNo(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code",
@@ -853,8 +881,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Serial No." := '';
         OUTPRICATLine_LT."Vendor Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTPRICATLine_LT."Vendor Item Description"));
         OUTPRICATLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
-        OUTPRICATLine_LT."Starting Date Availability" := EDIMgt_LC.ConvertInternalDate(EAN_LT."First Possible Order Date");
-        OUTPRICATLine_LT."Finish Date Availability" := EDIMgt_LC.ConvertInternalDate(EAN_LT."Last Possible Order Date");
         OUTPRICATLine_LT."Catalog Price Purchase" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price"), 1, MaxStrLen(OUTPRICATLine_LT."Catalog Price Purchase"));
         OUTPRICATLine_LT."Currency Code (Purch.)" := EDIMgt_LC.GetEDICurrency(SalesLine_PT."Currency Code");
         OUTPRICATLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price"), 1, MaxStrLen(OUTPRICATLine_LT."Suggested Retail Price"));
@@ -879,10 +905,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Product Group Code DTB" := '';
         OUTPRICATLine_LT."Purchasing Dept. Code" := Customer_LT."BET FN Division No";
         OUTPRICATLine_LT."PLU Text" := '';
-        OUTPRICATLine_LT."First Possible Order Date" := EDIMgt_LC.ConvertInternalDate(EAN_LT."First Possible Order Date");
-        OUTPRICATLine_LT."Last Possible Order Date" := EDIMgt_LC.ConvertInternalDate(EAN_LT."Last Possible Order Date");
-        OUTPRICATLine_LT."Earliest Delivery Date" := EDIMgt_LC.ConvertInternalDate(EAN_LT."Earliest Shipment Date");
-        OUTPRICATLine_LT."Latest Delivery Date" := EDIMgt_LC.ConvertInternalDate(EAN_LT."Latest Shipment Date");
         OUTPRICATLine_LT."Sales Campaign Code" := '';
         OUTPRICATLine_LT."Sales Campaign Price" := '';
         OUTPRICATLine_LT."First Validity Date (Cmp. Pr.)" := '';
@@ -1160,13 +1182,29 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     begin
     end;
 
+#pragma warning disable AL0432
+    [Obsolete('Replaced by OnCheckEDIInfoInSalesLineBeforeCheckGTIN, switch to the new event immediately', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnCheckEDIInfoInSalesLineBeforeCheckEAN(var SalesLine: Record "Sales Line"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
     begin
     end;
+#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeCheckGTIN(var SalesLine: Record "Sales Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+#pragma warning disable AL0432
+    [Obsolete('Replaced by OnCreatePRICATLineFromSalesLineBeforeGetGTIN, switch to the new event immediately', '26.3')]
+    [IntegrationEvent(false, false)]
     local procedure OnCreatePRICATLineFromSalesLineBeforeGetEAN(var SalesLine: Record "Sales Line"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+#pragma warning restore AL0432
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePRICATLineFromSalesLineBeforeGetGTIN(var SalesLine: Record "Sales Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1215,8 +1253,16 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     begin
     end;
 
+#pragma warning disable AL0432
+    [Obsolete('Replaced by OnBeforeCreatePRICATLineFromSalesLineGTIN, switch to the new event immediately', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePRICATLineFromSalesLine(var SalesLine: Record "Sales Line"; var OUTPRICATLine: Record "BET FN OUT PRICAT Line"; EDIPartner: Record "BET FN EDI Partner"; var Item: Record Item; var ColoursAssigned: Record "BET FN Colours Assigned"; var EAN: Record "BET FN EAN"; var Season: Record "BET FN Season"; var Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+#pragma warning restore AL0432
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePRICATLineFromSalesLineGTIN(var SalesLine: Record "Sales Line"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; BETFNEDIPartner: Record "BET FN EDI Partner"; var Item: Record Item; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var ItemReference: Record "Item Reference"; var BETFNSeason: Record "BET FN Season"; var Customer: Record Customer; var IsHandled: Boolean)
     begin
     end;
 

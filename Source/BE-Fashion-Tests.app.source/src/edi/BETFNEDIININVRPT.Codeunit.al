@@ -25,7 +25,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -53,9 +53,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -108,13 +109,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Current Inventory" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -143,7 +144,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -174,9 +175,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -235,13 +237,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Inventory Movement Quantity" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -270,7 +272,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Customer: Record Customer;
         Location: Record Location;
         Location2: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -302,9 +304,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -365,13 +368,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Exchange Quantity Branch" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -399,7 +402,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -429,9 +432,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -490,13 +494,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Inventory Correction Quantity" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -524,7 +528,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -566,9 +570,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Inventory posting setup for location
         BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
@@ -628,13 +633,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Inventory Correction Quantity" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -673,7 +678,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -715,9 +720,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Inventory posting setup for location
         BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
@@ -776,13 +782,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Inventory Withdraw Quantity" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -821,7 +827,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -863,9 +869,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Inventory posting setup for location
         BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, 'FERTIG', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
@@ -925,13 +932,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Return Central Whse. to Vendor" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [WHEN] Process IN INVRPT
@@ -965,7 +972,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNININVRPTHeader: Record "BET FN IN INVRPT Header";
         BETFNININVRPTLine: Record "BET FN IN INVRPT Line";
@@ -989,9 +996,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -1036,13 +1044,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Return Central Whse. to Vendor" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [THEN] Processing IN INVRPT fails
@@ -1058,7 +1066,7 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         ItemVariant: Record "Item Variant";
         Customer: Record Customer;
         Location: Record Location;
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -1088,9 +1096,10 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         Item.Modify();
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
@@ -1149,13 +1158,13 @@ codeunit 92065 "BET FN EDI IN INVRPT"
         BETFNININVRPTLine."Line No." := 10000;
         BETFNININVRPTLine."Record Key" := 'INVRPT';
         BETFNININVRPTLine."Exchange Quantity Branch" := '100';
-        BETFNININVRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNININVRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine.EAN));
         BETFNININVRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNININVRPTLine."Colour Description" := 'White';
         BETFNININVRPTLine.Colour := 'WHITE';
         BETFNININVRPTLine.Size := '38';
-        BETFNININVRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNININVRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNININVRPTLine."Origin EAN"));
         BETFNININVRPTLine.Insert();
 
         // [THEN] Processing IN INVRPT fails

@@ -21,7 +21,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WhseActivLine_PT."BET FN Colour" := PostedWhseReceiptLine_PT."BET FN Colour";
         WhseActivLine_PT."BET FN Size Run" := PostedWhseReceiptLine_PT."BET FN Size Run";
         WhseActivLine_PT."BET FN Size" := PostedWhseReceiptLine_PT."BET FN Size";
-        WhseActivLine_PT."BET FN EAN Code" := PostedWhseReceiptLine_PT."BET FN EAN Code";
+        WhseActivLine_PT."BET FN GTIN Code" := PostedWhseReceiptLine_PT."BET FN GTIN Code";
         WhseActivLine_PT."BET FN Create From User" := BETFNHelpersGeneral.ReturnUserId();
         WhseActivLine_PT."BET FN Create Date" := WorkDate();
         WhseActivLine_PT."BET FN Create Time" := Time();
@@ -64,7 +64,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="CalledByFieldNo_P">Integer.</param>
     procedure VerifyFashionAttributes_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; CalledByFieldNo_P: Integer)
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         ItemVariant_LT: Record "Item Variant";
     begin
         // Fashion WHS...
@@ -105,11 +105,11 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
                         WarehouseActivityLine_PT.Validate("Variant Code", '');
         end;
 
-        WarehouseActivityLine_PT."BET FN EAN Code" := '';
+        WarehouseActivityLine_PT."BET FN GTIN Code" := '';
 
         if WarehouseActivityLine_PT."Variant Code" <> '' then
-            if GetEAN_FN(EAN_LT, WarehouseActivityLine_PT."Item No.", WarehouseActivityLine_PT."Variant Code") then
-                WarehouseActivityLine_PT."BET FN EAN Code" := EAN_LT.Code;
+            if GetGTIN(ItemReference, WarehouseActivityLine_PT."Item No.", WarehouseActivityLine_PT."Variant Code") then
+                WarehouseActivityLine_PT."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     /// <summary>
@@ -209,10 +209,20 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     /// <param name="ItemNo_P">Code[20].</param>
     /// <param name="VariantCode_P">Code[10].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
+#pragma warning disable AL0432
     procedure GetEAN_FN(var EAN_PT: Record "BET FN EAN"; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
+#pragma warning restore AL0432
     begin
         // Fashion WHS...
         exit(EAN_PT.GetEAN_FN(ItemNo_P, VariantCode_P, EAN_PT));
+    end;
+
+    procedure GetGTIN(var ItemReference: Record "Item Reference"; ItemNo: Code[20]; VariantCode: Code[10]): Boolean
+#pragma warning restore AL0432
+    begin
+        // Fashion WHS...
+        exit(ItemReference.BETFNGetGTIN(ItemNo, VariantCode, ItemReference));
     end;
 
     /// <summary>

@@ -126,7 +126,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         BETFNBrandsAssigned: Record "BET FN Brands Assigned";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNDivision: Record "BET FN Division";
-        BETFNEAN: Record "BET FN EAN";
         BETFNItemOversizes: Record "BET FN Item Oversizes";
         BETFNLotDetailLine: Record "BET FN Lot Detail Line";
         BETFNLotLine: Record "BET FN Lot Line";
@@ -172,8 +171,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 end;
             RecordRef.Name() = ItemVariant.TableName():
                 case true of
-                    FindEAN(RecordRef):
-                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNEAN.TableCaption());
                     FindLot(RecordRef):
                         Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNLotLine.TableCaption());
                     FindSalesPrice2(RecordRef):
@@ -184,12 +181,12 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNItemOversizes.TableCaption());
                     FindItemSubstitution(RecordRef):
                         Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemSubstitution.TableCaption());
-                    FindTransactions(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
+                    FindTransactionsEx(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
                     Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
                         Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
                 end;
             RecordRef.Name() = BETFNLotDetailLine.TableName():
-                if FindTransactions(Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Item No."))), '',
+                if FindTransactionsEx(Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Item No."))), '',
                     Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Lot Code"))), '', '', '',
                     ErrorMessageTableCaption)
                 then
@@ -226,11 +223,17 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             RecordRef.Name() = BETFNSeason.TableName():
                 if FindItem(RecordRef) then
                     Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
-            RecordRef.Name() = BETFNEAN.TableName():
-                if FindTransactions('', '', '', '', '',
-                                    Format(RecordRef.Field(BETFNEAN.FieldNo(Code))), ErrorMessageTableCaption)
-                then
+
+            RecordRef.Name() = ItemReference.TableName():
+                if FindTransactionsEx('', '', '', '', '', Format(RecordRef.Field(ItemReference.FieldNo("Reference No."))), ErrorMessageTableCaption) then
                     Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
+            /*
+                        RecordRef.Name() = BETFNEAN.TableName():
+                            if FindTransactions('', '', '', '', '',
+                                                Format(RecordRef.Field(BETFNEAN.FieldNo(Code))), ErrorMessageTableCaption)
+                            then
+                                Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
+            */
             RecordRef.Name() in [PaymentTerms.TableName(),
                                         CustomerPriceGroup.TableName(),
                                         ShipmentMethod.TableName(),
@@ -286,10 +289,13 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// FindEAN.
     /// </summary>
     /// <param name="RecordRef">RecordRef.</param>
-    /// <returns>Return value of type Boolean.</returns>
+    /// <returns>Return value of type Boolean.</returns> 
+    [Obsolete('#38558: replaced by FindGTIN', '26.3')]
     procedure FindEAN(RecordRef: RecordRef): Boolean
     var
+#pragma warning disable AL0432    
         BETFNEAN: Record "BET FN EAN";
+#pragma warning restore AL0432
         ItemVariant: Record "Item Variant";
     begin
         BETFNEAN.Reset();
@@ -302,6 +308,26 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 end;
         end;
         exit(not BETFNEAN.IsEmpty());
+    end;
+
+    procedure FindGTIN(RecordRef: RecordRef): Boolean
+    var
+        ItemReference: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
+    begin
+        ItemReference.Reset();
+
+        case RecordRef.Number() of
+            Database::"Item Variant":
+                begin
+                    ItemReference.SetCurrentKey("Item No.", "Variant Code");
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Item No.", Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+                    ItemReference.SetRange("Variant Code", Format(RecordRef.Field(ItemVariant.FieldNo(Code))));
+                end;
+        end;
+
+        exit(not ItemReference.IsEmpty());
     end;
 
     /// <summary>
@@ -470,6 +496,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <param name="EANCode">Code[20].</param>
     /// <param name="TableCaption">VAR Text[250].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by FindTransactionsEx, switch to the new procedure immediately', '26.3')]
     procedure FindTransactions(ItemNo: Code[20]; VariantCode: Code[10]; LotCode: Code[10]; SerialNo: Code[20]; LotNo: Code[20]; EANCode: Code[20]; var TableCaption: Text[250]): Boolean
     var
         ItemJournalLine: Record "Item Journal Line";
@@ -620,13 +647,163 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
     end;
 
+    procedure FindTransactionsEx(ItemNo: Code[20]; VariantCode: Code[10]; LotCode: Code[10]; SerialNo: Code[20]; LotNo: Code[20]; GTINCode: Code[50]; var TableCaption: Text[250]): Boolean
+    var
+        ItemJournalLine: Record "Item Journal Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
+        PurchaseLine: Record "Purchase Line";
+        ReservationEntry: Record "Reservation Entry";
+        SalesLine: Record "Sales Line";
+        TransferLine: Record "Transfer Line";
+        CheckReservation: Boolean;
+    begin
+        ItemLedgerEntry.Reset();
+        SalesLine.Reset();
+        PurchaseLine.Reset();
+        ItemJournalLine.Reset();
+        TransferLine.Reset();
+        PhysInvtRecordLine.Reset();
+        ReservationEntry.Reset();
+        case true of
+            ItemNo <> '':
+                begin
+                    ItemLedgerEntry.SetCurrentKey("Item No.");
+                    ItemLedgerEntry.SetRange("Item No.", ItemNo);
+
+                    SalesLine.SetCurrentKey(Type, "No.");
+                    SalesLine.SetRange(Type, SalesLine.Type::Item);
+                    SalesLine.SetRange("No.", ItemNo);
+
+                    PurchaseLine.SetCurrentKey(Type, "No.");
+                    PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+                    PurchaseLine.SetRange("No.", ItemNo);
+
+                    ItemJournalLine.SetCurrentKey("Item No.");
+                    ItemJournalLine.SetRange("Item No.", ItemNo);
+
+                    TransferLine.SetCurrentKey("Item No.");
+                    TransferLine.SetRange("Item No.", ItemNo);
+
+                    PhysInvtRecordLine.SetRange("Item No.", ItemNo);
+
+                    if VariantCode <> '' then begin
+                        ItemLedgerEntry.SetRange("Variant Code", VariantCode);
+                        SalesLine.SetRange("Variant Code", VariantCode);
+                        PurchaseLine.SetRange("Variant Code", VariantCode);
+                        ItemJournalLine.SetRange("Variant Code", VariantCode);
+                        TransferLine.SetRange("Variant Code", VariantCode);
+                        PhysInvtRecordLine.SetRange("Variant Code", VariantCode);
+                    end else
+                        if LotCode <> '' then begin
+                            SalesLine.SetRange("BET FN Lot Code", LotCode);
+                            PurchaseLine.SetRange("BET FN Lot Code", LotCode);
+                        end;
+                end;
+            (SerialNo <> '') and (LotNo <> ''):
+                begin
+                    ItemLedgerEntry.SetCurrentKey("Lot No.", "Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", LotNo);
+                    ItemLedgerEntry.SetRange("Serial No.", SerialNo);
+
+                    ItemJournalLine.SetCurrentKey("Lot No.", "Serial No.");
+                    ItemJournalLine.SetRange("Lot No.", LotNo);
+                    ItemJournalLine.SetRange("Serial No.", SerialNo);
+
+                    PhysInvtRecordLine.SetCurrentKey("Serial No.");
+                    PhysInvtRecordLine.SetRange("Lot No.", LotNo);
+                    PhysInvtRecordLine.SetRange("Serial No.", SerialNo);
+
+                    CheckReservation := true;
+                    ReservationEntry.SetCurrentKey("Lot No.", "Serial No.");
+                    ReservationEntry.SetRange("Lot No.", LotNo);
+                    ReservationEntry.SetRange("Serial No.", SerialNo);
+                end;
+            (SerialNo = '') and (LotNo <> ''):
+                begin
+                    ItemLedgerEntry.SetCurrentKey("Lot No.");
+                    ItemLedgerEntry.SetRange("Lot No.", LotNo);
+
+                    ItemJournalLine.SetCurrentKey("Lot No.");
+                    ItemJournalLine.SetRange("Lot No.", LotNo);
+
+                    PhysInvtRecordLine.SetCurrentKey("Lot No.");
+                    PhysInvtRecordLine.SetRange("Lot No.", LotNo);
+
+                    CheckReservation := true;
+                    ReservationEntry.SetCurrentKey("Lot No.");
+                    ReservationEntry.SetRange("Lot No.", LotNo);
+                end;
+            GTINCode <> '':
+                begin
+                    ItemLedgerEntry.SetRange("BET FN GTIN Code", GTINCode);
+                    SalesLine.SetRange("BET FN GTIN Code", GTINCode);
+                    PurchaseLine.SetRange("BET FN GTIN Code", GTINCode);
+                    ItemJournalLine.SetRange("BET FN GTIN Code", GTINCode);
+                    TransferLine.SetRange("BET FN GTIN Code", GTINCode);
+                    PhysInvtRecordLine.SetRange("BET FN GTIN Code", GTINCode);
+                end;
+        end;
+
+        case true of
+            LotCode <> '':
+                case true of
+                    SalesLine.FindFirst():
+                        begin
+                            TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                            exit(true);
+                        end;
+                    PurchaseLine.FindFirst():
+                        begin
+                            TableCaption := CopyStr(PurchaseLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                            exit(true);
+                        end;
+                end;
+            ItemLedgerEntry.FindFirst():
+                begin
+                    TableCaption := CopyStr(ItemLedgerEntry.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+            SalesLine.FindFirst():
+                begin
+                    TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+            PurchaseLine.FindFirst():
+                begin
+                    TableCaption := CopyStr(PurchaseLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+            ItemJournalLine.FindFirst():
+                begin
+                    TableCaption := CopyStr(ItemJournalLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+            TransferLine.FindFirst():
+                begin
+                    TableCaption := CopyStr(TransferLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+            PhysInvtRecordLine.FindFirst():
+                begin
+                    TableCaption := CopyStr(PhysInvtRecordLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+            CheckReservation and ReservationEntry.FindFirst():
+                begin
+                    TableCaption := CopyStr(ReservationEntry.TableCaption(), 1, MaxStrLen(TableCaption));
+                    exit(true);
+                end;
+        end;
+    end;
+
     /// <summary>
     /// CheckModify.
     /// </summary>
     /// <param name="RecordRef">RecordRef.</param>
     procedure CheckModify(RecordRef: RecordRef)
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNLotDetailLine: Record "BET FN Lot Detail Line";
         ItemVariant: Record "Item Variant";
         DependentEntryFoundErr: Label 'You cannot modify %1 [%2].\At least one dependent entry in table %3 has been found.', Comment = '%1 %2 %3';
@@ -635,22 +812,19 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         case true of
             RecordRef.Name() = ItemVariant.TableName():
                 case true of
-                    FindEAN(RecordRef):
-                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNEAN.TableCaption());
-                    FindTransactions(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
-                    Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
+                    FindGTIN(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemReference.TableCaption());
+
+                    FindTransactionsEx(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))), Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
                         Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
                 end;
-            RecordRef.Name() = BETFNEAN.TableName():
-                if FindTransactions('', '', '', '', '', Format(RecordRef.Field(BETFNEAN.FieldNo(Code))),
-                    ErrorMessageTableCaption)
-                then
+
+            RecordRef.Name() = ItemReference.TableName():
+                if FindTransactionsEx('', '', '', '', '', Format(RecordRef.Field(ItemReference.FieldNo("Reference No."))), ErrorMessageTableCaption) then
                     Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
+
             RecordRef.Name() = BETFNLotDetailLine.TableName():
-                if FindTransactions(Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Item No."))), '',
-                    Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Lot Code"))), '', '', '',
-                    ErrorMessageTableCaption)
-                then
+                if FindTransactionsEx(Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Item No."))), '', Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Lot Code"))), '', '', '', ErrorMessageTableCaption) then
                     Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
         end;
 
@@ -662,13 +836,16 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <param name="EANCode">Code[20].</param>
     /// <param name="ThrowError">Boolean.</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#38558: replaced by CheckGTINCode', '26.3')]
     procedure CheckEANCode(EANCode: Code[20]; ThrowError: Boolean): Boolean
     var
         EANCheckDigitErr: Label 'EAN check digit error.';
         EANMustBeThirteenDigitsErr: Label 'The EAN must be 13-digit.';
         IsHandled, Result : Boolean;
     begin
+#pragma warning disable AL0432        
         OnBeforeCheckEANCode(IsHandled, Result, EANCode, ThrowError);
+#pragma warning restore AL0432
         if IsHandled then
             exit(Result);
 
@@ -690,6 +867,39 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(true);
     end;
 
+    procedure CheckGTINCode(GTINCode: Code[50]; ThrowError: Boolean): Boolean
+    var
+        GTINCheckDigitErr: Label 'GTIN check digit error.';
+        GTINMustBeThirteenDigitsErr: Label 'The GTIN must be 13-digit.';
+        IsHandled, Result : Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckGTINCode(IsHandled, Result, GTINCode, ThrowError);
+
+        if IsHandled then
+            exit(Result);
+
+        case true of
+            StrLen(GTINCode) <> 13:
+                begin
+                    if ThrowError then
+                        Error(GTINMustBeThirteenDigitsErr);
+
+                    exit(false);
+                end;
+
+            CopyStr(GTINCode, 13, 1) <> Format(StrCheckSum(CopyStr(GTINCode, 1, 12), '131313131313')):
+                begin
+                    if ThrowError then
+                        Error(GTINCheckDigitErr);
+
+                    exit(false);
+                end;
+        end;
+
+        exit(true);
+    end;
+
     /// <summary>
     /// TestItemVariantDelete.
     /// </summary>
@@ -703,7 +913,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         RecordRef.GetTable(ItemVariant);
 
         case true of
-            FindEAN(RecordRef):
+            FindGTIN(RecordRef):
                 exit(false);
             FindLot(RecordRef):
                 exit(false);
@@ -715,7 +925,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 exit(false);
             FindItemSubstitution(RecordRef):
                 exit(false);
-            FindTransactions(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
+            FindTransactionsEx(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
             Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
                 exit(false);
         end;
@@ -1528,8 +1738,14 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     begin
     end;
 
+    [Obsolete('#38558: replaced by OnBeforeCheckGTINCode. Switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckEANCode(var IsHandled: Boolean; var Result: Boolean; EANCode_P: Code[20]; ThrowError_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckGTINCode(var IsHandled: Boolean; var Result: Boolean; GTINCode: Code[50]; ThrowError: Boolean)
     begin
     end;
 

@@ -26,7 +26,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -46,9 +46,10 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Return Reason
         ReturnReason.Init();
@@ -121,12 +122,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := Format(BETFNGLNSender.GLN);
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
@@ -159,7 +160,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -207,10 +208,11 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         );
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Return Reason
         ReturnReason.Init();
@@ -283,12 +285,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := Format(BETFNGLNSender.GLN);
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
@@ -337,7 +339,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -386,10 +388,11 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         );
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Return Reason
         ReturnReason.Init();
@@ -462,12 +465,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := Format(BETFNGLNSender.GLN);
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
@@ -517,7 +520,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ShadowLocation: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -540,10 +543,11 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Return Reason
         ReturnReason.Init();
@@ -622,12 +626,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := Format(BETFNGLNSender.GLN);
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
@@ -665,7 +669,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -683,9 +687,11 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] No Return Reason
         BETFNEDISetup.Get();
@@ -755,12 +761,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := Format(BETFNGLNSender.GLN);
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
@@ -784,7 +790,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         Location: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
         BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line";
@@ -800,9 +806,10 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Return Reason
         ReturnReason.Init();
@@ -864,12 +871,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := '';
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
@@ -890,7 +897,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         ShadowLocation: Record Location;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNGLNSender: Record "BET FN GLN";
         BETFNGLNReceiver: Record "BET FN GLN";
@@ -911,10 +918,11 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Item EAN
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-        BETFNEAN.FindFirst();
+        ItemReference.Reset();
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.SetRange("Variant Code", ItemVariant.Code);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FindFirst();
 
         // [GIVEN] Return Reason
         ReturnReason.Init();
@@ -992,12 +1000,12 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."GLN Point of Sale" := Format(BETFNGLNSender.GLN);
         BETFNINSLSRPTLine."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTLine."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
-        BETFNINSLSRPTLine.EAN := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine.EAN := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine.EAN));
         BETFNINSLSRPTLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Customer Item No." := Format(BETFNLibRandom.RandInt(10));
         BETFNINSLSRPTLine."Colour Description" := 'White';
         BETFNINSLSRPTLine.Colour := 'WHITE';
-        BETFNINSLSRPTLine."Origin EAN" := Format(BETFNEAN.Code);
+        BETFNINSLSRPTLine."Origin EAN" := CopyStr(Format(ItemReference."Reference No."), 1, MaxStrLen(BETFNINSLSRPTLine."Origin EAN"));
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';

@@ -49,10 +49,23 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."),
                                             "Colour Code" = field("BET FN Colour"),
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
+        }
+        field(5079221; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
+                                            "Item No." = field("Item No."),
+                                            "BET FN Colour" = field("BET FN Colour"),
+                                            "BET FN Size Run" = field("BET FN Size Run"),
+                                            "BET FN Size" = field("BET FN Size"));
         }
         field(5079224; "BET FN Item Category Code"; Code[20])
         {

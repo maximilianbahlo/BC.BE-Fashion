@@ -158,7 +158,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// <param name="BETFNAdviceLine"></param>
     local procedure CreateAdvLine(BETFNAdviceHeader: Record "BET FN Advice Header"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var BETFNAdviceLine: Record "BET FN Advice Line")
     var
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         PurchaseLine: Record "Purchase Line";
@@ -189,7 +189,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNAdviceLine."Unit of Measure Code" := PostedWhseReceiptLine."Unit of Measure Code";
         BETFNAdviceLine."Qty. per Unit of Measure" := PostedWhseReceiptLine."Qty. per Unit of Measure";
         BETFNAdviceLine.Validate(Quantity, PostedWhseReceiptLine.Quantity);
-        BETFNAdviceLine."EAN-Code" := PostedWhseReceiptLine."BET FN EAN Code";
+        BETFNAdviceLine."GTIN Code" := PostedWhseReceiptLine."BET FN GTIN Code";
         BETFNAdviceLine."Posted Whse. Receipt No." := PostedWhseReceiptLine."No.";
         BETFNAdviceLine."Posted Whse. Receipt Line No." := PostedWhseReceiptLine."Line No.";
         BETFNAdviceLine."Source No." := PostedWhseReceiptLine."Source No.";
@@ -213,8 +213,8 @@ codeunit 5079203 "BET FN Advice Mgt"
         if PostedWhseReceiptLine."Source Type" = Database::"Purchase Line" then
             BETFNAdviceLine."Origin Order No." := PostedWhseReceiptLine."Source No.";
 
-        if BETFNEAN.GetEAN_FN(PostedWhseReceiptLine."Item No.", PostedWhseReceiptLine."Variant Code", BETFNEAN) then
-            BETFNAdviceLine."EAN-Code" := BETFNEAN.Code;
+        if ItemReference.BETFNGetGTIN(PostedWhseReceiptLine."Item No.", PostedWhseReceiptLine."Variant Code", ItemReference) then
+            BETFNAdviceLine."GTIN Code" := ItemReference."Reference No.";
 
         if not BETFNAdviceHeader."Automatically created" then
             BETFNAdviceLine.Validate("Quantity Received Total", BETFNAdviceLine.Quantity);
@@ -713,7 +713,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         ItemJournalLine."Reason Code" := ReasonCode;
         ItemJournalLine."Document Line No." := BETFNAdviceLine."Line No.";
-        ItemJournalLine."BET FN EAN Code" := BETFNAdviceLine."EAN-Code";
+        ItemJournalLine."BET FN GTIN Code" := BETFNAdviceLine."GTIN Code";
         ItemJournalLine."BET FN Receipt Correction" := true;
         ItemJournalLine."BET FN Origin Purchase Ord No" := BETFNAdviceLine."Origin Order No.";
         ItemJournalLine.TestField("Location Code");
@@ -783,7 +783,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         ItemJournalLine."Reason Code" := ReasonCode;
         ItemJournalLine."Document Line No." := BETFNAdviceLine."Line No.";
-        ItemJournalLine."BET FN EAN Code" := BETFNAdviceLine."EAN-Code";
+        ItemJournalLine."BET FN GTIN Code" := BETFNAdviceLine."GTIN Code";
 
         if BETFNAdviceLine."Dimension Set ID" <> 0 then begin
             ItemJournalLine."Dimension Set ID" := BETFNAdviceLine."Dimension Set ID";

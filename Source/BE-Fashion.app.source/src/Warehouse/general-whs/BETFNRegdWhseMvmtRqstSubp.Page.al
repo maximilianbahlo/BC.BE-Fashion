@@ -54,6 +54,14 @@ page 5407738 "BET FN Regd WhseMvmt Rqst Subp"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     Editable = Rec."Manuell created";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
+                    Editable = Rec."Manuell created";
                 }
                 field(Description; Rec.Description)
                 {

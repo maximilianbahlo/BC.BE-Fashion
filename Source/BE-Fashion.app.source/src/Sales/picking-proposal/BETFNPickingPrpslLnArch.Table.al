@@ -47,6 +47,15 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by "BET FN GTIN Code", switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(8; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference" where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ValidateTableRelation = false;
         }
         field(10; "Location Code"; Code[10])
         {

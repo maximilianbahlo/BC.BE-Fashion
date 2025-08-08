@@ -228,7 +228,7 @@ codeunit 92007 "BET FN IC Transfer"
             TransferShipmentLine.TestField("BET FN Size Run");
             TransferShipmentLine.TestField("BET FN Size");
             TransferShipmentLine.TestField("Variant Code");
-            TransferShipmentLine.TestField("BET FN EAN Code");
+            TransferShipmentLine.TestField("BET FN GTIN Code");
             TransferShipmentLine.TestField("In-Transit Code", '');
             TransferShipmentLine.TestField(Quantity);
             TransferShipmentLine.TestField("Quantity (Base)");
@@ -247,7 +247,7 @@ codeunit 92007 "BET FN IC Transfer"
             TransferReceiptLine.TestField("BET FN Size Run");
             TransferReceiptLine.TestField("BET FN Size");
             TransferReceiptLine.TestField("Variant Code");
-            TransferReceiptLine.TestField("BET FN EAN Code");
+            TransferReceiptLine.TestField("BET FN GTIN Code");
             TransferReceiptLine.TestField("In-Transit Code", '');
             TransferReceiptLine.TestField(Quantity);
             TransferReceiptLine.TestField("Quantity (Base)");
@@ -298,7 +298,7 @@ codeunit 92007 "BET FN IC Transfer"
             LibraryAssert.Equal(SalesLine."BET FN Size", TransferShipmentLine."BET FN Size");
             LibraryAssert.Equal(SalesLine.Quantity, TransferShipmentLine.Quantity);
             LibraryAssert.Equal(SalesLine."Quantity (Base)", TransferShipmentLine."Quantity (Base)");
-            LibraryAssert.Equal(SalesLine."BET FN EAN Code", TransferShipmentLine."BET FN EAN Code");
+            LibraryAssert.Equal(SalesLine."BET FN GTIN Code", TransferShipmentLine."BET FN GTIN Code");
             LibraryAssert.Equal(SalesLine."Bin Code", TransferShipmentLine."Transfer-from Bin Code");
 
             SalesLine.TestField("Unit Price");
@@ -345,7 +345,7 @@ codeunit 92007 "BET FN IC Transfer"
             LibraryAssert.Equal(PurchaseLine."BET FN Size", TransferShipmentLine."BET FN Size");
             LibraryAssert.Equal(PurchaseLine.Quantity, TransferShipmentLine.Quantity);
             LibraryAssert.Equal(PurchaseLine."Quantity (Base)", TransferShipmentLine."Quantity (Base)");
-            LibraryAssert.Equal(PurchaseLine."BET FN EAN Code", TransferShipmentLine."BET FN EAN Code");
+            LibraryAssert.Equal(PurchaseLine."BET FN GTIN Code", TransferShipmentLine."BET FN GTIN Code");
             LibraryAssert.Equal(PurchaseLine."Bin Code", TransferShipmentLine."Transfer-from Bin Code");
         until PurchaseLine.Next() = 0;
     end;
@@ -395,7 +395,7 @@ codeunit 92007 "BET FN IC Transfer"
             LibraryAssert.Equal(WarehouseReceiptLine."BET FN Size", SalesShipmentLine."BET FN Size");
             LibraryAssert.Equal(WarehouseReceiptLine.Quantity, SalesShipmentLine.Quantity);
             LibraryAssert.Equal(WarehouseReceiptLine."Qty. (Base)", SalesShipmentLine."Quantity (Base)");
-            LibraryAssert.Equal(WarehouseReceiptLine."BET FN EAN Code", SalesShipmentLine."BET FN EAN Code");
+            LibraryAssert.Equal(WarehouseReceiptLine."BET FN GTIN Code", SalesShipmentLine."BET FN GTIN Code");
             LibraryAssert.Equal(WarehouseReceiptLine."Bin Code", SalesShipmentLine."Bin Code");
         until WarehouseReceiptLine.Next() = 0;
     end;

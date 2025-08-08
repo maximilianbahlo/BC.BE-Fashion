@@ -15,7 +15,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     begin
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", SalesLine_PT."No.");
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Variant Code", SalesLine_PT."Variant Code");
-        WhseReceiptLine_PT."BET FN EAN Code" := SalesLine_PT."BET FN EAN Code";
+        WhseReceiptLine_PT."BET FN GTIN Code" := SalesLine_PT."BET FN GTIN Code";
         WhseReceiptLine_PT."BET FN Retail Consignment Type" := SalesLine_PT."BET FN Retail Consignment Type";
     end;
 
@@ -28,7 +28,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     begin
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", PurchLine_PT."No.");
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Variant Code", PurchLine_PT."Variant Code");
-        WhseReceiptLine_PT."BET FN EAN Code" := PurchLine_PT."BET FN EAN Code";
+        WhseReceiptLine_PT."BET FN GTIN Code" := PurchLine_PT."BET FN GTIN Code";
         WhseReceiptLine_PT."BET FN Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
         WhseReceiptLine_PT."BET FN Vendor Colour Desc" := PurchLine_PT."BET FN Vendor Colour Desc";
 
@@ -53,7 +53,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     begin
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", TransLine_PT."Item No.");
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Variant Code", TransLine_PT."Variant Code");
-        WhseReceiptLine_PT."BET FN EAN Code" := TransLine_PT."BET FN EAN Code";
+        WhseReceiptLine_PT."BET FN GTIN Code" := TransLine_PT."BET FN GTIN Code";
         WhseReceiptLine_PT."BET FN Retail Consignment Type" := TransLine_PT."BET FN Retail Consignment Type";
     end;
 

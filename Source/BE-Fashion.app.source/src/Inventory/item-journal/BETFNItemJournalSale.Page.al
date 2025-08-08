@@ -83,6 +83,13 @@ page 5079404 "BET FN Item Journal Sale"
                 }
                 field("EAN-Code"; Rec."BET FN EAN Code")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+                {
                 }
                 field(Description; Rec.Description)
                 {
@@ -412,7 +419,7 @@ page 5079404 "BET FN Item Journal Sale"
                             this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Period);
                         end;
                     }
-                    action(Variant)
+                    action("Variant")
                     {
                         Caption = 'Variant';
                         ToolTip = 'Variant';

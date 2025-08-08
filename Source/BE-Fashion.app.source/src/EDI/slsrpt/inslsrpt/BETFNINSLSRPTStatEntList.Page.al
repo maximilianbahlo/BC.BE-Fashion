@@ -86,6 +86,13 @@ page 5079338 "BET FN IN SLSRPT Stat Ent List"
                 }
                 field(EAN; Rec.EAN)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by GTIN. Swtich to the new field Immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field(GTIN; Rec.GTIN)
+                {
                 }
                 field("Item Layout"; Rec."Item Layout")
                 {

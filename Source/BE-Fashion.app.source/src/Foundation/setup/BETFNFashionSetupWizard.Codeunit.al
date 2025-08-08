@@ -271,8 +271,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Single Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '200000000000', '299999999999');
-        BETFNFashionSetup."EAN Codes" := NoSeries.Code;
+        CreateNoSeriesCode(NoSeries, 'GTIN', 'Nummernserie GTIN-Codes', true, false, '200000000000', '299999999999');
+        BETFNFashionSetup."GTIN Codes" := NoSeries.Code;
 
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'PRODPLAN', 'Nummernserie PRODPLAN', true, false, 'PP00000', '');

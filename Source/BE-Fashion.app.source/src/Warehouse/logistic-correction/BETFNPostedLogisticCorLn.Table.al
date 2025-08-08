@@ -107,6 +107,16 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+
+        field(28; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN Code.';
         }
         field(16; "Reason Code"; Code[10])
         {

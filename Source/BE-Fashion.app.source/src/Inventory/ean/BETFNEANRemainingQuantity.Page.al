@@ -7,11 +7,14 @@ page 5079224 "BET FN EAN Remaining Quantity"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EAN Remaining Quantity';
-    DataCaptionFields = "BET FN EAN Code";
+    DataCaptionFields = "BET FN GTIN Code";
     Editable = false;
     PageType = List;
     SourceTable = "Item Ledger Entry";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38558: replaced by BET FN GTIN Remaining Quantity, switch to the new page immediately.';
+    ObsoleteTag = '26.3';
 
     layout
     {

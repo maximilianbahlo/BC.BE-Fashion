@@ -135,6 +135,15 @@ table 5079290 "BET FN Item Request Line Arch"
             Caption = 'EAN-Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code of the line.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(33; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+            ToolTip = 'Specifies the GTIN Code of the item.';
         }
         field(31; "Location Code"; Code[10])
         {

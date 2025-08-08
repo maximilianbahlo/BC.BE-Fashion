@@ -1058,7 +1058,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure WriteOrderline(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; SizeLine_PT: Record "BET FN Purchase Line Matrix"; Quant_P: Decimal; Size_P: Code[10]; DirectCost_P: Decimal; VKPrice_P: Decimal; LPrice_P: Decimal; DisbandAtCurrPos_P: Boolean)
     var
-        ItemIdentifier_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         NewPurchLine_LT: Record "Purchase Line";
         PurchLine_LT: Record "Purchase Line";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
@@ -1160,14 +1160,16 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 NewPurchLine_LT."BET FN Campaign No" := TempOldPurchLine_GT."BET FN Campaign No";
                 NewPurchLine_LT."BET FN Order Season" := TempOldPurchLine_GT."BET FN Order Season";
                 if NewPurchLine_LT."BET FN Identification Nos Type" = NewPurchLine_LT."BET FN Identification Nos Type"::EAN then begin
-                    ItemIdentifier_LT.Reset();
-                    ItemIdentifier_LT.SetCurrentKey("Item No.", "Vendor Colour", "Size Run", Size);
-                    ItemIdentifier_LT.SetRange("Item No.", SizeLine_PT."Item No.");
-                    ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);
-                    ItemIdentifier_LT.SetRange("Size Run", MatrixLine_PT."Size Run");
-                    ItemIdentifier_LT.SetRange(Size, Size_P);
-                    if ItemIdentifier_LT.FindFirst() then
-                        NewPurchLine_LT."BET FN EAN Code" := ItemIdentifier_LT.Code;
+                    ItemReference.Reset();
+                    ItemReference.SetCurrentKey("Item No.");
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Item No.", SizeLine_PT."Item No.");
+                    ItemReference.SetRange("BET FN Colour", MatrixLine_PT.Colour);
+                    ItemReference.SetRange("BET FN Size Run", MatrixLine_PT."Size Run");
+                    ItemReference.SetRange("BET FN Size", Size_P);
+
+                    if ItemReference.FindFirst() then
+                        NewPurchLine_LT."BET FN GTIN Code" := ItemReference."Reference No.";
                 end;
 
                 OnBeforeModifyPurchLineAtDisband(NewPurchLine_LT);

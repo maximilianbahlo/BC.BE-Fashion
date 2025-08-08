@@ -40,9 +40,12 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
+    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
     procedure GetEANValues_FN(EAN_P: Code[20]; var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var
+#pragma warning disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
         ItemVariant_LT: Record "Item Variant";
     begin
         if EAN_P <> '' then begin
@@ -60,6 +63,29 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         end;
     end;
 
+    procedure GetGTINValues(GTIN: Code[50]; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
+        ItemReference: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
+    begin
+        if GTIN = '' then
+            exit;
+
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", GTIN);
+        ItemReference.FindFirst();
+
+        PhysInvtOrderLine.Validate(PhysInvtOrderLine."Item No.", ItemReference."Item No.");
+        PhysInvtOrderLine."BET FN Identification Nos Type" := PhysInvtOrderLine."BET FN Identification Nos Type"::EAN;
+        PhysInvtOrderLine."BET FN GTIN Code" := GTIN;
+
+        ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
+        PhysInvtOrderLine."BET FN Colour" := ItemVariant."BET FN Colour";
+        PhysInvtOrderLine."BET FN Size Run" := ItemReference."BET FN Size Run";
+        PhysInvtOrderLine.Validate("BET FN Size", ItemReference."BET FN Size");
+    end;
+
     procedure CalcCostAmount_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         if PhysInvtOrderLine_PT."Unit Cost" = 0 then
@@ -69,14 +95,29 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                              (PhysInvtOrderLine_PT."Unit Cost" * PhysInvtOrderLine_PT."Neg. Qty. (Base)");
     end;
 
+
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
     procedure GetEAN_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"): Boolean
     var
+#pragma warning disable AL0432
         EAN_LT: Record "BET FN EAN";
+#pragma warning restore AL0432
     begin
         if (PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default) and (PhysInvtOrderLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", EAN_LT) then
             PhysInvtOrderLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
+
+    procedure GetGTIN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if (PhysInvtOrderLine."BET FN Identification Nos Type" <> PhysInvtOrderLine."BET FN Identification Nos Type"::Default) and (PhysInvtOrderLine."Variant Code" = '') then
+            exit;
+
+        if ItemReference.BETFNGetGTIN(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code", ItemReference) then
+            PhysInvtOrderLine."BET FN GTIN Code" := ItemReference."Reference No.";
     end;
 
     procedure OnAfterValidateItemNo(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
@@ -125,7 +166,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", '', PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel
-        GetEAN_FN(PhysInvtOrderLine_PT);
+        GetGTIN(PhysInvtOrderLine_PT);
 
         //Beschreibung aufgrund Variantenvalidierung leer
         if PhysInvtOrderLine_PT.Description = '' then begin
@@ -234,7 +275,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 else
                     if PhysInvtOrderLine."Variant Code" <> '' then begin
                         PhysInvtOrderLine."Variant Code" := '';
-                        PhysInvtOrderLine."BET FN EAN Code" := '';
+                        PhysInvtOrderLine."BET FN GTIN Code" := '';
                     end;
         end;
     end;

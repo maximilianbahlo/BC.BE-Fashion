@@ -75,7 +75,7 @@ codeunit 92044 "BET FN Library Scan Check"
                     Item.Get(ScanCheckLine."Item No.");
                 if Item."Item Tracking Code" = '' then
                     for LineLoop := 1 to QtyToScan_L do
-                        ScanLine(ScanCheckHeader, false, ScanCheckLine."EAN-Code", CreatedLineNo)
+                        ScanLine(ScanCheckHeader, false, ScanCheckLine."GTIN Code", CreatedLineNo)
                 else begin
                     ItemTrackingCode.Get(Item."Item Tracking Code");
                     if ItemTrackingCode."SN Pos. Adjmt. Inb. Tracking" then begin

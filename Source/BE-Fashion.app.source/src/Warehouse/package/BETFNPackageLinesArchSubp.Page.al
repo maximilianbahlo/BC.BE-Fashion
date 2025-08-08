@@ -26,6 +26,13 @@ page 5232568 "BET FN Package Lines Arch Subp"
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
                 }
                 field("Item No."; Rec."Item No.")
                 {

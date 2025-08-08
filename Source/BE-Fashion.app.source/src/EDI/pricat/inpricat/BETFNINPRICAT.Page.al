@@ -113,11 +113,12 @@ page 5079450 "BET FN IN PRICAT"
                               "Source No." = field("Document No."),
                               "Source Line No." = field("Line No.");
             }
-            part("EDI Item Information"; "BET FN EDI Item Information")
+            part("EDI Item Information"; "BET FN EDI GTIN Information")
             {
                 Caption = 'EDI Item Information';
                 Provider = Control7;
-                SubPageLink = Code = field("EAN (internal)");
+                SubPageLink = "Reference No." = field("EAN (internal)");
+                SubPageView = where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             }
             systempart(Control1900383207; Links)
             {

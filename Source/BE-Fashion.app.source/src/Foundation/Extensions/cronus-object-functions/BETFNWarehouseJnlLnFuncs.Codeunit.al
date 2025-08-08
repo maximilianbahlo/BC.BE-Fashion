@@ -35,7 +35,7 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     procedure InsertFNFieldsFromItemJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // Fashion WHS
-        WarehouseJournalLine_PT."BET FN EAN" := ItemJnlLine_PT."BET FN EAN Code";
+        WarehouseJournalLine_PT."BET FN GTIN" := ItemJnlLine_PT."BET FN GTIN Code";
         WarehouseJournalLine_PT."BET FN Vendor Item No 50" := ItemJnlLine_PT."BET FN Vendor Item No 50";
         WarehouseJournalLine_PT."BET FN Size Run" := ItemJnlLine_PT."BET FN Size Run";
         WarehouseJournalLine_PT."BET FN Size" := ItemJnlLine_PT."BET FN Size";
@@ -80,7 +80,7 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
             exit;
 
         case true of
-            CalledByFieldNo_P in [WarehouseJournalLine_PT.FieldNo("Variant Code")]:
+            CalledByFieldNo_P in [WarehouseJournalLine_PT.FieldNo("Variant Code"), WarehouseJournalLine_PT.FieldNo("BET FN GTIN")]:
                 if WarehouseJournalLine_PT."Variant Code" <> '' then
                     FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_PT, ItemVariant_LT)
                 else begin

@@ -461,7 +461,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     local procedure CheckINORDERSLine(var INORDERSLine_PT: Record "BET FN IN Orders Line"; INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -477,10 +477,14 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIErrorCodesSetup_LT.Get();
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN Orders Line", INORDERSLine_PT."Document No.", INORDERSLine_PT."Line No.");
 
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", INORDERSLine_PT.EAN);
+
         //EAN prüfen
-        if EAN_LT.Get(INORDERSLine_PT.EAN) then begin
-            INORDERSLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-            INORDERSLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+        if ItemReference.FindFirst() then begin
+            INORDERSLine_PT."Item No. (internal)" := ItemReference."Item No.";
+            INORDERSLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
         end else begin
             INORDERSLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(NotValidErr, INORDERSLine_PT.FieldCaption(EAN), INORDERSLine_PT.EAN);
@@ -852,7 +856,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
         OnBeforeValidateSalesLineQtyINORDERS(SalesLine_LT, INORDERSLine_PT, INORDERSHeader_PT);
-        SalesLine_LT.Validate("BET FN EAN Code", INORDERSLine_PT.EAN);
+        SalesLine_LT.Validate("BET FN GTIN Code", INORDERSLine_PT.EAN);
 
         SalesLine_LT.Validate(Quantity, INORDERSLine_PT."Available Quantity" + INORDERSLine_PT."Not Available Quantity");
         SalesLine_LT.Validate("Shipment Date", INORDERSLine_PT."Delivery Date (internal)");
@@ -1001,13 +1005,18 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     procedure UpdateEAN(InOrdersLine_PT: Record "BET FN IN Orders Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
     begin
         InOrdersLine_PT.TestField("Document created", false);
         InOrdersLine_PT.TestField("Ignore Line", false);
 
-        if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            InOrdersLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(InOrdersLine_PT.EAN));
+        ItemReference.Reset();
+        ItemReference.FilterGroup(2);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FilterGroup(0);
+
+        if Page.RunModal(0, ItemReference) = Action::LookupOK then begin
+            InOrdersLine_PT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(InOrdersLine_PT.EAN));
             InOrdersLine_PT.Modify();
         end;
     end;

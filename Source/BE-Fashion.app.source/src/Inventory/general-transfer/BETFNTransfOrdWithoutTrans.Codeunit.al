@@ -410,7 +410,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         ItemJnlLine_GT."BET FN Colour" := TransferLine_PT."BET FN Colour";
         ItemJnlLine_GT."BET FN Size Run" := TransferLine_PT."BET FN Size Run";
         ItemJnlLine_GT."BET FN Size" := TransferLine_PT."BET FN Size";
-        ItemJnlLine_GT."BET FN EAN Code" := TransferLine_PT."BET FN EAN Code";
+        ItemJnlLine_GT."BET FN GTIN Code" := TransferLine_PT."BET FN GTIN Code";
 
         Item_LT.Get(ItemJnlLine_GT."Item No.");
         ItemJnlLine_GT."BET FN Identification Nos Type" := Item_LT."BET FN Identification Nos Type";

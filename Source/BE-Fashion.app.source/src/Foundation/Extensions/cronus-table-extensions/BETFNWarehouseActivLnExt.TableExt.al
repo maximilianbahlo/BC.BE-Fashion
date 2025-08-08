@@ -107,6 +107,9 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -116,7 +119,9 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             begin
                 // Fashion WHS...
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
+#pragma warning disable AL0432                    
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
+#pragma warning restore AL0432
                     EAN_LT.Get("BET FN EAN Code");
                     case EAN_LT."EAN Type" of
                         EAN_LT."EAN Type"::"Item Variant":
@@ -126,6 +131,41 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
                                 Validate("Item No.", EAN_LT."Item No.");
                                 Validate("Variant Code", EAN_LT."Variant Code");
                                 "BET FN EAN Code" := WarehouseActivityLineBuffer_LT."BET FN EAN Code";
+                            end;
+                    end;
+                end;
+            end;
+        }
+        field(5232663; "BET FN GTIN Code"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = const("Item Reference Type"::"BET FN GTIN"));
+            ValidateTableRelation = false;
+            ToolTip = 'Specifies the GTIN Code.';
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+                ItemVariant: Record "Item Variant";
+                WarehouseActivityLineBuffer: Record "Warehouse Activity Line";
+                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+            begin
+                if (Rec."BET FN GTIN Code" <> '') and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") then begin
+                    BETFNFashionCheckMgt.CheckGTINCode(Rec."BET FN GTIN Code", true);
+
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN Code");
+                    ItemReference.FindFirst();  // must exist
+
+                    case ItemReference."Reference Type" of
+                        "Item Reference Type"::"BET FN GTIN":
+                            begin
+                                ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
+                                WarehouseActivityLineBuffer := Rec;
+                                Rec.Validate("Item No.", ItemReference."Item No.");
+                                Rec.Validate("Variant Code", ItemReference."Variant Code");
+                                Rec."BET FN GTIN Code" := WarehouseActivityLineBuffer."BET FN GTIN Code";
                             end;
                     end;
                 end;

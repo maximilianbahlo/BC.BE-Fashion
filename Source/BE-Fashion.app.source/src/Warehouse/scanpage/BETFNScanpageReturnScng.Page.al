@@ -421,7 +421,7 @@ page 5407510 "BET FN Scanpage Return Scng"
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
         Colour_GT: Record "BET FN Colour";
-        EAN_GT: Record "BET FN EAN";
+        ItemReferenceGTIN: Record "Item Reference";
         PackageHeader_GT: Record "BET FN Package Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
         Size_GT: Record "BET FN Sizes Total";
@@ -496,11 +496,11 @@ page 5407510 "BET FN Scanpage Return Scng"
             PackageCount_G := PackageHeader_LT.Count();
         end;
 
-        if EAN_GT.Code <> '' then begin
+        if ItemReferenceGTIN."Reference No." <> '' then begin
             WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
             WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
-            WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
-            WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_GT."Variant Code");
+            WarehouseShipmentLine_LT.SetRange("Item No.", ItemReferenceGTIN."Item No.");
+            WarehouseShipmentLine_LT.SetRange("Variant Code", ItemReferenceGTIN."Variant Code");
             if WarehouseShipmentLine_LT.FindSet() then
                 repeat
                     WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
@@ -605,7 +605,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
-                    Clear(EAN_GT);
+                    Clear(ItemReferenceGTIN);
                     //Multiplier_G := 1;
                     ModeWeight_G := false;
                     QtyEanPacked_G := 0;
@@ -620,13 +620,13 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
-                    Clear(EAN_GT);
+                    Clear(ItemReferenceGTIN);
                     //Multiplier_G := 1;
                     ModeWeight_G := false;
                 end;
             2: // Paketkopf
                 begin
-                    Clear(EAN_GT);
+                    Clear(ItemReferenceGTIN);
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
@@ -643,7 +643,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 begin
                     Clear(ShippingUnit_GT);
                     Clear(PackageHeader_GT);
-                    Clear(EAN_GT);
+                    Clear(ItemReferenceGTIN);
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
@@ -758,7 +758,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit(true);
     end;
 
-    local procedure CheckEanQty(EAN_PT: Record "BET FN EAN"; ReduceQty_P: Integer): Boolean
+    local procedure CheckEanQty(ItemReference: Record "Item Reference"; ReduceQty_P: Integer): Boolean
     var
         PackageLine_LT: Record "BET FN Package Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -771,8 +771,8 @@ page 5407510 "BET FN Scanpage Return Scng"
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
-        WarehouseShipmentLine_LT.SetRange("Item No.", EAN_PT."Item No.");
-        WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_PT."Variant Code");
+        WarehouseShipmentLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        WarehouseShipmentLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
         if WarehouseShipmentLine_LT.FindSet() then
             repeat
                 WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
@@ -789,26 +789,26 @@ page 5407510 "BET FN Scanpage Return Scng"
 
         QtyPackage_L -= ReduceQty_P;                                 // zunächst prüfen ob EAN insgesamt negagtiv wird
         if QtyPackage_L < 0 then begin
-            SetError(StrSubstNo(EanQtyNegativeForShipTxt, QtyPackage_L, EAN_PT.Code));
+            SetError(StrSubstNo(EanQtyNegativeForShipTxt, QtyPackage_L, ItemReference."Reference No."));
             exit(QtyPackage_L >= 0);
         end;
 
         QtyPackage_L := 0;
         PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
-        PackageLine_LT.SetRange("Item No.", EAN_PT."Item No.");
-        PackageLine_LT.SetRange("Variant Code", EAN_PT."Variant Code");
+        PackageLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        PackageLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
         if PackageLine_LT.FindSet() then
             repeat
                 QtyPackage_L += PackageLine_LT.Quantity;
             until PackageLine_LT.Next() = 0
         else begin
-            SetError(StrSubstNo(EanNotInPackageTxt, EAN_PT.Code));
+            SetError(StrSubstNo(EanNotInPackageTxt, ItemReference."Reference No."));
             exit(false);
         end;
 
         QtyPackage_L -= ReduceQty_P;                                 // dann prüfen ob EAN im Paket negagtiv wird
         if QtyPackage_L < 0 then
-            SetError(StrSubstNo(PackageQtyNegativeTxt, QtyPackage_L, EAN_PT.Code));
+            SetError(StrSubstNo(PackageQtyNegativeTxt, QtyPackage_L, ItemReference."Reference No."));
 
         exit(QtyPackage_L >= 0);
     end;
@@ -991,7 +991,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         ConfirmManagement: Codeunit "Confirm Management";
         PackageIsEmptyMsg: Label 'Now the package is empty.\Do you want to delete the package?';
     begin
-        LogisticMgt_LC.ScannEANRetourePackage(PackageHeader_GT, EAN_GT.Code, Multiplier_G);
+        LogisticMgt_LC.ScannEANRetourePackage(PackageHeader_GT, CopyStr(ItemReferenceGTIN."Reference No.", 1, 20), Multiplier_G);
 
         PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
         if PackageLine_LT.IsEmpty() then
@@ -1107,7 +1107,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
         if PackageLine_LT.FindSet() then
             repeat
-                LogisticMgt_LC.ScannEANRetourePackage(PackageHeader_GT, PackageLine_LT."EAN-Code", PackageLine_LT.Quantity);
+                LogisticMgt_LC.ScannEANRetourePackage(PackageHeader_GT, CopyStr(PackageLine_LT."GTIN Code", 1, 20), PackageLine_LT.Quantity);
             until PackageLine_LT.Next() = 0;
 
         PackageHeader_GT.Delete(true);
@@ -1119,7 +1119,7 @@ page 5407510 "BET FN Scanpage Return Scng"
     /// </summary>
     procedure EvaluateInput()
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReferenceGTIN2: Record "Item Reference";
         PackageHeader_LT: Record "BET FN Package Header";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         IdentificationCard: Record "BET FN Identification Card";
@@ -1199,22 +1199,26 @@ page 5407510 "BET FN Scanpage Return Scng"
                 exit;
             end;
 
-        if StrLen(Input_G) <= MaxStrLen(EAN_LT.Code) then
-            if EAN_LT.Get(Input_G) then begin                                    // GTIN
+        if StrLen(Input_G) <= 20 then begin
+            ItemReferenceGTIN2.Reset();
+            ItemReferenceGTIN2.BETFNSetGTINReferenceTypeFilter();
+            ItemReferenceGTIN2.SetRange("Reference No.", Input_G);
+
+            if ItemReferenceGTIN2.FindFirst() then begin                                    // GTIN
                 if CheckStep(3, Input_G) then begin
-                    if not GetItem(EAN_LT."Item No.") then begin
+                    if not GetItem(ItemReferenceGTIN2."Item No.") then begin
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetColour(EAN_LT."Colour Code") then begin
+                    if not GetColour(ItemReferenceGTIN2."BET FN Colour") then begin
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetSize(EAN_LT.Size) then begin
+                    if not GetSize(ItemReferenceGTIN2."BET FN Size") then begin
                         ClearValues(2);
                         exit;
                     end;
-                    if not CheckEanQty(EAN_LT, Multiplier_G) then begin
+                    if not CheckEanQty(ItemReferenceGTIN2, Multiplier_G) then begin
                         ClearValues(2);
                         exit;
                     end;
@@ -1222,7 +1226,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                         ClearValues(2);
                         exit;
                     end;
-                    EAN_GT := EAN_LT;
+                    ItemReferenceGTIN := ItemReferenceGTIN2;
                     ReducePackage();
                     Hint_G := StrSubstNo(ItemQtyCanceledTxt, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
@@ -1231,6 +1235,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     ClearValues(2);
                 exit;
             end;
+        end;
 
         if BEWarehouseSetup_GT."Main ScanPage enable Ident No." then
             if StrLen(Input_G) <= MaxStrLen(IdentificationCard."No.") then

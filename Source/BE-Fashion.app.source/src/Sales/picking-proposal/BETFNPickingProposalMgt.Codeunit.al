@@ -257,7 +257,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                     PickingProposalLine_LT."Amount (LCY)" := PickingProposalLine_LT.Quantity * DecimalBuffer_L;
 
-                    PickingProposalLine_LT."EAN-Code" := SalesLine_PT."BET FN EAN Code";
+                    PickingProposalLine_LT."GTIN Code" := SalesLine_PT."BET FN GTIN Code";
                     PickingProposalLine_LT."Location Code" := SalesLine_PT."Location Code";
                     PickingProposalLine_LT."Colour Code" := SalesLine_PT."BET FN Colour";
                     PickingProposalLine_LT."Size Run Code" := SalesLine_PT."BET FN Size Run";
@@ -1050,7 +1050,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LT."Item No." := SalesLine_PT."No.";
         PickingProposalPreselDet_LT."Variant Code" := SalesLine_PT."Variant Code";
         PickingProposalPreselDet_LT.Description := SalesLine_PT.Description;
-        PickingProposalPreselDet_LT."EAN-Code" := SalesLine_PT."BET FN EAN Code";
+        PickingProposalPreselDet_LT."GTIN Code" := SalesLine_PT."BET FN GTIN Code";
         PickingProposalPreselDet_LT."Location Code" := SalesLine_PT."Location Code";
         PickingProposalPreselDet_LT.Colour := SalesLine_PT."BET FN Colour";
         PickingProposalPreselDet_LT."Size Run" := SalesLine_PT."BET FN Size Run";

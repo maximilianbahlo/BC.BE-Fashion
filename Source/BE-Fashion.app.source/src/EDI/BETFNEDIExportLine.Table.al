@@ -90,6 +90,15 @@ table 5407712 "BET FN EDI Export Line"
             TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."),
                                             "Variant Code" = field("Variant Code"));
             ToolTip = 'Specifies the EAN.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: Replaced by GTIN. Move to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
+        field(32; GTIN; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"), "Item No." = field("Item No."), "Variant Code" = field("Variant Code"));
+            ToolTip = 'Specifies the GTIN.';
         }
         field(31; Brand; Code[10])
         {
@@ -170,6 +179,12 @@ table 5407712 "BET FN EDI Export Line"
             Clustered = true;
         }
         key(Key2; "Document No.", EAN, Quantity)
+        {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: Replaced by GTIN. Move to the new key immediately.';
+            ObsoleteTag = '26.3';
+        }
+        key(Key3; "Document No.", GTIN, Quantity)
         {
         }
     }

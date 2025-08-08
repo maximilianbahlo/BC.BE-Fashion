@@ -440,7 +440,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     local procedure CheckININVRPTLine(var ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -457,14 +457,18 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_PT."Has Error" := false;
 
-        if not EAN_LT.Get(ININVRPTLine_PT.EAN) then begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", ININVRPTLine_PT.EAN);
+
+        if not ItemReference.FindFirst() then begin
             ININVRPTLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(IncorrectErr, ININVRPTLine_PT.TableCaption(), ININVRPTLine_PT.FieldCaption(EAN));
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Line", ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end else begin
-            ININVRPTLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-            ININVRPTLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+            ININVRPTLine_PT."Item No. (internal)" := ItemReference."Item No.";
+            ININVRPTLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
         end;
 
 
@@ -1082,7 +1086,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJournalLine_PT.Validate("Item No.", ININVRPTLine_PT."Item No. (internal)");
         ItemJournalLine_PT.Validate("Variant Code", ININVRPTLine_PT."Variant Code (internal)");
 
-        ItemJournalLine_PT."BET FN EAN Code" := ININVRPTLine_PT.EAN;
+        ItemJournalLine_PT."BET FN GTIN Code" := ININVRPTLine_PT.EAN;
 
         if EntryType_P = EntryType_P::Transfer then begin
             ItemJournalLine_PT.Validate("Location Code", LocationCode_P);
@@ -1435,7 +1439,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         SalesLine_LT.SetHideValidationDialog(true);
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
-        SalesLine_LT.Validate("BET FN EAN Code", ININVRPTLine_PT.EAN);
+        SalesLine_LT.Validate("BET FN GTIN Code", ININVRPTLine_PT.EAN);
         if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
           or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
         then begin
@@ -1847,7 +1851,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     procedure UpdateEAN(ININVRPTLine_PT: Record "BET FN IN INVRPT Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
     begin
@@ -1855,8 +1859,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTHeader_LT.Get(ININVRPTLine_PT."Document No.");
         ININVRPTHeader_LT.TestField("Document created", false);
 
-        if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            ININVRPTLine_LT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(ININVRPTLine_LT.EAN));
+        ItemReference.Reset();
+        ItemReference.FilterGroup(2);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FilterGroup(0);
+
+        if Page.RunModal(0, ItemReference) = Action::LookupOK then begin
+            ININVRPTLine_LT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(ININVRPTLine_LT.EAN));
             ININVRPTLine_LT.Modify();
         end;
     end;

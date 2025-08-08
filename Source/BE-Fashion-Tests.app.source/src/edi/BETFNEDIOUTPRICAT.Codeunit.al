@@ -171,7 +171,7 @@ codeunit 92049 "BET FN EDI OUT PRICAT"
 
             Assert.AreEqual(SalesLine."BET FN Size", BETFNOUTPRICATLine."Size 2", StrSubstNo(FieldOnTableTxt, BETFNOUTPRICATLine.TableCaption(), BETFNOUTPRICATLine.FieldCaption("Size 2")));
 
-            Assert.AreEqual(SalesLine."BET FN EAN Code", BETFNOUTPRICATLine.EAN, StrSubstNo(FieldOnTableTxt, BETFNOUTPRICATLine.TableCaption(), BETFNOUTPRICATLine.FieldCaption(EAN)));
+            Assert.AreEqual(SalesLine."BET FN GTIN Code", BETFNOUTPRICATLine.EAN, StrSubstNo(FieldOnTableTxt, BETFNOUTPRICATLine.TableCaption(), BETFNOUTPRICATLine.FieldCaption(EAN)));
 
             EDIPriceBuffer := BETFNEDIMgt.ConvertInternalPrice(SalesLine."Unit Price");
 

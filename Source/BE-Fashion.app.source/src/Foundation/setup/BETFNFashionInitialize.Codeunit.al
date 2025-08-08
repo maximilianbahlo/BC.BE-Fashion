@@ -11,7 +11,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         if not FashionSetup_GT.Get() then begin
             FashionSetup_GT.Init();
             FashionSetup_GT."Default Distribution Option" := FashionSetup_GT."Default Distribution Option"::Ranking;
-            FashionSetup_GT."Create EAN card automaticly" := true;
+            FashionSetup_GT."Create GTIN automatically" := true;
             CreateItemTracking();
             CreateNoSeries();
 
@@ -25,8 +25,8 @@ codeunit 5079200 "BET FN Fashion Initialize"
         BundleTxt: Label 'BUNDLE';
         ConsgmInvTxt: Label 'ConsgmInv';
         DistribuTxt: Label 'Distribu';
-        EANCodesTxt: Label 'EAN Codes';
-        EANTxt: Label 'EAN';
+        GTINCodesTxt: Label 'GTIN Codes';
+        GTINTxt: Label 'GTIN', Locked = true;
         GIDNOTxt: Label 'G-IDNO';
         GratifiTxt: Label 'Gratifi';
         GroupIdentNosTxt: Label 'Group Ident Nos.';
@@ -157,16 +157,16 @@ codeunit 5079200 "BET FN Fashion Initialize"
         //  NoSeriesLine_LT.Insert();
         // end;
 
-        FashionSetup_GT."EAN Codes" := EANTxt;
-        if not NoSeries_LT.Get(EANTxt) then begin
+        FashionSetup_GT."GTIN Codes" := GTINTxt;
+        if not NoSeries_LT.Get(GTINTxt) then begin
             NoSeries_LT.Init();
-            NoSeries_LT.Code := EANTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + EANCodesTxt;
+            NoSeries_LT.Code := GTINTxt;
+            NoSeries_LT.Description := NoSeriesTxt + ' ' + GTINCodesTxt;
             NoSeries_LT."Default Nos." := true;
             NoSeries_LT."Manual Nos." := true;
             NoSeries_LT.Insert();
             NoSeriesLine_LT.Init();
-            NoSeriesLine_LT."Series Code" := EANTxt;
+            NoSeriesLine_LT."Series Code" := GTINTxt;
             NoSeriesLine_LT."Line No." := 10000;
             NoSeriesLine_LT."Starting No." := '200000000000';
             NoSeriesLine_LT."Increment-by No." := 1;

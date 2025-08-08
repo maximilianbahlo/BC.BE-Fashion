@@ -10,6 +10,9 @@ page 5407521 "BET FN Item Search EAN FactBox"
     SourceTable = "BET FN EAN";
     ApplicationArea = All;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38558: replaced by BET FN It. Search GTIN FactBox. Switch to the new page immediately.';
+    ObsoleteTag = '26.3';
 
     layout
     {

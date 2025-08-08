@@ -15,7 +15,9 @@ page 5079221 "BET FN EAN List"
     UsageCategory = Lists;
     AdditionalSearchTerms = 'EAN; GTIN; UPC; EAN Code; GTIN Code; UPC Code; EAN Codes; GTIN Codes; UPC Codes';
     Extensible = true;
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38558: BET FN EAN table is replaced by Item Reference table. All source code must be changed to use the Item Reference table.';
+    ObsoleteTag = '26.3';
     layout
     {
         area(Content)

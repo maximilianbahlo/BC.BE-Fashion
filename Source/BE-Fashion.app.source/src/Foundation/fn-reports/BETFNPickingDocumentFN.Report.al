@@ -56,7 +56,7 @@ report 5079409 "BET FN Picking Document FN"
                 column(Today; Format(Today(), 0, 7))
                 {
                 }
-                column(UserID; UserId())
+                column("UserID"; UserId())
                 {
                 }
                 column(Description_ShipmentMethod; ShipmentMethod_GT.Description)
@@ -191,10 +191,10 @@ report 5079409 "BET FN Picking Document FN"
                         BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
                         BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                        if "BET FN EAN Code" <> '' then begin
+                        if "BET FN GTIN Code" <> '' then begin
                             Clear(EANBarcodeBase64);
 
-                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN GTIN Code"));
                         end;
                     end;
                     Clear(TempBlob_GC);

@@ -866,7 +866,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure CheckININVOICLine(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         Vendor_LT: Record Vendor;
@@ -893,7 +893,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         CheckFieldsLine(ININVOICHeader_PT, ININVOICLine_PT);
 
         // Prüfen auf gültige EAN
-        if FashionCheckMgt_LC.CheckEANCode(ININVOICLine_PT.EAN, false) then
+        if FashionCheckMgt_LC.CheckGTINCode(ININVOICLine_PT.EAN, false) then
             ININVOICLine_PT."EAN (internal)" := ININVOICLine_PT.EAN
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -902,7 +902,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen ob EAN im System vorhanden ist
-        if not EAN_LT.Get(ININVOICLine_PT."EAN (internal)") then begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", ININVOICLine_PT."EAN (internal)");
+
+        if not ItemReference.FindFirst() then begin
             ININVOICLine_PT."Item No. (internal)" := '';
             ININVOICLine_PT."Variant Code (internal)" := '';
 
@@ -910,8 +914,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Line", ININVOICLine_PT."Document No.", ININVOICLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."Error in Lines", StrSubstNo(DoesNotExistErr, ININVOICLine_PT.FieldCaption(EAN), ININVOICLine_PT.EAN), ININVOICLine_PT.FieldCaption(EAN));
         end else begin
-            ININVOICLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-            ININVOICLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+            ININVOICLine_PT."Item No. (internal)" := ItemReference."Item No.";
+            ININVOICLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
         end;
 
         // Prüfen, ob eine gültige Menge enthalten ist
@@ -2034,7 +2038,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure UpdateEAN(var ININVOICLine_PT: Record "BET FN IN INVOIC Line")
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
     begin
 
@@ -2042,8 +2046,13 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICHeader_LT.TestField("Document created", false);
         ININVOICLine_PT.TestField("Ignore Line", false);
 
-        if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            ININVOICLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(ININVOICLine_PT.EAN));
+        ItemReference.Reset();
+        ItemReference.FilterGroup(2);
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.FilterGroup(0);
+
+        if Page.RunModal(0, ItemReference) = Action::LookupOK then begin
+            ININVOICLine_PT.EAN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(ININVOICLine_PT.EAN));
             ININVOICLine_PT.Modify();
         end;
     end;

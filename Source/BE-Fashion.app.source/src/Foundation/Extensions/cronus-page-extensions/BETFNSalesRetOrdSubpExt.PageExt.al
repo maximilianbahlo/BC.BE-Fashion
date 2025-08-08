@@ -11,6 +11,10 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
+                ObsoleteTag = '26.3';
+                Visible = false;
                 trigger OnValidate()
                 var
                     CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -31,6 +35,36 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     if (Rec.Reserve = Rec.Reserve::Always) and
                        (Rec."Outstanding Qty. (Base)" <> 0) and
                        (Rec."BET FN EAN Code" <> xRec."BET FN EAN Code")
+                    then begin
+                        CurrPage.SaveRecord();
+                        Rec.AutoReserve();
+                        CurrPage.Update(false);
+                    end;
+                end;
+            }
+            field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
+            {
+                ApplicationArea = All;
+                trigger OnValidate()
+                var
+                    CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                begin
+                    InsertExtendedText(false);
+
+                    if Rec."BET FN Agent No" <> '' then begin
+                        CurrPage.SaveRecord();
+                        Clear(CommissionMgt_LC);
+                        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+                    end;
+
+                    if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") and
+                       (xRec."BET FN GTIN Code" <> '')
+                    then
+                        CurrPage.SaveRecord();
+
+                    if (Rec.Reserve = Rec.Reserve::Always) and
+                       (Rec."Outstanding Qty. (Base)" <> 0) and
+                       (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code")
                     then begin
                         CurrPage.SaveRecord();
                         Rec.AutoReserve();

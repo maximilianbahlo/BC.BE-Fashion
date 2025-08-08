@@ -28,6 +28,13 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
                 {
                     Caption = 'First EAN';
                     ToolTip = 'Specifies the first EAN.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by BET FN First GTIN. Switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field("BET FN First GTIN"; Rec."BET FN First GTIN")
+                {
                 }
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {

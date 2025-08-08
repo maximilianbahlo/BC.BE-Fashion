@@ -254,7 +254,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
         Colour_GT: Record "BET FN Colour";
-        EAN_GT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         NewPackageHeaderG_GT: Record "BET FN Package Header";
         PackageHeader_GT: Record "BET FN Package Header";
         PackageLine_GT: Record "BET FN Package Line";
@@ -363,7 +363,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     /// </summary>
     procedure EvaluateInput()
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference2: Record "Item Reference";
         PackageHeader_LT: Record "BET FN Package Header";
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
@@ -456,24 +456,28 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             end;
 
         //2. EAN
-        if StrLen(Input_G) <= MaxStrLen(EAN_LT.Code) then
-            if EAN_LT.Get(Input_G) then begin                                      // EAN
+        if StrLen(Input_G) <= 20 then begin
+            ItemReference2.Reset();
+            ItemReference2.BETFNSetGTINReferenceTypeFilter();
+            ItemReference2.SetRange("Reference No.", Input_G);
+
+            if ItemReference2.FindFirst() then begin                                      // EAN
                 if CheckStep(3, Input_G) then begin
-                    if not GetItem(EAN_LT."Item No.") then begin
+                    if not GetItem(ItemReference2."Item No.") then begin
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetColour(CopyStr(EAN_LT."Colour Code", 1, 20)) then begin
+                    if not GetColour(CopyStr(ItemReference2."BET FN Colour", 1, 20)) then begin
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetSize(EAN_LT.Size) then begin
+                    if not GetSize(ItemReference2."BET FN Size") then begin
                         ClearValues(2);
                         exit;
                     end;
 
                     //Ermittlung WA Zeile aus Paketzeile über EAN
-                    if not GetWhsShipmentLineFromPackageLine(EAN_LT, PackageHeader_GT) then begin
+                    if not GetWhsShipmentLineFromPackageLine(ItemReference2, PackageHeader_GT) then begin
                         ClearValues(2);
                         exit;
                     end;
@@ -482,15 +486,17 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         ClearValues(1);
                         exit;
                     end;
-                    EAN_GT := EAN_LT;
+                    ItemReference := ItemReference2;
                     Hint_G := StrSubstNo(ScannedValueTwoPlaceHolderMsg, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);
-                    OnAfterScanEAN(Hint_G, EAN_LT, PackageHeader_GT, WarehouseShipmentHeader_GT);
+                    OnAfterScanGTIN(Hint_G, ItemReference2, PackageHeader_GT, WarehouseShipmentHeader_GT);
                 end else
                     ClearValues(2);
                 exit;
             end;
+        end;
+
         //3. Pakettyp
         if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
             if ShippingUnit_LT.Get(Input_G) then     // Pakettyp
@@ -500,7 +506,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     ShippingUnit_GT := ShippingUnit_LT;
                     ClearValues(9); // alles
                     Hint_G := StrSubstNo(ScannedPackageTypeLbl, ShippingUnit_GT.Code);
-                    OnAfterScanShippingUnits(Hint_G, EAN_GT, PackageHeader_GT, WarehouseShipmentHeader_GT, PickingCarriageLine_GT);
+                    OnAfterScanShippingUnitsGTIN(Hint_G, ItemReference, PackageHeader_GT, WarehouseShipmentHeader_GT, PickingCarriageLine_GT);
                     exit;
                 end else
                     ClearValues(0);//alles;
@@ -696,7 +702,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         SetError(ScanContainerNoErr);
                         exit;
                     end;
-                    if EAN_GT.Code = '' then begin
+                    if ItemReference."Reference No." = '' then begin
                         SetError(ScanAtFirstEANErr);
                         exit;
                     end;
@@ -718,7 +724,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             //        exit(false);
             4: // Gewicht
                 begin
-                    if EAN_GT.Code = '' then begin
+                    if ItemReference."Reference No." = '' then begin
                         SetError(ScanAtFirstEANErr);
                         exit;
                     end;
@@ -934,16 +940,16 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             exit(true);
     end;
 
-    local procedure GetWhsShipmentLineFromPackageLine(EAN_PT: Record "BET FN EAN"; PackageHeader_PT: Record "BET FN Package Header"): Boolean
+    local procedure GetWhsShipmentLineFromPackageLine(ItemReference2: Record "Item Reference"; PackageHeader_PT: Record "BET FN Package Header"): Boolean
     var
         PackageLine_LT: Record "BET FN Package Line";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
     begin
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.SetRange("EAN-Code", EAN_PT.Code);
+        PackageLine_LT.SetRange("GTIN Code", ItemReference2."Reference No.");
         if not PackageLine_LT.FindFirst() then begin
-            SetError(StrSubstNo(EanNotIncludeContainerErr, EAN_PT.Code, PackageHeader_PT."No."));
+            SetError(StrSubstNo(EanNotIncludeContainerErr, ItemReference2."Reference No.", PackageHeader_PT."No."));
             exit(false);
         end;
 
@@ -970,7 +976,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
-                    Clear(EAN_GT);
+                    Clear(ItemReference);
                     // Clear(PickingCarriageLine_GT);
                     // Clear(PackageLine_GT);
                     //Multiplier_G := 1;
@@ -986,13 +992,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
-                    Clear(EAN_GT);
+                    Clear(ItemReference);
                     //Multiplier_G := 1;
                     ModeWeight_G := false;
                 end;
             2: // Pakettyp
                 begin
-                    Clear(EAN_GT);
+                    Clear(ItemReference);
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
@@ -1010,7 +1016,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Clear(ShippingUnit_GT);
                     //Clear(PackageHeader_GT);
                     //Clear(PackageLine_GT);
-                    Clear(EAN_GT);
+                    Clear(ItemReference);
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
@@ -1047,11 +1053,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             PackageCount_G := PackageHeader_LT.Count;
         end;
 
-        if EAN_GT.Code <> '' then begin
+        if ItemReference."Reference No." <> '' then begin
             WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
             WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
-            WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
-            WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_GT."Variant Code");
+            WarehouseShipmentLine_LT.SetRange("Item No.", ItemReference."Item No.");
+            WarehouseShipmentLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
             if WarehouseShipmentLine_LT.FindSet() then
                 repeat
                     WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
@@ -1205,13 +1211,29 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     begin
     end;
 
+    [Obsolete('#38558: replaced by OnAfterScanGTIN, switch to the new event immediately.', '26.3')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432    
     local procedure OnAfterScanEAN(var Hint: Text; BETFNEAN: Record "BET FN EAN"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+#pragma warning restore AL0432    
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterScanGTIN(var Hint: Text; ItemReference: Record "Item Reference"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [Obsolete('#38558: replaced by OnAfterScanShippingUnitsGTIN, switch to the new event immediately.', '26.3')]
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnAfterScanShippingUnits(var Hint: Text; BETFNEAN: Record "BET FN EAN"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line")
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterScanShippingUnitsGTIN(var Hint: Text; ItemReference: Record "Item Reference"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line")
     begin
     end;
 

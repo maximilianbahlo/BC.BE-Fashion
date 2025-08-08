@@ -81,7 +81,7 @@ table 5407654 "BET FN Logistic Correction Ln"
                 IsHandled: Boolean;
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
-                GetEAN(Rec);
+                GetGTIN(Rec);
                 OnBeforeCalcCosts(Rec, CurrFieldNo, IsHandled);
                 if not IsHandled then
                     CalcCosts(Rec);
@@ -182,6 +182,9 @@ table 5407654 "BET FN Logistic Correction Ln"
                                          "Variant Code" = filter(<> '')) "BET FN EAN" where("Item No." = field("Item No."),
                                                                                  "Variant Code" = field("Variant Code"));
             ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -192,6 +195,31 @@ table 5407654 "BET FN Logistic Correction Ln"
                     "Item No." := EAN_LT."Item No.";
                     "EAN-Code" := EAN_LT.Code;
                     Validate("Variant Code", EAN_LT."Variant Code");
+                end;
+            end;
+        }
+        field(28; "GTIN Code"; Code[50])
+        {
+            Caption = 'GTIN Code';
+            TableRelation = if ("Item No." = filter(<> ''), "Variant Code" = filter(= '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
+            else if ("Item No." = filter(<> ''), "Variant Code" = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
+
+            ToolTip = 'Specifies the GTIN Code.';
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+            begin
+                if Rec."GTIN Code" <> '' then begin
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."GTIN Code");
+
+                    if not ItemReference.FindFirst() then
+                        Clear(ItemReference);
+
+                    Rec."Item No." := ItemReference."Item No.";
+                    Rec."GTIN Code" := ItemReference."Reference No.";
+                    Rec.Validate("Variant Code", ItemReference."Variant Code");
                 end;
             end;
         }
@@ -505,17 +533,28 @@ table 5407654 "BET FN Logistic Correction Ln"
 
     end;
 
+    [Obsolete('#38558: replaced by GetGTIN. Switch to the new procedure immediately.', '26.3')]
     local procedure GetEAN(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"): Boolean
     var
+#pragma warning Disable AL0432    
         EAN_LT: Record "BET FN EAN";
+#pragma warning Restore AL0432
     begin
-
-
         if (LogisticCorrectionLine_PT."Variant Code" = '') then
             exit;
         if EAN_LT.GetEAN_FN(LogisticCorrectionLine_PT."Item No.", LogisticCorrectionLine_PT."Variant Code", EAN_LT) then
             LogisticCorrectionLine_PT."EAN-Code" := EAN_LT.Code
+    end;
 
+    local procedure GetGTIN(var BETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln"): Boolean
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        if BETFNLogisticCorrectionLn."Variant Code" = '' then
+            exit;
+
+        if ItemReference.BETFNGetGTIN(BETFNLogisticCorrectionLn."Item No.", BETFNLogisticCorrectionLn."Variant Code", ItemReference) then
+            BETFNLogisticCorrectionLn."GTIN Code" := ItemReference."Reference No.";
     end;
 
     local procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])

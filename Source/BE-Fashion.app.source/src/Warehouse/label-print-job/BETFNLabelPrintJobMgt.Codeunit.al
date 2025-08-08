@@ -79,7 +79,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";
                 OnBeforeCreateLabelPrintJobLineFromPurchaseOrder(PurchaseHeader_PT, PurchaseLine_LT, CurrencyCode_L, Quantity_L, UnitPrice_L, LabelPrice_L);
                 CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"Purchase Line", PurchaseLine_LT."Document Type".AsInteger(), PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", 0,
-                                        PurchaseLine_LT."No.", PurchaseLine_LT."Variant Code", PurchaseLine_LT."BET FN EAN Code", Quantity_L, LabelPrintJobHeader_LT."Location Code", '', '', UnitPrice_L, LabelPrice_L,
+                                        PurchaseLine_LT."No.", PurchaseLine_LT."Variant Code", CopyStr(PurchaseLine_LT."BET FN GTIN Code", 1, 20), Quantity_L, LabelPrintJobHeader_LT."Location Code", '', '', UnitPrice_L, LabelPrice_L,
                                         CurrencyCode_L);
 
                 SetTrackingFromReservationEntry(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, Database::"Purchase Line", PurchaseLine_LT."Document Type".AsInteger(), PurchaseLine_LT."Document No.",
@@ -180,7 +180,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
                 OnBeforeCreateLabelPrintJobLineFromWarehouseReceipt(WarehouseReceiptHeader_PT, WarehouseReceiptLine_LT, CurrencyCode_L, Quantity_L, UnitPrice_L, LabelPrice_L);
                 CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"Warehouse Receipt Line", 0, WarehouseReceiptLine_LT."No.", WarehouseReceiptLine_LT."Line No.", 0,
-                                        WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", WarehouseReceiptLine_LT."BET FN EAN Code", Quantity_L, LabelPrintJobHeader_LT."Location Code",
+                                        WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", CopyStr(WarehouseReceiptLine_LT."BET FN GTIN Code", 1, 20), Quantity_L, LabelPrintJobHeader_LT."Location Code",
                                         WarehouseReceiptLine_LT."Zone Code", WarehouseReceiptLine_LT."Bin Code", UnitPrice_L, LabelPrice_L, CurrencyCode_L);
 
                 SetTrackingFromReservationEntry(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, WarehouseReceiptLine_LT."Source Type", WarehouseReceiptLine_LT."Source Subtype", WarehouseReceiptLine_LT."Source No.",
@@ -281,7 +281,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
                 OnBeforeCreateLabelPrintJobLineFromPostedWarehouseReceipt(PostedWhseReceiptHeader_PT, PostedWhseReceiptLine_LT, CurrencyCode_L, Quantity_L, UnitPrice_L, LabelPrice_L);
                 CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"Posted Whse. Receipt Line", 0, PostedWhseReceiptLine_LT."No.", PostedWhseReceiptLine_LT."Line No.", 0,
-                                        PostedWhseReceiptLine_LT."Item No.", PostedWhseReceiptLine_LT."Variant Code", PostedWhseReceiptLine_LT."BET FN EAN Code", Quantity_L, LabelPrintJobHeader_LT."Location Code",
+                                        PostedWhseReceiptLine_LT."Item No.", PostedWhseReceiptLine_LT."Variant Code", CopyStr(PostedWhseReceiptLine_LT."BET FN GTIN Code", 1, 20), Quantity_L, LabelPrintJobHeader_LT."Location Code",
                                         PostedWhseReceiptLine_LT."Zone Code", PostedWhseReceiptLine_LT."Bin Code", UnitPrice_L, LabelPrice_L, CurrencyCode_L);
 
                 case PostedWhseReceiptLine_LT."Posted Source Document" of
@@ -388,7 +388,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 LabelPrice_L := SalesLine_LT."BET FN Label Price LCY";
                 OnBeforeCreateLabelPrintJobLineFromSalesOrder(SalesHeader_PT, SalesLine_LT, CurrencyCode_L, Quantity_L, UnitPrice_L, LabelPrice_L);
                 CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"Sales Line", SalesLine_LT."Document Type".AsInteger(), SalesLine_LT."Document No.", SalesLine_LT."Line No.", 0,
-                                        SalesLine_LT."No.", SalesLine_LT."Variant Code", SalesLine_LT."BET FN EAN Code", Quantity_L, LabelPrintJobHeader_LT."Location Code", '', '', UnitPrice_L, LabelPrice_L,
+                                        SalesLine_LT."No.", SalesLine_LT."Variant Code", CopyStr(SalesLine_LT."BET FN GTIN Code", 1, 20), Quantity_L, LabelPrintJobHeader_LT."Location Code", '', '', UnitPrice_L, LabelPrice_L,
                                         CurrencyCode_L);
 
                 SetTrackingFromReservationEntry(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, Database::"Sales Line", SalesLine_LT."Document Type".AsInteger(), SalesLine_LT."Document No.", SalesLine_LT."Line No.",
@@ -489,7 +489,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
                 OnBeforeCreateLabelPrintJobLineFromWarehouseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentLine_LT, CurrencyCode_L, Quantity_L, UnitPrice_L, LabelPrice_L);
                 CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"Warehouse Shipment Line", 0, WarehouseShipmentLine_LT."No.", WarehouseShipmentLine_LT."Line No.", 0,
-                                        WarehouseShipmentLine_LT."Item No.", WarehouseShipmentLine_LT."Variant Code", WarehouseShipmentLine_LT."BET FN EAN Code", Quantity_L, LabelPrintJobHeader_LT."Location Code",
+                                        WarehouseShipmentLine_LT."Item No.", WarehouseShipmentLine_LT."Variant Code", CopyStr(WarehouseShipmentLine_LT."BET FN GTIN Code", 1, 20), Quantity_L, LabelPrintJobHeader_LT."Location Code",
                                         WarehouseShipmentLine_LT."Zone Code", WarehouseShipmentLine_LT."Bin Code", UnitPrice_L, LabelPrice_L, CurrencyCode_L);
 
                 SetTrackingFromReservationEntry(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, WarehouseShipmentLine_LT."Source Type", WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.",
@@ -599,7 +599,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                         end else
                             CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"BET FN Price Mgt Detail Line", 0, PriceManagementDetailLine_LT."Document No.",
                                                     PriceManagementDetailLine_LT."Line No.", PriceManagementDetailLine_LT."Entry No.", PriceManagementDetailLine_LT."Item No.", PriceManagementDetailLine_LT."Variant Code",
-                                                    PriceManagementDetailLine_LT."EAN-Code", Quantity_L, LabelPrintJobInventory_LQ.Location_Code, '', '', UnitPrice_L, LabelPrice_L, CurrencyCode_L);
+                                                    CopyStr(PriceManagementDetailLine_LT."GTIN Code", 1, 20), Quantity_L, LabelPrintJobInventory_LQ.Location_Code, '', '', UnitPrice_L, LabelPrice_L, CurrencyCode_L);
 
                         if (LabelPrintJobInventory_LQ.Serial_No <> '') or (LabelPrintJobInventory_LQ.Lot_No <> '') then
                             CreateLabelPrintJobTrackingLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, LabelPrintJobTrackingLine_LT, LabelPrintJobInventory_LQ.Serial_No, LabelPrintJobInventory_LQ.Lot_No,
@@ -631,7 +631,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                         end else
                             CreateLabelPrintJobLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, NextLineNo_L, Database::"BET FN Price Mgt Detail Line", 0, PriceManagementDetailLine_LT."Document No.",
                                                     PriceManagementDetailLine_LT."Line No.", PriceManagementDetailLine_LT."Entry No.", PriceManagementDetailLine_LT."Item No.", PriceManagementDetailLine_LT."Variant Code",
-                                                    PriceManagementDetailLine_LT."EAN-Code", Quantity_L, LabelPrintJobBinContent_LQ.Location_Code, LabelPrintJobBinContent_LQ.Zone_Code, LabelPrintJobBinContent_LQ.Bin_Code,
+                                                    CopyStr(PriceManagementDetailLine_LT."GTIN Code", 1, 20), Quantity_L, LabelPrintJobBinContent_LQ.Location_Code, LabelPrintJobBinContent_LQ.Zone_Code, LabelPrintJobBinContent_LQ.Bin_Code,
                                                     UnitPrice_L, LabelPrice_L, CurrencyCode_L);
 
                         if (LabelPrintJobBinContent_LQ.Serial_No <> '') or (LabelPrintJobBinContent_LQ.Lot_No <> '') then
@@ -1024,7 +1024,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure ScanBarcode(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; var Barcode_P: Text)
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         IsHandled_L: Boolean;
         LabelPrice_L: Decimal;
@@ -1044,19 +1044,23 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobHeader_PT.TestField("Sales Code");
         LabelPrintJobHeader_PT.TestField("Sales Price Date");
 
-        if EAN_LT.Get(Barcode_P) then begin
+        ItemReference.Reset();
+        ItemReference.BETFNSetGTINReferenceTypeFilter();
+        ItemReference.SetRange("Reference No.", Barcode_P);
+
+        if ItemReference.FindFirst() then begin
             LabelPrintJobLine_LT.Reset();
             LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-            LabelPrintJobLine_LT.SetRange(EAN, EAN_LT.Code);
+            LabelPrintJobLine_LT.SetRange(GTIN, ItemReference."Reference No.");
             if LabelPrintJobLine_LT.FindFirst() then begin
                 LabelPrintJobLine_LT.Quantity += 1;
                 LabelPrintJobLine_LT.Modify();
             end else begin
                 NextLineNo_L := GetLastLabelPrintJobLineNo(LabelPrintJobHeader_PT);
                 LabelPrintJobLine_LT.Reset();
-                GetSalesPrice(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, EAN_LT."Item No.", EAN_LT."Variant Code", UnitPrice_L, LabelPrice_L, EAN_LT."Unit of Measure Code", LabelPrintJobHeader_PT."Sales Type",
+                GetSalesPrice(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, ItemReference."Item No.", ItemReference."Variant Code", UnitPrice_L, LabelPrice_L, ItemReference."Unit of Measure", LabelPrintJobHeader_PT."Sales Type",
                               LabelPrintJobHeader_PT."Sales Code", LabelPrintJobHeader_PT."Sales Price Date", LabelPrintJobHeader_PT."Currency Code");
-                CreateLabelPrintJobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, NextLineNo_L, 0, 0, '', 0, 0, EAN_LT."Item No.", EAN_LT."Variant Code", EAN_LT.Code, 1, LabelPrintJobHeader_PT."Location Code", '', '',
+                CreateLabelPrintJobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, NextLineNo_L, 0, 0, '', 0, 0, ItemReference."Item No.", ItemReference."Variant Code", CopyStr(ItemReference."Reference No.", 1, 20), 1, LabelPrintJobHeader_PT."Location Code", '', '',
                                         UnitPrice_L, LabelPrice_L, LabelPrintJobHeader_PT."Currency Code");
             end;
         end else
@@ -1142,7 +1146,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobLine_PT.Validate("Item No.", ItemNo_P);
         LabelPrintJobLine_PT.Validate("Variant Code", VariantCode_P);
         if EAN_P <> '' then
-            LabelPrintJobLine_PT.EAN := EAN_P;
+            LabelPrintJobLine_PT.GTIN := EAN_P;
 
         LabelPrintJobLine_PT.Quantity := Quantity_P;
         LabelPrintJobLine_PT."Location Code" := LocationCode_P;
@@ -1685,7 +1689,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             exit;
 
         case true of
-            CalledByFieldNo in [BETFNLabelPrintJobLine.FieldNo("Variant Code"), BETFNLabelPrintJobLine.FieldNo(EAN)]:
+            CalledByFieldNo in [BETFNLabelPrintJobLine.FieldNo("Variant Code"), BETFNLabelPrintJobLine.FieldNo(GTIN)]:
                 if BETFNLabelPrintJobLine."Variant Code" <> '' then begin
                     ItemVariant.Get(BETFNLabelPrintJobLine."Item No.", BETFNLabelPrintJobLine."Variant Code");
                     BETFNLabelPrintJobLine."Size Run" := ItemVariant."BET FN Size Run";
@@ -1707,7 +1711,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     BETFNLabelPrintJobLine."Colour Description" := '';
                     BETFNLabelPrintJobLine."Size Sequence" := 0;
                     BETFNLabelPrintJobLine."Print Size" := '';
-                    BETFNLabelPrintJobLine.EAN := '';
+                    BETFNLabelPrintJobLine.GTIN := '';
                     BETFNLabelPrintJobLine."Unit Price" := 0;
                     BETFNLabelPrintJobLine."Label Price (LCY)" := 0;
                 end;

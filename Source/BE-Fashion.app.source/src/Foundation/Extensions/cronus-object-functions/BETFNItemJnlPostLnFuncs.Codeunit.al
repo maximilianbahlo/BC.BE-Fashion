@@ -106,7 +106,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         PhysInvtLedgEntry_PT."BET FN Vendor No" := ItemJournalLine_PT."BET FN Vendor No";
         PhysInvtLedgEntry_PT."BET FN Vendor Item No 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
         PhysInvtLedgEntry_PT."BET FN Statistic Colour Code" := ItemJournalLine_PT."BET FN Statistic Colour Code";
-        PhysInvtLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
+        PhysInvtLedgEntry_PT."BET FN GTIN Code" := ItemJournalLine_PT."BET FN GTIN Code";
         PhysInvtLedgEntry_PT."Inventory Posting Group" := ItemJournalLine_PT."Inventory Posting Group";
         PhysInvtLedgEntry_PT."BET FN Gross Sales Price LCY" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
         PhysInvtLedgEntry_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type";
@@ -439,7 +439,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Season" := ItemJournalLine_PT."BET FN Season";
         NewItemLedgEntry_PT."BET FN Order Season" := ItemJournalLine_PT."BET FN Order Season";
         NewItemLedgEntry_PT."BET FN Campaign Code" := ItemJournalLine_PT."BET FN Campaign No";
-        NewItemLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
+        NewItemLedgEntry_PT."BET FN GTIN Code" := ItemJournalLine_PT."BET FN GTIN Code";
 
         Item_LT.Get(ItemJournalLine_PT."Item No.");
         if Item_LT.Type = Item_LT.Type::Inventory then

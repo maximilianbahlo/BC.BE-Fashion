@@ -11,6 +11,9 @@ table 5079220 "BET FN EAN"
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38558: BET FN EAN table is replaced by Item Reference table. All source code must be changed to use the Item Reference table.';
+    ObsoleteTag = '26.3';
 
     fields
     {
@@ -596,7 +599,9 @@ table 5079220 "BET FN EAN"
     var
         EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
     begin
+#pragma warning disable AL0432        
         Code := this.BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(Code, 1, 12));
+#pragma warning restore AL0432
         this.BETFNEAN.Reset();
         this.BETFNEAN.SetRange(this.BETFNEAN.Code, Code);
         if this.BETFNEAN.Find('-') then

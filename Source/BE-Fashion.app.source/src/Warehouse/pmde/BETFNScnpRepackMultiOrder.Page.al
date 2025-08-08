@@ -254,7 +254,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
-        EAN_GT: Record "BET FN EAN";
         PackageHeader_GT: Record "BET FN Package Header";
         PickingCarriageLine_GT: Record "BET FN Picking Carriage Line";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
@@ -630,7 +629,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     var
         PackageHeader_LT: Record "BET FN Package Header";
         PackageLine_LT: Record "BET FN Package Line";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
         QtyTotalToPack_G := 0;
         QtyTotal_G := 0;
@@ -650,17 +648,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
             PackageHeader_LT.SetCurrentKey("Shipment No.");
             PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
             PackageCount_G := PackageHeader_LT.Count;
-        end;
-
-        if EAN_GT.Code <> '' then begin
-            WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
-            WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
-            WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
-            WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_GT."Variant Code");
-            if WarehouseShipmentLine_LT.FindSet() then
-                repeat
-                    WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
-                until WarehouseShipmentLine_LT.Next() = 0;
         end;
 
         if PackageHeader_GT."No." <> '' then

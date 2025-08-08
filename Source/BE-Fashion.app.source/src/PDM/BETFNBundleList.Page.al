@@ -569,6 +569,19 @@ page 5079318 "BET FN Bundle List"
                         RunObject = page "BET FN EAN List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new action immediately.';
+                        ObsoleteTag = '26.3';
+                    }
+                    action(GTIN)
+                    {
+                        Caption = 'GTIN', Locked = true;
+                        ToolTip = 'GTIN', Locked = true;
+                        Image = BarCode;
+                        RunObject = page "Item References";
+                        RunPageLink = "Item No." = field("No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN");
+                        RunPageView = sorting("Item No.");
                     }
                     action("Retail Actions")
                     {

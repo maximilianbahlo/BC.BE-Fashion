@@ -395,7 +395,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
                         Clear(this.WarehouseShipmentHeader_GT);
                         Clear(this.PackageHeader_GT);
-                        Clear(this.EAN_GT);
+                        Clear(this.ItemReferenceGTIN);
                         Clear(this.Customer_GT);
                         Clear(this.Item_GT);
                         Clear(this.Colour_GT);
@@ -635,7 +635,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Colour_GT: Record "BET FN Colour";
-        EAN_GT: Record "BET FN EAN";
+        ItemReferenceGTIN: Record "Item Reference";
         PackageHeader_GT: Record "BET FN Package Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
         Size_GT: Record "BET FN Sizes Total";
@@ -729,7 +729,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     end;
 
-    local procedure CheckEanQty(EAN_PT: Record "BET FN EAN"; AddQty_P: Integer): Boolean
+    local procedure CheckEanQty(ItemReference: Record "Item Reference"; AddQty_P: Integer): Boolean
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         QtyPackage_L: Decimal;
@@ -739,8 +739,8 @@ page 5407509 "BET FN Scanpage Control Scng"
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
         WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
-        WarehouseShipmentLine_LT.SetRange("Item No.", EAN_PT."Item No.");
-        WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_PT."Variant Code");
+        WarehouseShipmentLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        WarehouseShipmentLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
         if WarehouseShipmentLine_LT.FindSet() then
             repeat
                 WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
@@ -748,7 +748,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 QtyWhSpt_L += WarehouseShipmentLine_LT."Qty. Outstanding";
             until WarehouseShipmentLine_LT.Next() = 0
         else begin
-            this.SetError(StrSubstNo(NoShipLineTxt, WarehouseShipmentLine_LT.GetFilters(), EAN_PT."Item No."));
+            this.SetError(StrSubstNo(NoShipLineTxt, WarehouseShipmentLine_LT.GetFilters(), ItemReference."Item No."));
             exit(false);
         end;
 
@@ -757,7 +757,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         QtyPackage_L += AddQty_P;
         if QtyPackage_L > QtyWhSpt_L then
-            this.SetError(StrSubstNo(QtyExceededTxt, QtyPackage_L, QtyWhSpt_L, EAN_PT.Code));
+            this.SetError(StrSubstNo(QtyExceededTxt, QtyPackage_L, QtyWhSpt_L, ItemReference."Item No."));
 
         exit(QtyPackage_L <= QtyWhSpt_L);
     end;
@@ -856,11 +856,11 @@ page 5407509 "BET FN Scanpage Control Scng"
             this.PackageCount_G := PackageHeader_LT.Count();
         end;
 
-        if this.EAN_GT.Code <> '' then begin
+        if this.ItemReferenceGTIN."Reference No." <> '' then begin
             WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
             WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
-            WarehouseShipmentLine_LT.SetRange("Item No.", this.EAN_GT."Item No.");
-            WarehouseShipmentLine_LT.SetRange("Variant Code", this.EAN_GT."Variant Code");
+            WarehouseShipmentLine_LT.SetRange("Item No.", this.ItemReferenceGTIN."Item No.");
+            WarehouseShipmentLine_LT.SetRange("Variant Code", this.ItemReferenceGTIN."Variant Code");
             if WarehouseShipmentLine_LT.FindSet(false) then
                 repeat
                     WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
@@ -903,7 +903,8 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         WhseShipmentLine.Reset();
         WhseShipmentLine.SetRange("No.", WarehouseShipmentHeader_GT."No.");
-        WhseShipmentLine.SetRange("Item No.", EAN_GT."Item No.");
+        WhseShipmentLine.SetRange("Item No.", ItemReferenceGTIN."Item No.");
+
         if WhseShipmentLine.FindFirst() then begin
             RecRef.GetTable(WhseShipmentLine);
             ItemID := RecRef.Field(RecRef.SystemIdNo()).Value();
@@ -960,7 +961,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         PackageLine_LT.SetRange("Document No.", this.PackageHeader_GT."No.");
         if PackageLine_LT.FindSet(false) then
             repeat
-                LogisticMgt_LC.ScannEANRetourePackage(this.PackageHeader_GT, PackageLine_LT."EAN-Code", PackageLine_LT.Quantity);
+                LogisticMgt_LC.ScannEANRetourePackage(this.PackageHeader_GT, CopyStr(PackageLine_LT."GTIN Code", 1, 20), PackageLine_LT.Quantity);
             until PackageLine_LT.Next() = 0;
 
         this.PackageHeader_GT.Delete(true);
@@ -1011,7 +1012,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
                     Clear(this.Size_GT);
-                    Clear(this.EAN_GT);
+                    Clear(this.ItemReferenceGTIN);
                     //Multiplier_G := 1;
                     this.ModeWeight_G := false;
                     this.QtyTotalToPack_G := 0;
@@ -1025,13 +1026,13 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
                     Clear(this.Size_GT);
-                    Clear(this.EAN_GT);
+                    Clear(this.ItemReferenceGTIN);
                     //Multiplier_G := 1;
                     this.ModeWeight_G := false;
                 end;
             2: // Pakettyp
                 begin
-                    Clear(this.EAN_GT);
+                    Clear(this.ItemReferenceGTIN);
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
                     Clear(this.Size_GT);
@@ -1050,7 +1051,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 begin
                     Clear(this.ShippingUnit_GT);
                     Clear(this.PackageHeader_GT);
-                    Clear(this.EAN_GT);
+                    Clear(this.ItemReferenceGTIN);
                     Clear(this.Item_GT);
                     Clear(this.Colour_GT);
                     Clear(this.Size_GT);
@@ -1230,7 +1231,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     /// </summary>
     procedure EvaluateInput()
     var
-        EAN_LT: Record "BET FN EAN";
+        ItemReferenceGTIN2: Record "Item Reference";
         PackageHeader_LT: Record "BET FN Package Header";
         ShippingUnit_LT: Record "BET FN Shipping Unit";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1371,22 +1372,26 @@ page 5407509 "BET FN Scanpage Control Scng"
                 exit;
             end;
 
-        if StrLen(this.Input_G) <= MaxStrLen(EAN_LT.Code) then
-            if EAN_LT.Get(this.Input_G) then begin                                           // GTIN
+        if StrLen(this.Input_G) <= 20 then begin
+            ItemReferenceGTIN2.Reset();
+            ItemReferenceGTIN2.BETFNSetGTINReferenceTypeFilter();
+            ItemReferenceGTIN2.SetRange("Reference No.", this.Input_G);
+
+            if ItemReferenceGTIN2.FindFirst() then begin
                 if this.CheckStep(3, this.Input_G) then begin
-                    if not this.GetItem(EAN_LT."Item No.") then begin
+                    if not this.GetItem(ItemReferenceGTIN2."Item No.") then begin
                         this.ClearValues(2);
                         exit;
                     end;
-                    if not this.GetColour(EAN_LT."Colour Code") then begin
+                    if not this.GetColour(ItemReferenceGTIN2."BET FN Colour") then begin
                         this.ClearValues(2);
                         exit;
                     end;
-                    if not this.GetSize(EAN_LT.Size) then begin
+                    if not this.GetSize(ItemReferenceGTIN2."BET FN Size") then begin
                         this.ClearValues(2);
                         exit;
                     end;
-                    if not this.CheckEanQty(EAN_LT, this.Multiplier_G) then begin
+                    if not this.CheckEanQty(ItemReferenceGTIN2, this.Multiplier_G) then begin
                         this.ClearValues(2);
                         exit;
                     end;
@@ -1394,8 +1399,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.ClearValues(2);
                         exit;
                     end;
-                    this.EAN_GT := EAN_LT;
-                    GeneralScanMgt_LC.ScannEANToPackage(this.PackageHeader_GT, this.EAN_GT.Code, this.Multiplier_G);
+                    this.ItemReferenceGTIN := ItemReferenceGTIN2;
+                    GeneralScanMgt_LC.ScannEANToPackage(this.PackageHeader_GT, CopyStr(this.ItemReferenceGTIN."Reference No.", 1, 20), this.Multiplier_G);
                     this.Hint_G := StrSubstNo(QtyOfItemScannedTxt, this.Multiplier_G, this.Item_GT."No.");
                     this.UpdateQuantities();
                     this.UpdateVASFilterItem();
@@ -1405,6 +1410,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.ClearValues(2);
                 exit;
             end;
+        end;
 
         if this.BETFNBEWarehouseSetup."Main ScanPage enable Ident No." then
             if StrLen(this.Input_G) <= MaxStrLen(IdentificationCard."No.") then
@@ -1889,7 +1895,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 begin
                     WarehouseShipmentLine_LT.Reset();
                     WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader_GT."No.");
-                    WarehouseShipmentLine_LT.SetRange("Item No.", this.EAN_GT."Item No.");
+                    WarehouseShipmentLine_LT.SetRange("Item No.", this.ItemReferenceGTIN."Item No.");
                     if WarehouseShipmentLine_LT.FindFirst() then;
 
                     ValueAddedServicesAssigned_LT.Reset();

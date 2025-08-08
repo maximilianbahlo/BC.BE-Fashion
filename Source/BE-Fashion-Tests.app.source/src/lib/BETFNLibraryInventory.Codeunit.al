@@ -133,7 +133,7 @@ codeunit 92001 "BET FN Library - Inventory"
     var
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
         BETFNSizesTotal: Record "BET FN Sizes Total";
@@ -154,8 +154,8 @@ codeunit 92001 "BET FN Library - Inventory"
 
         CreateItemVariantFN(ItemVariant, Item."No.", BETFNColour.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
 
-        // EAN
-        CreateEAN(ItemVariant, BETFNEAN);
+        // GTIN
+        CreateGTIN(ItemVariant, ItemReference);
     end;
 
     /// <summary>
@@ -202,7 +202,7 @@ codeunit 92001 "BET FN Library - Inventory"
     var
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
         BETFNSizesTotal: Record "BET FN Sizes Total";
@@ -226,8 +226,8 @@ codeunit 92001 "BET FN Library - Inventory"
             CreateAssignedColour(BETFNColoursAssigned, Item, BETFNColour);
             CreateItemVariantFN(ItemVariant, Item."No.", BETFNColour.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
 
-            // EAN
-            CreateEAN(ItemVariant, BETFNEAN);
+            // GTIN
+            CreateGTIN(ItemVariant, ItemReference);
         end;
     end;
 
@@ -493,7 +493,10 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     /// <param name="ItemVariant"></param>
     /// <param name="BETFNEAN"></param>
+    [Obsolete('#38558: replaced by CreateGTIN. Switch to the new procedure immediately.', '26.3')]
+#pragma warning disable AL0432    
     procedure CreateEAN(ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN")
+#pragma warning restore AL0432
     var
         // EAN: Record "BET FN EAN";
         StrNumber: Text;
@@ -520,6 +523,33 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNEAN.Validate("Item No.", ItemVariant."Item No.");
         BETFNEAN.Validate("Variant Code", ItemVariant.Code);
         BETFNEAN.Insert(true);
+    end;
+
+    procedure CreateGTIN(ItemVariant: Record "Item Variant"; ItemReference: Record "Item Reference")
+    var
+        StrNumber: Text;
+        i: Integer;
+    begin
+        //init random function with guid
+        LibraryRandom.Init();
+
+        if ItemVariant."BET FN Sequence" < 10 then begin
+            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
+            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 1); // first digit of variant code
+        end else begin
+            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
+            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 2); // first 2 digit of variant code
+        end;
+
+        for i := 0 to 4 do
+            StrNumber := StrNumber + Format(LibraryRandom.RandIntInRange(0, 9));
+
+        ItemReference.Init();
+        ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
+        ItemReference.Validate("Reference No.", StrNumber);
+        ItemReference.Validate("Item No.", ItemVariant."Item No.");
+        ItemReference.Validate("Variant Code", ItemVariant.Code);
+        ItemReference.Insert(true);
     end;
 
     /// <summary>

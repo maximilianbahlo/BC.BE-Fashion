@@ -25,7 +25,7 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
         ItemJournalLine_PT."BET FN Identification Nos Type" := PurchRcptLine_PT."BET FN Identification Nos Type";
         ItemJournalLine_PT."BET FN Gross Sales Price LCY" := PurchRcptLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := PurchRcptLine_PT."BET FN Label Price LCY";
-        ItemJournalLine_PT."BET FN EAN Code" := PurchRcptLine_PT."BET FN EAN Code";
+        ItemJournalLine_PT."BET FN GTIN Code" := PurchRcptLine_PT."BET FN GTIN Code";
         ItemJournalLine_PT."BET FN Season" := PurchRcptLine_PT."BET FN Season";
         ItemJournalLine_PT."BET FN Order Season" := PurchRcptLine_PT."BET FN Order Season";
         ItemJournalLine_PT."BET FN Brand" := PurchRcptLine_PT."BET FN Brand";

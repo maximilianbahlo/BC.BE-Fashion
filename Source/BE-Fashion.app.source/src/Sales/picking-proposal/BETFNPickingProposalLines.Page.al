@@ -68,6 +68,14 @@ page 5232714 "BET FN Picking Proposal Lines"
                 {
                     Editable = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTIN. Switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
+                    Editable = false;
+                    Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {

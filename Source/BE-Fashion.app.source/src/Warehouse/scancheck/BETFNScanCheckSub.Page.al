@@ -78,6 +78,15 @@ page 5407683 "BET FN Scan Check Sub"
                 {
                     ToolTip = 'Specifies the value of the EAN-Code field.';
                     StyleExpr = StyleNormalField_G;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
+                    ObsoleteTag = '26.3';
+                    Visible = false;
+                }
+                field("GTIN Code"; Rec."GTIN Code")
+                {
+                    ToolTip = 'Specifies the value of the GTIN Code field.';
+                    StyleExpr = StyleNormalField_G;
                 }
                 field(Comment; Rec.Comment)
                 {

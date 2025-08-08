@@ -597,8 +597,8 @@ page 5407555 "BET FN Item Search Mobile"
             {
                 Caption = 'GTINs';
                 ToolTip = 'Open the list of GTIN.';
-                RunObject = page "BET FN EAN List";
-                RunPageLink = "Item No." = field("Item No.");
+                RunObject = page "Item References";
+                RunPageLink = "Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN");
                 Image = BarCode;
             }
             action("Washing Labels")

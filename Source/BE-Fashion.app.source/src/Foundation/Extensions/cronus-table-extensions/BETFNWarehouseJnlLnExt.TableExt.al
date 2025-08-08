@@ -25,6 +25,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
             ToolTip = 'Specifies the EAN.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38558: replaced by BET FN GTIN. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -38,6 +41,31 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
                 end else begin
                     Validate("Variant Code", '');
                     Validate("Item No.", '');
+                end;
+            end;
+        }
+        field(5232663; "BET FN GTIN"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'GTIN Code';
+            ToolTip = 'Specifies the GTIN.';
+
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+            begin
+                if Rec."BET FN GTIN" <> '' then begin
+                    ItemReference.Reset();
+                    ItemReference.BETFNSetGTINReferenceTypeFilter();
+                    ItemReference.SetRange("Reference No.", Rec."BET FN GTIN");
+
+                    if ItemReference.FindFirst() then begin
+                        Rec.Validate("Item No.", ItemReference."Item No.");
+                        Rec.Validate("Variant Code", ItemReference."Variant Code");
+                    end;
+                end else begin
+                    Rec.Validate("Variant Code", '');
+                    Rec.Validate("Item No.", '');
                 end;
             end;
         }

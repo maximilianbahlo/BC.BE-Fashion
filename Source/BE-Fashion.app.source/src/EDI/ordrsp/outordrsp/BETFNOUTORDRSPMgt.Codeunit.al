@@ -341,9 +341,9 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         end;
 
         //EAN
-        if SalesLine_PT."BET FN EAN Code" = '' then begin
+        if SalesLine_PT."BET FN GTIN Code" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(NotFoundErr, SalesLine_PT.FieldCaption("BET FN EAN Code"), SalesLine_PT.TableCaption(), SalesLine_PT."Line No.");
+            ErrorText_L := StrSubstNo(NotFoundErr, SalesLine_PT.FieldCaption("BET FN GTIN Code"), SalesLine_PT.TableCaption(), SalesLine_PT."Line No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption(EAN));
         end;
@@ -483,7 +483,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT."Position No." := Format(NextLineNo_P);
         OUTORDRSPLine_LT."Flag Main-/Sub Item" := '';
         OUTORDRSPLine_LT."Activity Type" := '';
-        OUTORDRSPLine_LT.EAN := CopyStr(SalesLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTORDRSPLine_LT.EAN));
+        OUTORDRSPLine_LT.EAN := CopyStr(SalesLine_PT."BET FN GTIN Code", 1, MaxStrLen(OUTORDRSPLine_LT.EAN));
         OUTORDRSPLine_LT."Vendor Item No." := SalesLine_PT."No.";
         OUTORDRSPLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTORDRSPLine_LT."Customer Item No."));
         OUTORDRSPLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesLine_PT."BET FN Size Run", SalesLine_PT."BET FN Size");
