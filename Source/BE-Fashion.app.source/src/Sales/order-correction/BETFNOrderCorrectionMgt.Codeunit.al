@@ -338,6 +338,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     var
         PurchaseLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
+        NewSalesLine: Record "Sales Line";
+        NewLineNo: Integer;
         LineNoNotKnownErr: Label 'Line No. ist not known.';
     begin
         case DocumentTableNo_P of
@@ -347,10 +349,21 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     SalesLine_LT.SetRange("Document Type", DocumentType_P);
                     SalesLine_LT.SetRange("Document No.", DocumentNo_P);
                     SalesLine_LT.SetFilter("Line No.", '>%1', DocumentLineNo_P);
-                    if SalesLine_LT.FindFirst() then
-                        exit(DocumentLineNo_P + Round((SalesLine_LT."Line No." - DocumentLineNo_P) / 2, 1))
-                    else
-                        exit(DocumentLineNo_P + 10000);
+                    if SalesLine_LT.FindFirst() then begin
+                        NewLineNo := DocumentLineNo_P + Round((SalesLine_LT."Line No." - DocumentLineNo_P) / 2, 1);
+                        NewSalesLine.Reset();
+                        NewSalesLine.SetRange("Document Type", SalesLine_LT."Document Type");
+                        NewSalesLine.SetRange("Document No.", SalesLine_LT."Document No.");
+                        NewSalesLine.SetRange("Line No.", NewLineNo);
+                        if NewSalesLine.IsEmpty then
+                            exit(NewLineNo)
+                        else begin
+                            SalesLine_LT.SetRange("Line No.");
+                            SalesLine_LT.FindLast();
+                            exit(SalesLine_LT."Line No." + 10000);
+                        end;
+                    end;
+                    exit(DocumentLineNo_P + 10000);
                 end;
             Database::"Purchase Line":
                 begin
