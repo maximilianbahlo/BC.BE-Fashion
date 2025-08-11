@@ -10,6 +10,9 @@ page 5138726 "BET FN Collection"
     PageType = ListPlus;
     SourceTable = "BET FN Collection Header";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38540 - Pending removal - Use new page "BET FN Collection Card" instead';
+    ObsoleteTag = '26.3';
 
     layout
     {

@@ -7,7 +7,7 @@ page 5138724 "BET FN Collections List"
 
     ApplicationArea = All;
     Caption = 'Collections';
-    CardPageId = "BET FN Collection";
+    CardPageId = "BET FN Collection Card";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Collection Header";

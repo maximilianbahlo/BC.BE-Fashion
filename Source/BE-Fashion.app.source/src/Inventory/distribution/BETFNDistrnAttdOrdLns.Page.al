@@ -13,6 +13,9 @@ page 5079298 "BET FN Distrn Attd Ord Lns"
     PageType = List;
     SourceTable = "Sales Line";
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#38540 - Pending removal - Page will be removed. "Sales Line" can be used instead.';
+    ObsoleteTag = '26.3';
 
     layout
     {
