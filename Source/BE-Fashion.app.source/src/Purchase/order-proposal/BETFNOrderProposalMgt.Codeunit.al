@@ -367,6 +367,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             if OrderProposalHeader_PT."Vendor Filter" <> '' then
                 SalesLineOrdProp_LQ.SetFilter(VendorNoFilter, OrderProposalHeader_PT."Vendor Filter");
 
+            OnBuildBufferFilterSalesLine(OrderProposalHeader_PT, SalesLineOrdProp_LQ);
 
             SalesLineOrdProp_LQ.Open();
             while SalesLineOrdProp_LQ.Read() do begin
@@ -404,6 +405,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 if InventoryPerLocation_LQ.Read() then
                     OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
 
+                OnBuildBufferBeforeInsertModel(OrderProposalHeader_PT, OrderProposalLine_PTT);
+
                 OrderProposalLine_PTT.Insert();
             end;
             SalesLineOrdProp_LQ.Close();
@@ -427,6 +430,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 BETFNPurchCompOrdPrps.SetFilter(Component_Buy_from_Vendor_No_, OrderProposalHeader_PT."Vendor Filter");
 
             BETFNPurchCompOrdPrps.SetRange(Providing_Date, 0D, OrderProposalHeader_PT."Purch.-Comp. until Provi.-Date");
+
+            OnBuildBufferFilterComponentLine(OrderProposalHeader_PT, BETFNPurchCompOrdPrps);
+
             BETFNPurchCompOrdPrps.Open();
             while BETFNPurchCompOrdPrps.Read() do
                 if BETFNPurchCompOrdPrps.Outstanding_Quantity__Base_ > 0 then begin
@@ -477,6 +483,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                         InventoryPerLocation_LQ.Open();
                         if InventoryPerLocation_LQ.Read() then
                             OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
+
+                        OnBuildBufferBeforeInsertComponent(OrderProposalHeader_PT, OrderProposalLine_PTT);
+
                         OrderProposalLine_PTT.Insert();
                     end;
                 end;
@@ -718,6 +727,26 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateOrderProposal(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBuildBufferFilterSalesLine(BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var BETFNSalesLineOrdPrpsl: Query "BET FN Sales Line Ord Prpsl")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBuildBufferFilterComponentLine(BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var BETFNPurchCompOrdPrps: Query "BET FN Purch Comp Ord Prps")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBuildBufferBeforeInsertModel(BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBuildBufferBeforeInsertComponent(BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
     begin
     end;
 }
