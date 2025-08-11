@@ -52,6 +52,9 @@ query 5232710 "BET FN Sales Line Ord Prpsl"
                 filter(ItemCategoryFilter; "Item Category Code")
                 {
                 }
+                filter(CollectionFilter; "BET FN Collection")
+                {
+                }
                 column(No_2; "No. 2")
                 {
                 }
