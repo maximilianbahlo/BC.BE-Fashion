@@ -162777,6 +162777,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateDocuments - NamedType CreateDocumentsQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3319494071 - Method 1392988876 - NamedType 3788231779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cannot create documents because no Replenishment Lines were found.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateDocuments - NamedType NoReplenishmentLinesErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3319494071 - Method 4046237717 - NamedType 1191818340" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no Related Customer for location %1.</source>
           <target state="translated">Für den Lagerort %1 gibt es keinen zugehörigen Kunden.</target>
@@ -163632,7 +163638,6 @@
         <trans-unit id="Codeunit 2014341560 - Method 17461940 - NamedType 1813570776" size-unit="char" translate="yes" xml:space="preserve">
           <source>Not allowed to this:\item: %1\colour: %2\sizerun: %3\size: %4\GTIN: %5\\In Line: %6</source>
           <target state="needs-adaptation">Das ist nicht erlaubt:\item: %1\colour: %2\sizerun: %3\size: %4\EAN: %5\\In Line: %6</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">item %1, colour %2, sizerun %3, size %4, GTIN %5, LineNo %6</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ControlScan - NamedType NotAllowedToScanErr</note>
         </trans-unit>
@@ -177053,9 +177058,10 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Purchase - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1229281184 - Method 3245603402 - NamedType 4132650484" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Field %1 in data record %2 cannot be empty.</source>
-          <target state="translated">Feld %1 in Datentabelle %2 darf nicht leer sein.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Fieldname, %2 = Document No.</note>
+          <source>Field %1 in data record %2 %3 cannot be empty.</source>
+          <target state="translated">Feld %1 in Datentabelle %2 %3 darf nicht leer sein.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldname, %2 = Document Caption, %3 = Document No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Currency Plan Purchase - Method OnAfterGetRecord - NamedType FieldIsEmptyErr</note>
         </trans-unit>
         <trans-unit id="Page 1229281184 - Control 567887726 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
