@@ -66,6 +66,7 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         Item_LT: Record Item;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        IsHandled: Boolean;
     begin
         Clear(ItemJnlLine_PT);
         ItemJnlLine_PT.Reset();
@@ -82,8 +83,11 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
         ItemJnlLine_PT."Document Line No." := QualityCheckLine_PT."Line No.";
         ItemJnlLine_PT."BET FN Origin Purchase Ord No" := QualityCheckLine_PT."Order No.";
 
-        if Item_LT.Get(QualityCheckLine_PT."Item No.") then
-            ItemJnlLine_PT.Validate("Shortcut Dimension 1 Code", Item_LT."Global Dimension 1 Code");
+        IsHandled := false;
+        OnCreateItemJnlLineNegAdjBeforeGetItem(ItemJnlLine_PT, QualityCheckLine_PT, Item_LT, IsHandled);
+        if not IsHandled then
+            if Item_LT.Get(QualityCheckLine_PT."Item No.") then
+                ItemJnlLine_PT.Validate("Shortcut Dimension 1 Code", Item_LT."Global Dimension 1 Code");
 
         QualityCheckSetup_LT.Get();
         if QualityCheckSetup_LT."Quality Check Doc.PostingGroup" = '' then
@@ -119,6 +123,11 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostNegAdjustmentsLine(var ItemJournalLine: Record "Item Journal Line"; BETFNQualityCheckLine: Record "BET FN Quality Check Line"; BETFNQualityCheckHeader: Record "BET FN Quality Check Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateItemJnlLineNegAdjBeforeGetItem(var ItemJnlLine_PT: Record "Item Journal Line"; QualityCheckLine_PT: Record "BET FN Quality Check Line"; var Item_PT: Record Item; var IsHandled: Boolean)
     begin
     end;
 }

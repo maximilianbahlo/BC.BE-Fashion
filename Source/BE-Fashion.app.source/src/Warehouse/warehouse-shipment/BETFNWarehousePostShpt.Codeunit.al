@@ -1721,6 +1721,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     SalesHeader_LT."Document Date" := WorkDate();
                     SalesHeader_LT."Posting Date" := WorkDate();
+
+                    OnSalesHdrBeforeValidateCustomerNo(PostedWhseShpmtHeader_PT, SalesHeader_LT, SalesShipmentHeader_LT);  // use this to prevent the confirmation dialog by using "SetHideValidationDialog" on the Sales Header
                     SalesHeader_LT.Validate("Sell-to Customer No.", SalesShipmentHeader_LT."Sell-to Customer No.");
 
                     if SalesHeader_LT."Bill-to Customer No." <> SalesShipmentHeader_LT."Bill-to Customer No." then
@@ -1929,6 +1931,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertTempSalesInvoice(var SalesHeader: Record "Sales Header"; var TempSalesHeaderCreated: Record "Sales Header" temporary; var HeaderInserted_L: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSalesHdrBeforeValidateCustomerNo(PostedWhseShpmtHeader: Record "Posted Whse. Shipment Header"; var SalesHeader: Record "Sales Header"; SalesShipmentHeader: Record "Sales Shipment Header")
     begin
     end;
 }

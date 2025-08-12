@@ -404,6 +404,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         NextLineNo_L: Integer;
         UnknownBarcodeErr: Label 'Unknown Barcode.';
         Type_L: Option " ",Package,"Posted Package",Warehouse,"Posted Warehouse";
+        IsHandled: Boolean;
     begin
         //Cancel_P vorgesehen, nicht umgesetzt
         if Barcode_P = '' then
@@ -414,6 +415,11 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         FreightDocumentLine_LT.SetRange("Document No.", FreightDocumentHeader_PT."No.");
         if FreightDocumentLine_LT.FindLast() then;
         NextLineNo_L := FreightDocumentLine_LT."Line No." + 10000;
+
+        IsHandled := false;
+        OnInsertFreightDocumentLineFromScanfieldBeforeGetDocument(FreightDocumentHeader_PT, Barcode_P, NextLineNo_L, Cancel_P, IsHandled);
+        if IsHandled then
+            exit;
 
         case true of
             PackageHeader_LT.Get(Barcode_P):
@@ -817,6 +823,11 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertSourceDocument(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var NextLineNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertFreightDocumentLineFromScanfieldBeforeGetDocument(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Barcode_P: Code[20]; var NextLineNo_L: Integer; Cancel_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

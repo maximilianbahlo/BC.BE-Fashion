@@ -18,7 +18,13 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         PurchLineBuffer_LT: Record "Purchase Line";
         WhseReceiptLine: Record "Warehouse Receipt Line";
         WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeAdviceLine2ReceiptLine(WhseReceiptHeader, AdviceLine, IsHandled);
+        if IsHandled then
+            exit;
+
         WhseReceiptLine.Reset();
         WhseReceiptLine."No." := WhseReceiptHeader."No.";
         WhseReceiptLine.SetRange(WhseReceiptLine."No.", WhseReceiptLine."No.");
@@ -60,7 +66,11 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         WhseReceiptLine."BET FN Order No" := AdviceLine."Source No.";
         WhseReceiptLine."BET FN Order Line No" := AdviceLine."Source Line No.";
 
-        UpdateReceiptLine(WhseReceiptLine, WhseReceiptHeader);
+
+        IsHandled := false;
+        OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine(WhseReceiptLine, WhseReceiptHeader, IsHandled);
+        if not IsHandled then
+            UpdateReceiptLine(WhseReceiptLine, WhseReceiptHeader);
         CreateReceiptLine(WhseReceiptLine);
 
     end;
@@ -158,6 +168,16 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterWhseReceiptLineInsert(var WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAdviceLine2ReceiptLine(WhseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine(var WhseReceiptLine: Record "Warehouse Receipt Line"; WhseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
     begin
     end;
 }

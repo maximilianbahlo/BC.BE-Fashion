@@ -134,11 +134,17 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     procedure FillFNFieldsOnRelease(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
     begin
+        OnBeforeFillFNFieldsOnRelease(WarehouseShipmentHeader_PT, WarehouseShipmentLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
+        FashionSetup_LT.Get();
+
         // FN Felder bei Release füllen
         WarehouseShipmentLine_PT.FindSet(true);
         repeat
-            FashionSetup_LT.Get();
             if FashionSetup_LT."Init. Whse. Qty. to Ship" then
                 WarehouseShipmentLine_PT.Validate("Qty. to Ship", 0);
             WarehouseShipmentLine_PT."BET FN Header Status" := WarehouseShipmentHeader_PT.Status;
@@ -153,11 +159,17 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     procedure FillFNFieldsOnReopen(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        IsHandled: Boolean;
     begin
         // FN Felder bei Reopen füllen
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         WarehouseShipmentLine_LT.SetFilter(Quantity, '<>0');
+
+        OnFillFnFieldsOnReopenBeforeFindWhseShpLn(WarehouseShipmentHeader_PT, WarehouseShipmentLine_LT, IsHandled);
+        if IsHandled then
+            exit;
+
         WarehouseShipmentLine_LT.FindSet(true);
         repeat
             WarehouseShipmentLine_LT.Validate("Qty. to Ship", 0);
@@ -282,6 +294,16 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         WhsePickRequest.SetRange(Status, WhsePickRequest.Status::Open);
         if not WhsePickRequest.IsEmpty() then
             WhsePickRequest.DeleteAll(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillFnFieldsOnReopenBeforeFindWhseShpLn(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillFNFieldsOnRelease(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 

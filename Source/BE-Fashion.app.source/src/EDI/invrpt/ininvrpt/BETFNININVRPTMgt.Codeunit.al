@@ -982,8 +982,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         PostingDate_L: Date;
+        IsHandled: Boolean;
         ProcessTransferTxt: Label 'Process Transfer';
     begin
+        OnBeforeProcessTransfer(ININVRPTHeader_PT, UpdateHeader_P, ShowDialog_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ININVRPTHeader_PT.TestField("Process Transfer");
 
         ININVRPTLine_LT.Reset();
@@ -1882,6 +1887,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEDIPartnerFromGLN(GLN: Text[13])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessTransfer(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 

@@ -315,6 +315,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ItemFilter_L: Text[250];
         SeasonFilter_L: Text[250];
         VendorFilter_L: Text[250];
+        SkipLocationFilter: Boolean;
     begin
 
         NextLineNo_L := 0;
@@ -343,13 +344,17 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
         CheckPriceGroupFilter(ControllingMatrix_PT);
         if (ControllingMatrix_PT.GetFilter("Price Group Filter") <> '') and
-           (ControllingMatrix_PT.GetFilter("Location Filter") = '')
-        then
-            LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
+           (ControllingMatrix_PT.GetFilter("Location Filter") = '') then begin
+            SkipLocationFilter := false;
+            OnCreateMatrixByItemBeforeGetLocationFilter(ControllingMatrix_PT, CompanyFilter_L, LocationFilter_L, SkipLocationFilter);
+            if not SkipLocationFilter then
+                LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
+        end;
 
         GetFilterForAdviceLocation(LocationFilter_L);
         ControllingMatrix_PT.SetFilter("Location Filter", LocationFilter_L);
         OnlyWithInventory_L := ControllingMatrix_PT."Only With Inventory";
+        OnCreateMatrixByItemBeforeFindItem(ControllingMatrix_PT, Item_LT, ShowIgnoredItems_P);
         if Item_LT.FindSet() then begin
             Total_G := Item_LT.Count();
             repeat
@@ -445,6 +450,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ItemFilter_L: Text[250];
         SeasonFilter_L: Text[250];
         VendorFilter_L: Text[250];
+        SkipLocationFilter: Boolean;
     begin
         NextLineNo_L := 0;
         xItemNo_L := '';
@@ -465,7 +471,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         if ItemFilter_L <> '' then
             Item_LT.SetFilter("No.", ItemFilter_L);
 
-
         if not ShowIgnoredItems_P then
             Item_LT.SetRange("BET FN In Seas Show Item Trkg", true);
 
@@ -483,14 +488,18 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
         CheckPriceGroupFilter(ControllingMatrix_PT);
         if (ControllingMatrix_PT.GetFilter("Price Group Filter") <> '') and
-           (ControllingMatrix_PT.GetFilter("Location Filter") = '')
-        then
-            LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
+           (ControllingMatrix_PT.GetFilter("Location Filter") = '') then begin
+            SkipLocationFilter := false;
+            OnCreateMatrixByItemColourBeforeGetLocationFilter(ControllingMatrix_PT, CompanyFilter_L, LocationFilter_L, SkipLocationFilter);
+            if not SkipLocationFilter then
+                LocationFilter_L := GetLocationFilterFromPriceGroup(CopyStr(ControllingMatrix_PT.GetFilter("Price Group Filter"), 1, 10), CompanyFilter_L);
+        end;
 
         GetFilterForAdviceLocation(LocationFilter_L);
         ControllingMatrix_PT.SetFilter("Location Filter", LocationFilter_L);
         OnlyWithInventory_L := ControllingMatrix_PT."Only With Inventory";
 
+        OnCreateMatrixByItemColourBeforeFindItem(ControllingMatrix_PT, Item_LT, ShowIgnoredItems_P);
         if Item_LT.FindSet() then begin
             Total_G := Item_LT.Count();
             repeat
@@ -596,7 +605,13 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ItemFilter_L: Text[250];
         SeasonFilter_L: Text[250];
         VendorFilter_L: Text[250];
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateMatrixByItemCat(ControllingMatrix_PT, Summarized_P, IsHandled);
+        if IsHandled then
+            exit;
+
         NextLineNo_L := 0;
         xItemCategory_L := '';
 
@@ -2886,11 +2901,16 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     local procedure CheckMinFiltering(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
     var
+        IsHandled: Boolean;
         ParameterNeedsToBeFilteredErr: Label 'One of the following parameters needs to be filtered:\\%1\%2', Comment = '%1 %2';
     begin
+        IsHandled := false;
+        OnBeforeCheckMinFiltering(InSeasonControllingMatrix_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         if (InSeasonControllingMatrix_PT.GetFilter("Season Filter") = '') and
-           (InSeasonControllingMatrix_PT.GetFilter("Item No. Filter") = '')
-        then
+           (InSeasonControllingMatrix_PT.GetFilter("Item No. Filter") = '') then
             Error(ParameterNeedsToBeFilteredErr,
               InSeasonControllingMatrix_PT.FieldCaption("Item No. Filter"),
               InSeasonControllingMatrix_PT.FieldCaption("Season Filter"));
@@ -3123,6 +3143,36 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfRedExist(var TempBETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary; var DocumentNo: Code[20]; var LineNo: Integer; var ReductionGrossSalesPrice: Decimal; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateMatrixByItemBeforeGetLocationFilter(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; var CompanyFilter_P: Text; var LocationFilter_P: Text; var SkipLocationFilter: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateMatrixByItemBeforeFindItem(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; var Item_PT: Record Item; ShowIgnoredItems_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateMatrixByItemColourBeforeGetLocationFilter(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; var CompanyFilter_P: Text; var LocationFilter_P: Text; var SkipLocationFilter: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateMatrixByItemColourBeforeFindItem(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; var Item_PT: Record Item; ShowIgnoredItems_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckMinFiltering(var InSeasonControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateMatrixByItemCat(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; Summarized_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

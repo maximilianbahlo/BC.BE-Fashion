@@ -614,7 +614,10 @@ table 5079291 "BET FN Distribution Hdr Sale"
         CalledQtyTxt: Label 'Called Qty.';
         OrderQtyLotsTxt: Label 'Order Qty. /Lots';
     begin
+#pragma warning disable AL0432
         OnBeforeFillOutboundLine(DistribHead_PT, IsHandled);
+#pragma warning restore AL0432
+        OnBeforeFillOutboundLine2(DistribHead_PT, TempColour_GT, IsHandled);
         if IsHandled then
             exit;
 
@@ -865,7 +868,10 @@ table 5079291 "BET FN Distribution Hdr Sale"
         IsHandled: Boolean;
         BranchNoTxt: Label 'Branch No.:';
     begin
+#pragma warning disable AL0432
         OnBeforeFillBranchLine(DistribHead_PT, IsHandled);
+#pragma warning restore AL0432
+        OnBeforeFillBranchLine2(DistribHead_PT, TempColour_GT, IsHandled);
         if IsHandled then
             exit;
 
@@ -1704,7 +1710,13 @@ table 5079291 "BET FN Distribution Hdr Sale"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Use OnBeforeFillOutboundLine2 instead.', '26.3')]
     local procedure OnBeforeFillOutboundLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillOutboundLine2(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var TempColour_PT: Record "BET FN Colours Assigned" temporary; var IsHandled: Boolean)
     begin
     end;
 
@@ -1714,7 +1726,13 @@ table 5079291 "BET FN Distribution Hdr Sale"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Use OnBeforeFillBranchLine2 instead.', '26.3')]
     local procedure OnBeforeFillBranchLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillBranchLine2(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var TempColour_PT: Record "BET FN Colours Assigned" temporary; var IsHandled: Boolean)
     begin
     end;
 
@@ -1722,5 +1740,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
     local procedure OnCreateSalesHeaderfromSourceSalesHeader2(var SalesHeader_PT: Record "Sales Header"; var SourceSalesHeader_PT: Record "Sales Header"; var DistribLineBranch_PT: Record "BET FN Distribution Line Sale"; var DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     begin
     end;
+
 }
 

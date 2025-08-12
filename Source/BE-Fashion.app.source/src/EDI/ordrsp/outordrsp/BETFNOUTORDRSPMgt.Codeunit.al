@@ -229,6 +229,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         NoOrderLineWithOutstandingQtyExistingErr: Label 'No Order Line with outstanding quantity existing.';
         PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
         EDIErrorCodesSetup_LT.Get();
@@ -238,11 +239,14 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         EDIExportHandler_PT."Has Error" := false;
 
         //Prüfung ob freigegeben
-        if SalesHeader_PT.Status <> SalesHeader_PT.Status::Released then begin
-            EDIExportHandler_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderStatusErr, SalesHeader_PT."No.", SalesHeader_PT.Status::Released), '');
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesOrderBeforeCheckRelease(EDIExportHandler_PT, SalesHeader_PT, EDIErrorCodesSetup_LT, IsHandled);
+        if not IsHandled then
+            if SalesHeader_PT.Status <> SalesHeader_PT.Status::Released then begin
+                EDIExportHandler_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderStatusErr, SalesHeader_PT."No.", SalesHeader_PT.Status::Released), '');
+            end;
 
         //Zeilen überprüfen
         SalesLine_LT.Reset();
@@ -551,6 +555,11 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesOrderBeforeCheckRelease(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; EDIErrorCodesSetup_PT: Record "BET FN EDI Error Codes Setup"; var IsHandled: Boolean)
     begin
     end;
 

@@ -80,11 +80,15 @@ codeunit 5079203 "BET FN Advice Mgt"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        SkipDefaultFnTestFields: Boolean;
     begin
         PostedWhseReceiptLine.TestField("BET FN Order No");
 
         Location.Get(PostedWhseReceiptHeader."Location Code");
-        Location.TestField("BET FN Advice Def Target Loc");
+        SkipDefaultFnTestFields := false;
+        OnCreateOrFindAdvHdrBeforeTestfields(PostedWhseReceiptHeader, PostedWhseReceiptLine, Location, SkipDefaultFnTestFields);
+        if not SkipDefaultFnTestFields then
+            Location.TestField("BET FN Advice Def Target Loc");
 
         BETFNAdviceHeader.Reset();
         BETFNAdviceHeader.SetCurrentKey("Posted Whs. Receipt No.");
@@ -410,10 +414,12 @@ codeunit 5079203 "BET FN Advice Mgt"
                     BETFNAdviceLine2."Outstanding Quantity (Base)" := 0;
                     BETFNAdviceLine2."Qty. to Receive Total" := 0;
                     BETFNAdviceLine2."Qty. to Receive (Base)" := 0;
+                    OnPostReceiveTransferAdvLineNegativeOutstQty(BETFNAdviceHeader, BETFNAdviceLine2);
                 end else
                     if not FinishAdviceAfterTransfer then begin
                         BETFNAdviceLine2."Qty. to Receive Total" := 0;
                         BETFNAdviceLine2."Qty. to Receive (Base)" := 0;
+                        OnPostReceiveTransferAdvLinePositiveOutstQty(BETFNAdviceHeader, BETFNAdviceLine2);
                     end;
 
                 BETFNAdviceLine2.Modify();
@@ -1596,6 +1602,21 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateAdvDocFromPostedWhseRcptTestfields(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var Location: Record Location; var SkipDefaultFnTestFields: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOrFindAdvHdrBeforeTestfields(PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; Location: Record Location; var SkipDefaultFnTestFields: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostReceiveTransferAdvLineNegativeOutstQty(BETFNAdviceHeader: Record "BET FN Advice Header"; var BETFNAdviceLine2: Record "BET FN Advice Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostReceiveTransferAdvLinePositiveOutstQty(BETFNAdviceHeader: Record "BET FN Advice Header"; var BETFNAdviceLine2: Record "BET FN Advice Line")
     begin
     end;
 }

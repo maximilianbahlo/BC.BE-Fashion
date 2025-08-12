@@ -82,7 +82,12 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         LocationCode_L: Code[10];
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateKeepInStockQtyFromSalesOrder(SalesHeader_PT, DoNotDeleteExistingKeepInStockQty_P, IsHandled);
+        if IsHandled then
+            exit;
         if not SalesHeader_PT."BET FN Transfer Customer" and not SalesHeader_PT."BET FN Shadow Loc Customer" then
             exit;
 
@@ -305,6 +310,11 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertCreateKeepInStockQtyFromDistribPurchase(var BETFNKeepinStockQties: Record "BET FN Keep In Stock Qties"; var BETFNDistributionHdrPurchase: Record "BET FN Distribution Hdr Purch"; BETFNDistributionLinePurchase: Record "BET FN Distribution Line Purch"; StartDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateKeepInStockQtyFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; DoNotDeleteExistingKeepInStockQty_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

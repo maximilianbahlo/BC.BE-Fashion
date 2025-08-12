@@ -117,6 +117,7 @@ codeunit 5079410 "BET FN Item Functions"
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."EAN Codes" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("EAN Codes"));
+        OnCreateEANCardsBeforeFindItemVariant(ItemVariant, Item);
         if ItemVariant.Find('-') then
             repeat
                 BETFNEAN2.Reset();
@@ -152,18 +153,19 @@ codeunit 5079410 "BET FN Item Functions"
                     if BETFNColoursAssigned.FindFirst() then
                         BETFNEAN."Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
 
-                    Vendor.Get(Item."Vendor No.");
-                    if Vendor."BET FN Use Vendor Colours" then begin
-                        BETFNVendorColoursAssigned.Reset();
-                        BETFNVendorColoursAssigned.SetRange("Item No.", Item."No.");
-                        BETFNVendorColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
-                        BETFNVendorColoursAssigned.SetRange("Vendor No.", Item."Vendor No.");
-                        if BETFNVendorColoursAssigned.Find('-') and (BETFNVendorColoursAssigned.Next() = 0) then begin
-                            BETFNEAN."Vendor Colour" := BETFNVendorColoursAssigned."Vendor Colour Code";
-                            BETFNEAN."Vendor Colour Desription" := BETFNVendorColoursAssigned."Vendor Colour Description";
+                    if Vendor.Get(Item."Vendor No.") then
+                        if Vendor."BET FN Use Vendor Colours" then begin
+                            BETFNVendorColoursAssigned.Reset();
+                            BETFNVendorColoursAssigned.SetRange("Item No.", Item."No.");
+                            BETFNVendorColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
+                            BETFNVendorColoursAssigned.SetRange("Vendor No.", Item."Vendor No.");
+                            if BETFNVendorColoursAssigned.Find('-') and (BETFNVendorColoursAssigned.Next() = 0) then begin
+                                BETFNEAN."Vendor Colour" := BETFNVendorColoursAssigned."Vendor Colour Code";
+                                BETFNEAN."Vendor Colour Desription" := BETFNVendorColoursAssigned."Vendor Colour Description";
+                            end;
                         end;
-                    end;
 
+                    OnCreateEANCardsBeforeInsert(BETFNEAN, ItemVariant, Item, Vendor, BETFNColoursAssigned, BETFNVendorColoursAssigned, BETFNFashionSetup);
                     BETFNEAN.Insert();
                 end;
             until ItemVariant.Next() = 0
@@ -1010,6 +1012,18 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateVATBusPostingGrPrice(var Item: Record Item; var xItem: Record Item; CurrFieldNo_P: Integer; ItemCategory: Record "Item Category"; var SkipVATBusPostingGrPrice: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateEANCardsBeforeFindItemVariant(var ItemVariant: Record "Item Variant"; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
+    local procedure OnCreateEANCardsBeforeInsert(var BETFNEAN: Record "BET FN EAN"; ItemVariant: Record "Item Variant"; Item: Record Item; Vendor: Record Vendor; BETFNColoursAssigned: Record "BET FN Colours Assigned"; BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; BETFNFashionSetup: Record "BET FN Fashion Setup")
+#pragma warning restore AL0432
     begin
     end;
 }

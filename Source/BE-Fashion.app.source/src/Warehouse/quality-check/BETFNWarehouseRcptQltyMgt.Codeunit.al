@@ -116,6 +116,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                 QualityCheckLine_LT."Whse Receipt Line No." := PostedWhseReceiptLine_PT."Whse Receipt Line No.";
                 QualityCheckLine_LT."Posted Whse. Receipt No." := PostedWhseReceiptLine_PT."No.";
                 QualityCheckLine_LT."Posted Whse Receipt Line No." := PostedWhseReceiptLine_PT."Line No.";
+                OnCreateQualityCheckDocumentFromPostedWhseReceiptLineBeforeInsertQualityCheckLine(QualityCheckLine_LT, QualityCheckHeader_LT, PostedWhseReceiptLine_PT);
                 QualityCheckLine_LT.Insert();
             end;
         end;
@@ -240,7 +241,13 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     end;
 
     procedure FinishQualityCheckDocument(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFinishQualityCheckDocument(QualityCheckHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
         if not QualityCheckHeader_PT.Finished then begin
             CheckAllChecks(QualityCheckHeader_PT);
 
@@ -305,6 +312,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         if not AssQualityCheckLineCrit_LT.IsEmpty() then
             Error(OpenChecksErr);
     end;
+
 
     procedure CallCreateTransferOrderFromQC(QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
@@ -456,6 +464,16 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckAllChecks(BETFNQualityCheckHeader: Record "BET FN Quality Check Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateQualityCheckDocumentFromPostedWhseReceiptLineBeforeInsertQualityCheckLine(var QualityCheckLine_PT: Record "BET FN Quality Check Line"; QualityCheckHeader_PT: Record "BET FN Quality Check Header"; var PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishQualityCheckDocument(var QualityCheckHeader_PT: Record "BET FN Quality Check Header"; var IsHandled: Boolean)
     begin
     end;
 }

@@ -1196,18 +1196,21 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             end;
 
         //2. GTIN prüfen
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", PhysInvtRecordingLine_PT."BET FN GTIN Code Phys Inv File");
-
-        if not ItemReference.FindFirst() then begin
-            PhysInvtRecordingLine_PT."BET FN Has Error" := true;
-            PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("BET FN GTIN Code Phys Inv File"), 1, 250));
-            PhysInvtRecordingLine_PT.Modify();
-            exit(false);
-        end else begin
-            PhysInvtRecordingLine_PT.Validate("Item No.", ItemReference."Item No.");
-            PhysInvtRecordingLine_PT.Validate("Variant Code", ItemReference."Variant Code");
+        IsHandled := false;
+        OnCheckInventoryRecordingLineBeforeCheckGtin(PhysInvtRecordingHeader_PT, PhysInvtRecordingLine_PT, IsHandled);
+        if not IsHandled then begin
+          ItemReference.Reset();
+          ItemReference.BETFNSetGTINReferenceTypeFilter();
+          ItemReference.SetRange("Reference No.", PhysInvtRecordingLine_PT."BET FN GTIN Code Phys Inv File");
+          if not ItemReference.FindFirst() then begin
+              PhysInvtRecordingLine_PT."BET FN Has Error" := true;
+              PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("BET FN GTIN Code Phys Inv File"), 1, 250));
+              PhysInvtRecordingLine_PT.Modify();
+              exit(false);
+          end else begin
+              PhysInvtRecordingLine_PT.Validate("Item No.", ItemReference."Item No.");
+              PhysInvtRecordingLine_PT.Validate("Variant Code", ItemReference."Variant Code");
+          end;
         end;
 
         //3. Überprüfung der Menge
@@ -1346,8 +1349,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
         ErrorText_L: Text[250];
+        IsHandled: Boolean;
     begin
         // Berechnet die laut System vorh. Artikel und deren erw. Mengen
+        IsHandled := false;
+        OnBeforeCalcPhysInvOrderByQuery(PhysInventoryOrderHeader_PT, Item_PT, IsHandled);
+        if IsHandled then
+            exit;
 
         Clear(PhysInventoryItemLocation_LQ);
 
@@ -1489,6 +1497,16 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckLocationCode(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckInventoryRecordingLineBeforeCheckGtin(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcPhysInvOrderByQuery(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var Item_PT: Record Item; var IsHandled: Boolean)
     begin
     end;
 }

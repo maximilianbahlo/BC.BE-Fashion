@@ -514,7 +514,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //Warenausgangsdatum übertragen
         INORDERSLine_PT."Delivery Date (internal)" := INORDERSHeader_PT."First Delivery Date (internal)";
-
+        OnCheckINORDERSLineBeforeModify(INORDERSLine_PT, INORDERSHeader_PT, EDIErrorCodesSetup_LT, EDIPartner_LT);
         INORDERSLine_PT.Modify();
         exit(not INORDERSLine_PT."Has Error");
     end;
@@ -790,6 +790,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     local procedure CreateSalesHeaderFromINORDERS(var SalesHeader_PT: Record "Sales Header"; var INORDERSHeader_PT: Record "BET FN IN ORDERS Header")
     var
         Customer_LT: Record Customer;
+        IsHandled: Boolean;
     begin
         SalesHeader_PT.Init();
         SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::Order;
@@ -812,20 +813,27 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         else begin
             if SalesHeader_PT."Ship-to Code" <> '' then
                 SalesHeader_PT.Validate("Ship-to Code", '');
-            SalesHeader_PT."Ship-to Name" := CopyStr(INORDERSHeader_PT."Consignee Name", 1, MaxStrLen(SalesHeader_PT."Ship-to Name"));
-            SalesHeader_PT."Ship-to Address" := CopyStr(INORDERSHeader_PT."Consignee Address", 1, MaxStrLen(SalesHeader_PT."Ship-to Address"));
-            SalesHeader_PT."Ship-to City" := CopyStr(INORDERSHeader_PT."Consignee City", 1, MaxStrLen(SalesHeader_PT."Ship-to City"));
-            SalesHeader_PT."Ship-to Post Code" := CopyStr(INORDERSHeader_PT."Consignee Post Code", 1, MaxStrLen(SalesHeader_PT."Ship-to Post Code"));
+            IsHandled := false;
+            OnCrtSlsHdrFromINORDEROnBeforeShipToCodeValidate(SalesHeader_PT, INORDERSHeader_PT, IsHandled);
+            if not IsHandled then begin
+                SalesHeader_PT."Ship-to Name" := CopyStr(INORDERSHeader_PT."Consignee Name", 1, MaxStrLen(SalesHeader_PT."Ship-to Name"));
+                SalesHeader_PT."Ship-to Address" := CopyStr(INORDERSHeader_PT."Consignee Address", 1, MaxStrLen(SalesHeader_PT."Ship-to Address"));
+                SalesHeader_PT."Ship-to City" := CopyStr(INORDERSHeader_PT."Consignee City", 1, MaxStrLen(SalesHeader_PT."Ship-to City"));
+                SalesHeader_PT."Ship-to Post Code" := CopyStr(INORDERSHeader_PT."Consignee Post Code", 1, MaxStrLen(SalesHeader_PT."Ship-to Post Code"));
+            end;
         end;
 
-        if SalesHeader_PT."BET FN Transfer Customer" <> INORDERSHeader_PT."Transfer Customer" then begin
-            SalesHeader_PT."BET FN Transfer Customer" := INORDERSHeader_PT."Transfer Customer";
-            if SalesHeader_PT."BET FN Transfer Customer" then begin
-                Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.");
-                SalesHeader_PT."BET FN Transfer Cust Loc Code" := Customer_LT."BET FN Transfer Cust Loc Code";
-            end else
-                SalesHeader_PT."BET FN Transfer Cust Loc Code" := '';
-        end;
+        IsHandled := false;
+        OnCreateSalesHeaderFromINORDERSBeforeTransferCustomer(SalesHeader_PT, INORDERSHeader_PT, IsHandled);
+        if not IsHandled then
+            if SalesHeader_PT."BET FN Transfer Customer" <> INORDERSHeader_PT."Transfer Customer" then begin
+                SalesHeader_PT."BET FN Transfer Customer" := INORDERSHeader_PT."Transfer Customer";
+                if SalesHeader_PT."BET FN Transfer Customer" then begin
+                    Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.");
+                    SalesHeader_PT."BET FN Transfer Cust Loc Code" := Customer_LT."BET FN Transfer Cust Loc Code";
+                end else
+                    SalesHeader_PT."BET FN Transfer Cust Loc Code" := '';
+            end;
 
         SalesHeader_PT."BET FN Order Type Variable" := INORDERSHeader_PT."Order Type (variable)";
 
@@ -1076,6 +1084,21 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetVariantAvailability(INORDERSHeader: Record "BET FN IN ORDERS Header"; var INORDERSLine: Record "BET FN IN Orders Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINORDERSLineBeforeModify(var INORDERSLine_PT: Record "BET FN IN Orders Line"; INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; EDIErrorCodesSetup_PT: Record "BET FN EDI Error Codes Setup"; EDIPartner_PT: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCrtSlsHdrFromINORDEROnBeforeShipToCodeValidate(var SalesHeader_PT: Record "Sales Header"; var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesHeaderFromINORDERSBeforeTransferCustomer(var SalesHeader_PT: Record "Sales Header"; var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var IsHandled: Boolean)
     begin
     end;
 

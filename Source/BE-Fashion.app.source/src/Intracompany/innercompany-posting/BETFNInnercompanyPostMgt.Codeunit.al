@@ -369,6 +369,7 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
             PostAsInvoicePurchHeader_PT."BET FN Source Type" := Database::"Sales Header";
             PostAsInvoicePurchHeader_PT."BET FN Source Subtype" := SalesHeader_PT."Document Type".AsInteger();
             PostAsInvoicePurchHeader_PT."BET FN Source No" := SalesHeader_PT."No.";
+            OnPostTransferAsInvoiceFromSalesDocumentBeforeModifyPostAsInvoicePurchHeader(SalesHeader_PT, SalesLine_PT, PostAsInvoicePurchHeader_PT, Location_LT);
             PostAsInvoicePurchHeader_PT.Modify();
             HeaderCreated_P := true;
         end;
@@ -473,9 +474,12 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         if Item_LT."No." <> SalesLine_PT."No." then
             Item_LT.Get(SalesLine_PT."No.");
 
-        Item_LT.SetRange("Variant Filter", SalesLine_PT."Variant Code");
-        Item_LT.SetRange("Location Filter", SalesHeader_PT."Location Code");  //Abgebender Lagerort bestimmt
-        ItemCostManagement_LC.CalculateAverageCost(Item_LT, AVGCost_LCY_L, AVGCost_ACY_L);
+        if Item_LT."Cost is Adjusted" and (PostAsInvoiceSalesLine_PT."Unit Cost (LCY)" = 0) then begin
+            Item_LT.SetRange("Variant Filter", SalesLine_PT."Variant Code");
+            Item_LT.SetRange("Location Filter", SalesHeader_PT."Location Code");  //Abgebender Lagerort bestimmt
+            ItemCostManagement_LC.CalculateAverageCost(Item_LT, AVGCost_LCY_L, AVGCost_ACY_L);
+        end else
+            AVGCost_LCY_L := PostAsInvoiceSalesLine_PT."Unit Cost (LCY)";
 
         if AVGCost_LCY_L = 0 then
             AVGCost_LCY_L := Item_LT."Last Direct Cost";  //EK Preis aus Artikel
@@ -606,6 +610,11 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
             WarehouseJournalLine."From Zone Code" := Bin."Zone Code";
             WarehouseJournalLine."From Bin Type Code" := Bin."Bin Type Code";
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostTransferAsInvoiceFromSalesDocumentBeforeModifyPostAsInvoicePurchHeader(SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; var PostAsInvoicePurchHeader_PT: Record "Purchase Header"; Location_PT: Record Location)
+    begin
     end;
 }
 

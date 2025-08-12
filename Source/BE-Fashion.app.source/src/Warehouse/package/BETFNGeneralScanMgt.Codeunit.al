@@ -622,7 +622,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
     procedure GetCustNoForWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustNo_P: Code[20]; var InCompany_P: Text[30])
     var
         SalesHeader_LT: Record "Sales Header";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetCustNoForWhsShip(WhsShipHeader_PT, CustNo_P, InCompany_P, IsHandled);
+        if IsHandled then
+            exit;
+
         SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No");
         if SalesHeader_LT."BET FN IC Drop Shipping" then begin
             CustNo_P := SalesHeader_LT."BET FN Final Customer No.";
@@ -817,6 +823,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPackageLineRefNo(PackageLine_LT: Record "BET FN Package Line"; WhsShipHeader_LT: Record "Warehouse Shipment Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; ItemReference: Record "Item Reference"; Quantity_P: Decimal; NextLineNo_L: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetCustNoForWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustNo_P: Code[20]; var InCompany_P: Text[30]; var IsHandled: Boolean)
     begin
     end;
 }
