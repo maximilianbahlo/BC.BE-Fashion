@@ -94,6 +94,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                                     if OUTINVOICHeader2_LT.IsEmpty() then
                                         EDIExportMgt_LC.UpdateStatusEdiExportHandlerEx(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+
+                                    OnExportGlobalTempRecToFile_AfterWriteStatus(OUTINVOICHeader_LT);
                                 end;
                             until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
                         end;
@@ -2464,6 +2466,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     [IntegrationEvent(false, false)]
     internal procedure OnBeforeCheckEDIInfoOnSlsCrMemoHeader(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnExportGlobalTempRecToFile_AfterWriteStatus(OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header")
     begin
     end;
 }
