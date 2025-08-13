@@ -467,11 +467,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetColour(CopyStr(ItemReference2."BET FN Colour", 1, 20)) then begin
+
+                    if not GetColour(ItemReference2."BET FN Colour") then begin
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetSize(ItemReference2."BET FN Size") then begin
+                    if not Get_Size(ItemReference2."BET FN Size") then begin
                         ClearValues(2);
                         exit;
                     end;
@@ -912,9 +913,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     /// <summary>
     /// GetColour.
     /// </summary>
-    /// <param name="Colour_P">Code[20].</param>
+    /// <param name="Colour_P">Code[35].</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure GetColour(Colour_P: Code[20]): Boolean
+    procedure GetColour(Colour_P: Code[35]): Boolean
     begin
         if not Colour_GT.Get(Colour_P) then begin
             SetError(StrSubstNo(NoColourErr, Colour_P));
@@ -930,7 +931,23 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     /// </summary>
     /// <param name="Size_P">Code[20].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('replaced with Get_Size(Size_P:Code[10])', '26.3')]
     procedure GetSize(Size_P: Code[20]): Boolean
+    begin
+        if not Size_GT.Get(Size_P) then begin
+            SetError(StrSubstNo(NoSizeErr, Size_P));
+            ClearValues(2);
+            exit(false);
+        end else
+            exit(true);
+    end;
+
+    /// <summary>
+    /// GetSize.
+    /// </summary>
+    /// <param name="Size_P">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure Get_Size(Size_P: Code[10]): Boolean
     begin
         if not Size_GT.Get(Size_P) then begin
             SetError(StrSubstNo(NoSizeErr, Size_P));
