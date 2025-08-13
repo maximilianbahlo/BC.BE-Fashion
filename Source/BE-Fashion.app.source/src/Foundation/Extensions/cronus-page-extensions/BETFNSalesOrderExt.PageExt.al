@@ -596,6 +596,15 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                               "Source Subtype" = const(1),
                               "Source No." = field("No.");
             }
+            action("BET FN Order Block Changelog Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Order Block Changelog Entries';
+                ToolTip = 'View the history of block changes for this sales order.';
+                Image = ChangeLog;
+                RunObject = page "BET FN Cust Blk Chglog Entrs";
+                RunPageLink = "Source Type" = const(Database::"Sales Header"), "Source No." = field("No.");
+            }
         }
 
         addlast(Warehouse)
