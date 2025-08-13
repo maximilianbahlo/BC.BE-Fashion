@@ -1178,6 +1178,73 @@ codeunit 5079401 "BET FN Sales Line Functions"
     end;
 
     /// <summary>
+    /// BETFNCancelSelectedLines.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="IsCancel">Boolean.</param>
+    procedure BETFNCancelSelectedLines(var SalesLine: Record "Sales Line"; IsCancel: Boolean)
+    var
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+        SalesHeader: Record "Sales Header";
+        SalesLine2: Record "Sales Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
+        CancelledTxt: Label 'Canceled...';
+        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
+        SalesLineCount: Integer;
+    begin
+        SalesLineCount := SalesLine.Count();
+        if SalesLine.FindFirst() then begin
+            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+            BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
+            SalesHeader.TestStatusOpen();
+
+            if IsCancel then begin
+                if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+                    exit;
+
+                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, SalesLineCount), false) then
+                    exit;
+            end else begin
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+                        exit;
+
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, SalesLineCount), false) then
+                    exit;
+            end;
+
+            SalesLine.FindSet(true);
+            Clear(BETFNDialogMgt);
+            BETFNDialogMgt.OpenDialog(SalesLineCount, CancelledTxt);
+            repeat
+                BETFNDialogMgt.UpdateDialog(50);
+                SalesLine2 := SalesLine;
+                BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader, SalesLine2, IsCancel);
+
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+
+                if IsCancel then begin
+                    SalesLine2.Validate("BET FN Canceled", true);
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        if SalesLine2."BET FN Canceled Quantity" > 0 then
+                            SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+                end else
+                    SalesLine2.Validate("BET FN Canceled", false);
+
+                SalesLine2.Modify();
+                BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader, SalesLine2, IsCancel);
+            until SalesLine.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+        end;
+    end;
+
+
+
+    /// <summary>
     /// GetSalesHeader.
     /// </summary>
     /// <param name="SalesLine"></param>
@@ -1239,5 +1306,21 @@ codeunit 5079401 "BET FN Sales Line Functions"
     local procedure OnBeforeFindLastInvoicePrice_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
+    begin
+    end;
+
 }
 

@@ -265,11 +265,16 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Image = CancelLine;
 
                     trigger OnAction()
+                    var
+                        SalesLine: Record "Sales Line";
+                        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        BETFNCancelSelectedLines(true);
+                        SalesLine.Reset();
+                        CurrPage.SetSelectionFilter(SalesLine);
+                        BETFNSalesLineFunctions.BETFNCancelSelectedLines(SalesLine, true);
                     end;
                 }
                 action("BET FN Deactivate Cancel")
@@ -280,11 +285,16 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Image = Stop;
 
                     trigger OnAction()
+                    var
+                        SalesLine: Record "Sales Line";
+                        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        BETFNCancelSelectedLines(false);
+                        SalesLine.Reset();
+                        CurrPage.SetSelectionFilter(SalesLine);
+                        BETFNSalesLineFunctions.BETFNCancelSelectedLines(SalesLine, false);
                     end;
                 }
                 action("BET FN Change Commission %")
@@ -531,6 +541,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         Clear(BETFNSalesLineMatrixPage);
     end;
 
+    [Obsolete('#38920 Pending removal- Moved. Use BETFNCancelSelectedLines in CU "BET FN Sales Line Functions" instead (will be removed on version 29)', '26.3')]
     /// <summary>
     /// BETFNCancelSelectedLines.
     /// </summary>
@@ -553,7 +564,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SalesLineCount := SalesLine.Count();
         if SalesLine.FindFirst() then begin
             SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+#pragma warning disable AL0432
             BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
+#pragma warning restore AL0432
             SalesHeader.TestStatusOpen();
 
             if IsCancel then begin
@@ -577,7 +590,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             repeat
                 BETFNDialogMgt.UpdateDialog(50);
                 SalesLine2 := SalesLine;
+#pragma warning disable AL0432
                 BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader, SalesLine2, IsCancel);
+#pragma warning restore AL0432
 
                 if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
                     SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
@@ -591,7 +606,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     SalesLine2.Validate("BET FN Canceled", false);
 
                 SalesLine2.Modify();
+#pragma warning disable AL0432
                 BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader, SalesLine2, IsCancel);
+#pragma warning restore AL0432
             until SalesLine.Next() = 0;
             BETFNDialogMgt.CloseDialog();
         end;
@@ -669,21 +686,22 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 
+    [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen in CU "BET FN Sales Line Functions" (will be removed on version 31)', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
     begin
     end;
 
+    [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLineAfterSalesLine2Modify in CU "BET FN Sales Line Functions" (will be removed on version 31)', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
     begin
     end;
 
+    [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLineAfterSalesLine2Get in CU "BET FN Sales Line Functions" instead (will be removed on version 31)', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
     begin
     end;
-
-
 
 }
