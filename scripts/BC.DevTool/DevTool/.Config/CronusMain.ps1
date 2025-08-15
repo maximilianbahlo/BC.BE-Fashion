@@ -4,7 +4,7 @@
 ####### 1. Personal Parameters #######
 $Username = "$env:username"
 $credential = Get-Credential -UserName $Username -Message "Enter Your Password ... "
-$containerName = "Cronus26-1"
+$containerName = "Cronus26-4"
 $authMethode = "Windows" # Windows, UserPassword
 
 $projectPath = "D:\Apps\Cronus"
@@ -22,7 +22,7 @@ $global:PARAMS_PROJECT = @{
 
 ####### 3. Environment Parameters #######
 $global:PARAMS_ARTIFACT = @{
-    version            = "26.1" # not needed for NextMinor/NextMajor
+    version            = "26.4" # not needed for NextMinor/NextMajor
     country            = "de" # w1, us, ...
     type               = "Sandbox" # Sandbox, OnPrem
     select             = "Latest" # Latest, NextMajor, NextMinor, Current, All, Closet
