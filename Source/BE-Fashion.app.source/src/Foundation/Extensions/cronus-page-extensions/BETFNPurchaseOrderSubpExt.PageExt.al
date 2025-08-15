@@ -545,11 +545,18 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Image = CancelLine;
 
                 trigger OnAction()
+                var
+                    PurchaseLine: Record "Purchase Line";
+                    BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    BETFNCancelSelectedLines(true);
+                    PurchaseLine.Reset();
+                    CurrPage.SetSelectionFilter(PurchaseLine);
+
+                    BETFNPurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, true);
+
                 end;
             }
             action("BET FN Deactivate Cancel")
@@ -560,11 +567,17 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Image = Stop;
 
                 trigger OnAction()
+                var
+                    PurchaseLine: Record "Purchase Line";
+                    BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    BETFNCancelSelectedLines(false);
+                    PurchaseLine.Reset();
+                    CurrPage.SetSelectionFilter(PurchaseLine);
+
+                    BETFNPurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, false);
                 end;
             }
             action("BET FN Take Picture")
@@ -739,10 +752,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNPurchLineMatrixLot.RunModal();
     end;
 
+
     /// <summary>
     /// BETFNCancelSelectedLines.
     /// </summary>
     /// <param name="IsCancel">Boolean.</param>
+    [Obsolete('#38921 Pending removal- Moved. Use BETFNCancelSelectedLines in CU "BET FN Purchase Line Functions" instead', '26.3')]
     procedure BETFNCancelSelectedLines(IsCancel: Boolean)
     var
         BETFNCancelReason: Record "BET FN Cancel Reason";
@@ -802,7 +817,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             until PurchaseLine.Next() = 0;
             BETFNDialogMgt.CloseDialog();
 
+#pragma warning disable AL0432
             BETFNOnAfterCancelSelectedLines(PurchaseHeader);
+#pragma warning restore AL0432
         end;
     end;
 
@@ -846,6 +863,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     begin
     end;
 
+    [Obsolete('#38921 Pending removal - Moved. Use BETFNOnAfterCancelSelectedLines in CU "BET FN Purchase Line Functions" instead', '26.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnAfterCancelSelectedLines(PurchaseHeader: Record "Purchase Header")
     begin

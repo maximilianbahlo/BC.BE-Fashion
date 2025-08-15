@@ -1553,6 +1553,73 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
     /// <summary>
+    /// BETFNCancelSelectedLines.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="IsCancel">Boolean.</param>
+    procedure BETFNCancelSelectedLines(var PurchaseLine: Record "Purchase Line"; IsCancel: Boolean)
+    var
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine2: Record "Purchase Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
+        CancelledTxt: Label 'Canceled...';
+        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
+        PurchaseLineCount: Integer;
+    begin
+        PurchaseLineCount := PurchaseLine.Count();
+        if PurchaseLine.FindFirst() then begin
+            PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+            PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
+
+            if IsCancel then begin
+                if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+                    exit;
+
+                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, PurchaseLineCount), false) then
+                    exit;
+            end else begin
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+                        exit;
+
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, PurchaseLineCount), false) then
+                    exit;
+            end;
+
+            PurchaseLine.FindSet(true);
+            Clear(BETFNDialogMgt);
+            BETFNDialogMgt.OpenDialog(PurchaseLineCount, CancelledTxt);
+            repeat
+                BETFNDialogMgt.UpdateDialog(50);
+                PurchaseLine2 := PurchaseLine;
+
+                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+
+                if IsCancel then begin
+                    PurchaseLine2.Validate("BET FN Canceled", true);
+                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                        if PurchaseLine2."BET FN Canceled Quantity" > 0 then
+                            PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
+                end else begin
+                    PurchaseLine2.Validate("BET FN Canceled", false);
+                    PurchaseLine2."BET FN Cancel Reason Code" := '';
+                end;
+
+                PurchaseLine2.Modify();
+            until PurchaseLine.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+
+            BETFNOnAfterCancelSelectedLines(PurchaseHeader);
+        end;
+    end;
+
+
+    /// <summary>
     /// Copy of CopyFromItem_FN(PurchaseLine, Item);
     /// because of recursion in CopyFromItem_FN from call GetSingleFashionAttributes_FN
     /// </summary>
@@ -1661,6 +1728,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyFnAttrTestFieldVariantPurchBlocked(var PurchaseLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; ItemVariant_LT: Record "Item Variant"; Vendor_LT: Record Vendor; CalledByFieldNo: Integer; var ItemVariantTestFieldPurchBlockedIsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnAfterCancelSelectedLines(PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }

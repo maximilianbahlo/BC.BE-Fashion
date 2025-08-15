@@ -652,11 +652,15 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     Image = Start;
 
                     trigger OnAction()
+                    var
+                        PurchaseLine: Record "Purchase Line";
+                        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        CurrPage.PurchLines.Page.BETFNCancelSelectedLines(true);
+                        CurrPage.PurchLines.Page.SetSelectionFilter(PurchaseLine);
+                        BETFNPurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, true);
                         CurrPage.Update(false);
                     end;
                 }
@@ -668,11 +672,15 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     Image = Stop;
 
                     trigger OnAction()
+                    var
+                        PurchaseLine: Record "Purchase Line";
+                        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        CurrPage.PurchLines.Page.BETFNCancelSelectedLines(false);
+                        CurrPage.PurchLines.Page.SetSelectionFilter(PurchaseLine);
+                        BETFNPurchaseLineFunctions.BETFNCancelSelectedLines(PurchaseLine, false);
                         CurrPage.Update(false);
                     end;
                 }
