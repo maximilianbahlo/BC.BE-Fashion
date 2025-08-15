@@ -1199,18 +1199,18 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         IsHandled := false;
         OnCheckInventoryRecordingLineBeforeCheckGtin(PhysInvtRecordingHeader_PT, PhysInvtRecordingLine_PT, IsHandled);
         if not IsHandled then begin
-          ItemReference.Reset();
-          ItemReference.BETFNSetGTINReferenceTypeFilter();
-          ItemReference.SetRange("Reference No.", PhysInvtRecordingLine_PT."BET FN GTIN Code Phys Inv File");
-          if not ItemReference.FindFirst() then begin
-              PhysInvtRecordingLine_PT."BET FN Has Error" := true;
-              PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("BET FN GTIN Code Phys Inv File"), 1, 250));
-              PhysInvtRecordingLine_PT.Modify();
-              exit(false);
-          end else begin
-              PhysInvtRecordingLine_PT.Validate("Item No.", ItemReference."Item No.");
-              PhysInvtRecordingLine_PT.Validate("Variant Code", ItemReference."Variant Code");
-          end;
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", PhysInvtRecordingLine_PT."BET FN GTIN Code Phys Inv File");
+            if not ItemReference.FindFirst() then begin
+                PhysInvtRecordingLine_PT."BET FN Has Error" := true;
+                PhysInvtRecordingLine_PT."BET FN Error Text" := AddErrorText(PhysInvtRecordingLine_PT."BET FN Error Text", CopyStr(PhysInvtRecordingLine_PT.FieldCaption("BET FN GTIN Code Phys Inv File"), 1, 250));
+                PhysInvtRecordingLine_PT.Modify();
+                exit(false);
+            end else begin
+                PhysInvtRecordingLine_PT.Validate("Item No.", ItemReference."Item No.");
+                PhysInvtRecordingLine_PT.Validate("Variant Code", ItemReference."Variant Code");
+            end;
         end;
 
         //3. Überprüfung der Menge
@@ -1497,6 +1497,12 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckLocationCode(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('#38558: replaced by GetGTIN. Switch to event OnCheckInventoryRecordingLineBeforeCheckGtin immediately.', '26.3')]
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckInventoryRecordingLineBeforeCheckEan(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
     begin
     end;
 
