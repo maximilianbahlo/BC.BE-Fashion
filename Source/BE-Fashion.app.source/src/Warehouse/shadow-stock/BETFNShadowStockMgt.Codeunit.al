@@ -308,7 +308,6 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             //if there is no line at all to post there would be the nothing to post error anyway
             exit;
 
-        TempSalesLineGlobal.Reset();
         if TempSalesLineGlobal.FindSet(false) then begin
             BETFNDialogMgt.OpenDialog(TempSalesLineGlobal.Count(), NegAdjPostLbl);
             repeat
