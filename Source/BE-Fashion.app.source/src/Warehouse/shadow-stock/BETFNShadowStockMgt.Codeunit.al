@@ -273,6 +273,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
     var
         ItemJournalLine: Record "Item Journal Line";
         Location: Record Location;
+        TempSalesLineBuffer: Record "Sales Line" temporary;
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -287,6 +288,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             exit;
         if SalesHeader."Document Type" <> SalesHeader."Document Type"::"Return Order" then
             exit;
+        TempSalesLineBuffer.Copy(TempSalesLineGlobal, true);
 
         if SalesHeader."BET FN Shadow Location Code" = '' then
             Error(ValueMustNotBeEmptyErr, SalesHeader.FieldCaption("BET FN Shadow Location Code"), SalesHeader.RecordId());
@@ -300,24 +302,24 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
             Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
 
-        TempSalesLineGlobal.Reset();
-        TempSalesLineGlobal.SetRange(Type, TempSalesLineGlobal.Type::Item);
-        TempSalesLineGlobal.SetFilter("Return Qty. to Receive", '>%1', 0);
-        if TempSalesLineGlobal.IsEmpty() then
+        TempSalesLineBuffer.Reset();
+        TempSalesLineBuffer.SetRange(Type, TempSalesLineBuffer.Type::Item);
+        TempSalesLineBuffer.SetFilter("Return Qty. to Receive", '>%1', 0);
+        if TempSalesLineBuffer.IsEmpty() then
             //No error just exit because there could be e.g. only Ressource Lines to post
             //if there is no line at all to post there would be the nothing to post error anyway
             exit;
 
-        if TempSalesLineGlobal.FindSet(false) then begin
-            BETFNDialogMgt.OpenDialog(TempSalesLineGlobal.Count(), NegAdjPostLbl);
+        if TempSalesLineBuffer.FindSet(false) then begin
+            BETFNDialogMgt.OpenDialog(TempSalesLineBuffer.Count(), NegAdjPostLbl);
             repeat
                 BETFNDialogMgt.UpdateDialog(10);
-                QtyToReduce := TempSalesLineGlobal."Return Qty. to Receive";
+                QtyToReduce := TempSalesLineBuffer."Return Qty. to Receive";
 
                 //Abgang der Fehlmengen buchen
                 if QtyToReduce > 0 then begin
                     Clear(ItemJournalLine);
-                    CreateItemJnlLineNegAdj(TempSalesLineGlobal,
+                    CreateItemJnlLineNegAdj(TempSalesLineBuffer,
                                             ItemJournalLine,
                                             '',
                                             QtyToReduce,
@@ -325,12 +327,12 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
                                             BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
                                             BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
 
-                    OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(ItemJournalLine, TempSalesLineGlobal, QtyToReduce, SalesHeader);
+                    OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(ItemJournalLine, TempSalesLineBuffer, QtyToReduce, SalesHeader);
 
                     Clear(ItemJnlPostLine);
                     ItemJnlPostLine.Run(ItemJournalLine);
                 end;
-            until TempSalesLineGlobal.Next() = 0;
+            until TempSalesLineBuffer.Next() = 0;
             BETFNDialogMgt.CloseDialog();
         end;
     end;
