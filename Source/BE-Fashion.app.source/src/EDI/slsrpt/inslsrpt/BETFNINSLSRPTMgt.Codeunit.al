@@ -442,21 +442,26 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
 
 
-        if INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then //HB AxS 18.03.15
-            if INSLSRPTHeader_PT."New Posting Date" <> 0D then begin
-                if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."New Posting Date") then begin
-                    INSLSRPTLine_PT."Has Error" := true;
-                    ErrorText_L := PostingDateNotAllowedErr;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                end;
-            end else
-                if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTLine_PT."Sales Period End (internal)") then begin
-                    INSLSRPTLine_PT."Has Error" := true;
-                    ErrorText_L := PostingDateNotAllowedErr;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                end;
+        if INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then begin
+            GetEDIPartner(INSLSRPTHeader_PT."EDI Partner Code", EDIPartner_LT);
+
+            // this should only be checked if the line date will be used for posting
+            if not (EDIPartner_LT."SLSRPT Invoice Posting Date" in [EDIPartner_LT."SLSRPT Invoice Posting Date"::"Sales Period End (Header)", EDIPartner_LT."SLSRPT Invoice Posting Date"::"Document Date"]) then
+                if INSLSRPTHeader_PT."New Posting Date" <> 0D then begin
+                    if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."New Posting Date") then begin
+                        INSLSRPTLine_PT."Has Error" := true;
+                        ErrorText_L := PostingDateNotAllowedErr;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                          EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                    end;
+                end else
+                    if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTLine_PT."Sales Period End (internal)") then begin
+                        INSLSRPTLine_PT."Has Error" := true;
+                        ErrorText_L := PostingDateNotAllowedErr;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                    end;
+        end;
 
         ItemReference.Reset();
         ItemReference.BETFNSetGTINReferenceTypeFilter();
@@ -501,7 +506,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
 
         if INSLSRPTHeader_PT."EDI Partner Code" <> '' then begin
-            EDIPartner_LT.Get(INSLSRPTHeader_PT."EDI Partner Code");
+            GetEDIPartner(INSLSRPTHeader_PT."EDI Partner Code", EDIPartner_LT);
+
             INSLSRPTLine_PT."Realized Sales Price incl. VAT" := EDIPartner_LT."Realized Sales Price incl. VAT";
             INSLSRPTLine_PT."Real. Gross Sales Price VAT %" := EDIPartner_LT."Realized Sales Price VAT %";
             if not GetINSLSRPTCalculation(INSLSRPTHeader_PT, INSLSRPTLine_PT, EDIPartner_LT) then begin
@@ -517,6 +523,14 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         OnCheckINSLSRPTLineBeforeSLSRPTLnModify(INSLSRPTHeader_PT, INSLSRPTLine_PT);
         INSLSRPTLine_PT.Modify();
         exit(not INSLSRPTLine_PT."Has Error");
+    end;
+
+    local procedure GetEDIPartner(EDIPartnerCode: Code[10]; var BETFNEDIPartner: Record "BET FN EDI Partner")
+    begin
+        if BETFNEDIPartner.Code = EDIPartnerCode then
+            exit;
+
+        BETFNEDIPartner.Get(EDIPartnerCode);    // must exist
     end;
 
     procedure CheckINSLSRPTGLN(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"): Boolean
