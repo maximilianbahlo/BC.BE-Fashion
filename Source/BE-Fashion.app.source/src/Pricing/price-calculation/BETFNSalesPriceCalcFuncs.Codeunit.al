@@ -190,11 +190,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="UnitOfMeasureCode"></param>
     /// <param name="PriceDate"></param>
     /// <returns></returns>
-    procedure GetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20];
-                                                                 ItemVariantCode: Code[10];
-                                                                 LocationCode: Code[10];
-                                                                 UnitOfMeasureCode: Code[10];
-                                                                 PriceDate: Date): Decimal
+    procedure GetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20]; ItemVariantCode: Code[10]; LocationCode: Code[10]; UnitOfMeasureCode: Code[10]; PriceDate: Date): Decimal
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         CustomerPriceGroup: Record "Customer Price Group";
@@ -203,6 +199,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         SalesLine: Record "Sales Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        IsHandled: Boolean;
+        Result: Decimal;
     begin
         if not (SalesLineType in [SalesLineType::Item]) then
             exit;
@@ -216,6 +214,14 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         case SalesLineType of
             SalesLineType::Item:
                 begin
+                    IsHandled := false;
+                    Result := 0;
+
+                    OnBeforeGetGrossSalesPriceForLocation_FN(SalesLineType, SourceNo, ItemVariantCode, LocationCode, UnitOfMeasureCode, PriceDate, Result, IsHandled);
+
+                    if IsHandled then
+                        exit(Result);
+
                     if ItemVariantCode = '' then begin
                         ItemVariant.Reset();
                         ItemVariant.SetRange("Item No.", SourceNo);
@@ -428,6 +434,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20]; ItemVariantCode: Code[10]; LocationCode: Code[10]; UnitOfMeasureCode: Code[10]; PriceDate: Date; var Result: Decimal; var IsHandled: Boolean)
     begin
     end;
 }

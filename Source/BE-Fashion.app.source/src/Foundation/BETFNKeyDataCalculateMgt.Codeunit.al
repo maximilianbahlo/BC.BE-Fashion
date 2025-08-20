@@ -74,6 +74,8 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
     procedure GetAverageUnitCostForItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var UnitCost: Decimal): Boolean
     var
         DecimalBuffer: Decimal;
+        Result: Boolean;
+        IsHandled: Boolean;
     begin
         //Aufruf T83
         if ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::"Positive Adjmt." then
@@ -87,6 +89,14 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
         if ItemJournalLine."Location Code" = '' then
             exit(false);
+
+        IsHandled := false;
+        Result := false;
+
+        OnBeforeGetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost, Result, IsHandled);
+
+        if IsHandled then
+            exit(Result);
 
         DecimalBuffer := ItemJournalLine."Indirect Cost %";
 
@@ -325,6 +335,11 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
                     AverageCostLCY := 0;
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetAverageUnitCostForItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var UnitCost: Decimal; var Result: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 
