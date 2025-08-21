@@ -815,7 +815,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
                           GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                             '', SalesLine_PT."Document No.", SalesLocationFilter_L, CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                        OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, '', IsAvailPerLatestShipDate_G);
+                        OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, '', IsAvailPerLatestShipDate_G);
                         // Verfügbarkeit ohne WE bzw. ohne Wareneingang
 
                         AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
@@ -873,7 +873,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                             StrSubstNo('%1..%2', 0D, AvailDateBuffer_PT.Date - 1), SalesLine_PT."Document No.", SalesLocationFilter_L,
                             CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
 
-                        OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('%1..%2', 0D, AvailDateBuffer_PT.Date - 1), IsAvailPerLatestShipDate_G);
+                        OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('%1..%2', 0D, AvailDateBuffer_PT.Date - 1), IsAvailPerLatestShipDate_G);
                         // 4. Verfügbarkeit aus Bestand
                         AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
                         if AvailDec_L[Index_L] <> 0 then
@@ -979,7 +979,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                       GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                                         StrSubstNo('%1..%2', FromDate1_L, ToDate_P), SalesLine_PT."Document No.", SalesLocationFilter_L,
                                         CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                                    OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('%1..%2', FromDate1_L, ToDate_P), IsAvailPerLatestShipDate_G);
+                                    OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('%1..%2', FromDate1_L, ToDate_P), IsAvailPerLatestShipDate_G);
                                     OrderDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
                                                            + AdviceLine_LT."Outstanding Quantity (Base)"
                                                            + AssemblyHeader_LT."Remaining Quantity (Base)"
@@ -1081,7 +1081,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                           GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                             StrSubstNo('>=%1', FromDate1_L), SalesLine_PT."Document No.", SalesLocationFilter_L,
                             CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                        OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('>=%1', FromDate1_L), IsAvailPerLatestShipDate_G);
+                        OnAfterCalcSalesOrderDec(SalesOrderDec_L[Index_L], SalesLine_PT, SalesLine_LT, AssemblyLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, SizeBuffer_PT, SalesLocationFilter_L, StrSubstNo('>=%1', FromDate1_L), IsAvailPerLatestShipDate_G);
                         OrderDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
                                                + AdviceLine_LT."Outstanding Quantity (Base)"
                                                + AssemblyHeader_LT."Remaining Quantity (Base)"
@@ -2798,7 +2798,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCalcSalesOrderDec(var SalesOrderDec: Decimal; var SalesLine: Record "Sales Line"; var AssemblyLine: Record "Assembly Line"; var ProdOrderComponent: Record "Prod. Order Component"; var NegAdjTransferLine: Record "Transfer Line"; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; SalesLocationFilter: Text; DateFilter: Text; IsAvailPerLatestShipDate: Boolean)
+    local procedure OnAfterCalcSalesOrderDec(var SalesOrderDec: Decimal; var SourceSalesLine: Record "Sales Line"; var SalesLine: Record "Sales Line"; var AssemblyLine: Record "Assembly Line"; var ProdOrderComponent: Record "Prod. Order Component"; var NegAdjTransferLine: Record "Transfer Line"; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; SalesLocationFilter: Text; DateFilter: Text; IsAvailPerLatestShipDate: Boolean)
     begin
     end;
     #endregion    
