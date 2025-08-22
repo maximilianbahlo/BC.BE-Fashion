@@ -28,6 +28,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         QtyToReduce: Decimal;
+        IsHandled: Boolean;
         PosAdjPostLbl: Label 'Pos.Adj. Post', Comment = 'DEU=Zugang buchen.;ENU=Pos.Adj. Post';
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
         ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
@@ -60,26 +61,27 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             exit;
 
         BETFNDialogMgt.OpenDialog(SalesShipmentLine.Count(), PosAdjPostLbl);
-
         repeat
             BETFNDialogMgt.UpdateDialog(10);
-            QtyToReduce := SalesShipmentLine.Quantity;
 
-            //Abgang der Fehlmengen buchen
-            if QtyToReduce > 0 then begin
-                Clear(ItemJournalLine);
-                CreateItemJnlLinePosAdj(SalesShipmentLine,
-                                        ItemJournalLine,
-                                        '',
-                                        QtyToReduce,
-                                        SalesShipmentHeader."BET FN Shadow Location Code",
-                                        BETFNFashionSetup."Pos.Adj.Shadow Posting Group",
-                                        BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
+            IsHandled := false;
+            this.OnPostPosAdjFromPostedWhseShipmentOnBeforeCreateJnlLine(SalesShipmentLine, SalesShipmentHeader, IsHandled);
+            if not IsHandled then begin
+                QtyToReduce := SalesShipmentLine.Quantity;
+                if QtyToReduce > 0 then begin
+                    Clear(ItemJournalLine);
+                    CreateItemJnlLinePosAdj(SalesShipmentLine,
+                                            ItemJournalLine,
+                                            '',
+                                            QtyToReduce,
+                                            SalesShipmentHeader."BET FN Shadow Location Code",
+                                            BETFNFashionSetup."Pos.Adj.Shadow Posting Group",
+                                            BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
 
-                OnPostPosAdjFromPostedWhseShipmentAfterCreateItemJnlLine(ItemJournalLine, SalesShipmentLine, QtyToReduce, SalesShipmentHeader);
-
-                Clear(ItemJnlPostLine);
-                ItemJnlPostLine.Run(ItemJournalLine);
+                    OnPostPosAdjFromPostedWhseShipmentAfterCreateItemJnlLine(ItemJournalLine, SalesShipmentLine, QtyToReduce, SalesShipmentHeader);
+                    Clear(ItemJnlPostLine);
+                    ItemJnlPostLine.Run(ItemJournalLine);
+                end;
             end;
         until SalesShipmentLine.Next() = 0;
 
@@ -278,6 +280,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         QtyToReduce: Decimal;
+        IsHandled: Boolean;
         NegAdjPostLbl: Label 'Neg.Adj. Post', Comment = 'DEU=Abgang buchen.;ENU=Neg.Adj. Post';
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
         ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
@@ -314,23 +317,27 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
             BETFNDialogMgt.OpenDialog(TempSalesLineBuffer.Count(), NegAdjPostLbl);
             repeat
                 BETFNDialogMgt.UpdateDialog(10);
-                QtyToReduce := TempSalesLineBuffer."Return Qty. to Receive";
 
-                //Abgang der Fehlmengen buchen
-                if QtyToReduce > 0 then begin
-                    Clear(ItemJournalLine);
-                    CreateItemJnlLineNegAdj(TempSalesLineBuffer,
-                                            ItemJournalLine,
-                                            '',
-                                            QtyToReduce,
-                                            SalesHeader."BET FN Shadow Location Code",
-                                            BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
-                                            BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
+                IsHandled := false;
+                this.OnPostNegAdjFromReturnOrderOnBeforeCreateJnlLine(TempSalesLineGlobal, SalesHeader, IsHandled);
+                if not IsHandled then begin
+                    QtyToReduce := TempSalesLineBuffer."Return Qty. to Receive";
 
-                    OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(ItemJournalLine, TempSalesLineBuffer, QtyToReduce, SalesHeader);
+                    if QtyToReduce > 0 then begin
+                        Clear(ItemJournalLine);
+                        CreateItemJnlLineNegAdj(TempSalesLineBuffer,
+                                                ItemJournalLine,
+                                                '',
+                                                QtyToReduce,
+                                                SalesHeader."BET FN Shadow Location Code",
+                                                BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
+                                                BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
 
-                    Clear(ItemJnlPostLine);
-                    ItemJnlPostLine.Run(ItemJournalLine);
+                        OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(ItemJournalLine, TempSalesLineBuffer, QtyToReduce, SalesHeader);
+
+                        Clear(ItemJnlPostLine);
+                        ItemJnlPostLine.Run(ItemJournalLine);
+                    end;
                 end;
             until TempSalesLineBuffer.Next() = 0;
             BETFNDialogMgt.CloseDialog();
@@ -483,6 +490,16 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var SalesLine: Record "Sales Line"; QtyToReduce: Decimal; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnPostPosAdjFromPostedWhseShipmentOnBeforeCreateJnlLine(var SalesShipmentLine: Record "Sales Shipment Line"; SalesShipmentHeader: Record "Sales Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnPostNegAdjFromReturnOrderOnBeforeCreateJnlLine(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }
