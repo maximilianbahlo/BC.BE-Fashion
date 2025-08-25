@@ -578,7 +578,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         IsHandled := false;
         OnCheckEDIInfoInSalesLineBeforeSuggestedRetailPrice(SalesLine_PT, IsHandled);
         if not IsHandled then
-            if EDIPartner_LT."Sugg. Retail Price Mandatory" and (SalesLine_PT."BET FN Suggested Retail Price" = 0) and (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Quote) then begin
+            if EDIPartner_LT."Sugg. Retail Price Mandatory" and (SalesLine_PT."BET FN Suggested Retail Price" = 0) then begin
                 EDIExportHandler_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption("Suggested Retail Price"));
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
