@@ -890,12 +890,12 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         HideDialog_L: Boolean;
-        ProcessINSLSRPTTxt: Label 'Process IN SLSRPT Documents: ';
+        ProcessININVRPTTxt: Label 'Process IN INVRPT Documents: ';
     begin
         // Funktion zur Stapelverarbeitung IN INVRPT
         if ININVRPTHeader_PT.FindSet(true) then begin
             if not HideDialog_G then
-                DialogMgt_LC.OpenDialog(ININVRPTHeader_PT.Count(), ProcessINSLSRPTTxt);
+                DialogMgt_LC.OpenDialog(ININVRPTHeader_PT.Count(), ProcessININVRPTTxt);
             HideDialog_L := HideDialog_G;
             repeat
                 if not HideDialog_G then
