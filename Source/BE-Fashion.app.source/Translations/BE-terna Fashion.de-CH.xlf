@@ -29513,7 +29513,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 2447908713 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Post INVRPT Returned Qty Imm.</source>
-          <target state="translated">Gibt die nach INVRPT zurückgegebene Menge an.</target>
+          <target state="translated">Erstellte Verkaufsreklamationen aus gemeldeten Retouren werden automatisch gebucht. Nur wenn an der INVRPT Dokumentenart "Retouren verarbeiten" aktiviert ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Post INVRPT Returned Qty Imm. - Property ToolTip</note>
         </trans-unit>
@@ -29771,7 +29771,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 2775169362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Return Order for Invt. Withdr.</source>
-          <target state="translated">Gibt die Reklamation für Lagereinlagerungsmenge an. Widerr.</target>
+          <target state="translated">Erstellt Verkaufsreklamationsbelege für negative Bestandsentnahmen. Nur wenn an der INVRPT Dokumentenart "Verarbeite Bestandsentnahmen" aktiviert ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Return Order for Invt. Withdr. - Property ToolTip</note>
         </trans-unit>
@@ -29783,7 +29783,7 @@
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 638655549 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if sales return orders are mandatory.</source>
-          <target state="translated">Gibt die Reklamation der Reklamation an.</target>
+          <target state="translated">Steuert Erstellung der Verkaufsbelege. Bei "Ja" wird bei Kundenrückgaben immer eine Reklamation erstellt. Bei "Nein" werden Kundenrückgaben in den Verkaufsauftrag als Negativmenge erfasst.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Return Order Mandatory - Property ToolTip</note>
         </trans-unit>
@@ -52061,7 +52061,7 @@
         </trans-unit>
         <trans-unit id="Table 268086264 - Field 2775169362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Return Order for Invt. Withdr.</source>
-          <target state="translated">Gibt die Reklamation für Lagereinlagerungsmenge an. Widerr.</target>
+          <target state="translated">Specifies the Return Order for Invt. Withdr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header Arch - Field Return Order for Invt. Withdr. - Property ToolTip</note>
         </trans-unit>
@@ -125483,13 +125483,13 @@
         </trans-unit>
         <trans-unit id="Table 888532249 - Field 860301172 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shipment Date Ex Work.</source>
-          <target state="translated">Gibt 'Warenausgangsdatum ab Werk' an.</target>
+          <target state="translated">Gibt 'Lieferdatum ab Werk' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Spt Hdr - Field Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 888532249 - Field 860301172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Order Spt Hdr - Field Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -148217,7 +148217,7 @@
         </trans-unit>
         <trans-unit id="Table 740655122 - Method 2451657066 - NamedType 863352969" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor must be a consignment Vendor.</source>
-          <target state="translated">Kreditor muss ein kommissionierter Kreditor sein</target>
+          <target state="translated">Kreditor muss eine Retail-Konsignationsart ungleich leer haben.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Vendor Consgt Condition - Method OnInsert - NamedType NotConsignmentVendorErr</note>
         </trans-unit>
@@ -156581,7 +156581,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 88092272 - NamedType 312826424" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not find %1 or %2 in %3 %4</source>
-          <target state="translated">%1 für %2 %3 konnte nicht ermittelt werden</target>
+          <target state="translated">Konnte %1 oder %2 in %3 %4 nicht finden.</target>
           <note from="Developer" annotates="general" priority="2">DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method GetCustomerLocationFromGLN - NamedType CouldNotFindErr</note>
         </trans-unit>
@@ -180689,13 +180689,13 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 3996144447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT).</source>
-          <target state="translated">Belegarten (IN INVRPT)</target>
+          <target state="translated">Definiert Verarbeitungsoptionen für Dokumentenarten (IN INVRPT).</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Document Types (IN INVRPT) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 3996144447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegarten (IN INVRPT)</target>
+          <target state="translated">Dokumentenarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Document Types (IN INVRPT) - Property Caption</note>
         </trans-unit>
@@ -245993,7 +245993,7 @@
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 3817455747 - NamedType 848096590" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target state="translated">Bestand </target>
+          <target state="translated">Bestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method CalculateChanges - NamedType InventoryTxt</note>
         </trans-unit>
@@ -246041,7 +246041,7 @@
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 2067723474 - NamedType 848096590" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target state="translated">Inventur</target>
+          <target state="translated">Bestand</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method CalculateInventory - NamedType InventoryTxt</note>
         </trans-unit>
@@ -276479,7 +276479,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3284878074 - Field 4189730759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>Sales Cr. Memo Sending Type</source>
-          <target state="translated">rt des Gutschriftsversands</target>
+          <target state="translated">Art des Gutschriftsversands</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI Customer Ext - Field BET FN Type Of Send Cr Memo - Property Caption</note>
         </trans-unit>
@@ -276539,7 +276539,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 351888091 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN EDI Purch InvHdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -284219,7 +284219,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1293136837 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2271228953">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purch Cr Memo Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -284705,7 +284705,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -285281,7 +285281,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 81137556 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 146271610">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Hdr Arch Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -285827,13 +285827,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das 'Warenausgangsdatum ab Werk' an.</target>
+          <target state="translated">Gibt das 'Lieferdatum ab Werk' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 2396353283 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Header Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -286631,7 +286631,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -287231,7 +287231,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -288479,13 +288479,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das 'Warenausgangsdatum ab Werk' an.</target>
+          <target state="translated">Gibt das 'Lieferdatum ab Werk' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment Date Ex Work - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datumab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -288965,7 +288965,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1985068783 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1052755578">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Rcpt Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -289517,7 +289517,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -291083,7 +291083,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2999415562 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1721347679">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Hdr Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
@@ -291515,7 +291515,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2141557350 - Field 2530175341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
           <source>Shipment Date Ex Work</source>
-          <target state="translated">Warenausg.-Datum ab Werk</target>
+          <target state="translated">Lieferdatum ab Werk</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN Shipment Date Ex Work - Property Caption</note>
         </trans-unit>
