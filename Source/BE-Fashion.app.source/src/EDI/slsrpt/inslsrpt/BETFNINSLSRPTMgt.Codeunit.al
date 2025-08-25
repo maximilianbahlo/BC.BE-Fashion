@@ -616,6 +616,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             if not EDIPartner_LT.Get(INSLSRPTHeader_PT."EDI Partner Code") then
                 Clear(EDIPartner_LT);
 
+            if INSLSRPTHeader_PT."EDI Partner Code" <> '' then
+                if EDIPartnerMgt_LC.CheckEdiPartnerBlocked(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."EDI Partner Code") then begin
+                    INSLSRPTHeader_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                                      EDIErrorCodesSetup_LT."No Process EDI Partner", '', INSLSRPTHeader_PT.FieldCaption("EDI Partner Code"));
+                end;
+
             if EDIPartner_LT."IN SLSRPT Proccesing Type" = EDIPartner_LT."IN SLSRPT Proccesing Type"::" " then begin
                 INSLSRPTHeader_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(IsNotDefinedErr, EDIPartner_LT.FieldCaption("IN SLSRPT Proccesing Type"));

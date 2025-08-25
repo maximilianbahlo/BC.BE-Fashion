@@ -602,6 +602,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIPartnerINVRPTDocType_LT: Record "BET FN EDI Ptnr INVRPT Doc Typ";
+        EDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartner_L: Code[10];
         LocationCode_L: Code[10];
@@ -670,6 +671,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTHeader_PT."Process Inventory Correction" := EDIPartnerINVRPTDocType_LT."Process Inventory Correction";
         ININVRPTHeader_PT."Process Returned Quantity" := EDIPartnerINVRPTDocType_LT."Process Returned Quantity";
         ININVRPTHeader_PT."Process Inventory Withdraw" := EDIPartnerINVRPTDocType_LT."Process Inventory Withdraw";
+
+        if ININVRPTHeader_PT."EDI Partner Code" <> '' then
+            if EDIPartnerMgt.CheckEdiPartnerBlocked(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."EDI Partner Code") then begin
+                ININVRPTHeader_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
+                                                  EDIErrorCodesSetup_LT."No Process EDI Partner", '', ININVRPTHeader_PT.FieldCaption("EDI Partner Code"));
+            end;
 
         //2. Verkauf an
         ININVRPTHeader_PT."Sell-to Customer No." := '';
