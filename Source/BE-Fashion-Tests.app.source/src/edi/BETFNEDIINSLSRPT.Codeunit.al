@@ -100,10 +100,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := BETFNGLNSender.GLN;
         BETFNINSLSRPTHeader."ID Receiver" := BETFNGLNReceiver.GLN;
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -263,10 +261,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := BETFNGLNSender.GLN;
         BETFNINSLSRPTHeader."ID Receiver" := BETFNGLNReceiver.GLN;
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -301,6 +297,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTMgt.ProcessInSLSRPT(BETFNINSLSRPTHeader, false);
 
         // [THEN] IN SLSRPT Statistic Entry has been created
+        BETFNINSLSRPTHeader.Get(BETFNINSLSRPTHeader."No."); //not passed by var in CreateStatEntriesForSLSRPT
         BETFNINSLSRPTHeader.TestField("Document created", true);
         BETFNINSLSRPTHeader.TestField("Has Error", false);
 
@@ -443,10 +440,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := BETFNGLNSender.GLN;
         BETFNINSLSRPTHeader."ID Receiver" := BETFNGLNReceiver.GLN;
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -474,7 +469,6 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTLine."Sales Quantity" := '10';
         BETFNINSLSRPTLine."Realized Sales Price" := '123';
         BETFNINSLSRPTLine."Original Sales Price" := '100';
-        BETFNINSLSRPTLine."No Unit Price" := true;
         BETFNINSLSRPTLine.Insert();
 
         // [WHEN] Process IN SLSRPT
@@ -604,10 +598,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := BETFNGLNSender.GLN;
         BETFNINSLSRPTHeader."ID Receiver" := BETFNGLNReceiver.GLN;
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -642,6 +634,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTMgt.ProcessInSLSRPT(BETFNINSLSRPTHeader, false);
 
         // [THEN] IN SLSRPT Statistic Entry has been created
+
         BETFNINSLSRPTHeader.TestField("Document created", true);
         BETFNINSLSRPTHeader.TestField("Has Error", false);
 
@@ -739,10 +732,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := BETFNGLNSender.GLN;
         BETFNINSLSRPTHeader."ID Receiver" := BETFNGLNReceiver.GLN;
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -849,10 +840,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := '';
         BETFNINSLSRPTHeader."ID Receiver" := '';
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
@@ -978,10 +967,8 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         BETFNINSLSRPTHeader."Import Time" := System.Time();
         BETFNINSLSRPTHeader."ID Sender" := BETFNGLNSender.GLN;
         BETFNINSLSRPTHeader."ID Receiver" := BETFNGLNReceiver.GLN;
-        BETFNINSLSRPTHeader."EDI Partner Code" := BETFNEDIPartner.Code;
-        BETFNINSLSRPTHeader."SLSRPT Proccesing Type" := BETFNINSLSRPTHeader."SLSRPT Proccesing Type"::"Statistic only";
         BETFNINSLSRPTHeader."Record Key" := 'SLSRPT';
-        BETFNINSLSRPTHeader."Salesreport No." := Format(BETFNLibRandom.RandInt(10));
+        BETFNINSLSRPTHeader."Salesreport No." := BETFNINSLSRPTHeader."No.";
         BETFNINSLSRPTHeader."Document Date" := Format(WorkDate(), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period Beginning" := Format(CalcDate('<-CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');
         BETFNINSLSRPTHeader."Sales Period End" := Format(CalcDate('<CM>', WorkDate()), 0, '<Year4><Month,2><Day,2>');

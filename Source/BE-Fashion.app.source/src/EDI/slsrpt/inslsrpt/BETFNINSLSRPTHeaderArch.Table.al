@@ -260,6 +260,11 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
             Caption = 'New Posting Date';
             ToolTip = 'Specifies the New Posting Date.';
         }
+        field(5407708; "Is Duplicate"; Boolean)
+        {
+            Caption = 'Is Duplicate';
+            ToolTip = 'Specifies if the document is a duplicate. New importet SLSRPT with the same "Salesreport No." will not be tagged with error, when duplicate in archive is set.';
+        }
     }
 
     keys

@@ -367,9 +367,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeader_LT.Reset();
         INSLSRPTHeader_LT.SetCurrentKey("Salesreport No.");
         INSLSRPTHeader_LT.SetFilter("No.", '<>%1', INSLSRPTHeader_PT."No.");
-        INSLSRPTHeader_LT.SetFilter("Event No.", '<>%1', INSLSRPTHeader_PT."Event No.");
         INSLSRPTHeader_LT.SetRange("ID Sender", INSLSRPTHeader_PT."ID Sender");
         INSLSRPTHeader_LT.SetRange("Salesreport No.", INSLSRPTHeader_PT."Salesreport No.");
+        this.OnFilterDuplicateCheckINSLSRPT(INSLSRPTHeader_LT, INSLSRPTHeader_PT);
         if not INSLSRPTHeader_LT.IsEmpty() then begin
             INSLSRPTHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
@@ -381,7 +381,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTHeaderArchive_LT.SetFilter("No.", '<>%1', INSLSRPTHeader_PT."No.");
         INSLSRPTHeaderArchive_LT.SetRange("ID Sender", INSLSRPTHeader_PT."ID Sender");
         INSLSRPTHeaderArchive_LT.SetRange("Salesreport No.", INSLSRPTHeader_PT."Salesreport No.");
-        INSLSRPTHeaderArchive_LT.SetFilter("Event No.", '<>%1', INSLSRPTHeader_PT."Event No.");
+        INSLSRPTHeaderArchive_LT.SetRange("Is Duplicate", false);
+        this.OnFilterDuplicateCheckINSLSRPTArchive(INSLSRPTHeaderArchive_LT, INSLSRPTHeader_PT);
         if not INSLSRPTHeaderArchive_LT.IsEmpty() then begin
             INSLSRPTHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
@@ -1830,6 +1831,18 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             INSLSRPTLine.WriteError(StrSubstNo(CustPriceGrErr, Customer."No."));
     end;
 
+    internal procedure SetDuplicate(var BETFNINSLSRPTHeaderArch: Record "BET FN IN SLSRPT Header Arch"; SetDuplicateFlag: Boolean)
+    begin
+        if not BETFNINSLSRPTHeaderArch.IsEmpty then
+            BETFNINSLSRPTHeaderArch.ModifyAll("Is Duplicate", SetDuplicateFlag);
+    end;
+
+    internal procedure SetDuplicate(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; SetDuplicateFlag: Boolean)
+    begin
+        if not BETFNINSLSRPTHeader.IsEmpty then
+            BETFNINSLSRPTHeader.ModifyAll("Is Duplicate", SetDuplicateFlag);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetConstKeyVariables(var ConstKeyInformation: Text[6]; var ConstKeyHeader: Text[6]; var ConstKeyLine: Text[6])
     begin
@@ -1938,6 +1951,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckINSLSRPTGLN(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFilterDuplicateCheckINSLSRPT(var INSLSRPTHeaderFilter: Record "BET FN IN SLSRPT Header"; INSLSRPTHeaderCurrent: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFilterDuplicateCheckINSLSRPTArchive(var INSLSRPTHeaderArchFilter: Record "BET FN IN SLSRPT Header Arch"; INSLSRPTHeaderCurrent: Record "BET FN IN SLSRPT Header")
     begin
     end;
 }

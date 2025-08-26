@@ -328,6 +328,25 @@ page 5079467 "BET FN IN SLSRPT"
                         EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                     end;
                 }
+                action("Archive Document as duplicate manually")
+                {
+                    Caption = 'Archive Document as duplicate manually';
+                    ToolTip = 'Archive the selected document as duplicate manually. This is needed because another version cannot be processed because it has the same "Salesrport No.".';
+                    Image = DeleteAllBreakpoints;
+
+                    trigger OnAction()
+                    var
+                        BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
+                        BETFNINSLSMgt: Codeunit "BET FN IN SLSRPT Mgt";
+                        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                        RecRef: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(BETFNINSLSRPTHeader);
+                        BETFNINSLSMgt.SetDuplicate(BETFNINSLSRPTHeader, true);
+                        RecRef.GetTable(BETFNINSLSRPTHeader);
+                        BETFNEDIMgt.MoveEDIRecordManualToArchive(RecRef);
+                    end;
+                }
             }
             action(DownloadFile)
             {

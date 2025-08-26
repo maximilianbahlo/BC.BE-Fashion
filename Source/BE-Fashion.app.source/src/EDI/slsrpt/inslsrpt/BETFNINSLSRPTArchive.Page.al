@@ -46,6 +46,9 @@ page 5407777 "BET FN IN SLSRPT Archive"
                     field("Manual Archived"; Rec."Manual Archived")
                     {
                     }
+                    field("Is Duplicate"; Rec."Is Duplicate")
+                    {
+                    }
                     field("Time Archived"; Rec."Time Archived")
                     {
                     }
@@ -290,6 +293,37 @@ page 5407777 "BET FN IN SLSRPT Archive"
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                end;
+            }
+
+            action("Set Duplicate")
+            {
+                Caption = 'Set Duplicate';
+                ToolTip = 'Mark the selected document as duplicate. This is needed because another version of the SLSRPT cannot be processed because it has the same "Salesrport No.".';
+                Image = CheckDuplicates;
+
+                trigger OnAction()
+                var
+                    BETFNINSLSRPTHeaderArch: Record "BET FN IN SLSRPT Header Arch";
+                    BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
+                begin
+                    CurrPage.SetSelectionFilter(BETFNINSLSRPTHeaderArch);
+                    BETFNINSLSRPTMgt.SetDuplicate(BETFNINSLSRPTHeaderArch, true);
+                end;
+            }
+            action("Reset Duplicate")
+            {
+                Caption = 'Reset Duplicate';
+                ToolTip = 'Reset "Is Duplicate" on selected document. Unprocessed SLSRPT checks with the same "Salesreport No." will now run into an error (default).';
+                Image = CheckDuplicates;
+
+                trigger OnAction()
+                var
+                    BETFNINSLSRPTHeaderArch: Record "BET FN IN SLSRPT Header Arch";
+                    BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
+                begin
+                    CurrPage.SetSelectionFilter(BETFNINSLSRPTHeaderArch);
+                    BETFNINSLSRPTMgt.SetDuplicate(BETFNINSLSRPTHeaderArch, false);
                 end;
             }
         }
