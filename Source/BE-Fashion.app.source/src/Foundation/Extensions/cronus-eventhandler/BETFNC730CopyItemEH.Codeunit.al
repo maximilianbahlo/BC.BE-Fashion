@@ -37,6 +37,12 @@ codeunit 5079223 "BET FN C730CopyItemEH"
 
         // [copy-item] Copy Colour Position from source item to target item
         CopyItemMgt_LC.CopyColourPosition(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Advanced Text from source item to target item
+        CopyItemMgt_LC.CopyAdvancedTexts(CopyItemBuffer, SourceItem, TargetItem);
+
+        // [copy-item] Copy Value Added Services from source item to target item
+        CopyItemMgt_LC.CopyValueAddedServices(CopyItemBuffer, SourceItem, TargetItem);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnBeforeCopyItemVariants, '', false, false)]

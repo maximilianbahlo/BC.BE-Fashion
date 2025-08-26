@@ -86,7 +86,14 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
                 ApplicationArea = All;
                 Editable = ColourMatrixEditable;
             }
-
+            field("BET FN Copy Advanced Texts"; Rec."BET FN Copy Advanced Texts")
+            {
+                ApplicationArea = All;
+            }
+            field("BET FN Copy Value Add Services"; Rec."BET FN Copy Value Add Services")
+            {
+                ApplicationArea = All;
+            }
         }
         addafter(Extended)
         {

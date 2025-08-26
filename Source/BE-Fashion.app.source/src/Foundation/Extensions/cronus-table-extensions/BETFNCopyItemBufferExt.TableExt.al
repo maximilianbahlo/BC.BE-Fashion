@@ -60,6 +60,18 @@ tableextension 5079208 "BET FN Copy Item Buffer Ext" extends "Copy Item Buffer"
             DataClassification = CustomerContent;
             ToolTip = 'Specifies if the colour positions will be copied.';
         }
+        field(5079209; "BET FN Copy Advanced Texts"; Boolean)
+        {
+            Caption = 'Advanced Texts';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies if the advanced texts will be copied.';
+        }
+        field(5079210; "BET FN Copy Value Add Services"; Boolean)
+        {
+            Caption = 'Value Added Services';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies if the value added services will be copied.';
+        }
     }
     #endregion [copy-item]
 }

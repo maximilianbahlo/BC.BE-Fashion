@@ -390,4 +390,72 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                 BETFNColourPositionTarget.Insert(true);
             until BETFNColourPositionSource.Next() = 0;
     end;
+
+    /// <summary>
+    /// Copy Advanced Item Texts from source to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    procedure CopyAdvancedTexts(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; TargetItem: Record Item)
+    var
+        FromAdvancedTextHeader: Record "BET FN Advanced Text Mgt Hdr";
+        FromAdvancedTextLine: Record "BET FN Advanced Text Mgt Ln";
+        ToAdvancedTextHeader: Record "BET FN Advanced Text Mgt Hdr";
+        ToAdvancedTextLine: Record "BET FN Advanced Text Mgt Ln";
+    begin
+        if not CopyItemBuffer."BET FN Copy Advanced Texts" then
+            exit;
+
+        FromAdvancedTextHeader.Reset();
+        FromAdvancedTextHeader.SetRange("Source Table", Database::Item);
+        FromAdvancedTextHeader.SetRange("Source Field 1", SourceItem."No.");
+        if FromAdvancedTextHeader.FindSet() then
+            repeat
+                ToAdvancedTextHeader.Init();
+                ToAdvancedTextHeader := FromAdvancedTextHeader;
+                ToAdvancedTextHeader."Entry No." := 0;
+                ToAdvancedTextHeader."Source Field 1" := TargetItem."No.";
+                ToAdvancedTextHeader.Insert(true);
+
+                FromAdvancedTextLine.Reset();
+                FromAdvancedTextLine.SetRange("Advanced Text Mgt. No.", FromAdvancedTextHeader."Entry No.");
+                if FromAdvancedTextLine.FindSet() then
+                    repeat
+                        ToAdvancedTextLine.Init();
+                        ToAdvancedTextLine := FromAdvancedTextLine;
+                        ToAdvancedTextLine."Advanced Text Mgt. No." := ToAdvancedTextHeader."Entry No.";
+                        ToAdvancedTextLine.Insert(true);
+                    until FromAdvancedTextLine.Next() = 0;
+            until FromAdvancedTextHeader.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Copy Value Added Services from source to target item.
+    /// </summary>
+    /// <param name="CopyItemBuffer">Buffer table from page copy item.</param>
+    /// <param name="SourceItem">Source item</param>
+    /// <param name="TargetItem">Target item</param>
+    procedure CopyValueAddedServices(CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; TargetItem: Record Item)
+    var
+        FromValueAddedService: Record "BET FN Value Added Serv. Ass.";
+        ToValueAddedService: Record "BET FN Value Added Serv. Ass.";
+    begin
+        if not CopyItemBuffer."BET FN Copy Value Add Services" then
+            exit;
+
+        FromValueAddedService.Reset();
+        FromValueAddedService.SetCurrentKey("Source Table", "Source SystemId");
+        FromValueAddedService.SetRange("Source Table", Database::Item);
+        FromValueAddedService.SetRange("Source SystemId", SourceItem.SystemId);
+        if FromValueAddedService.FindSet() then
+            repeat
+                ToValueAddedService.Init();
+                ToValueAddedService := FromValueAddedService;
+                ToValueAddedService."Entry No." := 0;
+                ToValueAddedService."Source SystemId" := TargetItem.SystemId;
+                ToValueAddedService.Insert(true);
+            until FromValueAddedService.Next() = 0;
+    end;
+
 }
