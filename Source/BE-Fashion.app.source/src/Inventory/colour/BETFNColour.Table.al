@@ -46,7 +46,7 @@ table 5079215 "BET FN Colour"
         field(3; Dummy; Boolean)
         {
             Caption = 'Dummy';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38220 Pending removal - not needed anymore (29.0)';
             ObsoleteTag = '26.0';
         }

@@ -963,8 +963,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     BETFNVendorColour.Init();
                     BETFNVendorColour."Vendor No." := BETFNEDIColourConversion."Vendor No. internal";
                     BETFNVendorColour."Vendor Colour Code" := BETFNEDIColourConversion."Vendor Colour";
-                    BETFNVendorColour."PRICAT Colour and Description" := CopyStr(BETFNEDIColourConversion."Vendor Colour" + ' ' + BETFNEDIColourConversion."Vendor Colour Text", 1, MaxStrLen(BETFNVendorColour."PRICAT Colour and Description"));
-                    BETFNVendorColour."Vendor Colour Description 2" := CopyStr(BETFNVendorColour."PRICAT Colour and Description", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description 2"));
+                    BETFNVendorColour."Vendor Colour Description 2" := CopyStr(BETFNEDIColourConversion."Vendor Colour Text", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description 2"));
                     if BETFNEDIPartner."IN PRICAT V.-Col. is int. Col." then
                         BETFNVendorColour.Validate("Colour Code", BETFNEDIColourConversion."Vendor Colour");
                     BETFNVendorColour.Insert();

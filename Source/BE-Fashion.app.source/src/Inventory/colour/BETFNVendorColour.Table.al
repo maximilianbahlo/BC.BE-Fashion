@@ -87,11 +87,14 @@ table 5079214 "BET FN Vendor Colour"
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
             ToolTip = 'Specifies the Edit Statistic Colour Code.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38220 Pending removal - "Statistic Colour Code" is used instead';
+            ObsoleteTag = '26.3';
         }
         field(9; "Statistic Colour Description"; Text[30])
         {
 
-            CalcFormula = lookup("BET FN Statistic Colour".Description where(Code = field("Edit Statistic Colour Code")));
+            CalcFormula = lookup("BET FN Statistic Colour".Description where(Code = field("Statistic Colour Code")));
             Caption = 'Statistic Colour Description';
             Editable = false;
             FieldClass = FlowField;

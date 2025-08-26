@@ -33,11 +33,14 @@ page 5079214 "BET FN Vendor Colours"
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    Visible = (not UseVendorColourInternal_G);
+                    Visible = true;
                 }
                 field("Edit Statistic Colour Code"; Rec."Edit Statistic Colour Code")
                 {
-                    Visible = UseVendorColourInternal_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#38220 Pending removal - "Statistic Colour Code" is used instead';
+                    ObsoleteTag = '26.3';
 
                     trigger OnValidate()
                     begin
@@ -46,7 +49,7 @@ page 5079214 "BET FN Vendor Colours"
                 }
                 field("Statistic Colour Description"; Rec."Statistic Colour Description")
                 {
-                    Visible = UseVendorColourInternal_G;
+                    Visible = true;
                 }
             }
         }
@@ -67,14 +70,6 @@ page 5079214 "BET FN Vendor Colours"
     {
     }
 
-    trigger OnInit()
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    begin
-        FashionSetup_LT.Get();
-        UseVendorColourInternal_G := FashionSetup_LT."Use Vendor Colour as Internal";
-    end;
-
     trigger OnOpenPage()
     begin
         // [licensing]
@@ -91,8 +86,4 @@ page 5079214 "BET FN Vendor Colours"
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
-
-    var
-        UseVendorColourInternal_G: Boolean;
 }
-

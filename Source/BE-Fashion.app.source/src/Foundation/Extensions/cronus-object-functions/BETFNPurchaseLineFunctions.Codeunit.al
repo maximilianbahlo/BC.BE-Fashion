@@ -529,7 +529,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Colour") then begin
                         PurchLine_PT."BET FN Vendor Colour Code" := VendorColour_LT."Vendor Colour Code";
                         PurchLine_PT."BET FN Vendor Colour Desc" := VendorColour_LT."Vendor Colour Description 2";
-                        PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
+                        PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
                         case FashionSetup_LT."Source for Colour Description" of
                             FashionSetup_LT."Source for Colour Description"::"Internal Colour":
                                 if Colours_LT.Get(PurchLine_PT."BET FN Colour") then
@@ -633,7 +633,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         if FashionSetup_LT."Use Vendor Colour as Internal" then begin
                             VendorColour_LT.TestField("Colour Code");
                             PurchLine_PT."BET FN Colour" := VendorColour_LT."Colour Code";
-                            PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
+                            PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
                             case FashionSetup_LT."Source for Colour Description" of
                                 FashionSetup_LT."Source for Colour Description"::"Internal Colour":
                                     if Colours_LT.Get(PurchLine_PT."BET FN Colour") then

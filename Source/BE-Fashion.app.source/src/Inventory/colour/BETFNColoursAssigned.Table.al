@@ -57,11 +57,11 @@ table 5079216 "BET FN Colours Assigned"
                         FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
                             "Colour Description" := VendorColours_LT."Vendor Colour Description 2";
                         FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
-                            if StatisticColour_LT.Get(VendorColours_LT."Edit Statistic Colour Code") then
+                            if StatisticColour_LT.Get(VendorColours_LT."Statistic Colour Code") then
                                 "Colour Description" := StatisticColour_LT.Description;
                     end;
-                    "Statistic Colour Code" := VendorColours_LT."Edit Statistic Colour Code";
-                    if StatisticColour_LT.Get(VendorColours_LT."Edit Statistic Colour Code") then begin
+                    "Statistic Colour Code" := VendorColours_LT."Statistic Colour Code";
+                    if StatisticColour_LT.Get(VendorColours_LT."Statistic Colour Code") then begin
                         "RGB Value (Red)" := StatisticColour_LT."RGB Value (Red)";
                         "RGB Value (Green)" := StatisticColour_LT."RGB Value (Green)";
                         Validate("RGB Value (Blue)", StatisticColour_LT."RGB Value (Blue)");
@@ -129,7 +129,7 @@ table 5079216 "BET FN Colours Assigned"
                     end;
                 if FashionSetup_LT."Use Vendor Colour as Internal" and Vendor_LT.Get(Item_GT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" then begin
                     VendorColours_LT.Get(Item_GT."Vendor No.", "Colour Code");
-                    VendorColours_LT."Edit Statistic Colour Code" := "Statistic Colour Code";
+                    VendorColours_LT."Statistic Colour Code" := "Statistic Colour Code";
                     VendorColours_LT.Modify();
                     if VendorColoursAssigned_LT.Get("Item No.", "Colour Code", Item_GT."Vendor No.", "Colour Code") then begin
                         VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";

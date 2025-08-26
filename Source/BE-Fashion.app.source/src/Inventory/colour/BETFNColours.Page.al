@@ -30,11 +30,11 @@ page 5079215 "BET FN Colours"
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    Visible = false;
+                    Visible = true;
                 }
                 field("Statistic Colour Description"; Rec."Statistic Colour Description")
                 {
-                    Visible = false;
+                    Visible = true;
                 }
                 field(Picture; Rec.Picture)
                 {
