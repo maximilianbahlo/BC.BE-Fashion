@@ -294,6 +294,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
         SalesHeader_PT.TestField("Location Code");
         SalesHeader_PT.TestField(Status, SalesHeader_PT.Status::Open);
+        OnBeforeFindItemInsertSalesLineFromItemNo2(ItemNo2_P, SalesHeader_PT, OpenMatrix_P, ItemNo_P);
 
         if ItemNo_P <> '' then
             Item_LT.Get(ItemNo_P)
@@ -325,6 +326,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT."Line No." := NextLineNo_L;
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.Validate("No.", Item_LT."No.");
+        OnBeforeInsertSalesLineFromItemNo2(SalesLine_LT, SalesHeader_PT);
         SalesLine_LT.Insert(true);
 
         if OpenMatrix_P then begin
@@ -1148,6 +1150,16 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfShipToAddressesExist(Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindItemInsertSalesLineFromItemNo2(var ItemNo2: Code[20]; SalesHeader: Record "Sales Header"; var OpenMatrix: Boolean; var ItemNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertSalesLineFromItemNo2(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     begin
     end;
 }
