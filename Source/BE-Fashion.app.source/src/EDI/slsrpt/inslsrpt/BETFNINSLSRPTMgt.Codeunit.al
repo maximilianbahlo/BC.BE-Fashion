@@ -1323,7 +1323,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         SalesLine_LT.Validate("Unit Price", INSLSRPTLine_PT."Unit Price");
 
-        if INSLSRPTLine_PT."Realized Sls. Price (LCY int.)" = 0 then begin
+        if INSLSRPTLine_PT."Real. Gross Sales Price (int.)" <> 0 then begin
             if SalesHeader_PT."Currency Code" <> '' then
                 INSLSRPTLine_PT."Realized Sls. Price (LCY int.)" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(SalesHeader_PT."Posting Date", SalesHeader_PT."Currency Code", INSLSRPTLine_PT."Real. Gross Sales Price (int.)", SalesHeader_PT."Currency Factor"))
             else
@@ -1539,7 +1539,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         ItemJournalLine.Validate(Quantity, BETFNINSLSRPTLine."Sales Quantity (internal)");
 
-        if BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" <> 0 then begin
+        if BETFNINSLSRPTLine."Real. Gross Sales Price (int.)" <> 0 then begin
             if BETFNINSLSRPTHeader."Currency Code (internal)" <> '' then
                 BETFNINSLSRPTLine."Realized Sls. Price (LCY int.)" := Round(CurrencyExchangeRate.ExchangeAmtFCYToLCY(ItemJournalLine."Posting Date", BETFNINSLSRPTHeader."Currency Code (internal)", BETFNINSLSRPTLine."Real. Gross Sales Price (int.)", CurrencyFactor))
             else
