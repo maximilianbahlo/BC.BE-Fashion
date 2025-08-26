@@ -5489,13 +5489,13 @@
         </trans-unit>
         <trans-unit id="Table 592439772 - Field 2040274191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Buy-from Vendor Name.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Namen des Kreditoren an, bei dem geordert wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Buy-from Vend. Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 592439772 - Field 2040274191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Buy-from Vendor Name</source>
-          <target state="needs-translation"/>
+          <target state="translated">Eink. von Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Header - Field Buy-from Vend. Name - Property Caption</note>
         </trans-unit>
@@ -32237,13 +32237,13 @@
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 1882905478 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Herkunftsbelegnr. für diesen Vorgang an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Source No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsbelegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Source No. - Property Caption</note>
         </trans-unit>
@@ -59297,13 +59297,13 @@
         </trans-unit>
         <trans-unit id="Table 2934187585 - Field 3953823264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Responsibility.</source>
-          <target state="translated">Gibt 'Verantwortung (Manschettenform)' an.</target>
+          <target state="translated">Gibt die Zuständigkeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line - Field Responsibility - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2934187585 - Field 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line - Field Responsibility - Property Caption</note>
         </trans-unit>
@@ -60833,13 +60833,13 @@
         </trans-unit>
         <trans-unit id="Table 2329267311 - Field 3953823264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Responsibility.</source>
-          <target state="translated">Gibt 'Verantwortung (Manschettenform)' an.</target>
+          <target state="translated">Gibt die Zuständigkeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line Archive - Field Responsibility - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2329267311 - Field 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line Archive - Field Responsibility - Property Caption</note>
         </trans-unit>
@@ -80351,13 +80351,13 @@
         </trans-unit>
         <trans-unit id="Table 3364189419 - Field 3953823264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Responsibility.</source>
-          <target state="translated">Gibt 'Verantwortung (Manschettenform)' an.</target>
+          <target state="translated">Gibt die Zuständigkeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Proc Tmplt Ln - Field Responsibility - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3364189419 - Field 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Proc Tmplt Ln - Field Responsibility - Property Caption</note>
         </trans-unit>
@@ -80753,13 +80753,13 @@
         </trans-unit>
         <trans-unit id="Table 3902321857 - Field 3953823264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Responsibility.</source>
-          <target state="translated">Gibt 'Verantwortung (Manschettenform)' an.</target>
+          <target state="translated">Gibt die Zuständigkeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Procedure Line - Field Responsibility - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3902321857 - Field 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Procedure Line - Field Responsibility - Property Caption</note>
         </trans-unit>
@@ -81029,13 +81029,13 @@
         </trans-unit>
         <trans-unit id="Table 4007633169 - Field 3953823264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Responsibility.</source>
-          <target state="translated">Gibt 'Verantwortung (Manschettenform)' an.</target>
+          <target state="translated">Gibt die Zuständigkeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Procedure Tasks - Field Responsibility - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4007633169 - Field 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Procedure Tasks - Field Responsibility - Property Caption</note>
         </trans-unit>
@@ -92099,13 +92099,13 @@
         </trans-unit>
         <trans-unit id="Table 4158794146 - Field 3953823264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Responsibility.</source>
-          <target state="translated">Gibt 'Verantwortung (Manschettenform)' an.</target>
+          <target state="translated">Gibt die Zuständigkeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT PRICAT Line - Field Responsibility - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4158794146 - Field 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT PRICAT Line - Field Responsibility - Property Caption</note>
         </trans-unit>
@@ -110561,13 +110561,13 @@
         </trans-unit>
         <trans-unit id="Table 3144148139 - Field 2040274191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Buy-from Vendor Name.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Namen des Kreditoren an, bei dem geordert wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Buy-from Vend. Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3144148139 - Field 2040274191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Buy-from Vendor Name</source>
-          <target state="needs-translation"/>
+          <target state="translated">Eink. von Name</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Header - Field Buy-from Vend. Name - Property Caption</note>
         </trans-unit>
@@ -152267,7 +152267,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 361354175 - Method 2616728551 - NamedType 111655542" size-unit="char" translate="yes" xml:space="preserve">
           <source>_/_</source>
-          <target state="needs-translation"/>
+          <target state="translated">_/_</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Calc Phys Invt Devs - Method CalcAllPostPhysInventoryOrderDevianceFast - NamedType NotEmptyLbl</note>
         </trans-unit>
@@ -154763,19 +154763,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 4020506869 - Method 2883328383 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Copy created. Cancelled by User.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kopie abgebrochen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method ChooseEDIPartnerForCopy - NamedType CancelledByUserErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4020506869 - Method 2883328383 - NamedType 1266840022" size-unit="char" translate="yes" xml:space="preserve">
           <source>Choose EDI Partner.</source>
-          <target state="needs-translation"/>
+          <target state="translated">EDI Partner auswählen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method ChooseEDIPartnerForCopy - NamedType ChooseEdiPartnerMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 4020506869 - Method 2883328383 - NamedType 2438484325" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy from EDI Partner %1 - %2?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kopiere von EDI Partner %1 - %2?</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method ChooseEDIPartnerForCopy - NamedType CopyFromEdiPartnerQst</note>
         </trans-unit>
@@ -154883,19 +154883,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 2224038817 - NamedType 2476748180" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method GetMailData - NamedType InhouseCollectionDocNameLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 2224038817 - NamedType 829770026" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method GetMailData - NamedType ItemReqDocNameLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 2224038817 - NamedType 2416748261" size-unit="char" translate="yes" xml:space="preserve">
           <source>Received Package</source>
-          <target state="needs-translation"/>
+          <target state="translated">Paketempfang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method GetMailData - NamedType RecPackageDocNameLbl</note>
         </trans-unit>
@@ -157985,7 +157985,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1396267407 - Method 1847459004 - NamedType 2575062476" size-unit="char" translate="yes" xml:space="preserve">
           <source>Both locations "%1" and "%2" must be of the same type of shadow location.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Beide Lagerorte "%1" und "%2" müssen vom gleichen Typ hinsichtlich der Schattenlagerbuchung sein.</target>
           <note from="Developer" annotates="general" priority="2">%1="Location Code" %2="New Location Code"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Jnl Line Funcs - Method ValidateShadowStock - NamedType ShadowTransferErr</note>
         </trans-unit>
@@ -162371,19 +162371,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 541857785 - Method 2738469715 - NamedType 2266655392" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activating Cancel for %1 line(s). Continue?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere Storno auf %1 Zeile(n). Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Line Functions - Method BETFNCancelSelectedLines - NamedType ActivatingCancelQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 541857785 - Method 2738469715 - NamedType 3457229789" size-unit="char" translate="yes" xml:space="preserve">
           <source>Canceled...</source>
-          <target state="needs-translation"/>
+          <target state="translated">Storniert...</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Line Functions - Method BETFNCancelSelectedLines - NamedType CancelledTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 541857785 - Method 2738469715 - NamedType 2937841743" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deactivating Cancel for %1 line(s). Continue?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Deaktiviere Storno auf %1 Zeile(n). Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Line Functions - Method BETFNCancelSelectedLines - NamedType DeactivatingCancelQst</note>
         </trans-unit>
@@ -162797,7 +162797,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3319494071 - Method 1392988876 - NamedType 3788231779" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cannot create documents because no Replenishment Lines were found.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belege können nicht errichten werden, da keine Nachsortierzeilen vorhanden sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateDocuments - NamedType NoReplenishmentLinesErr</note>
         </trans-unit>
@@ -163319,19 +163319,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 3439855120 - Method 2738469715 - NamedType 2266655392" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activating Cancel for %1 line(s). Continue?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere Storno auf %1 Zeile(n). Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNCancelSelectedLines - NamedType ActivatingCancelQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3439855120 - Method 2738469715 - NamedType 3457229789" size-unit="char" translate="yes" xml:space="preserve">
           <source>Canceled...</source>
-          <target state="needs-translation"/>
+          <target state="translated">Storniert...</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNCancelSelectedLines - NamedType CancelledTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3439855120 - Method 2738469715 - NamedType 2937841743" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deactivating Cancel for %1 line(s). Continue?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Deaktiviere Storno auf %1 Zeile(n). Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - Method BETFNCancelSelectedLines - NamedType DeactivatingCancelQst</note>
         </trans-unit>
@@ -163895,7 +163895,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2665389597 - NamedType 1337554105" size-unit="char" translate="yes" xml:space="preserve">
           <source>The quantity you scanned is greater than the quantity you can ship/receive.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die gescannte Menge ist größer als die Menge, die für diese Umlagerung zu liefern/empfangen ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferHeader - NamedType OverreceiptErr</note>
         </trans-unit>
@@ -170399,13 +170399,13 @@
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 2510808980 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 2510808980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -173849,67 +173849,67 @@
         </trans-unit>
         <trans-unit id="Page 3960511379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kollektion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Control 318613646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Details</source>
-          <target state="needs-translation"/>
+          <target state="translated">Details</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Control Details - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
-          <target state="needs-translation"/>
+          <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Control General - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Control 4292893491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prototypes</source>
-          <target state="needs-translation"/>
+          <target state="translated">Prototypen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Control ItemSub - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Control 3772298379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inits</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vorgaben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Control MainwareGroupSub - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 1387037124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Kollektion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action &amp;Collection - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 83221844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Collection Delivery Terms</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeigt die möglichen Liefertermine der Kollektion an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Delivery Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 83221844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delivery Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Liefertermine</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Delivery Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 3226705945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Status Controlling</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeigt die Modellstatusüberwachung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Status Controlling - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 3226705945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status Controlling</source>
-          <target state="needs-translation"/>
+          <target state="translated">Modellstatusüberwachung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Status Controlling - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3960511379 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vorgang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Card - Action Category_Process - Property Caption</note>
         </trans-unit>
@@ -189875,7 +189875,7 @@
         </trans-unit>
         <trans-unit id="Page 4263375884 - Control 1992184985 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Description</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Beschreibung des Lagerorts an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN GTIN Remaining Quantity - Control Loc Name - Property ToolTip</note>
         </trans-unit>
@@ -193097,7 +193097,7 @@
         </trans-unit>
         <trans-unit id="Page 3523432882 - Control 3953823264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsibility</source>
-          <target state="translated">Verantwortung (Manschettenform)</target>
+          <target state="translated">Zuständigkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN PRICAT Subpage - Control Responsibility - Property Caption</note>
         </trans-unit>
@@ -194885,13 +194885,13 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 2510808980 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 2510808980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -195779,13 +195779,13 @@
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 2510808980 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 2510808980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -212921,13 +212921,13 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2510808980 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2510808980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -214889,13 +214889,13 @@
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2510808980 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2510808980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -266999,13 +266999,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Action 3594627517 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Action 3594627517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -267647,13 +267647,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3594627517 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3594627517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -267905,13 +267905,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3233625584 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Order Proposal Lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffnet vorhandene Ordervorschlagszeilen zu diesem Artikel.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Order Proposal Lines - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3233625584 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Order Proposal Lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Ordervorschläge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Order Proposal Lines - Property Caption</note>
         </trans-unit>
@@ -267947,13 +267947,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 2225368966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Purchase Component Lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffnet vorhandene Einkaufskomponentenzeilen zu diesem Artikel.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Component Lines - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 2225368966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Purchase Component Lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkaufskomponenten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Component Lines - Property Caption</note>
         </trans-unit>
@@ -268211,7 +268211,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1384723794 - Control 3471083898 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
           <source>Specifies the Inventory Posting Group.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Lagerbuchungsgruppe an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Inventory Posting Group - Property ToolTip</note>
         </trans-unit>
@@ -268445,13 +268445,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 3594627517 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN AdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 3594627517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN AdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -268667,7 +268667,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2676552758 - Control 3471083898 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2466464261">
           <source>Specifies the Inventory Posting Group.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Lagerbuchungsgruppe an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Rclss Jnl Ext - Control BET FN Inventory Posting Group - Property ToolTip</note>
         </trans-unit>
@@ -269159,7 +269159,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 4282191526 - Control 3471083898 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2187133665">
           <source>Specifies the Inventory Posting Group.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Lagerbuchungsgruppe an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Physical Invt Jnl Ext - Control BET FN Inventory Posting Group - Property ToolTip</note>
         </trans-unit>
@@ -271187,25 +271187,25 @@
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 2388569793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Textbausteine bearbeiten</target>
+          <target state="translated">Belegtexte bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN EditAdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 2388569793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Textbausteine bearbeiten</target>
+          <target state="translated">Belegtexte bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN EditAdvancedTexts - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 3235508984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Insert Advanced Texts</source>
-          <target state="translated">Textbausteine einfügen</target>
+          <target state="translated">Belegtexte einfügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN InsertAdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 3235508984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Insert Advanced Texts</source>
-          <target state="translated">Textbausteine einfügen</target>
+          <target state="translated">Belegtexte einfügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN InsertAdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -271583,7 +271583,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1894489241 - Control 3471083898 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3970959119">
           <source>Specifies the Inventory Posting Group.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Lagerbuchungsgruppe an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Revaluation Journal Ext - Control BET FN Inventory Posting Group - Property ToolTip</note>
         </trans-unit>
@@ -272135,13 +272135,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 518880624 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>View the history of block changes for this sales order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeigt die Änderungsprotokollposten zu den Debitorensperren an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Order Block Changelog Entries - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 518880624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Order Block Changelog Entries</source>
-          <target state="needs-translation"/>
+          <target state="translated">Debitorensperren Änderungsprotokollposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Order Block Changelog Entries - Property Caption</note>
         </trans-unit>
@@ -272171,19 +272171,19 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 2867413085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Advanced Texts</source>
-          <target state="translated">Textbausteine</target>
+          <target state="translated">Belegtexte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Advanced Texts - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 2388569793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Textbausteine bearbeiten</target>
+          <target state="translated">Belegtexte bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN EditAdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 2388569793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Textbausteine bearbeiten</target>
+          <target state="translated">Belegtexte bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN EditAdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -272243,13 +272243,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 3235508984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Insert Advanced Texts</source>
-          <target state="translated">Textbausteine einfügen</target>
+          <target state="translated">Belegtexte einfügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN InsertAdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 3235508984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Insert Advanced Texts (Fashion)</source>
-          <target state="translated">Textbausteine einfügen (Fashion)</target>
+          <target state="translated">Belegtexte einfügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN InsertAdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -272747,25 +272747,25 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 2388569793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Textbausteine bearbeiten</target>
+          <target state="translated">Belegtexte bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN EditAdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 2388569793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Edit Advanced Texts</source>
-          <target state="translated">Textbausteine bearbeiten</target>
+          <target state="translated">Belegtexte bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN EditAdvancedTexts - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 3235508984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Insert Advanced Texts</source>
-          <target state="translated">Textbausteine einfügen</target>
+          <target state="translated">Belegtexte einfügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN InsertAdvancedTexts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 3235508984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Insert Advanced Texts (Fashion)</source>
-          <target state="translated">Textbausteine einfügen (Fashion)</target>
+          <target state="translated">Belegtexte einfügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN InsertAdvancedTexts - Property Caption</note>
         </trans-unit>
@@ -273107,25 +273107,25 @@
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 1808626352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Activate cancel</source>
-          <target state="needs-translation"/>
+          <target state="translated">Storno aktivieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Activate Cancel - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 1808626352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Activate cancel</source>
-          <target state="needs-translation"/>
+          <target state="translated">Storno aktivieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Activate Cancel - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 3343823823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Deactivate cancel</source>
-          <target state="needs-translation"/>
+          <target state="translated">Storno deaktivieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Deactivate Cancel - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 3343823823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Deactivate cancel</source>
-          <target state="needs-translation"/>
+          <target state="translated">Storno deaktivieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Deactivate Cancel - Property Caption</note>
         </trans-unit>
@@ -275823,6 +275823,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Contact Ext - Field BET FN Turnover As Customer - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1113861694 - Field 2057538722 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
+          <source>Specifies if the advanced texts will be copied.</source>
+          <target state="translated">Gibt an, ob die hinterlegten Belegtexte kopiert werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Advanced Texts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1113861694 - Field 2057538722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
+          <source>Advanced Texts</source>
+          <target state="translated">Belegtexte</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Advanced Texts - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1113861694 - Field 2445709447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
           <source>Specifies if the colour matrix will be copied.</source>
           <target state="translated">Gib an, ob die Farbmatrix kopiert wird. </target>
@@ -275906,6 +275918,18 @@
           <target state="translated">nur ausgewählte Varianten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Selected Variants - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1113861694 - Field 3890245366 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
+          <source>Specifies if the value added services will be copied.</source>
+          <target state="translated">Gibt an, ob die hinterlegten Mehrwertdienste kopiert werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Value Add Services - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1113861694 - Field 3890245366 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Value Add Services - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1113861694 - Field 3617649442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
           <source>Specifies if the washing labels will be copied.</source>
@@ -279293,13 +279317,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 2732007834 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Specifies that the item ledger entry is a transfer correction to correctly handle stock value issues.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, dass der Artikelposten eine Umlagerungskorrektur ist, um die VK-Lagerwertposten bei Storno des Umlagerungsausgangs korrekt zu behandeln.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Transfer Correction - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 2732007834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Transfer Correction</source>
-          <target state="needs-translation"/>
+          <target state="translated">Umlagerungskorrektur</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Transfer Correction - Property Caption</note>
         </trans-unit>
@@ -280517,7 +280541,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 319756377 - Field 3240567283 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3566004263">
           <source>Specifies the payment methos is cash on delivery (COD).</source>
-          <target state="translated">Gibt an, dass die Zahlungsmethoden an Lieferung (Kabeljau) Bar sind.</target>
+          <target state="translated">Gibt an, dass die Zahlungsmethoden an Lieferung (Nachnahme) Bar sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Payment Method Ext - Field BET FN Is COD - Property ToolTip</note>
         </trans-unit>
