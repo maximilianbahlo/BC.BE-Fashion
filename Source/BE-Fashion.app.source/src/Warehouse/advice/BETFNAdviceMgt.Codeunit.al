@@ -93,6 +93,9 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNAdviceHeader.Reset();
         BETFNAdviceHeader.SetCurrentKey("Posted Whs. Receipt No.");
         BETFNAdviceHeader.SetRange("Posted Whs. Receipt No.", PostedWhseReceiptHeader."No.");
+
+        OnCreateAdviceHeaderOnBeforeFindAdvice(PostedWhseReceiptHeader, PostedWhseReceiptLine, BETFNAdviceHeader);
+
         if not BETFNAdviceHeader.FindFirst() then begin
             BETFNAdviceHeader.Init();
             BETFNAdviceHeader."No." := '';
@@ -1617,6 +1620,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostReceiveTransferAdvLinePositiveOutstQty(BETFNAdviceHeader: Record "BET FN Advice Header"; var BETFNAdviceLine2: Record "BET FN Advice Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateAdviceHeaderOnBeforeFindAdvice(PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var BETFNAdviceHeader: Record "BET FN Advice Header")
     begin
     end;
 }
