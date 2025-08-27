@@ -13155,12 +13155,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour - Field Description - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1805367693 - Field 3268270228 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dummy</source>
-          <target state="translated">Dummy</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour - Field Dummy - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 1805367693 - Field 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Picture.</source>
           <target state="translated">Zeigt das Pflegesymbol.</target>
@@ -64293,6 +64287,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field Import Time - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 642805899 - Field 2822236295 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the document is a duplicate. New importet SLSRPT with the same "Salesreport No." will not be tagged with error, when duplicate in archive is set.</source>
+          <target state="translated">Gibt an, dass das Dokument ein Duplikat ist. Neu importierte SLSRPT mit der gleichen "Nummer des Verkaufsberichts" werden nicht mit Fehler markiert, wenn Duplikat im Archiv gesetzt ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field Is Duplicate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 642805899 - Field 2822236295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is Duplicate</source>
+          <target state="translated">Ist Duplikat</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field Is Duplicate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 642805899 - Field 2840968064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Manual Archived</source>
           <target state="translated">Manuell Archiviert</target>
@@ -64808,6 +64814,18 @@
           <target state="translated">Importzeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field Import Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3990956019 - Field 2822236295 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the document is a duplicate. New importet SLSRPT with the same "Salesreport No." will not be tagged with error, when duplicate in archive is set.</source>
+          <target state="translated">Gibt an, dass das Dokument ein Duplikat ist. Neu importierte SLSRPT mit der gleichen "Nummer des Verkaufsberichts" werden nicht mit Fehler markiert, wenn Duplikat im Archiv gesetzt ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field Is Duplicate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3990956019 - Field 2822236295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is Duplicate</source>
+          <target state="translated">Ist Duplikat</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field Is Duplicate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3990956019 - Field 2840968064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the document was manually archived.</source>
@@ -193767,6 +193785,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT - Action &amp;Process IN SLSRPT - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2364327266 - Action 4112899657 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive the selected document as duplicate manually. This is needed because another version cannot be processed because it has the same "Salesrport No.".</source>
+          <target state="translated">Archivieren Sie das ausgewählte Dokument manuell als Duplikat. Dies ist erforderlich, wenn eine andere Version mit der gleichen "Nummer des Verkaufsbericht" nicht verarbeitet werden kann.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT - Action Archive Document as duplicate manually - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2364327266 - Action 4112899657 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Document as duplicate manually</source>
+          <target state="translated">Dokument manuell als Duplikat archivieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT - Action Archive Document as duplicate manually - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2364327266 - Action 4232839318 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Archive Document manually.</source>
           <target state="translated">Beleg manuell archivieren</target>
@@ -193923,6 +193953,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive - Action DownloadFile - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3979852672 - Action 2369312334 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset "Is Duplicate" on selected document. Unprocessed SLSRPT checks with the same "Salesreport No." will now run into an error (default).</source>
+          <target state="translated">Setzt "Ist Duplikat" auf dem ausgewählten Dokument zurück. Unverarbeitete SLSRPT-Prüfungen mit der gleichen "Nummer des Verkaufsberichts" führen jetzt zu einem Fehler (Standard).</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive - Action Reset Duplicate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3979852672 - Action 2369312334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Duplicate</source>
+          <target state="translated">Duplikat zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive - Action Reset Duplicate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3979852672 - Action 2891082615 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mark the selected document as duplicate. This is needed because another version of the SLSRPT cannot be processed because it has the same "Salesrport No.".</source>
+          <target state="translated">Markieren Sie das ausgewählte Dokument als Duplikat. Dies ist erforderlich, wenn eine andere Version mit der gleichen "Nummer des Verkaufsbericht" nicht verarbeitet werden kann.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive - Action Set Duplicate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3979852672 - Action 2891082615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Duplicate</source>
+          <target state="translated">Duplikat setzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive - Action Set Duplicate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3979852672 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
           <target state="translated">Verarbeiten</target>
@@ -193970,6 +194024,30 @@
           <target state="translated">Es konnten keine Geb. Verkaufsrechnungen gefunden werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive List - Action Open Document 2 - Method OnAction - NamedType NoDocExistsMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 165014642 - Action 727275053 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset "Is Duplicate" on selected documents. Unprocessed SLSRPT checks with the same "Salesreport No." will run into an error (default).</source>
+          <target state="translated">Setzt "Ist Duplikat" auf den ausgewählten Dokumenten zurück. Unverarbeitete SLSRPT-Prüfungen mit der gleichen "Nummer des Verkaufsberichts" führen jetzt zu einem Fehler (Standard).</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive List - Action Reset Duplicate (Selection) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 165014642 - Action 727275053 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Duplicate (Selection)</source>
+          <target state="translated">Duplikat zurücksetzen (Auswahl)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive List - Action Reset Duplicate (Selection) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 165014642 - Action 3576748968 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mark the selected documents as duplicate. This is needed because another version of the SLSRPT cannot be processed because it has the same "Salesrport No.".</source>
+          <target state="translated">Markieren Sie die ausgewählten Dokumente als Duplikat. Dies ist erforderlich, wenn eine andere Version mit der gleichen "Nummer des Verkaufsbericht" nicht verarbeitet werden kann.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive List - Action Set Duplicate (Selection) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 165014642 - Action 3576748968 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Duplicate (Selection)</source>
+          <target state="translated">Duplikat setzen (Auswahl)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive List - Action Set Duplicate (Selection) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 165014642 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -194024,6 +194102,18 @@
           <target state="translated">Wollen Sie %1 IN SLSRPT Belege prüfen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT List - Action 2 - Check &amp;IN SLSRPT (Selection) - Method OnAction - NamedType CheckInSlsrptDocQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1455506304 - Action 336430522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive the selected documents as duplicate manually. This is needed because another version of the SLSRPT cannot be processed because it has the same "Salesrport No.".</source>
+          <target state="translated">Archivieren Sie die ausgewählten Dokumente manuell als Duplikat. Dies ist erforderlich, wenn eine andere Version mit der gleichen "Nummer des Verkaufsbericht" nicht verarbeitet werden kann.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT List - Action Archive Document as duplicate manually (Selection) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1455506304 - Action 336430522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Document as duplicate manually (Selection)</source>
+          <target state="translated">Belege als Duplikat manuell archivieren (Auswahl)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT List - Action Archive Document as duplicate manually (Selection) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1455506304 - Action 1532985844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Archive Documents manually (Selection)</source>
