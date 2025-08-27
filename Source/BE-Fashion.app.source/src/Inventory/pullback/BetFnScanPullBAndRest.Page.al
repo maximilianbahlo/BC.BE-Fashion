@@ -328,14 +328,21 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     procedure StartScanReturnOrder();
     var
         PurchaseHeader: Record "Purchase Header";
+        FashionSetup: Record "BET FN Fashion Setup";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         PageManagement: Codeunit "Page Management";
+        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
         BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
         Commit();
 
-        if PurchaseHeader."No." <> '' then
-            PageManagement.PageRun(PurchaseHeader);
+        if PurchaseHeader."No." <> '' then begin
+            FashionSetup.Get();
+            if FashionSetup."Skip Ret. Order for Vendor PB" then
+                BETFNScanCheckMgt.CreateScanDocument(PurchaseHeader, true)
+            else
+                PageManagement.PageRun(PurchaseHeader);
+        end;
 
         CurrPage.Close();
     end;

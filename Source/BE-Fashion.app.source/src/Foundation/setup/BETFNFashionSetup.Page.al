@@ -769,6 +769,14 @@ page 5079200 "BET FN Fashion Setup"
                     }
                 }
                 #endregion [Adjustment Adjustment for Transfer Shipment]
+                group("Pull Back")
+                {
+                    Caption = 'Pull Back';
+
+                    field("Skip Ret. Order for Vendor PB"; Rec."Skip Ret. Order for Vendor PB")
+                    {
+                    }
+                }
             }
             group("Delete Old Data")
             {

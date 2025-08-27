@@ -1425,6 +1425,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'No Credit Memo Creation for Return Receipt';
             ToolTip = 'Specifies if a Credit Memo will be created for Return Receipts.';
         }
+        field(53; "Skip Ret. Order for Vendor PB"; Boolean)
+        {
+            Caption = 'Skip Return Order for Vendor Pull Back';
+            ToolTip = 'Specifies whether the system should skip opening the Return Order and directly create the Scan Document when performing a Vendor Pull Back.';
+        }
     }
 
     keys
