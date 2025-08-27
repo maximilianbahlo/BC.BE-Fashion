@@ -954,7 +954,11 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             OptionMembers = Return,Complaint;
             OptionCaption = 'Return,Complaint';
             ToolTip = 'Specifies the type of the return order.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
+            ObsoleteTag = '26.3';
         }
+
         field(5407711; "BET FN Return Registered"; Boolean)
         {
             Caption = 'Registered';
@@ -1006,6 +1010,13 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Editable = false;
         }
         #endregion [shadow-stock]
+
+        field(5594100; "BET FN ReturnType"; Enum "BET FN Return Type")
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the type of the return order.';
+        }
     }
 
     keys

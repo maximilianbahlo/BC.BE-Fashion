@@ -423,6 +423,9 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             OptionMembers = Return,Complaint;
             OptionCaption = 'Return,Complaint';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
+            ObsoleteTag = '26.3';
         }
         field(5407711; "BET FN Return Registered"; Boolean)
         {
@@ -448,5 +451,12 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         #endregion FN KBS
+
+        field(5594100; "BET FN ReturnType"; Enum "BET FN Return Type")
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            ToolTip = 'Specifies the type of the return order.';
+        }
     }
 }

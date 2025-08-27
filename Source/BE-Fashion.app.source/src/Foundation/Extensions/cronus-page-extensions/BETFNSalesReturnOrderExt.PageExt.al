@@ -11,6 +11,15 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             field("BET FN Return Type"; Rec."BET FN Return Type")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
+                ObsoleteTag = '26.3';
+                Visible = false;
+            }
+
+            field("BET FN ReturnType"; Rec."BET FN ReturnType")
+            {
+                ApplicationArea = All;
             }
         }
         addbefore(Status)

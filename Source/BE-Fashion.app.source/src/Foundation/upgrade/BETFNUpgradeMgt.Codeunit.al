@@ -324,6 +324,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeBETFNEmailDocumentEntryWithSourceNo();
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag());
         end;
+
+        // Change BET FN Return Type Option to Enum in "BET FN Sales Header Ext"
+        if not UpgradeTagMgt.HasUpgradeTag(GetReturnTypesToEnumTag()) then begin
+            ChangeReturnTypesToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetReturnTypesToEnumTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2734,6 +2740,60 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion Upgrade BET FN Email Document Entry
 
+    local procedure GetReturnTypesToEnumTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-38662-ReturnTypesToEnumChange-20250811');
+    end;
+
+    local procedure ChangeReturnTypesToEnum()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesHeaderArchive: Record "Sales Header Archive";
+        OldOptionValue: Integer;
+    begin
+
+        SalesHeader.Reset();
+        if not SalesHeader.FindSet(true) then
+            exit;
+
+        repeat
+            OldOptionValue := SalesHeader."BET FN Return Type";
+
+            case OldOptionValue of
+                0:
+                    SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Return;
+                1:
+                    SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
+                else
+                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);  
+            end;
+
+            SalesHeader.Modify();
+        until SalesHeader.Next() = 0;
+
+        SalesHeaderArchive.Reset();
+        if not SalesHeaderArchive.FindSet(true) then
+            exit;
+
+        repeat
+            OldOptionValue := SalesHeaderArchive."BET FN Return Type";
+
+            case OldOptionValue of
+                0:
+                    SalesHeaderArchive."BET FN ReturnType" := Enum::"BET FN Return Type"::Return;
+                1:
+                    SalesHeaderArchive."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
+                else
+                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);  
+            end;
+
+            SalesHeaderArchive.Modify();
+        until SalesHeaderArchive.Next() = 0;
+
+        
+    end;
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -2787,5 +2847,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
         PerCompanyUpgradeTags.Add(GetUpgradeFNReplenishmentByTag());
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNEmailDocumentEntryTag());
+        PerCompanyUpgradeTags.Add(GetReturnTypesToEnumTag());
     end;
 }
