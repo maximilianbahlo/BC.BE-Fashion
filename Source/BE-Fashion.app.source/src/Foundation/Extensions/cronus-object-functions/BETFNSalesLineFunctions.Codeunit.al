@@ -152,6 +152,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure UpdateLotQuantity_FN(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
+        SalesLineSave_LT: Record "Sales Line";
     begin
         // Übernommen aus TAB37
         SalesLine_LT.Reset();
@@ -163,7 +164,13 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_LT.SetFilter("Line No.", '<>%1', SalesLine_PT."Line No.");
         if SalesLine_LT.FindSet(true) then
             repeat
+                SalesLineSave_LT := SalesLine_LT;
                 SalesLine_LT.Validate("BET FN Lot Quantity", SalesLine_PT."BET FN Lot Quantity");
+                // Keep Conditions
+                if SalesLine_LT."Unit Price" <> SalesLineSave_LT."Unit Price" then
+                    SalesLine_LT.Validate("Unit Price", SalesLineSave_LT."Unit Price");
+                if SalesLine_LT."Line Discount %" <> SalesLineSave_LT."Line Discount %" then
+                    SalesLine_LT.Validate("Line Discount %", SalesLineSave_LT."Line Discount %");
                 SalesLine_LT.Modify();
             until SalesLine_LT.Next() = 0;
     end;

@@ -1273,7 +1273,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
         SalesCommentLineSource_LT: Record "Sales Comment Line";
         BlockOrderLine_LT: Record "Sales Line";
         SalesLine_LT: Record "Sales Line";
+        SalesLineLot_LT: Record "Sales Line";
         SourceBlockOrderLine_LT: Record "Sales Line";
+        SourceBlockOrderLineLot_LT: Record "Sales Line";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         IsHandled: Boolean;
     begin
@@ -1352,6 +1354,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                     end;
                 DistributionHeader_PT."Item Allocation Type"::Lot:
                     begin
+                        SalesLine_LT.Insert();
                         SalesLine_LT.Validate("BET FN Lot Code", SizeCode_P);
                         SalesLine_LT.Validate("BET FN Lot Quantity", Quant_P);
                     end;
@@ -1366,9 +1369,41 @@ table 5079291 "BET FN Distribution Hdr Sale"
                 SalesLine_LT.Validate("Line Discount %", BlockOrderLine_LT."Line Discount %");
                 if SalesLine_LT."BET FN Commission Code" <> SourceBlockOrderLine_LT."BET FN Commission Code" then
                     SalesLine_LT."BET FN Commission Code" := SourceBlockOrderLine_LT."BET FN Commission Code";
+
+                if DistributionHeader_PT."Item Allocation Type" = DistributionHeader_PT."Item Allocation Type"::Lot then begin
+                    SalesLineLot_LT.Reset();
+                    SalesLineLot_LT.SetRange("Document Type", SalesLine_LT."Document Type");
+                    SalesLineLot_LT.SetRange("Document No.", SalesLine_LT."Document No.");
+                    SalesLineLot_LT.SetFilter("Line No.", '<>%1', SalesLine_LT."Line No.");
+                    SalesLineLot_LT.SetRange(Type, SalesLineLot_LT.Type::Item);
+                    SalesLineLot_LT.SetRange("No.", SalesLine_LT."No.");
+                    SalesLineLot_LT.SetRange("BET FN Lot Code", SalesLine_LT."BET FN Lot Code");
+                    if SalesLineLot_LT.FindSet() then
+                        repeat
+                            SourceBlockOrderLineLot_LT.Reset();
+                            SourceBlockOrderLineLot_LT.SetRange("Document Type", SourceBlockOrderLine_LT."Document Type");
+                            SourceBlockOrderLineLot_LT.SetRange("Document No.", SourceBlockOrderLine_LT."Document No.");
+                            SourceBlockOrderLineLot_LT.SetRange("Shipment Date", SourceBlockOrderLine_LT."Shipment Date");
+                            SourceBlockOrderLineLot_LT.SetRange(Type, SourceBlockOrderLineLot_LT.Type::Item);
+                            SourceBlockOrderLineLot_LT.SetRange("No.", SalesLineLot_LT."No.");
+                            SourceBlockOrderLineLot_LT.SetRange("BET FN Lot Code", SalesLineLot_LT."BET FN Lot Code");
+                            SourceBlockOrderLineLot_LT.SetRange("Variant Code", SalesLineLot_LT."Variant Code");
+                            SourceBlockOrderLineLot_LT.FindFirst();
+
+                            SalesLineLot_LT.Validate("Unit Price", SourceBlockOrderLineLot_LT."Unit Price");
+                            SalesLineLot_LT.Validate("Line Discount %", SourceBlockOrderLineLot_LT."Line Discount %");
+                            if SalesLineLot_LT."BET FN Commission Code" <> SourceBlockOrderLineLot_LT."BET FN Commission Code" then
+                                SalesLineLot_LT."BET FN Commission Code" := SourceBlockOrderLineLot_LT."BET FN Commission Code";
+                            SalesLineLot_LT."BET FN Attached To Blk Ord Ln" := SourceBlockOrderLineLot_LT."Line No.";
+                            SalesLineLot_LT.Modify();
+                        until SalesLineLot_LT.Next() = 0;
+                end;
             end;
 
-            SalesLine_LT.Insert();
+            if DistributionHeader_PT."Item Allocation Type" <> DistributionHeader_PT."Item Allocation Type"::Lot then
+                SalesLine_LT.Insert()
+            else
+                SalesLine_LT.Modify();
 
             // Lotzeilen aktualisieren
             if DistributionHeader_PT."Item Allocation Type" = DistributionHeader_PT."Item Allocation Type"::Lot then
@@ -1400,7 +1435,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
         LotCodeTxt: Label 'Lot Code';
     begin
-        AssignedTo_G := 0;
+        AssignedTo_G := 1;
         DistribHeader_GT := DistribHead_PT;
         DeleteLine(DistribHead_PT);
         GetItem2(DistribHead_PT);
