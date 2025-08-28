@@ -109,7 +109,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
                                             "Item No." = field("Item No."),
                                             "BET FN Colour" = field("BET FN Colour"),

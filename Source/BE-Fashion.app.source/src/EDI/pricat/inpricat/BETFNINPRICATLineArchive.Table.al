@@ -69,7 +69,7 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         }
         field(11; "New internal GTIN Code"; Code[50])
         {
-            Caption = 'New internal GTIN Code';
+            Caption = 'New internal GTIN';
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the New internal GTIN Code.';

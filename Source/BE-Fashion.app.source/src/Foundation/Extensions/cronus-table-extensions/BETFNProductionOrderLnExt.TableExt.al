@@ -105,7 +105,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
 

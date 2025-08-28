@@ -243,7 +243,7 @@ page 5079482 "BET FN IN ORDRSP Arch Subpage"
             action(GTINs)
             {
                 ApplicationArea = All;
-                Caption = 'GTIN Codes';
+                Caption = 'GTINs', Locked = true;
                 ToolTip = 'Open the list of GTIN Codes.';
                 Image = ListPage;
                 RunObject = page "Item Reference List";

@@ -53,7 +53,7 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = const("Item Reference Type"::"BET FN GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the GTIN Code.';

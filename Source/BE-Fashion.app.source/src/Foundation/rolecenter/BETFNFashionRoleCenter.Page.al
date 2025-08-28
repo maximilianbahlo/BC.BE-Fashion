@@ -380,7 +380,7 @@ page 5232620 "BET FN Fashion Role Center"
                 action("GTIN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'GTIN Codes';
+                    Caption = 'GTINs', Locked = true;
                     ToolTip = 'Open the list of GTIN Codes.';
                     Image = BarCode;
                     RunObject = page "Item Reference List";

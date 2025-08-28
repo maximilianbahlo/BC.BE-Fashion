@@ -81,7 +81,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = if (Type = const(Item), "No." = filter(<> '')) "Item Reference"."Reference No." where("Item No." = field("No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"))
             else if (Type = const(Item), "No." = filter(= '')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;

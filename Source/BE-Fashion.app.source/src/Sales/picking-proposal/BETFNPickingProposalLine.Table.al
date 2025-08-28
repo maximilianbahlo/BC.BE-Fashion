@@ -120,7 +120,7 @@ table 5232715 "BET FN Picking Proposal Line"
         }
         field(8; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference" where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the GTIN Code.';

@@ -104,7 +104,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'GTIN Codes';
             TableRelation = "No. Series";
-            ToolTip = 'Specifies the GTIN-Codes.';
+            ToolTip = 'Specifies the No. Series for GTIN Codes.';
         }
         field(16; Redistribution; Code[20])
         {

@@ -96,7 +96,7 @@ table 5407712 "BET FN EDI Export Line"
         }
         field(32; GTIN; Code[50])
         {
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"), "Item No." = field("Item No."), "Variant Code" = field("Variant Code"));
             ToolTip = 'Specifies the GTIN.';
         }

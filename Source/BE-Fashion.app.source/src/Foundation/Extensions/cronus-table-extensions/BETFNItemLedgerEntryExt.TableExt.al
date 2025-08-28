@@ -47,7 +47,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the GTIN Code.';

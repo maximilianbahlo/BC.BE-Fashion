@@ -472,7 +472,7 @@ page 5079466 "BET FN IN PRICAT Line Archive"
             action(GTINs)
             {
                 ApplicationArea = All;
-                Caption = 'GTIN Codes';
+                Caption = 'GTINs', Locked = true;
                 ToolTip = 'Open the list of GTIN Codes.';
                 Image = ListPage;
                 RunObject = page "Item Reference List";

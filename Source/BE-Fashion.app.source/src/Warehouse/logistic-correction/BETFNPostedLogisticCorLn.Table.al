@@ -114,7 +114,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
 
         field(28; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN Code.';
         }

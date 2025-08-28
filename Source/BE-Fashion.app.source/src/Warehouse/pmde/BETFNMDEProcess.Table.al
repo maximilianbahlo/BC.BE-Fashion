@@ -340,7 +340,7 @@ table 5407677 "BET FN MDE Process"
         }
         field(810; GTIN; Code[50])
         {
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
         }
         field(804; "Serial No."; Code[50])

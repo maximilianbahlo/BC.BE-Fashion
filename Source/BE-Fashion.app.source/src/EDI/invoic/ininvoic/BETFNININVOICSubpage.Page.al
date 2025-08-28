@@ -337,7 +337,7 @@ page 5079490 "BET FN IN INVOIC Subpage"
                 action(GTINs)
                 {
                     ApplicationArea = All;
-                    Caption = 'GTIN Codes';
+                    Caption = 'GTINs', Locked = true;
                     ToolTip = 'Open the list of GTIN Codes.';
                     Image = ListPage;
                     RunObject = page "Item Reference List";

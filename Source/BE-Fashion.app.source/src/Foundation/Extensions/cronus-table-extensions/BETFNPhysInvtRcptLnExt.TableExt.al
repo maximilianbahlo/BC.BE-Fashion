@@ -142,7 +142,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         field(5079236; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = if ("Item No." = const('')) "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN")) else
             "Item Reference"."Reference No." where("Item No." = field("Item No."), "Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ValidateTableRelation = false;
@@ -202,8 +202,8 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         field(5079237; "BET FN GTIN Code Phys Inv File"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code (Phys. Invt. File)';
-            ToolTip = 'Specifies the GTIN-Code.';
+            Caption = 'GTIN (Phys. Invt. File)';
+            ToolTip = 'Specifies the GTIN that has been recorded with the phys. inventory file.';
         }
         field(5079227; "BET FN Inventory Zone"; Code[10])
         {

@@ -256,7 +256,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
         {
             group("Master Datas")
             {
-                Caption = 'Master Datas';
+                Caption = 'Master Data';
                 Image = ReferenceData;
                 action(Locations)
                 {

@@ -115,7 +115,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Identifier".Code where("Item No." = field("No."));
             ValidateTableRelation = false;
             trigger OnValidate()

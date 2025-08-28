@@ -141,7 +141,7 @@ table 5079290 "BET FN Item Request Line Arch"
         }
         field(33; "GTIN Code"; Code[50])
         {
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference"."Reference No." where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"));
             ToolTip = 'Specifies the GTIN Code of the item.';
         }

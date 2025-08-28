@@ -394,7 +394,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Item_LT: Record Item;
         CreatePriceManagementLines_LR: Report "BET FN Create Price Mgt Lns";
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
-        EANCodeDoesNotExistErr: Label 'The EAN Code %1 does not exist.', Comment = '%1';
+        EANCodeDoesNotExistErr: Label 'The GTIN %1 does not exist.', Comment = '%1';
         ItemWithVariantAlreadyExistErr: Label 'The Item %1 with Variant %2 does already exist in document %3.', Comment = '%1, %2, %3';
     begin
         PriceManagement_PT.TestField(Status, PriceManagement_PT.Status::Open);

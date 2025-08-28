@@ -316,7 +316,7 @@ page 5079494 "BET FN IN DESADV Subpage"
                 action(GTINs)
                 {
                     ApplicationArea = All;
-                    Caption = 'GTIN Codes';
+                    Caption = 'GTINs', Locked = true;
                     ToolTip = 'Open the list of GTIN Codes.';
                     Image = ListPage;
                     RunObject = page "Item Reference List";

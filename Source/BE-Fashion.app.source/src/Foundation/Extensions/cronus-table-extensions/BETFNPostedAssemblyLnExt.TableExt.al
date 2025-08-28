@@ -55,7 +55,7 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
         field(5079206; "BET FN GTIN Code"; Code[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'GTIN Code';
+            Caption = 'GTIN', Locked = true;
             TableRelation = "Item Reference" where("Reference Type" = filter("BET FN GTIN" | "BET FN Lot GTIN"),
                                             "Item No." = field("No."),
                                             "BET FN Colour" = field("BET FN Colour"),
