@@ -6137,15 +6137,9 @@
         </trans-unit>
         <trans-unit id="Table 1199661923 - Field 1533592899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GTIN Code.</source>
-          <target state="translated">Gibt den GTIN-Code an.</target>
+          <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 1199661923 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1199661923 - Field 54061218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ignore in Availability</source>
@@ -27555,12 +27549,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field GTIN - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 4265136149 - Field 1405402048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field GTIN - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 4265136149 - Field 3015270207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if entry is invoiced.</source>
           <target state="translated">Gibt an, ob der Posten fakturiert ist.</target>
@@ -28388,12 +28376,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Line - Field GTIN - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 3689887339 - Field 1405402048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Line - Field GTIN - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3689887339 - Field 2842094365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Description.</source>
@@ -35687,7 +35669,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3884132423 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if GTIN Codes will be automatically created.</source>
-          <target state="translated">Legt fest, ob GTIN-Codes automatisch erstellt werden sollen.</target>
+          <target state="translated">Legt fest, ob GTINs automatisch erstellt werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Create GTIN automatically - Property ToolTip</note>
         </trans-unit>
@@ -36250,8 +36232,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Group Ident Nos. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 543365518 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the GTIN-Codes.</source>
-          <target state="translated">Gibt die GTIN-Codes an.</target>
+          <source>Specifies the No. Series for GTIN Codes.</source>
+          <target state="translated">Gibt die Nummernserie für GTINs an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field GTIN Codes - Property ToolTip</note>
         </trans-unit>
@@ -37172,6 +37155,18 @@
           <target state="translated">Manuellen Whse.-Event-Test überspringen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip manual whse event test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 343135017 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the system should skip opening the Return Order and directly create the Scan Document when performing a Vendor Pull Back.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip Ret. Order for Vendor PB - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 343135017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skip Return Order for Vendor Pull Back</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Skip Ret. Order for Vendor PB - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2090393948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the creation of stock value entries should be skipped for the posting of price mgt documents and item ledger entries.</source>
@@ -42890,12 +42885,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Cor Prot - Field GTIN - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 264052934 - Field 1405402048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Cor Prot - Field GTIN - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 264052934 - Field 3436088601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the IN DESADV Line No.</source>
@@ -59014,8 +59003,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line - Field New internal EAN-Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2934187585 - Field 2023623286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New internal GTIN Code</source>
-          <target state="translated">Neuer interner GTIN-Code</target>
+          <source>New internal GTIN</source>
+          <target state="translated">Neue interne GTIN</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line - Field New internal GTIN Code - Property Caption</note>
         </trans-unit>
@@ -60557,13 +60547,14 @@
         </trans-unit>
         <trans-unit id="Table 2329267311 - Field 2023623286 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New internal GTIN Code.</source>
-          <target state="translated">Gibt 'Neuer interner GTIN-Code' an.</target>
+          <target state="translated">Gibt 'Neue interne GTIN' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line Archive - Field New internal GTIN Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2329267311 - Field 2023623286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New internal GTIN Code</source>
-          <target state="translated">Neuer interner GTIN-Code</target>
+          <source>New internal GTIN</source>
+          <target state="translated">Neue interne GTIN</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line Archive - Field New internal GTIN Code - Property Caption</note>
         </trans-unit>
@@ -71775,12 +71766,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 2516170819 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2516170819 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item No. of the line.</source>
           <target state="translated">Gibt Artikelnr. der Zeile an.</target>
@@ -72176,12 +72161,6 @@
           <target state="translated">Gibt die GTIN des Artikels an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line Arch - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 2566349851 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line Arch - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2566349851 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item No. of the line.</source>
@@ -73559,7 +73538,7 @@
         </trans-unit>
         <trans-unit id="Table 2348427999 - Field 1405402048 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GTIN</source>
-          <target state="translated">Gibt die GTIN an.</target>
+          <target state="translated">Gibt die GTIN an</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Label Print Job Line - Field GTIN - Property ToolTip</note>
         </trans-unit>
@@ -75033,12 +75012,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 808192657 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 808192657 - Field 2842094365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Description.</source>
           <target state="translated">Gibt 'Artikelbeschreibung' an.</target>
@@ -75770,12 +75743,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Lot Header - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 9170525 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Lot Header - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 9170525 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item No.</source>
@@ -78236,12 +78203,6 @@
           <target state="translated">Erster Lagerplatztext</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Process - Field First Bin Text - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1070760040 - Field 1405402048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Process - Field GTIN - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1070760040 - Field 804239275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory From Bin</source>
@@ -94881,12 +94842,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 3449911673 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3449911673 - Field 3303314356 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Identification Nos Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -95204,12 +95159,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line Archive - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 1382933863 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Line Archive - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1382933863 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item No.</source>
@@ -95594,12 +95543,6 @@
           <target state="translated">Gibt die GTIN des gescannten Artikels an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Pre. S. B. Line - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 2707462681 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Pre. S. B. Line - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2707462681 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item no. of the scanned item.</source>
@@ -100113,12 +100056,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pickg Prpsl Presel Dtl - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 3520281243 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pickg Prpsl Presel Dtl - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3520281243 - Field 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item No.</source>
           <target state="translated">Gibt die Artikelnr. an.</target>
@@ -100682,12 +100619,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Agg - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 3480709665 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Agg - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3480709665 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No.</source>
@@ -101288,12 +101219,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Line - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 3824399140 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Line - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3824399140 - Field 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
@@ -102518,12 +102443,6 @@
           <target state="translated">Fertig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Prpsl Ln Arch - Field Finished - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 307401671 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Prpsl Ln Arch - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 307401671 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No.</source>
@@ -111249,12 +111168,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Line - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 1307600772 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Line - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 1307600772 - Field 54061218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ignore in Availability</source>
           <target state="translated">In Verfügbarkeit ignorieren</target>
@@ -112467,12 +112380,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Logistic Cor Ln - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 3142038906 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Logistic Cor Ln - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3142038906 - Field 2842094365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Description.</source>
           <target state="translated">Gibt 'Artikelbeschreibung' an.</target>
@@ -112850,12 +112757,6 @@
           <target state="translated">Erwartete Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Dtl Ln - Field Expected Quantity - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2940760209 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Dtl Ln - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2940760209 - Field 458855558 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Ident Numbers Type.</source>
@@ -115550,12 +115451,6 @@
           <target state="translated">Erwartete Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Expected Quantity - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3957898553 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3957898553 - Field 458855558 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Ident Numbers Type.</source>
@@ -129267,12 +129162,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Regd Whse Activ Rqst - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 2974295845 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Regd Whse Activ Rqst - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2974295845 - Field 2810961625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the "Init. Replenisment Quantity".</source>
           <target state="translated">Gibt die "inp. Beschaffungsmenge auffüllen ".</target>
@@ -140829,12 +140718,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Line - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 3368408600 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Line - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3368408600 - Field 2877019535 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Has Difference field.</source>
           <target state="translated">Gibt 'Differenz vorh.' an.</target>
@@ -144105,12 +143988,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Shlf Prot Ent - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 2212903672 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Shlf Prot Ent - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2212903672 - Field 458855558 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -144512,12 +144389,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Value Entry - Field GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 3724156488 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Stock Value Entry - Field GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3724156488 - Field 458855558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ident Numbers Type</source>
@@ -148791,12 +148662,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Warehouse Activity Rqst - Field GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Table 3846319809 - Field 1533592899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Warehouse Activity Rqst - Field GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3846319809 - Field 2810961625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the "Init. Replenisment Quantity".</source>
           <target state="translated">Gibt die "inp. Beschaffungsmenge auffüllen ".</target>
@@ -152200,8 +152065,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Scan Mgt - Method InsertEANFromBarcodeToTransLine - NamedType NoMasterDataFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 7708714 - Method 1382498780 - NamedType 566314595" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The EAN Code %1 does not exist.</source>
-          <target state="translated">Der Code %1 wird nicht als EAN geführt.</target>
+          <source>The GTIN %1 does not exist.</source>
+          <target state="translated">Der Code %1 wird nicht als GTIN geführt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Scan Mgt - Method InsertPriceMgtDetailLineFromScanfield - NamedType EANCodeDoesNotExistErr</note>
         </trans-unit>
@@ -181593,12 +181459,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action GTIN List - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2549413704 - Action 1114197682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action GTIN List - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2549413704 - Action 4178721393 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Items</source>
           <target state="translated">Artikel</target>
@@ -185793,12 +185653,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action GTIN List - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 4178348180 - Action 1114197682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action GTIN List - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 4178348180 - Action 3769335334 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ident Numbers</source>
           <target state="translated">Identnummern</target>
@@ -187850,6 +187704,12 @@
           <target state="translated">Preisverwaltung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Price Management - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 3136232978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pull Back</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Pull Back - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2587532290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shadow Stock</source>
@@ -190983,12 +190843,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action GTINs - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2422421270 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action GTINs - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2422421270 - Action 1429617786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set ignore Line (Selection)</source>
           <target state="translated">Setze ignoriere Zeile (Auswahl)</target>
@@ -191438,12 +191292,6 @@
           <target state="translated">Übersicht der GTINs öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVOIC Subpage - Action GTINs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2223882017 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVOIC Subpage - Action GTINs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2223882017 - Action 1116965951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Purchase Receipts</source>
@@ -191949,12 +191797,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVRPT Subpage - Action GTINs - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 182144752 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVRPT Subpage - Action GTINs - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 182144752 - Action 4044608622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reset ignore Line (Selection)</source>
           <target state="translated">Entferne ignoriere Zeile (Auswahl)</target>
@@ -192429,12 +192271,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN ORDRSP Arch Subpage - Action GTINs - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2333876205 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN ORDRSP Arch Subpage - Action GTINs - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3897417970 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN ORDRSP Archive</source>
           <target state="translated">IN ORDRSP Archiv</target>
@@ -192632,12 +192468,6 @@
           <target state="translated">Übersicht der GTINs öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN ORDRSP Subpage - Action GTINs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3147951405 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN ORDRSP Subpage - Action GTINs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3147951405 - Action 4048864093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reset ignore Line (Selection)</source>
@@ -192903,12 +192733,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN PRICAT Line Archive - Action GTINs - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2329267311 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN PRICAT Line Archive - Action GTINs - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2329267311 - Action 3276313895 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
           <target state="translated">Artikel</target>
@@ -193154,12 +192978,6 @@
           <target state="translated">Übersicht der GTINs öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN PRICAT Subpage - Action GTINs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3523432882 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN PRICAT Subpage - Action GTINs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3523432882 - Action 4044608622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reset ignore Line (Selection)</source>
@@ -194180,12 +193998,6 @@
           <target state="translated">Übersicht der GTINs öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Subpage - Action GTINs - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1037206811 - Action 8900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Subpage - Action GTINs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1037206811 - Action 4044608622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reset ignore Line (Selection)</source>
@@ -196301,19 +196113,19 @@
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3303266314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN Codes</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTINs errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Create &amp;GTIN Numbers - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3303266314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN Codes</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTINs errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Create &amp;GTIN Numbers - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3303266314 - Method 1377591017 - NamedType 1111353232" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN Codes now?</source>
-          <target state="translated">GTIN-Codes jetzt errichten?</target>
+          <target state="translated">GTINs jetzt errichten?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Create &amp;GTIN Numbers - Method OnAction - NamedType CreateEanCardQst</note>
         </trans-unit>
@@ -204821,13 +204633,13 @@
         </trans-unit>
         <trans-unit id="Page 3092397780 - Action 1229550626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTIN errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Lot Card - Action Create &amp;GTIN - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3092397780 - Action 1229550626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTIN errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Lot Card - Action Create &amp;GTIN - Property Caption</note>
         </trans-unit>
@@ -213977,19 +213789,19 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3303266314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTINs errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;GTIN Numbers - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3303266314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTINs errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;GTIN Numbers - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3303266314 - Method 1377591017 - NamedType 2390606510" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN Codes now?</source>
-          <target state="translated">GTIN-Codes jetzt errichten?</target>
+          <target state="translated">GTINs jetzt errichten?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;GTIN Numbers - Method OnAction - NamedType CreateGTINCardQst</note>
         </trans-unit>
@@ -215285,19 +215097,19 @@
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 3303266314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTINs errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Create &amp;GTIN Numbers - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 3303266314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN</source>
-          <target state="translated">GTIN-Codes errichten</target>
+          <target state="translated">GTINs errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Create &amp;GTIN Numbers - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 3303266314 - Method 1377591017 - NamedType 2390606510" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create GTIN Codes now?</source>
-          <target state="translated">GTIN-Codes jetzt errichten?</target>
+          <target state="translated">GTINs jetzt errichten?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Create &amp;GTIN Numbers - Method OnAction - NamedType CreateGTINCardQst</note>
         </trans-unit>
@@ -220724,12 +220536,6 @@
           <target state="translated">Übersicht der GTINs öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action GTIN List - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 216400383 - Action 1114197682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action GTIN List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 2477288274 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ingredients</source>
@@ -235059,12 +234865,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action GTIN List - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 918853509 - Action 1114197682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>GTIN Codes</source>
-          <target state="translated">GTIN-Codes</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action GTIN List - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 918853509 - Action 3883826275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Keep on Stock Quantity</source>
           <target state="translated">Sollmengen</target>
@@ -244204,8 +244004,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Controll Line Company Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3133068746 - Action 871082825 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Master Datas</source>
+          <source>Master Data</source>
           <target state="translated">Stammdaten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Master Datas - Property Caption</note>
         </trans-unit>
@@ -275037,12 +274838,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Assembly Header Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 906149701 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2091775483">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Assembly Header Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 906149701 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2091775483">
           <source>Specifies the Item No. 2.</source>
           <target state="translated">Spezifiziert das Feld Artikelnr. 2</target>
@@ -275126,12 +274921,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Assembly Line Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1885143566 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3568381428">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Assembly Line Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1885143566 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3568381428">
           <source>Specifies the Item No. 2.</source>
@@ -278745,12 +278534,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 392960444 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 392960444 - Field 2202095118 - Method 2126772001 - NamedType 2152940307" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 392960444">
           <source>Length must be 13.</source>
           <target state="translated">Die Eingabe muss 13-stellig sein.</target>
@@ -279212,12 +278995,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 3471083898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Inventory Posting Group</source>
@@ -280731,12 +280508,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Ledg Ent Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2418263116 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 670849913">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Ledg Ent Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2418263116 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 670849913">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -280917,12 +280688,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Order Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1782695715 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 293780065">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Order Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1782695715 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 293780065">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -281067,21 +280832,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1999185438 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4236902752">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1999185438 - Field 1413422737 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4236902752">
-          <source>Specifies the GTIN-Code.</source>
-          <target state="translated">Gibt die GTIN an.</target>
+          <source>Specifies the GTIN that has been recorded with the phys. inventory file.</source>
+          <target state="translated">Gibt die GTIN an, die mit der physischen Bestandsdatei aufgezeichnet wurde.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN GTIN Code Phys Inv File - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 1999185438 - Field 1413422737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4236902752">
-          <source>GTIN Code (Phys. Invt. File)</source>
-          <target state="translated">GTIN-Code (Inventurdatei)</target>
+          <source>GTIN (Phys. Invt. File)</source>
+          <target state="translated">GTIN (Inventurdatei)</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Rcpt Ln Ext - Field BET FN GTIN Code Phys Inv File - Property Caption</note>
         </trans-unit>
@@ -281469,12 +281230,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Assembly Hdr Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 966906261 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 12946132">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Assembly Hdr Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 966906261 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 12946132">
           <source>Specifies the Item No. 2.</source>
           <target state="translated">Spezifiziert das Feld Artikelnr. 2</target>
@@ -281552,12 +281307,6 @@
           <target state="translated">Gibt den GTIN-Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Assembly Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1756332833 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2916177371">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Assembly Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1756332833 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2916177371">
           <source>Specifies the Item No. 2.</source>
@@ -282092,12 +281841,6 @@
           <target state="translated">EAN-Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Shpt Ln Ext - Field BET FN EAN Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3286997433 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 566711204">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Posted Whse Shpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3286997433 - Field 2847202804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 566711204">
           <source>Header Status</source>
@@ -282711,12 +282454,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Ord Comp Ext - Field BET FN EAN Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2092473771 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3495052746">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Ord Comp Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2092473771 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3495052746">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -282800,12 +282537,6 @@
           <target state="translated">EAN-Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Order Ln Ext - Field BET FN EAN Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3381592999 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4218928473">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Production Order Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3381592999 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4218928473">
           <source>Ident Numbers Type</source>
@@ -282914,12 +282645,6 @@
           <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Phys Invt OrdL Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3392627621 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1630364582">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Phys Invt OrdL Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3392627621 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1630364582">
           <source>Ident Numbers Type</source>
@@ -283047,21 +282772,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd PhysInvtRec Ln Ext - Field BET FN Error Text - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3532148804 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2607873803">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd PhysInvtRec Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 3532148804 - Field 1413422737 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2607873803">
-          <source>Specifies the GTIN-Code.</source>
-          <target state="translated">Gibt die GTIN an.</target>
+          <source>Specifies the GTIN that has been recorded with the phys. inventory file.</source>
+          <target state="translated">Gibt die GTIN an, die mit der physischen Bestandsdatei aufgezeichnet wurde.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd PhysInvtRec Ln Ext - Field BET FN GTIN Code Phys Inv File - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="TableExtension 3532148804 - Field 1413422737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2607873803">
-          <source>GTIN Code (Phys. Invt. File)</source>
-          <target state="translated">GTIN-Code (Inventurdatei)</target>
+          <source>GTIN (Phys. Invt. File)</source>
+          <target state="translated">GTIN (Inventurdatei)</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd PhysInvtRec Ln Ext - Field BET FN GTIN Code Phys Inv File - Property Caption</note>
         </trans-unit>
@@ -283352,12 +283073,6 @@
           <target state="translated">Gibt den GTIN-Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Rcpt Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 17567089 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3493931752">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Rcpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 17567089 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3493931752">
           <source>Specifies the Item No. 2.</source>
@@ -284570,12 +284285,6 @@
           <target state="translated">Spanne %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Gross Sales Profit Pctg - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2367768236 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Ident Numbers Type</source>
@@ -286509,12 +286218,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Gross Sales Profit Pctg - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2653885846 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -287072,12 +286775,6 @@
           <target state="translated">Spanne %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Gross Sales Profit Pctg - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2385162041 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Ident Numbers Type</source>
@@ -287966,12 +287663,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3395294617 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Specifies the Ident Numbers Type.</source>
@@ -289389,12 +289080,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Gross Sales Profit Pctg - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3687378713 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -289899,12 +289584,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3615795481 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3893619904">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 3615795481 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3893619904">
           <source>Specifies the Item No. 2.</source>
           <target state="translated">Spezifiziert das Feld Artikelnr. 2</target>
@@ -290006,12 +289685,6 @@
           <target state="translated">EAN-Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Requisition Line Ext - Field BET FN EAN Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3613337012 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3755718006">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Requisition Line Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3613337012 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3755718006">
           <source>Ident Numbers Type</source>
@@ -290714,12 +290387,6 @@
           <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 889712798 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 1276707434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>IC Drop Shipping Company Name</source>
@@ -291440,12 +291107,6 @@
           <target state="translated">Spanne %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN Gross Sales Profit Pctg - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2141557350 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2141557350 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
           <source>Ident Numbers Type</source>
@@ -292388,12 +292049,6 @@
           <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN Gross Sales Price LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2351523498 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2351523498 - Field 1276707434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>IC Drop Shipping Company Name</source>
@@ -293379,6 +293034,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Return Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 2758479955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Specifies the type of the return order.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN ReturnType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 2758479955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Return Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN ReturnType - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1187800807 - Field 3353796951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
           <source>Specifies the Sales Channel Code.</source>
           <target state="translated">Gibt den Vertriebskanal Code an.</target>
@@ -294164,6 +293831,18 @@
           <target state="translated">Rücksendung,Reklamation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Return Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3207445055 - Field 2758479955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Specifies the type of the return order.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN ReturnType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3207445055 - Field 2758479955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Return Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN ReturnType - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3207445055 - Field 3353796951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Specifies the Sales Channel Code.</source>
@@ -294957,12 +294636,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3627798879 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 1276707434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>IC Drop Shipping Company Name</source>
           <target state="translated">IC-Streckengeschäft Mandantenname</target>
@@ -295538,12 +295211,6 @@
           <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 744369554 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 1276707434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>IC Drop Shipping Company Name</source>
@@ -296356,16 +296023,11 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 2202095118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>Specifies the GTIN Code.</source>
+          <source>Specifies the GTIN.</source>
           <target state="translated">Gibt die GTIN an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1565348768 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1276707434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Specifies the Intercompany Drop Shipping Company Name.</source>
@@ -297801,12 +297463,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2775454680 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 1276707434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>IC Drop Shipping Company Name</source>
           <target state="translated">IC-Streckengeschäft Mandantenname</target>
@@ -298665,12 +298321,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3485275641 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 3485275641 - Field 951163085 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Specifies the Ident Numbers Type.</source>
           <target state="translated">Gibt 'Identnummerntyp' an.</target>
@@ -298977,12 +298627,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Receipt Ln Ext - Field BET FN General Bus Post Gr - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 616190777 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1903112923">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Receipt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 616190777 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1903112923">
           <source>Ident Numbers Type</source>
           <target state="translated">Identnummerntyp</target>
@@ -299240,12 +298884,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Shpt Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 372145064 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1496656855">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Shpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 372145064 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1496656855">
           <source>Ident Numbers Type</source>
@@ -300273,12 +299911,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2847954984 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624270058">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Ln Ext - Field BET FN GTIN Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2847954984 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624270058">
           <source>Specifies the Item No. 2.</source>
           <target state="translated">Spezifiziert das Feld Artikelnr. 2</target>
@@ -300380,12 +300012,6 @@
           <target state="translated">EAN-Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Entry Ext - Field BET FN EAN Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1949573837 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1535614531">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Entry Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1949573837 - Field 3025183621 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1535614531">
           <source>Item Category Code</source>
@@ -300566,12 +300192,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Jnl Ln Ext - Field BET FN GTIN - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1627815063 - Field 679694721 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1143503822">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Jnl Ln Ext - Field BET FN GTIN - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1627815063 - Field 3025183621 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1143503822">
           <source>Specifies the Item Category Code.</source>
@@ -301202,12 +300822,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1546925485 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3159546305">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Rcpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1546925485 - Field 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3159546305">
           <source>Specifies the Item No. 2.</source>
@@ -302330,12 +301944,6 @@
           <target state="translated">Gibt die GTIN an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Ln Ext - Field BET FN GTIN Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3684013694 - Field 2202095118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3659122181">
-          <source>GTIN Code</source>
-          <target state="translated">GTIN-Code</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Ln Ext - Field BET FN GTIN Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3684013694 - Field 2847202804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3659122181">
           <source>Header Status</source>
@@ -304946,6 +304554,18 @@
           <target state="translated">Konsignation (ohne Bestand)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Retail Consignment Type - EnumValue Consignment (No Inventory) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 899270867 - EnumValue 2744557225 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Complaint</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Return Type - EnumValue Complaint - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 899270867 - EnumValue 3223440110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Return Type - EnumValue Return - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 748865466 - EnumValue 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
