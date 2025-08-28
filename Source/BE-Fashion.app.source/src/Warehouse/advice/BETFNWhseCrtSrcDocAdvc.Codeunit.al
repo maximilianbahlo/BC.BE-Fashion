@@ -68,7 +68,11 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
 
 
         IsHandled := false;
-        OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine(WhseReceiptLine, WhseReceiptHeader, IsHandled);
+        OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine2(WhseReceiptLine, WhseReceiptHeader, AdviceLine, IsHandled);
+        if not IsHandled then
+#pragma warning disable AL0432
+            OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine(WhseReceiptLine, WhseReceiptHeader, IsHandled);
+#pragma warning restore AL0432
         if not IsHandled then
             UpdateReceiptLine(WhseReceiptLine, WhseReceiptHeader);
         CreateReceiptLine(WhseReceiptLine);
@@ -177,7 +181,13 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('Use OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine2 instead', '26.3')]
     local procedure OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine(var WhseReceiptLine: Record "Warehouse Receipt Line"; WhseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAdviceLine2ReceiptLineBeforeUpdateReceiptLine2(var WhseReceiptLine: Record "Warehouse Receipt Line"; WhseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line"; var IsHandled: Boolean)
     begin
     end;
 }

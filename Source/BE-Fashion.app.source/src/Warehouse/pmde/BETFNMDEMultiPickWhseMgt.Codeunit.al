@@ -41,6 +41,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageHeader_PT.TestField("Location Code");
         MDEProcess_PT."Location Code" := PickingCarriageHeader_PT."Location Code";
 
+        OnInitMDEProcessFromMultiOrder(MDEProcess_PT, PickingCarriageHeader_PT, WarehouseActivityHeader_PT);
+
         case PickingCarriageHeader_PT.Status of
             PickingCarriageHeader_PT.Status::Open:
                 begin
@@ -719,6 +721,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseShipmentHeader_LT.MarkedOnly(true);
         // Error('Anzahl WAs: '+Format(WarehouseShipmentHeader_LT.Count()));
         Clear(WhseShipmentsCreatePick_LR);
+        OnCreateWhsePickFromWhseWorksheetLineBeforeRunReport(WhseShipmentsCreatePick_LR, WarehouseShipmentHeader_LT, LocationCode_P);
         WhseShipmentsCreatePick_LR.SetTableView(WarehouseShipmentHeader_LT);
         WhseShipmentsCreatePick_LR.UseRequestPage(false);
         WhseShipmentsCreatePick_LR.RunModal();
@@ -1051,6 +1054,16 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnlyChecks(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"; OnlyCheck: Boolean; ShowError: Boolean; var IsHandled: Boolean; var IsHandledOutPut: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateWhsePickFromWhseWorksheetLineBeforeRunReport(var WhseShipmentsCreatePick: Report "BET FN Whse Shipments Crt Pick"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LocationCode: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitMDEProcessFromMultiOrder(var MDEProcess: Record "BET FN MDE Process"; var PickingCarriageHeader: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader: Record "Warehouse Activity Header")
     begin
     end;
 }

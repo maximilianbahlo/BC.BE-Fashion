@@ -203,6 +203,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
             until TransferLine_PT.Next() = 0;
 
+        OnFashionPostShipmentAfterInsertTransfShipLines(TransferShipmentHeader, TransHeader_GT);
+
         InvtSetup_GT.Get();
         if InvtSetup_GT."Automatic Cost Adjustment" <>
            InvtSetup_GT."Automatic Cost Adjustment"::Never
@@ -895,6 +897,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckInventoryPostingTransferToLocation(TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFashionPostShipmentAfterInsertTransfShipLines(var TransferShipmentHeader: Record "Transfer Shipment Header"; var TransHeader: Record "Transfer Header")
     begin
     end;
 }

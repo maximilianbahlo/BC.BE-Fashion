@@ -484,8 +484,11 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="ItemJournalLine_PT"></param>
     procedure CheckBeforePostItemJnlLine_FN(ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        CheckPostingNotAllowed(ItemJournalLine_PT."Location Code");
-        CheckPostingNotAllowed(ItemJournalLine_PT."New Location Code");
+        if not ItemJournalLine_PT.Adjustment then begin
+            CheckPostingNotAllowed(ItemJournalLine_PT."Location Code");
+            CheckPostingNotAllowed(ItemJournalLine_PT."New Location Code");
+        end;
+
         // Prüfen, ob Lagerort zum Mandanten gehört
         CheckCompanyLocation(ItemJournalLine_PT."Location Code");
         if ItemJournalLine_PT."New Location Code" <> '' then

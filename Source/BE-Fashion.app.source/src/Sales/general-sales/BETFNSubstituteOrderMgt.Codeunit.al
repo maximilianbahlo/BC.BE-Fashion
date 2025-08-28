@@ -80,6 +80,9 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         NewSalesHeader_PT.SetRange("Document Type", NewSalesHeader_PT."Document Type"::Order);
         NewSalesHeader_PT.SetRange("BET FN Substitute Order", true);
         NewSalesHeader_PT.SetRange("BET FN From Return Order No", SalesHeader_PT."No.");
+
+        OnBeforeNewSalesHeaderFindFirst(NewSalesHeader_PT, SalesHeader_PT);
+
         if NewSalesHeader_PT.FindFirst() then
             exit;
 
@@ -103,6 +106,9 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
 
         NewSalesHeader_PT."BET FN Substitute Order" := true;
         NewSalesHeader_PT."BET FN From Return Order No" := SalesHeader_PT."No.";
+
+        OnBeforeNewSalesHeaderModify(NewSalesHeader_PT, SalesHeader_PT);
+
         NewSalesHeader_PT.Modify();
     end;
 
@@ -134,6 +140,8 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
 
         SalesLine_PT."BET FN From Return Order No" := SourceSalesLine_PT."Document No.";
         SalesLine_PT."BET FN From Return Order Ln No" := SourceSalesLine_PT."Line No.";
+
+        OnBeforeSalesLineModify(SalesLine_PT, SalesHeader_PT, SourceSalesLine_PT);
 
         SalesLine_PT.Modify();
     end;
@@ -181,6 +189,21 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteLinksForReturnOrderSalesLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNewSalesHeaderFindFirst(var NewSalesHeader: Record "Sales Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNewSalesHeaderModify(var NewSalesHeader: Record "Sales Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesLineModify(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; SourceSalesLine: Record "Sales Line")
     begin
     end;
 }

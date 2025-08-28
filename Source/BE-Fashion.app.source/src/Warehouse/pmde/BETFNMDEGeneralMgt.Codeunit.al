@@ -527,6 +527,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         DiffPickDocuments: Integer;
         DocsCounter: Integer;
         NoOfDocumentsAllowed: Integer;
+        IsHandled: Boolean;
         CurrentLocMsg: Label 'Current location is %1. Whse. Shipment %2 assigned to location %3.', Comment = '%1: location, %2: whse. shipment, %3: location';
     begin
         BETFNBEWarehouseSetup.Get();
@@ -632,10 +633,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
             WarehouseActivityHeader.Get(TempWarehouseActivityHeader.Type, TempWarehouseActivityHeader."No.");
         end;
 
-        if WarehouseActivityHeader."Assigned User ID" <> UserId() then begin
-            WarehouseActivityHeader.Validate("Assigned User ID", UserId());
-            WarehouseActivityHeader.Modify();
-        end;
+        IsHandled := false;
+        OnLookUpActivityHeaderBeforeValidateAssUser(WarehouseActivityHeader, BETFNMDEProcess, IsHandled);
+        if not IsHandled then
+            if WarehouseActivityHeader."Assigned User ID" <> UserId() then begin
+                WarehouseActivityHeader.Validate("Assigned User ID", UserId());
+                WarehouseActivityHeader.Modify();
+            end;
 
         exit(true);
     end;
@@ -1278,6 +1282,12 @@ codeunit 5407666 "BET FN MDE General Mgt"
     local procedure OnAfterGetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnLookUpActivityHeaderBeforeValidateAssUser(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNMDEProcess: Record "BET FN MDE Process"; var IsHandled: Boolean)
+    begin
+    end;
+
     #endregion
 }
 

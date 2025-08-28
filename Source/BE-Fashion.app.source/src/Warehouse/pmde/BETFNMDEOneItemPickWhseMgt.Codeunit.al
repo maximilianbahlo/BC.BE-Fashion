@@ -57,6 +57,8 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         PickingCarriageHeader_PT.TestField("Location Code");
         MDEProcess_PT."Location Code" := PickingCarriageHeader_PT."Location Code";
 
+        OnInitMDEProcessFromOneItemPicking(MDEProcess_PT, PickingCarriageHeader_PT, WarehouseActivityHeader_PT, ErrorText);
+
         case PickingCarriageHeader_PT.Status of
             PickingCarriageHeader_PT.Status::Open:
                 begin
@@ -235,7 +237,10 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         end;
     end;
 
-
+    [IntegrationEvent(false, false)]
+    local procedure OnInitMDEProcessFromOneItemPicking(var MDEProcess: Record "BET FN MDE Process"; var PickingCarriageHeader: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var ErrorText: Text)
+    begin
+    end;
 
     #endregion Labels & Messages
 }

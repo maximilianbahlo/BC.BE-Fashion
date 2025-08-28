@@ -248,6 +248,7 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
         Dialog_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
+        IsHandled: Boolean;
         PostTransferQmLbl: Label 'Post transfer QM/2.Quality @1@@@@@@@@@@@@@';
     begin
         PostedWhsRecHeader_LT.Get(PostedWhsRecNo_P);
@@ -285,8 +286,13 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
                                                             TempAdviceLine_LTT,
                                                             ItemJnlLine_LT,
                                                             TempAdviceLine_LTT."Document No.");
-                Clear(ItemJnlPostLine_LC);
-                ItemJnlPostLine_LC.Run(ItemJnlLine_LT);
+
+                IsHandled := false;
+                OnBeforePostItemJnlLine(ItemJnlLine_LT, PostedWhsRecLine_LT, IsHandled);
+                if not IsHandled then begin
+                    Clear(ItemJnlPostLine_LC);
+                    ItemJnlPostLine_LC.Run(ItemJnlLine_LT);
+                end;
 
                 if PostedWhsRecLine_LT."Source Type" = Database::"BET FN Advice Line" then begin
                     AdviceLine_LT.ReadIsolation := AdviceLine_LT.ReadIsolation::UpdLock;
@@ -302,6 +308,11 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
 
             Dialog_L.Close();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; PostedWhsRecLine: Record "Posted Whse. Receipt Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 

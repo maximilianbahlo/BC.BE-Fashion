@@ -430,10 +430,15 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         TempBinContent.SetRange("Variant Code", TempWarehouseActivityLine."Variant Code");
         TempBinContent.SetRange("Location Code", TempWarehouseActivityLine."Location Code");
         TempBinContent.SetAscending("Bin Ranking", false); //Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+
+        IsHandled := false;
 #pragma warning disable AL0432
         OnBeforeTempBinContentFind_WriteBinPropToWhseActivLine(TempBinContent, TempWarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
 #pragma warning restore AL0432
         OnBeforeTempBinContentFind_WriteBinPropToWhseActLine(TempBinContent, TempWarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
+        if IsHandled then
+            exit;
+
         if TempBinContent.Find('-') then
             if TempBinContent."Min. Qty." > 0 then begin
                 WarehouseActivityLine.FindSet();
@@ -552,6 +557,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BETFNGeneralScanMgt.SetShippingUnit(ShippingUnit); //Einrichtung und später umpacken, beim Umpacken kann es nochmal geändert werden
         BETFNGeneralScanMgt.SetPickingDocument(WarehouseActivityNo);
 
+        OnBeforeExitCreatePackageForWhseShipment(WarehouseShipmentHeader, WarehouseActivityNo, ShippingUnit, PackageNo);
+
         exit(BETFNGeneralScanMgt.CreatePackageHeader(WarehouseShipmentHeader, PackageNo));
     end;
 
@@ -640,6 +647,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             TempBETFNMDEProcess."Bin Scanned Descr." := '';
             TempBETFNMDEProcess.Barcode := '';
         end;
+
+        OnAfterHandleStockOut(TempBETFNMDEProcess, WarehouseActivityHeader);
     end;
 
     /// <summary>
@@ -669,6 +678,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     #endregion Fehlmengenbehandlung
 
     #region Fill MDE
+
+    procedure CallResetQuantityToHandleInPickingDocument(WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+        ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader);
+    end;
 
     /// <summary>
     /// Sets quantity to handle to zero 
@@ -716,6 +730,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
         //Menge zu verarbeiten für zugang setzen
         SetQuantityToHandle(WarehouseActivityHeader, TempBETFNMDEProcess, WarehouseActionType::Place);
+    end;
+
+    procedure CallSetQuantityToHandle(WarehouseActivityHeader: Record "Warehouse Activity Header"; TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; WarehouseActionType: Enum "Warehouse Action Type")
+    begin
+        SetQuantityToHandle(WarehouseActivityHeader, TempBETFNMDEProcess, WarehouseActionType);
     end;
 
     /// <summary>
@@ -879,7 +898,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         FillNextTextArray2: array[5] of Text;
         NextText1: Text;
         NextText2: Text;
-        NextText3: Text;
     begin
         TempBETFNMDEProcess."Location Code" := TempWarehouseActivityLine."Location Code";
         TempBETFNMDEProcess."Next Item No For Pick" := TempWarehouseActivityLine."Item No.";
@@ -897,7 +915,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                                                     + ' ' + ItemVariant."BET FN Size", 1, MaxStrLen(TempBETFNMDEProcess."Next Item Descr. For Pick"));
         TempBETFNMDEProcess."Next Bin Code For Pick" := TempWarehouseActivityLine."Bin Code";
 
-        if Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Next Bin Code For Pick") then;
+        if not Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Next Bin Code For Pick") then
+            Clear(Bin);
         if Bin.Description <> '' then
             TempBETFNMDEProcess."Next Bin Description For Pick" := Bin.Description
         else
@@ -912,7 +931,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
         Clear(NextText1);
         Clear(NextText2);
-        Clear(NextText3);
 
         Clear(FillNextTextArray1);
         Clear(FillNextTextArray2);
@@ -950,6 +968,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     FillNextTextArray1[5] := '';
                 end;
         end;
+
+        OnFillNextForPickFieldsMDEProcFromWhseActivLineAfterFillArrays(TempBETFNMDEProcess, TempWarehouseActivityLine, Item, ItemVariant, Bin, FillNextTextArray1, FillNextTextArray2);
 
         TempBETFNMDEProcess."Next Scan Information 1" := StrSubstNo(NextText1,
                                                               FillNextTextArray1[1],
@@ -1026,8 +1046,13 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         TempWarehouseActivityLine.Reset();
         TempWarehouseActivityLine.DeleteAll();
         WarehouseActivityLine.Reset();
-        WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimtm!!
-        WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+
+        IsHandled := false;
+        OnGetNextWhseActivityLineForPickingBeforeSetCurrKey(WarehouseActivityHeader, WarehouseActivityLine, TempBETFNMDEProcess, Location, IsHandled);
+        if not IsHandled then begin
+            WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimtm!!
+            WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+        end;
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
         WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
@@ -1068,6 +1093,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure CheckBarcodeInWhsActLine(BETFNMDEProcess: Record "BET FN MDE Process"; ShowError: Boolean; var ErrorText: Text): Boolean
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
+        IsHandled: Boolean;
         BarcodeNotInStorageErr: Label 'The Barcode %1 is not in the storage bin %2.', Comment = '%1 %2';
         BarcodeNotInStorageTxt: Label 'The Barcode %1 is not in the storage bin %2.', Comment = '%1 %2';
         WrongBarcodeErr: Label 'The Barcode %1 isn''t assigned to the current Picking Document.', Comment = '%1';
@@ -1076,8 +1102,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         //Prüfung ob gescannter Barcode in Whse. Act. Line vorhanden ist,
         //da ansonsten "eine kryptische Fehlermeldung erscheint
         WarehouseActivityLine.Reset();
-        WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimmt!!
-        WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+        IsHandled := false;
+        OnCheckBarcodeInWhsActLineBeforeSetCurrKey(BETFNMDEProcess, WarehouseActivityLine, IsHandled);
+        if not IsHandled then begin
+            WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimmt!!
+            WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
+        end;
         WarehouseActivityLine.SetRange("Activity Type", BETFNMDEProcess."Source Document Type");
         WarehouseActivityLine.SetRange("No.", BETFNMDEProcess."Source Document No.");
         WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
@@ -1137,7 +1167,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary;
         WarehouseActivityLine: Record "Warehouse Activity Line";
         NextSortNo: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetNextWarehouseActitvityLine(TempBETFNMDEProcess, IsHandled);
+        if IsHandled then
+            exit;
         //aktuelle Zeile soll übersprungen werden
         //1. Schritt aktuelle Zeile holen
 
@@ -1172,6 +1207,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         //3. Schritt: für MDE die neue Zeile mit Standardfunktion holen
         //MDE Prozess Container mit dem nächsten zu scannenden Artikel/Stellplatz f. Anzeige MDE füllen
         WriteNextItemToPickOnMDEProcessContainer(TempBETFNMDEProcess);
+    end;
+
+    procedure CallSetWarehouseActitvityLineFilter(TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+        SetWarehouseActitvityLineFilter(TempBETFNMDEProcess, TempWarehouseActivityLine, WarehouseActivityLine);
     end;
 
     /// <summary>
@@ -1794,6 +1834,37 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     local procedure OnAfterFillNextForPickFieldsMDEProcessFromWhseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Item: Record Item; ItemVariant: Record "Item Variant"; Bin: Record Bin)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExitCreatePackageForWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseActivityNo: Code[20]; ShippingUnit: Code[10]; PackageNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterHandleStockOut(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillNextForPickFieldsMDEProcFromWhseActivLineAfterFillArrays(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Item: Record Item; ItemVariant: Record "Item Variant"; Bin: Record Bin; var FillNextTextArray1: array[5] of Text; var FillNextTextArray2: array[5] of Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetNextWhseActivityLineForPickingBeforeSetCurrKey(WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Location: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckBarcodeInWhsActLineBeforeSetCurrKey(BETFNMDEProcess: Record "BET FN MDE Process"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetNextWarehouseActitvityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
     #endregion Eventpublisher
 }
 

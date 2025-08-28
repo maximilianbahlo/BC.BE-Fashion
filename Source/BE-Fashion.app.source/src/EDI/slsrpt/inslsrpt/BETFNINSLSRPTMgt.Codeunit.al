@@ -873,6 +873,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
 
+        OnCalculateUnitPriceBeforeExit(INSLSRPTHeader_PT, INSLSRPTLine_PT, Customer_PT, Currency_LT, ItemVariant_LT);
+
         exit(true);
     end;
 
@@ -1954,6 +1956,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     begin
     end;
 
+
     [IntegrationEvent(false, false)]
     local procedure OnFilterDuplicateCheckINSLSRPT(var INSLSRPTHeaderFilter: Record "BET FN IN SLSRPT Header"; INSLSRPTHeaderCurrent: Record "BET FN IN SLSRPT Header")
     begin
@@ -1961,6 +1964,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnFilterDuplicateCheckINSLSRPTArchive(var INSLSRPTHeaderArchFilter: Record "BET FN IN SLSRPT Header Arch"; INSLSRPTHeaderCurrent: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateUnitPriceBeforeExit(var INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line"; Customer: Record Customer; Currency: Record Currency; ItemVariant: Record "Item Variant")
     begin
     end;
 }

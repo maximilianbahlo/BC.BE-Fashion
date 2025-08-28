@@ -1380,6 +1380,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             GrossSalesProfit_P := Round((CurrentGrossSalesPr_P - UnitCost_P) / CurrentGrossSalesPr_P * 100, 0.1);
     end;
 
+    procedure CallInitSpaceLine(NextLineNo_P: Integer; var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
+    begin
+        InitSpaceLine(NextLineNo_P, ControllingMatrix_PT);
+    end;
+
     local procedure InitSpaceLine(NextLineNo_P: Integer; var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
     begin
         ControllingMatrix_PT.Init();
@@ -1387,6 +1392,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::Spaceline;
         ControllingMatrix_PT."Season Type" := ControllingMatrix_PT."Season Type"::" ";
         ControllingMatrix_PT.Insert();
+    end;
+
+    procedure CallInsertBufferMatrixLine(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; NextLineNo_P: Integer; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; Year_P: Integer; CalenderWeek_P: Integer; Summarized_P: Boolean; LocationFilter_P: Text)
+    begin
+        InsertBufferMatrixLine(ControllingMatrix_PT, NextLineNo_P, SourceType_P, SourceCode1_P, SourceCode2_P, Year_P, CalenderWeek_P, Summarized_P, LocationFilter_P);
     end;
 
     local procedure InsertBufferMatrixLine(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; NextLineNo_P: Integer; SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; Year_P: Integer; CalenderWeek_P: Integer; Summarized_P: Boolean; LocationFilter_P: Text)
@@ -2570,6 +2580,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
+    procedure CallGetSeasonStartEndDate(SeasonFilter_P: Code[100]; var StartSeason_P: Date; var EndSeason_P: Date)
+    begin
+        GetSeasonStartEndDate(SeasonFilter_P, StartSeason_P, EndSeason_P);
+    end;
+
     local procedure GetSeasonStartEndDate(SeasonFilter_P: Code[100]; var StartSeason_P: Date; var EndSeason_P: Date)
     var
         Season_LT: Record "BET FN Season";
@@ -2791,6 +2806,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         TempControllingMatrix_LTT.ModifyAll("Total Reduction Amount", 0);
     end;
 
+    procedure CallCheckPriceGroupFilter(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
+    begin
+        CheckPriceGroupFilter(ControllingMatrix_PT);
+    end;
+
     local procedure CheckPriceGroupFilter(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
     var
         CustomerPriceGroup_LT: Record "Customer Price Group";
@@ -2820,6 +2840,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         Location_LT.SetRange("BET FN Location Price Group", PriceGroup_P);
 
         exit(SelectionFilterMgt_LC.GetSelectionFilterForLocation(Location_LT));
+    end;
+
+    procedure CallGetFilterForAdviceLocation(var LocationFilter_P: Text)
+    begin
+        GetFilterForAdviceLocation(LocationFilter_P);
     end;
 
     local procedure GetFilterForAdviceLocation(var LocationFilter_P: Text)

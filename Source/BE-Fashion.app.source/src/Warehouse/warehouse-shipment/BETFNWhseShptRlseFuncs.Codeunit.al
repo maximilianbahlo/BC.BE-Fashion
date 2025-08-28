@@ -166,13 +166,17 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         WarehouseShipmentLine_LT.SetFilter(Quantity, '<>0');
 
+        IsHandled := false;
         OnFillFnFieldsOnReopenBeforeFindWhseShpLn(WarehouseShipmentHeader_PT, WarehouseShipmentLine_LT, IsHandled);
         if IsHandled then
             exit;
 
         WarehouseShipmentLine_LT.FindSet(true);
         repeat
-            WarehouseShipmentLine_LT.Validate("Qty. to Ship", 0);
+            IsHandled := false;
+            OnFillFNFieldsOnReopenBeforeValidateQtyToShip(WarehouseShipmentHeader_PT, WarehouseShipmentLine_LT, IsHandled);
+            if not IsHandled then
+                WarehouseShipmentLine_LT.Validate("Qty. to Ship", 0);
             WarehouseShipmentLine_LT."BET FN Header Status" := WarehouseShipmentHeader_PT.Status;
             WarehouseShipmentLine_LT.Modify();
         until WarehouseShipmentLine_LT.Next() = 0;
@@ -303,6 +307,11 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillFNFieldsOnRelease(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillFNFieldsOnReopenBeforeValidateQtyToShip(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
     begin
     end;
 }

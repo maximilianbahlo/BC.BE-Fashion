@@ -804,6 +804,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
+        IsHandled, ExitValue : Boolean;
         MissingBinErr: Label 'Please scan bin first.';
         MissingEANErr: Label 'Please scan EAN first.';
         MissingQtyErr: Label 'Please insert Quantity.';
@@ -811,6 +812,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WrongBarcodeErr: Label 'Wrong barcode.';
         WrongContErr: Label 'Wrong container no. scanned.';
     begin
+        IsHandled := false;
+        OnBeforeProcessInputMultiPicking(BETFNMDEProcess, IsHandled, ExitValue);
+        if IsHandled then
+            exit(ExitValue);
+
         // Reihenfolge immer
         // 1. Stellplatz
         // 2. EAN
@@ -924,6 +930,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
+        IsHandled, ExitValue : Boolean;
         ContNotExistingErr: Label 'Container does not exist for current picking document.';
         MissingBinErr: Label 'Please scan bin first.';
         MissingContNoErr: Label 'Please scan container no.';
@@ -937,7 +944,13 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // 1. Container / Behälter (Am Anfang, zur Kontrolle, es existiert nur ein Behälter)
         // 2. Stellplatz
         // 3. EAN
-        //
+        IsHandled := false;
+        OnBeforeProcessInputOneItemPicking(BETFNMDEProcess, IsHandled, ExitValue);
+        if IsHandled then
+            exit(ExitValue);
+
+        //Behälter könnte entfallen, da es für solche Wagen nur ein Behälter existiert
+
         if BETFNMDEProcess."Is Stock Out" then begin
             BETFNMDEPickWhseMgt.HandleStockOut(BETFNMDEProcess);
             exit(true);
@@ -1142,6 +1155,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         WhseJnlRegister.Run(WarehouseJournalLine);
         FillLastScannedFields(BETFNMDEProcess);
+    end;
+
+    procedure CallRegisterBinMovementForPicking(WarehouseActivityHeader: Record "Warehouse Activity Header"; var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    begin
+        RegisterBinMovementForPicking(WarehouseActivityHeader, BETFNMDEProcess);
     end;
 
     /// <summary>
@@ -1445,6 +1463,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         TempBETFNMDEProcess."Last Quantity Scanned" := TempBETFNMDEProcess.Quantity;
 
+        OnAfterSetFieldsOnTempBETFNMDEProcess(TempBETFNMDEProcess, Location, Bin, Item, ItemVariant);
+
         Clear(LastText);
         Clear(LastText2);
         Clear(LastText3);
@@ -1673,6 +1693,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BinContent.CalcFields(Quantity);
             BETFNMDEProcess."First Bin allready ass. Qty" := BinContent.Quantity;
             BETFNMDEProcess."First Bin Text" := StrSubstNo(QtyOnBinTxt, Format(BinContent.Quantity), BinContent."BET FN Bin Description");
+
+            OnAfterSetFieldsOnBETFNMDEProcess(BETFNMDEProcess, Location, BinContent);
 
             if BinContent.Count > 1 then
                 BETFNMDEProcess."First Bin Text" := BETFNMDEProcess."First Bin Text" + StrSubstNo(MoreBinsTxt, Format(BinContent.Count - 1));
@@ -2003,6 +2025,27 @@ codeunit 5407671 "BET FN MDE Post Documents"
     local procedure OnBeforeErrorsComes(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInputMultiPicking(var BETFNMDEProcess: Record "BET FN MDE Process"; var IsHandled: Boolean; var ExitValue: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInputOneItemPicking(var BETFNMDEProcess: Record "BET FN MDE Process"; var IsHandled: Boolean; var ExitValue: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFieldsOnTempBETFNMDEProcess(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Location: Record Location; Bin: Record Bin; Item: Record Item; ItemVariant: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFieldsOnBETFNMDEProcess(var BETFNMDEProcess: Record "BET FN MDE Process"; Location: Record Location; BinContent: Record "Bin Content")
+    begin
+    end;
+
     #endregion Events
 }
 

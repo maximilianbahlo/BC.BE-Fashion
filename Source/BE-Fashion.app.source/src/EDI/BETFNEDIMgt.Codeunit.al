@@ -1284,6 +1284,12 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
+    procedure CallGetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type"; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
+    begin
+        // facade for GetInternalParticipantNo3
+        exit(this.GetInternalParticipantNo3(GLN_P, SourceType_P, InternalParticipantNo_P, InternalParticipantNo2_P, ErrorText_P));
+    end;
+
     internal procedure GetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Enum "BET FN EDI Source Part. Type"; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
