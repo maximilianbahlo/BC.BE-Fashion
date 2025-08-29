@@ -90,7 +90,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         OnBeforeCopyDocumentsEx(SourceTableNo, SourceSystemId, DestinationTableNo, DestinationSystemId, DeleteSourceDocuments, IsHandled);
         if IsHandled then
             exit;
-
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
         BETFNFashionDocument.SetRange("Source Table", SourceTableNo);
@@ -104,9 +103,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 BETFNFashionDocumentInsert.SetRange("Source SystemId", DestinationSystemId);
                 BETFNFashionDocumentInsert.SetRange("File Name", BETFNFashionDocument."File Name");
                 if BETFNFashionDocumentInsert.IsEmpty() then begin
-
                     BETFNFashionDocumentInsert.Init();
-                    BETFNFashionDocumentInsert.TransferFields(BETFNFashionDocument);
+                    BETFNFashionDocumentInsert."Entry No." := 0;
+                    BETFNFashionDocumentInsert.TransferFields(BETFNFashionDocument, false);
                     BETFNFashionDocumentInsert."Source Table" := DestinationTableNo;
                     BETFNFashionDocumentInsert."Source SystemId" := DestinationSystemId;
                     BETFNFashionDocumentInsert.Insert();
