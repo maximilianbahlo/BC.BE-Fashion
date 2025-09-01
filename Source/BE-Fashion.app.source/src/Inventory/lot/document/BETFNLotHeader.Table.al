@@ -1,7 +1,13 @@
-/// <summary>
-/// [lot]
-/// Modules: 
-/// </summary>
+namespace BeTerna.Fashion.Inventory.Lot.Document;
+
+using Microsoft.Inventory.Item;
+using Microsoft.Purchases.Document;
+using Microsoft.Inventory.Location;
+using Microsoft.Sales.Document;
+using Microsoft.Foundation.NoSeries;
+using BeTerna.Fashion.Inventory.Lot;
+using Microsoft.Inventory.Item.Catalog;
+
 table 5079211 "BET FN Lot Header"
 {
     // Fashion EKM
@@ -10,8 +16,8 @@ table 5079211 "BET FN Lot Header"
 
     Caption = 'Lot Header';
     DataCaptionFields = "Item No.", "Lot Code";
-    DrillDownPageId = "BET FN Lot List";
-    LookupPageId = "BET FN Lot List";
+    DrillDownPageId = "Item Lot List";
+    LookupPageId = "Item Lot List";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
@@ -34,10 +40,13 @@ table 5079211 "BET FN Lot Header"
             var
                 BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
             begin
-                if ("Lot Code" <> '') and ("Item No." <> '') then begin
+                if (Rec."Item No." <> '') and (Rec."Lot Code" <> '') then begin
                     BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
-                    if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Count() = 1) then
-                        "Size Run" := BETFNSizeRunsAssigned."Size Run";
+                    if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Count() = 1) then begin
+                        Rec."Size Run" := BETFNSizeRunsAssigned."Size Run";
+                        Rec."Size Run Type" := "Lot Size Run Type"::"Size Run";
+                        Rec."Size Run Type Code" := BETFNSizeRunsAssigned."Size Run";
+                    end;
                     Validate("Size Run");
                 end;
             end;
@@ -147,6 +156,11 @@ table 5079211 "BET FN Lot Header"
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colour";
         }
+        field(16; "Created From Order No."; Code[20])
+        {
+            Caption = 'Created From Order No.';
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
+        }
         field(17; "Size Filter"; Code[10])
         {
 
@@ -210,11 +224,67 @@ table 5079211 "BET FN Lot Header"
             TableRelation = "BET FN Shop Classification";
             ToolTip = 'Specifies the Shop Class Code.';
         }
-        field(16; "Created From Order No."; Code[20])
+        field(23; "Size Run Type"; Enum "Lot Size Run Type")
         {
-            Caption = 'Created From Order No.';
-            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
+            Caption = 'Size Run Type';
+            ToolTip = 'Specifies the size run type.';
+
+            trigger OnValidate()
+            var
+                ItemLotHelper: Codeunit "Item Lot Helper";
+            begin
+                if (xRec."Size Run Type" <> Rec."Size Run Type") and (Rec."Size Run Type Code" <> '') then begin
+                    ItemLotHelper.CheckLotDetailLinesExist(Rec);
+                    Rec.Validate("Size Run Type Code", '');
+                end;
+            end;
         }
+        field(24; "Size Run Type Code"; Code[10])
+        {
+            Caption = 'Size Run Type Code';
+            ToolTip = 'Specifies the size run type code.';
+            TableRelation = if ("Size Run Type" = const("Size Run Group")) "BET FN Size Run Group"
+            else
+            if ("Size Run Type" = const("Size Run")) "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
+
+            trigger OnValidate()
+            var
+                ItemLotHelper: Codeunit "Item Lot Helper";
+            begin
+                Rec.TestField("Item No.");
+                ItemLotHelper.CheckLotDetailLinesExist(Rec);
+                ItemLotHelper.CheckSizeRunTypeCode(Rec);
+                if ("Lot Code" <> '') and ("Item No." <> '') then
+                    case "Size Run Type" of
+                        "Lot Size Run Type"::"Size Run Group":
+                            Rec.Validate("Size Run Group", Rec."Size Run Type Code");
+                        "Lot Size Run Type"::"Size Run":
+                            Rec.Validate("Size Run", Rec."Size Run Type Code");
+                    end;
+            end;
+        }
+        field(25; "Item Lot Type"; Enum "Item Lot Type")
+        {
+            Caption = 'Lot Type';
+            ToolTip = 'Specifies the Lot Type.';
+        }
+        field(26; "No. of Item Lot Colours"; Integer)
+        {
+            Caption = 'No. of Colours';
+            ToolTip = 'Specifies the no. of colours.';
+        }
+        field(100; "Lot Quantity"; Decimal)
+        {
+            Caption = 'Lot Quantity';
+            ToolTip = 'Specifies the total quantity of the lot.';
+            FieldClass = FlowField;
+            CalcFormula = sum("BET FN Lot Detail Line".Quantity where("Item No." = field("Item No."),
+                                                                "Lot Code" = field("Lot Code")));
+            Editable = false;
+            DecimalPlaces = 0 : 5;
+        }
+
+
     }
 
     keys

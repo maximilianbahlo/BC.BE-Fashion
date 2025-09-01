@@ -13,5 +13,12 @@ pageextension 5407706 "BET FN Inventory Setup Ext" extends "Inventory Setup"
                 ApplicationArea = All;
             }
         }
+        addafter("Package Nos.")
+        {
+            field("BET FN Default Lot Nos."; Rec."BET FN Default Lot Nos.")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 }

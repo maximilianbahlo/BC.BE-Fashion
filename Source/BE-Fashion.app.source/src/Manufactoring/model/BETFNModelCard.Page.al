@@ -1189,7 +1189,7 @@ page 5138671 "BET FN Model Card"
                         Caption = 'Lots';
                         ToolTip = 'Lots';
                         Image = Lot;
-                        RunObject = page "BET FN Lot List";
+                        RunObject = page "Item Lot List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Lot Code");
                     }

@@ -1,7 +1,7 @@
-/// <summary>
-/// [lot]
-/// Modules: 
-/// </summary>
+namespace BeTerna.Fashion.Inventory.Lot.Document;
+
+using System.Utilities;
+
 page 5079211 "BET FN Lot Card"
 {
 

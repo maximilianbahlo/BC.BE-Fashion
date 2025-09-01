@@ -454,8 +454,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Create &Lot's")
             {
                 ApplicationArea = All;
-                Caption = 'Create Lot''s';
-                ToolTip = 'Create Lot''s';
+                Caption = 'Create Lots';
+                ToolTip = 'Create Lots';
                 Image = NewLotProperties;
 
                 trigger OnAction()
@@ -655,7 +655,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Lots';
                 ToolTip = 'Lots';
                 Image = Lot;
-                RunObject = page "BET FN Lot List";
+                RunObject = page "Item Lot List";
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.", "Lot Code");
             }

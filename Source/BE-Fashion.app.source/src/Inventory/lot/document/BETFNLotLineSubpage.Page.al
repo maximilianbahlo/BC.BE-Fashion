@@ -1,7 +1,9 @@
-/// <summary>
-/// [lot]
-/// Modules: 
-/// </summary>
+namespace BeTerna.Fashion.Inventory.Lot.Document;
+
+using Microsoft.Inventory.Item;
+using BeTerna.Fashion.Inventory.Lot;
+
+
 page 5079212 "BET FN Lot Line Subpage"
 {
     //                       - div. Felder nicht mehr editierbar
@@ -14,8 +16,7 @@ page 5079212 "BET FN Lot Line Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Lot Line";
     SourceTableTemporary = true;
-    SourceTableView = sorting("Item No.", "Lot Code", "Line No.")
-                      where("Line Type" = filter(<> Size));
+    SourceTableView = sorting("Item No.", "Lot Code", "Line No.") where("Line Type" = filter(<> Size));
     ApplicationArea = All;
     Extensible = true;
 

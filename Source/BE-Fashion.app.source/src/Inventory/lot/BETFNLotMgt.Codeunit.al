@@ -1,7 +1,12 @@
-/// <summary>
-/// [lot]
-/// Modules: 
-/// </summary>
+namespace BeTerna.Fashion.Inventory.Lot;
+
+using BeTerna.Fashion.Inventory.Lot;
+using BeTerna.Fashion.Inventory.Lot.Document;
+using Microsoft.Inventory.Item;
+using System.Utilities;
+using Microsoft.Sales.Document;
+using Microsoft.Purchases.Document;
+
 codeunit 5079210 "BET FN Lot Mgt"
 {
     Access = Public;
@@ -264,21 +269,52 @@ codeunit 5079210 "BET FN Lot Mgt"
         BETFNLotHeader: Record "BET FN Lot Header";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         ConfirmManagement: Codeunit "Confirm Management";
+        DefaultLotHelper: Codeunit "Default Lot Helper";
+        DefaultLotSelectItem: Codeunit "Default Lot Select Item";
+        ItemLotList: Page "Item Lot List";
+        Selection: Integer;
+        IDefaultLotSelect: Interface "I Default Lot Select";
+        ChooseOptionTxt: Label 'Default lots where found. How to create the item lot(s). Choose an option.';
         CreateNewLotForItemQst: Label 'Do you really want to create a new lot for item %1?', Comment = '%1';
         OneSizeRunMustBeAssignedErr: Label 'At least one size run must be assigned to item.';
+        SelectLotTypeToCreateQst: Label 'Single Item Lot,From Default Lot';
     begin
-        if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewLotForItemQst, Item_PT."No."), false) then
+        Selection := 1;  //Item Lot
+
+        IDefaultLotSelect := DefaultLotSelectItem;
+        if IDefaultLotSelect.CheckIfDefaultLotsExist(Item_PT) then
+            Selection := StrMenu(SelectLotTypeToCreateQst, 1, ChooseOptionTxt)
+        else
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewLotForItemQst, Item_PT."No."), false) then
+                exit;
+
+        if Selection = 0 then
             exit;
 
-        BETFNSizeRunsAssigned.Reset();
-        BETFNSizeRunsAssigned.SetRange("Item No.", Item_PT."No.");
-        if not BETFNSizeRunsAssigned.FindFirst() then
-            Error(OneSizeRunMustBeAssignedErr);
+        case Selection of
+            1:
+                begin
+                    BETFNSizeRunsAssigned.Reset();
+                    BETFNSizeRunsAssigned.SetRange("Item No.", Item_PT."No.");
+                    if not BETFNSizeRunsAssigned.FindFirst() then
+                        Error(OneSizeRunMustBeAssignedErr);
 
-        BETFNLotHeader.Reset();
-        CreateLotHeader(BETFNLotHeader, Item_PT."No.", '', BETFNSizeRunsAssigned."Size Run Group", BETFNSizeRunsAssigned."Size Run");
-        BETFNLotHeader.SetRecFilter();
-        Page.Run(Page::"BET FN Lot Card", BETFNLotHeader);
+                    BETFNSizeRunsAssigned.CalcFields("Size Run Group");
+
+                    BETFNLotHeader.Reset();
+                    CreateLotHeader(BETFNLotHeader, Item_PT."No.", '', BETFNSizeRunsAssigned."Size Run Group", BETFNSizeRunsAssigned."Size Run");
+                    BETFNLotHeader.SetRecFilter();
+                    Page.Run(Page::"Item Lot Card", BETFNLotHeader)
+                end;
+            2:
+                begin
+                    DefaultLotHelper.CreateItemLotsFromDefaultLots(Item_PT);
+                    BETFNLotHeader.Reset();
+                    BETFNLotHeader.SetRange("Item No.", Item_PT."No.");
+                    ItemLotList.SetTableView(BETFNLotHeader);
+                    ItemLotList.Run();
+                end;
+        end;
     end;
 
     procedure CreateLotHeader(var LotHeader_PT: Record "BET FN Lot Header"; ItemNo_P: Code[20]; LotCode_P: Code[10]; SizeRunGroup_P: Code[10]; SizeRun_P: Code[10])
@@ -288,10 +324,15 @@ codeunit 5079210 "BET FN Lot Mgt"
         LotHeader_PT."Lot Code" := LotCode_P;
         LotHeader_PT.Insert(true);
 
-        if SizeRunGroup_P <> '' then
-            LotHeader_PT."Size Run Group" := SizeRunGroup_P
-        else
+        if SizeRunGroup_P <> '' then begin
+            LotHeader_PT."Size Run Group" := SizeRunGroup_P;
+            LotHeader_PT."Size Run Type" := "Lot Size Run Type"::"Size Run Group";
+            LotHeader_PT."Size Run Type Code" := SizeRunGroup_P;
+        end else begin
             LotHeader_PT."Size Run" := SizeRun_P;
+            LotHeader_PT."Size Run Type" := "Lot Size Run Type"::"Size Run";
+            LotHeader_PT."Size Run Type Code" := SizeRun_P;
+        end;
         LotHeader_PT.Modify();
     end;
 

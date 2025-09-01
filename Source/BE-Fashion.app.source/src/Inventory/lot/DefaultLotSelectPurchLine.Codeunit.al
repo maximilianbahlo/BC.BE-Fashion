@@ -1,0 +1,160 @@
+namespace BeTerna.Fashion.Inventory.Lot;
+
+using Microsoft.Purchases.Document;
+using BeTerna.Fashion.Inventory.Lot.Document;
+
+codeunit 5232707 "Default Lot Select Purch Line" implements "I Default Lot Select"
+{
+    Access = Public;
+
+    /// <summary>
+    /// Shows the default lots for a given purchase line variant record.
+    /// </summary>
+    /// <param name="VariantRecord"></param>
+    /// <param name="CollectedDefaultLotHeaders"></param>
+    procedure ShowDefaultLots(VariantRecord: Variant; var CollectedDefaultLotHeaders: Record "Default Lot Header")
+    var
+        TempDefaultLotHeader: Record "Default Lot Header" temporary;
+    begin
+        GetDefaultLots(VariantRecord, TempDefaultLotHeader);
+        Page.RunModal(0, TempDefaultLotHeader);
+    end;
+
+    /// <summary>
+    /// Retrieves default lots based on the provided purchase line variant record.
+    /// </summary>
+    /// <param name="VariantRecord"></param>
+    /// <param name="CollectedDefaultLotHeaders"></param>
+    procedure GetDefaultLots(VariantRecord: Variant; var CollectedDefaultLotHeaders: Record "Default Lot Header")
+    var
+        PurchaseLine: Record "Purchase Line";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        DefaultLotHeader: Record "Default Lot Header";
+        VariantRecordRef: RecordRef;
+        IsHandled: Boolean;
+        SourceCodeFilter: Text;
+    begin
+        if not VariantRecord.IsRecord() then
+            exit;
+
+        if not CollectedDefaultLotHeaders.IsTemporary() then
+            exit;
+
+        VariantRecordRef.GetTable(VariantRecord);
+        if VariantRecordRef.Number <> Database::"Purchase Line" then
+            exit;
+
+        PurchaseLine := VariantRecord;
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
+            exit;
+
+        if PurchaseLine."No." = '' then
+            exit;
+
+        OnBeforeFilterDefaultLots(PurchaseLine, DefaultLotHeader, CollectedDefaultLotHeaders, IsHandled);
+        if IsHandled then
+            exit;
+
+        DefaultLotHeader.SetFilter("Vendor No.", '%1|%2', PurchaseLine."Buy-from Vendor No.", '');
+        DefaultLotHeader.SetFilter(Division, '%1|%2', PurchaseLine."BET FN Division", '');
+        DefaultLotHeader.SetFilter("Main Waregroup", '%1|%2', PurchaseLine."BET FN Main Waregroup", '');
+        DefaultLotHeader.SetFilter("Item Category Code", '%1|%2', PurchaseLine."Item Category Code", '');
+        DefaultLotHeader.SetFilter(Brand, '%1|%2', PurchaseLine."BET FN Brand", '');
+        DefaultLotHeader.SetFilter(Season, '%1|%2', PurchaseLine."BET FN Order Season", '');
+        DefaultLotHeader.SetRange(Blocked, false);
+
+        BETFNSizeRunsAssigned.Reset();
+        if BETFNSizeRunsAssigned.Get(PurchaseLine."BET FN Size Run", PurchaseLine."No.") then begin
+            BETFNSizeRunsAssigned.CalcFields("Size Run Group");
+            SourceCodeFilter := BETFNSizeRunsAssigned."Size Run";
+
+            if BETFNSizeRunsAssigned."Size Run Group" <> '' then
+                SourceCodeFilter := SourceCodeFilter + '|' + BETFNSizeRunsAssigned."Size Run Group"
+        end;
+
+        DefaultLotHeader.SetFilter("Source Code", SourceCodeFilter);
+
+        OnAfterFilterDefaultLots(PurchaseLine, DefaultLotHeader, CollectedDefaultLotHeaders);
+        if DefaultLotHeader.FindSet() then
+            repeat
+                CollectedDefaultLotHeaders.Init();
+                CollectedDefaultLotHeaders := DefaultLotHeader;
+                CollectedDefaultLotHeaders.Insert();
+            until DefaultLotHeader.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Checks if default lots exist for the given variant record.
+    /// </summary>
+    /// <param name="VariantRecord"></param>
+    /// <returns></returns>
+    procedure CheckIfDefaultLotsExist(VariantRecord: Variant): Boolean
+    var
+        PurchaseLine: Record "Purchase Line";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        DefaultLotHeader: Record "Default Lot Header";
+        VariantRecordRef: RecordRef;
+        IsHandled: Boolean;
+        SourceCodeFilter: Text;
+    begin
+        if not VariantRecord.IsRecord() then
+            exit(false);
+
+        VariantRecordRef.GetTable(VariantRecord);
+        if VariantRecordRef.Number <> Database::"Purchase Line" then
+            exit(false);
+
+        PurchaseLine := VariantRecord;
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
+            exit(false);
+
+        if PurchaseLine."No." = '' then
+            exit(false);
+
+        OnBeforeFilterExistingDefaultLots(PurchaseLine, DefaultLotHeader, IsHandled);
+        if IsHandled then
+            exit(not DefaultLotHeader.IsEmpty());
+
+        DefaultLotHeader.SetFilter("Vendor No.", '%1|%2', PurchaseLine."Buy-from Vendor No.", '');
+        DefaultLotHeader.SetFilter(Division, '%1|%2', PurchaseLine."BET FN Division", '');
+        DefaultLotHeader.SetFilter("Main Waregroup", '%1|%2', PurchaseLine."BET FN Main Waregroup", '');
+        DefaultLotHeader.SetFilter("Item Category Code", '%1|%2', PurchaseLine."Item Category Code", '');
+        DefaultLotHeader.SetFilter(Brand, '%1|%2', PurchaseLine."BET FN Brand", '');
+        DefaultLotHeader.SetFilter(Season, '%1|%2', PurchaseLine."BET FN Order Season", '');
+        DefaultLotHeader.SetRange(Blocked, false);
+
+        BETFNSizeRunsAssigned.Reset();
+        if BETFNSizeRunsAssigned.Get(PurchaseLine."BET FN Size Run", PurchaseLine."No.") then begin
+            BETFNSizeRunsAssigned.CalcFields("Size Run Group");
+            SourceCodeFilter := BETFNSizeRunsAssigned."Size Run";
+
+            if BETFNSizeRunsAssigned."Size Run Group" <> '' then
+                SourceCodeFilter := SourceCodeFilter + '|' + BETFNSizeRunsAssigned."Size Run Group"
+        end;
+
+        DefaultLotHeader.SetFilter("Source Code", SourceCodeFilter);
+
+        OnAfterFilterExistingDefaultLots(PurchaseLine, DefaultLotHeader);
+        exit(not DefaultLotHeader.IsEmpty());
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFilterDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header"; var CollectedDefaultLotHeaders: Record "Default Lot Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFilterExistingDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterExistingDefaultLots(PurchaseLine: Record "Purchase Line"; DefaultLotHeader: Record "Default Lot Header")
+    begin
+    end;
+}

@@ -1,3 +1,4 @@
+
 permissionset 5079201 "BET FN Basic"
 {
     Caption = 'Fashion Basic';
@@ -577,5 +578,8 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Sales Canc. Entry Ar." = RIDM,
                 tabledata "BET FN Purchase Cancel Entry" = RIDM,
                 tabledata "BET FN Purch. Canc. Entry Ar." = RIDM,
-                tabledata "BET FN Cons. Cleanup Entry" = RI;
+                tabledata "BET FN Cons. Cleanup Entry" = RI,
+                tabledata "Default Lot Header" = RIMD,
+                tabledata "Default Lot Detail Line" = RIMD,
+                tabledata "Default Lot Line" = RIMD;
 }

@@ -1,7 +1,8 @@
-/// <summary>
-/// [lot]
-/// Modules: 
-/// </summary>
+namespace BeTerna.Fashion.Inventory.Lot.Document;
+
+using Microsoft.Inventory.Item;
+
+
 table 5079210 "BET FN Lot Detail Line"
 {
 

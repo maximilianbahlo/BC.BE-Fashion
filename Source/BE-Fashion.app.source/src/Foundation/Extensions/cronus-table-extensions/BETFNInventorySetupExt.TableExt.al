@@ -14,6 +14,14 @@ tableextension 5407856 "BET FN Inventory Setup Ext" extends "Inventory Setup"
             OptionMembers = "No Logo",Left,Center,Right;
             ToolTip = 'Specifies the Logo Position on Documents.';
         }
+        field(5079201; "BET FN Default Lot Nos."; Code[20])
+        {
+            Caption = 'Default Lot Nos.';
+            ToolTip = 'Specifies the default lot numbers.';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series".Code;
+        }
+
     }
 
 }

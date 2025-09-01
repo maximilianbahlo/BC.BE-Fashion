@@ -330,6 +330,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ChangeReturnTypesToEnum();
             UpgradeTagMgt.SetUpgradeTag(GetReturnTypesToEnumTag());
         end;
+
+        // Upgrade BET FN Lot
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeBETFNLotTag()) then begin
+            UpgradeBETFNLotWithSourceNo();
+            UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNLotTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2684,6 +2690,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-35373-UpgradeBETFNEmailDocumentEntry-20250731');
     end;
 
+
     local procedure UpgradeBETFNEmailDocumentEntryWithSourceNo()
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
@@ -2766,7 +2773,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 1:
                     SalesHeader."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
                 else
-                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);  
+                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);
             end;
 
             SalesHeader.Modify();
@@ -2785,14 +2792,46 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 1:
                     SalesHeaderArchive."BET FN ReturnType" := Enum::"BET FN Return Type"::Complaint;
                 else
-                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);  
+                    Error('Unexpected value %1 in BET FN Return Type field during upgrade from option to enum.', OldOptionValue);
             end;
 
             SalesHeaderArchive.Modify();
         until SalesHeaderArchive.Next() = 0;
 
-        
+
     end;
+
+    #region Upgrade BET FN Lot
+    local procedure GetUpgradeBETFNLotTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-38654-UpgradeBETFNBETFNLotTag-20250826');
+    end;
+
+    local procedure UpgradeBETFNLotWithSourceNo()
+    var
+        BETFNLotHeader: Record "BET FN Lot Header";
+    begin
+        BETFNLotHeader.Reset();
+        if BETFNLotHeader.FindSet(false) then
+            repeat
+                case true of
+                    BETFNLotHeader."Size Run" <> '':
+                        begin
+                            BETFNLotHeader."Size Run Type" := BETFNLotHeader."Size Run Type"::"Size Run";
+                            BETFNLotHeader."Size Run Type Code" := BETFNLotHeader."Size Run";
+                            BETFNLotHeader.Modify(true);
+                        end;
+                    BETFNLotHeader."Size Run Group" <> '':
+                        begin
+                            BETFNLotHeader."Size Run Type" := BETFNLotHeader."Size Run Type"::"Size Run Group";
+                            BETFNLotHeader."Size Run Type Code" := BETFNLotHeader."Size Run Group";
+                            BETFNLotHeader.Modify(true);
+                        end
+                end;
+            until BETFNLotHeader.Next() = 0;
+    end;
+    #endregion Upgrade BET FN Lot
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
@@ -2848,5 +2887,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpgradeFNReplenishmentByTag());
         PerCompanyUpgradeTags.Add(GetUpgradeBETFNEmailDocumentEntryTag());
         PerCompanyUpgradeTags.Add(GetReturnTypesToEnumTag());
+        PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
     end;
 }
