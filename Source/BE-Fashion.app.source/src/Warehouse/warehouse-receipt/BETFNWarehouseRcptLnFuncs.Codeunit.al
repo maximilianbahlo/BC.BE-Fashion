@@ -208,7 +208,13 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     procedure GetVariant_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         Variant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetVariant(WhsReceiptLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         Variant_LT.Reset();
         if (WhsReceiptLine_PT."BET FN Colour" = '') or (WhsReceiptLine_PT."BET FN Size Run" = '') or (WhsReceiptLine_PT."BET FN Size" = '') then begin
             if WhsReceiptLine_PT."Variant Code" <> '' then
@@ -227,6 +233,8 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                 Variant_LT.FindFirst();
                 WhsReceiptLine_PT."Variant Code" := Variant_LT.Code;
             end;
+
+        OnAfterGetVariant(WhsReceiptLine_PT);
     end;
 
     [Obsolete('Replaced by Crouns Over-Receipt module', '24.0')]
@@ -464,6 +472,16 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateQtytoReceive_BETFN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetVariant(var WhsReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetVariant(var WhsReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
 }

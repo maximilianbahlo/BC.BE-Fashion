@@ -548,6 +548,8 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
                                         end;
                                     end;
+                                else
+                                    OnCalcFreightCostsCaseElseTypeOfCalc(GetShipmentperCalcTypes_LQ, GetShipmentperShippingUnits_LQ, Customer_LT, ShippingAgent_LT."BET FN Resource No", Description_L, TotalFreightCost_L, TotalWeight_L, NextLineNo_L);
                             end;
                 end;
         end;
@@ -637,7 +639,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                                 ShippingCost_LT.SetFilter("Weightto/Volumeto/No.ofShUnit", '>=%1', GetShipmentperShippingUnits_LQ.Count_);
                                 ShippingCost_LT.SetRange("Currency Code", CurrencyCode_P);
                                 ShippingCost_LT.SetRange("Shipping Unit", ShippingUnit_P);
-                                
+
                                 FindShippingCosts_L := ShippingCost_LT.FindFirst();
                                 if FindShippingCosts_L then begin
                                     FindShippingCosts_P := FindShippingCosts_L;
@@ -697,12 +699,10 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         WhseAdditionalCosts_LT.Insert();
     end;
 
-    local procedure GetDescriptions(LanguageCode_P: Code[10]; TextParameter1_P: Text; TextParameter2_P: Text; GetShipmentperCalcTypes_PQ: Query "BET FN Get Shipment Calc Types";
-
-    var
-        Description_P: Text[50])
+    local procedure GetDescriptions(LanguageCode_P: Code[10]; TextParameter1_P: Text; TextParameter2_P: Text; GetShipmentperCalcTypes_PQ: Query "BET FN Get Shipment Calc Types"; var Description_P: Text[50])
     var
         Language_LC: Codeunit Language;
+        IsHandled: Boolean;
         CostForPackageWeightLbl: Label 'Kosten f. %1 Paket(e) m. Ges.gew. v. %2 kg.', Comment = '%1 %2';
         CostsForPackageShippingUnitEnUsLbl: Label 'Costs f. %1 shipping unit with total weight of %2 m³.', Comment = '%1 %2';
         CostsForPackageShippingUnitLbl: Label 'Kosten f. %1 Versandeinheit Ges.gew. v. %2 kg.', Comment = '%1 %2';
@@ -710,6 +710,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         CostsForPackageVolumeLbl: Label 'Kosten f. %1 Paket(e) m. Ges.Vol. v. %2 m³.', Comment = '%1 %2';
         CostsForPackageWeightEnUsLbl: Label 'Costs f. %1 pack. with total weight of %2 kg.', Comment = '%1 %2';
     begin
+        IsHandled := false;
+        OnBeforeGetDescriptionsProcedure(LanguageCode_P, TextParameter1_P, TextParameter2_P, GetShipmentperCalcTypes_PQ, Description_P, IsHandled);
+        if IsHandled then
+            exit;
+
         case Language_LC.GetLanguageIdOrDefault(LanguageCode_P) of
             1031:
                 case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
@@ -784,6 +789,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDescriptionsProcedure(LanguageCode_P: Code[10]; TextParameter1: Text; TextParameter2: Text; GetShipmentperCalcTypes: Query "BET FN Get Shipment Calc Types"; var Description: Text[50]; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeToCalculateFreightCosts(Type_P: Integer; WhseDocument_P: Code[20]; var CalculateFreightCosts: Boolean; var IsHandled: Boolean)
     begin
     end;
@@ -810,6 +820,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetFreightCosts(GetShipmentperCalcTypes: Query "BET FN Get Shipment Calc Types"; ShippingAgentCode: Code[10]; ShippingAgentServiceCode: Code[10]; CurrencyCode: Code[10]; ShippingUnit: Code[10]; var NoOfPackages: Integer; var TotalWeight: Decimal; var TotalVolume: Decimal; var TotalFreightCost: Decimal; var FindShippingCosts: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcFreightCostsCaseElseTypeOfCalc(GetShipmentperCalcTypes_LQ: Query "BET FN Get Shipment Calc Types"; GetShipmentperShippingUnits_LQ: Query "BET FN Get Shipment Shpg Ut"; Customer_LT: Record Customer; BETFNResourceNo: Code[20]; Description_L: Text[50]; TotalFreightCost_L: Decimal; TotalWeight_L: Decimal; NextLineNo_L: Integer)
     begin
     end;
 

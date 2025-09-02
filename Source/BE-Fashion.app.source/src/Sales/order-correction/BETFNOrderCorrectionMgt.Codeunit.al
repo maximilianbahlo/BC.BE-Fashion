@@ -21,10 +21,15 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         case OrderCorrectionHeader_PT.Type of
             OrderCorrectionHeader_PT.Type::Substitute:
                 OrderCorrectionHeader_PT.TestField(OrderCorrectionHeader_PT."Cancel Reason Code");
+            else
+                OnReleaseDocumentOnTestFieldsElseCase(OrderCorrectionHeader_PT);
         end;
+
+        OnBeforeCheckEmptyLines(OrderCorrectionHeader_PT);
 
         OrderCorrectionLine_LT.Reset();
         OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
+        OnBeforeNothingToReleaseErr(OrderCorrectionHeader_PT, OrderCorrectionLine_LT);
         if OrderCorrectionLine_LT.IsEmpty() then
             Error(NothingToReleaseErr);
 
@@ -44,6 +49,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
         OrderCorrectionHeader_PT.Status := OrderCorrectionHeader_PT.Status::Open;
         OrderCorrectionHeader_PT.Modify();
+
+        OnAfterReopen(OrderCorrectionHeader_PT);
 
     end;
 
@@ -99,6 +106,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             until ItemVariant_LT.Next() = 0;
 
         if OrderCorrectionLine_PT.Get(TempOrderCorrectionLine_LTT."Document No.", TempOrderCorrectionLine_LTT."Line No.") then;
+
+        OnAfterGetAllVariantsinCorrectionLine(OrderCorrectionLine_PT, OrderCorrectionHeader_LT);
 
     end;
 
@@ -234,6 +243,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 CorrectionDocInfoBuffer_PT."Substitute Colour Description" := OrderCorrectionLine_PT."Substitute Colour Description";
                 CorrectionDocInfoBuffer_PT."New Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
             end;
+
+            OnBeforeInsertCorrBuffer(CorrectionDocInfoBuffer_PT, OrderCorrectionLine_PT);
+
             CorrectionDocInfoBuffer_PT.Insert();
         end;
 
@@ -502,6 +514,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 // Verkaufszeilen korrigieren
                 CorrectSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, false, EntriesExisting_L);
 
+                OnBeforeInsertPostOrderCorrectionLine(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, PostOrderCorrectionHeader_LT, EntriesExisting_L);
+
                 // Geb. Korrekturbelegzeile erstellen
                 PostOrderCorrectionLine_LT.Init();
                 PostOrderCorrectionLine_LT.TransferFields(OrderCorrectionLine_LT);
@@ -528,6 +542,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
           PrintCorrectionDocument(PostOrderCorrectionHeader_LT,false,true);
         end;
         */
+
+        OnAfterPostDocument(OrderCorrectionHeader_PT, PostOrderCorrectionHeader_LT, AskQuestion_P);
 
     end;
 
@@ -572,10 +588,15 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         Window.Update(2, Round(a / Count1 * 9999, 1));
                     end;
                 end;
-                // Ursprungsartikel Prüfung ob Standardartikel
-                SourceItem.Get(OrderCorrectionLine_PT."Item No.");
-                if SourceItem."BET FN Identification Nos Type" <> SourceItem."BET FN Identification Nos Type"::Default then
-                    OrderCorrectionLine_PT.TestField("Variant Code");
+
+                IsHandled := false;
+                OnBeforeCheckDefaultItem(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine, EntriesExisting_P, IsHandled);
+                if not IsHandled then begin
+                    // Ursprungsartikel Prüfung ob Standardartikel
+                    SourceItem.Get(OrderCorrectionLine_PT."Item No.");
+                    if SourceItem."BET FN Identification Nos Type" <> SourceItem."BET FN Identification Nos Type"::Default then
+                        OrderCorrectionLine_PT.TestField("Variant Code");
+                end;
 
                 if Decide2CorrectSourceLine2(OrderCorrectionHeader_PT.Type,
                                              Database::"Sales Line", SalesLine."Document Type",
@@ -588,9 +609,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
                     OldSalesLine := SalesLine;
 
+                    OnBeforeResetStatus(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine, OldSalesLine, EntriesExisting_P, QuantityToCancel);
                     // VK-Auftrag Status zurücksetzen
                     if not TempSalesHeader_GTT.Get(SalesLine."Document Type", SalesLine."Document No.") then begin
                         SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+                        OnAfterGetSalesHeader(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesHeader, SalesLine, OldSalesLine, EntriesExisting_P, QuantityToCancel);
                         if SalesHeader.Status <> SalesHeader.Status::Open then begin
                             ReleaseSalesDocument.PerformManualReopen(SalesHeader);
                             TempSalesHeader_GTT := SalesHeader;
@@ -1242,6 +1265,61 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckAssocPurchOrder(SalesLine_PT: Record "Sales Line"; var QtytoCancel_P: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnReleaseDocumentOnTestFieldsElseCase(var OrderCorrectionHeader: Record "BET FN Order Correction Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEmptyLines(var OrderCorrectionHeader: Record "BET FN Order Correction Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNothingToReleaseErr(var OrderCorrectionHeader: Record "BET FN Order Correction Header"; var OrderCorrectionLine: Record "BET FN Order Correction Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterReopen(var OrderCorrectionHeader: Record "BET FN Order Correction Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetAllVariantsinCorrectionLine(var OrderCorrectionLine: Record "BET FN Order Correction Line"; OrderCorrectionHeader: Record "BET FN Order Correction Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertCorrBuffer(var CorrectionDocInfoBuffer: Record "BET FN Order Correction Buffer"; OrderCorrectionLine: Record "BET FN Order Correction Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPostOrderCorrectionLine(OrderCorrectionHeader: Record "BET FN Order Correction Header"; OrderCorrectionLine: Record "BET FN Order Correction Line"; PostOrderCorrectionHeader_LT: Record "BET FN Posting Order Cor Hdr"; EntriesExisting: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostDocument(OrderCorrectionHeader: Record "BET FN Order Correction Header"; PostOrderCorrectionHeader: Record "BET FN Posting Order Cor Hdr"; AskQuestion: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckDefaultItem(OrderCorrectionHeader: Record "BET FN Order Correction Header"; OrderCorrectionLineT: Record "BET FN Order Correction Line"; var SalesLine: Record "Sales Line"; var EntriesExisting: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeResetStatus(OrderCorrectionHeader: Record "BET FN Order Correction Header"; OrderCorrectionLineT: Record "BET FN Order Correction Line"; var SalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var EntriesExisting: Boolean; var QuantityToCancel: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetSalesHeader(OrderCorrectionHeader: Record "BET FN Order Correction Header"; OrderCorrectionLine: Record "BET FN Order Correction Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var EntriesExisting: Boolean; var QuantityToCancel: Decimal)
     begin
     end;
 

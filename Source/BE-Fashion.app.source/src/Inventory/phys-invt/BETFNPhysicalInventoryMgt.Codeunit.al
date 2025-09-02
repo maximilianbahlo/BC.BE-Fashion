@@ -1173,10 +1173,16 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         Location_LT: Record Location;
         DecimalBuffer_L: Decimal;
         IsHandled: Boolean;
+        DoExitFalse: Boolean;
     begin
         PhysInvtRecordingLine_PT."BET FN Has Error" := false;
         PhysInvtRecordingLine_PT."BET FN Error Text" := '';
 
+        OnBeforeCheckInventoryRecordingLine(PhysInvtRecordingHeader_PT, PhysInvtRecordingLine_PT, DoExitFalse);
+        if DoExitFalse then
+            exit(false);
+
+        IsHandled := false;
         OnBeforeCheckLocationCode(PhysInvtRecordingHeader_PT, PhysInvtRecordingLine_PT, IsHandled);
         if not IsHandled then
             //1. Überprüfung Location Code
@@ -1513,6 +1519,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcPhysInvOrderByQuery(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var Item_PT: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckInventoryRecordingLine(PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine: Record "Phys. Invt. Record Line"; var DoExitFalse: Boolean)
     begin
     end;
 }
