@@ -5,7 +5,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     Permissions = tabledata "Phys. Inventory Ledger Entry" = m,
                   tabledata "Warehouse Entry" = m,
                   tabledata "BET FN Model Proc Tmplt Ln" = m,
-                  tabledata "Item Ledger Entry" = m;
+                  tabledata "Item Ledger Entry" = m,
+                  tabledata "Purch. Cr. Memo Line" = m;
 
     trigger OnUpgradePerCompany()
     var
