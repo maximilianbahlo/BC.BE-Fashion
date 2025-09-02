@@ -8,7 +8,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                   tabledata "Item Ledger Entry" = m,
                   tabledata "Purch. Cr. Memo Line" = m,
                   tabledata "Purch. Inv. Line" = m,
-                  tabledata "Purch. Rcpt. Line" = m;
+                  tabledata "Purch. Rcpt. Line" = m,
+                  tabledata "Return Shipment Line" = m;
 
     trigger OnUpgradePerCompany()
     var
