@@ -304,7 +304,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             NoListType_L[Level_L] := NoListType_L[Level_L] ::Item;
             Quantity_L[Level_L] := GetQtyPerLevel(Item_LT, VersionCode_L[Level_L]);
             UpperLevelItem_LT := Item_LT;
-            UnitCostLCY_R := GetPurchPrice(PurchOrderComponent_PT) * PurchOrderComponent_PT."Component Quantity";
+            UnitCostLCY_R := GetPurchPrice(PurchOrderComponent_PT);
             while UnitCostBOMLoop(Level_L, ProductionBOMLine_LT, NoListType_L, UpperLevelItem_LT, NoList_L,
                                   VersionCode_L, PurchOrderComponent_PT, Item_LT, Quantity_L, UnitCostLCY_R) do;
         end else
@@ -388,7 +388,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             PurchOrderComponent_PT."Quantity (Base)" := ProductionBOMLine_PT[Level_P].Quantity * Quantity_P[Level_P];
             PurchOrderComponent_PT."Qty. per Unit of Measure" := QtyPerUnitOfMeasure_L;
             PurchOrderComponent_PT."Production BOM No." := CompItem_LT."Production BOM No.";
-            UnitCostLCY_P += (GetPurchPrice(PurchOrderComponent_PT) * ProductionBOMLine_PT[Level_P]."Quantity per");
+            UnitCostLCY_P += (GetPurchPrice(PurchOrderComponent_PT));
         end;
 
         Level_P := NextLevel_L;
@@ -482,19 +482,28 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             repeat
                 PurchOrderComponent_LT.TestField("Item No.");
                 PurchOrderComponent_LT.TestField("Variant Code");
+                case PurchaseLine_PT."Document Type" of
+                    PurchaseLine_PT."Document Type"::Invoice:
+                        begin
+                            PurchOrderComponent_LT."Unit Cost last Invoice (LCY)" := UnitCostDeployBom(PurchOrderComponent_LT);
+                            PurchOrderComponent_LT."Unit Amount last Invoice (LCY)" := PurchOrderComponent_LT.Quantity * PurchOrderComponent_LT."Unit Cost last Invoice (LCY)";
+                            PurchOrderComponent_LT.Modify();
 
-                //noch einmal Preisfindung
-                PurchOrderComponent_LT."Unit Cost last Invoice (LCY)" := UnitCostDeployBom(PurchOrderComponent_LT);
-                // statt: PurchOrderComponent_LT."Unit Amount last Invoice (LCY)" := PurchOrderComponent_LT."Component Quantity" * PurchaseLine_PT.Quantity * PurchOrderComponent_LT."Unit Cost last Invoice (LCY)";
-                PurchOrderComponent_LT."Unit Amount last Invoice (LCY)" := PurchOrderComponent_LT."Component Quantity" * PurchOrderComponent_LT."Unit Cost last Invoice (LCY)";
-                if PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice then
-                    PurchOrderComponent_LT.Modify();
+                            CompCost_L += PurchOrderComponent_LT."Unit Amount last Invoice (LCY)";
+                        end;
+                    PurchaseLine_PT."Document Type"::Order:
+                        begin
+                            PurchOrderComponent_LT."Unit Cost (LCY)" := UnitCostDeployBom(PurchOrderComponent_LT);
+                            PurchOrderComponent_LT."Unit Amount (LCY)" := PurchOrderComponent_LT.Quantity * PurchOrderComponent_LT."Unit Cost (LCY)";
+                            PurchOrderComponent_LT.Modify();
 
-                CompCost_L += PurchOrderComponent_LT."Unit Amount last Invoice (LCY)";
+                            CompCost_L += PurchOrderComponent_LT."Unit Amount (LCY)";
+                        end;
+                end;
             until PurchOrderComponent_LT.Next() = 0;
 
         if CompCost_L <> 0 then begin
-            PurchaseLine_PT.Validate("BET FN Component Price LCY", CompCost_L);
+            PurchaseLine_PT.Validate("BET FN Component Price LCY", CompCost_L / PurchaseLine_PT.Quantity);
             PurchaseLine_PT.Modify();
         end;
     end;
