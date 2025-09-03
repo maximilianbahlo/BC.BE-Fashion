@@ -2,14 +2,19 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 {
     Access = Public;
     Subtype = Upgrade;
-    Permissions = tabledata "Phys. Inventory Ledger Entry" = m,
-                  tabledata "Warehouse Entry" = m,
-                  tabledata "BET FN Model Proc Tmplt Ln" = m,
+    Permissions = tabledata "BET FN Model Proc Tmplt Ln" = m,
                   tabledata "Item Ledger Entry" = m,
+                  tabledata "Phys. Inventory Ledger Entry" = m,
                   tabledata "Purch. Cr. Memo Line" = m,
                   tabledata "Purch. Inv. Line" = m,
                   tabledata "Purch. Rcpt. Line" = m,
-                  tabledata "Return Shipment Line" = m;
+                  tabledata "Registered Whse. Activity Line" = m,
+                  tabledata "Return Receipt Line" = m,
+                  tabledata "Return Shipment Line" = m,
+                  tabledata "Sales Cr.Memo Line" = m,
+                  tabledata "Sales Invoice Line" = m,
+                  tabledata "Sales Shipment Line" = m,
+                  tabledata "Warehouse Entry" = m;
 
     trigger OnUpgradePerCompany()
     var
