@@ -14,7 +14,9 @@ codeunit 5232631 "BET FN OUT SLSRPT EDI Msg." implements "BET FN OUT EDI Message
         BETFNEDIExportHeader: Record "BET FN EDI Export Header";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+        EDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         EDIPartnerCode: Code[10];
+        IsHandled, Result : Boolean;
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 table caption %2 primary key';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 table caption, %2 field caption, %3 primary key';
     begin
@@ -36,6 +38,11 @@ codeunit 5232631 "BET FN OUT SLSRPT EDI Msg." implements "BET FN OUT EDI Message
             ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT SLSRPT"), EDIPartnerCode);
             exit(false);
         end;
+
+        IsHandled := false;
+        EDIExportMgt.CheckCreateOUTSLSRPTForExportHdr(BETFNEDIPartner, BETFNEDIExportHeader, ErrorText, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
 
         exit(true);
     end;

@@ -190,6 +190,40 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         OnAfterCheckCreateOUTDESADVForReturnShipment(BETFNEDIPartner, ReturnShipmentHeader, Result, IsHandled);
     end;
 
+    internal procedure CheckCreateOUTDESADVForPstdWhseShipHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTDESADVForPstdWhseShipHdr(BETFNEDIPartner, PostedWhseShipmentHeader, ErrorText, Result, IsHandled);
+    end;
+
+    internal procedure CheckCreateOUTDESADVForSalesShipHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var SalesShipmentHeader: Record "Sales Shipment Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTDESADVForSalesShipHdr(BETFNEDIPartner, SalesShipmentHeader, ErrorText, Result, IsHandled);
+    end;
+
+    internal procedure CheckCreateOUTINVOICEForSalesCrMemo(var BETFNEDIPartner: Record "BET FN EDI Partner"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTINVOICEForSalesCrMemo(BETFNEDIPartner, SalesCrMemoHeader, ErrorText, Result, IsHandled);
+    end;
+
+    internal procedure CheckCreateOUTINVOICEForSalesInvoiceHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTINVOICEForSalesInvoiceHdr(BETFNEDIPartner, SalesInvoiceHeader, ErrorText, Result, IsHandled);
+    end;
+
+    internal procedure CheckCreateOUTINVRPTForExportHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTINVRPTForExportHdr(BETFNEDIPartner, BETFNEDIExportHeader, ErrorText, Result, IsHandled);
+    end;
+
+    internal procedure CheckCreateOUTORDERSForPurchHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var PurchaseHeader: Record "Purchase Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTORDERSForPurchHdr(BETFNEDIPartner, PurchaseHeader, ErrorText, Result, IsHandled);
+    end;
+
+    internal procedure CheckCreateOUTSLSRPTForExportHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+        OnAfterCheckCreateOUTSLSRPTForExportHdr(BETFNEDIPartner, BETFNEDIExportHeader, ErrorText, Result, IsHandled);
+    end;
 
     [Obsolete('#36315: Use CreateEdiExportHandlerEntryEx instead', '25.5')]
     procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
@@ -1200,6 +1234,41 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessEntryForExport(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTDESADVForPstdWhseShipHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTDESADVForSalesShipHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var SalesShipmentHeader: Record "Sales Shipment Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTINVOICEForSalesCrMemo(var BETFNEDIPartner: Record "BET FN EDI Partner"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTINVOICEForSalesInvoiceHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTINVRPTForExportHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTORDERSForPurchHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var PurchaseHeader: Record "Purchase Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTSLSRPTForExportHdr(var BETFNEDIPartner: Record "BET FN EDI Partner"; var BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

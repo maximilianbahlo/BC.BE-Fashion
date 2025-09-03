@@ -14,7 +14,9 @@ codeunit 5232622 "BET FN OUT INVOIC EDI Msg." implements "BET FN OUT EDI Message
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+        EDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         EDIPartnerCode: Code[10];
+        IsHandled, Result : Boolean;
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 table caption, %2 primary key';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 table caption, %2 field caption, %3 primary key';
     begin
@@ -39,6 +41,12 @@ codeunit 5232622 "BET FN OUT INVOIC EDI Msg." implements "BET FN OUT EDI Message
                     end;
                     if SalesCrMemoHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                         exit(false);
+
+                    IsHandled := false;
+                    EDIExportMgt.CheckCreateOUTINVOICEForSalesCrMemo(BETFNEDIPartner, SalesCrMemoHeader, ErrorText, Result, IsHandled);
+                    if IsHandled then
+                        exit(Result);
+
                 end;
 
             Database::"Sales Invoice Header":
@@ -60,6 +68,12 @@ codeunit 5232622 "BET FN OUT INVOIC EDI Msg." implements "BET FN OUT EDI Message
 
                     if SalesInvoiceHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
                         exit(false);
+
+                    IsHandled := false;
+                    EDIExportMgt.CheckCreateOUTINVOICEForSalesInvoiceHdr(BETFNEDIPartner, SalesInvoiceHeader, ErrorText, Result, IsHandled);
+                    if IsHandled then
+                        exit(Result);
+
                 end;
 
             else

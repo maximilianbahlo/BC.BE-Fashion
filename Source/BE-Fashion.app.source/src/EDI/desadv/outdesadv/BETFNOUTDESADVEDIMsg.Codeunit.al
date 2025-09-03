@@ -55,6 +55,11 @@ codeunit 5232630 "BET FN OUT DESADV EDI Msg." implements "BET FN OUT EDI Message
                         exit(false);
                     end;
 
+                    IsHandled := false;
+                    EDIExportMgt.CheckCreateOUTDESADVForPstdWhseShipHdr(BETFNEDIPartner, PostedWhseShipmentHeader, ErrorText, Result, IsHandled);
+                    if IsHandled then
+                        exit(Result);
+
                     exit(true);
                 end;
 
@@ -82,6 +87,11 @@ codeunit 5232630 "BET FN OUT DESADV EDI Msg." implements "BET FN OUT EDI Message
                         ErrorText := StrSubstNo(TableIsEmptyErr, BETFNEDIPartner.TableCaption(), BETFNEDIPartner.FieldCaption("Create OUT DESADV"), EDIPartnerCode);
                         exit(false);
                     end;
+
+                    IsHandled := false;
+                    EDIExportMgt.CheckCreateOUTDESADVForSalesShipHdr(BETFNEDIPartner, SalesShipmentHeader, ErrorText, Result, IsHandled);
+                    if IsHandled then
+                        exit(Result);
 
                     exit(true);
                 end;

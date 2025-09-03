@@ -13,7 +13,9 @@ codeunit 5232623 "BET FN OUT INVRPT EDI Msg." implements "BET FN OUT EDI Message
         BETFNEDIExportHeader: Record "BET FN EDI Export Header";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+        EDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         EDIPartnerCode: Code[10];
+        IsHandled, Result : Boolean;
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 table caption, %2 primary key';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 table caption, %2 field caption, %3 primary key';
     begin
@@ -51,6 +53,11 @@ codeunit 5232623 "BET FN OUT INVRPT EDI Msg." implements "BET FN OUT EDI Message
             else
                 exit(false);
         end;
+
+        IsHandled := false;
+        EDIExportMgt.CheckCreateOUTINVRPTForExportHdr(BETFNEDIPartner, BETFNEDIExportHeader, ErrorText, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
 
         exit(true);
     end;

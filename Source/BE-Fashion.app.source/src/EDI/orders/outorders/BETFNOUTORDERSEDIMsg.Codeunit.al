@@ -15,7 +15,9 @@ codeunit 5232619 "BET FN OUT ORDERS EDI Msg." implements "BET FN OUT EDI Message
         BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
         PurchaseHeader: Record "Purchase Header";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+        EDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         EDIPartnerCode: Code[10];
+        IsHandled, Result : Boolean;
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 table caption, %2 primary key';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 table caption, %2 field caption, %3 primary key';
 
@@ -59,6 +61,11 @@ codeunit 5232619 "BET FN OUT ORDERS EDI Msg." implements "BET FN OUT EDI Message
                     if not IsManualCall then
                         if not (BETFNEDIPartnerOrderType."CreateOUTORDERS" = CalledBy) then
                             exit(false);
+
+                    IsHandled := false;
+                    EDIExportMgt.CheckCreateOUTORDERSForPurchHdr(BETFNEDIPartner, PurchaseHeader, ErrorText, Result, IsHandled);
+                    if IsHandled then
+                        exit(Result);
 
                     exit(true);
                 end;
