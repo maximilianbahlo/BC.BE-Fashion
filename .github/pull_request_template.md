@@ -20,6 +20,6 @@
  
 ## Additional Notes & Links
 [DevOps Board Fashion](https://dev.azure.com/BE-terna-Development/BC%20DACH/_boards/board/t/BC%20Fashion/Requirements) 
-- DevOps Ticket No.: AB#
+- DevOps Ticket No.: Fixed AB#
 
 ## Screenshots (optional)
