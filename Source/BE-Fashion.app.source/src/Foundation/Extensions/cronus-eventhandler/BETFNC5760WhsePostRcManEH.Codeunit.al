@@ -287,6 +287,8 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
             end;
         until PostedWhseReceiptLine.Next() = 0;
 
+        OnBeforeOpenPurchaseInvoices(OpenPage);
+
         if OpenPage then begin
             PurchaseHeader.Reset();
             PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Invoice);
@@ -635,6 +637,11 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeRegisterWhseJnlLines(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOpenPurchaseInvoices(var OpenPage: Boolean)
     begin
     end;
 
