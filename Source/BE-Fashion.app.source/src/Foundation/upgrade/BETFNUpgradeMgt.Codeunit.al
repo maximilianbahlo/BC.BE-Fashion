@@ -2390,10 +2390,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         EANDataTransfer: DataTransfer;
     begin
         // Fashion Setup
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."GTIN Codes" := BETFNFashionSetup."EAN Codes";
-        BETFNFashionSetup."Create GTIN automatically" := BETFNFashionSetup."Create EAN card automaticly";
-        BETFNFashionSetup.Modify();
+        if BETFNFashionSetup.Get() then begin
+            BETFNFashionSetup."GTIN Codes" := BETFNFashionSetup."EAN Codes";
+            BETFNFashionSetup."Create GTIN automatically" := BETFNFashionSetup."Create EAN card automaticly";
+            BETFNFashionSetup.Modify();
+        end;
 
         // old fields Item Reference
         Clear(EANDataTransfer);
