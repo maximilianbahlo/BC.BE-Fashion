@@ -1205,6 +1205,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesHeader_PT.Validate("Posting Date", INSLSRPTHeader_PT."New Posting Date")
         else
             SalesHeader_PT.Validate("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+
+        SalesHeader_PT.Validate("Shipment Date", SalesHeader_PT."Posting Date");
+        SalesHeader_PT.Validate("Order Date", SalesHeader_PT."Posting Date");
         SalesHeader_PT.Validate("Currency Code", INSLSRPTHeader_PT."Currency Code (internal)");
 
         SalesHeader_PT.Validate("Invoice Disc. Code", INSLSRPTLine_PT."Invoice Disc. Code");
@@ -1272,6 +1275,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         SalesHeader_PT.Validate("Document Date", INSLSRPTHeader_PT."Document Date (internal)");
         SalesHeader_PT.Validate("Posting Date", SalesInvoiceBuffer_PT."Posting Date");
+        SalesHeader_PT.Validate("Shipment Date", SalesHeader_PT."Posting Date");
+        SalesHeader_PT.Validate("Order Date", SalesHeader_PT."Posting Date");
         SalesHeader_PT.Validate("Currency Code", INSLSRPTHeader_PT."Currency Code (internal)");
         SalesHeader_PT.Validate("Invoice Disc. Code", SalesInvoiceBuffer_PT."Invoice Disc. Code");
 
