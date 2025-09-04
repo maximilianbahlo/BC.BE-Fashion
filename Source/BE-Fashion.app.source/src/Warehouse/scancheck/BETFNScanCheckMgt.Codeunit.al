@@ -587,6 +587,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckHeader."Source Batch Name" := SourceBatchName;
         if ScanCheckSourceTable.Get(BETFNScanCheckHeader."Source Type") then
             BETFNScanCheckHeader."Add new Lines allowed" := ScanCheckSourceTable."Allow unknown SKU" in [ScanCheckSourceTable."Allow unknown SKU"::Yes, ScanCheckSourceTable."Allow unknown SKU"::OptionalYes];
+
+        OnCreateDocumentHeaderBeforeModify(BETFNScanCheckHeader, SourceType, SourceSubtype, SourceID, SourceBatchName);
+
         BETFNScanCheckHeader.Modify();
     end;
 
@@ -2985,6 +2988,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnPrintPostedSourceDocumentBySourceTypeElse(var TempBETFNScanCheckHeader: Record "BET FN Scan Check Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateDocumentHeaderBeforeModify(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; SourceType: Integer; SourceSubtype: Option; SourceID: Code[20]; SourceBatchName: Code[10])
     begin
     end;
 
