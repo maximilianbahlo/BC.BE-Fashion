@@ -2,6 +2,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 {
     Access = Public;
     Subtype = Upgrade;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)';
+    ObsoleteTag = '26.4';
     Permissions = tabledata "BET FN Model Proc Tmplt Ln" = m,
                   tabledata "Item Ledger Entry" = m,
                   tabledata "Phys. Inventory Ledger Entry" = m,
@@ -16,342 +19,16 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                   tabledata "Sales Shipment Line" = m,
                   tabledata "Warehouse Entry" = m;
 
-    trigger OnUpgradePerCompany()
-    var
-        UpgradeTagMgt: Codeunit "Upgrade Tag";
-    begin
-        // Brand Pictures
-        // Check whether the tag has been used before, and if so, don't run upgrade code
-        if not UpgradeTagMgt.HasUpgradeTag(GetMoveBrandPicturesUpgradeTag()) then begin
-            MoveBrandPictures();
-            UpgradeTagMgt.SetUpgradeTag(GetMoveBrandPicturesUpgradeTag());
-        end;
-
-        // Copy Item Description to Item Variant
-        if not UpgradeTagMgt.HasUpgradeTag(GetSyncItemVariantDescriptionTag()) then begin
-            CopyItemDescriptionToItemVariant();
-            UpgradeTagMgt.SetUpgradeTag(GetSyncItemVariantDescriptionTag());
-        end;
-
-        // Sequence Size in Item Variants
-        if not UpgradeTagMgt.HasUpgradeTag(GetVariantSequenceSizeTag()) then begin
-            UpdateVariantSequenceSize();
-            UpgradeTagMgt.SetUpgradeTag(GetVariantSequenceSizeTag());
-        end;
-
-        // Use thumbnails in external documents as default
-        if not UpgradeTagMgt.HasUpgradeTag(GetDefaulThumbnailsTag()) then begin
-            UpdateUseThumbnailInExternalDocuments();
-            UpgradeTagMgt.SetUpgradeTag(GetDefaulThumbnailsTag());
-        end;
-
-        // Update sales bonus type from option to enum 
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSalesBonusTypesTag()) then begin
-            UpdateSalesBonusTypes();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateSalesBonusTypesTag());
-        end;
-
-        // Update price class ranges sign from option to enum
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then begin
-            UpdatePriceClassRangeSigns();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceClassRangeSignsTag());
-        end;
-
-        // Update label type process from option to enum
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateLabelTypeProcessTag()) then begin
-            UpdateLabelTypeProcess();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateLabelTypeProcessTag());
-        end;
-
-        // Update sanction to deficiency
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSanctionTag()) then begin
-            UpdateSanction();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateSanctionTag());
-        end;
-
-        // Default label report
-        if not UpgradeTagMgt.HasUpgradeTag(GetDefaultLabelReportIDTag()) then begin
-            SetDefaultLabelReportID();
-            UpgradeTagMgt.SetUpgradeTag(GetDefaultLabelReportIDTag());
-        end;
-
-        // Add Reduction Date to Price Notification Entries
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceNotifReductionDateTag()) then begin
-            UpdatePriceNotifReductionDate();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceNotifReductionDateTag());
-        end;
-
-        // Insert EDI IN Interface implementations
-        if not UpgradeTagMgt.HasUpgradeTag(GetInsertEDIINInterfaceImplematationsTag()) then begin
-            InsertEDIINInterfaceImplementations();
-            UpgradeTagMgt.SetUpgradeTag(GetInsertEDIINInterfaceImplematationsTag());
-        end;
-
-        // Move Azure Blob storage keys to isolated storage
-        if not UpgradeTagMgt.HasUpgradeTag(GetMoveAzBlobStorageKeysToIsolatedStorageTag()) then begin
-            MoveAzBlobStorageKeysToIsolatedStorage();
-            UpgradeTagMgt.SetUpgradeTag(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
-        end;
-
-        // Copy Vendor Colour Description
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateVendorColourDescriptionTag()) then begin
-            UpdateVendorColourDescription();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateVendorColourDescriptionTag());
-        end;
-
-        // Copy Property Text Description
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePropertyTextDescriptionTag()) then begin
-            UpdatePropertyTextDescription();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdatePropertyTextDescriptionTag());
-        end;
-
-        // Disable Checklist Setup
-        if not UpgradeTagMgt.HasUpgradeTag(GetDisableChecklistSetupTag()) then begin
-            DisableChecklistSetup();
-            UpgradeTagMgt.SetUpgradeTag(GetDisableChecklistSetupTag());
-        end;
-
-        // Remove Value Entry No. from OutSlsrpt Entries created from Item Ledger Entries
-        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveValueEntryNoFromOutSlsrptTag()) then begin
-            RemoveValueEntryNoFromOutSlsrpt();
-            UpgradeTagMgt.SetUpgradeTag(GetRemoveValueEntryNoFromOutSlsrptTag());
-        end;
-
-        // Update Fashion Setup Check Identcard Existing
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateFashionSetupCheckIdentcardExistingTag()) then begin
-            UpdateFashionSetupCheckIdentcardExisting();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateFashionSetupCheckIdentcardExistingTag());
-        end;
-
-        // Create Cronus Whse Posting feature
-        if not UpgradeTagMgt.HasUpgradeTag(GetCronusWhseShipmentPostingTag()) then begin
-            CreateCronusWhseShipmentPostingFeature();
-            UpgradeTagMgt.SetUpgradeTag(GetCronusWhseShipmentPostingTag());
-        end;
-
-        // Set "Use FN Production Handling" flag
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateUseFNProductionHandlingTag()) then begin
-            UpdateUseFNProductionHandling();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateUseFNProductionHandlingTag());
-        end;
-
-        // Copy Item and Colour Description OUT DESADV
 #pragma warning disable AL0432
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateItemAndColourDescriptionTag()) then begin
-            UpdateItemAndColourDescription();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateItemAndColourDescriptionTag());
-        end;
-
-        // Copy Colour and Item Description OUT ORDRSP
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateColourAndItemDescriptionTag()) then begin
-            UpdateColourAndItemDescription();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdateColourAndItemDescriptionTag());
-        end;
-
-        // Transfer IN ORDERS Line Archive
-        if not UpgradeTagMgt.HasUpgradeTag(GetTransferINORDERSLineArchiveTag()) then begin
-            TransferINORDERSLineArchive();
-            UpgradeTagMgt.SetUpgradeTag(GetTransferINORDERSLineArchiveTag());
-        end;
-#pragma warning restore AL0432
-
-        // Remove BET FN Vendor Item No. field from Purchase Line
-        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveBETFNVendorItemNoFromPurchLineTag()) then begin
-            RemoveBETFNVendorItemNoFromPurchLine();
-            UpgradeTagMgt.SetUpgradeTag(GetRemoveBETFNVendorItemNoFromPurchLineTag());
-        end;
-
-        // Replace Scan Check Line Type Option -> Enum
-        if not UpgradeTagMgt.HasUpgradeTag(GetReplaceScanCheckLineTypeOptionToEnumTag()) then begin
-            ReplaceScanCheckLineTypeOptionToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetReplaceScanCheckLineTypeOptionToEnumTag());
-        end;
-
-        // Pictures (1 to 32)
-        // Replace Picture Blob Field with Media Type Field
-        if not UpgradeTagMgt.HasUpgradeTag(GetMovePicturesUpgradeTag()) then begin
-            MovePictures();
-            UpgradeTagMgt.SetUpgradeTag(GetMovePicturesUpgradeTag());
-        end;
-
-        // Replace Picture Blob Field with Media Type Field
-        if not UpgradeTagMgt.HasUpgradeTag(GetMoveWashingLabelPicturesTag()) then begin
-            MoveWashingLabelPictures();
-            UpgradeTagMgt.SetUpgradeTag(GetMoveWashingLabelPicturesTag());
-        end;
-
-        // Replace Picture Blob Field with Media Type Field
-        if not UpgradeTagMgt.HasUpgradeTag(GetMovePicturesMultiPickingColourUpgradeTag()) then begin
-            MovePicturesMultiPickingColour();
-            UpgradeTagMgt.SetUpgradeTag(GetMovePicturesMultiPickingColourUpgradeTag());
-        end;
-
-        // Create EDI field length feature
-        if not UpgradeTagMgt.HasUpgradeTag(GetCronusEDIFieldLengthTag()) then begin
-            CreateCronusEDIFieldLengthFeatureKey();
-            UpgradeTagMgt.SetUpgradeTag(GetCronusEDIFieldLengthTag());
-        end;
-
-        // Create Ingredient Content Fibre feature
-        if not UpgradeTagMgt.HasUpgradeTag(GetIngredientContentTag()) then begin
-            CreateIngredientContentFibreFeatureKey();
-            UpgradeTagMgt.SetUpgradeTag(GetIngredientContentTag());
-        end;
-
-        // Create Cancel Entry feature
-        if not UpgradeTagMgt.HasUpgradeTag(GetCancelEntryTag()) then begin
-            CreateCancelEntryFeatureKey();
-            UpgradeTagMgt.SetUpgradeTag(GetCancelEntryTag());
-        end;
-
-        //Change Code length of fields "Colour Code" and "Variant Code" in Standard Unit Cost
-        //Copy existing Table in new, adjusted one
-        if not UpgradeTagMgt.HasUpgradeTag(GetAdjustCodeLengthStandardUnitCostTag()) then begin
-            CopyStandardUnitCostIntoNewTable();
-            UpgradeTagMgt.SetUpgradeTag(GetAdjustCodeLengthStandardUnitCostTag());
-        end;
-
-        // Use field "Purchasing Blocked" on Item Variant instead of "BET FN Blocked for Purchase"
-        if not UpgradeTagMgt.HasUpgradeTag(GetBlockedForPurchaseTag()) then begin
-            CreatePurchasingBlockedFeatureKey();
-            UpgradeTagMgt.SetUpgradeTag(GetBlockedForPurchaseTag());
-        end;
-
-        // Use Shipping Stations in Main Scanpage
-        if not UpgradeTagMgt.HasUpgradeTag(GetShippingStationTag()) then begin
-            CreateShippingStationFeatureKey();
-            UpgradeTagMgt.SetUpgradeTag(GetShippingStationTag());
-        end;
-
-        // Change Process Type Option to Enum in "BET FN EDI Partner"
-        if not UpgradeTagMgt.HasUpgradeTag(GetEDIPartnerProcTypeToEnumTag()) then begin
-            ChangeEDIPartnerProcTypeToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetEDIPartnerProcTypeToEnumTag());
-        end;
-
-        // Change Fields in "BET FN EDI Event Journal"
-        if not UpgradeTagMgt.HasUpgradeTag(GetEDIEventJournalFieldTag()) then begin
-            ChangeEDIEventJournalFields();
-            UpgradeTagMgt.SetUpgradeTag(GetEDIEventJournalFieldTag());
-        end;
-
-        // Change Event Type Option to Enum in "BET FN EDI Event Journal"
-        if not UpgradeTagMgt.HasUpgradeTag(GetEDIEventTypeToEnumTag()) then begin
-            ChangeEDIEventTypeToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetEDIEventTypeToEnumTag());
-        end;
-
-        // Change SourceType Option to Enum  in "BET FN GLN Participants"
-        if not UpgradeTagMgt.HasUpgradeTag(GetSourceTypeOptionToEnumTag()) then begin
-            UpgradeSourceTypeToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetSourceTypeOptionToEnumTag());
-        end;
-
-        // Change Send Package Data Option to Enum in "BET FN EDI Partner" and "BET FN OUT DESADV Header"
-        if not UpgradeTagMgt.HasUpgradeTag(GetSendPackageDataOptionToEnumTag()) then begin
-            UpgradeSendPackageDataToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetSendPackageDataOptionToEnumTag());
-        end;
-
-        // Change Import/Export File Encoding Option to Enum in "BET FN EDI Setup"
-        if not UpgradeTagMgt.HasUpgradeTag(GetEDIFileEncodingToEnumTag()) then begin
-            ChangeEDIFileEncodingToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetEDIFileEncodingToEnumTag());
-        end;
-
-        // Change Export File Line Break Option to Enum in "BET FN EDI Setup"
-        if not UpgradeTagMgt.HasUpgradeTag(GetExportFileLineBreakToEnumTag()) then begin
-            ChangeExportFileLineBreakToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetExportFileLineBreakToEnumTag());
-        end;
-
-        // Change OUT DESADV Source Type Option to Enum in "BET FN EDI Setup"
-        if not UpgradeTagMgt.HasUpgradeTag(GetOUTDESADVSourceTypeToEnumTag()) then begin
-            ChangeOUTDESADVSourceTypeToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetOUTDESADVSourceTypeToEnumTag());
-        end;
-
-        // Change Recurrence Option to Interval Enum in "BET FN Export Schedule"
-        if not UpgradeTagMgt.HasUpgradeTag(GetRecurrenceOptionToEnumTag()) then begin
-            UpgradeRecurrenceToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetRecurrenceOptionToEnumTag());
-        end;
-
-        // Change OUT INVOIC Source Type Option to Enum in "BET FN OUT INVOIC Hdr Ext"
-        if not UpgradeTagMgt.HasUpgradeTag(GetOUTINVOICSourceTypeToEnumTag()) then begin
-            ChangeOUTINVOICSourceTypeToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetOUTINVOICSourceTypeToEnumTag());
-        end;
-
-        // Change "Create OUT ORDER" and "Create OUT PRICAT" Option to Enum in "BET FN EDI Partner Order Type"
-        if not UpgradeTagMgt.HasUpgradeTag(GetOUTProcessingOptionToEnumTag()) then begin
-            UpgradeOUTProcessingTypeOptionsToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetOUTProcessingOptionToEnumTag());
-        end;
-
-        // Change Message Sender Type and Message Receiver Type Option to Enum in "BET FN EDI Partner"
-        if not UpgradeTagMgt.HasUpgradeTag(GetMessageEntityTypesToEnumTag()) then begin
-            ChangeMessageEntityTypesToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetMessageEntityTypesToEnumTag());
-        end;
-
-        // Change Item Hierarchy and Product Group Conversion Allocation Type to Enum and switch to new Table + Page
-        if not UpgradeTagMgt.HasUpgradeTag(GetEDIPtnrAllocTypeEnumTag()) then begin
-            CreateEDIPtnrAllocTypeEnumFeature();
-            UpgradeTagMgt.SetUpgradeTag(GetEDIPtnrAllocTypeEnumTag());
-        end;
-
-        if not UpgradeTagMgt.HasUpgradeTag(GetConsignmentLocationTag()) then begin
-            SetConsignmentLocationField();
-            UpgradeTagMgt.SetUpgradeTag(GetConsignmentLocationTag());
-        end;
-        // Transfer Commission Line
-        if not UpgradeTagMgt.HasUpgradeTag(GetTransferCommissionLineTag()) then begin
-            TransferCommissionLineAndFields();
-            UpgradeTagMgt.SetUpgradeTag(GetTransferCommissionLineTag());
-        end;
-
-        // Replace "Buy-From Vendor Name" in "BET FN Posted Advice Header" with "Buy-From Vendor Name 100"
-        if not UpgradeTagMgt.HasUpgradeTag(GetReplaceBuyFromVendorNameFromPostedAdviceTag()) then begin
-            ReplaceBuyFromVendorNamePostedAdvHdr();
-            UpgradeTagMgt.SetUpgradeTag(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
-        end;
-
-        //Upgrade FN Replenishment By
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeFNReplenishmentByTag()) then begin
-            UpgradeFNReplenishmentBy();
-            UpgradeTagMgt.SetUpgradeTag(GetUpgradeFNReplenishmentByTag());
-        end;
-
-        // copy EAN to Item Reference table and update tables
-        if not UpgradeTagMgt.HasUpgradeTag(GetEANToItemReferenceTag()) then begin
-            CopyEANToItemReferenceAndUpdateTables();
-            UpgradeTagMgt.SetUpgradeTag(GetEANToItemReferenceTag());
-        end;
-
-        // Add Source No. to BET FN Email Document Entry
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag()) then begin
-            UpgradeBETFNEmailDocumentEntryWithSourceNo();
-            UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNEmailDocumentEntryTag());
-        end;
-
-        // Change BET FN Return Type Option to Enum in "BET FN Sales Header Ext"
-        if not UpgradeTagMgt.HasUpgradeTag(GetReturnTypesToEnumTag()) then begin
-            ChangeReturnTypesToEnum();
-            UpgradeTagMgt.SetUpgradeTag(GetReturnTypesToEnumTag());
-        end;
-
-        // Upgrade BET FN Lot
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpgradeBETFNLotTag()) then begin
-            UpgradeBETFNLotWithSourceNo();
-            UpgradeTagMgt.SetUpgradeTag(GetUpgradeBETFNLotTag());
-        end;
+    trigger OnUpgradePerCompany()
+    begin
     end;
 
     #region MoveBrandPictures
     /// <summary>
     /// Move brand pictures from blob to mediaset. #11158
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure MoveBrandPictures()
     begin
         // if not BETFNBrand.FindSet() then
@@ -378,6 +55,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetMoveBrandPicturesUpgradeTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -388,6 +66,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #region SyncItemVariantDescription
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure CopyItemDescriptionToItemVariant()
     var
         Item: Record Item;
@@ -415,6 +94,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferCopyFields.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetSyncItemVariantDescriptionTag(): Code[250]
     begin
         // #16734
@@ -429,6 +109,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Update Sequence Size in Item Variants. #15565
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateVariantSequenceSize()
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
@@ -456,6 +137,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetVariantSequenceSizeTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -464,7 +146,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion VariantSequenceSize
 
-    # region default thumbnails
+    #region default thumbnails
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateUseThumbnailInExternalDocuments()
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
@@ -474,6 +157,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             BETFNFashionDocTypAssgd.ModifyAll("Create thumbnail", true);
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetDefaulThumbnailsTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -481,7 +165,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion
 
-    # region sales bonus types
+    #region sales bonus types
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateSalesBonusTypes()
     var
         BETFNSalesBonus: Record "BET FN Sales Bonus";
@@ -513,15 +198,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll2.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateSalesBonusTypesTag(): Code[250]
     begin
         // #18473
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-18473-UpdateSalesBonusTypes-20220712');
     end;
-    # endregion sales bonus types
+    #endregion sales bonus types
 
-    # region price class range signs
+    #region price class range signs
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdatePriceClassRangeSigns()
     var
         BETFNPriceClassRngs: Record "BET FN Price Class Rngs";
@@ -579,6 +266,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll4.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdatePriceClassRangeSignsTag(): Code[250]
     begin
         // #18474
@@ -588,6 +276,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion price class range signs
 
     #region [label-print-job]
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateLabelTypeProcess()
     var
         BETFNLabelType: Record "BET FN Label Type";
@@ -619,6 +308,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll2.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateLabelTypeProcessTag(): Code[250]
     begin
         // #18475
@@ -626,6 +316,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-18475-UpdateLabelTypeProcess-20220713');
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure SetDefaultLabelReportID()
     var
         BETFNLabelType: Record "BET FN Label Type";
@@ -644,6 +335,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetDefaultLabelReportIDTag(): Code[250]
     begin
         // #23100
@@ -654,6 +346,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion [label-print-job]
 
     #region sanction
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateSanction()
     var
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
@@ -742,6 +435,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until Vendor.Next() = 0;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateSanctionTag(): Code[250]
     begin
         // #18560
@@ -751,6 +445,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion sanction
 
     #region price notification entries
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure UpdatePriceNotifReductionDate()
     var
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
@@ -772,6 +467,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until BETFNPriceNotifEntry.Next() = 0;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdatePriceNotifReductionDateTag(): Code[250]
     begin
         // #24068
@@ -781,6 +477,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion price notification entries
 
     #region edi interface
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure InsertEDIINInterfaceImplementations()
     var
         BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
@@ -788,6 +485,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNINEDIMessageSetup.InsertEDIINInterfaceImplementations();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetInsertEDIINInterfaceImplematationsTag(): Code[250]
     begin
         // #25438
@@ -811,6 +509,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion edi interface    
 
     #region azure blob storage keys
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure MoveAzBlobStorageKeysToIsolatedStorage()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -841,6 +540,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until BETFNFashionDocTypAssgd.Next() = 0;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetMoveAzBlobStorageKeysToIsolatedStorageTag(): Code[250]
     begin
         // #25413
@@ -850,6 +550,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion
 
     #region Vendor Colour Description
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateVendorColourDescription()
     var
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
@@ -880,6 +581,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CopyFields(Database::"BET FN EDI Colour Conversion", BETFNEDIColourConversion.FieldNo("Vendor Colour Descr. (int.)"), BETFNEDIColourConversion.FieldNo("Vendor Colour Descr. (int.) 2"));
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateVendorColourDescriptionTag(): Code[250]
     begin
         // #26370
@@ -889,6 +591,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion
 
     #region VendorItemNo50
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CopyFields(TableNo: Integer; SourceFieldNo: Integer; DestinationFieldNo: Integer)
     var
         DataTransferCopyFields: DataTransfer;
@@ -898,6 +601,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferCopyFields.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure RemoveBETFNVendorItemNoFromPurchLine()
     var
         PurchaseLine: Record "Purchase Line";
@@ -913,6 +617,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetRemoveBETFNVendorItemNoFromPurchLineTag(): Code[250]
     begin
         // #31309
@@ -920,6 +625,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-31309-RemoveBETFNVendorItemNoFromPurchLine-20240412');
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetReplaceScanCheckLineTypeOptionToEnumTag(): Code[250]
     begin
         // #31360
@@ -929,6 +635,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion VendorItemNo50
 
     #region Property Text Description
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdatePropertyTextDescription()
     var
         BETFNPropertyTextHeader: Record "BET FN Property Text Header";
@@ -959,6 +666,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CopyFields(Database::"BET FN Property Text Line", BETFNPropertyTextLine.FieldNo(Text), BETFNPropertyTextLine.FieldNo(Text2));
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdatePropertyTextDescriptionTag(): Code[250]
     begin
         // #17645
@@ -968,6 +676,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion
 
     #region Checklist Setup
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure DisableChecklistSetup()
     var
         Checklist: Codeunit Checklist;
@@ -975,6 +684,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         Checklist.MarkChecklistSetupAsDone();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetDisableChecklistSetupTag(): Code[250]
     begin
         // #27531
@@ -984,6 +694,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion
 
     #region edi
+
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure RemoveValueEntryNoFromOutSlsrpt()
     var
         EDIExportEntry: Record "BET FN EDI Export Entry";
@@ -1002,6 +714,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetRemoveValueEntryNoFromOutSlsrptTag(): Code[250]
     begin
         // #27992
@@ -1021,6 +734,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferCopyfields.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateItemAndColourDescriptionTag(): Code[250]
     begin
         // #29641
@@ -1040,6 +754,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferCopyfields.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateColourAndItemDescriptionTag(): Code[250]
     begin
         // #29640
@@ -1066,6 +781,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until BETFNINORDERSLineArchive.Next() = 0;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetTransferINORDERSLineArchiveTag(): Code[250]
     begin
         // #30818
@@ -1116,6 +832,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 #pragma warning restore AA0136            
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetCronusEDIFieldLengthTag(): Code[50]
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1125,6 +842,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit(BETFNFeatureKeyMgt.GetCronusEDIFieldLengthFeatureKey());
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateCronusEDIFieldLengthFeatureKey()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1134,6 +852,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion edi
 
     #region IngredientContentFibre
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetIngredientContentTag(): Code[50]
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1143,6 +862,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit(BETFNFeatureKeyMgt.GetIngredientContentFibreFeatureKey());
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateIngredientContentFibreFeatureKey()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1152,6 +872,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion IngredientContentFibre
 
     #region CancelEntry
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetCancelEntryTag(): Code[50]
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1161,6 +882,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit(BETFNFeatureKeyMgt.GetCancelEntryFeatureKey());
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateCancelEntryFeatureKey()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1169,6 +891,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion CancelEntry
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreatePurchasingBlockedFeatureKey()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1176,6 +899,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNFeatureKeyMgt.CreatePurchasingBlockedFeatureKey();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetBlockedForPurchaseTag(): Code[250]
     begin
         // #32748
@@ -1184,6 +908,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     #region Scan Mgt.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure ReplaceScanCheckLineTypeOptionToEnum()
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
@@ -1224,6 +949,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion
 
     #region Update Fashion Setup Check Identcard Existing
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure UpdateFashionSetupCheckIdentcardExisting()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -1234,6 +960,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         end
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateFashionSetupCheckIdentcardExistingTag(): Code[250]
     begin
         // #28631
@@ -1243,6 +970,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion Update Fashion Setup Check Identcard Existing
 
     #region Update Use FN Production Handling
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpdateUseFNProductionHandling()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -1253,6 +981,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         end;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpdateUseFNProductionHandlingTag(): Code[250]
     begin
         // #29520
@@ -1262,6 +991,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion Update Use FN Production Handling
 
     #region CronusWhseShipmentPosting
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetCronusWhseShipmentPostingTag(): Code[50]
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1271,6 +1001,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit(BETFNFeatureKeyMgt.GetCronusWhseShipmentPostingFeatureKey());
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateCronusWhseShipmentPostingFeature()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1284,6 +1015,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Move pictures from blob to media.
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure MovePictures()
     var
         BETFNModProcTmpltLn: Record "BET FN Model Proc Tmplt Ln";
@@ -1651,6 +1383,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetMovePicturesUpgradeTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1664,6 +1397,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Move pictures from blob to media.
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure MovePicturesMultiPickingColour()
     var
         BETFNMultiPickingColour: Record "BET FN Multipicking Colour";
@@ -1686,6 +1420,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetMovePicturesMultiPickingColourUpgradeTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1696,6 +1431,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #region Washing-Labels
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure MoveWashingLabelPictures()
     var
         BETFNWashingLbl: Record "BET FN Washing Labels";
@@ -1737,6 +1473,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetMoveWashingLabelPicturesTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1746,6 +1483,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
 
     #region AdjustCodeLengthStandardUnitCost
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetAdjustCodeLengthStandardUnitCostTag(): Code[250]
     begin
         // #5079356
@@ -1753,6 +1491,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('BeFashion-5079356-AdjustCodeLengthStandardUnitCost-20250213');
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     internal procedure CopyStandardUnitCostIntoNewTable()
     var
         BETFNStandardUnitCost: Record "BET FN Standard Unit Cost";
@@ -1776,6 +1515,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion AdjustCodeLengthStandardUnitCost
 
     #region ShippingStation
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateShippingStationFeatureKey()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -1783,6 +1523,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNFeatureKeyMgt.CreateShippingStationFeatureKey();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetShippingStationTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1796,6 +1537,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change EDI Partner Process Type to Enum. #36313
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeEDIPartnerProcTypeToEnum()
     var
         BETFNEDIPartner: Record "BET FN EDI Partner";
@@ -1818,6 +1560,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEDIPartnerProcTypeToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1831,6 +1574,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change EDI Event Journal Fields. #37396
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeEDIEventJournalFields()
     var
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
@@ -1850,6 +1594,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEDIEventJournalFieldTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1859,6 +1604,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion BETFNEDIEventJournalFieldUpgrade
 
     #region  UpgradeParticipantSourceTypeToEnum
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpgradeSourceTypeToEnum()
     var
         GLNParticipants: Record "BET FN GLN Participants";
@@ -1895,6 +1641,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetSourceTypeOptionToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1908,6 +1655,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change EDI Event Journal Event Type to Enum. #37711
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeEDIEventTypeToEnum()
     var
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
@@ -1924,6 +1672,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEDIEventTypeToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1933,6 +1682,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion ProcessTypeEnum
 
     #region  UpgradeSendPackageDataToEnum
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpgradeSendPackageDataToEnum()
     var
         EDIPartner: Record "BET FN EDI Partner";
@@ -1983,6 +1733,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetSendPackageDataOptionToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -1996,6 +1747,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change File Encoding Option to Enum. #37882
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeEDIFileEncodingToEnum()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -2013,6 +1765,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEDIFileEncodingToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2027,6 +1780,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change Export File Line Break to Enum. #37883
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeExportFileLineBreakToEnum()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -2043,6 +1797,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetExportFileLineBreakToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2056,6 +1811,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change OUT DESADV Source Type to Enum. #37921
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeOUTDESADVSourceTypeToEnum()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -2072,6 +1828,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetOUTDESADVSourceTypeToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2082,6 +1839,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
 
     #region  UpgradeEDIRecurrenceToEnum
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpgradeRecurrenceToEnum()
     var
         EDIExportSchedule: Record "BET FN Export Schedule";
@@ -2113,6 +1871,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetRecurrenceOptionToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2126,6 +1885,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// <summary>
     /// Change OUT DESADV Source Type to Enum. #37921
     /// </summary>
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeOUTINVOICSourceTypeToEnum()
     var
         BETFNOUTINVOICHdrExt: Record "BET FN OUT INVOIC Hdr Ext";
@@ -2142,6 +1902,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetOUTINVOICSourceTypeToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2152,6 +1913,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #region EDIPtnrAllocTypeEnumChange
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CreateEDIPtnrAllocTypeEnumFeature()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -2159,6 +1921,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNFeatureKeyMgt.CreateEDIPtnrAllocTypeEnumFeatureKey();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEDIPtnrAllocTypeEnumTag(): Code[50]
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -2172,6 +1935,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #region UpgradeOUTProcessingTypeOptionsToEnum
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure UpgradeOUTProcessingTypeOptionsToEnum()
 
     var
@@ -2216,6 +1980,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetOUTProcessingOptionToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2226,6 +1991,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
 
     #region  UpgradeParticipantSourceTypeToEnum
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure ChangeMessageEntityTypesToEnum()
     var
         EDIPartner: Record "BET FN EDI Partner";
@@ -2280,6 +2046,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetMessageEntityTypesToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2289,12 +2056,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion  UpgradeParticipantSourceTypeToEnum
 
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetConsignmentLocationTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-38136-ConsignmentLocation-20250514');
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure SetConsignmentLocationField()
     var
         Location: Record Location;
@@ -2310,6 +2079,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until Customer.Next() = 0;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetEANToItemReferenceTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2317,6 +2087,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure CopyEANToItemReferenceAndUpdateTables()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -2581,6 +2352,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     #region CommissionCodeUpgrade
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     procedure TransferCommissionLineAndFields()
     var
         BETFNCommissionLine: Record "BET FN Commission Line";
@@ -2627,6 +2399,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferCopyFields.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetTransferCommissionLineTag(): Code[250]
     begin
         // #35780
@@ -2636,6 +2409,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion CommissionCodeUpgrade
 
     #region UpgradePostedAdviceBuyFromVendorName100
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure ReplaceBuyFromVendorNamePostedAdvHdr()
     var
         PostedAdviceHdr: Record "BET FN Posted Advice Header";
@@ -2656,6 +2430,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransferModifyAll.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetReplaceBuyFromVendorNameFromPostedAdviceTag(): Code[250]
     begin
         // #38868
@@ -2665,6 +2440,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion UpgradePostedAdviceBuyFromVendorName100
 
     #region Upgrade FN Replenishment By
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure UpgradeFNReplenishmentBy()
     var
         ColoursAssigned: Record "BET FN Colours Assigned";
@@ -2686,6 +2462,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         DataTransfer.CopyFields();
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpgradeFNReplenishmentByTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2695,6 +2472,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #region Upgrade BET FN Email Document Entry
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpgradeBETFNEmailDocumentEntryTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -2702,6 +2480,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure UpgradeBETFNEmailDocumentEntryWithSourceNo()
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
@@ -2717,6 +2496,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         until BETFNEmailDocumentEntry.Next() = 0;
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetSourceNoForEmailEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
     var
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
@@ -2758,12 +2538,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion Upgrade BET FN Email Document Entry
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetReturnTypesToEnumTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-38662-ReturnTypesToEnumChange-20250811');
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure ChangeReturnTypesToEnum()
     var
         SalesHeader: Record "Sales Header";
@@ -2813,12 +2595,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     #region Upgrade BET FN Lot
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure GetUpgradeBETFNLotTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-38654-UpgradeBETFNBETFNLotTag-20250826');
     end;
 
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     local procedure UpgradeBETFNLotWithSourceNo()
     var
         BETFNLotHeader: Record "BET FN Lot Header";
@@ -2845,59 +2629,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion Upgrade BET FN Lot
 
     // Register the new upgrade tag for new companies when they are created.
+    [Obsolete('#39606 Pending removal - Use BET FN Upgrade Management instead (will be removed on 26.5)', '26.4')]
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
     begin
-        PerCompanyUpgradeTags.Add(GetMoveBrandPicturesUpgradeTag());
-        PerCompanyUpgradeTags.Add(GetSyncItemVariantDescriptionTag());
-        PerCompanyUpgradeTags.Add(GetVariantSequenceSizeTag());
-        PerCompanyUpgradeTags.Add(GetDefaulThumbnailsTag());
-        // PerCompanyUpgradeTags.Add(GetUpdateSalesBonusTypesTag());
-        PerCompanyUpgradeTags.Add(GetUpdatePriceClassRangeSignsTag());
-        PerCompanyUpgradeTags.Add(GetUpdateLabelTypeProcessTag());
-        PerCompanyUpgradeTags.Add(GetUpdateSanctionTag());
-        PerCompanyUpgradeTags.Add(GetDefaultLabelReportIDTag());
-        PerCompanyUpgradeTags.Add(GetUpdatePriceNotifReductionDateTag());
-        PerCompanyUpgradeTags.Add(GetInsertEDIINInterfaceImplematationsTag());
-        PerCompanyUpgradeTags.Add(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
-        PerCompanyUpgradeTags.Add(GetUpdateVendorColourDescriptionTag());
-        PerCompanyUpgradeTags.Add(GetUpdatePropertyTextDescriptionTag());
-        PerCompanyUpgradeTags.Add(GetDisableChecklistSetupTag());
-        PerCompanyUpgradeTags.Add(GetRemoveValueEntryNoFromOutSlsrptTag());
-        PerCompanyUpgradeTags.Add(GetUpdateFashionSetupCheckIdentcardExistingTag());
-        PerCompanyUpgradeTags.Add(GetUpdateUseFNProductionHandlingTag());
-        PerCompanyUpgradeTags.Add(GetUpdateItemAndColourDescriptionTag());
-        PerCompanyUpgradeTags.Add(GetUpdateColourAndItemDescriptionTag());
-        PerCompanyUpgradeTags.Add(GetTransferINORDERSLineArchiveTag());
-        PerCompanyUpgradeTags.Add(GetRemoveBETFNVendorItemNoFromPurchLineTag());
-        PerCompanyUpgradeTags.Add(GetCronusWhseShipmentPostingTag());
-        PerCompanyUpgradeTags.Add(GetMovePicturesUpgradeTag());
-        PerCompanyUpgradeTags.Add(GetMovePicturesMultiPickingColourUpgradeTag());
-        PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
-        PerCompanyUpgradeTags.Add(GetCronusEDIFieldLengthTag());
-        PerCompanyUpgradeTags.Add(GetIngredientContentTag());
-        PerCompanyUpgradeTags.Add(GetCancelEntryTag());
-        PerCompanyUpgradeTags.Add(GetAdjustCodeLengthStandardUnitCostTag());
-        PerCompanyUpgradeTags.Add(GetBlockedForPurchaseTag());
-        PerCompanyUpgradeTags.Add(GetShippingStationTag());
-        PerCompanyUpgradeTags.Add(GetEDIPartnerProcTypeToEnumTag());
-        PerCompanyUpgradeTags.Add(GetSourceTypeOptionToEnumTag());
-        PerCompanyUpgradeTags.Add(GetEDIEventJournalFieldTag());
-        PerCompanyUpgradeTags.Add(GetEDIEventTypeToEnumTag());
-        PerCompanyUpgradeTags.Add(GetSendPackageDataOptionToEnumTag());
-        PerCompanyUpgradeTags.Add(GetEDIFileEncodingToEnumTag());
-        PerCompanyUpgradeTags.Add(GetExportFileLineBreakToEnumTag());
-        PerCompanyUpgradeTags.Add(GetOUTDESADVSourceTypeToEnumTag());
-        PerCompanyUpgradeTags.Add(GetRecurrenceOptionToEnumTag());
-        PerCompanyUpgradeTags.Add(GetOUTINVOICSourceTypeToEnumTag());
-        PerCompanyUpgradeTags.Add(GetMessageEntityTypesToEnumTag());
-        PerCompanyUpgradeTags.Add(GetEDIPtnrAllocTypeEnumTag());
-        PerCompanyUpgradeTags.Add(GetEANToItemReferenceTag());
-        PerCompanyUpgradeTags.Add(GetTransferCommissionLineTag());
-        PerCompanyUpgradeTags.Add(GetReplaceBuyFromVendorNameFromPostedAdviceTag());
-        PerCompanyUpgradeTags.Add(GetUpgradeFNReplenishmentByTag());
-        PerCompanyUpgradeTags.Add(GetUpgradeBETFNEmailDocumentEntryTag());
-        PerCompanyUpgradeTags.Add(GetReturnTypesToEnumTag());
-        PerCompanyUpgradeTags.Add(GetUpgradeBETFNLotTag());
+        // This event subscriber is intentionally left empty during the deprecation phase
+        // to avoid breaking changes. It will be removed when the codeunit is fully retired.
     end;
+#pragma warning restore AL0432
 }
