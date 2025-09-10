@@ -266,6 +266,8 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
                     PurchaseHeader.Validate("Shortcut Dimension 2 Code", SourcePurchaseHeader."Shortcut Dimension 2 Code");
                     PurchaseHeader.Validate("Posting Date", WorkDate());
 
+                    OnBeforeInsertInvoice(PurchaseHeader, PostedWhseRcptHeader);
+
                     PurchaseHeader.Modify();
 
                     Clear(TempPurchaseHeaderCreated);
@@ -642,6 +644,11 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOpenPurchaseInvoices(var OpenPage: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertInvoice(var PurchaseHeader: Record "Purchase Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
     begin
     end;
 
