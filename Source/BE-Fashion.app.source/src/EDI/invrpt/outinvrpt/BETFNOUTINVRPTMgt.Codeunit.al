@@ -246,22 +246,18 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         Location_LT: Record Location;
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
             exit;
 
-        EDIExportEntry_LT.Reset();
-        if EDIExportEntry_LT.FindLast() then
-            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
-
         if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
             exit;
 
-        EDIExportEntry_LT.Reset();
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
+
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
@@ -368,6 +364,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         Location_LT: Record Location;
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
@@ -376,13 +373,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         if not Item_LT.Get(ValueEntry_PT."Item No.") then
             exit;
 
-        EDIExportEntry_LT.Reset();
-        if EDIExportEntry_LT.FindLast() then
-            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
 
-        EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
@@ -493,19 +485,15 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryPhysInventoryShouldBeCreate(PhysInventoryLedgerEntry_PT, PhysInventoryLedgerEntry_PT."Item No.", PhysInventoryLedgerEntry_PT."Location Code") then
             exit;
 
-        EDIExportEntry_LT.Reset();
-        if EDIExportEntry_LT.FindLast() then
-            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
 
-        EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
@@ -580,22 +568,18 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
             exit;
 
-        EDIExportEntry_LT.Reset();
-        if EDIExportEntry_LT.FindLast() then
-            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
-
         if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
             exit;
 
-        EDIExportEntry_LT.Reset();
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
+
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
@@ -973,6 +957,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         Location: Record Location;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
         IsHandled: Boolean;
         EntryNo: Integer;
@@ -996,14 +981,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         BETFNOUTINVRPTCalcInv.SetFilter(PostingDate, '..%1', WorkDate());
         BETFNOUTINVRPTCalcInv.SetFilter(ItemLedgerEntryQuantity, '<>%1', 0);
         BETFNOUTINVRPTCalcInv.Open();
-
-        BETFNEDIExportEntry.Reset();
-        BETFNEDIExportEntry.ReadIsolation := BETFNEDIExportEntry.ReadIsolation::UpdLock;
-
-        if BETFNEDIExportEntry.FindLast() then
-            EntryNo := BETFNEDIExportEntry."Entry No." + 1
-        else
-            EntryNo := 1;
 
         while BETFNOUTINVRPTCalcInv.Read() do begin
             Location.Get(BETFNOUTINVRPTCalcInv.LocationCode);   // must exist
@@ -1035,6 +1012,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 BETFNEDIExportEntry.SetRange("Location Code", BETFNOUTINVRPTCalcInv.LocationCode);
 
                 if BETFNEDIExportEntry.IsEmpty() then begin
+                    EntryNo := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
                     BETFNEDIExportEntry."Entry No." := EntryNo;
                     BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
                     BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
@@ -1061,8 +1039,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     OnBeforeInsertEDIExportEntry(BETFNEDIExportEntry);
 
                     BETFNEDIExportEntry.Insert();
-
-                    EntryNo := EntryNo + 1;
                 end;
             end;
         end;

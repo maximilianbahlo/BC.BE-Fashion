@@ -1404,6 +1404,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         if CallFromItemLedgerEntry_P then begin
@@ -1423,12 +1424,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 exit;
         end;
 
-        NOSSalesEntryToReplenish_LT.Reset();
-        NOSSalesEntryToReplenish_LT.ReadIsolation(IsolationLevel::UpdLock);
-        if NOSSalesEntryToReplenish_LT.FindLast() then
-            NextEntryNo_L := NOSSalesEntryToReplenish_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN NOS Sales Ent To Rplnsh");
 
         NOSSalesEntryToReplenish_LT.Init();
         NOSSalesEntryToReplenish_LT."Entry No." := NextEntryNo_L;

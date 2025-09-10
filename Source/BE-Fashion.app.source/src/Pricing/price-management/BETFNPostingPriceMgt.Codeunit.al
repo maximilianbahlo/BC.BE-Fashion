@@ -33,8 +33,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
         BETFNPriceMgt: Codeunit "BET FN Price Mgt";
         IsHandled: Boolean;
-        NextPriceMgtEntryNo_L: Integer;
-        NextStockValueEntryNo_L: Integer;
         DocumentPostedMsg: Label 'Document is posted.';
         PostingDocumentTxt: Label 'Posting Price Mangement';
     begin
@@ -58,8 +56,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
         if GuiAllowed() then
             DialogMgt_LC.OpenDialog(PriceMgtDetailLine_LT.Count(), PostingDocumentTxt);
-
-        GetLastEntryNosAndLockTables(NextPriceMgtEntryNo_L, NextStockValueEntryNo_L);
 
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
@@ -124,8 +120,8 @@ codeunit 5079251 "BET FN Posting Price Mgt"
                         if Location_LT.Code <> ItemLedgerEntry_LT."Location Code" then
                             Location_LT.Get(ItemLedgerEntry_LT."Location Code");
                         if Location_LT."BET FN Location Price Group" = PriceMgtDetailLine_LT."Customer Price Group" then begin
-                            StockValueEntriesMgt_LC.InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_LT, PriceMgtDetailLine_LT, PstdPriceManagement_LT, NextStockValueEntryNo_L);
-                            InsertPriceMgtEntries(ItemLedgerEntry_LT, PriceMgtDetailLine_LT, PstdPriceManagement_LT, NextPriceMgtEntryNo_L);
+                            StockValueEntriesMgt_LC.InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_LT, PriceMgtDetailLine_LT, PstdPriceManagement_LT);
+                            InsertPriceMgtEntries(ItemLedgerEntry_LT, PriceMgtDetailLine_LT, PstdPriceManagement_LT);
                         end;
                     until ItemLedgerEntry_LT.Next() = 0;
 
@@ -153,14 +149,14 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         OnAfterPostPriceManagement(PriceManagement_PT);
     end;
 
-    local procedure InsertPriceMgtEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextEntryNo_P: Integer)
+    local procedure InsertPriceMgtEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header")
     var
         PriceManagementEntry_LT: Record "BET FN Price Mgt Entry";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
     begin
         // Create price management entries
         PriceManagementEntry_LT.Init();
-        PriceManagementEntry_LT."Entry No." := NextEntryNo_P;
-        NextEntryNo_P := PriceManagementEntry_LT."Entry No." + 1;
+        PriceManagementEntry_LT."Entry No." := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Price Mgt Entry");
         PriceManagementEntry_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
         PriceManagementEntry_LT."Variant Code" := PriceMgtDetailLine_PT."Variant Code";
         PriceManagementEntry_LT."Document No." := PostedPriceManagement_PT."No.";
@@ -254,27 +250,24 @@ codeunit 5079251 "BET FN Posting Price Mgt"
             PriceMgtDetailLine_LT.DeleteAll();
     end;
 
+    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequnce no mgt call in init', '26.4')]
     local procedure GetLastPriceMgtEntryNo(): Integer
     var
-        PriceManagementEntry_LT: Record "BET FN Price Mgt Entry";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
     begin
-        // Get last Entry nos. and lock tables
-        PriceManagementEntry_LT.Reset();
-        PriceManagementEntry_LT.ReadIsolation := PriceManagementEntry_LT.ReadIsolation::UpdLock;
-
-        if PriceManagementEntry_LT.FindLast() then
-            exit(PriceManagementEntry_LT."Entry No." + 1)
-        else
-            exit(1);
-
+        exit(SequenceNoMgt.GetNextSeqNo(Database::"BET FN Price Mgt Entry"));
     end;
 
+    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequnce no mgt call in init', '26.4')]
     local procedure GetLastEntryNosAndLockTables(var NextPriceMgtEntryNo_P: Integer; var NextStockValueEntryNo_P: Integer)
     var
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
     begin
+#pragma warning disable AA0248
+#pragma warning disable AL0432
         NextPriceMgtEntryNo_P := GetLastPriceMgtEntryNo();
-        NextStockValueEntryNo_P := StockValueEntriesMgt_LC.GetLastStockValueEntryNo();
+#pragma warning restore AL0432
+#pragma warning restore AA0248
     end;
 
     [IntegrationEvent(false, false)]
@@ -307,4 +300,3 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     begin
     end;
 }
-

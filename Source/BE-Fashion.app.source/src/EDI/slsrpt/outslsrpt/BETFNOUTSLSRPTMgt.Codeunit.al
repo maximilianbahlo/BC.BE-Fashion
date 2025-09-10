@@ -278,6 +278,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         SalesLine: Record "Sales Line";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         GrossSalesPriceLCY: Decimal;
         NextEntryNo_L: Integer;
     begin
@@ -285,18 +286,11 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         if not CheckIfOutSlsrptEntryShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
             exit;
 
-        EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.ReadIsolation := EDIExportEntry_LT.ReadIsolation::UpdLock;
-
-        if EDIExportEntry_LT.FindLast() then
-            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
 
         if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
             exit;
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
 
-        EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT";
@@ -444,6 +438,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
     begin
         // Prüfung ob überhaupt ein SLSRPT Posten erstellt werden soll..............
@@ -453,14 +448,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         if not Item_LT.Get(ValueEntry_PT."Item No.") then
             exit;
 
+        NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN EDI Export Entry");
 
-        EDIExportEntry_LT.Reset();
-        if EDIExportEntry_LT.FindLast() then
-            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-        else
-            NextEntryNo_L := 1;
-
-        EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT";

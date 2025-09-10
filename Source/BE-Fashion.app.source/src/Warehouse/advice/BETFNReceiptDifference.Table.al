@@ -104,16 +104,9 @@ table 5407690 "BET FN Receipt Difference"
 
     trigger OnInsert()
     var
-        ReceiptDifferences_LT: Record "BET FN Receipt Difference";
+        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
     begin
-        if "Entry No." = 0 then begin
-            ReceiptDifferences_LT.ReadIsolation := ReceiptDifferences_LT.ReadIsolation::UpdLock;
-
-            if ReceiptDifferences_LT.FindLast() then
-                "Entry No." := ReceiptDifferences_LT."Entry No." + 1
-            else
-                "Entry No." := 1;
-        end;
+        "Entry No." := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Receipt Difference");
     end;
 
     /// <summary>
