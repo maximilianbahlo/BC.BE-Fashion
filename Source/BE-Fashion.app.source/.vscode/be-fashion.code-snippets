@@ -48,7 +48,7 @@
 			"\t\t\t\"type\": \"al\",",
 			"\t\t\t\"request\": \"launch\",",
 			"\t\t\t\"name\": \"Local Docker\",",
-			"\t\t\t\"server\": \"http://${1:ContainerName}\",",
+			"\t\t\t\"server\": \"https://${1:ContainerName}\",",
 			"\t\t\t\"port\": 7049,",
 			"\t\t\t\"serverInstance\": \"BC\",",
 			"\t\t\t\"authentication\": \"${2|Windows, UserPassword|}\",",
