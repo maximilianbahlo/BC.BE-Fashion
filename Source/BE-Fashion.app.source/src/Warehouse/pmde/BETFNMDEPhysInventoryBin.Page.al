@@ -96,6 +96,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 DecimalPlaces = 0 : 2;
                 Editable = true;
                 ToolTip = 'Specifies the quantity for recording. Start with Quantity =1.';
+                QuickEntry = false;
 
                 trigger OnValidate()
                 var
