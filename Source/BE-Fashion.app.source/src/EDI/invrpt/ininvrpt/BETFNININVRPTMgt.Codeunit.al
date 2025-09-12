@@ -166,7 +166,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
+        TempININVRPTHeader_LTT.Reset();
+        if TempININVRPTHeader_LTT.FindSet() then
+            repeat
+                ININVRPTHeader_LT.Get(TempININVRPTHeader_LTT."No.");
+                ININVRPTHeader_LT."File Name (Archive)" := FileName_P;
+                ININVRPTHeader_LT.Modify();
+            until TempININVRPTHeader_LTT.Next() = 0;
 
         TempININVRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInInvrpt(TempININVRPTHeader_LTT, true);

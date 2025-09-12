@@ -93,6 +93,12 @@ table 5079460 "BET FN IN SLSRPT Header"
             TableRelation = "BET FN EDI Event Journal"."Event No.";
             ToolTip = 'Specifies the Event No.';
         }
+
+        field(17; "File Name (Archive)"; Text[2048])
+        {
+            Caption = 'File Name (Archive)';
+            ToolTip = 'Specifies the archived File Name.';
+        }
         field(101; "Document Date (internal)"; Date)
         {
             Caption = 'Document Date (internal)';

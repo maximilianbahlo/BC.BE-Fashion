@@ -252,7 +252,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         Commit();
 
-        BETFNEDIMgt.ArchiveFile(FileName_P);
+        BETFNEDIMgt.ArchiveEDIFile(FileName_P);
+        BETFNINPRICATHeader."File Name (Archive)" := FileName_P;
+        BETFNINPRICATHeader.Modify();
 
         this.ProcessInPricat(BETFNINPRICATHeader, true, true);
     end;

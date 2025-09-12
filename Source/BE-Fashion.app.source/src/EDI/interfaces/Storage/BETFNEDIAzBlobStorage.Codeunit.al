@@ -49,6 +49,9 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
         if not ABSOperationResponse2.IsSuccessful() then
             Error(ABSOperationResponse2.GetError());
+
+        this.GetImportArchiveStorageContainer(StorageAccount, StorageContainer);
+        FullFileName := CopyStr(CreateURI(StorageAccount, StorageContainer, ArchiveFileName), 1, MaxStrLen(FullFileName));
     end;
 
     /// <summary>
@@ -156,7 +159,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// Downloads the specified import file.
     /// </summary>
     /// <param name="FullFileName">The uri of the import file.</param>
-    procedure DownloadImportFile(FullFileName: Text[2048])
+    procedure DownloadImportFile(FileName: Text[2048])
     var
         ABSContainerContent: Record "ABS Container Content";
         ABSBlobClient: Codeunit "ABS Blob Client";
@@ -166,16 +169,15 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageAccount: Text;
         StorageContainer: Text;
     begin
-        ABSBlobClient := this.GetImportStorageContainerClient();
-        this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+        this.DeconstructURI(FileName, StorageAccount, StorageContainer, Blob);
+        ABSBlobClient := this.GetImportArchiveStorageContainerClient();
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
-        // download from archive if file does not exist
         if not ABSOperationResponse.IsSuccessful() then begin
             ABSBlobClient := this.GetImportArchiveStorageContainerClient();
             ABSOperationResponse := ABSBlobClient.ListBlobs(ABSContainerContent);
             if not ABSOperationResponse.IsSuccessful() then
                 Error(ABSOperationResponse.GetError());
-            this.DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+            this.DeconstructURI(FileName, StorageAccount, StorageContainer, Blob);
             ABSContainerContent.Reset();
             ABSContainerContent.SetFilter("Full Name", '*' + '_' + Blob);
             if ABSContainerContent.FindFirst() then

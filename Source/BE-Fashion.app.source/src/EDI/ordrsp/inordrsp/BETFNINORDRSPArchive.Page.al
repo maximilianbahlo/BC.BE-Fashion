@@ -157,6 +157,11 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
+                    Importance = Additional;
+                }
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
+                    Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
@@ -222,7 +227,10 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                    if Rec."File Name (Archive)" <> '' then
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name (Archive)")
+                    else
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
             }
         }

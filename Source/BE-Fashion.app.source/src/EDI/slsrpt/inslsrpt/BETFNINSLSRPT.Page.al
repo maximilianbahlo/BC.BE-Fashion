@@ -178,7 +178,13 @@ page 5079467 "BET FN IN SLSRPT"
                 field("File Name"; Rec."File Name")
                 {
                     Editable = false;
+                    Importance = Additional;
                 }
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
+                    Editable = false;
+                }
+
                 field("Event No."; Rec."Event No.")
                 {
                     Editable = false;
@@ -358,7 +364,10 @@ page 5079467 "BET FN IN SLSRPT"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                    if Rec."File Name (Archive)" <> '' then
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name (Archive)")
+                    else
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
             }
         }

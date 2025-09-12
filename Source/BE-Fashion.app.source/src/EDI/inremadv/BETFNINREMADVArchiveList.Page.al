@@ -44,6 +44,10 @@ page 5232598 "BET FN IN REMADV Archive List"
                 }
                 field("File Name"; Rec."File Name")
                 {
+                    Visible = false;
+                }
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
                 }
                 field("Event No."; Rec."Event No.")
                 {

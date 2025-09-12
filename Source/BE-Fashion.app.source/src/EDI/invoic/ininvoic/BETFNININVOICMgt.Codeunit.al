@@ -379,7 +379,14 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
+        TempININVOICHeaderTemp_LTT.Reset();
+        if TempININVOICHeaderTemp_LTT.FindSet() then
+            repeat
+                ININVOICHeader_LT.Get(TempININVOICHeaderTemp_LTT."No.");
+                ININVOICHeader_LT."File Name (Archive)" := FileName_P;
+                ININVOICHeader_LT.Modify();
+            until TempININVOICHeaderTemp_LTT.Next() = 0;
 
         TempININVOICHeaderTemp_LTT.Reset(); // hier alle importierten Datensätze verarbeiten, nicht nur den letzten
         BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);

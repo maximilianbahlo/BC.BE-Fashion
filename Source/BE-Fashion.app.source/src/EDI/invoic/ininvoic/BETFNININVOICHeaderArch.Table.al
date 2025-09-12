@@ -117,6 +117,12 @@ table 5079477 "BET FN IN INVOIC Header Arch"
             if ("Document Type" = const("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
             ToolTip = 'Specifies the Posted Document No.';
         }
+
+        field(20; "File Name (Archive)"; Text[2048])
+        {
+            Caption = 'File Name (Archive)';
+            ToolTip = 'Specifies the archived File Name.';
+        }
         field(101; "Invoice Date (internal)"; Date)
         {
             Caption = 'Invoice Date (internal)';

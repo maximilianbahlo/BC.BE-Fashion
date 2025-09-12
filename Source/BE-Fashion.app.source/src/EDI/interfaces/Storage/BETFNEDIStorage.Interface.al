@@ -70,7 +70,7 @@ interface "BET FN EDI Storage"
     /// Downloads the specified import file.
     /// </summary>
     /// <param name="FullFileName">The path to the import file.</param>
-    procedure DownloadImportFile(FullFileName: Text[2048])
+    procedure DownloadImportFile(ArchiveFileName: Text[2048])
 
     /// <summary>
     /// Downloads the specified export file.

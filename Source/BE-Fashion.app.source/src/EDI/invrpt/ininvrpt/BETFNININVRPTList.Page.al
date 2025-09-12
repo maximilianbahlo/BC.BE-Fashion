@@ -59,6 +59,11 @@ page 5079474 "BET FN IN INVRPT List"
                 }
                 field("File Name"; Rec."File Name")
                 {
+                    Visible = false;
+                }
+
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
                 }
                 field("Event No."; Rec."Event No.")
                 {

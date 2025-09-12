@@ -138,6 +138,11 @@ page 5079431 "BET FN IN DESADV Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
+                    Importance = Additional;
+                }
+
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
                 }
                 field("Import Date"; Rec."Import Date")
                 {
@@ -195,7 +200,10 @@ page 5079431 "BET FN IN DESADV Archive"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                    if Rec."File Name (Archive)" <> '' then
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name (Archive)")
+                    else
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
             }
         }

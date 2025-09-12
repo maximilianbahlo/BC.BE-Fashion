@@ -97,6 +97,12 @@ table 5079483 "BET FN IN DESADV Header Arch"
             TableRelation = "Posted Whse. Receipt Header"."No.";
             ToolTip = 'Specifies the Posted Document No.';
         }
+
+        field(18; "File Name (Archive)"; Text[2048])
+        {
+            Caption = 'File Name (Archive)';
+            ToolTip = 'Specifies the archived File Name.';
+        }
         field(101; "GLN Vendor (internal)"; Code[13])
         {
             Caption = 'GLN Vendor (internal)';

@@ -167,7 +167,14 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
+        TempINSLSRPTHeader_LTT.Reset();
+        if TempINSLSRPTHeader_LTT.FindSet() then
+            repeat
+                INSLSRPTHeader_LT.Get(TempINSLSRPTHeader_LTT."No.");
+                INSLSRPTHeader_LT."File Name (Archive)" := FileName_P;
+                INSLSRPTHeader_LT.Modify();
+            until TempINSLSRPTHeader_LTT.Next() = 0;
 
         TempINSLSRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInSLSRPT(TempINSLSRPTHeader_LTT, true);

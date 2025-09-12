@@ -41,7 +41,16 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// Moves a processed file to the archive directory.
     /// </summary>
     /// <param name="FullFileName">Full path of the file to be archived.</param>
+    [Obsolete('#38725: use ArchiveEDIFile instead', '26.4')]
     procedure ArchiveFile(FullFileName: Text[2048])
+    var
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+    begin
+        this.GetHandler(BETFNEDIStorage);
+        BETFNEDIStorage.ArchiveFile(FullFileName);
+    end;
+
+    procedure ArchiveEDIFile(var FullFileName: Text[2048])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
@@ -692,12 +701,12 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// Downloads the specified import file.
     /// </summary>
     /// <param name="FullFileName">The path to the import file.</param>
-    procedure DownloadImportFile(FullFileName: Text[2048])
+    procedure DownloadImportFile(ArchiveFileName: Text[2048])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
         this.GetHandler(BETFNEDIStorage);
-        BETFNEDIStorage.DownloadImportFile(FullFileName);
+        BETFNEDIStorage.DownloadImportFile(ArchiveFileName);
     end;
 
     procedure FindPurchaseOrderByQuery(var PurchaseOrderNo_P: Code[20]; var PurchaseOrderLineNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[35]; VendorOrderNo_P: Code[35]; VendorNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; HasRemainingQuantity_P: Boolean; OrderDateFilter_P: Text) PurchaseLineFound_RP: Boolean

@@ -47,6 +47,11 @@ page 5079491 "BET FN IN INVOIC List"
                 }
                 field("File Name"; Rec."File Name")
                 {
+                    Visible = false;
+                }
+
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
                 }
                 field("Event No."; Rec."Event No.")
                 {

@@ -68,6 +68,12 @@ table 5079450 "BET FN IN PRICAT Header"
             TableRelation = "BET FN EDI Event Journal"."Event No.";
             ToolTip = 'Specifies the Event No.';
         }
+
+        field(17; "File Name (Archive)"; Text[2048])
+        {
+            Caption = 'File Name (Archive)';
+            ToolTip = 'Specifies the archived File Name.';
+        }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';

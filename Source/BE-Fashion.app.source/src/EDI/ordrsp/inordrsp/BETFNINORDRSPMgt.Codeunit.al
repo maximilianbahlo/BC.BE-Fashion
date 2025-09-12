@@ -201,7 +201,14 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
+        TempINORDRSPHeaderTemp_LTT.Reset();
+        if TempINORDRSPHeaderTemp_LTT.FindSet() then
+            repeat
+                INORDRSPHeader_LT.Get(TempINORDRSPHeaderTemp_LTT."No.");
+                INORDRSPHeader_LT."File Name (Archive)" := FileName_P;
+                INORDRSPHeader_LT.Modify();
+            until TempINORDRSPHeaderTemp_LTT.Next() = 0;
 
         TempINORDRSPHeaderTemp_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInORDRSP(TempINORDRSPHeaderTemp_LTT, true);

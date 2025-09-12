@@ -215,7 +215,14 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
+        TempINORDERSHeader_LTT.Reset();
+        if TempINORDERSHeader_LTT.FindSet() then
+            repeat
+                INORDERSHeader_LT.Get(TempINORDERSHeader_LTT."No.");
+                INORDERSHeader_LT."File Name (Archive)" := FileName_P;
+                INORDERSHeader_LT.Modify();
+            until TempINORDERSHeader_LTT.Next() = 0;
 
         TempINORDERSHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInORDERS(TempINORDERSHeader_LTT, true);

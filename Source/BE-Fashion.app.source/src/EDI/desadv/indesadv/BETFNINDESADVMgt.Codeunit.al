@@ -245,7 +245,14 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
+        TempINDESADVHeader_LTT.Reset();
+        if TempINDESADVHeader_LTT.FindSet() then
+        repeat
+            INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
+            INDESADVHeader_LT."File Name (Archive)" := FileName_P;
+            INDESADVHeader_LT.Modify();
+        until TempINDESADVHeader_LTT.Next() = 0;
 
         TempINDESADVHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInDESADV(TempINDESADVHeader_LTT, true);

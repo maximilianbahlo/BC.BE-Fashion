@@ -456,6 +456,11 @@ page 5079489 "BET FN IN INVOIC"
                 field("File Name"; Rec."File Name")
                 {
                     Editable = false;
+                    Importance = Additional;
+                }
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
+                    Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
@@ -610,7 +615,10 @@ page 5079489 "BET FN IN INVOIC"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                    if Rec."File Name (Archive)" <> '' then
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name (Archive)")
+                    else
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
             }
         }

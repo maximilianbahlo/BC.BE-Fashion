@@ -94,6 +94,12 @@ table 5079456 "BET FN IN ORDERS Header"
             TableRelation = "BET FN EDI Event Journal"."Event No.";
             ToolTip = 'Specifies the Event No.';
         }
+
+        field(17; "File Name (Archive)"; Text[2048])
+        {
+            Caption = 'File Name (Archive)';
+            ToolTip = 'Specifies the archived File Name.';
+        }
         field(101; "Order Date (internal)"; Date)
         {
             Caption = 'Order Date (internal)';

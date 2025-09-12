@@ -95,6 +95,12 @@ table 5079481 "BET FN IN DESADV Header"
             TableRelation = "Posted Whse. Receipt Header"."No.";
             ToolTip = 'Specifies the number of the last posted warehouse receipt.';
         }
+
+        field(18; "File Name (Archive)"; Text[2048])
+        {
+            Caption = 'File Name (Archive)';
+            ToolTip = 'Specifies the archived File Name.';
+        }
         field(101; "GLN Vendor (internal)"; Code[13])
         {
             Caption = 'GLN Vendor (internal)';

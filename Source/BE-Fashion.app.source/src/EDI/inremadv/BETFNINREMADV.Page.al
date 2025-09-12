@@ -42,6 +42,10 @@ page 5232586 "BET FN IN REMADV"
                 }
                 field("File Name"; Rec."File Name")
                 {
+                    Importance = Additional;
+                }
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
                 }
                 field("Event No."; Rec."Event No.")
                 {
@@ -140,7 +144,10 @@ page 5232586 "BET FN IN REMADV"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                    if Rec."File Name (Archive)" <> '' then
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name (Archive)")
+                    else
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
             }
         }

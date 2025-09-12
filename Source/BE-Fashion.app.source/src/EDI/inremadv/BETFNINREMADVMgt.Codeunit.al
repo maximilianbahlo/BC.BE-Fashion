@@ -157,13 +157,16 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        EDIMgt_LC.ArchiveEDIFile(FileName_P);
 
         TempINREMADVHeader_LTT.Reset();
         if TempINREMADVHeader_LTT.Find('-') then
             repeat
                 INREMADVHeader_LT.Get(TempINREMADVHeader_LTT."No.");
                 CheckINREMADV(INREMADVHeader_LT);
+                
+                INREMADVHeader_LT."File Name (Archive)" := FileName_P;
+                INREMADVHeader_LT.Modify();
             until TempINREMADVHeader_LTT.Next() = 0;
     end;
 

@@ -52,6 +52,10 @@ page 5079495 "BET FN IN DESADV List"
                 }
                 field("File Name"; Rec."File Name")
                 {
+                    Visible = false;
+                }
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
                 }
                 field("Event No."; Rec."Event No.")
                 {

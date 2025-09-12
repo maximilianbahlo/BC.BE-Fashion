@@ -233,6 +233,12 @@ page 5079472 "BET FN IN INVRPT"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
+                    Importance = Additional;
+                }
+
+                field("File Name (Archive)"; Rec."File Name (Archive)")
+                {
+                    Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
@@ -432,7 +438,10 @@ page 5079472 "BET FN IN INVRPT"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadImportFile(Rec."File Name");
+                    if Rec."File Name (Archive)" <> '' then
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name (Archive)")
+                    else
+                        BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
             }
         }
