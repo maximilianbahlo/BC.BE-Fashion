@@ -21,6 +21,9 @@ page 5407690 "BET FN MDE Warehouse Picks"
     {
         area(Content)
         {
+            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
+            {
+            }
             repeater(Group)
             {
                 field("No."; Rec."No.")
@@ -91,7 +94,21 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 Visible = not Assign_G;
 
                 trigger OnAction()
+                var
+                    PickingCarriageHeader: Record "BET FN Picking Carriage Header";
+                    TempMDEProcess: Record "BET FN MDE Process" temporary;
+                    MDEOneItemPickWhseMgt: Codeunit "BET FN MDE One ItemPickWhseMgt";
+                    ErrorText: Text;
                 begin
+                    if Rec."BET FN Picking Type" = Rec."BET FN Picking Type"::"One Item Order" then begin
+                        if Rec."BET FN Picking Carriage No" <> '' then
+                            PickingCarriageHeader.Get(Rec."BET FN Picking Carriage No");
+                        if not MDEOneItemPickWhseMgt.InitMDEProcessFromOneItemPicking(TempMDEProcess, PickingCarriageHeader, Rec, ErrorText) then begin
+                            CurrPage.BETADDSoundHandler.Play(Enum::"BET ADD AudioType"::Error);
+                            Sleep(50);
+                            Error(ErrorText);
+                        end;
+                    end;
                     MDEPickWhseMgt_GC.OpenMDEWarehousePick(Rec."Location Code", CopyStr(UserId(), 1, 50), Rec."No.");
                     CurrPage.Close();
                 end;
