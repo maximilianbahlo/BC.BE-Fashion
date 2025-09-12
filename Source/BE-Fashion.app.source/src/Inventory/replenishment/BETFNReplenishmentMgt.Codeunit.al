@@ -599,8 +599,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         SalesLine.SetRange("No.", BETFNReplenishmentLine."Item No.");
         SalesLine.SetRange("Variant Code", BETFNReplenishmentLine."Variant Code");
         SalesLine.SetRange("BET FN Order Type Variable", BETFNFashionSetup."Sales Reorder Order Type");
-        // Event
-        SalesLine.CalcSums("Outstanding Quantity");
+        OnBeforeCalcOutstQty_CalcSalesOrderQtyForTransferCust(SalesLine, BETFNReplenishmentLine, Location, Customer);
+        if not SalesLine.IsEmpty() then
+            SalesLine.CalcSums("Outstanding Quantity");
         exit(SalesLine."Outstanding Quantity");
     end;
 
@@ -1720,6 +1721,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesOrder_CreateSalesHeaderShadowLocationCustomer(var Customer: Record Customer; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcOutstQty_CalcSalesOrderQtyForTransferCust(var SalesLine: Record "Sales Line"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; Location: Record Location; Customer: Record Customer)
     begin
     end;
     #endregion
