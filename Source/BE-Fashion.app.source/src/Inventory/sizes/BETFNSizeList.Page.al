@@ -32,6 +32,10 @@ page 5079204 "BET FN Size List"
                 }
                 field("Transfer To Cash Reg."; Rec."Transfer To Cash Reg.")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
+                    ObsoleteTag = '26.4';
+                    Visible = false;
                 }
             }
         }

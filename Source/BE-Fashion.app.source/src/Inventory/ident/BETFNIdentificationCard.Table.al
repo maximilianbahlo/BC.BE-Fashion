@@ -416,6 +416,10 @@ table 5079201 "BET FN Identification Card"
         field(99; "Transfer To Cash Reg."; Boolean)
         {
             Caption = 'Transfer To Cash Reg.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
+            ObsoleteTag = '26.4';
+
         }
         field(102; Canceled; Boolean)
         {
@@ -434,6 +438,9 @@ table 5079201 "BET FN Identification Card"
         }
         key(Key3; "Transfer To Cash Reg.")
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
+            ObsoleteTag = '26.4';
         }
         key(Key4; "Vendor No.")
         {
@@ -483,7 +490,9 @@ table 5079201 "BET FN Identification Card"
             FashCheckMgt_GC.CheckModify(RecRefToCheck_GTR);
         end;
 
+#pragma warning disable AL0432
         "Transfer To Cash Reg." := false;
+#pragma warning restore AL0432
     end;
 
     trigger OnRename()

@@ -442,12 +442,18 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Sale Time';
             ToolTip = 'Specifies the Sale Time.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
+            ObsoleteTag = '26.4';
         }
         field(5079336; "BET FN Cash Register No"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Cash Register No.';
             ToolTip = 'Specifies the Cash Register No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
+            ObsoleteTag = '26.4';
         }
         field(5079337; "BET FN Sales Bonus"; Code[10])
         {

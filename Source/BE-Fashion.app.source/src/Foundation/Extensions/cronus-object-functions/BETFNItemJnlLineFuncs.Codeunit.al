@@ -285,8 +285,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Vendor Item No 50" := '';
         ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" := 0;
         ItemJournalLine_PT."BET FN Gross Staff Disc Gr LCY" := 0;
+#pragma warning disable AL0432
         ItemJournalLine_PT."BET FN Sale Time" := 0T;
         ItemJournalLine_PT."BET FN Cash Register No" := '';
+#pragma warning restore AL0432
         ItemJournalLine_PT."BET FN Source Document No" := '';
         ItemJournalLine_PT."BET FN Source Purchaser Code" := '';
         ItemJournalLine_PT."BET FN From Import" := false;
