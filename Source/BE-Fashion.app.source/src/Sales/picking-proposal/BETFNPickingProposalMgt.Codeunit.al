@@ -907,8 +907,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 while PickingProposal_LQ.Read() do begin
                     SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
                     ExistsSourceNoInPickingProp_L := ExistsSourceNoInPickingProposal(SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                    SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
-                    if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0) and (not ExistsSourceNoInPickingProp_L) then begin
+                    SalesLine_LT.CalcFields("Whse. Outstanding Qty. (Base)");
+                    if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Whse. Outstanding Qty. (Base)" > 0) and (not ExistsSourceNoInPickingProp_L) then begin
                         NextLineNo_L := NextLineNo_L + 1;
                         CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
                     end;
@@ -946,8 +946,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposal_LQ.Open();
                     while PickingProposal_LQ.Read() do begin
                         SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
-                        SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
-                        if SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0 then begin
+                        SalesLine_LT.CalcFields("Whse. Outstanding Qty. (Base)");
+                        if SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Whse. Outstanding Qty. (Base)" > 0 then begin
                             NextLineNo_L := NextLineNo_L + 1;
                             CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
                         end;
@@ -1058,7 +1058,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LT."Sell-to Customer No." := SalesLine_PT."Sell-to Customer No.";
 
         PickingProposalPreselDet_LT."Outstanding Quantity" := SalesLine_PT."Outstanding Qty. (Base)" -
-                                                              SalesLine_PT."BET FN Outstd Qty In Whse Base";
+                                                              SalesLine_PT."Whse. Outstanding Qty. (Base)";
 
         if SalesLine_PT."Prepmt. Line Amount" <> 0 then
             if SalesLine_PT."Currency Code" <> '' then
@@ -1938,11 +1938,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
             SalesLine_LT.Find('-');
             repeat
-                SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
-                if SalesLine_LT."BET FN Outstd Qty In Whse Base" < SalesLine_LT."Outstanding Qty. (Base)" then begin
+                SalesLine_LT.CalcFields("Whse. Outstanding Qty. (Base)");
+                if SalesLine_LT."Whse. Outstanding Qty. (Base)" < SalesLine_LT."Outstanding Qty. (Base)" then begin
                     TempSalesLine_LTT.Init();
                     TempSalesLine_LTT.TransferFields(SalesLine_LT);
-                    TempSalesLine_LTT.Quantity := SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base";
+                    TempSalesLine_LTT.Quantity := SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Whse. Outstanding Qty. (Base)";
                     TempSalesLine_LTT.Insert();
                 end;
             until SalesLine_LT.Next() = 0;
@@ -1987,7 +1987,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             SalesLine_LT.SetFilter(Quantity, '>%1', 0);
             SalesLine_LT.Find('-');
             repeat
-                SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
+                SalesLine_LT.CalcFields("Whse. Outstanding Qty. (Base)");
 
 
                 if SalesLine_LT."Prepmt. Line Amount" <> 0 then
@@ -1997,7 +1997,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 DecimalBuffer_L := Round(SalesLine_LT."BET FN Amount LCY" / SalesLine_LT.Quantity);
 
                 AmountLCY_P := AmountLCY_P + DecimalBuffer_L * SalesLine_LT."Outstanding Qty. (Base)";
-                AmountAllocatedLCY_P := AmountAllocatedLCY_P + DecimalBuffer_L * SalesLine_LT."BET FN Outstd Qty In Whse Base";
+                AmountAllocatedLCY_P := AmountAllocatedLCY_P + DecimalBuffer_L * SalesLine_LT."Whse. Outstanding Qty. (Base)";
             until SalesLine_LT.Next() = 0;
         until TempSalesHeader_LTT.Next() = 0;
     end;

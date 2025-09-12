@@ -592,6 +592,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteTag = '26.4';
+            ObsoleteReason = 'Pending removal - Use field 5750 "Whse. Outstanding Qty. (Base) on sales line instead. Will be on BC 29.0.';
+            ObsoleteState = Pending;
         }
         #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
