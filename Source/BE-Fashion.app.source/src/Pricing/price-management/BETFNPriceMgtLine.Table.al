@@ -576,10 +576,16 @@ table 5079252 "BET FN Price Mgt Line"
         "Use Rounded Prices Table" := BETFNPriceMgtHeader."Use Rounded Prices";
         "Customer Price Group" := BETFNPriceMgtHeader."Customer Price Group";
         "Rounded Price Code" := BETFNPriceMgtHeader."Rounded Price Code";
+        OnAfterInitHeaderDefaults(Rec, BETFNPriceMgtHeader);
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindPriceMgtDetailLineOnValidatePerformReduction(var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitHeaderDefaults(var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
     begin
     end;
 }

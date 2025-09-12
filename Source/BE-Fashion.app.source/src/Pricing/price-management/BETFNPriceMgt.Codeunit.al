@@ -85,6 +85,7 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
         PriceMgtDetailLine_LT.SetRange("Variant Code", ItemVariant_PT.Code);
         PriceMgtDetailLine_LT.SetRange("Customer Price Group", PriceManagementLine_PT."Customer Price Group");
+        OnAfterFilterPriceMgtDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT, ItemVariant_PT);
 
         if PriceMgtDetailLine_LT.FindFirst() then
             if not HideDialog_L then begin
@@ -133,6 +134,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceMgtDetailLine_LT.Value := TempSalesLine_LTT."Unit Price";
 
         PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Customer Price Group";
+
+        OnAfterSetCustomerPriceGroup(PriceMgtDetailLine_LT, PriceManagementLine_PT);
+
         RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
 
         OnBeforeInsertItemVariantVar(PriceManagementLine_PT, PriceMgtDetailLine_LT);
@@ -352,6 +356,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
+        OnAfterGetCustomerPriceGroup(PriceManagement_PT, CustomerPriceGroup);
 
         NextEntryNo := 0;
 
@@ -776,6 +781,9 @@ codeunit 5079252 "BET FN Price Mgt"
         OnBeforePriceLineExists(PriceListLine, BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup);
         if not PriceListLine.FindLast() then begin
             // Price not existing -> create price line
+            OnBeforeCreateSalesPriceListHeader(PriceListHeader, PriceListLine, VariantCode, BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup, IsHandled);
+            if IsHandled then
+                exit;
             CreateSalesPriceListHeader(PriceListHeader,
                                         PriceMgtSalesPriceList,
                                         CustomerPriceGroup."BET FN Currency Code",
@@ -822,6 +830,9 @@ codeunit 5079252 "BET FN Price Mgt"
                 end;
             end else begin
                 // Individual variant price existing -> create new price line
+                OnBeforeCreateSalesPriceListHeader(PriceListHeader, PriceListLine, VariantCode, BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup, IsHandled);
+                if IsHandled then
+                    exit;
                 CreateSalesPriceListHeader(PriceListHeader,
                                             PriceMgtSalesPriceList,
                                             CustomerPriceGroup."BET FN Currency Code",
@@ -1000,6 +1011,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceListLine.SetFilter("Variant Code", '%1|%2', '', BETFNPriceMgtDetailLine."Variant Code");
         PriceListLine.SetFilter("Starting Date", '<%1', BETFNPriceMgtDetailLine."Reduction Date");
         PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNPriceMgtDetailLine."Reduction Date");
+        OnAfterFilterPriceListLines(PriceListLine, BETFNPriceMgtDetailLine, BETFNPriceMgtLine);
         if PriceListLine.FindSet(true) then begin
             if not TempPriceListHeader.IsTemporary then
                 Error(RecordNoTemporaryErr, 'TempPriceListHeader', TempPriceListHeader.TableCaption);
@@ -2038,6 +2050,31 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPriceListLine(var PriceListLine: Record "Price List Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; VATPostingSetup: Record "VAT Posting Setup"; CustomerPriceGroup: Record "Customer Price Group"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPriceMgtDetailLine(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; PriceManagementLine: Record "BET FN Price Mgt Line"; ItemVariant: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetCustomerPriceGroup(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; PriceManagementLine: Record "BET FN Price Mgt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetCustomerPriceGroup(PriceManagement: Record "BET FN Price Mgt Header"; var CustomerPriceGroup: Record "Customer Price Group")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPriceListLines(var PriceListLine: Record "Price List Line"; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListHeader(PriceListHeader: Record "Price List Header"; PriceListLine: Record "Price List Line"; VariantCode: Code[10]; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group"; var IsHandled: Boolean)
     begin
     end;
 }
