@@ -417,7 +417,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             CommissionCalculationHeader_LT.Validate("Agent No.", Agent_PT.Code);
             Evaluate(CommissionCalculationHeader_LT."Only Paid Documents", Agent_LT.GetFilter("Only Paid Documents"));
             CommissionCalculationHeader_LT."Calculated Automatically" := true;
-            CommissionCalculationHeader_LT."Calculation Period" := Format(ReplenishmentLocations_LT.GetFilter("Starting Date")) + ' ..' + Format(ReplenishmentLocations_LT.GetFilter("Ending Date"));
+            CommissionCalculationHeader_LT."Calculation Period" := Format(ReplenishmentLocations_LT.GetFilter("Starting Date")) + '..' + Format(ReplenishmentLocations_LT.GetFilter("Ending Date"));
             CommissionCalculationHeader_LT.Modify();
 
             CommissionCalculationHeader_LT.TestField("Calculation Period");

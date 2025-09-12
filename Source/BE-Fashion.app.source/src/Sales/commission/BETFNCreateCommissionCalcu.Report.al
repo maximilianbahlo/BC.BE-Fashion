@@ -145,6 +145,12 @@ report 5079326 "BET FN Create Commission Calcu"
                     end else
                         Message(NoDocumentFoundMsg, "Commission Calculation Header"."Agent No.");
 
+                    if "Commission Calculation Header"."Calculation Period" = '' then begin
+                        "Commission Calculation Header"."Calculation Period" := CopyStr("Commission Entry".GetFilter("Posting Date"), 1, MaxStrLen("Commission Calculation Header"."Calculation Period"));
+                        "Commission Calculation Header".Modify();
+                    end else
+                        "Commission Calculation Header".TestField("Calculation Period", "Commission Entry".GetFilter("Posting Date"));
+
                     DialogManagement_GC.CloseDialog();
                 end;
 
