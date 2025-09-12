@@ -232901,7 +232901,7 @@
         </trans-unit>
         <trans-unit id="Page 2274898573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replenishment</source>
-          <target state="translated">Beschaffung</target>
+          <target state="translated">Nachsortierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment - Property Caption</note>
         </trans-unit>
@@ -271454,6 +271454,30 @@
           <target state="translated">Matrixerfassung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Matrix Input - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2026105972 - Action 1808626352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
+          <source>Activate cancel</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Activate Cancel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2026105972 - Action 1808626352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
+          <source>Activate cancel</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Activate Cancel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2026105972 - Action 3343823823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
+          <source>Deactivate cancel</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Deactivate Cancel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2026105972 - Action 3343823823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
+          <source>Deactivate cancel</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Deactivate Cancel - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1462429614 - Action 2471365149 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4042331808">
           <source>Get OUT SLSRPT Entries</source>
