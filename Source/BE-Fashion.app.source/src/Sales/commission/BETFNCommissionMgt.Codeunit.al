@@ -406,7 +406,10 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         Agent_PT.FindSet(true);
         repeat
-            Agent_PT.TestField("Accounting Type");
+            if not Agent_PT."Personal Accounting" then begin
+                Agent_PT.TestField("Accounting Type");
+                Agent_PT.TestField("Assigned No.");
+            end;
 
             CommissionCalculationHeader_LT.Init();
             CommissionCalculationHeader_LT."No." := '';
