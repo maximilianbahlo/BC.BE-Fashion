@@ -96,8 +96,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 DecimalPlaces = 0 : 2;
                 Editable = true;
                 ToolTip = 'Specifies the quantity for recording. Start with Quantity =1.';
-                QuickEntry = false;
-
                 trigger OnValidate()
                 var
                     ValidateQtyErr: Label 'Quantity input is only possible via Numpad.';
@@ -329,6 +327,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         if MDEPhysInventoryMgt_LC.BinCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETFNScanField.Value('');
+            CurrPage.BETFNScanField.Focus();
             CurrPage.BETFNScanField.Caption(ItemLbl);
             ScanState_G := ScanState_G::Item;
         end else begin
@@ -350,6 +349,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -370,6 +370,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ShowScanResult()

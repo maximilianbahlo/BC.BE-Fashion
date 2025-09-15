@@ -336,6 +336,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -355,6 +356,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure PhysInventoryScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -374,6 +376,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure RecordingScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -396,6 +399,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")

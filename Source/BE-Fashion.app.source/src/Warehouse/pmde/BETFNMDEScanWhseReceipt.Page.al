@@ -366,6 +366,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             MDEProcess_PTT."Location Code" := WarehouseEmployee_PT."Location Code";
             MDEProcess_PTT."Whse. Receipt No." := '';
             UpdatePutBox();
+            CurrPage.BETFNScanField.Focus();
         end;
     end;
 
@@ -377,12 +378,14 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         if not HasError_P then begin
             MDEProcess_PTT."Whse. Receipt No." := WarehouseReceiptHeader_PT."No.";
             MDEWhseReceiptProcessMgt_GC.InitMDEProcessForReceipt(MDEProcess_PTT);
+            CurrPage.BETFNScanField.Focus();
         end;
     end;
 
     local procedure ScanQuantity(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; Value_P: Text)
     begin
         Evaluate(MDEProcess_PTT.Quantity, Value_P);
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ScanEAN(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var HasError_P: Boolean; var ErrorOption_P: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang; Value_P: Text)
@@ -401,7 +404,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 HasError_P := true;
                 ErrorOption_P := ErrorOption_P::"Fehler in CU";
             end;
-
+            CurrPage.BETFNScanField.Focus();
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
             CurrPage.BETADDToggleSwitch.Caption('Storno');
