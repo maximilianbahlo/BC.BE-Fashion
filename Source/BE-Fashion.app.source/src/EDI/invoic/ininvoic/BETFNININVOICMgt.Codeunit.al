@@ -1391,31 +1391,36 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_LT.SetCurrentKey("Delivery Receipt No. (int.)", "Item No. (internal)", "Variant Code (internal)", "Net Price (internal)", "Purch. Rcpt. No. (int.)", "Purch. Rcpt. Line No. (int.)");
         ININVOICLine_LT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_LT.SetRange("Ignore Line", false);
+
         if ININVOICLine_LT.FindSet() then
             repeat
-
-                ININVOICLine_PT.Reset();
-                ININVOICLine_PT.SetRange("Delivery Receipt No. (int.)", ININVOICLine_LT."Delivery Receipt No. (int.)");
-                ININVOICLine_PT.SetRange("Item No. (internal)", ININVOICLine_LT."Item No. (internal)");
-                ININVOICLine_PT.SetRange("Variant Code (internal)", ININVOICLine_LT."Variant Code (internal)");
-                ININVOICLine_PT.SetRange("Net Price (internal)", ININVOICLine_LT."Net Price (internal)");
-                ININVOICLine_PT.SetRange("Purch. Rcpt. No. (int.)", ININVOICLine_LT."Purch. Rcpt. No. (int.)");
-                ININVOICLine_PT.SetRange("Purch. Rcpt. Line No. (int.)", ININVOICLine_LT."Purch. Rcpt. Line No. (int.)");
-
-                if ININVOICLine_LT."Invoiced Quantity (internal)" > 0 then
-                    ININVOICLine_PT.SetFilter("Invoiced Quantity (internal)", '>=%1', 0)
-                else
-                    ININVOICLine_PT.SetFilter("Invoiced Quantity (internal)", '<%1', 0);
-
-                if not ININVOICLine_PT.FindFirst() then begin
-                    ININVOICLine_PT.Init();
-                    ININVOICLine_PT.TransferFields(ININVOICLine_LT);
+                if ININVOICHeader_PT."Consignment Invoice (int.)" then begin
+                    // no compression for consignment invoices, there are no receipts in this case and the lines correspond with OUT SLSRPT lines
+                    ININVOICLine_PT := ININVOICLine_LT;
                     ININVOICLine_PT.Insert();
                 end else begin
-                    ININVOICLine_PT."Invoiced Quantity (internal)" := ININVOICLine_PT."Invoiced Quantity (internal)" + ININVOICLine_LT."Invoiced Quantity (internal)";
-                    ININVOICLine_PT.Modify();
-                end;
+                    ININVOICLine_PT.Reset();
+                    ININVOICLine_PT.SetRange("Delivery Receipt No. (int.)", ININVOICLine_LT."Delivery Receipt No. (int.)");
+                    ININVOICLine_PT.SetRange("Item No. (internal)", ININVOICLine_LT."Item No. (internal)");
+                    ININVOICLine_PT.SetRange("Variant Code (internal)", ININVOICLine_LT."Variant Code (internal)");
+                    ININVOICLine_PT.SetRange("Net Price (internal)", ININVOICLine_LT."Net Price (internal)");
+                    ININVOICLine_PT.SetRange("Purch. Rcpt. No. (int.)", ININVOICLine_LT."Purch. Rcpt. No. (int.)");
+                    ININVOICLine_PT.SetRange("Purch. Rcpt. Line No. (int.)", ININVOICLine_LT."Purch. Rcpt. Line No. (int.)");
 
+                    if ININVOICLine_LT."Invoiced Quantity (internal)" > 0 then
+                        ININVOICLine_PT.SetFilter("Invoiced Quantity (internal)", '>=%1', 0)
+                    else
+                        ININVOICLine_PT.SetFilter("Invoiced Quantity (internal)", '<%1', 0);
+
+                    if not ININVOICLine_PT.FindFirst() then begin
+                        ININVOICLine_PT.Init();
+                        ININVOICLine_PT.TransferFields(ININVOICLine_LT);
+                        ININVOICLine_PT.Insert();
+                    end else begin
+                        ININVOICLine_PT."Invoiced Quantity (internal)" := ININVOICLine_PT."Invoiced Quantity (internal)" + ININVOICLine_LT."Invoiced Quantity (internal)";
+                        ININVOICLine_PT.Modify();
+                    end;
+                end;
             until ININVOICLine_LT.Next() = 0;
     end;
 
@@ -1746,6 +1751,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
+        TempPurchaseLine: Record "Purchase Line" temporary;
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         ININVOICELineAmount_L: Decimal;
         ININVOICELineDiscountAmount_L: Decimal;
@@ -1753,6 +1759,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PayableAmount_L: Decimal;
         QtyBuffer_L: Decimal;
         RoundingPrecision_L: Decimal;
+        EndLoop: Boolean;
     begin
         // Erstellt eine Konsignationsabrechnung für die IN INVOIC
         EDIPartner_LT.Get(ININVOICHeader_PT."EDI Partner Code");
@@ -1775,60 +1782,71 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         Clear(ConsignmentMgt_LC);
         ConsignmentMgt_LC.StartCreatePurchInvFromOutSlsrptEntry(PurchaseHeader_PT, EDIExportEntry_LT, false, false);
 
-        // ININVOICLine_PT.Reset();
+        TempPurchaseLine.Reset();
+        TempPurchaseLine.DeleteAll();
+
         ININVOICLine_PT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_PT.SetRange("Ignore Line", false);
+
         if ININVOICLine_PT.FindSet() then
             repeat
                 QtyBuffer_L := ININVOICLine_PT."Invoiced Quantity (internal)";
 
-                if SetFilterForPurchLine2(PurchaseHeader_PT, PurchaseLine_LT, ININVOICLine_PT, QtyBuffer_L) then
-                    if PurchaseLine_LT.FindSet() then
+                if SetFilterForPurchLineConsignment(PurchaseHeader_PT, PurchaseLine_LT, ININVOICLine_PT) then
+                    if PurchaseLine_LT.FindSet(true) then begin
+                        EndLoop := false;
+
                         repeat
+                            TempPurchaseLine.Reset();
+                            TempPurchaseLine.SetRange("Document Type", PurchaseLine_LT."Document Type");
+                            TempPurchaseLine.SetRange("Document No.", PurchaseLine_LT."Document No.");
+                            TempPurchaseLine.SetRange("Line No.", PurchaseLine_LT."Line No.");
 
-                            if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then begin
-                                if (QtyBuffer_L - PurchaseLine_LT.Quantity >= 0) and
-                                   (PurchaseLine_LT.Quantity > PurchaseLine_LT."BET FN IN INVOICE Quantity")
-                                then begin
-                                    PurchaseLine_LT."BET FN IN INVOICE Quantity" := PurchaseLine_LT."BET FN IN INVOICE Quantity" + PurchaseLine_LT.Quantity;
-                                    PurchaseLine_LT."BET FN IN INVOICE Dir Ut Cst" := ININVOICLine_PT."Net Price (internal)";
-                                    PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
-                                    QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
+                            if TempPurchaseLine.IsEmpty() then begin
+                                if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then begin
+                                    if (QtyBuffer_L - PurchaseLine_LT.Quantity >= 0) and (PurchaseLine_LT.Quantity > PurchaseLine_LT."BET FN IN INVOICE Quantity") then begin
+                                        PurchaseLine_LT."BET FN IN INVOICE Quantity" := PurchaseLine_LT."BET FN IN INVOICE Quantity" + PurchaseLine_LT.Quantity;
+                                        PurchaseLine_LT."BET FN IN INVOICE Dir Ut Cst" := ININVOICLine_PT."Net Price (internal)";
+                                        PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
+                                        QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
+                                        EndLoop := (QtyBuffer_L <= 0);
+                                    end;
+                                end else
+                                    if (QtyBuffer_L - PurchaseLine_LT.Quantity <= 0) and (PurchaseLine_LT.Quantity < PurchaseLine_LT."BET FN IN INVOICE Quantity") then begin
+                                        PurchaseLine_LT."BET FN IN INVOICE Quantity" := PurchaseLine_LT."BET FN IN INVOICE Quantity" + PurchaseLine_LT.Quantity;
+                                        PurchaseLine_LT."BET FN IN INVOICE Dir Ut Cst" := ININVOICLine_PT."Net Price (internal)";
+                                        PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
+                                        QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
+                                        EndLoop := (QtyBuffer_L >= 0);
+                                    end;
+
+                                if EDIPartner_LT."IN INVOIC Use Direct Unit Cost" then begin
+                                    PurchaseLine_LT.Validate("Direct Unit Cost", ININVOICLine_PT."Net Price (internal)");
+                                    PurchaseLine_LT.Validate("Line Discount %", ININVOICLine_PT."Sum Line Discount %");
+
+                                    // Nur den anteilig vorh. Zeilenbetrag übertragen
+                                    if ININVOICLine_PT."Purchase Amount (int.)" <> 0 then
+                                        if ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 then begin
+                                            LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1 - (ININVOICLine_PT."Sum Line Discount %" / 100)));
+                                            LineAmount_L := Round(LineAmount_L, RoundingPrecision_L);
+                                            PurchaseLine_LT.Validate("Line Amount", LineAmount_L);
+                                        end else
+                                            PurchaseLine_LT.Validate("Line Amount", 0);
                                 end;
-                            end else
-                                if (QtyBuffer_L - PurchaseLine_LT.Quantity <= 0) and
-                                   (PurchaseLine_LT.Quantity < PurchaseLine_LT."BET FN IN INVOICE Quantity")
-                                then begin
-                                    PurchaseLine_LT."BET FN IN INVOICE Quantity" := PurchaseLine_LT."BET FN IN INVOICE Quantity" + PurchaseLine_LT.Quantity;
-                                    PurchaseLine_LT."BET FN IN INVOICE Dir Ut Cst" := ININVOICLine_PT."Net Price (internal)";
-                                    PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
-                                    QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
-                                end;
 
-                            if EDIPartner_LT."IN INVOIC Use Direct Unit Cost" then begin
-                                PurchaseLine_LT.Validate("Direct Unit Cost", ININVOICLine_PT."Net Price (internal)");
-                                PurchaseLine_LT.Validate("Line Discount %", ININVOICLine_PT."Sum Line Discount %");
+                                UpdateININVOICEAmount_FN(PurchaseLine_LT);
+                                PurchaseLine_LT.Modify();
 
-                                // Nur den anteilig vorh. Zeilenbetrag übertragen
-                                if ININVOICLine_PT."Purchase Amount (int.)" <> 0 then
-                                    if ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 then begin
-                                        LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1 - (ININVOICLine_PT."Sum Line Discount %" / 100)));
-                                        LineAmount_L := Round(LineAmount_L, RoundingPrecision_L);
-                                        PurchaseLine_LT.Validate("Line Amount", LineAmount_L);
-                                    end else
-                                        PurchaseLine_LT.Validate("Line Amount", 0);
-
+                                TempPurchaseLine := PurchaseLine_LT;
+                                TempPurchaseLine.Insert();
                             end;
-
-                            UpdateININVOICEAmount_FN(PurchaseLine_LT);
-                            PurchaseLine_LT.Modify();
-                        until PurchaseLine_LT.Next() = 0;
+                        until (PurchaseLine_LT.Next() = 0) or EndLoop;
+                    end;
 
                 // IN INVOICE Beträge ausrechnen...
                 ININVOICELineAmount_L := Round(ININVOICLine_PT."Invoiced Quantity (internal)" * ININVOICLine_PT."Net Price (internal)", RoundingPrecision_L);
                 ININVOICELineDiscountAmount_L := Round(ININVOICELineAmount_L * ININVOICLine_PT."Sum Line Discount %" / 100, RoundingPrecision_L);
                 PayableAmount_L := PayableAmount_L + ININVOICELineAmount_L - ININVOICELineDiscountAmount_L;
-
             until ININVOICLine_PT.Next() = 0;
 
         PurchaseHeader_PT.CalcFields("Amount Including VAT");
@@ -1914,6 +1932,50 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseLine.SetRange("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
         PurchaseLine.SetRange("BET FN Size", ItemVariant_LT."BET FN Size");
         PurchaseLine.SetRange("BET FN Colour", ItemVariant_LT."BET FN Colour");
+        if ININVOICLine."Invoiced Quantity (internal)" > 0 then
+            PurchaseLine.SetFilter(Quantity, '>%1', 0)
+        else
+            PurchaseLine.SetFilter(Quantity, '<%1', 0);
+
+        if not PurchaseLine.IsEmpty() then
+            exit(true);
+
+        exit(false);
+    end;
+
+    procedure SetFilterForPurchLineConsignment(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var ININVOICLine: Record "BET FN IN INVOIC Line"): Boolean
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+    begin
+        // 1. Mit Artikelnr., Variante suchen
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetRange("No.", ININVOICLine."Item No. (internal)");
+        PurchaseLine.SetRange("Variant Code", ININVOICLine."Variant Code (internal)");
+        if ININVOICLine."Invoiced Quantity (internal)" > 0 then
+            PurchaseLine.SetFilter(Quantity, '>%1', 0)
+        else
+            PurchaseLine.SetFilter(Quantity, '<%1', 0);
+
+        if not PurchaseLine.IsEmpty() then
+            exit(true);
+
+        Item.Get(ININVOICLine."Item No. (internal)");   // must exist
+        ItemVariant.Get(ININVOICLine."Item No. (internal)", ININVOICLine."Variant Code (internal)");    // must exist
+
+        // 2. Mit Sachkonto, Kred. Artikelnr., GG, Größe, Farbe suchen
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::"G/L Account");
+        PurchaseLine.SetRange("Vendor Item No.", Item."Vendor Item No.");
+        PurchaseLine.SetRange("BET FN Size Run", ItemVariant."BET FN Size Run");
+        PurchaseLine.SetRange("BET FN Size", ItemVariant."BET FN Size");
+        PurchaseLine.SetRange("BET FN Colour", ItemVariant."BET FN Colour");
+
         if ININVOICLine."Invoiced Quantity (internal)" > 0 then
             PurchaseLine.SetFilter(Quantity, '>%1', 0)
         else
