@@ -141,6 +141,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                         PurchaseHeader_LT."BET FN Source Type" := Database::"Purch. Inv. Header";
                         PurchaseHeader_LT."BET FN Source Subtype" := 0;
                         PurchaseHeader_LT."BET FN Source No" := PurchInvHeader_LT."No.";
+                        OnBeforeModifyPurchHdr_CreateAndPostCrMemo_FN(PurchaseHeader_LT, PurchInvHeader_LT);
                         PurchaseHeader_LT.Modify();
                     end;
 
@@ -650,6 +651,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterStorePurchDocument(var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchHdr_CreateAndPostCrMemo_FN(var PurchaseHeader_LT: Record "Purchase Header"; PurchInvHeader_LT: Record "Purch. Inv. Header")
     begin
     end;
 }

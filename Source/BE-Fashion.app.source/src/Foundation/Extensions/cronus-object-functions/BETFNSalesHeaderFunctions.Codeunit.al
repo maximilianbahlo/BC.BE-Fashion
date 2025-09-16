@@ -26,7 +26,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     /// <param name="ChangedFieldName_P">Text[100].</param>
     procedure UpdateSalesLineByChangedFieldName_FN(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; ChangedFieldName_P: Text[100])
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateSalesLineByChangedFieldName(SalesHeader_PT, SalesLine_PT, ChangedFieldName_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // update sales line fields with values from sales header
         case ChangedFieldName_P of
             SalesHeader_PT.FieldName(SalesHeader_PT."Location Code"):
@@ -67,6 +74,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ConfirmManagement: Codeunit "Confirm Management";
         DiscardChangesErr: Label 'Discard Changes.';
         UpdatePurchaseLinesQst: Label 'Update Sales Lines?';
+        IsHandled: Boolean;
     begin
         // Übernommen aus TAB36
         case SalesHeader_PT."BET FN Discount Type" of
@@ -95,7 +103,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 if not ConfirmManagement.GetResponse(UpdatePurchaseLinesQst, true) then
                     Error(DiscardChangesErr);
             repeat
-                SalesLine_LT.Validate("Line Discount %", SalesHeader_PT."BET FN Whole Discount Pctg");
+                IsHandled := false;
+                OnBeforeValidateLineDiscount_CalculateReduce(SalesHeader_PT, SalesLine_LT, IsHandled);
+                if not IsHandled then
+                    SalesLine_LT.Validate("Line Discount %", SalesHeader_PT."BET FN Whole Discount Pctg");
                 SalesLine_LT.Modify(false);
             until SalesLine_LT.Next() = 0
         end;
@@ -1160,6 +1171,16 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertSalesLineFromItemNo2(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateLineDiscount_CalculateReduce(SalesHeader_PT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateSalesLineByChangedFieldName(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; ChangedFieldName_P: Text[100]; var IsHandled: Boolean)
     begin
     end;
 }

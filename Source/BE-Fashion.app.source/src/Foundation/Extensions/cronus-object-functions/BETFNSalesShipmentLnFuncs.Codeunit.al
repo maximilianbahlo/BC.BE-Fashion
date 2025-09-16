@@ -200,7 +200,13 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         SalesShpmtHeader_LT: Record "Sales Shipment Header";
         TranslationHelper: Codeunit "Translation Helper";
         ShippedToTxt: Label 'Shipped to';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo, IsHandled);
+        if IsHandled then
+            exit;
+
         // Insert Description line with Ship-to infos
         SalesShpmtHeader_LT.Get(SalesShipmentLine."Document No.");
         if (SalesShpmtHeader_LT."Ship-to Name" <> SalesInvHeader."Ship-to Name") or
@@ -286,6 +292,11 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertDescriptionLineForAllDocs(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertDescriptionLineWithShipToAddr(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

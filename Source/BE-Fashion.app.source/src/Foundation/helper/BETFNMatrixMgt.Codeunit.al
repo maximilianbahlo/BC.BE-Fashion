@@ -205,6 +205,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                             MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
                             MatrixBuffer_PT.SetRange(Colour, ColoursAssigned_LT."Colour Code");
                             if not MatrixBuffer_PT.Find('-') then begin
+                                OnBeforeInitMatrixTransferLine(MatrixBuffer_PT, TransferLine_PT, ColoursAssigned_LT, SizeRunsAssigned_LT, RecRefCurrentSize_LTR, NextEntryNo_L, CurrentEntryNoSize_L);
+
                                 MatrixBuffer_PT.Init();
                                 MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                 NextEntryNo_L := NextEntryNo_L + 1;
@@ -1492,6 +1494,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 ColoursAssigned_LT."Colour Code" := MatrixBuffer_PT.Colour;
                 ColoursAssigned_LT.Insert();
             end else begin
+                OnAfterGetColoursAssigned(ColoursAssigned_LT, MatrixBuffer_PT);
                 if ColoursAssigned_LT."Statistic Colour Code" = '' then begin
                     MatrixBuffer_PT.CalcFields("Statistic Colour Code");
                     ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");
@@ -1782,6 +1785,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     if ColourFilter_G <> '' then
                         ColoursAssigned_LT.SetFilter("Colour Code", ColourFilter_G);
 
+                    OnBeforeFindColoursAssigned_CreateMatrixFromSlsLine(ColoursAssigned_LT, SalesLine_PT, IsCompleteDocument_P, ShowAllColours_P);
                     if ColoursAssigned_LT.Find('-') then begin
                         TempColoursAssigned_LTT.Reset();
                         TempColoursAssigned_LTT.DeleteAll();
@@ -4425,6 +4429,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.", PurchaseLine_PT."No.");
+        OnBeforeFindColoursAssigned_CreateMatrixFromPurchLineSize(ColoursAssigned_LT, MatrixBuffer_PT);
         if ColoursAssigned_LT.FindSet() then
             repeat
                 SetColourEntryBuffer(TempColourEntryBuffer_GTT, ColoursAssigned_LT."Item No.", ColoursAssigned_LT."Colour Code", false);
@@ -5264,6 +5269,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."No. 2" := TempSalesLine_LTT."BET FN No 2";
                     PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Line";
                     PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;
+                    OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT36_FN(PrintMatrixContainerBuffer_LT, TempSalesLine_LTT);
 
                     NextEntryNo_L += 10000;
 
@@ -5643,6 +5649,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."No. 2" := SalesInvoiceLine_LT."BET FN No 2";
                     PrintMatrixContainerBuffer_LT."Source Table" := Database::"Sales Invoice Line";
                     PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;
+                    OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT112_FN(SalesInvoiceLine_LT, SalesInvoiceHeader_PT, PrintMatrixContainerBuffer_LT);
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
@@ -6088,6 +6095,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         WhsShipLine_LT.Reset();
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_PT."No.");
+        OnBeforeFindWhseShptLine_FillPrintContainerPickingDoc(WhsShipLine_LT, WhsShipHeader_PT);
         if WhsShipLine_LT.Find('-') then
             repeat
                 PrintMatrixContainer_PT.Reset();
@@ -6201,7 +6209,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."No. 2" := PostedWhseShipmentLine_LT."BET FN Item No 2";
                     PrintMatrixContainerBuffer_LT."Source Table" := Database::"Posted Whse. Shipment Line";
                     PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := Country_L;
-
+                    OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT7322_FN(PostedWhseShipmentHeader_PT, PostedWhseShipmentLine_LT, PrintMatrixContainerBuffer_LT);
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
@@ -7264,6 +7272,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Colour Description" := TransferLine_LT."BET FN Colour Description";
                     PrintMatrixContainerBuffer_LT."No. 2" := TransferLine_LT."BET FN Item No 2";
                     PrintMatrixContainerBuffer_LT."Source Table" := Database::"Transfer Line";
+                    OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT5740_FN(TransferHeader_PT, TransferLine_LT, PrintMatrixContainerBuffer_LT);
 
                     NextEntryNo_L += 10000;
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
@@ -7516,6 +7525,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
     begin
         if not Item_LT.Get(ItemNo_P) then
             exit;
+
+        OnBeforeCreateLineTariffNo_FN(DocumentNo_P, ItemNo_P, Quantity_P, Amount_P, Weight_P, TariffNoBuffer_PT, Item_LT);
 
         TariffNoBuffer_PT.Reset();
         TariffNoBuffer_PT.SetRange("Document No.", DocumentNo_P);
@@ -8406,5 +8417,55 @@ codeunit 5079202 "BET FN Matrix Mgt"
     begin
     end;
 
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitMatrixTransferLine(var MatrixBuffer: Record "BET FN Matrix Buffer"; TransferLine: Record "Transfer Line"; ColoursAssigned: Record "BET FN Colours Assigned"; SizeRunsAssigned: Record "BET FN Size Runs Assigned"; var RecRefCurrentSize_LTR: RecordRef; var NextEntryNo_L: Integer; var CurrentEntryNoSize: Integer);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetColoursAssigned(ColoursAssigned_LTR: Record "BET FN Colours Assigned"; var MatrixBuffer: Record "BET FN Matrix Buffer");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindColoursAssigned_CreateMatrixFromSlsLine(var ColoursAssigned: Record "BET FN Colours Assigned"; SalesLine: Record "Sales Line"; IsCompleteDocument: Boolean; ShowAllColours: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindColoursAssigned_CreateMatrixFromPurchLineSize(var ColoursAssigned: Record "BET FN Colours Assigned"; var MatrixBuffer: Record "BET FN Matrix Buffer");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT36_FN(var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container"; var TempSalesLine: Record "Sales Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT112_FN(SalesInvoiceLine: Record "Sales Invoice Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindWhseShptLine_FillPrintContainerPickingDoc(var WhsShipLine: Record "Warehouse Shipment Line"; WhsShipHeader: Record "Warehouse Shipment Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT7322_FN(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePrintMatrixContainerBuffer_FillPrintContainerFromT5740_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var PrintMatrixContainerBuffer: Record "BET FN Print Matrix Container");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateLineTariffNo_FN(DocumentNo: Code[20]; ItemNo: Code[20]; var Quantity: Decimal; var Amount: Decimal; var Weight: Decimal; var TariffNoBuffer: Record "BET FN Print Matrix Container"; Item: Record Item);
+    begin
+    end;
 }
 

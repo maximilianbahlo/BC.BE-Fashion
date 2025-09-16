@@ -462,6 +462,7 @@ page 5079294 "BET FN Distribution Order Subp"
             Editable_L := true
         else
             Editable_L := false;
+        OnBeforeCheckFieldsEditable_SetFieldsEditable(Rec, Editable_L);
         Field1Editable_G := CheckFieldEditable(Rec.FieldNo("Field 1")) and Editable_L;
         Field2Editable_G := CheckFieldEditable(Rec.FieldNo("Field 2")) and Editable_L;
         Field3Editable_G := CheckFieldEditable(Rec.FieldNo("Field 3")) and Editable_L;
@@ -554,6 +555,7 @@ page 5079294 "BET FN Distribution Order Subp"
             DistributionLineSale_LT.SetRange("Distribution No.", Rec."Distribution No.");
             DistributionLineSale_LT.SetRange("Attached to", Rec."Attached to");
             DistributionLineSale_LT.SetRange("Line Type", DistributionLineSale_LT."Line Type"::Distribute);
+            OnBeforeFindFirst_GetDistributionRecRef(DistributionLineSale_LT, Rec);
             DistributionLineSale_LT.FindFirst();
             DistributionLine_GRR.GetTable(DistributionLineSale_LT);
         end;
@@ -669,6 +671,16 @@ page 5079294 "BET FN Distribution Order Subp"
             DistributionLine_LRR.GetTable(DistributionLineSale_LT);
             exit(Format(DistributionLine_LRR.Field(FieldNo_L)) <> '');
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckFieldsEditable_SetFieldsEditable(var DistributionLineSale: Record "BET FN Distribution Line Sale"; var Editable_L: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindFirst_GetDistributionRecRef(var DistributionLineSale_LT: Record "BET FN Distribution Line Sale"; Rec: Record "BET FN Distribution Line Sale")
+    begin
     end;
 }
 

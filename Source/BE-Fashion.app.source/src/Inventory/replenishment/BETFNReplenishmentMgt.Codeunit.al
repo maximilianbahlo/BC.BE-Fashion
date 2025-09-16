@@ -77,7 +77,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         ReplenishmentHeader_PT.TestField("Documents Created", false);
 
-        ReplenishmentHeader_PT.CheckIfLinesExists(ReplenishmentHeader_PT, true);
+        IsHandled := false;
+        OnBeforeCheckIfLinesExists(ReplenishmentHeader_PT, IsHandled);
+        if not IsHandled then
+            ReplenishmentHeader_PT.CheckIfLinesExists(ReplenishmentHeader_PT, true);
 
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(CalculateReplacementProposalQst, false) then
@@ -949,6 +952,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                     ReleaseSalesDocument.PerformManualRelease(SalesHeader);
                 until TempSalesHeaderToRelease.Next() = 0;
         end;
+
+        OnAfterReleaseDocuments_CreateDocuments(ReplenishmentHeader_PT);
+
         if ReplenishmentHeader_PT."Delete after Processing" then begin
             ReplenishmentLine_LT.Reset();
             ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
@@ -1407,6 +1413,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         NextEntryNo_L: Integer;
+        ResultExit: Boolean;
+        IsHandled: Boolean;
     begin
         if CallFromItemLedgerEntry_P then begin
             if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Sale then
@@ -1421,8 +1429,14 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 exit;
 
             ColoursAssigned_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour");
-            if not (ColoursAssigned_LT.NOS and (ColoursAssigned_LT."Restocking by" = ColoursAssigned_LT."Restocking by"::Sales)) then
-                exit;
+            IsHandled := false;
+            OnBeforeCheckColoursAssigned_InsertSalesQtyToReplenish(ColoursAssigned_LT, ItemLedgerEntry_PT, ReplenishmentLine_PT, ResultExit, IsHandled);
+            if not IsHandled then begin
+                if not (ColoursAssigned_LT.NOS and (ColoursAssigned_LT."Restocking by" = ColoursAssigned_LT."Restocking by"::Sales)) then
+                    exit;
+            end else
+                if ResultExit then
+                    exit;
         end;
 
         NextEntryNo_L := SequenceNoMgt.GetNextSeqNo(Database::"BET FN NOS Sales Ent To Rplnsh");
@@ -1726,6 +1740,21 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcOutstQty_CalcSalesOrderQtyForTransferCust(var SalesLine: Record "Sales Line"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; Location: Record Location; Customer: Record Customer)
+    begin
+    end;
+    
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfLinesExists(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterReleaseDocuments_CreateDocuments(ReplenishmentHeader_PT: Record "BET FN Replenishment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckColoursAssigned_InsertSalesQtyToReplenish(ColoursAssigned_LT: Record "BET FN Colours Assigned"; ItemLedgerEntry_PT: Record "Item Ledger Entry"; ReplenishmentLine_PT: Record "BET FN Replenishment Line"; var ResultExit: Boolean; var IsHandled: Boolean)
     begin
     end;
     #endregion

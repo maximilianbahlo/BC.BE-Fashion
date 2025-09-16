@@ -209,6 +209,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     begin
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
+        OnBeforeFindSetLogisticCorrectionLine_CallAdjustment(LogisticCorrectionLine_LT);
         if LogisticCorrectionLine_LT.FindSet() then
             repeat
                 if not TempItem_LTT.Get(LogisticCorrectionLine_LT."Item No.") then begin
@@ -275,6 +276,11 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateItemJnlLineQty(BETFNLogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSetLogisticCorrectionLine_CallAdjustment(var LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln")
     begin
     end;
 }

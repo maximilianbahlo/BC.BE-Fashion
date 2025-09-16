@@ -620,6 +620,8 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         if DateFilterGlobal <> 0D then
             SetFlowFilters(Rec.FieldNo("Date Filter"), StrSubstNo('>=%1', Format(DateFilterGlobal)));
         SetFlowFilters(Rec.FieldNo("Location Filter"), LocationFilterGlobal);
+
+        OnAfterCopyFiltersFromPage(Rec);
     end;
 
     local procedure CopyValuesToRec()
@@ -638,6 +640,8 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         Rec.SetFilter("Location Filter", LocationFilterGlobal);
         Rec.SetFilter("Price Group Filter", PriceGroupFilterGlobal);
         Rec."Sales Rate To Filter" := InSeasonControllingMatrix_GT."Sales Rate To Filter";
+
+        OnAfterCopyValuesToRec(Rec, InSeasonControllingMatrix_GT);
     end;
 
     local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
@@ -694,6 +698,16 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
         InSeasonControllingMgt_LC.FillInSeasonLocationContMatrix(TempInSeasonLocContMatrix_LTT, InSeasonControllingMatrix_LT);
         Page.RunModal(Page::"BET FN In Season Loc Ctrlg Mtx", TempInSeasonLocContMatrix_LTT);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyFiltersFromPage(var TempInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyValuesToRec(var TempInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary; var TempGlobalInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx")
+    begin
     end;
 }
 

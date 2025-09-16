@@ -134,7 +134,13 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     var
         ConfirmManagement: Codeunit "Confirm Management";
         BookUnpostedDocumentsQst: Label 'There are unposted Documents (Package/Whse.Shipments).\Should they be posted after registration?';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeAnswerPostUnPostedDocuments(FreightDocumentHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         //Sollen nach der Registrierung des Beleges die Pakete/WA's gebucht werden?
         FreightDocumentHeader_PT."Logistic Document are to post" := ConfirmManagement.GetResponse(BookUnpostedDocumentsQst, true);
         FreightDocumentHeader_PT.Modify();
@@ -168,7 +174,12 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         CancelledByUserErr: Label 'Canceled by User. ';
         NoLinesToPostErr: Label 'No Lines to post.';
         PostLogisticDocumentsQst: Label 'Do you want to post logistic documents?\Continue?';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostLogistikDocuments(FreightDocumentHeaderArchive_PT, Confirm_P, IsHandled);
+        if IsHandled then
+            exit;
 
         FreightDocumentHeaderArchive_PT.TestField("Logistic Document are to post", true);
         FreightDocumentHeaderArchive_PT.CalcFields("All Lines are posted", "Error in Lines");
@@ -247,6 +258,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
         WrongFunctionCallErr: Label '[intern] Incorrect function call.';
+        IsHandled: Boolean;
     begin
         //FreightDocumentLineArchive_PT gefilter auf WA wenn typ Paket, dann N Datensätze, bei Whse Shipment kommt ein DS rein
         if FreightDocumentLineArchive_PT.GetFilters() = '' then
@@ -278,7 +290,12 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
             end;
 
             UnbindSubscription(BETFNC5763WhsePostShipManEH);
-        end else
+        end else begin
+            IsHandled := false;
+            OnBeforeWhseShptPosting(FreightDocumentLineArchive_PT, WarehouseShipmentLine_PT, IsHandled);
+            if IsHandled then
+                exit;
+
             // FN Warehouse Shipment Posting
             if not WhsePostShipmentFN_LC.Run(WarehouseShipmentLine_PT) then begin
                 FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", true);
@@ -295,12 +312,28 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
                 FreightDocumentLineArchive_PT.ModifyAll("Posted Logistic Document", PostedWhseShipmentHeader_LT."No.");
             end;
+        end;
 
         Commit();
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintDocument(var FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAnswerPostUnPostedDocuments(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostLogistikDocuments(var FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch"; var Confirm_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhseShptPosting(var FreightDocumentLineArchive_PT: Record "BET FN Freight Doc Ln Arch"; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
     begin
     end;
 }

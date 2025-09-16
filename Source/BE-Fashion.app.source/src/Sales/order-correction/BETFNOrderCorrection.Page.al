@@ -319,9 +319,16 @@ page 5079261 "BET FN Order Correction"
                     CancelReasonCodeVISIBLE_G := true;
                     CancelReasonDescVISIBLE_G := true;
                 end;
+            else
+                OnEnableFieldsCaseElse(Rec, CancelReasonCodeVISIBLE_G, CancelReasonDescVISIBLE_G, NewShipmentDateVISIBLE_G);
         end;
 
         CurrPage.DocLines.Page.EnableFields(Rec);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEnableFieldsCaseElse(Rec: Record "BET FN Order Correction Header"; var CancelReasonCodeVISIBLE_G: Boolean; var CancelReasonDescVISIBLE_G: Boolean; var NewShipmentDateVISIBLE_G: Boolean)
+    begin
     end;
 
     var

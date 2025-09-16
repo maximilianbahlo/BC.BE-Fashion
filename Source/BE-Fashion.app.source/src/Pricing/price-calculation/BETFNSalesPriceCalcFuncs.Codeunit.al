@@ -269,6 +269,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         Line: Variant;
         IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSetWholeDiscount(TempPriceListLine, CurrLineWithPrice, IsHandled);
+        if IsHandled then
+            exit(true);
+
         if (CurrLineWithPrice.GetTableNo() = Database::"Sales Line") then begin
             CurrLineWithPrice.GetLine(Header, Line);
             SalesLine := Line;
@@ -439,6 +444,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20]; ItemVariantCode: Code[10]; LocationCode: Code[10]; UnitOfMeasureCode: Code[10]; PriceDate: Date; var Result: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetWholeDiscount(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface Microsoft.Pricing.PriceList."Line With Price"; var IsHandled: Boolean)
     begin
     end;
 }

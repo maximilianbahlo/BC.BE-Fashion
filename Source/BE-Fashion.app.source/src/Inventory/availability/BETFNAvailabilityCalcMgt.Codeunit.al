@@ -649,11 +649,13 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             SalesLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Sales", CompanyName_P)
         else
             SalesLocationFilter_L := SalesLine_PT."Location Code";
+        OnAfterSalesLocationFilter_CalculateValues(SalesLine_PT, CompanyName_P, Location_LT, LocationGroup_LT, SalesLocationFilter_L);
 
         if Location_LT."BET FN Available Loc Gr Invt" <> '' then
             InventoryLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Invt", CompanyName_P)
         else
             InventoryLocationFilter_L := SalesLine_PT."Location Code";
+        OnAfterInventoryLocationFilter_CalculateValues(SalesLine_PT, CompanyName_P, Location_LT, LocationGroup_LT, InventoryLocationFilter_L);
 
         if Location_LT."BET FN Available Loc Gr Mdl" <> '' then
             AssemblyModelLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Mdl", CompanyName_P)
@@ -1986,6 +1988,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 QtyAvailable_L := QtyAvailable_L + DecimalBuffer_L;
             until TempAvailabilityMatrixLine_LTT.Next() = 0;
 
+        OnBeforeExitQtyAvailable_GetVariantAvailability(TempAvailabilityMatrixLine_LTT, ItemVariant_PT, ShipmentDate_P, LocationCode_P, QtyAvailable_L);
         exit(QtyAvailable_L);
     end;
 
@@ -2580,6 +2583,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         SalesLine_LT: Record "Sales Line";
         InventoryLocationFilter_L: Text;
         SalesLocationFilter_L: Text;
+        IsHandled: Boolean;
     begin
         FashionSetup_LT.ChangeCompany(CompanyName_P);
 
@@ -2645,8 +2649,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         if not ToSkipSkipCalculation_G then
             if AvailDateBuffer_PT.IsEmpty() then
                 if ItemLedgerEntry_LT.IsEmpty() then
-                    if SalesLine_LT.IsEmpty() then
-                        exit(true);
+                    if SalesLine_LT.IsEmpty() then begin
+                        IsHandled := false;
+                        OnBeforeExitSkipCalculation(AvailDateBuffer_PT, SalesLine_PT, SizeCode_P, CompanyName_P, IsHandled);
+                        if not IsHandled then
+                            exit(true);
+                    end;
     end;
 
     [Obsolete('#32253 Pending removal - Parameter length 250 + useless ', '24.2')]
@@ -2799,6 +2807,26 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalcSalesOrderDec(var SalesOrderDec: Decimal; var SourceSalesLine: Record "Sales Line"; var SalesLine: Record "Sales Line"; var AssemblyLine: Record "Assembly Line"; var ProdOrderComponent: Record "Prod. Order Component"; var NegAdjTransferLine: Record "Transfer Line"; var SizeBuffer_PT: Record "BET FN Sizes Assigned"; SalesLocationFilter: Text; DateFilter: Text; IsAvailPerLatestShipDate: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSalesLocationFilter_CalculateValues(SalesLine_PT: Record "Sales Line"; CompanyName_P: Text[30]; Location_LT: Record Location; LocationGroup_LT: Record "BET FN Location Group"; var SalesLocationFilter_L: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInventoryLocationFilter_CalculateValues(SalesLine_PT: Record "Sales Line"; CompanyName_P: Text[30]; Location_LT: Record Location; LocationGroup_LT: Record "BET FN Location Group"; var InventoryLocationFilter_L: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExitQtyAvailable_GetVariantAvailability(var TempAvailabilityMatrixLine_LTT: Record "BET FN Availability Matrix Ln" temporary; ItemVariant_PT: Record "Item Variant"; ShipmentDate_P: Date; LocationCode_P: Code[10]; var QtyAvailable_L: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExitSkipCalculation(var AvailDateBuffer_PT: Record "BET FN Availability Date Buf"; SalesLine_PT: Record "Sales Line"; SizeCode_P: Code[10]; CompanyName_P: Text[30]; var IsHandled: Boolean)
     begin
     end;
     #endregion    

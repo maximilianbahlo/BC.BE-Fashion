@@ -576,6 +576,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
             PickingProposalLine_LT.ModifyAll(Finished, true);
         end;
+
+        OnAfterCreateWhseShipments(PickingProposalHeader_PT, CreatedWhseShpmtHeader_PT);
     end;
 
     procedure MarkLinesForDeleteFromAggr(PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg")
@@ -966,8 +968,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 CreatePreselectionCustOrder(PickingProposalHeader_PT);
             PickingProposalHeader_PT."Allocation sequence"::"Order sorted by Priority and Order Date":
                 CreatePreselectionOrder(PickingProposalHeader_PT);
-            else
-                Error(CancelledErr);
+            else begin
+                IsHandled := false;
+                OnCreatePreselectionElseCase_PreSelection(PickingProposalHeader_PT, IsHandled);
+                if not IsHandled then
+                    Error(CancelledErr);
+            end;
         end;
 
 
@@ -1013,7 +1019,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                                                                   PickingProposalHeader_PT."Max. Outst. Amount Filter");
                         PickingProposalPreselection_LT.DeleteAll(true);
                     end;
+                else
+                    OnFilterOrderAmountElseCase_PreSelection(PickingProposalHeader_PT);
             end;
+        OnAfterPreSelection(PickingProposalHeader_PT);
     end;
 
     procedure CreatePreselectionDetail(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var SalesLine_PT: Record "Sales Line"; NextLineNo_P: Integer; var PickingPropQtyBuffer_PTT: Record "BET FN Picking Prop Qty Buf")
@@ -1384,6 +1393,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselection_LT.SetCurrentKey("Document No.", Priority, "Order Date");
         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        OnBeforeFindPickPropPreselection_CreatePreselectionOrder(PickingProposalHeader_PT, PickingProposalPreselection_LT);
         if PickingProposalPreselection_LT.Find('-') then
             repeat
                 NextLineNo_L := NextLineNo_L + 10000;
@@ -1462,6 +1472,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
+            OnBeforeFindPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader_PT, PickingProposalPreselection_LT);
             if PickingProposalPreselection_LT.Find('-') then
                 repeat
 
@@ -1483,6 +1494,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     CalculateAllocationSumFields(PickingProposalPreselection_LT);
                     PickingProposalPreselection_LT.Allocated := true;
                     PickingProposalPreselection_LT.Modify();
+                    OnAfterModifyPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader_PT, PickingProposalPreselection_LT);
                 until PickingProposalPreselection_LT.Next() = 0;
         until PickingProposalPreselection_PT.Next() = 0;
 
@@ -1816,6 +1828,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalHeader_LT.Init();
         PickingProposalHeader_LT."No." := '';
         PickingProposalHeader_LT.Status := PickingProposalHeader_LT.Status::Open;
+        OnBeforeInsertPickPropHeader_PickProposalFromSingleOrder(SalesHeader_PT, PickingProposalHeader_LT);
         PickingProposalHeader_LT.Insert(true);
 
         PickingProposalHeader_LT.Description := StrSubstNo(StartedFromOrderTxt, SalesHeader_PT."No.");
@@ -2405,5 +2418,44 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     local procedure OnBeforeReQtyToAllocate(var SalesLine: Record "Sales Line"; var QuantityToShip: Decimal; var DecimalBuffer: Decimal; var IsHandled: Boolean)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateWhseShipments(var PickingProposalHeader: Record "BET FN Picking Proposal Header"; var CreatedWhseShpmtHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPreSelection(var PickingProposalHeader: Record "BET FN Picking Proposal Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPickPropPreselection_CreatePreselectionOrder(PickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPickPropHeader_PickProposalFromSingleOrder(SalesHeader: Record "Sales Header"; var PickingProposalHeader: Record "BET FN Picking Proposal Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFilterOrderAmountElseCase_PreSelection(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePreselectionElseCase_PreSelection(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+}
