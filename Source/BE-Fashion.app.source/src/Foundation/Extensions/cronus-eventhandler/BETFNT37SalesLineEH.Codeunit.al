@@ -101,7 +101,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.ResetAmountLCY(Rec);
         if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document
-            ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
+            ICPostingMgt_LC.SalesLineCheckChange(Rec, Rec.FieldNo(Quantity));
 
             // [cronus-object-functions] Check item availability.
             SalesLineFunctions_LC.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
