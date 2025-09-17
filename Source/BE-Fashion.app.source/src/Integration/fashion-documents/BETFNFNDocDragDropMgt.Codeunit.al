@@ -16,6 +16,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
         IsHandled: Boolean;
         ChooseAttachmentCnfrmLbl: Label 'Please choose an attachment type in the next window.';
+        DocTypeAssgPageCaptionLbl: Label 'Please choose an attachment type for %1.', Comment = '%1 = File Name';
     begin
         OnBeforeFinalizeTransfer(BETFNFashionDocTypAssgd, IsHandled);
         if not IsHandled then begin
@@ -28,7 +29,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
             BETFNFashionDocTypAssgd.FilterGroup(2);
             BETFNFashionDocTypAssgd.SetRange("Source Table", RecordRef.Number());
             BETFNFashionDocTypAssgd.FilterGroup(0);
-            BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrmLbl;
+            BETFNFashionDocTypAssgdPage.Caption := StrSubstNo(DocTypeAssgPageCaptionLbl, FileName);
             BETFNFashionDocTypAssgdPage.Editable := false;
             BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
             BETFNFashionDocTypAssgdPage.LookupMode(true);
