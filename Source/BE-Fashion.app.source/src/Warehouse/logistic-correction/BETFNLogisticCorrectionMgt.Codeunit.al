@@ -278,9 +278,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
             BETFNLogisticCorrectionLn.FieldNo("Location Code"):
                 if BETFNLogisticCorrectionLn."Location Code" <> BETFNLogisticCorrectionHdr."Location Code" then
                     Error(ValueNotAllowedErr, BETFNLogisticCorrectionLn.FieldCaption("Location Code"), BETFNLogisticCorrectionLn.RecordId(), BETFNLogisticCorrectionLn."Location Code", BETFNLogisticCorrectionHdr."Location Code");
-            BETFNLogisticCorrectionLn.FieldNo("Entry Type"):
-                if BETFNLogisticCorrectionLn."Entry Type" <> BETFNLogisticCorrectionHdr."Entry Type" then
-                    Error(ValueNotAllowedErr, BETFNLogisticCorrectionLn.FieldCaption("Entry Type"), BETFNLogisticCorrectionLn.RecordId(), BETFNLogisticCorrectionLn."Entry Type", BETFNLogisticCorrectionHdr."Entry Type");
             BETFNLogisticCorrectionLn.FieldNo("Gen. Bus. Posting Group"):
                 if BETFNLogisticCorrectionLn."Gen. Bus. Posting Group" <> BETFNLogisticCorrectionHdr."Gen. Bus. Posting Group" then
                     Error(ValueNotAllowedErr, BETFNLogisticCorrectionLn.FieldCaption("Gen. Bus. Posting Group"), BETFNLogisticCorrectionLn.RecordId(), BETFNLogisticCorrectionLn."Gen. Bus. Posting Group", BETFNLogisticCorrectionHdr."Gen. Bus. Posting Group");

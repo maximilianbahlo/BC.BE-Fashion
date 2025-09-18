@@ -90,6 +90,7 @@ report 5079215 "BET FN Logistic Correction"
         BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
         ItemVariantBlocked: Boolean;
         Quantity: Decimal;
+        EntryType: Integer;
     begin
         Clear(LastItemLedgEntry);
         SetItemLedgEntryFilters(ItemLedgEntry);
@@ -133,9 +134,17 @@ report 5079215 "BET FN Logistic Correction"
                         end else
                             if LogisticCorrectionLnIsEmpty(BETFNLogisticCorrectionHdr."No.", ItemLedgEntry."Location Code", '', ItemLedgEntry."Item No.", ItemLedgEntry."Variant Code") then begin
                                 CalcQuantity(ItemLedgEntry."Location Code", '', ItemLedgEntry."Item No.", ItemLedgEntry."Variant Code", Quantity);
-                                if Quantity > 0 then begin
+                                if Quantity <> 0 then begin
+                                    if Quantity < 0 then begin
+                                        Quantity := -Quantity;
+                                        if BETFNLogisticCorrectionHdr."Entry Type" = BETFNLogisticCorrectionHdr."Entry Type"::"Positive Adjmt." then
+                                            EntryType := BETFNLogisticCorrectionHdr."Entry Type"::"Negative Adjmt."
+                                        else
+                                            EntryType := BETFNLogisticCorrectionHdr."Entry Type"::"Positive Adjmt.";
+                                    end else
+                                        EntryType := BETFNLogisticCorrectionHdr."Entry Type";
                                     BETFNLogisticCorrectionMgt.CreateLogisticCorrectionLine(BETFNLogisticCorrectionHdr, BETFNLogisticCorrectionLn, NextLineNo,
-                                    ItemLedgEntry."Location Code", '', BETFNLogisticCorrectionHdr."Entry Type",
+                                    ItemLedgEntry."Location Code", '', EntryType,
                                     BETFNLogisticCorrectionHdr."Reason Code", BETFNLogisticCorrectionHdr."Gen. Bus. Posting Group", ItemLedgEntry."Item No.",
                                     ItemLedgEntry."Variant Code", Quantity, 0, 0, '', 0);
 
