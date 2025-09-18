@@ -40,7 +40,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         PostedWhseShptLine_GT: Record "Posted Whse. Shipment Line";
         TempHandlingSpecification_GT: Record "Tracking Specification" temporary;
         TempWhseSplitSpecification_GT: Record "Tracking Specification" temporary;
-        TransferHeader_GT: Record "Transfer Header";
         TransHeader_GT: Record "Transfer Header";
         TransferLine_PT: Record "Transfer Line";
         TransLine2_GT: Record "Transfer Line";
@@ -93,8 +92,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             Rec_PT.Modify();
             Rec_PT.Status := Rec_PT.Status::Released;
         end;
-
-        TransferHeader_GT := Rec_PT;
 
         TempItemEntryRelation_GTT.DeleteAll();
 
