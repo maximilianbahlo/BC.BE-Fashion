@@ -246,12 +246,14 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         RecRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         FieldNo_L: Integer;
+        IndexCode: Code[20];
     begin
         RecRef_LRR.GetTable(PlanSetup_PT);
 
         for FieldNo_L := PlanSetup_PT.FieldNo("Dimension Assignment 1") to PlanSetup_PT.FieldNo("Dimension Assignment 4") do begin
             FieldRef_LFR := RecRef_LRR.Field(FieldNo_L);
-            if PlanningLevel_LT.Get(FieldRef_LFR.Value) then    // Code eingetragen
+            Evaluate(IndexCode, FieldRef_LFR.Value);
+            if PlanningLevel_LT.Get(IndexCode) then    // Code eingetragen
                 case PlanningLevel_LT."Index Table No." of
                     Database::Vendor:
                         begin

@@ -984,13 +984,17 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         FieldRefDocType_L: FieldRef;
         FieldRefNo_L: FieldRef;
         EDIPartnerCode_L: Code[10];
+        PostedWhseShipmentCode: Code[20];
+        SalesHeaderDocumentType: Enum "Sales Document Type";
+        SalesHeaderNo: Code[20];
     begin
         case RecRef_P.Name() of
             PostedWhseShipmentHeader_LT.TableName():
                 begin
                     Clear(TempSalesHeader_LTT);
                     FieldRefNo_L := RecRef_P.Field(PostedWhseShipmentHeader_LT.FieldNo("No."));
-                    if PostedWhseShipmentHeader_LT.Get(FieldRefNo_L.Value()) then
+                    Evaluate(PostedWhseShipmentCode, FieldRefNo_L.Value());
+                    if PostedWhseShipmentHeader_LT.Get(PostedWhseShipmentCode) then
                         if PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line" then begin
                             if SalesHeader_LT.Get(PostedWhseShipmentHeader_LT."BET FN Source Subtype", PostedWhseShipmentHeader_LT."BET FN Source No") then begin
                                 TempSalesHeader_LTT.TransferFields(SalesHeader_LT);
@@ -1019,7 +1023,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 begin
                     FieldRefNo_L := RecRef_P.Field(SalesHeader_LT.FieldNo("No."));
                     FieldRefDocType_L := RecRef_P.Field(SalesHeader_LT.FieldNo("Document Type"));
-                    if SalesHeader_LT.Get(FieldRefDocType_L.Value(), FieldRefNo_L.Value()) then begin
+                    SalesHeaderDocumentType := FieldRefDocType_L.Value();
+                    Evaluate(SalesHeaderNo, FieldRefNo_L.Value());
+                    if SalesHeader_LT.Get(SalesHeaderDocumentType, SalesHeaderNo) then begin
                         if SalesHeader_LT."Document Type" = SalesHeader_LT."Document Type"::Quote then //PRICAT kann bei Angebot unabhängig von EDI Partner Order Types erstellt werden
                             exit(true);
                         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
