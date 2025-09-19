@@ -1,0 +1,15 @@
+namespace BeTerna.Fashion.Purchase;
+
+permissionset 5079423 "CurrPlan - View"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'FN Currency Plan, View';
+    Permissions =
+        tabledata "BET FN Fashion Setup" = R,
+        tabledata "BET FN Currency Plan Header" = R,
+        tabledata "BET FN Currency Plan Line" = R,
+        tabledata "BET FN Currency Plan Purchase" = R,
+        tabledata "BET FN Curr Plan Purch Withdr" = R,
+        tabledata "BET FN CurrPlanPurchWithdr Ent" = R;
+}

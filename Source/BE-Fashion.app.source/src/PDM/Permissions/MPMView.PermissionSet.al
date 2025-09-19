@@ -1,0 +1,17 @@
+namespace BeTerna.Fashion.PDM;
+
+permissionset 5079412 "MPM - View"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'FN Admeasurement Monitoring, View';
+    Permissions =
+        tabledata "BET FN PDM Cue" = R,
+        tabledata "BET FN PDM Setup" = R,
+        tabledata "BET FN Admeas Prod Dvlpmt" = R,
+        tabledata "BET FN Admeas Prod Dvlpmt Ln" = R,
+        tabledata "BET FN Admeas Prod Dvlpmt Txt" = R,
+        tabledata "BET FN Admeas Prod Rcdg Hdr" = R,
+        tabledata "BET FN Admeas Prod Rcdg Ln" = R,
+        tabledata "BET FN Admeas Prod Rec Txt" = R;
+}

@@ -1,0 +1,17 @@
+namespace BeTerna.Fashion.Purchase;
+
+permissionset 5079273 "FN Purchase - Edit"
+{
+    Assignable = true;
+    Access = Public;
+    Caption = 'BE-terna Fashion Purchase, Edit';
+    IncludedPermissionSets =
+        "FN Purchase - View",
+        "Gen-Purch - Edit",
+        "MDA-Purch - Edit",
+        "CurrPlan - Edit",
+        "ORP - Edit",
+        "POC - Edit",
+        "POP - Edit",
+        "POS - Edit";
+}

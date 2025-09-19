@@ -1,0 +1,17 @@
+namespace BeTerna.Fashion.PDM;
+
+permissionset 5079409 "MPD - View"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'FN Admeasurement, View';
+    Permissions =
+        tabledata "BET FN PDM Setup" = R,
+        tabledata "BET FN Admeasurement Scale" = R,
+        tabledata "BET FN Admeasurement Scale Ln" = R,
+        tabledata "BET FN Admeasurement Scale Txt" = R,
+        tabledata "BET FN Admeasurement Template" = R,
+        tabledata "BET FN Admeasurement Tmplt Ln" = R,
+        tabledata "BET FN Admeasurement Col Tmplt" = R,
+        tabledata "BET FN Admeas Col Tmplt Ln" = R;
+}

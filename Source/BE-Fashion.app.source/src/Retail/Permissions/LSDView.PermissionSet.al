@@ -1,0 +1,16 @@
+namespace BeTerna.Fashion.Retail;
+
+permissionset 5079391 "LSD - View"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'FN Store Distribution, View';
+    Permissions =
+        tabledata "BET FN Distribution Entry" = R,
+        tabledata "BET FN Distribution Hdr Purch" = R,
+        tabledata "BET FN Distribution Line Purch" = R,
+        tabledata "BET FN Branch Ranking" = R,
+        tabledata "BET FN Branch Ranking Lines" = R,
+        tabledata "BET FN Shop Classification" = R,
+        tabledata "BET FN Shop Class Assgd" = R;
+}

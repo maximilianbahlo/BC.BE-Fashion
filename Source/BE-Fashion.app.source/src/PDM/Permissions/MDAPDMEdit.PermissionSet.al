@@ -1,0 +1,30 @@
+namespace BeTerna.Fashion.PDM;
+
+permissionset 5079415 "MDA-PDM - Edit"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'FN Master Data PDM, Edit';
+    IncludedPermissionSets = "MDA-PDM - View";
+    Permissions =
+        tabledata "BET FN PDM Cue" = RIMD,
+        tabledata "BET FN Colour Position" = RIMD,
+        tabledata "BET FN Colour Position Text" = RIMD,
+        tabledata "BET FN Colour Position Matrix" = RIMD,
+        tabledata "BET FN Colour Position Mtx Txt" = RIMD,
+        tabledata "BET FN Washing Labels Assigned" = RIMD,
+        tabledata "BET FN Accessory" = RIMD,
+        tabledata "BET FN Accessory Class" = RIMD,
+        tabledata "BET FN Fibre" = RIMD,
+        tabledata "BET FN Ingredient Content" = RIMD,
+        tabledata "BET FN Ingredient Content Line" = RIMD,
+        tabledata "BET FN Material" = RIMD,
+        tabledata "BET FN Material Classification" = RIMD,
+        tabledata "BET FN Material Description" = RIMD,
+        tabledata "BET FN Material Producer" = RIMD,
+        tabledata "BET FN Material Season Colours" = RIMD,
+        tabledata "BET FN Process Chain Header" = RIMD,
+        tabledata "BET FN Model Procedure Line" = RIMD,
+        tabledata "BET FN Model Status Mtx Items" = RIMD,
+        tabledata "BET FN Bundle Line" = RIMD;
+}

@@ -1,9 +1,14 @@
 
 permissionset 5079201 "BET FN Basic"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Refactoring of FN permissions - FN26.4';
+    ObsoleteTag = '26.4';
     Caption = 'Fashion Basic';
     Assignable = true;
     Access = Public;
+    IncludedPermissionSets =
+        "FN Admin, Edit";
     Permissions =
                 tabledata "BET FN Accessory" = RIMD,
                 tabledata "BET FN Accessory Class" = RIMD,

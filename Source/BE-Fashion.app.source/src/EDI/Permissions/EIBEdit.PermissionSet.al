@@ -1,0 +1,17 @@
+namespace BeTerna.Fashion.EDI;
+
+permissionset 5079323 "EIB - Edit"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'BE-terna Fashion IN INVOIC, Edit';
+    IncludedPermissionSets = "EIB - View";
+    Permissions =
+        tabledata "BET FN IN INVOIC Header" = RIMD,
+        tabledata "BET FN IN INVOIC Header Ext" = RIMD,
+        tabledata "BET FN IN INVOIC Header Arch" = Rimd,
+        tabledata "BET FN IN INVOIC Hdr Ext Arch" = Rimd,
+        tabledata "BET FN IN INVOIC Line" = RIMD,
+        tabledata "BET FN IN INVOIC Line Archive" = Rimd,
+        tabledata "BET FN EDI Error Codes  Arch" = Rimd;
+}

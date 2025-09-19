@@ -1,0 +1,13 @@
+namespace BeTerna.Fashion.Intercompany;
+
+permissionset 5079254 "FN Intercomp - View"
+{
+    Assignable = true;
+    Access = Public;
+    Caption = 'BE-terna Fashion Intercompany, View';
+    Permissions =
+        tabledata "BET FN Intercompany Cue" = R,
+        tabledata "BET FN Intercompany Setup" = R,
+        tabledata "BET FN IC Inbox Item Chrg" = R,
+        tabledata "BET FN IC Outbx Item Chrg" = R;
+}

@@ -1,0 +1,15 @@
+namespace BeTerna.Fashion.Inventory;
+
+permissionset 5079356 "InvStat - View"
+{
+    Assignable = false;
+    Access = Internal;
+    Caption = 'FN Inventory Statistics, View';
+    Permissions =
+        tabledata "BET FN Availability Matrix Ln" = R,
+        tabledata "BET FN Whole Sale Availability" = R,
+        tabledata "BET FN In Season Item Trkg" = R,
+        tabledata "BET FN Inventory Matrix" = R,
+        tabledata "BET FN First Receipt Date" = R,
+        tabledata "BET FN Last Receipt Date" = R;
+}
