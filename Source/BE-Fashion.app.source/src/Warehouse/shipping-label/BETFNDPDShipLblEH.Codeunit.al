@@ -1,0 +1,87 @@
+/// <summary>
+/// Codeunit BET FN DPD Ship. Lbl. EH (ID 5079269).
+/// </summary>
+codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
+{
+    Access = Internal;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET SAL DPD Ship. Lbl T. H.", OnBeforeCheckTariffNo, '', false, false)]
+    local procedure OnBeforeCheckTariffNo(var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var NoOfItems: Integer; var IsHandled: Boolean)
+    var
+        BETFNPackageLine: Record "BET FN Package Line";
+        Item: Record Item;
+        EmptyTariffNoErr: Label 'Tariff No. on Item must be filled for International shipment.';
+    begin
+        case BETSALShLabelBufHeader."Source Type" of
+
+            BETSALShLabelBufHeader."Source Type"::"BET FN Package Header":
+                begin
+                    BETFNPackageLine.SetRange("Document No.", BETSALShipLabelBufLine."Package No.");
+                    if BETFNPackageLine.FindSet() then begin
+                        NoOfItems := BETFNPackageLine.Count;
+                        repeat
+                            Item.Get(BETFNPackageLine."Item No."); //type = item
+                            if Item."Tariff No." = '' then
+                                Error(EmptyTariffNoErr);
+                        until BETFNPackageLine.Next() = 0
+                    end;
+                end;
+        end;
+        IsHandled := true;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET SAL DPD Ship. Lbl T. H.", OnBeforeAddInternationalAdditionalLines, '', false, false)]
+    local procedure OnBeforeAddInternationalAdditionalLines(var TempBETSALShAgLblXMLBuf: Record "BET SAL Sh. Ag. Lbl. XML Buf." temporary; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var BETSALXMLMgt: Codeunit "BET SAL XML Mgt."; var IsHandled: Boolean)
+    var
+        BETFNPackageLine: Record "BET FN Package Line";
+        Item: Record Item;
+        SalesLine: Record "Sales Line";
+        PurchaseLine: Record "Purchase Line";
+        CustomsAmountLine: Decimal;
+
+    begin
+        case BETSALShLabelBufHeader."Source Type" of
+
+            BETSALShLabelBufHeader."Source Type"::"BET FN Package Header":
+                begin
+                    BETFNPackageLine.SetRange("Document No.", BETSALShipLabelBufLine."Package No.");
+                    if BETFNPackageLine.FindSet() then
+                        repeat
+                            Item.Get(BETFNPackageLine."Item No.");
+                            BETSALXMLMgt.StartNode(TempBETSALShAgLblXMLBuf, 'additionalInvoiceLines');
+                            BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsInvoicePosition', Format(BETFNPackageLine."Line No."));
+                            BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'quantityItems', Format(BETFNPackageLine.Quantity)); //no of items in line
+
+                            case BETFNPackageLine."Source Document" of
+                                BETFNPackageLine."Source Document"::"Sales Order", BETFNPackageLine."Source Document"::"Sales Return Order":
+                                    begin
+                                        SalesLine.Get(BETFNPackageLine."Source Document", BETFNPackageLine."Source No.", BETFNPackageLine."Source Line No.");
+                                        CustomsAmountLine := SalesLine."Line Amount";
+                                    end;
+                                BETFNPackageLine."Source Document"::"Purchase Order":
+                                    begin
+                                        PurchaseLine.Get(BETFNPackageLine."Source Document", BETFNPackageLine."Source No.", BETFNPackageLine."Source Line No.");
+                                        CustomsAmountLine := PurchaseLine."Line Amount";
+                                    end;
+                            end;
+                            FillAdditionalInvLinesFromItem(TempBETSALShAgLblXMLBuf, BETSALXMLMgt, Item, CustomsAmountLine);
+
+                            BETSALXMLMgt.EndNode(TempBETSALShAgLblXMLBuf, 'additionalInvoiceLines');
+                        until BETFNPackageLine.Next() = 0;
+                end;
+        end;
+        IsHandled := true;
+    end;
+
+    local procedure FillAdditionalInvLinesFromItem(var TempBETSALShAgLblXMLBuf: Record "BET SAL Sh. Ag. Lbl. XML Buf." temporary; var BETSALXMLMgt: Codeunit "BET SAL XML Mgt."; var Item: Record Item; CustomsAmountLine: Decimal)
+    var
+        CountryRegion: Record "Country/Region";
+    begin
+        BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsContent', Item.Description);
+        BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsTarif', DelChr(Item."Tariff No.", '=', ' ')); //value from item!!!
+        BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsAmountLine', Format(Round(CustomsAmountLine * 100, 1), 0, 9));
+        CountryRegion.Get(Item."Country/Region of Origin Code");
+        BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsOrigin', CountryRegion."ISO Numeric Code");
+        BETSALXMLMgt.ValueNode(TempBETSALShAgLblXMLBuf, 'customsGrossWeight', Format(Round(Item."Gross Weight" * 100, 1), 0, 9));
+    end;
+}
