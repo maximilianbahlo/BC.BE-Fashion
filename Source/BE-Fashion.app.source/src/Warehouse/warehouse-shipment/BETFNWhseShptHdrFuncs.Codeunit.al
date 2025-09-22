@@ -30,6 +30,8 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     begin
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
 
+        WhseShpmtHeader_PT."BET FN Bill-to Customer No." := SalesHeader_LT."Bill-to Customer No.";
+
         WhseShpmtHeader_PT."BET FN Payment Terms Code" := SalesHeader_LT."Payment Terms Code";
         WhseShpmtHeader_PT."BET FN Payment Method Code" := SalesHeader_LT."Payment Method Code";
         WhseShpmtHeader_PT."BET FN Currency Code" := SalesHeader_LT."Currency Code";

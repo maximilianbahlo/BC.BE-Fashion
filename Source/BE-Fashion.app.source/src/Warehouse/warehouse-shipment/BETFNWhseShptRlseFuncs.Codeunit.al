@@ -15,18 +15,23 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         Cust_LT: Record Customer;
         SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
         WhseShipmentLine_LT: Record "Warehouse Shipment Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         UsedCreditLimit_L: Decimal;
     begin
         // Prüfung Kreditlimit - aus COD7310.
         WhseShptHeader_PT."BET FN Blocked" := false;
         WhseShptHeader_PT.Modify();
 
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Skip Whse. Ship. Credit Limit" then
+            exit;
+
         SalesReceivablesSetup_LT.Get();
         if SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"No Warning" then
             exit;
 
         if (WhseShptHeader_PT."BET FN Destination Type" = WhseShptHeader_PT."BET FN Destination Type"::Customer) and
-          Cust_LT.Get(WhseShptHeader_PT."BET FN Destination No")
+          Cust_LT.Get(WhseShptHeader_PT."BET FN Bill-to Customer No.")
         then begin
             WhseShptHeader_PT."BET FN Credit Limit Excdg Pctg" := 0;
             WhseShptHeader_PT."BET FN Due Balance" := false;
@@ -34,7 +39,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             UsedCreditLimit_L := 0;
 
             // Überfälliger Saldo
-            Cust_LT.SetFilter("Date Filter", '..%1', WorkDate() - 5);    // 5 Toleranztage
+            Cust_LT.SetFilter("Date Filter", '..%1', WorkDate() - BETFNFashionSetup."Overdue Tolerance Days");
             Cust_LT.CalcFields("Balance Due (LCY)");
             if Cust_LT."Balance Due (LCY)" > 0 then
                 WhseShptHeader_PT."BET FN Due Balance" := true;
@@ -54,14 +59,14 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
                 WhseShipmentLine_LT.SetRange("Source Type", WhseShptHeader_PT."BET FN Source Type");
                 WhseShipmentLine_LT.SetRange("Source Subtype", WhseShptHeader_PT."BET FN Source Subtype");
                 WhseShipmentLine_LT.SetRange("Destination Type", WhseShptHeader_PT."BET FN Destination Type");
-                WhseShipmentLine_LT.SetRange("Destination No.", WhseShptHeader_PT."BET FN Destination No");
+                WhseShipmentLine_LT.SetRange("BET FN Bill-to Customer No.", WhseShptHeader_PT."BET FN Bill-to Customer No.");
                 WhseShipmentLine_LT.SetRange(WhseShipmentLine_LT."BET FN Header Status", WhseShipmentLine_LT."BET FN Header Status"::Released);
-                if WhseShipmentLine_LT.Find('-') then begin
+                if not WhseShipmentLine_LT.IsEmpty() then begin
                     WhseShipmentLine_LT.CalcSums("BET FN Amount LCY");
                     UsedCreditLimit_L := WhseShipmentLine_LT."BET FN Amount LCY";
                 end;
 
-                UsedCreditLimit_L := UsedCreditLimit_L + Cust_LT."Balance Due (LCY)" + Cust_LT."Shipped Not Invoiced (LCY)";
+                UsedCreditLimit_L := UsedCreditLimit_L + Cust_LT."Balance (LCY)" + Cust_LT."Shipped Not Invoiced (LCY)";
 
                 if WhseShptHeader_PT.Status = WhseShptHeader_PT.Status::Open then  // only if recalc
                     UsedCreditLimit_L := UsedCreditLimit_L + WhseShptHeader_PT."BET FN Total Amount LCY";

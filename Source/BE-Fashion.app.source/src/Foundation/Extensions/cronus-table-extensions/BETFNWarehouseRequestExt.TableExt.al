@@ -12,5 +12,13 @@ tableextension 5079202 "BET FN Warehouse Request Ext" extends "Warehouse Request
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
+        field(5079200; "BET FN Bill-to Customer No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Bill-to Customer No.';
+            Editable = false;
+            TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-to Customer No.';
+        }
     }
 }

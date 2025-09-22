@@ -61,6 +61,16 @@ codeunit 5079414 "BET FN Warehouse Request Funcs"
 
     end;
 
+    /// <summary>
+    /// InsertBillToInfoFromSalesHeader.
+    /// </summary>
+    /// <param name="WhseRqst">VAR Record "Warehouse Request".</param>
+    /// <param name="SalesHeader"></param>
+    procedure InsertBillToInfoFromSalesHeader(var WhseRqst: Record "Warehouse Request"; SalesHeader: Record "Sales Header")
+    begin
+        WhseRqst."BET FN Bill-to Customer No." := SalesHeader."Bill-to Customer No.";
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterDeleteExistingWhseRqst(WarehouseRequest: Record "Warehouse Request"; PurchaseHeader: Record "Purchase Header")
     begin

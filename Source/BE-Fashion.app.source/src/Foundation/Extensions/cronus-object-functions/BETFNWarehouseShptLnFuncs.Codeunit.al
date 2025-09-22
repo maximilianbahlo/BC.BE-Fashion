@@ -105,6 +105,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         SalesHeader_LT: Record "Sales Header";
     begin
+        WhseShpmtLine_PT."BET FN Bill-to Customer No." := SalesLine_PT."Bill-to Customer No.";
         WhseShpmtLine_PT."BET FN Unit Price" := SalesLine_PT."Unit Price";
         WhseShpmtLine_PT."BET FN Line Discount Pctg" := SalesLine_PT."Line Discount %";
 

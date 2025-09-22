@@ -168,6 +168,14 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             MinValue = 0;
         }
         #endregion FN Scan
+        field(5079201; "BET FN Bill-to Customer No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Bill-to Customer No.';
+            Editable = false;
+            TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-to Customer No.';
+        }
     }
 
     keys

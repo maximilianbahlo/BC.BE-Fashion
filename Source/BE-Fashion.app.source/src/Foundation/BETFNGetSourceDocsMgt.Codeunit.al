@@ -16,6 +16,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         if (WarehouseShipmentHeader."No." <> '') and (WarehouseRequest."Destination No." <> '') then begin
             WarehouseShipmentHeader."BET FN Destination Type" := WarehouseRequest."Destination Type";
             WarehouseShipmentHeader."BET FN Destination No" := WarehouseRequest."Destination No.";
+            WarehouseShipmentHeader."BET FN Bill-to Customer No." := WarehouseRequest."BET FN Bill-to Customer No.";
             WarehouseShipmentHeader.Modify();
         end;
     end;

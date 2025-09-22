@@ -72,6 +72,14 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             FieldClass = FlowField;
             ToolTip = 'Specifies the Customer Name.';
         }
+        field(5079202; "BET FN Bill-to Customer No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Bill-to Customer No.';
+            Editable = false;
+            TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-to Customer No.';
+        }
         field(5079219; "BET FN Total Quantity Outstd"; Decimal)
         {
             CalcFormula = sum("Warehouse Shipment Line"."Qty. Outstanding" where("No." = field("No.")));

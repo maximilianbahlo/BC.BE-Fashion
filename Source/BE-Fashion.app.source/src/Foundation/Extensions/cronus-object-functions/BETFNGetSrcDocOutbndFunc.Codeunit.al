@@ -28,11 +28,11 @@ codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
         WhseRqst_LT.SetRange("Completely Handled", false);
 
         if (WhseShptHeader_PT."BET FN Destination Type" = WhseShptHeader_PT."BET FN Destination Type"::Customer) and
-          (WhseShptHeader_PT."BET FN Destination No" <> '')
-        then begin
+       (WhseShptHeader_PT."BET FN Destination No" <> '') then begin
             WhseRqst_LT.FilterGroup(2);
             WhseRqst_LT.SetRange("Destination Type", WhseRqst_LT."Destination Type"::Customer);
             WhseRqst_LT.SetRange("Destination No.", WhseShptHeader_PT."BET FN Destination No");
+            WhseRqst_LT.SetRange("BET FN Bill-to Customer No.", WhseShptHeader_PT."BET FN Bill-to Customer No.");
             WhseRqst_LT.FilterGroup(0);
         end;
 

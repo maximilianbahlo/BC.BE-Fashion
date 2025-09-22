@@ -441,6 +441,14 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
             Editable = false;
         }
         #endregion [shadow-stock]
+        field(5079202; "BET FN Bill-to Customer No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Bill-to Customer No.';
+            Editable = false;
+            TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-to Customer No.';
+        }
     }
 
     keys

@@ -19,10 +19,20 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
     local procedure OnBeforeCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
+        DifferentBillToCustomerErr: Label 'Cannot combine Warehouse Shipment Lines with different Bill-to Customers.';
     begin
         // [cronus-object-functions] Fill FN fields from Sales Line.
         BETFNWarehouseShptLnFuncs.FillFNFieldsFromSalesLine2(WarehouseShipmentLine, SalesLine);
+
+        if WarehouseShipmentHeader."BET FN Bill-to Customer No." <> '' then
+            if WarehouseShipmentHeader."BET FN Bill-to Customer No." <> SalesHeader."Bill-to Customer No." then
+                Error(DifferentBillToCustomerErr)
+            else begin
+                WarehouseShipmentHeader."BET FN Bill-to Customer No." := SalesHeader."Bill-to Customer No.";
+                WarehouseShipmentHeader.Modify();
+            end;
     end;
+
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnSalesLine2ReceiptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnSalesLine2ReceiptLineOnAfterInitNewLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; SalesLine: Record "Sales Line")

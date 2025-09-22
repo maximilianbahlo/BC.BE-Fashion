@@ -784,6 +784,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeader_PT.SetRange("Shipment Method Code", SalesHeader_LT."Shipment Method Code");
         WhseShpmtHeader_PT.SetRange("BET FN Destination Type", WhseShpmtHeader_PT."BET FN Destination Type"::Customer);
         WhseShpmtHeader_PT.SetRange("BET FN Destination No", SalesLine_PT."Sell-to Customer No.");
+        WhseShpmtHeader_PT.SetRange("BET FN Bill-to Customer No.", SalesLine_PT."Bill-to Customer No.");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Name", SalesHeader_LT."Ship-to Name");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Name 2", SalesHeader_LT."Ship-to Name 2");
         WhseShpmtHeader_PT.SetRange("BET FN Ship To Address", SalesHeader_LT."Ship-to Address");

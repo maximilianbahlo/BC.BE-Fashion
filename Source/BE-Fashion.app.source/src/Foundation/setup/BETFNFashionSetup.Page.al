@@ -280,6 +280,12 @@ page 5079200 "BET FN Fashion Setup"
                     field("Check Whse. Ship Ship. Agent"; Rec."Check Whse. Ship Ship. Agent")
                     {
                     }
+                    field("Skip Whse. Ship. Credit Limit"; Rec."Skip Whse. Ship. Credit Limit")
+                    {
+                    }
+                    field("Overdue Tolerance Days"; Rec."Overdue Tolerance Days")
+                    {
+                    }
                 }
             }
             group(Purchase)

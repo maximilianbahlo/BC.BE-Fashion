@@ -1430,6 +1430,16 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Skip Return Order for Vendor Pull Back';
             ToolTip = 'Specifies whether the system should skip opening the Return Order and directly create the Scan Document when performing a Vendor Pull Back.';
         }
+        field(43; "Skip Whse. Ship. Credit Limit"; Boolean)
+        {
+            Caption = 'Skip Warehouse Shipment Credit Limit';
+            ToolTip = 'Specifies if the Credit Limit will be skipped in Warehouse Shipments.';
+        }
+        field(51; "Overdue Tolerance Days"; Integer)
+        {
+            Caption = 'Overdue Tolerance Days';
+            ToolTip = 'Specifies the number of days for overdue tolerance.';
+        }
     }
 
     keys

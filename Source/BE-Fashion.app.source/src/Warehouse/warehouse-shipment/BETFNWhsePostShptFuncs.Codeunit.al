@@ -162,6 +162,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Source Document" := WhseShptHeader_PT."BET FN Source Document";
         PostedWhseShipmentHeader_PT."BET FN Destination Type" := WhseShptHeader_PT."BET FN Destination Type";
         PostedWhseShipmentHeader_PT."BET FN Destination No" := WhseShptHeader_PT."BET FN Destination No";
+        PostedWhseShipmentHeader_PT."BET FN Bill-to Customer No." := WhseShptHeader_PT."BET FN Bill-to Customer No.";
         PostedWhseShipmentHeader_PT."BET FN Payment Terms Code" := WhseShptHeader_PT."BET FN Payment Terms Code";
         PostedWhseShipmentHeader_PT."BET FN Payment Method Code" := WhseShptHeader_PT."BET FN Payment Method Code";
         PostedWhseShipmentHeader_PT."BET FN Currency Code" := WhseShptHeader_PT."BET FN Currency Code";
@@ -345,6 +346,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShptLine_PT."BET FN Line Discount Pctg" := WhseShptLine_PT."BET FN Line Discount Pctg";
         PostedWhseShptLine_PT."BET FN Amount" := WhseShptLine_PT."BET FN Amount Quantity To Ship";
         PostedWhseShptLine_PT."BET FN Amount LCY" := WhseShptLine_PT."BET FN Amount LCY Qty To Shp";
+        PostedWhseShptLine_PT."BET FN Bill-to Customer No." := WhseShptLine_PT."BET FN Bill-to Customer No.";
     end;
 
     /// <summary>
