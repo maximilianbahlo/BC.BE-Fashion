@@ -95,9 +95,13 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         ProvidingSetup_LT: Record "BET FN Providing Setup";
         PurchaseLine_LT: Record "Purchase Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        SkipCheckVendorNo: Boolean;
     begin
-        if PurchHeader_PT."Buy-from Vendor No." = OrderProposalLine_PT."Vendor No." then
-            exit;
+        SkipCheckVendorNo := false;
+        OnBeforeCheckVendorNo(OrderProposalLine_PT, PurchHeader_PT, SkipCheckVendorNo);
+        if not SkipCheckVendorNo then
+            if PurchHeader_PT."Buy-from Vendor No." = OrderProposalLine_PT."Vendor No." then
+                exit;
         PurchHeader_PT.SetCurrentKey("Buy-from Vendor No.", "BET FN Order Proposal No");
         PurchHeader_PT.SetRange("Buy-from Vendor No.", OrderProposalLine_PT."Vendor No.");
         PurchHeader_PT.SetRange("BET FN Order Proposal No", OrderProposalLine_PT."Order Proposal No.");
@@ -110,6 +114,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
             PurchHeader_PT.SetRange("BET FN Order Type Variable", ProvidingSetup_LT."Purch. Component Order Type");
         end;
+
+        OnBeforeFindPurchaseHeader(PurchHeader_PT, OrderProposalLine_PT);
+
         if not PurchHeader_PT.FindFirst() then begin
             CreatePurchOrderHeader(OrderProposalLine_PT, PurchHeader_PT, ReplenDate_P);
             LineNo_P := 0;
@@ -747,6 +754,16 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBuildBufferBeforeInsertComponent(BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPurchaseHeader(var PurchHeader_PT: Record "Purchase Header"; OrderProposalLine_PT: Record "BET FN Order Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckVendorNo(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; var SkipCheckVendorNo: Boolean)
     begin
     end;
 }
