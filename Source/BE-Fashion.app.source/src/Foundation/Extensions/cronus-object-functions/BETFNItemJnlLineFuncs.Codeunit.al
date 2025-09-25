@@ -742,12 +742,13 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="IsHandled"></param>
     procedure CalcUnitAmountForPositiveAdjustment(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
-        GLSetup: Record "General Ledger Setup";
-        Item: Record Item;
+        GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNKeyDataCalculateMgt: Codeunit "BET FN Key Data Calculate Mgt";
         UnitCost: Decimal;
         UnitCostValue: Decimal;
     begin
+        OnBeforeCalcUnitAmountForPositiveAdjustment(ItemJournalLine, CalledByFieldNo, IsHandled);
+        
         // exit if unit amount calculation already handled by SkipGetUnitAmountForSerialNoAndLotNo();
         // #todo event erweiterung beantragen für Item, GLSetup
         if IsHandled then
@@ -757,8 +758,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             IsHandled := true;
 
             // #todo temp bis event da ist ..
-            Item.Get(ItemJournalLine."Item No.");
-            GLSetup.Get();
+            GeneralLedgerSetup.Get();
             // .. temp
 
             BETFNKeyDataCalculateMgt.GetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost);
@@ -768,7 +768,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine."Unit Amount" :=
               Round(
               ((UnitCostValue - ItemJournalLine."Overhead Rate") * ItemJournalLine."Qty. per Unit of Measure") / (1 + ItemJournalLine."Indirect Cost %" / 100),
-                GLSetup."Unit-Amount Rounding Precision");
+                GeneralLedgerSetup."Unit-Amount Rounding Precision");
         end;
     end;
 
@@ -859,6 +859,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                         ItemJournalLine."Gen. Bus. Posting Group" := FashionSetup."Neg.Adj.Shadow Posting Group";
                     end;
             end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcUnitAmountForPositiveAdjustment(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
