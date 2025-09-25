@@ -472,6 +472,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             repeat
                 SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
                   PickingProposalLine_LT."Source Line No.");
+                SalesLine_LT.TestField("BET FN Block Order", false);
                 BETFNICDSShipmentMgt.TestStatusReleasedForICDS(SalesLine_LT);
                 if Location_LT.Get(SalesLine_LT."Location Code") then
                     Location_LT.TestField("Require Shipment");
@@ -903,6 +904,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
                 PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
                 PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
+                PickingProposal_LQ.SetRange(Filter_BlockOrder, false);
                 PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
                 PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
                 OnAfterFilterQueryPickingProposal(PickingProposal_LQ, PickingProposalPresFilter_PT);
@@ -942,6 +944,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
                     PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
                     PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
+                    PickingProposal_LQ.SetRange(Filter_BlockOrder, false);
                     PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
                     PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
                     OnAfterFilterQueryPickingProposalItem(PickingProposal_LQ, PickingProposalPresFilter_PT, PickProposalItemPreselect_LT);
@@ -1171,6 +1174,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
                     if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
                         PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
+                    PickingProposalPreselection_LT.Validate("Is Block Order", SalesHeader_LT."BET FN Block Order");
                     PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code");
                     OnBeforeInsertPickingProposalPreselection(PickingProposalPreselection_LT, SalesHeader_LT);
                     PickingProposalPreselection_LT.Insert(true);
@@ -1382,6 +1386,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
             PickingProposalPreselection_LT."Outstanding Amount (LCY)" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Amount_LCY;
             PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
+            PickingProposalPreselection_LT.Validate("Is Block Order", SalesHeader_LT."BET FN Block Order");
             PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code");
 
             OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(PickingProposalPreselection_LT, SalesHeader_LT);
@@ -1624,6 +1629,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_LT.SetRange(Allocated, true);
             PickingProposalPreselection_LT.SetRange("Block Allocation", false);
             PickingProposalPreselection_LT.SetRange("Whs. Shipment created", false);
+            PickingProposalPreselection_LT.SetRange("Is Block Order", false);
             case PickingProposalPreselection_PT."Line Type" of
                 PickingProposalPreselection_PT."Line Type"::Customer:
                     begin
@@ -1633,6 +1639,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
+            OnBeforePickingProposalPreselection(PickingProposalPreselection_LT, PickingProposalPreselection_PT, PickingProposalHeader_PT);
             if PickingProposalPreselection_LT.Find('-') then
                 repeat
 
@@ -2417,6 +2424,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReQtyToAllocate(var SalesLine: Record "Sales Line"; var QuantityToShip: Decimal; var DecimalBuffer: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePickingProposalPreselection(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; var BETFNPickingProposalPresel2: Record "BET FN Picking Proposal Presel"; BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header")
     begin
     end;
 

@@ -71,7 +71,7 @@ query 5232712 "BET FN Picking Proposal"
             dataitem(Sales_Header; "Sales Header")
             {
                 DataItemLink = "Document Type" = Sales_Line."Document Type", "No." = Sales_Line."Document No.";
-                DataItemTableFilter = "Document Type" = filter(Order), "BET FN Block Order" = filter(false); // [distribution]
+                DataItemTableFilter = "Document Type" = filter(Order); // [distribution]
                 filter(Filter_DocumentNo; "No.")
                 {
                 }
@@ -103,6 +103,9 @@ query 5232712 "BET FN Picking Proposal"
                 {
                 }
                 filter(Filter_Salesperson_Code; "Salesperson Code")
+                {
+                }
+                filter(Filter_BlockOrder; "BET FN Block Order")
                 {
                 }
                 column(Sell_to_Customer_No; "Sell-to Customer No.")

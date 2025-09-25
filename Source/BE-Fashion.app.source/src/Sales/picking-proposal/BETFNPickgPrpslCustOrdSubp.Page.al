@@ -173,6 +173,11 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                 {
                     Editable = false;
                 }
+                field("Is Block Order"; Rec."Is Block Order")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
             }
         }
     }

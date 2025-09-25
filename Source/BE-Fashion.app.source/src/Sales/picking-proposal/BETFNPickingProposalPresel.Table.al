@@ -313,6 +313,11 @@ table 5232718 "BET FN Picking Proposal Presel"
                 PickingProposalMgt_LC.ShowPickPropLinesFromPresel(PickingProposalPreselection_LT, 1);  //Show not allocated
             end;
         }
+        field(204; "Is Block Order"; Boolean)
+        {
+            Caption = 'Is Block Order';
+            ToolTip = 'Specifies wheather the order is a block order.';
+        }
     }
 
     keys
