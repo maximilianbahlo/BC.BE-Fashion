@@ -280,6 +280,8 @@ page 5138707 "BET FN Fashion Documents"
         case Rec."Storage Type Ex" of
             Rec."Storage Type Ex"::Database:
                 StoragePointerVisibleEx := false;
+            Rec."Storage Type Ex"::URL:
+                StoragePointerVisibleEx := true;
             else
                 OnElseStoragePointerVisibleEx(Rec, StoragePointerVisibleEx);
         end;
