@@ -247,7 +247,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
                     Clear(SalesLine);
                     BETFNSalesPriceCalcFuncs.GetSalesPrice_FN(SalesLine, '', SourceNo, ItemVariant, UnitOfMeasureCode, CustomerPriceGroup."BET FN Currency Code", '', CustomerPriceGroup.Code, PriceDate);
-                    exit(SalesLine."Unit Price");
+                    Result := SalesLine."Unit Price";
+                    OnAfterGetGrossSalesPriceForLocation_OnBeforeExit(SalesLine, LocationCode, Result);
+                    exit(Result);
                 end;
         end;
     end;
@@ -449,6 +451,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetWholeDiscount(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface Microsoft.Pricing.PriceList."Line With Price"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetGrossSalesPriceForLocation_OnBeforeExit(var SalesLine: Record "Sales Line"; LocationCode: Code[10]; var Price: Decimal)
     begin
     end;
 }
