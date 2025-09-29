@@ -266,7 +266,11 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
                     PurchaseHeader.Validate("Shortcut Dimension 2 Code", SourcePurchaseHeader."Shortcut Dimension 2 Code");
                     PurchaseHeader.Validate("Posting Date", WorkDate());
 
+#pragma warning disable AL0432
                     OnBeforeInsertInvoice(PurchaseHeader, PostedWhseRcptHeader);
+#pragma warning restore AL0432
+
+                    OnBeforeInsInvoice(PurchaseHeader, PostedWhseRcptHeader, SourcePurchaseHeader);
 
                     PurchaseHeader.Modify();
 
@@ -647,8 +651,14 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     begin
     end;
 
+    [Obsolete('#39927 Pending removal - New Publisher "OnBeforeInsInvoice" with one more parameter (29.0)', '26.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertInvoice(var PurchaseHeader: Record "Purchase Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsInvoice(var PurchaseHeader: Record "Purchase Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; SourcePurchaseHeader: Record "Purchase Header")
     begin
     end;
 
