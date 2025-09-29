@@ -1354,7 +1354,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                     end;
                 DistributionHeader_PT."Item Allocation Type"::Lot:
                     begin
-                        SalesLine_LT.Insert();
+                        SalesLine_LT.Insert(true);
                         SalesLine_LT.Validate("BET FN Lot Code", SizeCode_P);
                         SalesLine_LT.Validate("BET FN Lot Quantity", Quant_P);
                     end;
@@ -1401,9 +1401,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
             end;
 
             if DistributionHeader_PT."Item Allocation Type" <> DistributionHeader_PT."Item Allocation Type"::Lot then
-                SalesLine_LT.Insert()
+                SalesLine_LT.Insert(true)
             else
-                SalesLine_LT.Modify();
+                SalesLine_LT.Modify(true);
 
             // Lotzeilen aktualisieren
             if DistributionHeader_PT."Item Allocation Type" = DistributionHeader_PT."Item Allocation Type"::Lot then
@@ -1648,7 +1648,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             SalesLine_LT.SetRange("BET FN Size", SizeCode_P);
             if SalesLine_LT.FindFirst() then begin
                 SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity + UsedQty_P);
-                SalesLine_LT.Modify();
+                SalesLine_LT.Modify(true);
             end else begin
                 SalesLine_LT.Reset();
                 SalesLine_LT.SetRange("Document Type", DistributionHeaderSale_PT."Document Type");
@@ -1667,7 +1667,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                 SalesLine2_LT.Validate("BET FN Size Run", DistributionHeaderSale_PT."Size Run");
                 SalesLine2_LT.Validate("BET FN Size", SizeCode_P);
                 SalesLine2_LT.Validate(Quantity, UsedQty_P);
-                SalesLine2_LT.Insert();
+                SalesLine2_LT.Insert(true);
             end;
         end;
     end;
@@ -1699,7 +1699,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             SalesLine_LT.SetRange("BET FN Lot Code", Lotcode_P);
             if SalesLine_LT.FindFirst() then begin
                 SalesLine_LT.Validate("BET FN Lot Quantity", SalesLine_LT."BET FN Lot Quantity" + LotQty_P);
-                SalesLine_LT.Modify();
+                SalesLine_LT.Modify(true);
                 SalesLineFunctions_LC.UpdateLotQuantity_FN(SalesLine_LT);
             end else begin
                 SalesLine_LT.Reset();
@@ -1717,7 +1717,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                 SalesLine2_LT.Validate("No.", DistributionHeaderSale_PT."Item No.");
                 SalesLine2_LT.Validate("BET FN Lot Code", Lotcode_P);
                 SalesLine2_LT.Validate("BET FN Lot Quantity", LotQty_P);
-                SalesLine2_LT.Insert();
+                SalesLine2_LT.Insert(true);
                 SalesLineFunctions_LC.UpdateLotQuantity_FN(SalesLine2_LT);
             end;
         end;
