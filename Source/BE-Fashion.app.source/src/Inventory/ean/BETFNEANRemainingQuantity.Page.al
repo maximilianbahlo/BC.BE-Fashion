@@ -5,7 +5,7 @@
 page 5079224 "BET FN EAN Remaining Quantity"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EAN Remaining Quantity';
     DataCaptionFields = "BET FN GTIN Code";
     Editable = false;

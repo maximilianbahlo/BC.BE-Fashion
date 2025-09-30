@@ -12,7 +12,7 @@ page 5079221 "BET FN EAN List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN EAN";
-    UsageCategory = Lists;
+    UsageCategory = None;
     AdditionalSearchTerms = 'EAN; GTIN; UPC; EAN Code; GTIN Code; UPC Code; EAN Codes; GTIN Codes; UPC Codes';
     Extensible = true;
     ObsoleteState = Pending;
